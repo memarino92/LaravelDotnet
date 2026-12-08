@@ -101,6 +101,35 @@ public class JsonValidatorTests
         if (!passes) Assert.Equal("The foo field must be a list.", errors.First("foo"));
     }
 
+    [Theory]
+    [InlineData("\"yes\"", true, false)]
+    [InlineData("\"on\"", true, false)]
+    [InlineData("\"true\"", true, false)]
+    [InlineData("\"1\"", true, false)]
+    [InlineData("1", true, false)]
+    [InlineData("true", true, false)]
+    [InlineData("\"no\"", false, true)]
+    [InlineData("\"off\"", false, true)]
+    [InlineData("\"false\"", false, true)]
+    [InlineData("\"0\"", false, true)]
+    [InlineData("0", false, true)]
+    [InlineData("false", false, true)]
+    [InlineData("null", false, false)]
+    [InlineData(null, false, false)]
+    [InlineData("\"YES\"", false, false)]
+    [InlineData("1.0", false, false)]
+    [InlineData("\"\"", false, false)]
+    public void ValidatesAcceptanceAndDeclination(string? raw, bool accepted, bool declined)
+    {
+        var json = raw is null ? "{}" : "{\"foo\":" + raw + "}";
+        var accept = Validate(json, "nullable|accepted");
+        var decline = Validate(json, "nullable|declined");
+        Assert.Equal(accepted, accept.Count == 0);
+        Assert.Equal(declined, decline.Count == 0);
+        if (!accepted) Assert.Equal("The foo field must be accepted.", accept.First("foo"));
+        if (!declined) Assert.Equal("The foo field must be declined.", decline.First("foo"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
