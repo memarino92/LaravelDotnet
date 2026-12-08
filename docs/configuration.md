@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Dot()` turns nested map and list entries into dotted keys such as `meta.tags.0`. Pass a depth to keep deeper values nested. `Undot()` builds a nested collection of attributes from dotted keys.
+
 `Join(", ", " and ")` joins collection values with an optional final separator. Use `Implode("user.email", ",")` to join a field from each row, or pass a selector to compute the text for each entry. The default separator for `Implode` is the empty string.
 
 `Collection.Range(from, to, step)` creates an ascending or descending integer range with a default step of one. `Collection.Times(count, callback)` calls the callback for each integer from one through count. Omit the callback to collect the integers themselves.
