@@ -11,6 +11,17 @@ public static partial class Arr
 
     public static bool Exists(object? items, string key) => TryKey(items, key, out _);
 
+    public static bool IsList(object items)
+    {
+        if (items is IList or IReadOnlyList<object?>) return true;
+        var position = 0;
+        foreach (var entry in Entries(items))
+            if (!TryIndex(entry.Key, out var index) || index != position++) return false;
+        return true;
+    }
+
+    public static bool IsAssoc(object items) => !IsList(items);
+
     public static bool TryGet(object? items, string? key, out object? value)
     {
         if (key is null)

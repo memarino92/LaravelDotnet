@@ -40,15 +40,12 @@ public static class RouteMetadataExtensions
         var result = new Dictionary<string, object?>(parent, StringComparer.Ordinal);
         foreach (var (key, value) in child)
         {
-            if (value is Dictionary<string, object?> childMap && IsAssociative(childMap) &&
-                parent.GetValueOrDefault(key) is Dictionary<string, object?> parentMap && IsAssociative(parentMap))
+            if (value is Dictionary<string, object?> childMap && Arr.IsAssoc(childMap) &&
+                parent.GetValueOrDefault(key) is Dictionary<string, object?> parentMap && Arr.IsAssoc(parentMap))
                 result[key] = Merge(parentMap, childMap);
             else
                 result[key] = value;
         }
         return result;
     }
-
-    private static bool IsAssociative(Dictionary<string, object?> map) =>
-        map.Keys.Where((key, position) => !Arr.TryIndex(key, out var index) || index != position).Any();
 }
