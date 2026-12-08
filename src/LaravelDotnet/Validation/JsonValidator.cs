@@ -12,7 +12,7 @@ public sealed partial class JsonValidator
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
-        Missing, Prohibited
+        Missing, Prohibited, Ascii
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null);
@@ -67,6 +67,7 @@ public sealed partial class JsonValidator
         "list" => Rule.List,
         "accepted" => Rule.Accepted, "declined" => Rule.Declined,
         "missing" => Rule.Missing, "prohibited" => Rule.Prohibited,
+        "ascii" => Rule.Ascii,
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
@@ -131,6 +132,8 @@ public sealed partial class JsonValidator
                 Rule.Required when IsEmpty(value, blank) => "is required.",
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
+                Rule.Ascii when kind != JsonValueKind.String || !Str.IsAscii(value.GetString()) =>
+                    "must only contain single-byte alphanumeric characters and symbols.",
                 Rule.HexColor when kind != JsonValueKind.String || !HexColorPattern().IsMatch(value.GetString()!) =>
                     "must be a valid hexadecimal color.",
                 Rule.MacAddress when kind != JsonValueKind.String || !MacAddressPattern().IsMatch(value.GetString()!) =>

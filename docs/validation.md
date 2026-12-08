@@ -1,5 +1,7 @@
 # JSON validation
 
+The `ascii` rule accepts printable ASCII text, tab, line feed, carriage return, and the U+0010 and U+0013 control characters. Use `Str.IsAscii(text)` for the same character check outside validation. The helper treats null as an empty string.
+
 Use `missing` when a field must be absent, including fields explicitly set to null. Use `prohibited` when the field may also contain null, a blank string, or an empty array or object. A field containing `false` or `0` fails both rules.
 
 Use `accepted` for consent fields. It accepts `true`, `1`, and the strings `"true"`, `"1"`, `"yes"`, and `"on"`. The `declined` rule accepts `false`, `0`, and the strings `"false"`, `"0"`, `"no"`, and `"off"`. Both rules require a value, and string comparisons are case-sensitive.
