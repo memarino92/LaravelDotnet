@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+`WhereIn(path, values)` and `WhereNotIn(path, values)` capture the candidate values when called and stream matching rows with their original keys. Pass `strict: true` to distinguish numeric strings from numbers, or a null path to compare the row itself.
+
 `Get(key, fallback)` stops at the first loosely matching key and returns its value, including null. `GetOrElse(key, factory)` computes a fallback only when the key is missing. A null key returns null immediately without opening the source.
 
 `First()` and `Last()` return values and accept an optional predicate and fallback. `First` stops at the first match. `Last` tests entries in source order and retains the latest match. Use `FirstOrElse` or `LastOrElse` when the fallback should be computed only on a miss.
