@@ -6,6 +6,34 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void DuplicatesReportsLaterValuesWithTheirOriginalKeys()
+    {
+        var rows = new Collection(new object?[] { 1, 2, 1, "laravel", null, "laravel", "php", null });
+        Assert.Equal(new Dictionary<string, object?> { ["2"] = 1, ["5"] = "laravel", ["7"] = null }, rows.Duplicates().All());
+        var mixed = new Collection(new object?[] { 2, "2", Array.Empty<object>(), null });
+        Assert.Equal(new[] { "1", "3" }, mixed.Duplicates().All().Keys);
+        Assert.Empty(mixed.Duplicates(strict: true));
+        var same = new Collection(new[] { "laravel" });
+        var objects = new Collection(new[] { new Collection(new[] { "laravel" }), same, same });
+        Assert.Equal(new[] { "1", "2" }, objects.Duplicates().All().Keys);
+        Assert.Equal("2", Assert.Single(objects.Duplicates(strict: true)).Key);
+    }
+
+    [Fact]
+    public void UniqueReturnsRowsWhileDuplicatesReturnsTheSelectedValues()
+    {
+        var rows = new Collection(new[] { new { id = "0", name = "first" }, new { id = "00", name = "second" },
+            new { id = "0", name = "third" } });
+        Assert.Same(rows.First(), Assert.Single(rows.Unique("id")).Value);
+        Assert.Equal(new[] { "0", "1" }, rows.Unique("id", strict: true).All().Keys);
+        Assert.Equal("0", Assert.Single(rows.Duplicates("id", strict: true)).Value);
+        Assert.Equal(new[] { "0", "1" }, rows.Unique((_, key) => int.Parse(key) % 2).All().Keys);
+        Assert.Equal(0, Assert.Single(rows.Duplicates((_, key) => int.Parse(key) % 2)).Value);
+        var arrays = new Collection(new[] { new[] { 1, 2 }, new[] { 1, 2 }, new[] { 2, 3 } });
+        Assert.Equal(new[] { "0", "2" }, arrays.Unique().All().Keys);
+    }
+
+    [Fact]
     public void ZipMakesOneCollectionPerPositionAndPadsShorterInputsWithNull()
     {
         var numbers = new Collection(new[] { 1, 2, 3 });

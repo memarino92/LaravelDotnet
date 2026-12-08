@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Unique("user.id")` keeps the first row for each ID. `Duplicates("user.id")` returns the repeated IDs under their later source keys. Omit the path to compare whole values or pass a selector to compute a comparison value. Use `strict: true` to distinguish values such as the number 2 and the string `"2"`.
+
 `names.Zip(emails, roles)` groups values at the same position into a collection for each row. Output runs to the longest input and fills missing positions with null. Source keys do not affect pairing.
 
 `sizes.CrossJoin(colors, styles)` returns a collection containing every combination of one value from each input. Rows are arrays in argument order, with the final input varying fastest. An empty input produces an empty result.
