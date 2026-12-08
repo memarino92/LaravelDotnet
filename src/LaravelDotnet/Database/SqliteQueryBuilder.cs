@@ -8,6 +8,7 @@ public sealed class SqliteQueryBuilder(string table)
     private List<string>? columns;
     private readonly List<string> groups = [];
     private readonly List<string> predicates = [];
+    private readonly List<(string Name, object Value)> bindings = [];
     private readonly List<string> orders = [];
     private bool distinct;
     private long? limit;
@@ -56,6 +57,39 @@ public sealed class SqliteQueryBuilder(string table)
 
     public SqliteQueryBuilder WhereColumn(string first, string second) => WhereColumn(first, "=", second);
 
+    public SqliteQueryBuilder Where(string column, object? value) => Where(column, "=", value);
+
+    public SqliteQueryBuilder Where(string column, string comparison, object? value) =>
+        AddValueComparison("and", column, comparison, value);
+
+    public SqliteQueryBuilder OrWhere(string column, object? value) => OrWhere(column, "=", value);
+
+    public SqliteQueryBuilder OrWhere(string column, string comparison, object? value) =>
+        AddValueComparison("or", column, comparison, value);
+
+    private SqliteQueryBuilder AddValueComparison(string conjunction, string column, string comparison, object? value)
+    {
+        ValidateComparison(comparison);
+        var identifier = Wrap(column);
+        if (value is null or DBNull)
+        {
+            var condition = comparison switch
+            {
+                "=" or "==" => "is null",
+                "!=" or "<>" => "is not null",
+                _ => throw new ArgumentException("A null value requires an equality or inequality comparison.", nameof(comparison))
+            };
+            AddPredicate(conjunction, $"{identifier} {condition}");
+        }
+        else
+        {
+            var name = FormattableString.Invariant($"@p{bindings.Count}");
+            bindings.Add((name, value));
+            AddPredicate(conjunction, $"{identifier} {comparison} {name}");
+        }
+        return this;
+    }
+
     public SqliteQueryBuilder WhereColumn(string first, string comparison, string second) =>
         AddColumnComparison("and", first, comparison, second);
 
@@ -66,11 +100,15 @@ public sealed class SqliteQueryBuilder(string table)
 
     private SqliteQueryBuilder AddColumnComparison(string conjunction, string first, string comparison, string second)
     {
-        if (comparison is not ("=" or "==" or "!=" or "<>" or "<" or "<=" or ">" or ">="))
-            throw new ArgumentException("Expected a comparison operator.", nameof(comparison));
-
+        ValidateComparison(comparison);
         AddPredicate(conjunction, $"{Wrap(first)} {comparison} {Wrap(second)}");
         return this;
+    }
+
+    private static void ValidateComparison(string comparison)
+    {
+        if (comparison is not ("=" or "==" or "!=" or "<>" or "<" or "<=" or ">" or ">="))
+            throw new ArgumentException("Expected a comparison operator.", nameof(comparison));
     }
 
     public SqliteQueryBuilder WhereNull(params string[] columns) => AddNullChecks("and", "is null", columns);
@@ -150,6 +188,13 @@ public sealed class SqliteQueryBuilder(string table)
         var command = connection.CreateCommand();
         command.CommandText = ToSql();
         command.Transaction = transaction;
+        foreach (var (name, value) in bindings)
+        {
+            var parameter = command.CreateParameter();
+            parameter.ParameterName = name;
+            parameter.Value = value;
+            command.Parameters.Add(parameter);
+        }
         return command;
     }
 

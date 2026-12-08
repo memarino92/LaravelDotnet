@@ -142,6 +142,35 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void BindsValuesInPredicateOrderAndExecutesTheQuery()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, name); insert into users values (1, 'Alice'), (2, 'O''Neil'), (3, null)";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users").Select("id").Where("id", "=", 1).OrWhere("name", "O'Neil").OrderBy("id");
+        using var command = users.CreateCommand(db);
+        Assert.Equal("select \"id\" from \"users\" where \"id\" = @p0 or \"name\" = @p1 order by \"id\" asc", command.CommandText);
+        Assert.Equal(1, command.Parameters["@p0"].Value);
+        Assert.Equal("O'Neil", command.Parameters["@p1"].Value);
+        using var reader = command.ExecuteReader();
+        Assert.True(reader.Read());
+        Assert.Equal(1, reader.GetInt32(0));
+        Assert.True(reader.Read());
+        Assert.Equal(2, reader.GetInt32(0));
+        Assert.False(reader.Read());
+    }
+
+    [Fact]
+    public void ConvertsNullEqualityAndInequalityToNullChecks()
+    {
+        var query = new SqliteQueryBuilder("users").Where("a", null).OrWhere("b", "<>", null);
+        Assert.Throws<ArgumentException>(() => query.Where("c", ">", null));
+        Assert.Equal("select * from \"users\" where \"a\" is null or \"b\" is not null", query.ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
