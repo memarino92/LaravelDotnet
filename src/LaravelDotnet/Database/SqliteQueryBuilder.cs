@@ -12,6 +12,12 @@ public sealed class SqliteQueryBuilder(string table)
     private readonly List<string> groups = [];
     private readonly List<string> havings = [];
     private readonly List<object?> havingValues = [];
+    private readonly int havingBindingOffset;
+
+    private SqliteQueryBuilder(string table, int havingBindingOffset) : this(table)
+    {
+        this.havingBindingOffset = havingBindingOffset;
+    }
     private readonly List<string> predicates = [];
     private readonly List<(string Name, object Value)> bindings = [];
     private readonly List<(string Column, string Sql)> orders = [];
@@ -493,6 +499,20 @@ public sealed class SqliteQueryBuilder(string table)
         return AddHavingCondition(conjunction, $"{Wrap(column)} {comparison} {BindHaving(value)}");
     }
 
+    public SqliteQueryBuilder Having(Action<SqliteQueryBuilder> configure) => AddNestedHaving("and", configure);
+
+    public SqliteQueryBuilder OrHaving(Action<SqliteQueryBuilder> configure) => AddNestedHaving("or", configure);
+
+    private SqliteQueryBuilder AddNestedHaving(string conjunction, Action<SqliteQueryBuilder> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        var nested = new SqliteQueryBuilder(table, havingBindingOffset + havingValues.Count);
+        configure(nested);
+        if (nested.havings.Count == 0) return this;
+        havingValues.AddRange(nested.havingValues);
+        return AddHavingCondition(conjunction, $"({string.Join(" ", nested.havings)})");
+    }
+
     public SqliteQueryBuilder HavingNull(string column) =>
         AddHavingCondition("and", $"{Wrap(column)} is null");
 
@@ -527,7 +547,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     private string BindHaving(object? value)
     {
-        var name = FormattableString.Invariant($"@h{havingValues.Count}");
+        var name = FormattableString.Invariant($"@h{havingBindingOffset + havingValues.Count}");
         havingValues.Add(value);
         return name;
     }
@@ -871,7 +891,7 @@ public sealed class SqliteQueryBuilder(string table)
         if (includeHaving)
         {
             for (int i = 0; i < havingValues.Count; i++)
-                AddParameter(command, FormattableString.Invariant($"@h{i}"), havingValues[i]);
+                AddParameter(command, FormattableString.Invariant($"@h{havingBindingOffset + i}"), havingValues[i]);
         }
         return command;
     }

@@ -102,6 +102,8 @@ Group join conditions with a nested callback, for example `j.On("users.id", "con
 
 `HavingNull("email")` keeps groups whose email is null. Use `HavingNotNull` for groups with a value. Both accept selected aliases. Chain checks with `OrHavingNull` or `OrHavingNotNull` when either condition may match.
 
+Pass a callback to group conditions with parentheses, as in `OrHaving(group => group.Having("team", "sales").Having("active", true))`. The parent query imports the callback’s HAVING conditions and their parameters.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
