@@ -19,7 +19,10 @@ Replace `../LaravelDemo/Program.cs` with the following code.
 using LaravelDotnet.Routing;
 
 var app = WebApplication.CreateBuilder(args).Build();
-app.MapLaravelGet("/posts/{post:slug}", (string post) => $"Post slug = {post}");
+app.MapLaravelGet("/posts/{post:slug}", (string post) => $"Post slug = {post}")
+    .WithName("posts.show");
+app.MapLaravelGet("/latest", (HttpContext context) =>
+    Results.LocalRedirect(context.RouteUrl("posts.show", new { post = "first-post" }, absolute: false)));
 app.Run();
 ```
 
@@ -31,6 +34,8 @@ dotnet run --project ../LaravelDemo --no-launch-profile -- --urls http://127.0.0
 
 Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post slug = first-post`. The handler receives the path value. The endpoint's `RouteUri.BindingFields` metadata records `post → slug` for a future model resolver. Optional parameters use `{post:slug?}` with a nullable handler parameter. GET endpoints also accept HEAD.
 
+Open [the redirect](http://127.0.0.1:5080/latest) to follow a generated URL to that same post. Give a route a name with `WithName`, then call `HttpContext.RouteUrl` with named values. It defaults to an absolute URL using the request's scheme, host, and path base. Pass `absolute: false` for a root-relative path. Extra named values become query parameters. A missing required value raises an exception identifying the route and parameters.
+
 ## Verify the port
 
 From the repository root, use the SDK version in [global.json](global.json).
@@ -40,7 +45,7 @@ dotnet restore --locked-mode
 dotnet test --no-restore -c Release
 ```
 
-The suite runs every row of the pinned Laravel route URI provider, plus a loopback Kestrel test that makes real HTTP requests. After restore, both run locally with the checked-in fixtures.
+The suite runs every row of the pinned Laravel route URI provider, named URL generation cases, and HTTP requests through loopback Kestrel. After restore, the tests run locally with the checked-in fixtures.
 
 ## Refresh reference cases
 
@@ -57,7 +62,7 @@ The [upstream pin](tools/upstream.json) identifies the Laravel release, commit, 
 
 Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
 
-The next routing slice is named URL generation. Register a named route, generate its URL with required and optional parameters, and check escaping and missing-parameter behavior against Laravel. That will exercise the same template in both directions. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)
+The first named URL cases cover explicit named scalar values, trailing optional segments, extra query values, escaping, and generation errors. Positional arguments, route defaults, and model-valued parameters are future work. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)
 
 ## License
 
