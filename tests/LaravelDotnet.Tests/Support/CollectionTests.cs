@@ -5,6 +5,24 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void TransformReplacesValuesOnTheSameCollectionAndPreservesKeys()
+    {
+        var names = new Collection(new Dictionary<string, object?> { ["first"] = "taylor", ["last"] = "otwell" });
+        var result = names.Transform((name, key) => key + "-" + new string(((string)name!).Reverse().ToArray()));
+        Assert.Same(names, result);
+        Assert.Equal(new Dictionary<string, object?> { ["first"] = "first-rolyat", ["last"] = "last-llewto" }, names.All());
+    }
+
+    [Fact]
+    public void TransformCommitsTheReplacementAfterEveryCallbackSucceeds()
+    {
+        var rows = new Collection(new[] { 1, 2 });
+        Assert.Throws<InvalidOperationException>(() => rows.Transform(value =>
+            Equals(value, 2) ? throw new InvalidOperationException() : 10));
+        Assert.Equal(new object?[] { 1, 2 }, rows.All().Values);
+    }
+
     [Theory]
     [InlineData(4, new[] { 1, 2, 3, 0 })]
     [InlineData(-4, new[] { 0, 1, 2, 3 })]

@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Transform((value, key) => ...)` replaces values in the same collection and preserves the keys. It also accepts a callback that takes only the value. Other references to the collection see the transformed values.
+
 `Pad(5, value)` appends copies of a value until the collection has five entries. Use a negative size to prepend them. The method returns a new collection and preserves all existing entries.
 
 `Percentage(predicate, precision: 2)` returns the percentage of entries matching a value or value-and-key predicate, rounded to the requested precision. An empty collection returns null.
