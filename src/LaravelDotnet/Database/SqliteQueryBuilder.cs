@@ -5,6 +5,8 @@ namespace LaravelDotnet.Database;
 public sealed class SqliteQueryBuilder(string table)
 {
     private readonly string from = Wrap(table);
+    private readonly string tableQualifier = Quote(GetTableName(table));
+    private readonly List<string> joins = [];
     private List<string>? columns;
     private readonly List<string> groups = [];
     private readonly List<string> predicates = [];
@@ -53,7 +55,8 @@ public sealed class SqliteQueryBuilder(string table)
     {
         var ordering = includeOrdering && orders.Count > 0 ? " order by " + string.Join(", ", orders.Select(order => order.Sql)) : "";
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
-        var sql = $"select {projection} from {from}{CompileFilter()}{grouping}{ordering}";
+        var joined = joins.Count == 0 ? "" : " " + string.Join(" ", joins);
+        var sql = $"select {projection} from {from}{joined}{CompileFilter()}{grouping}{ordering}";
         if (limit.HasValue || offset.HasValue)
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
         if (offset.HasValue)
@@ -62,6 +65,34 @@ public sealed class SqliteQueryBuilder(string table)
     }
 
     private string CompileFilter() => predicates.Count == 0 ? "" : " where " + string.Join(" ", predicates);
+
+    public SqliteQueryBuilder Join(string table, string first, string second) => Join(table, first, "=", second);
+
+    public SqliteQueryBuilder Join(string table, string first, string comparison, string second) =>
+        AddJoin("inner", table, new(first, comparison, second));
+
+    public SqliteQueryBuilder LeftJoin(string table, string first, string second) => LeftJoin(table, first, "=", second);
+
+    public SqliteQueryBuilder LeftJoin(string table, string first, string comparison, string second) =>
+        AddJoin("left", table, new(first, comparison, second));
+
+    public SqliteQueryBuilder CrossJoin(string table)
+    {
+        joins.Add($"cross join {Wrap(table)}");
+        return this;
+    }
+
+    private SqliteQueryBuilder AddJoin(string kind, string table, ColumnComparison condition)
+    {
+        joins.Add($"{kind} join {Wrap(table)} on {CompileColumnComparison(condition)}");
+        return this;
+    }
+
+    private static string GetTableName(string table)
+    {
+        var alias = table.IndexOf(" as ", StringComparison.OrdinalIgnoreCase);
+        return alias < 0 ? table[(table.LastIndexOf('.') + 1)..] : table[(alias + 4)..];
+    }
 
     public SqliteQueryBuilder WhereColumn(string first, string second) => WhereColumn(first, "=", second);
 
@@ -567,8 +598,8 @@ public sealed class SqliteQueryBuilder(string table)
     public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null) =>
         CreateCommand(connection, transaction, ToSql());
 
-    private string CompileWriteFilter() => limit.HasValue
-        ? $" where rowid in ({CompileSelect("rowid", includeOrdering: true)})"
+    private string CompileWriteFilter() => limit.HasValue || joins.Count > 0
+        ? $" where rowid in ({CompileSelect(tableQualifier + ".rowid", includeOrdering: true)})"
         : CompileFilter();
 
     public int Delete(DbConnection connection, object? id = null, DbTransaction? transaction = null)
