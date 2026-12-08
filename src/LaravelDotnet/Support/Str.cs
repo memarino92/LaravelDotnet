@@ -1,11 +1,34 @@
 using System.Collections;
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
 
 namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    private static readonly UTF8Encoding StrictUtf8 = new(false, true);
+
+    public static bool IsJson(object? value)
+    {
+        if (value is not string text) return false;
+        try
+        {
+            // PHP starts its 512-level depth counter at one.
+            var reader = new Utf8JsonReader(StrictUtf8.GetBytes(text), new JsonReaderOptions { MaxDepth = 511 });
+            if (!reader.Read()) return false;
+            do
+            {
+                if (reader.ValueIsEscaped && reader.TokenType is JsonTokenType.PropertyName or JsonTokenType.String)
+                    _ = reader.GetString(); // Validate escaped surrogate pairs.
+            } while (reader.Read());
+            return true;
+        }
+        catch (JsonException) { return false; }
+        catch (EncoderFallbackException) { return false; }
+        catch (InvalidOperationException) { return false; }
+    }
+
     public static bool IsUuid(object? value)
     {
         if (value is not string { Length: 36 } text) return false;
