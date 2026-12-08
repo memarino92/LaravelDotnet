@@ -7,6 +7,32 @@ namespace LaravelDotnet.Tests.Cache;
 public class CacheRepositoryTests
 {
     [Fact]
+    public void AbsoluteDeadlinesApplyToConditionalAndBulkWrites()
+    {
+        var clock = new ManualClock();
+        var cache = new CacheRepository(new(clock));
+        var deadline = clock.GetUtcNow().AddSeconds(61);
+        var values = new Dictionary<string, object?> { ["a"] = 1, ["b"] = 2 };
+        Assert.True(cache.AddUntil("k", "v", deadline));
+        Assert.False(cache.AddUntil("k", "new", deadline));
+        Assert.True(cache.PutManyUntil(values, deadline));
+        clock.Advance(TimeSpan.FromSeconds(60));
+        Assert.Equal("v", cache.Get("k"));
+        Assert.Equal(2, cache.Get("b"));
+        clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.True(cache.Missing("k"));
+        Assert.True(cache.Missing("a"));
+        Assert.True(cache.Missing("b"));
+        cache.Put("k", "keep");
+        Assert.False(cache.AddUntil("k", "new", deadline));
+        Assert.Equal("keep", cache.Get("k"));
+        cache.PutMany(values);
+        Assert.True(cache.PutManyUntil(values, deadline));
+        Assert.True(cache.Missing("a"));
+        Assert.True(cache.Missing("b"));
+    }
+
+    [Fact]
     public void BulkReadsApplyOneFallbackToMissingOrNullValues()
     {
         var cache = new CacheRepository(new());

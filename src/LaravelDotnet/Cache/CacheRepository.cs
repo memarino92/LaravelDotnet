@@ -67,8 +67,14 @@ public sealed partial class CacheRepository(ArrayCacheStore store)
     public bool PutMany(IReadOnlyDictionary<string, object?> values, TimeSpan? ttl = null) =>
         ttl <= TimeSpan.Zero ? ForgetMany(values.Keys) : Store.PutMany(values, ttl ?? TimeSpan.Zero);
 
+    public bool PutManyUntil(IReadOnlyDictionary<string, object?> values, DateTimeOffset deadline) =>
+        PutMany(values, Store.DurationUntil(deadline));
+
     public bool Add(string key, object? value, TimeSpan? ttl = null) =>
         !(ttl <= TimeSpan.Zero) && Store.TryAdd(key, value, ttl ?? TimeSpan.Zero);
+
+    public bool AddUntil(string key, object? value, DateTimeOffset deadline) =>
+        Add(key, value, Store.DurationUntil(deadline));
 
     public bool Touch(string key, TimeSpan ttl) =>
         ttl <= TimeSpan.Zero ? Forget(key) : Store.Touch(key, ttl);

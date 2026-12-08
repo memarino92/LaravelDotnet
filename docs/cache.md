@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+`cache.AddUntil(key, value, deadline)` writes a missing entry with an absolute expiration. `PutManyUntil(values, deadline)` applies one deadline to a batch. At or past the deadline, conditional adds return false and bulk writes remove the supplied keys.
+
 `cache.GetMultiple(keys, fallback)` reads a batch and supplies the same fallback for each miss. `SetMultiple(entries, ttl)` accepts a sequence of key/value pairs and applies one lifetime to the batch. `DeleteMultiple(keys)` attempts every removal and returns true if all keys were removed.
 
 Read and write entries with `cache["menu"]`. Indexer writes use `DefaultCacheTime`, initially one hour. Set it to a `TimeSpan` to change the lifetime of subsequent indexer writes, or to null for indefinite storage. A zero lifetime removes the entry.
