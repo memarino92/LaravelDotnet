@@ -16,6 +16,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `Reverse()` reads the full source on each enumeration and returns entries in reverse order with their original keys. When a source key repeats, its last value is retained.
 
+`Sort()` and `SortDesc()` order lazy entries by value and preserve their keys. Use `CollectionSortMode.Natural` for values such as T2 and T10. `SortKeys()`, `SortKeysDesc()`, and `SortKeysUsing(comparison)` order entries by key. Sorting collects the source when the result is enumerated.
+
 `WhereIn(path, values)` and `WhereNotIn(path, values)` capture the candidate values when called and stream matching rows with their original keys. Pass `strict: true` to distinguish numeric strings from numbers, or a null path to compare the row itself.
 
 `WhereBetween(path, bounds)` includes both endpoints. `WhereNotBetween(path, bounds)` returns entries outside that range. Both lazy filters use the first and last supplied bounds and preserve the keys of matching entries.

@@ -7,6 +7,36 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void SortOrdersValuesAndRetainsTheirKeys()
+    {
+        var numbers = LazyCollection.Make(new[] { 5, 3, 1, 2, 4 });
+        Assert.Equal(new object?[] { 1, 2, 3, 4, 5 }, numbers.Sort().All().Values);
+        Assert.Equal(new object?[] { 5, 4, 3, 2, 1 }, numbers.SortDesc().All().Values);
+        Assert.Equal(new[] { "2", "3", "1", "4", "0" }, numbers.Sort().All().Keys);
+        Assert.Equal(numbers.SortDesc().All(), numbers.Sort((a, b) => ((int)b!).CompareTo((int)a!)).All());
+        var names = LazyCollection.Make(new[] { "T2", "T1", "T10" });
+        Assert.Equal(new object?[] { "T1", "T10", "T2" }, names.Sort().All().Values);
+        Assert.Equal(new object?[] { "T2", "T10", "T1" }, names.SortDesc().All().Values);
+        Assert.Equal(new object?[] { "T1", "T2", "T10" }, names.Sort(CollectionSortMode.Natural).All().Values);
+        Assert.Equal(new object?[] { "T10", "T2", "T1" }, names.SortDesc(CollectionSortMode.Natural).All().Values);
+    }
+
+    [Fact]
+    public void SortKeysCollectsOnEnumerationAndAcceptsACustomComparison()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Make(new Dictionary<string, object?> { ["b"] = "dayle", ["a"] = "taylor" }).TapEach(visits.Add);
+        var ordered = rows.SortKeys();
+        Assert.Empty(visits);
+        Assert.Equal("taylor", ordered.First());
+        Assert.Equal(new object?[] { "dayle", "taylor" }, visits);
+        Assert.Equal(new[] { "a", "b" }, ordered.All().Keys);
+        Assert.Equal(new[] { "b", "a" }, rows.SortKeysDesc().All().Keys);
+        var mixed = LazyCollection.Make(new Dictionary<string, object?> { ["B"] = "dayle", ["a"] = "taylor" });
+        Assert.Equal(new[] { "a", "B" }, mixed.SortKeysUsing(StringComparer.OrdinalIgnoreCase.Compare).All().Keys);
+    }
+
+    [Fact]
     public void ReverseRetainsNumericAndNamedKeys()
     {
         var names = LazyCollection.Make(new[] { "zaeed", "alan" }).Reverse().All();
