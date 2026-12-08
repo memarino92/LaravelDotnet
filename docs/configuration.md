@@ -50,6 +50,8 @@
 
 `Collection.Wrap(value)` copies entries from arrays, dictionaries and collections, wraps a scalar or object as one entry, and returns an empty collection for null. Pass a factory as the second argument to construct a derived collection. `Collection.Unwrap(value)` extracts a collection's dictionary or returns the supplied value. `rows.Collect()` creates an independent base collection with the same entries.
 
+`SortByMany([("team", false), ("score", true)])` orders rows by team ascending, then by score descending. Each tuple supplies a field path and its descending flag. Full ties keep their original order. An optional sort mode applies to every field.
+
 `CollectionSortMode.Numeric` compares numbers and numeric strings by their numeric values. `StringIgnoreCase` and `NaturalIgnoreCase` ignore letter case. `LocaleString` follows the current .NET culture.
 
 `SortBy("person.name")` and `SortByDesc("person.name")` order rows by a dotted field path. A selector can also compute a sort key from each value and optionally its original key. Both methods preserve keys and ties and accept the same sort modes as `Sort`.

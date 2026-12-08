@@ -6,6 +6,28 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void SortByManyAppliesEachDirectionAndPreservesTiesAndOriginalKeys()
+    {
+        var rows = new Collection(new[] { new { team = "b", sort = 1 }, new { team = "a", sort = 1 },
+            new { team = "a", sort = 3 }, new { team = "a", sort = 3 } });
+        Assert.Equal(new[] { "2", "3", "1", "0" },
+            rows.SortByMany([("team", false), ("sort", true)]).All().Keys);
+        Assert.Equal(rows.SortBy("sort").ToArray(), rows.SortByMany([("sort", false)]).ToArray());
+        Assert.Equal(rows.SortByDesc("sort").ToArray(), rows.SortByMany([("sort", true)]).ToArray());
+        Assert.Equal(rows.ToArray(), rows.SortByMany([]).ToArray());
+    }
+
+    [Fact]
+    public void MultiFieldNumericOrderingComparesFractionsWithoutTruncatingThem()
+    {
+        var rows = new Collection(new object[] { new { price = 1.5 }, new { price = "10.5" }, new { price = 1.2 },
+            new { price = "10.2" }, new { price = 1.9 } });
+        var expected = new object[] { 1.2, 1.5, 1.9, "10.2", "10.5" };
+        Assert.Equal(expected, rows.SortByMany([("price", false)], CollectionSortMode.Numeric).Pluck("price").All().Values);
+        Assert.Equal(expected.Reverse(), rows.SortByMany([("price", true)], CollectionSortMode.Numeric).Pluck("price").All().Values);
+    }
+
+    [Fact]
     public void NumericSortComparesFractionalValuesAndNumericStrings()
     {
         var rows = new Collection(new object[] { new { price = 1.5 }, new { price = "10.5" }, new { price = 1.2 },
