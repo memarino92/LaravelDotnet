@@ -92,6 +92,15 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder JoinWhere(string table, string column, string comparison, object? value) =>
+        Join(table, join => join.Where(column, comparison, value));
+
+    public SqliteQueryBuilder LeftJoinWhere(string table, string column, string comparison, object? value) =>
+        LeftJoin(table, join => join.Where(column, comparison, value));
+
+    public SqliteQueryBuilder RightJoinWhere(string table, string column, string comparison, object? value) =>
+        RightJoin(table, join => join.Where(column, comparison, value));
+
     public SqliteQueryBuilder CrossJoin(string table)
     {
         joins.Add($"cross join {Wrap(table)}");

@@ -1020,6 +1020,19 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void JoinWhereShortcutsBindValuesInSeparateJoinClauses()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").LeftJoinWhere("photos", "users.id", "=", "bar")
+            .JoinWhere("photos", "users.id", "=", "foo");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" left join \"photos\" on \"users\".\"id\" = @j0_0 inner join \"photos\" on \"users\".\"id\" = @j1_0", command.CommandText);
+        Assert.Equal(new[] { "bar", "foo" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+        var right = new SqliteQueryBuilder("users").RightJoinWhere("contacts", "users.active", "=", 1);
+        Assert.Equal(new SqliteQueryBuilder("users").RightJoin("contacts", j => j.Where("users.active", 1)).ToSql(), right.ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
