@@ -86,6 +86,15 @@ Wrap the store in `new CacheRepository(store)` for Laravel's application-level c
 
 Use `new RateLimiter(cache)` to track attempts across callers sharing the same store. `Hit(key, decaySeconds)` starts a fixed window on the first hit. `TooManyAttempts`, `Remaining`, and `AvailableIn` report its state. `Attempt(key, maxAttempts, callback)` checks the budget before running the callback and counts the attempt when the callback returns. CI regenerates the key translation table with Laravel's PHP implementation. [Laravel rate limiter tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheRateLimiterTest.php)
 
+Attach one or more limits to an HTTP endpoint with `WithLaravelThrottle`. Share the limiter instance among endpoints that use the same budget. By default the budget is per authenticated name-identifier claim or remote IP address. Supply a partition function to key it by tenant or another application value.
+
+```csharp
+app.MapLaravelGet("/download", Download).WithLaravelThrottle(limiter,
+    new HttpRateLimit("downloads", 3, 1), new HttpRateLimit("downloads", 50, 60));
+```
+
+Accepted responses include `X-RateLimit-Limit` and `X-RateLimit-Remaining`. When any window is full, the endpoint returns HTTP 429 with `Retry-After` in seconds and `X-RateLimit-Reset` as a Unix timestamp. The handler only runs for admitted requests. [Laravel throttle middleware tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Http/ThrottleRequestsTest.php)
+
 ## Validation
 
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.
