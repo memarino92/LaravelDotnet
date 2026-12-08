@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+Use `Dot()` to flatten nested lazy collection keys such as `users.0.name` and `Undot()` to rebuild the nested structure. `Dot(depth)` caps the number of levels flattened. Each operation reads the full source when its result is enumerated.
+
 `Before(value)` and `After(value)` return the adjacent value at the first match in a lazy collection, or null if the match or its neighbor is absent. Pass `strict: true` to distinguish types. `BeforeBy` and `AfterBy` accept predicates on the value and optional key and read only as far as the requested neighbor requires.
 
 On lazy collections, `HasSole()` and `HasMany()` check for exactly one or at least two entries. Both stop at the second match and accept a predicate or field comparison such as `HasMany("age", ">", 18)`. Laravel's older aliases `ContainsOneItem` and `ContainsManyItems` are also available.
