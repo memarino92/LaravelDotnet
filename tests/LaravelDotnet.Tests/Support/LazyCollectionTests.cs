@@ -6,6 +6,30 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Fact]
+    public void GetReturnsTheFirstMatchingValueAndOnlyDefaultsWhenAbsent()
+    {
+        var rows = LazyCollection.Make(new Dictionary<string, object?> { ["name"] = "taylor", ["framework"] = "laravel", ["email"] = null });
+        Assert.Equal("taylor", rows.Get("name"));
+        Assert.Equal(34, rows.Get("age", 34));
+        Assert.Equal("taylor@example.com", rows.GetOrElse("missing", () => "taylor@example.com"));
+        Assert.Null(rows.GetOrElse("email", () => throw new InvalidOperationException()));
+        var unopened = LazyCollection.FromFactory(() => throw new InvalidOperationException());
+        Assert.Null(unopened.Get(null, 34));
+        Assert.Null(unopened.GetOrElse(null, () => throw new InvalidOperationException()));
+    }
+
+    [Fact]
+    public void GetUsesLooseKeyComparisonAndStopsAtTheFirstDuplicate()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.FromFactory(() => new[] { KeyValuePair.Create<string, object?>("a", "skip"),
+            KeyValuePair.Create<string, object?>("01", "first"), KeyValuePair.Create<string, object?>("1", "second")
+        }).TapEach(visited.Add);
+        Assert.Equal("first", rows.Get("1"));
+        Assert.Equal(new object?[] { "skip", "first" }, visited);
+    }
+
     [Theory]
     [InlineData(4, 0, "ae")]
     [InlineData(4, 1, "bf")]

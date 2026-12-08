@@ -55,6 +55,12 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public object? Get(string? key, object? fallback = null) =>
+        key is null ? null : Arr.First(this, (_, candidate) => Arr.ValuesEqual(candidate, key, strict: false), fallback);
+
+    public object? GetOrElse(string? key, Func<object?> fallback) =>
+        key is null ? null : Arr.FirstOrElse(this, fallback, (_, candidate) => Arr.ValuesEqual(candidate, key, strict: false));
+
     public LazyCollection Nth(int step, int offset = 0)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(step, 1);
