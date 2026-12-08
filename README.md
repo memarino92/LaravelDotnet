@@ -36,6 +36,12 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 
 Open [the redirect](http://127.0.0.1:5080/latest) to follow a generated URL to that same post. Give a route a name with `WithName`, then call `HttpContext.RouteUrl` with named values. It defaults to an absolute URL using the request's scheme, host, and path base. Pass `absolute: false` for a root-relative path. Extra named values become query parameters. A missing required value raises an exception identifying the route and parameters.
 
+Pass a scalar for a single route parameter or a collection of positional values in template order. Use `named` to supply named values alongside the collection. For a route named `posts.comment` with template `/posts/{post}/comments/{comment?}`, the following call returns `/posts/42/comments/7?page=2&preview`.
+
+```csharp
+context.RouteUrl("posts.comment", [42, 7, "preview"], absolute: false, named: new { page = 2 });
+```
+
 ## Verify the port
 
 From the repository root, use the SDK version in [global.json](global.json).
@@ -62,7 +68,7 @@ The [upstream pin](tools/upstream.json) identifies the Laravel release, commit, 
 
 Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
 
-The first named URL cases cover explicit named scalar values, trailing optional segments, extra query values, escaping, and generation errors. Positional arguments, route defaults, and model-valued parameters are future work. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)
+The named URL cases cover named and positional values, trailing optional segments, extra query values, escaping, and generation errors. URL defaults and model-valued parameters are future work. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)
 
 ## License
 
