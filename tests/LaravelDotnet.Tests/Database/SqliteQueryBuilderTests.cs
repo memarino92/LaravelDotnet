@@ -900,6 +900,18 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void JoinsOnAlternativeOrAdditionalColumnMatches()
+    {
+        var users = new SqliteQueryBuilder("users").Join("contacts", join =>
+            join.On("users.id", "=", "contacts.id").OrOn("users.name", "contacts.name"));
+        Assert.Equal("select * from \"users\" inner join \"contacts\" on \"users\".\"id\" = \"contacts\".\"id\" or \"users\".\"name\" = \"contacts\".\"name\"", users.ToSql());
+
+        var byTenant = new SqliteQueryBuilder("users").LeftJoin("contacts", join =>
+            join.On("users.id", "contacts.id").On("users.tenant", "contacts.tenant"));
+        Assert.Equal("select * from \"users\" left join \"contacts\" on \"users\".\"id\" = \"contacts\".\"id\" and \"users\".\"tenant\" = \"contacts\".\"tenant\"", byTenant.ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

@@ -76,6 +76,20 @@ public sealed class SqliteQueryBuilder(string table)
     public SqliteQueryBuilder LeftJoin(string table, string first, string comparison, string second) =>
         AddJoin("left", table, new(first, comparison, second));
 
+    public SqliteQueryBuilder Join(string table, Action<SqliteJoinClause> configure) =>
+        AddConfiguredJoin("inner", table, configure);
+
+    public SqliteQueryBuilder LeftJoin(string table, Action<SqliteJoinClause> configure) =>
+        AddConfiguredJoin("left", table, configure);
+
+    private SqliteQueryBuilder AddConfiguredJoin(string kind, string table, Action<SqliteJoinClause> configure)
+    {
+        var clause = new SqliteJoinClause();
+        configure(clause);
+        joins.Add($"{kind} join {Wrap(table)}{clause.Compile()}");
+        return this;
+    }
+
     public SqliteQueryBuilder CrossJoin(string table)
     {
         joins.Add($"cross join {Wrap(table)}");
@@ -392,7 +406,7 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
-    private static string CompileColumnComparison(ColumnComparison comparison)
+    internal static string CompileColumnComparison(ColumnComparison comparison)
     {
         ValidateComparison(comparison.Operator);
         return $"{Wrap(comparison.First)} {comparison.Operator} {Wrap(comparison.Second)}";

@@ -82,6 +82,8 @@ Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite 
 
 `Join("contacts", "users.id", "contacts.user_id")` adds an inner join on equality. Supply an explicit comparison between the column names for other operators. `LeftJoin` retains unmatched base rows and `CrossJoin("colors")` pairs every base row with every color. Qualify selected columns when the tables share names.
 
+Pass a callback to `Join` or `LeftJoin` for multiple column conditions. For example, `Join("contacts", j => j.On("users.id", "contacts.id").OrOn("users.name", "contacts.name"))` matches either column pair. Additional `On` calls combine conditions with AND.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
