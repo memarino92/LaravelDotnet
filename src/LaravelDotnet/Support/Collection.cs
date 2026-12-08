@@ -108,6 +108,18 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public string? Search(object? expected, bool strict = false) =>
+        SearchBy((value, _) => Arr.ValuesEqual(value, expected, strict));
+
+    public string? SearchBy(Func<object?, bool> predicate) => SearchBy((value, _) => predicate(value));
+
+    public string? SearchBy(Func<object?, string, bool> predicate)
+    {
+        foreach (var (key, value) in this)
+            if (predicate(value, key)) return key;
+        return null;
+    }
+
     public object? Sole(Func<object?, string, bool>? predicate = null) => Arr.Sole(this, predicate);
 
     public object? Sole(Func<object?, bool> predicate) => Sole((value, _) => predicate(value));
