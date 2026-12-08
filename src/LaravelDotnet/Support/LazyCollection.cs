@@ -55,6 +55,8 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Reverse() => new(() => Collect().Reverse());
+
     public LazyCollection Concat(IEnumerable source)
     {
         return new(() => Reindex(ValuesInOrder()));
