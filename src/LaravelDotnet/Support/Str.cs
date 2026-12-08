@@ -5,6 +5,20 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string ReplaceStart(object search, string replacement, string subject)
+    {
+        var prefix = StringValue(search);
+        return prefix.Length > 0 && subject.StartsWith(prefix, StringComparison.Ordinal)
+            ? string.Concat(replacement, subject.AsSpan(prefix.Length)) : subject;
+    }
+
+    public static string ReplaceEnd(object search, string replacement, string subject)
+    {
+        var suffix = StringValue(search);
+        return suffix.Length > 0 && subject.EndsWith(suffix, StringComparison.Ordinal)
+            ? string.Concat(subject.AsSpan(0, subject.Length - suffix.Length), replacement) : subject;
+    }
+
     public static string ReplaceFirst(object search, string replacement, string subject) =>
         ReplaceOccurrence(StringValue(search), replacement, subject, last: false);
 
