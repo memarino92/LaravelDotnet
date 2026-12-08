@@ -11,10 +11,18 @@ public sealed partial class JsonValidator
     private enum Rule
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
-        Integer, IntegerStrict, Numeric, NumericStrict
+        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck
     }
     private sealed record Segment(string Name, bool Wildcard);
-    private sealed record Field(Segment[] Path, Rule[] Rules);
+    private sealed record Check(Rule Kind, SizeLimit? Size = null);
+    private sealed record Field(Segment[] Path, Check[] Rules)
+    {
+        public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
+        public bool Nullable { get; } = Rules.Any(r => r.Kind == Rule.Nullable);
+        public bool Bail { get; } = Rules.Any(r => r.Kind == Rule.Bail);
+        public bool Numeric { get; } = Rules.Any(r => r.Kind is Rule.Integer or Rule.Numeric or Rule.IntegerStrict or Rule.NumericStrict);
+        public bool Array { get; } = Rules.Any(r => r.Kind == Rule.Array);
+    }
     private readonly Field[] fields;
 
     public JsonValidator(IReadOnlyDictionary<string, string> rules)
@@ -36,7 +44,16 @@ public sealed partial class JsonValidator
         return errors;
     }
 
-    private static Rule ParseRule(string token) => token.ToLowerInvariant() switch
+    private static Check ParseRule(string token)
+    {
+        var colon = token.IndexOf(':');
+        var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name is "min" or "max" or "between" or "size")
+            return new Check(Rule.SizeCheck, SizeLimit.Parse(name, colon < 0 ? "" : token[(colon + 1)..]));
+        return new Check(ParseSimpleRule(token));
+    }
+
+    private static Rule ParseSimpleRule(string token) => token.ToLowerInvariant() switch
     {
         "required" => Rule.Required, "present" => Rule.Present, "filled" => Rule.Filled,
         "string" => Rule.String, "bool" or "boolean" => Rule.Boolean,
@@ -51,7 +68,7 @@ public sealed partial class JsonValidator
     {
         if (depth == field.Path.Length)
         {
-            ValidateField(field.Rules, prefix!, value, errors);
+            ValidateField(field, prefix!, value, errors);
             return;
         }
 
@@ -84,16 +101,17 @@ public sealed partial class JsonValidator
         return default;
     }
 
-    private static void ValidateField(Rule[] rules, string key, JsonElement value, MessageBag errors)
+    private static void ValidateField(Field field, string key, JsonElement value, MessageBag errors)
     {
         var kind = value.ValueKind;
         var missing = kind == JsonValueKind.Undefined;
-        if (missing && rules.Contains(Rule.Sometimes))
+        if (missing && field.Sometimes)
             return;
         var blank = kind == JsonValueKind.String && value.GetString()!.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
-        var nullable = kind == JsonValueKind.Null && rules.Contains(Rule.Nullable);
-        foreach (var rule in rules)
+        var nullable = kind == JsonValueKind.Null && field.Nullable;
+        foreach (var check in field.Rules)
         {
+            var rule = check.Kind;
             var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
@@ -107,12 +125,13 @@ public sealed partial class JsonValidator
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
                 Rule.Numeric or Rule.NumericStrict when !IsNumeric(value, rule == Rule.NumericStrict) => "must be a number.",
+                Rule.SizeCheck => check.Size!.ErrorFor(field, value),
                 _ => null
             };
             if (error is null)
                 continue;
             errors.Add(key, $"The {key.Replace('_', ' ')} field {error}");
-            if (implicitRule || rules.Contains(Rule.Bail))
+            if (implicitRule || field.Bail)
                 break;
         }
     }
