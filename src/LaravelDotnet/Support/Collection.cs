@@ -51,6 +51,26 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection CountBy() => CountBy((value, _) => value);
+
+    public Collection CountBy(string path)
+    {
+        var segments = path.Split('.');
+        return CountBy((row, _) => Arr.ReadRowPath(row, segments, 0));
+    }
+
+    public Collection CountBy(Func<object?, string, object?> selector)
+    {
+        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var (key, value) in this)
+        {
+            var selected = selector(value, key);
+            var group = selected is Enum member ? EnumNames.Key(member) : Arr.RowKey(selected);
+            counts[group] = counts.GetValueOrDefault(group) + 1;
+        }
+        return new Collection(counts);
+    }
+
     public T Reduce<T>(Func<T, object?, string, T> reducer, T initial)
     {
         var result = initial;

@@ -2,6 +2,8 @@
 
 ## Collections
 
+`CountBy()` counts occurrences of each scalar value. Pass a dotted field path or a selector receiving the row and its key to count by a category. The resulting keys follow the order in which each category first appears.
+
 `Reduce((sum, value, key) => sum + (int)value!, 0)` folds entries in insertion order. Omitting the seed starts with null. `ReduceInto` passes a typed accumulator by reference. `ReduceSpread` passes an array of accumulators and uses the array returned by each callback for the next entry.
 
 `TakeWhile` and `SkipWhile` test consecutive entries from the start. `TakeUntil` stops before the first match, while `SkipUntil` includes that match in its result. Predicates receive the value and original key. The corresponding `Value` methods, such as `SkipUntilValue(3)`, use strict Laravel value comparison.
