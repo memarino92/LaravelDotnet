@@ -82,6 +82,18 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public TResult Pipe<TResult>(Func<Collection, TResult> callback) => callback(this);
+
+    public TResult PipeInto<TResult>() where TResult : class =>
+        (TResult)Activator.CreateInstance(typeof(TResult), this)!;
+
+    public object? PipeThrough(params Func<object?, object?>[] stages)
+    {
+        object? result = this;
+        foreach (var stage in stages) result = stage(result);
+        return result;
+    }
+
     public Collection Each(Func<object?, string, bool> callback)
     {
         foreach (var (key, value) in this)
