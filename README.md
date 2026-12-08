@@ -1,0 +1,45 @@
+# LaravelDotnet
+
+A community port of Laravel to .NET 10. Laravel PHP supplies the reference behavior. ASP.NET Core supplies hosting, endpoint dispatch, and handler injection. Laravel Rust takes a similar approach with Axum and Tokio. [Laravel Rust announcement](https://laravel.com/blog/introducing-laravel-for-rust)
+
+## First feature
+
+Register a Laravel-style GET route in an ASP.NET Core application that references `src/LaravelDotnet`.
+
+```csharp
+using LaravelDotnet.Routing;
+
+var app = WebApplication.CreateBuilder(args).Build();
+app.MapLaravelGet("/posts/{post:slug}", (string post) => $"Post slug = {post}");
+app.Run();
+```
+
+A GET for `/posts/first-post` returns `Post slug = first-post`. The handler receives the path value. The endpoint's `RouteUri.BindingFields` metadata records `post → slug` for a future model resolver. Optional parameters use `{post:slug?}` with a nullable handler parameter. GET endpoints also accept HEAD.
+
+## Verify the port
+
+From the repository root, use the SDK version in [global.json](global.json).
+
+```sh
+dotnet restore --locked-mode
+dotnet test --no-restore -c Release
+```
+
+The suite runs every row of the pinned Laravel route URI provider, plus a loopback Kestrel test that makes real HTTP requests. After restore, both run locally with the checked-in fixtures.
+
+## Refresh reference cases
+
+With PHP 8.2+ CLI, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` if PHP is outside your PATH.
+
+```powershell
+./tools/route-fixtures.ps1 -Check   # Compare against the checked-in JSON
+./tools/route-fixtures.ps1          # Regenerate it
+```
+
+The [upstream pin](tools/upstream.json) identifies the Laravel release, commit, and source hashes. The exporter loads the original PHP data provider, checks each expected result against Laravel's own parser, and writes the rows in provider order. To advance the pin, review the upstream changes, update the commit and hashes, regenerate the fixtures, and inspect the diff. The [CI workflow](.github/workflows/verify.yml) checks fixture equality and runs the .NET suite on pushes and pull requests. The [Laravel license](LICENSE.laravel.md) accompanies the ported behavior and test data.
+
+## Porting the next behavior
+
+Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
+
+The next routing slice is named URL generation. Register a named route, generate its URL with required and optional parameters, and check escaping and missing-parameter behavior against Laravel. That will exercise the same template in both directions. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)

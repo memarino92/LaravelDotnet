@@ -1,0 +1,58 @@
+[
+    {
+        "input": "/foo",
+        "template": "/foo",
+        "fields": {}
+    },
+    {
+        "input": "/foo/{bar}",
+        "template": "/foo/{bar}",
+        "fields": {}
+    },
+    {
+        "input": "/foo/{bar}/baz/{qux}",
+        "template": "/foo/{bar}/baz/{qux}",
+        "fields": {}
+    },
+    {
+        "input": "/foo/{bar}/baz/{qux?}",
+        "template": "/foo/{bar}/baz/{qux?}",
+        "fields": {}
+    },
+    {
+        "input": "/foo/{bar:slug}",
+        "template": "/foo/{bar}",
+        "fields": {
+            "bar": "slug"
+        }
+    },
+    {
+        "input": "/foo/{bar}/baz/{qux:slug}",
+        "template": "/foo/{bar}/baz/{qux}",
+        "fields": {
+            "qux": "slug"
+        }
+    },
+    {
+        "input": "/foo/{bar}/baz/{qux:slug}",
+        "template": "/foo/{bar}/baz/{qux}",
+        "fields": {
+            "qux": "slug"
+        }
+    },
+    {
+        "input": "/foo/{bar}/baz/{qux:slug?}",
+        "template": "/foo/{bar}/baz/{qux?}",
+        "fields": {
+            "qux": "slug"
+        }
+    },
+    {
+        "input": "/foo/{bar}/baz/{qux:slug?}/{test:id?}",
+        "template": "/foo/{bar}/baz/{qux?}/{test?}",
+        "fields": {
+            "qux": "slug",
+            "test": "id"
+        }
+    }
+]

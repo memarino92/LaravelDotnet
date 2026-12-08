@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/LaravelDotnet/LaravelDotnet.csproj" />
+  <Project Path="tests/LaravelDotnet.Tests/LaravelDotnet.Tests.csproj" />
+</Solution>
