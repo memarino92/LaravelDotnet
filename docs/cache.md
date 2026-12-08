@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+`cache.String("title")`, `cache.Boolean("enabled")`, and `cache.Array("settings")` read typed values. Each accepts a fallback for a cache miss. A missing value without a fallback or a value of the wrong type throws `ArgumentException`. Array reads return a copied map with string keys.
+
 `await cache.WithoutOverlappingAsync("report", GenerateReportAsync)` runs a callback while holding a named store lock, returns its result, and releases the lock when the callback finishes. The default wait is ten seconds. Set `waitFor` to zero for a single acquisition attempt or set `lockFor` to expire the lease after a chosen duration.
 
 `LaravelDotnet.Cache.ArrayCacheStore` stores values by reference within one process. Share an instance across requests to share its entries. Pass a `TimeSpan` to `Put` or `Touch`, or use `Forever` for a value without a deadline. Keys are literal strings, including dots. `Many` includes a null for every missing key. `Increment` and `Decrement` update counters atomically and retain a live entry's expiration. Pass a `TimeProvider` to control time in tests. [Laravel array cache tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheArrayStoreTest.php)
