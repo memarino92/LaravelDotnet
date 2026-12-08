@@ -796,6 +796,24 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void DeletesFilteredRowsOrAnIdAndRespectsOrderedLimits()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id integer primary key, email); insert into users values (1,'one'),(2,'foo'),(3,'three'),(4,'four')";
+        setup.ExecuteNonQuery();
+        Assert.Equal(1, new SqliteQueryBuilder("users").Where("email", "foo").Delete(db));
+        Assert.Equal(1, new SqliteQueryBuilder("users").Delete(db, 1));
+        Assert.Equal(0, new SqliteQueryBuilder("users").Delete(db, 1));
+        using var tx = db.BeginTransaction();
+        Assert.Equal(1, new SqliteQueryBuilder("users").OrderByDesc("id").Limit(1).Delete(db, transaction: tx));
+        Assert.Equal(3L, new SqliteQueryBuilder("users").SoleValue(db, "id", tx));
+        tx.Rollback();
+        Assert.Equal(2L, new SqliteQueryBuilder("users").Count(db));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

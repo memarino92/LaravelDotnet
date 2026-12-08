@@ -72,6 +72,8 @@ Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite 
 
 `query.Where("id", 1).Update(connection, values)` writes the supplied column values and returns SQLite’s affected-row count. With no filter it updates the whole table. A limit selects target row IDs using the query’s ordering and offset. Values are bound independently of filter parameters, and the optional transaction applies to the write.
 
+`query.Where("email", email).Delete(connection)` deletes matching rows and returns the affected count. Pass an ID as the second argument to add an `id` equality filter. Without an ID or filters, the delete applies to every row. Ordered limits, offsets with a limit, and the optional transaction work as for `Update`.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

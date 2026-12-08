@@ -549,12 +549,21 @@ public sealed class SqliteQueryBuilder(string table)
     public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null) =>
         CreateCommand(connection, transaction, ToSql());
 
+    private string CompileWriteFilter() => limit.HasValue
+        ? $" where rowid in ({CompileSelect("rowid", includeOrdering: true)})"
+        : CompileFilter();
+
+    public int Delete(DbConnection connection, object? id = null, DbTransaction? transaction = null)
+    {
+        if (id is not null) Where("id", id);
+        using var command = CreateCommand(connection, transaction, $"delete from {from}{CompileWriteFilter()}");
+        return command.ExecuteNonQuery();
+    }
+
     public int Update(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null)
     {
         if (values.Count == 0) throw new ArgumentException("An update requires at least one column.", nameof(values));
-        var filter = limit.HasValue
-            ? $" where rowid in ({CompileSelect("rowid", includeOrdering: true)})"
-            : CompileFilter();
+        var filter = CompileWriteFilter();
         using var command = CreateCommand(connection, transaction, "");
         var assignments = new List<string>(values.Count);
         foreach (var (column, value) in values)
