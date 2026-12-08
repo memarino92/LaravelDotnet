@@ -6,6 +6,21 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void SetWritesNestedAttributesAndExpandsWildcardSegments()
+    {
+        var fluent = new Fluent();
+        Assert.Same(fluent, fluent.Set("name", "Taylor").Set("developer", true).Set("posts", 25));
+        fluent.Set("computer.color", "silver");
+        Assert.Equal("Taylor", fluent["name"]);
+        Assert.Equal(true, fluent["developer"]);
+        Assert.Equal(25, fluent["posts"]);
+        Assert.Equal("silver", fluent.Get("computer.color"));
+        fluent.Set("users.0.name", "Taylor").Set("users.1.name", "Abigail").Set("users.*.active", true);
+        Assert.Equal(new object?[] { true, true }, Assert.IsType<object?[]>(fluent.Get("users.*.active")));
+        Assert.Equal("Abigail", fluent.Get("users.1.name"));
+    }
+
+    [Fact]
     public void ConditionalCallbacksReceiveTheNestedValueAndReturnTheSelectedResult()
     {
         var data = new Fluent(new Dictionary<string, object?> { ["user"] = new Dictionary<string, object?>

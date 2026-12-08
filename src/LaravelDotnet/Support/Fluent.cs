@@ -50,6 +50,12 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Fluent Scope(string? path, object? fallback = null) => new(Arr.Wrap(Get(path, fallback)));
 
+    public Fluent Set(string path, object? value)
+    {
+        Arr.SetPath(attributes, path, Arr.Copy(value), expandWildcards: true);
+        return this;
+    }
+
     public bool Has(params string[] keys) => keys.Length == 0 || Arr.Has(attributes, keys);
     public bool Exists(params string[] keys) => Has(keys);
     public bool Missing(params string[] keys) => !Has(keys);
