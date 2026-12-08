@@ -358,6 +358,26 @@ public class JsonValidatorTests
     public void ArrayKeysRequiresAParameter() =>
         Assert.Throws<ArgumentException>(() => Validate("{}", "array_keys"));
 
+    [Theory]
+    [InlineData("""{"foo":{"first_key":"bar","second_key":"baz"}}""", "foo", "first_key,third_key", true)]
+    [InlineData("""{"foo":{"first_key":"bar","second_key":"baz"}}""", "foo", "first_key,second_key", true)]
+    [InlineData("""{"foo":{"first_key":"bar","second_key":"baz"}}""", "foo", "third_key,fourth_key", false)]
+    [InlineData("""{"foo":"not-an-array"}""", "foo", "first_key", false)]
+    [InlineData("""{"foo":{"first_key":"bar"}}""", "foo", "", false)]
+    [InlineData("""{"foo":{"first_key":{"nested":"value"},"second_key":"baz"}}""", "foo", "first_key,third_key", true)]
+    [InlineData("""{"foo":{"first":{"nested_key":"value"}}}""", "foo.first", "nested_key", true)]
+    [InlineData("""{"foo":{"first":{"nested_key":"value"}}}""", "foo", "nested_key", false)]
+    [InlineData("""{"foo":[null]}""", "foo", "1,0", true)]
+    [InlineData("""{"foo":{"wrong_key":"bar"}}""", "foo", "first_key,second_key", false)]
+    public void AcceptsAnyListedArrayKey(string json, string field, string keys, bool passes)
+    {
+        var errors = Validate(json, "in_array_keys:" + keys, field);
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes)
+            Assert.Equal($"The {field} field must contain at least one of the following keys: {keys.Replace(",", ", ")}.",
+                errors.First(field));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
