@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+Register `services.AddLaravelCache()` to share an in-memory `ArrayCacheStore` and `CacheRepository` across requests. Inject `MemoizedCacheStore` into a scoped service or endpoint to reuse reads for the current request. Each new service scope starts with an empty memoization dictionary.
+
 `memo.Lock(name)` and `memo.RestoreLock(name, owner)` use the same leases as the underlying store. A lock acquired through one view can be released through another with its owner token. `memo.FlushLocks()` releases the store's leases independently of memoized reads.
 
 Writes through a memoized store invalidate the affected local entries before updating the repository. This applies to `Put`, `PutMany`, `Touch`, `Increment`, `Decrement`, and `Forget`. Calling `Clear()` clears both the instance's memoized values and the underlying cache.

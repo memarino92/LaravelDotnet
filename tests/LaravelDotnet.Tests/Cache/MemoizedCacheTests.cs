@@ -1,10 +1,31 @@
 using LaravelDotnet.Cache;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace LaravelDotnet.Tests.Cache;
 
 public class MemoizedCacheTests
 {
+    [Fact]
+    public void DependencyInjectionSharesTheRepositoryAndResetsMemoizedValuesPerScope()
+    {
+        var store = new ArrayCacheStore();
+        using var provider = new ServiceCollection().AddSingleton(store).AddLaravelCache().AddLaravelCache()
+            .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
+        var live = provider.GetRequiredService<CacheRepository>();
+        Assert.Same(store, live.Store);
+        live.Put("name", "Tim");
+        using var first = provider.CreateScope();
+        var memo = first.ServiceProvider.GetRequiredService<MemoizedCacheStore>();
+        Assert.Same(memo, first.ServiceProvider.GetRequiredService<MemoizedCacheStore>());
+        Assert.Equal("Tim", memo.Get("name"));
+        live.Put("name", "Taylor");
+        using var next = provider.CreateScope();
+        Assert.Same(live, next.ServiceProvider.GetRequiredService<CacheRepository>());
+        Assert.Equal("Taylor", next.ServiceProvider.GetRequiredService<MemoizedCacheStore>().Get("name"));
+        Assert.Equal("Tim", memo.Get("name"));
+    }
+
     [Fact]
     public void MemoizedStoresShareAndRestoreUnderlyingLeases()
     {
