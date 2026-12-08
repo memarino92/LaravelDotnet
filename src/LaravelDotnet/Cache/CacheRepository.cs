@@ -7,6 +7,8 @@ public sealed partial class CacheRepository(ArrayCacheStore store)
 
     public MemoizedCacheStore CreateMemoizedStore() => new(this);
 
+    public TaggedCache Tags(params string[] names) => new(this, names);
+
     private readonly Lock settingsLock = new();
     private TimeSpan? defaultCacheTime = TimeSpan.FromHours(1);
 
