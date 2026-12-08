@@ -47,6 +47,33 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Filter() => Filter(Arr.Truthy);
 
+    public (Collection Matching, Collection Remaining) Partition(Func<object?, string, bool> predicate)
+    {
+        var matching = new Collection();
+        var remaining = new Collection();
+        foreach (var (key, value) in items)
+        {
+            var target = predicate(Arr.Copy(value), key) ? matching : remaining;
+            target.items.Add(key, Arr.Copy(value));
+        }
+        return (matching, remaining);
+    }
+
+    public (Collection Matching, Collection Remaining) Partition(Func<object?, bool> predicate) =>
+        Partition((value, _) => predicate(value));
+
+    public (Collection Matching, Collection Remaining) Partition(string path)
+    {
+        var segments = path.Split('.');
+        return Partition(row => Arr.Truthy(Arr.ReadRowPath(row, segments, 0)));
+    }
+
+    public (Collection Matching, Collection Remaining) Partition(string path, object? expected)
+    {
+        var segments = path.Split('.');
+        return Partition(row => Arr.ValuesEqual(Arr.ReadRowPath(row, segments, 0), expected, strict: false));
+    }
+
     public Collection Values() => new(items.Values);
 
     public Collection Keys() => new(items.Keys);
