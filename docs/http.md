@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input.File("avatar")` returns the uploaded `IFormFile` for a single field. Use `input.File("photos.0")` for a member of a bracketed file group, `input.HasFile("photos")` to check the group, and `input.AllFiles()` for the complete file map. File streams belong to the active ASP.NET Core request.
+
 `input["id"]` reads an input field, then falls back to a route parameter captured with the snapshot. An explicitly null input value takes precedence. `ContainsKey` checks existence, including null values. Indexer assignment and `Remove(key)` update a literal top-level key on the active input source.
 
 `input.Merge(values)` updates the input snapshot using dotted field names. An asterisk in a merge key is literal. `MergeIfMissing` adds keys absent from the original combined input, and `Replace` replaces the active source using the supplied top-level keys. These methods return the same `RequestInput`. GET and HEAD use the query source, while JSON and other request bodies use the body source.

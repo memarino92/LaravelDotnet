@@ -14,15 +14,16 @@ public sealed partial class RequestInput
     private Dictionary<string, object?> combined => state.Combined;
     private readonly bool useQuery;
     private readonly object updateLock = new();
-    private readonly string[] fileKeys;
+    private readonly Dictionary<string, object?> files;
     private readonly Dictionary<string, object?> routeParameters;
 
-    internal RequestInput(Dictionary<string, object?> query, Dictionary<string, object?> body, string[] fileKeys,
+    internal RequestInput(Dictionary<string, object?> query, Dictionary<string, object?> body, Dictionary<string, object?> files,
         bool useQuery, IDictionary<string, object?> routeParameters)
     {
         this.useQuery = useQuery;
         this.routeParameters = Arr.CopyMap(routeParameters);
-        this.fileKeys = fileKeys;
+        NormalizeNestedLists(files);
+        this.files = files;
         NormalizeNestedLists(query);
         NormalizeNestedLists(body);
         state = CreateState(query, body);
@@ -38,7 +39,17 @@ public sealed partial class RequestInput
     public object? Query(string key, object? fallback = null) => state.Query.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
     public object? Body(string key, object? fallback = null) => state.Body.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
     public Dictionary<string, object?> AllInput() => Arr.CopyMap(combined);
-    public string[] Keys() => [.. combined.Keys, .. fileKeys];
+    public string[] Keys() => [.. combined.Keys, .. files.Keys];
+
+    public Dictionary<string, object?> AllFiles() => Arr.CopyMap(files);
+    public object? File(string key, object? fallback = null) => Read(files, key.Split('.'), fallback);
+    public bool HasFile(string key) => File(key) switch
+    {
+        IFormFile => true,
+        object?[] list => list.Any(item => item is IFormFile),
+        Dictionary<string, object?> map => map.Values.Any(item => item is IFormFile),
+        _ => false
+    };
 
     private static void NormalizeNestedLists(Dictionary<string, object?> map)
     {
@@ -93,7 +104,7 @@ public static class RequestInputExtensions
     {
         var query = RequestUrlExtensions.ParseQuery(request, preserveDots: false);
         Dictionary<string, object?> body = new(StringComparer.Ordinal);
-        string[] fileKeys = [];
+        Dictionary<string, object?> files = new(StringComparer.Ordinal);
         var useFormFields = !HttpMethods.IsGet(request.Method) && !HttpMethods.IsHead(request.Method);
         if (request.IsJson())
         {
@@ -120,10 +131,10 @@ public static class RequestInputExtensions
                 body = RequestUrlExtensions.ParseFields(form.SelectMany(field =>
                     field.Value.Select(value => KeyValuePair.Create(field.Key, value ?? ""))), preserveDots: false);
             if (form.Files.Count > 0)
-                fileKeys = RequestUrlExtensions.ParseFields(form.Files.Select(file => KeyValuePair.Create(file.Name, "")),
-                    preserveDots: false).Keys.ToArray();
+                files = RequestUrlExtensions.ParseFields(form.Files.Select(file => KeyValuePair.Create(file.Name, file)),
+                    preserveDots: false);
         }
-        return new(query, body, fileKeys, useQuery: !useFormFields && !request.IsJson(), request.RouteValues);
+        return new(query, body, files, useQuery: !useFormFields && !request.IsJson(), request.RouteValues);
     }
 
     private static object? ConvertJson(JsonElement value)

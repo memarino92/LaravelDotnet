@@ -84,7 +84,7 @@ public static class RequestUrlExtensions
         }), preserveDots);
     }
 
-    internal static Dictionary<string, object?> ParseFields(IEnumerable<KeyValuePair<string, string>> fields, bool preserveDots)
+    internal static Dictionary<string, object?> ParseFields<T>(IEnumerable<KeyValuePair<string, T>> fields, bool preserveDots)
     {
         var root = new QueryMap();
         foreach (var (field, value) in fields)
