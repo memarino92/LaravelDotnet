@@ -8,6 +8,20 @@ namespace LaravelDotnet.Tests.Http;
 
 public class TypedRequestInputTests
 {
+    [Fact]
+    public async Task ReadsUuidValuesFromInput()
+    {
+        const string uuid = "a0a2a2d2-0b87-4a18-83f2-2529882be2de";
+        var request = new DefaultHttpContext().Request;
+        request.QueryString = new($"?empty=&uuid={uuid}&upper={uuid.ToUpperInvariant()}&invalid=invalid");
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Null(input.Uuid("empty"));
+        Assert.Null(input.Uuid("missing"));
+        Assert.Equal(Guid.Parse(uuid), input.Uuid("uuid"));
+        Assert.Equal(input.Uuid("uuid"), input.Uuid("upper"));
+        Assert.Throws<FormatException>(() => input.Uuid("invalid"));
+    }
+
     public static IEnumerable<object?[]> Cases()
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "typed-request-input.json");

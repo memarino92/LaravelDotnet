@@ -68,13 +68,7 @@ public static class Str
     public static bool IsUuid(object? value, object? version)
     {
         if (version is null) return IsUuid(value);
-        if (value is not string text) return false;
-        if (text.StartsWith("urn:", StringComparison.OrdinalIgnoreCase)) text = text[4..];
-        if (text.StartsWith("uuid:", StringComparison.OrdinalIgnoreCase)) text = text[5..];
-        if (text.StartsWith('{') && text.EndsWith('}')) text = text[1..^1];
-
-        if (IsUuid(text)) text = text.Replace("-", "");
-        else if (text.Length != 32 || !text.All(char.IsAsciiHexDigit)) return false;
+        if (UuidDigits(value) is not { } text) return false;
 
         return version switch
         {
@@ -83,6 +77,16 @@ public static class Str
             int v when v is >= 1 and <= 8 => text[12] == '0' + v && text[16] is '8' or '9' or 'a' or 'A' or 'b' or 'B',
             _ => false
         };
+    }
+
+    internal static string? UuidDigits(object? value)
+    {
+        if (value is not string text) return null;
+        if (text.StartsWith("urn:", StringComparison.OrdinalIgnoreCase)) text = text[4..];
+        if (text.StartsWith("uuid:", StringComparison.OrdinalIgnoreCase)) text = text[5..];
+        if (text.StartsWith('{') && text.EndsWith('}')) text = text[1..^1];
+        if (IsUuid(text)) return text.Replace("-", "");
+        return text.Length == 32 && text.All(char.IsAsciiHexDigit) ? text : null;
     }
 
     public static bool IsUlid(object? value) =>
