@@ -4,6 +4,18 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static (string[] Keys, object?[] Values) Divide(object items)
+    {
+        var keys = new List<string>();
+        var values = new List<object?>();
+        foreach (var (key, value) in Entries(items))
+        {
+            keys.Add(key);
+            values.Add(Copy(value));
+        }
+        return (keys.ToArray(), values.ToArray());
+    }
+
     public static (Dictionary<string, object?> Passed, Dictionary<string, object?> Failed) Partition(
         object items, Func<object?, string, bool> predicate)
     {
