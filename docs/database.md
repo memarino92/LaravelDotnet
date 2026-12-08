@@ -46,6 +46,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `query.ExistsOr(connection, fallback)` returns `true` when the query matches a row. On an empty result it calls the fallback and returns its value. `DoesntExistOr` reverses the condition and calls the fallback only when a row exists. Both methods return `object?` to accommodate either result.
 
+`query.Count(connection)` counts rows matching the query. Pass a column to count its non-null values, or use `query.Distinct().Count(connection, "name")` to count unique non-null names. Counting preserves the builder’s selected columns and ordering for subsequent queries.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

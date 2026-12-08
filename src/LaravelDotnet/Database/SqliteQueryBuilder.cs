@@ -44,10 +44,15 @@ public sealed class SqliteQueryBuilder(string table)
     public string ToSql()
     {
         var projection = columns is null ? "*" : string.Join(", ", columns.Select(Wrap));
-        var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders.Select(order => order.Sql));
+        return CompileSelect((distinct ? "distinct " : "") + projection, includeOrdering: true);
+    }
+
+    private string CompileSelect(string projection, bool includeOrdering)
+    {
+        var ordering = includeOrdering && orders.Count > 0 ? " order by " + string.Join(", ", orders.Select(order => order.Sql)) : "";
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
         var filter = predicates.Count == 0 ? "" : " where " + string.Join(" ", predicates);
-        var sql = $"select {(distinct ? "distinct " : "")}{projection} from {from}{filter}{grouping}{ordering}";
+        var sql = $"select {projection} from {from}{filter}{grouping}{ordering}";
         if (limit.HasValue || offset.HasValue)
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
         if (offset.HasValue)
@@ -437,6 +442,15 @@ public sealed class SqliteQueryBuilder(string table)
         return (column, $"{Wrap(column)} {normalized}");
     }
 
+    public long Count(DbConnection connection, string column = "*", DbTransaction? transaction = null)
+    {
+        var argument = Wrap(column);
+        if (distinct && column != "*") argument = "distinct " + argument;
+        var sql = CompileSelect($"count({argument}) as \"aggregate\"", includeOrdering: groups.Count > 0);
+        using var command = CreateCommand(connection, transaction, sql);
+        return Convert.ToInt64(command.ExecuteScalar());
+    }
+
     public bool Exists(DbConnection connection, DbTransaction? transaction = null)
     {
         using var command = CreateCommand(connection, transaction);
@@ -459,10 +473,13 @@ public sealed class SqliteQueryBuilder(string table)
         return DoesntExist(connection, transaction) ? true : fallback();
     }
 
-    public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null)
+    public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null) =>
+        CreateCommand(connection, transaction, ToSql());
+
+    private DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction, string sql)
     {
         var command = connection.CreateCommand();
-        command.CommandText = ToSql();
+        command.CommandText = sql;
         command.Transaction = transaction;
         foreach (var (name, value) in bindings)
         {
