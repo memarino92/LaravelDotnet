@@ -529,6 +529,26 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Diff(object? source) => FilterSetValues(source, include: false);
 
+    public Collection IntersectAssoc(object? source) => FilterPairs(source, null, include: true);
+
+    public Collection DiffAssoc(object? source) => FilterPairs(source, null, include: false);
+
+    public Collection IntersectAssocUsing(object? source, Comparison<string> compareKeys) =>
+        FilterPairs(source, compareKeys, include: true);
+
+    public Collection DiffAssocUsing(object? source, Comparison<string> compareKeys) =>
+        FilterPairs(source, compareKeys, include: false);
+
+    private Collection FilterPairs(object? source, Comparison<string>? compareKeys, bool include)
+    {
+        var other = (source as Collection ?? new Collection(source)).items;
+        static bool SameValue(object? left, object? right) =>
+            DataString.Read(left, strict: false) == DataString.Read(right, strict: false);
+        if (compareKeys is null)
+            return Filter((value, key) => (other.TryGetValue(key, out var candidate) && SameValue(value, candidate)) == include);
+        return Filter((value, key) => other.Any(pair => compareKeys(key, pair.Key) == 0 && SameValue(value, pair.Value)) == include);
+    }
+
     private Collection FilterSetValues(object? source, bool include)
     {
         var other = source as Collection ?? new Collection(source);
