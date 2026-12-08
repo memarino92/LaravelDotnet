@@ -30,7 +30,7 @@ public static partial class Arr
         return result;
     }
 
-    private static string RowKey(object? value) => value switch
+    internal static string RowKey(object? value) => value switch
     {
         null => "",
         bool flag => flag ? "1" : "0",
