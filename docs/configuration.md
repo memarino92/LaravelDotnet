@@ -18,6 +18,8 @@
 
 `Arr.MapSpread(rows, args => ...)` maps indexed rows of any width. The callback receives the row values in order followed by the outer key. For example, the first row `[1, "a"]` in a list supplies `[1, "a", "0"]`.
 
+`Arr.HasAll(items, "name", "user.city")` checks that every supplied path exists. Present null and empty values count. Calling it without any keys returns false.
+
 `Arr.Map(items, (value, key) => ...)` transforms values and preserves their keys. Use `Arr.MapWithKeys` when each callback supplies its own key-value pairs. Later values replace earlier values with the same key. Both helpers also accept a value-only callback.
 
 `Arr.CrossJoin([sizes, colors])` returns one row per combination, with colors varying fastest. An empty dimension produces no rows. Zero dimensions produce one empty row.

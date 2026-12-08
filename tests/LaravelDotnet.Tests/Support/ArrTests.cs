@@ -6,6 +6,28 @@ namespace LaravelDotnet.Tests.Support;
 // SupportArrTest::testExists, testGet, testHas, testHasAny.
 public class ArrTests
 {
+    [Theory]
+    [InlineData(true, "name")]
+    [InlineData(true, "age")]
+    [InlineData(true, "city")]
+    [InlineData(false, "age", "car")]
+    [InlineData(false, "city", "some")]
+    [InlineData(true, "name", "age", "city")]
+    [InlineData(false, "name", "age", "city", "country")]
+    [InlineData(true, "user.name")]
+    [InlineData(false, "user.age")]
+    [InlineData(false, "foo", "bar", "baz", "bar")]
+    [InlineData(false)]
+    public void HasAllRequiresEveryRequestedPath(bool expected, params string[] keys)
+    {
+        var fields = new Dictionary<string, object?>
+        {
+            ["name"] = "Taylor", ["age"] = "", ["city"] = null,
+            ["user"] = new Dictionary<string, object?> { ["name"] = "Taylor" }
+        };
+        Assert.Equal(expected, Arr.HasAll(fields, keys));
+    }
+
     [Fact]
     public void LiteralRootKeysWinAndPresentNullSkipsTheFallback()
     {
