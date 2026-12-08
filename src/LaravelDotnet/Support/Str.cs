@@ -4,6 +4,12 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Wrap(string value, string before, string? after = null) =>
+        before + value + (after ?? before);
+
+    public static string Unwrap(string value, string before, string? after = null) =>
+        ChopEnd(ChopStart(value, before), after ?? before);
+
     public static string Between(string subject, object from, object to) => BetweenCore(subject, from, to, last: true);
     public static string BetweenFirst(string subject, object from, object to) => BetweenCore(subject, from, to, last: false);
 
