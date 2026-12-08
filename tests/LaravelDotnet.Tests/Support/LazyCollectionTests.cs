@@ -5,6 +5,34 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Fact]
+    public void NeighborsUseTheFirstMatchAndRespectStrictComparison()
+    {
+        var rows = LazyCollection.Make(new object?[] { 1, "2", 3, 4 });
+        Assert.Equal("2", rows.After(1));
+        Assert.Equal(3, rows.After("2", strict: true));
+        Assert.Equal(1, rows.Before(2));
+        Assert.Null(rows.Before(2, strict: true));
+        Assert.Null(rows.Before(1));
+        Assert.Null(rows.After(4));
+        Assert.Null(rows.After(9));
+        Assert.Equal("3", LazyCollection.Make(new object?[] { 1, 2, "3", 4 }).Before(4, strict: true));
+    }
+
+    [Fact]
+    public void NeighborPredicatesStopAsSoonAsTheNeighborIsKnown()
+    {
+        var users = new[] { new { name = "Taylor", age = 35 }, new { name = "Jeffrey", age = 45 },
+            new { name = "Mohamed", age = 35 }, new { name = "Adam", age = 40 } };
+        var visited = new List<string>();
+        var rows = LazyCollection.Make(users).TapEach((_, key) => visited.Add(key));
+        Assert.Equal(users[0], rows.BeforeBy(value => Equals(value, users[1])));
+        Assert.Equal(new[] { "0", "1" }, visited);
+        visited.Clear();
+        Assert.Equal(users[2], rows.AfterBy((value, key) => key == "1" && Equals(value, users[1])));
+        Assert.Equal(new[] { "0", "1", "2" }, visited);
+    }
+
     [Theory]
     [InlineData(0, false, false)]
     [InlineData(1, true, false)]

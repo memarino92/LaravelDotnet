@@ -31,6 +31,20 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public object? Before(object? expected, bool strict = false) =>
+        BeforeBy(value => Arr.ValuesEqual(value, expected, strict));
+
+    public object? After(object? expected, bool strict = false) =>
+        AfterBy(value => Arr.ValuesEqual(value, expected, strict));
+
+    public object? BeforeBy(Func<object?, bool> predicate) => BeforeBy((value, _) => predicate(value));
+
+    public object? AfterBy(Func<object?, bool> predicate) => AfterBy((value, _) => predicate(value));
+
+    public object? BeforeBy(Func<object?, string, bool> predicate) => Collection.FindPrevious(this, predicate);
+
+    public object? AfterBy(Func<object?, string, bool> predicate) => Collection.FindNext(this, predicate);
+
     public bool HasSole() => Take(2).Count() == 1;
 
     public bool HasMany() => Take(2).Count() == 2;

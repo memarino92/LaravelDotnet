@@ -562,10 +562,12 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public object? BeforeBy(Func<object?, bool> predicate) => BeforeBy((value, _) => predicate(value));
 
-    public object? BeforeBy(Func<object?, string, bool> predicate)
+    public object? BeforeBy(Func<object?, string, bool> predicate) => FindPrevious(this, predicate);
+
+    internal static object? FindPrevious(IEnumerable<KeyValuePair<string, object?>> source, Func<object?, string, bool> predicate)
     {
         object? previous = null;
-        foreach (var (key, value) in this)
+        foreach (var (key, value) in source)
         {
             if (predicate(value, key)) return previous;
             previous = value;
@@ -575,9 +577,11 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public object? AfterBy(Func<object?, bool> predicate) => AfterBy((value, _) => predicate(value));
 
-    public object? AfterBy(Func<object?, string, bool> predicate)
+    public object? AfterBy(Func<object?, string, bool> predicate) => FindNext(this, predicate);
+
+    internal static object? FindNext(IEnumerable<KeyValuePair<string, object?>> source, Func<object?, string, bool> predicate)
     {
-        using var entries = GetEnumerator();
+        using var entries = source.GetEnumerator();
         while (entries.MoveNext())
         {
             var (key, value) = entries.Current;
