@@ -547,6 +547,24 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CountsRowsAndColumnsWithoutReplacingTheSelectedColumns()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, name); insert into users values (1,'foo'), (2,'foo'), (3,null), (4,'bar')";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users").Select("name").Where("id", "<", 4).OrderBy("id");
+        Assert.Equal(3L, users.Count(db));
+        Assert.Equal(2L, users.Count(db, "name"));
+        Assert.Equal(1L, users.Distinct().Count(db, "name"));
+        Assert.Equal(3L, users.Count(db));
+        using var select = users.CreateCommand(db);
+        Assert.Equal("select distinct \"name\" from \"users\" where \"id\" < @p0 order by \"id\" asc", select.CommandText);
+        Assert.Equal("foo", select.ExecuteScalar());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
