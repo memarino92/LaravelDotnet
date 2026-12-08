@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Fact]
+    public void MembershipFiltersComposeAndPreserveKeysUnderLooseAndStrictComparison()
+    {
+        var rows = LazyCollection.Make(new object[] { 1, 2, 3, "3", 4 }).Map(value => new { v = value });
+        var candidates = new[] { 1, 3 };
+        Assert.Equal(new[] { "0", "2", "3" }, rows.WhereIn("v", candidates).All().Keys);
+        Assert.Equal(new[] { "0", "2" }, rows.WhereIn("v", candidates, strict: true).All().Keys);
+        Assert.Equal(new[] { "1", "4" }, rows.WhereNotIn("v", candidates).All().Keys);
+        Assert.Equal(new[] { "1", "3", "4" }, rows.WhereNotIn("v", candidates, strict: true).All().Keys);
+        Assert.Empty(rows.WhereIn("v", new[] { 2 }).WhereIn("v", candidates));
+        Assert.Equal("0", Assert.Single(rows.WhereIn("v", new[] { 1 }).WhereIn("v", candidates)).Key);
+        Assert.Equal("4", Assert.Single(rows.WhereNotIn("v", new[] { 2 }).WhereNotIn("v", candidates)).Key);
+    }
+
+    [Fact]
+    public void MembershipSnapshotsCandidatesAndReadsRowsOnDemand()
+    {
+        var candidates = new Collection(new[] { 2 });
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 5).TapEach(visits.Add).WhereIn(null, candidates);
+        candidates.Put("0", 4);
+        Assert.Empty(visits);
+        Assert.Equal(2, rows.First());
+        Assert.Equal(new object?[] { 1, 2 }, visits);
+    }
+
     private enum Staff { Taylor, Joe, James }
 
     [Fact]

@@ -55,6 +55,12 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection WhereIn(string? path, object? values, bool strict = false) =>
+        Filter(Collection.MembershipPredicate(path, values, strict, include: true));
+
+    public LazyCollection WhereNotIn(string? path, object? values, bool strict = false) =>
+        Filter(Collection.MembershipPredicate(path, values, strict, include: false));
+
     public LazyCollection WhereField(string? path) => WhereField(path, "=", true);
 
     public LazyCollection WhereField(string? path, object? expected) => WhereField(path, "=", expected);

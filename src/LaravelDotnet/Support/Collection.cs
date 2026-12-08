@@ -381,7 +381,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     }
 
     public Collection WhereIn(string? path, object? values, bool strict = false) =>
-        FilterByMembership(path, values, strict, include: true);
+        Filter(MembershipPredicate(path, values, strict, include: true));
 
     public Collection WhereField(string? path) => WhereField(path, "=", true);
 
@@ -446,17 +446,17 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     }
 
     public Collection WhereNotIn(string? path, object? values, bool strict = false) =>
-        FilterByMembership(path, values, strict, include: false);
+        Filter(MembershipPredicate(path, values, strict, include: false));
 
-    private Collection FilterByMembership(string? path, object? values, bool strict, bool include)
+    internal static Func<object?, string, bool> MembershipPredicate(string? path, object? values, bool strict, bool include)
     {
-        var candidates = (values as Collection ?? new Collection(values)).items.Values;
+        var candidates = new Collection(values).items.Values;
         var select = FieldSelector(path);
-        return Filter((row, key) =>
+        return (row, key) =>
         {
             var selected = select(row, key);
             return candidates.Any(candidate => Arr.ValuesEqual(selected, candidate, strict)) == include;
-        });
+        };
     }
 
     public Collection WhereNull(string? path = null)
