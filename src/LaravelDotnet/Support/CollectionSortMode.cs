@@ -1,6 +1,6 @@
 namespace LaravelDotnet.Support;
 
-public enum CollectionSortMode { Regular, String, Natural }
+public enum CollectionSortMode { Regular, String, Natural, Numeric, StringIgnoreCase, NaturalIgnoreCase, LocaleString }
 
 internal static class CollectionOrdering
 {
@@ -9,12 +9,17 @@ internal static class CollectionOrdering
         CollectionSortMode.Regular => Comparer<object?>.Create(Arr.CompareValues),
         CollectionSortMode.String => Comparer<object?>.Create((a, b) => string.CompareOrdinal(Text(a), Text(b))),
         CollectionSortMode.Natural => Comparer<object?>.Create((a, b) => CompareNatural(Text(a), Text(b))),
+        CollectionSortMode.Numeric => Comparer<object?>.Create((a, b) =>
+            Nullable.Compare(DataNumber.Float(a, 0, strict: false), DataNumber.Float(b, 0, strict: false))),
+        CollectionSortMode.StringIgnoreCase => Comparer<object?>.Create((a, b) => StringComparer.OrdinalIgnoreCase.Compare(Text(a), Text(b))),
+        CollectionSortMode.NaturalIgnoreCase => Comparer<object?>.Create((a, b) => CompareNatural(Text(a), Text(b), ignoreCase: true)),
+        CollectionSortMode.LocaleString => Comparer<object?>.Create((a, b) => StringComparer.CurrentCulture.Compare(Text(a), Text(b))),
         _ => throw new ArgumentOutOfRangeException(nameof(mode))
     };
 
     private static string Text(object? value) => DataString.Read(value, strict: false) ?? "";
 
-    private static int CompareNatural(ReadOnlySpan<char> left, ReadOnlySpan<char> right)
+    private static int CompareNatural(ReadOnlySpan<char> left, ReadOnlySpan<char> right, bool ignoreCase = false)
     {
         while (left.Length > 1 && left[0] == '0' && char.IsAsciiDigit(left[1])) left = left[1..];
         while (right.Length > 1 && right[0] == '0' && char.IsAsciiDigit(right[1])) right = right[1..];
@@ -34,7 +39,9 @@ internal static class CollectionOrdering
                 right = right[b.Length..];
                 continue;
             }
-            if (left[0] != right[0]) return left[0].CompareTo(right[0]);
+            var aChar = ignoreCase ? char.ToUpperInvariant(left[0]) : left[0];
+            var bChar = ignoreCase ? char.ToUpperInvariant(right[0]) : right[0];
+            if (aChar != bChar) return aChar.CompareTo(bChar);
             left = left[1..];
             right = right[1..];
         }
