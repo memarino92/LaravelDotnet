@@ -40,6 +40,10 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Map(Func<object?, object?> transform) => Map((value, _) => transform(value));
 
+    public Collection FlatMap(Func<object?, string, object?> transform) => Map(transform).Collapse();
+
+    public Collection FlatMap(Func<object?, object?> transform) => FlatMap((value, _) => transform(value));
+
     public Collection Filter(Func<object?, string, bool> predicate) =>
         new(this.Where(pair => predicate(pair.Value, pair.Key)));
 

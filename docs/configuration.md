@@ -2,6 +2,8 @@
 
 ## Collections
 
+`FlatMap(row => ...)` maps each row and collapses the results by one level. Use the two-argument callback to read the source key. For example, mapping people to their hobby lists produces one collection of hobbies in source order.
+
 `Each((value, key) => ...)` visits entries in insertion order. A callback returning false stops iteration after that entry. `Tap(collection => ...)` calls the callback once with the collection itself. Both methods return the original collection for chaining.
 
 `MapSpread(args => ...)` and `EachSpread(args => ...)` pass the values of each indexed row or nested collection followed by the row's original key. `MapSpread` collects the callback results. `EachSpread` returns the source collection and stops early if the callback returns false.
