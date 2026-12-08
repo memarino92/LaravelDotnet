@@ -7,6 +7,21 @@ public static class Str
 {
     public static int Length(string value) => value.EnumerateRunes().Count();
 
+    public static int? Position(string value, string needle, int offset = 0)
+    {
+        if (offset != 0)
+        {
+            var count = Length(value);
+            if (offset < -count || offset > count) throw new ArgumentOutOfRangeException(nameof(offset));
+            if (offset < 0) offset += count;
+        }
+        var start = Utf16Offset(value.AsSpan(), offset);
+        var match = value.IndexOf(needle, start, StringComparison.Ordinal);
+        if (match < 0) return null;
+        foreach (var rune in value.AsSpan(start, match - start).EnumerateRunes()) offset++;
+        return offset;
+    }
+
     public static string Substr(string value, int start, int? length = null)
     {
         var count = Length(value);
