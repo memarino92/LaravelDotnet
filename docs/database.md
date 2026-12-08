@@ -34,6 +34,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereDate("created_at", new DateOnly(2025, 1, 2))` matches timestamps on that calendar day. Supply a comparison such as `">="` before the date to select a range, or call `OrWhereDate` to append an alternative. Values can be ISO date strings, `DateOnly`, `DateTime`, or `DateTimeOffset`. Typed values use their own calendar date.
 
+`WhereTime("created_at", new TimeOnly(22, 0))` matches 22:00:00 on any calendar day. Use `OrWhereTime` for an alternative or supply a comparison such as `">="` before the value. Typed times and timestamps bind their clock time to whole seconds. Strings bind verbatim, so use `HH:mm:ss` for exact equality.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
