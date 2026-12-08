@@ -5,6 +5,19 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string ReplaceFirst(object search, string replacement, string subject) =>
+        ReplaceOccurrence(StringValue(search), replacement, subject, last: false);
+
+    public static string ReplaceLast(object search, string replacement, string subject) =>
+        ReplaceOccurrence(StringValue(search), replacement, subject, last: true);
+
+    private static string ReplaceOccurrence(string search, string replacement, string subject, bool last)
+    {
+        if (search.Length == 0) return subject;
+        var index = last ? subject.LastIndexOf(search, StringComparison.Ordinal) : subject.IndexOf(search, StringComparison.Ordinal);
+        return index < 0 ? subject : string.Concat(subject.AsSpan(0, index), replacement, subject.AsSpan(index + search.Length));
+    }
+
     public static int Length(string value) => value.EnumerateRunes().Count();
 
     public static int? Position(string value, string needle, int offset = 0)
