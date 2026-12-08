@@ -92,6 +92,8 @@ Inside a join callback, `WhereIn("contacts.kind", kinds)` restricts matching con
 
 Group join conditions with a nested callback, for example `j.On("users.id", "contacts.id").Where(g => g.Where("contacts.country", "US").OrWhere("contacts.is_partner", 1))`. Both alternatives must still match the user ID. Groups can contain other groups, and `OrOn` or `OrWhere` can append a group as an alternative.
 
+`RightJoin("contacts", "users.id", "contacts.user_id")` retains unmatched contacts and returns null for their user columns. `CrossJoin` accepts an optional column comparison, as in `CrossJoin("colors", "sizes.code", "=", "colors.code")`. Both methods also accept a join callback.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

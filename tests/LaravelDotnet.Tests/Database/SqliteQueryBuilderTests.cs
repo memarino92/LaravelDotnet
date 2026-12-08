@@ -996,6 +996,30 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CrossJoinAcceptsAColumnCondition()
+    {
+        var query = new SqliteQueryBuilder("tableB").CrossJoin("tableA", "tableA.column1", "=", "tableB.column2");
+        Assert.Equal("select * from \"tableB\" cross join \"tableA\" on \"tableA\".\"column1\" = \"tableB\".\"column2\"", query.ToSql());
+        Assert.Equal(query.ToSql(), new SqliteQueryBuilder("tableB")
+            .CrossJoin("tableA", j => j.On("tableA.column1", "tableB.column2")).ToSql());
+    }
+
+    [Fact]
+    public void RightJoinRetainsUnmatchedRowsFromTheJoinedTable()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id); create table contacts(id); insert into users values (1),(2); insert into contacts values (2),(3)";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").RightJoin("contacts", "users.id", "contacts.id");
+        Assert.Equal(query.ToSql(), new SqliteQueryBuilder("users").RightJoin("contacts", j => j.On("users.id", "contacts.id")).ToSql());
+        var rows = query.Select("users.id as user_id", "contacts.id as contact_id").OrderBy("contacts.id").Get(db);
+        Assert.Equal(new object?[] { 2L, null }, rows.Select(row => row["user_id"]));
+        Assert.Equal(new object?[] { 2L, 3L }, rows.Select(row => row["contact_id"]));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
