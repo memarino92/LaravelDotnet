@@ -14,6 +14,8 @@
 
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
 
+`IntersectByKeys(other)` keeps entries whose keys also occur in the other collection. `DiffKeys(other)` keeps entries whose keys are absent. Both preserve source values and order. `DiffKeysUsing(other, comparison)` accepts a custom key comparison, such as `StringComparer.OrdinalIgnoreCase.Compare`.
+
 `Collection.Wrap(value)` copies entries from arrays, dictionaries and collections, wraps a scalar or object as one entry, and returns an empty collection for null. Pass a factory as the second argument to construct a derived collection. `Collection.Unwrap(value)` extracts a collection's dictionary or returns the supplied value. `rows.Collect()` creates an independent base collection with the same entries.
 
 `SortKeys()` and `SortKeysDesc()` return a collection ordered by its keys, keeping each value attached to its key. Numeric keys compare by value. Pass a comparison such as `StringComparer.OrdinalIgnoreCase.Compare` to `SortKeysUsing` for custom ordering.

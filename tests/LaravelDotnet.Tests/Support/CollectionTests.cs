@@ -5,6 +5,27 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void KeyIntersectionKeepsMatchingSourceEntriesRegardlessOfTheirValues()
+    {
+        var people = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", ["family"] = "otwell", ["age"] = 26 });
+        var other = new Dictionary<string, object?> { ["height"] = 180, ["family"] = "moharami", ["name"] = "amir" };
+        Assert.Equal(new[] { "name", "family" }, people.IntersectByKeys(other).All().Keys);
+        Assert.Equal(new[] { "taylor", "otwell" }, people.IntersectByKeys(new Collection(other)).All().Values);
+        Assert.Empty(people.IntersectByKeys(null));
+    }
+
+    [Fact]
+    public void KeyDifferenceSupportsExactAndCustomComparisons()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["id"] = 1, ["first_word"] = "Hello" });
+        var other = new Collection(new Dictionary<string, object?> { ["ID"] = 123, ["foo_bar"] = "Hello" });
+        Assert.Equal(rows.ToArray(), rows.DiffKeys(other).ToArray());
+        Assert.Equal(new[] { "first_word" }, rows.DiffKeysUsing(other, StringComparer.OrdinalIgnoreCase.Compare).All().Keys);
+        Assert.Equal(new[] { "first_word" }, rows.DiffKeys(new { id = 123 }).All().Keys);
+        Assert.Equal(rows.ToArray(), rows.DiffKeys(null).ToArray());
+    }
+
     private sealed class WrappedCollection(object entries) : Collection(entries);
 
     [Fact]
