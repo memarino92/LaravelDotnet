@@ -52,6 +52,8 @@ To change generated names, set `ResourceActions.ResourceName` for the entire res
 
 To localize form page paths, configure `ResourceVerbs` before building the application. For example, `builder.Services.Configure<ResourceVerbs>(verbs => verbs.Edit = "modifier")` makes `posts.edit` generate `/posts/{post}/modifier`. The same options apply to singleton routes.
 
+For conventional nested parameters, use a dotted declaration such as `MapLaravelApiResource("posts.comments", actions)`. It registers paths under `/posts/{post}/comments` with names such as `posts.comments.index`. A slash prefix such as `admin/posts.comments` changes the path while preserving those names.
+
 ## Route metadata
 
 Call `WithRouteMetadata` on a route or group to attach a dictionary of application data. Child routes inherit the group's fields. Nested dictionaries merge by key, and a child list replaces the inherited list. Call `SetRouteMetadata` to replace all inherited fields. Handlers can read a dotted path such as `context.GetRouteMetadata("head.title", "Home")` or get a copy of the entire dictionary with `context.GetRouteMetadata()`. [Laravel route metadata tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RouteRegistrarTest.php)
