@@ -390,7 +390,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection WhereField(string? path, string comparison, object? expected) =>
         Filter(FieldPredicate(path, comparison, expected));
 
-    private static Func<object?, string, bool> FieldPredicate(string? path, string comparison, object? expected)
+    internal static Func<object?, string, bool> FieldPredicate(string? path, string comparison, object? expected)
     {
         var select = FieldSelector(path);
         if (expected is Enum member) expected = EnumNames.BackingValue(member);
