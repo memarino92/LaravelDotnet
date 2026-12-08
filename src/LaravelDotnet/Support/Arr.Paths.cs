@@ -25,7 +25,8 @@ public static partial class Arr
         List<object?[]> products = [[]];
         foreach (var dimension in dimensions)
         {
-            var values = (Accessible(dimension) ? Entries(dimension).Select(pair => pair.Value) :
+            var values = (dimension is Collection collection ? collection.Select(pair => pair.Value) :
+                Accessible(dimension) ? Entries(dimension).Select(pair => pair.Value) :
                 dimension.Cast<object?>()).ToArray();
             if (values.Length == 0) return [];
             var next = new List<object?[]>();

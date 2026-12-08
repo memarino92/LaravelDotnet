@@ -6,6 +6,22 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void CrossJoinBuildsOrderedProductsFromArraysAndKeyedCollections()
+    {
+        var numbers = new Collection(new[] { 1, 2 });
+        var letters = new Collection(new Dictionary<string, object?> { ["first"] = "a", ["second"] = "b" });
+        static string[] Products(Collection rows) =>
+            rows.Select(pair => string.Join("-", Assert.IsType<object?[]>(pair.Value))).ToArray();
+        var pairs = new[] { "1-a", "1-b", "2-a", "2-b" };
+        Assert.Equal(pairs, Products(numbers.CrossJoin(new[] { "a", "b" })));
+        Assert.Equal(pairs, Products(numbers.CrossJoin(letters)));
+        Assert.Equal(new[] { "1-a-I", "1-a-II", "1-b-I", "1-b-II", "2-a-I", "2-a-II", "2-b-I", "2-b-II" },
+            Products(numbers.CrossJoin(letters, new Collection(new[] { "I", "II" }))));
+        Assert.Empty(numbers.CrossJoin(Array.Empty<int>()));
+        Assert.Equal(new[] { "1", "2" }, Products(numbers.CrossJoin()));
+    }
+
+    [Fact]
     public void DotAndUndotConvertBetweenNestedAndDottedCollectionKeys()
     {
         var dotted = new Dictionary<string, object?> { ["name"] = "Taylor", ["meta.foo"] = "bar",

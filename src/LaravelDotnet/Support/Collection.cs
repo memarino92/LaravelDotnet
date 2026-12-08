@@ -100,6 +100,9 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection CrossJoin(params List<IEnumerable> dimensions) =>
+        new(Arr.CrossJoin(dimensions.Prepend(items)));
+
     public Collection Dot(int depth = int.MaxValue) => new(Arr.Dot(items, depth: depth));
 
     public Collection Undot() => new(Arr.Undot(items));
