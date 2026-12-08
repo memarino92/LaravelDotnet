@@ -100,6 +100,16 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public object? Sole(Func<object?, string, bool>? predicate = null) => Arr.Sole(this, predicate);
+
+    public object? Sole(Func<object?, bool> predicate) => Sole((value, _) => predicate(value));
+
+    public object? Sole(string path, object? expected)
+    {
+        var select = FieldSelector(path);
+        return Sole((value, key) => Arr.ValuesEqual(select(value, key), expected, strict: false));
+    }
+
     public Collection Unique(string? path = null, bool strict = false) =>
         Unique(FieldSelector(path), strict);
 

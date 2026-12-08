@@ -6,6 +6,27 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void SoleReturnsTheOnlyMatchingItemIncludingNull()
+    {
+        var rows = new Collection(new[] { new { name = "foo" }, new { name = "bar" } });
+        Assert.Same(rows.First(), rows.Sole("name", "foo"));
+        Assert.Same(rows.Last(), rows.Sole((_, key) => key == "1"));
+        Assert.Equal("bar", new Collection(new[] { "foo", "bar", "baz" }).Sole(value => Equals(value, "bar")));
+        Assert.Null(new Collection(new object?[] { null }).Sole());
+    }
+
+    [Fact]
+    public void SoleDistinguishesNoMatchesFromMultipleMatches()
+    {
+        var rows = new Collection(new[] { "foo", "bar", "bar" });
+        Assert.Throws<KeyNotFoundException>(() => rows.Sole(value => Equals(value, "invalid")));
+        Assert.Throws<KeyNotFoundException>(() => new Collection().Sole());
+        var error = Assert.Throws<MultipleItemsFoundException>(() => rows.Sole(value => Equals(value, "bar")));
+        Assert.Equal(2, error.Count);
+        Assert.Equal(3, Assert.Throws<MultipleItemsFoundException>(() => rows.Sole()).Count);
+    }
+
+    [Fact]
     public void DuplicatesReportsLaterValuesWithTheirOriginalKeys()
     {
         var rows = new Collection(new object?[] { 1, 2, 1, "laravel", null, "laravel", "php", null });
