@@ -423,6 +423,17 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection Map(Func<object?, object?> selector) => Map((value, _) => selector(value));
 
+    public LazyCollection MapWithKeys<T>(Func<object?, IEnumerable<KeyValuePair<string, T>>> selector) =>
+        MapWithKeys((row, _) => selector(row));
+
+    public LazyCollection MapWithKeys<T>(Func<object?, string, IEnumerable<KeyValuePair<string, T>>> selector) =>
+        new(() => this.SelectMany(row => selector(row.Value, row.Key),
+            (_, entry) => KeyValuePair.Create<string, object?>(entry.Key, entry.Value)));
+
+    public LazyCollection FlatMap(Func<object?, object?> selector) => Map(selector).Collapse();
+
+    public LazyCollection FlatMap(Func<object?, string, object?> selector) => Map(selector).Collapse();
+
     public LazyCollection Filter(Func<object?, string, bool> predicate) =>
         new(() => this.Where(pair => predicate(Arr.Copy(pair.Value), pair.Key)));
 

@@ -7,6 +7,41 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void MapWithKeysAcceptsMultipleEntriesAndPassesTheOriginalKey()
+    {
+        var rows = LazyCollection.Make(new Dictionary<string, object?> { ["3"] = "A", ["5"] = "B", ["4"] = "C" });
+        var mapped = rows.MapWithKeys((value, key) => new Dictionary<string, object?> { [key] = value, [(string)value!] = key });
+        Assert.Equal(new[] { "3", "A", "5", "B", "4", "C" }, mapped.All().Keys);
+        Assert.Equal(new object?[] { "A", "3", "B", "5", "C", "4" }, mapped.All().Values);
+        var types = LazyCollection.Make(new[] { new { name = "Blastoise", type = "Water" }, new { name = "Charmander", type = "Fire" },
+            new { name = "Dragonair", type = "Dragon" } }).MapWithKeys(row =>
+            new Dictionary<string, object?> { [(string)new Fluent(row!).Get("name")!] = new Fluent(row!).Get("type") });
+        Assert.Equal(new Dictionary<string, object?> { ["Blastoise"] = "Water", ["Charmander"] = "Fire", ["Dragonair"] = "Dragon" }, types.All());
+    }
+
+    [Fact]
+    public void MapWithKeysCanStopInsideASelectorAndKeepsDuplicateKeysDuringIteration()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 3).TapEach(visits.Add).MapWithKeys(value => new Dictionary<string, object?> {
+            ["same"] = value, ["other"] = value
+        });
+        Assert.Equal(1, rows.First());
+        Assert.Equal(new object?[] { 1 }, visits);
+        Assert.Equal(new[] { "same", "other", "same", "other", "same", "other" }, rows.Select(pair => pair.Key));
+        Assert.Equal(new Dictionary<string, object?> { ["same"] = 3, ["other"] = 3 }, rows.All());
+    }
+
+    [Fact]
+    public void FlatMapStreamsOneLevelOfSelectedValues()
+    {
+        var people = LazyCollection.Make(new[] { new { hobbies = new[] { "programming", "basketball" } },
+            new { hobbies = new[] { "music", "powerlifting" } } });
+        Assert.Equal(new object?[] { "programming", "basketball", "music", "powerlifting" },
+            people.FlatMap(person => new Fluent(person!).Get("hobbies")).All().Values);
+    }
+
+    [Fact]
     public void PluckReadsFieldsFromObjectsAndMapsAndCanSelectKeys()
     {
         var rows = LazyCollection.Make(new object[] { new { name = "taylor", email = "foo" },
