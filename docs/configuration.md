@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Value("user.name", fallback)` returns a field from the first row containing that path. If every row lacks the field, it returns the supplied fallback, which defaults to null.
+
 `WhereIn("user.id", ids)` keeps rows whose field matches a candidate value. `WhereNotIn` keeps the other rows. Both preserve keys and accept `strict: true` to distinguish numbers from numeric strings. A null path compares each whole entry.
 
 `WhereNull()` keeps null entries and `WhereNotNull()` keeps all other values, including false and empty strings. Pass a dotted path to test a field and return the original rows with their keys. A missing field is treated as null.

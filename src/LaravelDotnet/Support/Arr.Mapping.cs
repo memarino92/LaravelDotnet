@@ -10,13 +10,32 @@ public static partial class Arr
         return KeyBy(items, (row, _) => ReadRowPath(row, segments, 0));
     }
 
-    private static object? ObjectField(object? item, string field)
+    private static object? ObjectField(object? item, string field, object? fallback = null)
     {
-        if (item is null || item is string || item.GetType().IsValueType) return null;
+        if (item is null || item is string || item.GetType().IsValueType) return fallback;
         const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
         var property = item.GetType().GetProperty(field, flags);
-        return property is { GetMethod.IsPublic: true } && property.GetIndexParameters().Length == 0
-            ? property.GetValue(item) : item.GetType().GetField(field, flags)?.GetValue(item);
+        if (property is { GetMethod.IsPublic: true } && property.GetIndexParameters().Length == 0)
+            return property.GetValue(item);
+        return item.GetType().GetField(field, flags) is { } member ? member.GetValue(item) : fallback;
+    }
+
+    internal static bool HasRowPath(object? row, string[] segments)
+    {
+        foreach (var field in segments)
+        {
+            if (Accessible(row))
+            {
+                if (!TryKey(row, field, out row)) return false;
+            }
+            else
+            {
+                var missing = new object();
+                row = ObjectField(row, field, missing);
+                if (ReferenceEquals(row, missing)) return false;
+            }
+        }
+        return true;
     }
 
     public static Dictionary<string, object?> KeyBy(object items, Func<object?, string, object?> selector)
