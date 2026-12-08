@@ -4,6 +4,8 @@
 
 `fluent.Only("name", "developer.city")` returns a copied map containing the selected paths, retaining present null values and skipping missing paths. `Except` returns a copied map with the specified paths removed.
 
+`fluent.Uuid("user.id")` parses a UUID into a nullable `Guid`. `fluent.Ulid("event.id")` returns a `Ulid` whose string form is uppercase. Both return null for missing or blank fields and throw `FormatException` for invalid identifiers.
+
 `fluent.Enum<Status>("user.status")` reads a numeric enum value or a string mapped with `JsonStringEnumMemberName`. Supply a fallback value or factory for missing and invalid inputs. `Enums<Status>` returns valid entries with their original keys. `WhenEnum<Status>` calls the supplied function with the parsed value.
 
 `fluent.Set("computer.color", "silver")` creates or replaces nested map and list entries and returns the same instance. Use a wildcard such as `users.*.active` to update every existing member of a collection. Indexer assignment treats the entire key literally.

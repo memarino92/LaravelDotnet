@@ -5,6 +5,26 @@ namespace LaravelDotnet.Tests.Support;
 
 public class FluentTests
 {
+    [Fact]
+    public void ReadsUuidAndUlidAttributes()
+    {
+        const string uuid = "a0a2a2d2-0b87-4a18-83f2-2529882be2de";
+        const string ulid = "01ARZ3NDEKTSV4RRFFQ69G5FAV";
+        var data = new Fluent().Set("user.uuid", uuid).Set("upper", uuid.ToUpperInvariant())
+            .Set("user.ulid", ulid).Set("lower", ulid.ToLowerInvariant()).Set("empty", "").Set("invalid", "invalid");
+        Assert.Null(data.Uuid("empty"));
+        Assert.Null(data.Uuid("missing"));
+        Assert.Equal(Guid.Parse(uuid), data.Uuid("user.uuid"));
+        Assert.Equal(data.Uuid("user.uuid"), data.Uuid("upper"));
+        Assert.Throws<FormatException>(() => data.Uuid("invalid"));
+        Assert.Null(data.Ulid("empty"));
+        Assert.Null(data.Ulid("missing"));
+        Assert.Equal(ulid, data.Ulid("user.ulid")?.ToString());
+        Assert.Equal(data.Ulid("user.ulid"), data.Ulid("lower"));
+        Assert.Throws<FormatException>(() => data.Ulid("invalid"));
+        Assert.Throws<FormatException>(() => data.Ulid("user.uuid"));
+    }
+
     private enum Status { [System.Text.Json.Serialization.JsonStringEnumMemberName("pending")] Pending, Active }
 
     [Fact]

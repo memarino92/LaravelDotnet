@@ -50,6 +50,10 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Fluent Scope(string? path, object? fallback = null) => new(Arr.Wrap(Get(path, fallback)));
 
+    public Guid? Uuid(string path) => DataIdentifiers.ReadUuid(Get(path), path);
+
+    public Ulid? Ulid(string path) => DataIdentifiers.ReadUlid(Get(path), path);
+
     public T? Enum<T>(string path, T? fallback = null) where T : struct, Enum
     {
         var value = Get(path);

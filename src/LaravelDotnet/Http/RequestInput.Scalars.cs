@@ -20,18 +20,9 @@ public sealed partial class RequestInput
 
     public string Str(string key, string? fallback = null, bool strict = false) => String(key, fallback, strict);
 
-    public Guid? Uuid(string key)
-    {
-        if (EmptyInput(key)) return null;
-        var digits = Support.Str.UuidDigits(Input(key)) ?? throw new FormatException($"The input field '{key}' is not a UUID.");
-        return Guid.ParseExact(digits, "N");
-    }
+    public Guid? Uuid(string key) => DataIdentifiers.ReadUuid(Input(key), key);
 
-    public Ulid? Ulid(string key)
-    {
-        if (EmptyInput(key)) return null;
-        return Input(key) is string text ? new Ulid(text) : throw new FormatException($"The input field '{key}' is not a ULID.");
-    }
+    public Ulid? Ulid(string key) => DataIdentifiers.ReadUlid(Input(key), key);
 
     public bool? Boolean(string key, bool? fallback = false, bool strict = false)
     {
