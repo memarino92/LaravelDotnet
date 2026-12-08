@@ -5,6 +5,32 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void MinAndMaxReadFieldsFromObjectsAndDictionaries()
+    {
+        var rows = new Collection(new object[] { new { foo = 10 },
+            new Dictionary<string, object?> { ["foo"] = 20 }, new { foo = (int?)null } });
+        Assert.Equal(10, rows.Min("foo"));
+        Assert.Equal(20, rows.Max("foo"));
+        var values = Collection.Range(1, 5);
+        Assert.Equal(1, values.Min());
+        Assert.Equal(5, values.Max());
+        Assert.Equal(-5, values.Min(value => -(int)value!));
+        Assert.Equal(-1, values.Max(value => -(int)value!));
+    }
+
+    [Fact]
+    public void ExtremaKeepZeroCompareNumericStringsAndHandleEmptyInput()
+    {
+        var rows = new Collection(new object?[] { null, 0, "20", "3" });
+        Assert.Equal(0, rows.Min());
+        Assert.Equal("20", rows.Max());
+        Assert.Equal(-1, rows.Min(value => value ?? -1));
+        Assert.Equal("20", rows.Max(value => value ?? throw new InvalidOperationException()));
+        Assert.Null(new Collection().Max());
+        Assert.Null(new Collection().Min());
+    }
+
     private sealed class EncodedRow : IJsonable, IJsonSerializable
     {
         public string ToJson(System.Text.Json.JsonSerializerOptions? options = null) => """{"foo":"bar","ids":[2]}""";

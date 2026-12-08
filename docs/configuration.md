@@ -2,7 +2,9 @@
 
 ## Collections
 
-`Sum()` and `Average()` aggregate numeric entries. Pass a dotted field path or a selector to aggregate row values. Integral sums and exact integer averages return a boxed `long`; floating-point results return a boxed `double`. Nulls and missing fields are skipped. With no values, the sum is zero and the average is null.
+`Min()` and `Max()` return the smallest or largest value, preserving its type. Pass a dotted field path or selector to compare projected values. Empty collections and projections containing only nulls return null.
+
+`Sum()` and `Average()` aggregate numeric entries. Pass a dotted field path or a selector to aggregate row values. Integral sums and exact integer averages return a boxed `long`. Floating-point results return a boxed `double`. Nulls and missing fields are skipped. With no values, the sum is zero and the average is null.
 
 `WhenEmpty(rows => ...)` and `WhenNotEmpty(rows => ...)` choose a callback based on the number of entries. Both accept an optional second callback for the opposite case. `UnlessEmpty` and `UnlessNotEmpty` provide the inverse conditions.
 
