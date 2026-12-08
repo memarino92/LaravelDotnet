@@ -6,6 +6,27 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void MedianAveragesTheMiddlePairAndExcludesNulls()
+    {
+        Assert.Equal(2L, new Collection(new[] { 1, 2, 2, 4 }).Median());
+        var rows = new Collection(new object[] { new { foo = 1 }, new { foo = 2 }, new { foo = 4 }, new { foo = (int?)null } });
+        Assert.Equal(2, rows.Median("foo"));
+        var even = new Collection(new[] { new { foo = 0 }, new { foo = 3 } });
+        Assert.Equal(1.5, even.Median("foo"));
+        Assert.Null(rows.Median("missing"));
+        Assert.Null(new Collection().Median());
+    }
+
+    [Fact]
+    public void MedianSortsProjectedValuesAndPreservesTheOddMiddleValue()
+    {
+        var rows = new Collection(new[] { new { nested = new { foo = "0" } },
+            new { nested = new { foo = "10" } }, new { nested = new { foo = "3" } } });
+        Assert.Equal("3", rows.Median("nested.foo"));
+        Assert.Equal(new[] { "0", "10", "3" }, rows.Pluck("nested.foo").All().Values);
+    }
+
+    [Fact]
     public void MinAndMaxReadFieldsFromObjectsAndDictionaries()
     {
         var rows = new Collection(new object[] { new { foo = 10 },

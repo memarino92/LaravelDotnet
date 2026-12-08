@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Median()` orders the non-null values and returns the middle entry for an odd count or the average of the middle pair for an even count. Pass a dotted field path to find the median of row values. An empty selection returns null.
+
 `Min()` and `Max()` return the smallest or largest value, preserving its type. Pass a dotted field path or selector to compare projected values. Empty collections and projections containing only nulls return null.
 
 `Sum()` and `Average()` aggregate numeric entries. Pass a dotted field path or a selector to aggregate row values. Integral sums and exact integer averages return a boxed `long`. Floating-point results return a boxed `double`. Nulls and missing fields are skipped. With no values, the sum is zero and the average is null.
