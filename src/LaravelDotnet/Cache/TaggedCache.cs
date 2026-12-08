@@ -24,6 +24,29 @@ public sealed class TaggedCache
         lock (repository.Store.SyncRoot) return repository.Put(ItemKey(key), value, ttl);
     }
 
+    public Dictionary<string, object?> Many(IEnumerable<string> keys) => GetMultiple(keys);
+
+    public Dictionary<string, object?> GetMultiple(IEnumerable<string> keys, object? fallback = null)
+    {
+        var defaults = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var key in keys) defaults[key] = fallback;
+        return Many(defaults);
+    }
+
+    public Dictionary<string, object?> Many(IReadOnlyDictionary<string, object?> defaults)
+    {
+        var result = new Dictionary<string, object?>(defaults, StringComparer.Ordinal);
+        if (result.Count == 0) return result;
+        lock (repository.Store.SyncRoot)
+        {
+            var prefix = NamespacePrefix();
+            var stored = repository.Many(result.Keys.Select(key => prefix + key));
+            foreach (var (key, value) in stored)
+                if (value is not null) result[key[prefix.Length..]] = value;
+        }
+        return result;
+    }
+
     public bool PutUntil(string key, object? value, DateTimeOffset deadline)
     {
         lock (repository.Store.SyncRoot) return repository.PutUntil(ItemKey(key), value, deadline);
@@ -58,8 +81,13 @@ public sealed class TaggedCache
     private string ItemKey(string key)
     {
         ArgumentNullException.ThrowIfNull(key);
+        return NamespacePrefix() + key;
+    }
+
+    private string NamespacePrefix()
+    {
         var ids = tagKeys.Select(tagKey => repository.Get(tagKey) as string ?? ResetTag(tagKey));
         var tagNamespace = string.Join('|', ids);
-        return Convert.ToHexStringLower(SHA1.HashData(Encoding.UTF8.GetBytes(tagNamespace))) + ":" + key;
+        return Convert.ToHexStringLower(SHA1.HashData(Encoding.UTF8.GetBytes(tagNamespace))) + ":";
     }
 }
