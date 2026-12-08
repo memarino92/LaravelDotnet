@@ -20,6 +20,8 @@
 
 `Arr.HasAll(items, "name", "user.city")` checks that every supplied path exists. Present null and empty values count. Calling it without any keys returns false.
 
+`Arr.String`, `Arr.Boolean`, `Arr.Integer`, and `Arr.Float` read typed scalar values by path. Pass a typed fallback for missing keys. A missing key without a fallback, a present null, or a mismatched type throws `ArgumentException`. Integer and floating-point results use `long` and `double`.
+
 `Arr.Map(items, (value, key) => ...)` transforms values and preserves their keys. Use `Arr.MapWithKeys` when each callback supplies its own key-value pairs. Later values replace earlier values with the same key. Both helpers also accept a value-only callback.
 
 `Arr.CrossJoin([sizes, colors])` returns one row per combination, with colors varying fastest. An empty dimension produces no rows. Zero dimensions produce one empty row.
