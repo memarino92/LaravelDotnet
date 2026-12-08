@@ -1,5 +1,7 @@
 # HTTP requests
 
+`request.IsAjax()` checks for `X-Requested-With: XMLHttpRequest`. `request.IsPjax()` checks the `X-PJAX` header using Laravel's truthiness rules. `request.IsPrefetch()` recognizes `X-Moz`, `Purpose`, and `Sec-Purpose`, including `Sec-Purpose: prefetch;prerender`.
+
 ## Paths and URLs
 
 Import `LaravelDotnet.Http` for request path helpers. `request.LaravelPath()` strips surrounding slashes, returning `/` for the root. `DecodedPath()` decodes the application-relative path once, `Segment(1)` reads its first nonempty segment, and `PathIs("posts/*", "/")` tests wildcard patterns. Query strings and the application's mount path are excluded. [Laravel request tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Http/HttpRequestTest.php)

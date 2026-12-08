@@ -1,0 +1,52 @@
+using LaravelDotnet.Http;
+using Microsoft.AspNetCore.Http;
+using Xunit;
+
+namespace LaravelDotnet.Tests.Http;
+
+public class RequestHeaderTests
+{
+    [Theory]
+    [InlineData("X-Moz", "", false)]
+    [InlineData("X-Moz", "prefetch", true)]
+    [InlineData("X-Moz", "Prefetch", true)]
+    [InlineData("Purpose", "", false)]
+    [InlineData("Purpose", "prefetch", true)]
+    [InlineData("Purpose", "Prefetch", true)]
+    [InlineData("Purpose", "prefetch;prerender", false)]
+    [InlineData("Sec-Purpose", "", false)]
+    [InlineData("Sec-Purpose", "prefetch", true)]
+    [InlineData("Sec-Purpose", "Prefetch", true)]
+    [InlineData("Sec-Purpose", "prefetch;prerender", true)]
+    [InlineData("Sec-Purpose", "prefetch;anonymous-client-ip", true)]
+    [InlineData("Sec-Purpose", "Prefetch ;prerender", true)]
+    [InlineData("Sec-Purpose", "prefetchfoo", false)]
+    [InlineData("Sec-Purpose", "foo;prefetch", false)]
+    public void RecognizesPrefetchHeaders(string header, string value, bool expected)
+    {
+        var request = new DefaultHttpContext().Request;
+        Assert.False(request.IsPrefetch());
+        request.Headers[header] = value;
+        Assert.Equal(expected, request.IsPrefetch());
+    }
+
+    [Fact]
+    public void RecognizesAjaxAndPjaxHeaders()
+    {
+        var request = new DefaultHttpContext().Request;
+        Assert.False(request.IsAjax());
+        Assert.False(request.IsPjax());
+        request.Headers["X-Requested-With"] = "XMLHttpRequest";
+        Assert.True(request.IsAjax());
+        request.Headers["X-Requested-With"] = "";
+        Assert.False(request.IsAjax());
+        request.Headers["X-PJAX"] = "true";
+        Assert.True(request.IsPjax());
+        request.Headers["X-PJAX"] = "false";
+        Assert.True(request.IsPjax());
+        request.Headers["X-PJAX"] = "0";
+        Assert.False(request.IsPjax());
+        request.Headers["X-PJAX"] = "";
+        Assert.False(request.IsPjax());
+    }
+}

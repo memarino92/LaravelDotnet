@@ -40,9 +40,7 @@ public static class ContentNegotiationExtensions
 
     public static bool ExpectsJson(this HttpRequest request)
     {
-        var ajax = request.Headers["X-Requested-With"].FirstOrDefault() == "XMLHttpRequest";
-        var pjax = request.Headers["X-PJAX"].FirstOrDefault() is not (null or "" or "0");
-        return ajax && !pjax && request.AcceptsAnyContentType() || request.WantsJson();
+        return request.IsAjax() && !request.IsPjax() && request.AcceptsAnyContentType() || request.WantsJson();
     }
 
     public static bool Accepts(this HttpRequest request, params string[] contentTypes)
