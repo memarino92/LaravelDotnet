@@ -55,6 +55,14 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public object? Min(string? path = null) => Collection.Extremum(this, Collection.FieldSelector(path), maximum: false);
+
+    public object? Max(string? path = null) => Collection.Extremum(this, Collection.FieldSelector(path), maximum: true);
+
+    public object? Min(Func<object?, object?> selector) => Collection.Extremum(this, (value, _) => selector(value), maximum: false);
+
+    public object? Max(Func<object?, object?> selector) => Collection.Extremum(this, (value, _) => selector(value), maximum: true);
+
     public object Sum(string? path = null) => Sum(Collection.FieldSelector(path));
 
     public object Sum(Func<object?, object?> selector) => Sum((value, _) => selector(value));
