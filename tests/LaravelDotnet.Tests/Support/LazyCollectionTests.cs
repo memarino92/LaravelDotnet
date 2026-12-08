@@ -6,6 +6,30 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void CollapseWithKeysStreamsNestedMapsAndLazyCollections()
+    {
+        var first = new Dictionary<string, object?> { ["a"] = 1, ["b"] = 2 };
+        var second = new Dictionary<string, object?> { ["c"] = 3, ["d"] = 4 };
+        var rows = LazyCollection.Make(new object?[] { first, second });
+        Assert.Equal(new Dictionary<string, object?>(first) { ["c"] = 3, ["d"] = 4 }, rows.CollapseWithKeys().All());
+
+        var nested = LazyCollection.Make(new object?[] { first, LazyCollection.Make(second) });
+        Assert.Equal(rows.CollapseWithKeys().All(), nested.CollapseWithKeys().All());
+    }
+
+    [Fact]
+    public void CollapseReindexesValuesAndCanStopInsideANestedSource()
+    {
+        var visited = new List<object?>();
+        var group = LazyCollection.Make(new Dictionary<string, object?> { ["x"] = 1, ["y"] = 2 }).TapEach(visited.Add);
+        var rows = LazyCollection.Make(new object?[] { "skip", null, group, group });
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = 1 }, rows.Collapse().Take(1).All());
+        Assert.Equal(new object?[] { 1 }, visited);
+        Assert.Equal(new[] { "0", "1", "2", "3" }, rows.Collapse().All().Keys);
+        Assert.Equal(new[] { "x", "y", "x", "y" }, rows.CollapseWithKeys().Select(pair => pair.Key));
+    }
+
+    [Fact]
     public void DotFlattensNestedMapsAndIndexedUsers()
     {
         var taylor = new Dictionary<string, object?> { ["name"] = "Taylor" };

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Globalization;
 
 namespace LaravelDotnet.Support;
 
@@ -30,6 +31,21 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
     }
 
     public Collection Collect() => new(All());
+
+    public LazyCollection Collapse() => new(() => CollapseEntries(preserveKeys: false));
+
+    public LazyCollection CollapseWithKeys() => new(() => CollapseEntries(preserveKeys: true));
+
+    private IEnumerable<KeyValuePair<string, object?>> CollapseEntries(bool preserveKeys)
+    {
+        long index = 0;
+        foreach (var row in this)
+        {
+            if (row.Value is not IEnumerable nested || row.Value is string) continue;
+            foreach (var pair in Arr.IterableEntries(nested))
+                yield return preserveKeys ? pair : KeyValuePair.Create((index++).ToString(CultureInfo.InvariantCulture), pair.Value);
+        }
+    }
 
     public LazyCollection Dot(int depth = int.MaxValue) => new(() => Collect().Dot(depth));
 
