@@ -4,6 +4,24 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Start(string value, string prefix)
+    {
+        if (prefix.Length == 0) return value;
+        if (!value.StartsWith(prefix, StringComparison.Ordinal)) return prefix + value;
+        var offset = prefix.Length;
+        while (value.AsSpan(offset).StartsWith(prefix, StringComparison.Ordinal)) offset += prefix.Length;
+        return value[(offset - prefix.Length)..];
+    }
+
+    public static string Finish(string value, string suffix)
+    {
+        if (suffix.Length == 0) return value;
+        if (!value.EndsWith(suffix, StringComparison.Ordinal)) return value + suffix;
+        var end = value.Length - suffix.Length;
+        while (value.AsSpan(0, end).EndsWith(suffix, StringComparison.Ordinal)) end -= suffix.Length;
+        return value[..(end + suffix.Length)];
+    }
+
     public static string Wrap(string value, string before, string? after = null) =>
         before + value + (after ?? before);
 
