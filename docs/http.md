@@ -10,6 +10,8 @@ Import `LaravelDotnet.Http` for request path helpers. `request.LaravelPath()` st
 
 Use `await request.ReadLaravelInputAsync(context.RequestAborted)` to take a snapshot of request fields. `Input("user.name")` reads a nested value. `Input("users.*.id")` selects across a list. JSON or form fields take precedence over query fields with the same top-level key. `Query` and `Body` read their respective sources, and `AllInput()` returns a copy of the combined fields. Read the snapshot before consuming the body in a handler.
 
+Use `Has` or `Missing` to check whether input keys exist. `Filled` treats missing values, null and blank strings as empty. Zero, false and empty lists count as filled. `Only` returns just the requested fields, rebuilding nested paths, and `Except` returns the remaining fields. Both return independent collections.
+
 ## Content negotiation
 
 Use `request.IsJson()` to check the incoming content type. For response negotiation, `request.Prefers("html", "json")` returns the best offered format, `Accepts` tests media types and wildcards, and `ExpectsJson` also accounts for AJAX and PJAX. CI imports Laravel's content preference data provider directly.
