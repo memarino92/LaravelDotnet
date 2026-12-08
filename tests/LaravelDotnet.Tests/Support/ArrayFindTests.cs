@@ -5,6 +5,25 @@ namespace LaravelDotnet.Tests.Support;
 
 public class ArrayFindTests
 {
+    [Fact]
+    public void SoleReturnsTheUniqueMatchIncludingNull()
+    {
+        Assert.Equal("foo", Arr.Sole(new[] { "foo" }));
+        Assert.Null(Arr.Sole(new object?[] { null }));
+        Dictionary<string, object?>[] rows = [new() { ["name"] = "foo" }, new() { ["name"] = "bar" }];
+        var match = Arr.Sole(rows, (row, _) => Equals(Arr.Get(row, "name"), "foo"));
+        Assert.Equal(rows[0], Assert.IsType<Dictionary<string, object?>>(match));
+    }
+
+    [Fact]
+    public void SoleDistinguishesMissingAndMultipleMatches()
+    {
+        Assert.Throws<KeyNotFoundException>(() => Arr.Sole(new[] { "foo" }, (value, _) => Equals(value, "baz")));
+        var error = Assert.Throws<MultipleItemsFoundException>(() =>
+            Arr.Sole(new[] { "baz", "foo", "baz" }, (value, _) => Equals(value, "baz")));
+        Assert.Equal(2, error.Count);
+    }
+
     [Theory]
     [InlineData(false, 100, 100)]
     [InlineData(true, 300, 200)]
