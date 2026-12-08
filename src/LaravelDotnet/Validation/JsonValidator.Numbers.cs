@@ -7,6 +7,34 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
+    private sealed record DecimalPlaces(int Minimum, int Maximum, string Display)
+    {
+        public static DecimalPlaces Parse(string arguments)
+        {
+            var parts = arguments.Split(',', StringSplitOptions.TrimEntries);
+            if (parts.Length > 2 || !int.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out var minimum)
+                || !int.TryParse(parts[^1], NumberStyles.None, CultureInfo.InvariantCulture, out var maximum))
+                throw new ArgumentException($"Invalid bounds for validation rule [decimal:{arguments}].");
+            return new(minimum, maximum, string.Join('-', parts));
+        }
+
+        public string? ErrorFor(JsonElement value)
+        {
+            var text = TextOrNumber(value);
+            if (text is not null)
+            {
+                var match = DecimalNotation().Match(text);
+                var count = match.Groups["fraction"].Length;
+                if (match.Success && count >= Minimum && count <= Maximum)
+                    return null;
+            }
+            return $"must have {Display} decimal places.";
+        }
+    }
+
+    [GeneratedRegex(@"^[+-]?[0-9]+(?:\.(?<fraction>[0-9]*))?$|^[+-]?\.(?<fraction>[0-9]+)$", RegexOptions.CultureInvariant)]
+    private static partial Regex DecimalNotation();
+
     private static string? TextOrNumber(JsonElement value) => value.ValueKind switch
     {
         JsonValueKind.String => value.GetString(),
