@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Collection.Range(from, to, step)` creates an ascending or descending integer range with a default step of one. `Collection.Times(count, callback)` calls the callback for each integer from one through count. Omit the callback to collect the integers themselves.
+
 `Pipe(callback)` passes the collection to a callback and returns its result. `PipeInto<T>()` constructs a class using a public constructor that accepts the collection. `PipeThrough(stage1, stage2)` sends each result to the next stage, starting with the original collection.
 
 `FlatMap(row => ...)` maps each row and collapses the results by one level. Use the two-argument callback to read the source key. For example, mapping people to their hobby lists produces one collection of hobbies in source order.
