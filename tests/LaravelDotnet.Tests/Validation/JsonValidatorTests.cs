@@ -130,6 +130,28 @@ public class JsonValidatorTests
         if (!declined) Assert.Equal("The foo field must be declined.", decline.First("foo"));
     }
 
+    [Theory]
+    [InlineData("{}", true, true)]
+    [InlineData("""{"bar":"bar"}""", true, true)]
+    [InlineData("""{"foo":"yes"}""", false, false)]
+    [InlineData("""{"foo":""}""", false, true)]
+    [InlineData("""{"foo":" "}""", false, true)]
+    [InlineData("""{"foo":null}""", false, true)]
+    [InlineData("""{"foo":[]}""", false, true)]
+    [InlineData("""{"foo":{}}""", false, true)]
+    [InlineData("""{"foo":[1,2]}""", false, false)]
+    [InlineData("""{"foo":false}""", false, false)]
+    [InlineData("""{"foo":0}""", false, false)]
+    public void ChecksMissingAndProhibitedFields(string json, bool missing, bool prohibited)
+    {
+        var absence = Validate(json, "nullable|missing");
+        var prohibition = Validate(json, "prohibited");
+        Assert.Equal(missing, absence.Count == 0);
+        Assert.Equal(prohibited, prohibition.Count == 0);
+        if (!missing) Assert.Equal("The foo field must be missing.", absence.First("foo"));
+        if (!prohibited) Assert.Equal("The foo field is prohibited.", prohibition.First("foo"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
