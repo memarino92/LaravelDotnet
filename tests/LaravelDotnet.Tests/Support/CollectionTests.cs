@@ -5,6 +5,28 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void SortKeysOrdersNamedEntriesWithoutChangingTheirValuesOrSourceOrder()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["b"] = "dayle", ["a"] = "taylor" });
+        var ascending = rows.SortKeys();
+        Assert.Equal(new[] { "a", "b" }, ascending.All().Keys);
+        Assert.Equal(new[] { "taylor", "dayle" }, ascending.All().Values);
+        Assert.Equal(rows.ToArray(), ascending.SortKeysDesc().ToArray());
+        Assert.Equal(new[] { "b", "a" }, rows.All().Keys);
+
+        var mixedCase = new Collection(new Dictionary<string, object?> { ["B"] = "dayle", ["a"] = "taylor" });
+        Assert.Equal(new[] { "a", "B" }, mixedCase.SortKeysUsing(StringComparer.OrdinalIgnoreCase.Compare).All().Keys);
+    }
+
+    [Fact]
+    public void SortKeysComparesNumericKeysByValueAndKeepsTiesStable()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["10"] = 0, ["02"] = 1, ["2"] = 2, ["-3"] = 3 });
+        Assert.Equal(new[] { "-3", "02", "2", "10" }, rows.SortKeys().All().Keys);
+        Assert.Equal(new[] { "10", "02", "2", "-3" }, rows.SortKeysDesc().All().Keys);
+    }
+
     [Theory]
     [InlineData(-1)]
     [InlineData(0)]

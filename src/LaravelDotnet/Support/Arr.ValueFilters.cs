@@ -60,4 +60,14 @@ public static partial class Arr
         text = text.TrimEnd(' ', '\t', '\r', '\n', '\v', '\f');
         return text.Length != 0 && PhpNumber.NumericPrefix().Match(text).Length == text.Length;
     }
+
+    internal static int CompareKeys(string left, string right)
+    {
+        if (!NumericText(left, out var a) || !NumericText(right, out var b))
+            return string.CompareOrdinal(left, right);
+        if (long.TryParse(a, NumberStyles.Integer, CultureInfo.InvariantCulture, out var x) &&
+            long.TryParse(b, NumberStyles.Integer, CultureInfo.InvariantCulture, out var y))
+            return x.CompareTo(y);
+        return double.Parse(a, CultureInfo.InvariantCulture).CompareTo(double.Parse(b, CultureInfo.InvariantCulture));
+    }
 }

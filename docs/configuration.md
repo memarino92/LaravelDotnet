@@ -14,6 +14,8 @@
 
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
 
+`SortKeys()` and `SortKeysDesc()` return a collection ordered by its keys, keeping each value attached to its key. Numeric keys compare by value. Pass a comparison such as `StringComparer.OrdinalIgnoreCase.Compare` to `SortKeysUsing` for custom ordering.
+
 `Multiply(3)` returns a new collection containing three repetitions of the original values in order, with consecutive numeric keys. A zero or negative multiplier returns an empty collection.
 
 `Splice(offset, length, replacement)` edits a collection in place and returns the removed entries. Omit the length to remove through the end, or use zero to insert without removing anything. Negative offsets count from the end. A negative length leaves that many trailing entries intact.
