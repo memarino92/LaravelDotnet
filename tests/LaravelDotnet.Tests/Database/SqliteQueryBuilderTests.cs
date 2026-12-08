@@ -394,6 +394,32 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CompilesTimeComparisonsAndPreservesStringBindings()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereTime("created_at", ">=", "22:00").OrWhereTime("created_at", "22:00");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where strftime('%H:%M:%S', \"created_at\") >= cast(@p0 as text) or strftime('%H:%M:%S', \"created_at\") = cast(@p1 as text)", command.CommandText);
+        Assert.Equal(new[] { "22:00", "22:00" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+    }
+
+    [Fact]
+    public void MatchesClockTimeAcrossCalendarDays()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(created_at); insert into users values ('2025-01-01 22:00:00'), ('2025-01-02 22:00:00'), ('2025-01-03 22:00:01')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").WhereTime("created_at", new TimeOnly(22, 0));
+        using var command = query.CreateCommand(db);
+        using var rows = command.ExecuteReader();
+        Assert.True(rows.Read());
+        Assert.True(rows.Read());
+        Assert.False(rows.Read());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

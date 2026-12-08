@@ -131,7 +131,6 @@ public sealed class SqliteQueryBuilder(string table)
 
     private SqliteQueryBuilder AddDateComparison(string conjunction, string column, string comparison, object value)
     {
-        ValidateComparison(comparison);
         var date = value switch
         {
             DateOnly day => day.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
@@ -140,7 +139,37 @@ public sealed class SqliteQueryBuilder(string table)
             string text => text,
             _ => throw new ArgumentException("Expected a date, timestamp, or date string.", nameof(value))
         };
-        AddPredicate(conjunction, $"strftime('%Y-%m-%d', {Wrap(column)}) {comparison} cast({Bind(date)} as text)");
+        return AddFormattedComparison(conjunction, column, comparison, "%Y-%m-%d", date);
+    }
+
+    public SqliteQueryBuilder WhereTime(string column, object value) => WhereTime(column, "=", value);
+
+    public SqliteQueryBuilder WhereTime(string column, string comparison, object value) =>
+        AddTimeComparison("and", column, comparison, value);
+
+    public SqliteQueryBuilder OrWhereTime(string column, object value) => OrWhereTime(column, "=", value);
+
+    public SqliteQueryBuilder OrWhereTime(string column, string comparison, object value) =>
+        AddTimeComparison("or", column, comparison, value);
+
+    private SqliteQueryBuilder AddTimeComparison(string conjunction, string column, string comparison, object value)
+    {
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        var time = value switch
+        {
+            TimeOnly clock => clock.ToString("HH:mm:ss", culture),
+            DateTime timestamp => timestamp.ToString("HH:mm:ss", culture),
+            DateTimeOffset instant => instant.ToString("HH:mm:ss", culture),
+            string text => text,
+            _ => throw new ArgumentException("Expected a time, timestamp, or time string.", nameof(value))
+        };
+        return AddFormattedComparison(conjunction, column, comparison, "%H:%M:%S", time);
+    }
+
+    private SqliteQueryBuilder AddFormattedComparison(string conjunction, string column, string comparison, string format, string value)
+    {
+        ValidateComparison(comparison);
+        AddPredicate(conjunction, $"strftime('{format}', {Wrap(column)}) {comparison} cast({Bind(value)} as text)");
         return this;
     }
 
