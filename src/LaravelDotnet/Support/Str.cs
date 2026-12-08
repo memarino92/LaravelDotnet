@@ -6,6 +6,10 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static bool IsUlid(object? value) =>
+        value is string { Length: 26 } text && text[0] is >= '0' and <= '7' &&
+        !text.AsSpan(1).ContainsAnyExcept("0123456789ABCDEFGHJKMNPQRSTVWXYZabcdefghjkmnpqrstvwxyz");
+
     public static bool IsAscii(string? value)
     {
         // These control characters are accepted by Laravel's portable-ascii dependency.

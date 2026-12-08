@@ -423,6 +423,31 @@ public class JsonValidatorTests
         Assert.Equal(ipv6, Validate(json, "ipv6").Count == 0);
     }
 
+    [Theory]
+    [InlineData("01ARZ3NDEKTSV4RRFFQ69G5FAV", true)]
+    [InlineData("01gd6r360bp37zj17nxb55yv40", true)]
+    [InlineData("01gd6r36-bp37z-17nx-55yv40", false)]
+    [InlineData("not-a-ulid", false)]
+    [InlineData("01ARZ3NDEKTSV4RRFFQ69G5FA", false)]
+    [InlineData("7ZZZZZZZZZZZZZZZZZZZZZZZZZ", true)]
+    [InlineData("8ZZZZZZZZZZZZZZZZZZZZZZZZZ", false)]
+    [InlineData("01ARZ3NDEKTSV4RRFFQ69G5FAI", false)]
+    [InlineData(null, false)]
+    public void ValidatesUlidStrings(string? text, bool passes)
+    {
+        Assert.Equal(passes, Str.IsUlid(text));
+        var errors = Validate(JsonSerializer.Serialize(new { foo = text }), "ulid");
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes) Assert.Equal("The foo field must be a valid ULID.", errors.First("foo"));
+    }
+
+    [Fact]
+    public void RejectsArraysAsUlids()
+    {
+        Assert.False(Str.IsUlid(new[] { "not", "a", "ulid" }));
+        Assert.Equal(1, Validate("""{"foo":["not","a","ulid"]}""", "ulid").Count);
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
