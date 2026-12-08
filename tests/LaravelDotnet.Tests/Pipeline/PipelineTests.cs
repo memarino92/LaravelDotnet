@@ -8,6 +8,34 @@ namespace LaravelDotnet.Tests.Pipeline;
 // Laravel tests/Pipeline/PipelineTest.php.
 public class PipelineTests
 {
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void WhenConditionallyAppendsAStage(bool condition)
+    {
+        string? observed = null;
+        var pipeline = PipelineBuilder.Send("foo");
+        Assert.Same(pipeline, pipeline.When(condition, p => p.Pipe((input, next) =>
+        {
+            observed = input;
+            return next(input);
+        })));
+        Assert.Null(observed);
+        Assert.Equal("foo", pipeline.ThenReturn());
+        Assert.Equal(condition ? "foo" : null, observed);
+    }
+
+    [Theory]
+    [InlineData(false, "selected")]
+    [InlineData(true, "fallback")]
+    public void UnlessSelectsTheMatchingConfigurationImmediately(bool condition, string expected)
+    {
+        var pipeline = PipelineBuilder.Send(10);
+        var selected = "";
+        Assert.Same(pipeline, pipeline.Unless(condition, _ => selected = "selected", _ => selected = "fallback"));
+        Assert.Equal(expected, selected);
+    }
+
     [Fact]
     public void PipesCanReplaceTheDestinationInputAndWrapItsResult()
     {
