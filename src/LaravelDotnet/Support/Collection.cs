@@ -79,6 +79,17 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public object? Max(string? path = null) => Extremum(FieldSelector(path), maximum: true);
 
+    public object? Median(string? path = null)
+    {
+        var rows = path is null ? this : Pluck(path);
+        var sorted = rows.items.Values.Where(value => value is not null)
+            .Order(Comparer<object?>.Create(Arr.CompareValues)).ToArray();
+        if (sorted.Length == 0) return null;
+        var middle = sorted.Length / 2;
+        if (sorted.Length % 2 == 1) return Arr.Copy(sorted[middle]);
+        return new Collection(new[] { sorted[middle - 1], sorted[middle] }).Average();
+    }
+
     public object? Min(Func<object?, object?> selector) => Extremum((value, _) => selector(value), maximum: false);
 
     public object? Max(Func<object?, object?> selector) => Extremum((value, _) => selector(value), maximum: true);
