@@ -5,6 +5,23 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static object?[][] CrossJoin(IEnumerable<IEnumerable> dimensions)
+    {
+        List<object?[]> products = [[]];
+        foreach (var dimension in dimensions)
+        {
+            var values = (Accessible(dimension) ? Entries(dimension).Select(pair => pair.Value) :
+                dimension.Cast<object?>()).ToArray();
+            if (values.Length == 0) return [];
+            var next = new List<object?[]>();
+            foreach (var product in products)
+                foreach (var value in values)
+                    next.Add([.. product, value]);
+            products = next;
+        }
+        return products.ToArray();
+    }
+
     public static object?[] Flatten(IEnumerable items, int depth = int.MaxValue)
     {
         var result = new List<object?>();
