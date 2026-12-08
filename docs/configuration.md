@@ -14,6 +14,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `CountBy()` counts occurrences of each value. Supply a field path or callback to choose the group. Each enumeration reads the full source, including entries with repeated source keys, and returns counts in the order the groups first appeared.
 
+`Median()` and `Mode()` collect the source immediately and ignore nulls. Supply a field path to summarize values from rows. The median averages the middle pair for even counts. The mode returns every most-frequent value in first-seen order. Both return null when no non-null values remain.
+
 `GroupBy(path)` collects the source on enumeration and returns an eager `Collection` for each group within the lazy result. Use `GroupByValue` for callback keys or `GroupByMany` for nested groups. Pass `preserveKeys: true` to retain source keys inside groups. An array-valued grouping field places a row in each listed group.
 
 `MapToDictionary` and `MapToGroups` accept a callback returning a group key and a value for each row. Both collect the source on enumeration. `MapToDictionary` returns an array of values per group, while `MapToGroups` wraps each group in a lazy collection.
