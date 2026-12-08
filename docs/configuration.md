@@ -1,5 +1,9 @@
 # Configuration and array helpers
 
+## Collections
+
+Use `Collection.Make(source)` or `new Collection(source)` to collect a scalar, sequence, or map. Numeric keys use invariant strings. `All()` returns a copy of the keyed items. `Count`, `IsEmpty`, and `IsNotEmpty` describe the collection.
+
 ## Fluent attributes
 
 `fluent.Only("name", "developer.city")` returns a copied map containing the selected paths, retaining present null values and skipping missing paths. `Except` returns a copied map with the specified paths removed.

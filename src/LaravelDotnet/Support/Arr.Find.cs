@@ -34,7 +34,7 @@ public static partial class Arr
     public static bool Some(object items, Func<object?, string, bool> predicate) =>
         IterableEntries(items).Any(entry => predicate(entry.Value, entry.Key));
 
-    private static IEnumerable<KeyValuePair<string, object?>> IterableEntries(object items) =>
+    internal static IEnumerable<KeyValuePair<string, object?>> IterableEntries(object items) =>
         items is IEnumerable<KeyValuePair<string, object?>> pairs ? pairs :
             !Accessible(items) && items is IEnumerable sequence && items is not string
                 ? sequence.Cast<object?>().Select((item, index) => KeyValuePair.Create(index.ToString(CultureInfo.InvariantCulture), item))
