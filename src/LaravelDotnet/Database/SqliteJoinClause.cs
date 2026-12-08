@@ -4,10 +4,27 @@ public sealed class SqliteJoinClause
 {
     private readonly List<string> conditions = [];
 
-    private readonly int scope;
+    private readonly string scope;
+    private int nextGroup;
     internal List<(string Name, object Value)> Bindings { get; } = [];
 
-    internal SqliteJoinClause(int scope) => this.scope = scope;
+    internal SqliteJoinClause(int scope) : this(scope.ToString(System.Globalization.CultureInfo.InvariantCulture)) { }
+
+    private SqliteJoinClause(string scope) => this.scope = scope;
+
+    public SqliteJoinClause Where(Action<SqliteJoinClause> configure) => Group("and", configure);
+    public SqliteJoinClause OrWhere(Action<SqliteJoinClause> configure) => Group("or", configure);
+    public SqliteJoinClause On(Action<SqliteJoinClause> configure) => Group("and", configure);
+    public SqliteJoinClause OrOn(Action<SqliteJoinClause> configure) => Group("or", configure);
+
+    private SqliteJoinClause Group(string conjunction, Action<SqliteJoinClause> configure)
+    {
+        var nested = new SqliteJoinClause(FormattableString.Invariant($"{scope}_g{nextGroup++}"));
+        configure(nested);
+        if (nested.conditions.Count == 0) return this;
+        Bindings.AddRange(nested.Bindings);
+        return Append(conjunction, $"({string.Join(" ", nested.conditions)})");
+    }
 
     public SqliteJoinClause Where(string column, object? value) => Where(column, "=", value);
     public SqliteJoinClause Where(string column, string comparison, object? value) =>
