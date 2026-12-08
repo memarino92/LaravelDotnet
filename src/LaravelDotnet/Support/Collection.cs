@@ -23,6 +23,16 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public static Collection Make(object? items = null) => new(items);
 
+    public static Collection Wrap(object? value) => Wrap(value, entries => new Collection(entries));
+
+    public static TCollection Wrap<TCollection>(object? value, Func<Dictionary<string, object?>, TCollection> factory)
+        where TCollection : Collection =>
+        factory(value is Collection rows ? rows.All() : Arr.Wrap(value));
+
+    public static object? Unwrap(object? value) => value is Collection rows ? rows.All() : value;
+
+    public Collection Collect() => new(items);
+
     public static Collection Range(int from, int to, int step = 1)
     {
         var distance = (long)to - from;

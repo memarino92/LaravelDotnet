@@ -5,6 +5,36 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    private sealed class WrappedCollection(object entries) : Collection(entries);
+
+    [Fact]
+    public void WrapPreservesArraysAndCollectionsAndTreatsOtherObjectsAsSingleEntries()
+    {
+        Assert.Empty(Collection.Wrap(null));
+        Assert.Equal("foo", Assert.Single(Collection.Wrap("foo")).Value);
+        Assert.Equal("foo", Assert.Single(Collection.Wrap(new[] { "foo" })).Value);
+        var row = new { Name = "foo" };
+        Assert.Same(row, Assert.Single(Collection.Wrap(row)).Value);
+        var source = new Collection(new Dictionary<string, object?> { ["name"] = "foo" });
+        Assert.Equal(source.ToArray(), Collection.Wrap(source).ToArray());
+        var derived = Collection.Wrap(source, entries => new WrappedCollection(entries));
+        Assert.Equal(source.ToArray(), derived.ToArray());
+    }
+
+    [Fact]
+    public void UnwrapExtractsCollectionItemsAndCollectCreatesAnIndependentBaseCollection()
+    {
+        var values = new[] { "foo" };
+        Assert.Same(values, Collection.Unwrap(values));
+        Assert.Equal("foo", Collection.Unwrap("foo"));
+        var source = new WrappedCollection(new Dictionary<string, object?> { ["a"] = 1, ["b"] = 2, ["c"] = 3 });
+        Assert.Equal(source.All(), Assert.IsType<Dictionary<string, object?>>(Collection.Unwrap(source)));
+        var copy = Assert.IsType<Collection>(source.Collect());
+        Assert.Equal(source.ToArray(), copy.ToArray());
+        copy.Forget("a");
+        Assert.True(source.Has("a"));
+    }
+
     [Fact]
     public void SortKeysOrdersNamedEntriesWithoutChangingTheirValuesOrSourceOrder()
     {
