@@ -140,18 +140,19 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public object Sum(Func<object?, object?> selector) => Sum((value, _) => selector(value));
 
-    public object Sum(Func<object?, string, object?> selector) => NumericAggregate(selector, average: false)!;
+    public object Sum(Func<object?, string, object?> selector) => NumericAggregate(this, selector, average: false)!;
 
-    public object? Average(string? path = null) => NumericAggregate(FieldSelector(path), average: true);
+    public object? Average(string? path = null) => NumericAggregate(this, FieldSelector(path), average: true);
 
-    public object? Average(Func<object?, object?> selector) => NumericAggregate((value, _) => selector(value), average: true);
+    public object? Average(Func<object?, object?> selector) => NumericAggregate(this, (value, _) => selector(value), average: true);
 
-    private object? NumericAggregate(Func<object?, string, object?> selector, bool average)
+    internal static object? NumericAggregate(IEnumerable<KeyValuePair<string, object?>> entries,
+        Func<object?, string, object?> selector, bool average)
     {
         long whole = 0;
         double? floating = null;
-        var count = 0;
-        foreach (var (key, value) in this)
+        long count = 0;
+        foreach (var (key, value) in entries)
         {
             if (selector(value, key) is not { } resolved) continue;
             count++;

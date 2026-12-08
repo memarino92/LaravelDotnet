@@ -7,6 +7,29 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void SumUsesValuesFieldsOrCallbacksAndCountsRepeatedSourceKeys()
+    {
+        var rows = LazyCollection.Make(new[] { new { foo = 50 }, new { foo = 50 } }).KeyBy(_ => "same");
+        Assert.Equal(100L, rows.Sum("foo"));
+        Assert.Equal(100L, rows.Sum(row => new Fluent(row!).Get("foo")));
+        Assert.Equal(15L, LazyCollection.Range(1, 5).Sum());
+        Assert.Equal(0L, LazyCollection.Make().Sum("foo"));
+    }
+
+    [Fact]
+    public void AverageIgnoresNullsAndPreservesIntegralOrFractionalResults()
+    {
+        var rows = LazyCollection.Make(new object?[] { 10, 20, null }).Map(value => new { foo = value });
+        Assert.Equal(15L, rows.Average("foo"));
+        Assert.Equal(15L, rows.Average(row => new Fluent(row!).Get("foo")));
+        Assert.Equal(3L, LazyCollection.Range(1, 5).Average());
+        Assert.Null(LazyCollection.Make().Average());
+        Assert.Equal(3L, LazyCollection.Make(new[] { "4", "2" }).Average());
+        Assert.Equal(1.5, LazyCollection.Range(1, 2).KeyBy(_ => "same").Average());
+        Assert.Equal(0L, LazyCollection.Make(new[] { 0 }).Average());
+    }
+
+    [Fact]
     public void MedianReturnsTheMiddleValueOrAverageOfTheMiddlePair()
     {
         Assert.Equal(2L, LazyCollection.Make(new[] { 1, 2, 2, 4 }).Median());
