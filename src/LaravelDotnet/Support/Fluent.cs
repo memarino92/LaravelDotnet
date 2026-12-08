@@ -22,6 +22,11 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
     public object? Value(string key, object? fallback = null) =>
         attributes.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
 
+    public object? Get(string? path, object? fallback = null) =>
+        Arr.Copy(Arr.ReadRowPath(attributes, path?.Split('.') ?? [], 0, fallback));
+
+    public Fluent Scope(string? path, object? fallback = null) => new(Arr.Wrap(Get(path, fallback)));
+
     public Fluent Fill(IEnumerable<KeyValuePair<string, object?>> values)
     {
         var updates = new Dictionary<string, object?>(StringComparer.Ordinal);

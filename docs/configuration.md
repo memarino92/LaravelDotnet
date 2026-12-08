@@ -2,6 +2,8 @@
 
 ## Fluent attributes
 
+`fluent.Get("user.name")` follows a dotted path through attributes. `fluent.Scope("authors.taylor.products")` returns an independent Fluent instance containing that subtree. A scalar becomes a single indexed attribute. Both methods accept a fallback for missing paths.
+
 `LaravelDotnet.Support.Fluent` holds ordered attributes. Construct it from key/value pairs, read or write literal keys with the indexer, and use `Fill` to merge more attributes. `Value(key, fallback)` uses the fallback only for a missing key. Enumerate the attributes or call `ToDictionary()` for a snapshot.
 
 `Arr.PrependKeysWith(items, "test.")` adds the literal prefix to every top-level key, including numeric list indexes. Nested keys retain their original names.
