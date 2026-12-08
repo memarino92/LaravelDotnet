@@ -6,6 +6,36 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void GroupMappingsAppendSelectedValuesInSourceOrder()
+    {
+        var rows = new Collection(new[] { new { id = 1, name = "A" }, new { id = 2, name = "B" },
+            new { id = 3, name = "C" }, new { id = 4, name = "B" } });
+        static (string, object?) SelectId(object? row, string key)
+        {
+            var data = new Fluent(row!);
+            return (data.String("name"), data.Get("id"));
+        }
+        var dictionary = rows.MapToDictionary(SelectId);
+        Assert.Equal(new[] { "A", "B", "C" }, dictionary.All().Keys);
+        Assert.Equal(new object?[] { 1 }, Assert.IsType<object?[]>(dictionary.Get("A")));
+        Assert.Equal(new object?[] { 2, 4 }, Assert.IsType<object?[]>(dictionary.Get("B")));
+        Assert.Equal(new object?[] { 3 }, Assert.IsType<object?[]>(dictionary.Get("C")));
+        var groups = rows.MapToGroups(SelectId);
+        Assert.Equal(new object?[] { 2, 4 }, Assert.IsType<Collection>(groups.Get("B")).All().Values);
+    }
+
+    [Fact]
+    public void GroupMappingsReceiveTheOriginalKeys()
+    {
+        var rows = new Collection(new[] { 1, 2, 3, 2, 1 });
+        var groups = rows.MapToGroups((value, key) => (value!.ToString()!, key));
+        Assert.Equal(new[] { "0", "4" }, Assert.IsType<Collection>(groups.Get("1")).All().Values);
+        Assert.Equal(new[] { "1", "3" }, Assert.IsType<Collection>(groups.Get("2")).All().Values);
+        Assert.Equal("2", Assert.Single(Assert.IsType<Collection>(groups.Get("3"))).Value);
+        Assert.Equal(new object?[] { 1, 2, 3, 2, 1 }, rows.All().Values);
+    }
+
+    [Fact]
     public void MapWithKeysCanEmitSeveralEntriesAndReplaceAnEarlierKey()
     {
         var rows = new Collection(new[] { new { id = "1", name = "A" }, new { id = "2", name = "B" },
