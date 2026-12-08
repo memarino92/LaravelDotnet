@@ -469,6 +469,13 @@ public sealed class SqliteQueryBuilder(string table)
         DbConnection connection, object? id, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null) =>
         Where("id", id).First(connection, selectedColumns, transaction);
 
+    public object? FindOr(DbConnection connection, object? id, Func<object?> fallback,
+        IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null)
+    {
+        ArgumentNullException.ThrowIfNull(fallback);
+        return Find(connection, id, selectedColumns, transaction) ?? fallback();
+    }
+
     public IReadOnlyDictionary<string, object?> FirstOrFail(
         DbConnection connection, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null) =>
         First(connection, selectedColumns, transaction) ?? throw new RecordNotFoundException();

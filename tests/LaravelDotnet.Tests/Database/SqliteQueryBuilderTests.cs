@@ -631,6 +631,24 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void FindOrReturnsTheRequestedColumnsOrCallsTheFallback()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, name); insert into users values (1, 'Jane')";
+        setup.ExecuteNonQuery();
+        static object UnexpectedFallback() => throw new InvalidOperationException();
+        var all = new SqliteQueryBuilder("users").FindOr(db, 1, UnexpectedFallback);
+        Assert.Equal(new[] { "id", "name" }, Assert.IsAssignableFrom<IReadOnlyDictionary<string, object?>>(all).Keys);
+        var projected = new SqliteQueryBuilder("users").FindOr(db, 1, UnexpectedFallback, ["name"]);
+        var entry = Assert.Single(Assert.IsAssignableFrom<IReadOnlyDictionary<string, object?>>(projected));
+        Assert.Equal("name", entry.Key);
+        Assert.Equal("Jane", entry.Value);
+        Assert.Equal("callback result", new SqliteQueryBuilder("users").FindOr(db, 2, () => "callback result"));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
