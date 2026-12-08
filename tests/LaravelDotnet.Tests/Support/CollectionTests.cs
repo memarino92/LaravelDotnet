@@ -5,6 +5,31 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    private sealed record ArrayableItem(string Value) : IArrayable
+    {
+        public object ToArrayValue() => Value + ".array";
+    }
+
+    [Fact]
+    public void DictionaryExportCallsTheArrayRepresentationOfEachItem()
+    {
+        var foo = new ArrayableItem("foo");
+        var rows = new Collection(new Dictionary<string, object?> { ["a"] = foo, ["b"] = new ArrayableItem("bar") });
+        Assert.Equal(new Dictionary<string, object?> { ["a"] = "foo.array", ["b"] = "bar.array" }, rows.ToDictionary());
+        Assert.Same(foo, rows.Get("a"));
+        Assert.Equal("""{"a":"foo.array","b":"bar.array"}""", rows.ToJson());
+    }
+
+    [Fact]
+    public void DictionaryExportConvertsNestedCollectionsAndFluentRows()
+    {
+        var nested = new Collection(new object[] { new Fluent(new { name = "Taylor" }) });
+        var result = new Collection(new object[] { nested }).ToDictionary();
+        var list = Assert.IsType<Dictionary<string, object?>>(result["0"]);
+        var row = Assert.IsType<Dictionary<string, object?>>(list["0"]);
+        Assert.Equal("Taylor", row["name"]);
+    }
+
     private sealed class JsonProjection : Collection
     {
         public int Calls { get; private set; }

@@ -5,7 +5,7 @@ namespace LaravelDotnet.Support;
 
 public delegate void CollectionAccumulator<T>(ref T result, object? value, string key);
 
-public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
+public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable
 {
     private Dictionary<string, object?> items;
 
@@ -33,6 +33,12 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public static object? Unwrap(object? value) => value is Collection rows ? rows.All() : value;
 
     public Collection Collect() => new(items);
+
+    public Dictionary<string, object?> ToDictionary() =>
+        items.ToDictionary(pair => pair.Key, pair => pair.Value is IArrayable item ? item.ToArrayValue() : Arr.Copy(pair.Value),
+            StringComparer.Ordinal);
+
+    object IArrayable.ToArrayValue() => ToDictionary();
 
     public virtual object? JsonSerialize() => All();
 
