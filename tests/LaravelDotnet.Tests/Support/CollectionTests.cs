@@ -6,6 +6,29 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void AssociativeSetOperationsRequireBothAKeyAndAValueMatch()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["a"] = "green", ["b"] = "brown", ["c"] = "blue", ["0"] = "red" });
+        var other = new Collection(new Dictionary<string, object?> { ["a"] = "green", ["b"] = "yellow", ["0"] = "blue", ["1"] = "red" });
+        Assert.Equal(KeyValuePair.Create<string, object?>("a", "green"), Assert.Single(rows.IntersectAssoc(other)));
+        Assert.Equal(new[] { "b", "c", "0" }, rows.DiffAssoc(other).All().Keys);
+        Assert.Empty(rows.IntersectAssoc(null));
+        Assert.Equal(rows.ToArray(), rows.DiffAssoc(null).ToArray());
+    }
+
+    [Fact]
+    public void AssociativeSetComparatorsApplyOnlyToKeys()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["a"] = "green", ["b"] = "brown", ["c"] = "blue", ["0"] = "red" });
+        var other = new Collection(new Dictionary<string, object?> { ["a"] = "GREEN", ["B"] = "brown", ["0"] = "yellow", ["1"] = "red" });
+        Comparison<string> compare = StringComparer.OrdinalIgnoreCase.Compare;
+        Assert.Equal(rows.ToArray(), rows.DiffAssoc(other).ToArray());
+        Assert.Equal(KeyValuePair.Create<string, object?>("b", "brown"), Assert.Single(rows.IntersectAssocUsing(other, compare)));
+        Assert.Equal(new[] { "a", "c", "0" }, rows.DiffAssocUsing(other, compare).All().Keys);
+        Assert.Empty(rows.IntersectAssocUsing(null, compare));
+    }
+
+    [Fact]
     public void ValueSetOperationsIgnoreKeysAndKeepEveryMatchingOccurrence()
     {
         var rows = new Collection(new Dictionary<string, object?> { ["id"] = 1, ["first_word"] = "Hello", ["again"] = "Hello" });
