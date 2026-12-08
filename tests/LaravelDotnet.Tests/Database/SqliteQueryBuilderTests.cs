@@ -451,6 +451,24 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void OrdersByLatestTimestamp()
+    {
+        var users = new SqliteQueryBuilder("users").Latest();
+        Assert.Equal("select * from \"users\" order by \"created_at\" desc", users.ToSql());
+        Assert.Equal("select * from \"users\" order by \"created_at\" desc limit 1", users.Limit(1).ToSql());
+        Assert.Equal("select * from \"users\" order by \"updated_at\" desc", new SqliteQueryBuilder("users").Latest("updated_at").ToSql());
+    }
+
+    [Fact]
+    public void OrdersByOldestTimestamp()
+    {
+        var users = new SqliteQueryBuilder("users").Oldest();
+        Assert.Equal("select * from \"users\" order by \"created_at\" asc", users.ToSql());
+        Assert.Equal("select * from \"users\" order by \"created_at\" asc limit 1", users.Limit(1).ToSql());
+        Assert.Equal("select * from \"users\" order by \"updated_at\" asc", new SqliteQueryBuilder("users").Oldest("updated_at").ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
