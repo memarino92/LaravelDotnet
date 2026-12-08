@@ -62,6 +62,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `new SqliteQueryBuilder("users").Insert(connection, new Dictionary<string, object?> { ["email"] = email })` inserts one row. Each value is bound separately. An empty dictionary succeeds without inserting a row. Supply an optional transaction to include the insert in a larger operation.
 
+Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite statement. Each row must supply the same columns, in any order. An empty sequence succeeds without writing.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

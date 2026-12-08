@@ -708,6 +708,26 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void BatchInsertsMatchColumnsByNameAndExecuteAsOneStatement()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id integer primary key, name)";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users");
+        var first = new Dictionary<string, object?> { ["id"] = 1, ["name"] = "one" };
+        var second = new Dictionary<string, object?> { ["name"] = "two", ["id"] = 2 };
+        Assert.True(users.Insert(db, Array.Empty<Dictionary<string, object?>>()));
+        Assert.Throws<SqliteException>(() => users.Insert(db, new[] { first, first }));
+        Assert.True(users.DoesntExist(db));
+        Assert.Throws<ArgumentException>(() => users.Insert(db, new[] { first, new Dictionary<string, object?> { ["id"] = 2, ["other"] = "bad" } }));
+        Assert.True(users.DoesntExist(db));
+        Assert.True(users.Insert(db, new[] { first, second }));
+        Assert.Equal(new[] { "one", "two" }, users.OrderBy("id").Get(db).Select(row => row["name"]));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
