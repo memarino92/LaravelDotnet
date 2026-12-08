@@ -5,6 +5,36 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void PrefixOperationsUseStrictValuesAndStopAtTheFirstBoundary()
+    {
+        var rows = new Collection(new[] { 1, 1, 2, 2, 3, 3, 4, 4 });
+        Assert.Equal(rows.All(), rows.SkipUntilValue(1).All());
+        Assert.Equal(new object?[] { 3, 3, 4, 4 }, rows.SkipUntilValue(3).All().Values);
+        Assert.Empty(rows.SkipUntilValue(5));
+        Assert.Equal(new object?[] { 2, 2, 3, 3, 4, 4 }, rows.SkipWhileValue(1).All().Values);
+        Assert.Equal(rows.All(), rows.SkipWhileValue(2).All());
+        Assert.Equal(rows.All(), rows.SkipWhileValue(5).All());
+        Assert.Equal(new object?[] { 1, 1 }, rows.TakeWhileValue(1).All().Values);
+        Assert.Empty(rows.TakeWhileValue(2));
+        Assert.Equal(new object?[] { 1, 1, 2, 2 }, rows.TakeUntilValue(3).All().Values);
+        Assert.Equal(rows.All(), rows.TakeUntilValue("3").All());
+        Assert.Equal(new[] { "1" }, new Collection(new object?[] { 1, null }).SkipUntilValue(null).All().Keys);
+    }
+
+    [Fact]
+    public void PrefixPredicatesReceiveOriginalKeysAndShortCircuit()
+    {
+        var rows = new Collection(new { a = 1, b = 2, c = 3, d = 4 });
+        bool BeforeThree(object? value, string key) => key != "d" ? (int)value! < 3 : throw new InvalidOperationException();
+        Assert.Equal(new[] { "a", "b" }, rows.TakeWhile(BeforeThree).All().Keys);
+        Assert.Equal(new[] { "c", "d" }, rows.SkipWhile(BeforeThree).All().Keys);
+        Assert.Equal(new[] { "a", "b" }, rows.TakeUntil((_, key) => key == "c").All().Keys);
+        Assert.Equal(new[] { "c", "d" }, rows.SkipUntil((_, key) => key == "c").All().Keys);
+        Assert.Empty(rows.SkipUntil((_, _) => false));
+        Assert.Equal(rows.All(), rows.TakeUntil((_, _) => false).All());
+    }
+
     [Theory]
     [InlineData(3, null, "4,5,6,7,8")]
     [InlineData(-3, null, "6,7,8")]
