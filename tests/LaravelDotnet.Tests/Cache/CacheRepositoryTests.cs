@@ -7,6 +7,24 @@ namespace LaravelDotnet.Tests.Cache;
 public class CacheRepositoryTests
 {
     [Fact]
+    public void ClearingTheStoreAndFlushingLocksActOnIndependentState()
+    {
+        var cache = new CacheRepository(new());
+        cache.Put("one", 1);
+        cache.Put("two", 2);
+        var lease = cache.Store.Lock("one");
+        Assert.True(lease.Acquire());
+        Assert.True(cache.Clear());
+        Assert.Empty(cache.Store.All());
+        Assert.True(lease.IsOwnedByCurrentProcess());
+        cache.Put("one", 3);
+        Assert.True(cache.SupportsFlushingLocks);
+        Assert.True(cache.FlushLocks());
+        Assert.False(lease.IsLocked());
+        Assert.Equal(3, cache.Get("one"));
+    }
+
+    [Fact]
     public async Task RunsCallbackUnderTheRequestedLeaseAndReleasesIt()
     {
         var cache = new CacheRepository(new());

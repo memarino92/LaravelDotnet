@@ -47,6 +47,10 @@ public sealed partial class CacheRepository(ArrayCacheStore store)
     public object? Pull(string key, object? fallback = null) => Store.Take(key) ?? fallback;
     public bool Forget(string key) => Store.Forget(key);
 
+    public bool Clear() => Store.Flush();
+    public bool SupportsFlushingLocks => true;
+    public bool FlushLocks() => Store.FlushLocks();
+
     public bool ForgetMany(IEnumerable<string> keys)
     {
         var removedAll = true;
