@@ -82,6 +82,8 @@ Call `store.Lock("invoice:42", TimeSpan.FromSeconds(30))` to create a lock handl
 
 Use `handle.TryRun(action)` to run work immediately if the lease is available. Use `await handle.BlockAsync(wait, async token => ...)` to wait for a lease, run the callback, and release it even if the callback throws. The overload without a callback transfers responsibility for release to the caller. Contention beyond the wait raises `TimeoutException`. Waiting supports cancellation.
 
+Wrap the store in `new CacheRepository(store)` for Laravel's application-level cache behavior. With `Put`, omitting the lifetime stores the value indefinitely and passing zero removes it. `Add` writes a missing key, `Pull` reads and removes it, and `Remember("menu", lifetime, LoadMenu)` computes the value on a miss. `RememberWithWarmth` also reports whether the value was already cached. A cached null counts as a miss. [Laravel cache repository tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheRepositoryTest.php)
+
 ## Validation
 
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.
