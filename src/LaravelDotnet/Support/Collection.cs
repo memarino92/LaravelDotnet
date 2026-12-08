@@ -43,6 +43,15 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public int Count => items.Count;
     public bool IsEmpty => Count == 0;
     public bool IsNotEmpty => Count != 0;
+
+    public Collection When(object? condition, Func<Collection, object?, Collection?> callback,
+        Func<Collection, object?, Collection?>? otherwise = null) =>
+        (Arr.Truthy(condition) ? callback : otherwise)?.Invoke(this, condition) ?? this;
+
+    public Collection Unless(object? condition, Func<Collection, object?, Collection?> callback,
+        Func<Collection, object?, Collection?>? otherwise = null) =>
+        (Arr.Truthy(condition) ? otherwise : callback)?.Invoke(this, condition) ?? this;
+
     public Dictionary<string, object?> All() => Arr.CopyMap(items);
 
     public object? Get(string? key, object? fallback = null) =>

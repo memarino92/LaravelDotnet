@@ -5,6 +5,31 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void WhenPassesTheConditionToTheSelectedCallback()
+    {
+        var names = new Collection(new[] { "michael", "tom" });
+        var added = names.When("adam", (rows, name) => rows.Concat(new[] { name }));
+        Assert.Equal(new[] { "michael", "tom", "adam" }, added.All().Values);
+        Assert.Same(names, names.When(false, (_, _) => throw new InvalidOperationException()));
+        var fallback = names.When("0", (_, _) => throw new InvalidOperationException(),
+            (rows, _) => rows.Concat(new[] { "taylor" }));
+        Assert.Equal(new[] { "michael", "tom", "taylor" }, fallback.All().Values);
+        Assert.Same(names, names.When(true, (_, _) => null));
+    }
+
+    [Fact]
+    public void UnlessRunsTheCallbackForFalsyConditionsAndTheDefaultForTruthyOnes()
+    {
+        var names = new Collection(new[] { "michael", "tom" });
+        var added = names.Unless(false, (rows, _) => rows.Concat(new[] { "caleb" }));
+        Assert.Equal(new[] { "michael", "tom", "caleb" }, added.All().Values);
+        Assert.Same(names, names.Unless(true, (_, _) => throw new InvalidOperationException()));
+        var fallback = names.Unless("taylor", (_, _) => throw new InvalidOperationException(),
+            (rows, name) => rows.Concat(new[] { name }));
+        Assert.Equal(new[] { "michael", "tom", "taylor" }, fallback.All().Values);
+    }
+
     [Theory]
     [InlineData("dictionary")]
     [InlineData("collection")]
