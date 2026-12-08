@@ -32,6 +32,18 @@ public sealed class SqliteJoinClause
 
     public SqliteJoinClause OrWhereNotNull(string column) => OrWhere(column, "!=", null);
 
+    public SqliteJoinClause WhereIn<T>(string column, IEnumerable<T> values) =>
+        Append("and", SqliteQueryBuilder.CompileMembership(column, values, false, Bind));
+
+    public SqliteJoinClause OrWhereIn<T>(string column, IEnumerable<T> values) =>
+        Append("or", SqliteQueryBuilder.CompileMembership(column, values, false, Bind));
+
+    public SqliteJoinClause WhereNotIn<T>(string column, IEnumerable<T> values) =>
+        Append("and", SqliteQueryBuilder.CompileMembership(column, values, true, Bind));
+
+    public SqliteJoinClause OrWhereNotIn<T>(string column, IEnumerable<T> values) =>
+        Append("or", SqliteQueryBuilder.CompileMembership(column, values, true, Bind));
+
     public SqliteJoinClause On(string first, string second) => On(first, "=", second);
 
     public SqliteJoinClause On(string first, string comparison, string second) =>
