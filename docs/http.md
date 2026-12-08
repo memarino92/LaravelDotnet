@@ -32,6 +32,8 @@ After `var input = await request.ReadLaravelInputAsync()`, use `input.Uuid("id")
 
 ## Paths and URLs
 
+`request.Root()` returns the origin and the application's encoded path base. For an app mounted at `/shop`, a request to `/shop/products?page=2` returns a root ending in `/shop`.
+
 `request.LaravelHost()` returns the lowercase hostname. `request.HttpHost()` includes a nondefault port, and `request.SchemeAndHttpHost()` includes the scheme too. For `https://example.com:8443/path`, they return `example.com`, `example.com:8443`, and `https://example.com:8443` respectively.
 
 Import `LaravelDotnet.Http` for request path helpers. `request.LaravelPath()` strips surrounding slashes, returning `/` for the root. `DecodedPath()` decodes the application-relative path once, `Segment(1)` reads its first nonempty segment, and `PathIs("posts/*", "/")` tests wildcard patterns. Query strings and the application's mount path are excluded. [Laravel request tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Http/HttpRequestTest.php)

@@ -9,6 +9,22 @@ namespace LaravelDotnet.Tests.Http;
 public class RequestUrlTests
 {
     [Theory]
+    [InlineData("", "http://example.com")]
+    [InlineData("/", "http://example.com")]
+    [InlineData("/shop/", "http://example.com/shop")]
+    [InlineData("/my store", "http://example.com/my%20store")]
+    public void RootIncludesOnlyTheOriginAndApplicationBase(string pathBase, string expected)
+    {
+        var request = new DefaultHttpContext().Request;
+        request.Scheme = "http";
+        request.Host = new HostString("example.com");
+        request.PathBase = pathBase;
+        request.Path = "/foo/bar/script.php";
+        request.QueryString = new("?test");
+        Assert.Equal(expected, request.Root());
+    }
+
+    [Theory]
     [InlineData("http", "example.com", "example.com", "example.com")]
     [InlineData("https", "example.com", "example.com", "example.com")]
     [InlineData("http", "example.com:8080", "example.com", "example.com:8080")]
