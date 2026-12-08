@@ -219,10 +219,10 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>,
 
     private static object? JsonValue(object? value, int depth, int maxDepth)
     {
-        if (value is Collection collection)
+        if (value is IJsonSerializable serializable)
         {
             if (depth >= maxDepth) throw new JsonException("Collection exceeds the allowed JSON depth.");
-            value = collection.JsonSerialize();
+            value = serializable.JsonSerialize();
         }
         if (value is Fluent fluent) value = fluent.attributes;
         else if (value is IArrayable item)

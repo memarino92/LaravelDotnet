@@ -5,6 +5,35 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    private sealed record JsonItem(object? Value) : IJsonSerializable
+    {
+        public object? JsonSerialize() => Value;
+    }
+
+    private sealed class IterableJsonItem : List<string>, IJsonSerializable
+    {
+        public object JsonSerialize() => throw new InvalidOperationException();
+    }
+
+    [Fact]
+    public void ConstructorReadsArrayAndJsonRepresentationsAndWrapsScalarResults()
+    {
+        var fields = new Dictionary<string, object?> { ["foo"] = "bar" };
+        Assert.Equal(fields, Collection.Make(new JsonItem(fields)).All());
+        Assert.Equal("foo", Assert.Single(new Collection(new JsonItem("foo"))).Value);
+        Assert.Equal("foo.array", Assert.Single(new Collection(new ArrayableItem("foo"))).Value);
+        var rows = new Collection(new object[] { new JsonItem("foo.json"), new ArrayableItem("bar") });
+        Assert.Equal("""["foo.json","bar.array"]""", rows.ToJson());
+        Assert.Same(rows.Get("0"), new Collection(rows).Get("0"));
+    }
+
+    [Fact]
+    public void ConstructorUsesIterableEntriesBeforeJsonProjection()
+    {
+        var item = new IterableJsonItem { "first", "second" };
+        Assert.Equal(new[] { "first", "second" }, new Collection(item).All().Values);
+    }
+
     private sealed record ArrayableItem(string Value) : IArrayable
     {
         public object ToArrayValue() => Value + ".array";
