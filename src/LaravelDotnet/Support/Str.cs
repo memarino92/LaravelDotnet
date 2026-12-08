@@ -7,6 +7,28 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static bool StartsWith(object? value, object? needles) => HasAffix(value, needles, prefix: true);
+    public static bool EndsWith(object? value, object? needles) => HasAffix(value, needles, prefix: false);
+    public static bool DoesntStartWith(object? value, object? needles) => !StartsWith(value, needles);
+    public static bool DoesntEndWith(object? value, object? needles) => !EndsWith(value, needles);
+
+    private static bool HasAffix(object? value, object? needles, bool prefix)
+    {
+        if (value is null) return false;
+        var text = StringValue(value);
+        bool Match(object? item)
+        {
+            var needle = StringValue(item);
+            return needle.Length > 0 && (prefix ? text.StartsWith(needle, StringComparison.Ordinal)
+                : text.EndsWith(needle, StringComparison.Ordinal));
+        }
+        if (needles is IDictionary dictionary) needles = dictionary.Values;
+        if (needles is not IEnumerable sequence || needles is string) return Match(needles);
+        foreach (var item in sequence)
+            if (Match(item)) return true;
+        return false;
+    }
+
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
     public static bool IsJson(object? value)

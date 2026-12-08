@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Validation;
 
@@ -15,9 +16,7 @@ public sealed partial class JsonValidator
             var text = TextOrNumber(value);
             if (text is not null)
             {
-                var match = choices.Any(choice => choice.Length > 0 && (prefix
-                    ? text.StartsWith(choice, StringComparison.Ordinal)
-                    : text.EndsWith(choice, StringComparison.Ordinal)));
+                var match = prefix ? Str.StartsWith(text, choices) : Str.EndsWith(text, choices);
                 if (match != negate) return null;
             }
             return $"must {(negate ? "not " : "")}{(prefix ? "start" : "end")} with one of the following: {string.Join(", ", choices)}.";
