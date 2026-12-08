@@ -46,6 +46,8 @@ In middleware or a handler, call `context.SetRouteUrlDefaults(new { tenant = "ac
 
 Use `MapLaravelPost`, `MapLaravelPut`, `MapLaravelPatch`, `MapLaravelDelete`, `MapLaravelOptions`, or `MapLaravelQuery` for a specific HTTP method. Use `app.MapLaravelMatch("/webhook", ["GET", "POST"], handler)` to share a handler across methods. Including GET also enables HEAD. `MapLaravelAny` accepts the eight verbs in Laravel's router, including QUERY.
 
+Use `app.MapLaravelFallback(() => Results.Text("Page missing", statusCode: 404))` to handle unmatched GET and HEAD requests. Applying it to `app.MapGroup("/prefix")` scopes the fallback to that prefix. Ordinary routes, including catch-all routes, take precedence regardless of registration order. [Laravel fallback tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Routing/FallbackRouteTest.php)
+
 ## Resolve a model from a route
 
 Register an `IRouteModelResolver<Post>` in dependency injection and declare a `RouteModel<Post>` handler parameter. The resolver receives the URL value, the optional binding field, and the request cancellation token. Return a model on success or null when the record is missing.

@@ -17,6 +17,10 @@ public static class LaravelRouteExtensions
     public static RouteHandlerBuilder MapLaravelGet(this IEndpointRouteBuilder endpoints, string uri, Delegate handler)
         => endpoints.MapLaravelMatch(uri, [HttpMethods.Get], handler);
 
+    /// <summary>Handles otherwise unmatched GET and HEAD paths within the current route group.</summary>
+    public static RouteHandlerBuilder MapLaravelFallback(this IEndpointRouteBuilder endpoints, Delegate handler)
+        => endpoints.MapLaravelGet("/{**fallbackPlaceholder}", handler).WithOrder(int.MaxValue);
+
     public static RouteHandlerBuilder MapLaravelPost(this IEndpointRouteBuilder endpoints, string uri, Delegate handler)
         => endpoints.MapLaravelMatch(uri, [HttpMethods.Post], handler);
 
