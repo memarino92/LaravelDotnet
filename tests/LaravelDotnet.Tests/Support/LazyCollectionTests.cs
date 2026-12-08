@@ -7,6 +7,39 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void PartitionPreservesKeysAndSupportsFieldsComparisonsAndCallbacks()
+    {
+        var rows = LazyCollection.Make(new Dictionary<string, object?> {
+            ["a"] = new { free = true, age = 17, name = "Tim" }, ["b"] = new { free = false, age = 62, name = "Agatha" },
+            ["c"] = new { free = true, age = 33, name = "Kristina" }, ["d"] = new { free = false, age = 41, name = "Tim" }
+        });
+        var (free, premium) = rows.Partition("free");
+        Assert.Equal(new[] { "a", "c" }, free.All().Keys);
+        Assert.Equal(new[] { "b", "d" }, premium.All().Keys);
+        Assert.Equal(new[] { "a", "d" }, rows.Partition("name", "Tim").Matching.All().Keys);
+        Assert.Equal(new[] { "b", "c", "d" }, rows.Partition("age", ">=", 18).Matching.All().Keys);
+        Assert.Equal(new[] { "b", "c", "d" }, rows.Partition((_, key) => key == "a").Remaining.All().Keys);
+        var halves = LazyCollection.Range(1, 10).Partition(value => (int)value! <= 5);
+        Assert.Equal(LazyCollection.Range(1, 5).All().Values, halves.Matching.All().Values);
+        Assert.Equal(LazyCollection.Range(6, 10).All().Values, halves.Remaining.All().Values);
+        var empty = LazyCollection.Make().Partition(_ => true);
+        Assert.Empty(empty.Matching);
+        Assert.Empty(empty.Remaining);
+    }
+
+    [Fact]
+    public void PartitionConsumesTheSourceOnceAndResolvesDuplicateKeysInEachGroup()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 3).KeyBy(_ => "same").TapEach(visits.Add);
+        var (odd, even) = rows.Partition(value => (int)value! % 2 == 1);
+        Assert.Equal(new object?[] { 1, 2, 3 }, visits);
+        Assert.Equal(3, odd.Get("same"));
+        Assert.Equal(2, even.Get("same"));
+        Assert.Equal(3, visits.Count);
+    }
+
+    [Fact]
     public void MappedGroupsReturnArraysOrLazyCollectionsInFirstSeenOrder()
     {
         var rows = LazyCollection.Make(new[] { "A", "B", "C", "B" });

@@ -55,6 +55,33 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public (LazyCollection Matching, LazyCollection Remaining) Partition(Func<object?, string, bool> predicate)
+    {
+        var matching = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var remaining = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var (key, value) in this)
+        {
+            var target = predicate(Arr.Copy(value), key) ? matching : remaining;
+            target[key] = value;
+        }
+        return (Make(matching), Make(remaining));
+    }
+
+    public (LazyCollection Matching, LazyCollection Remaining) Partition(Func<object?, bool> predicate) =>
+        Partition((value, _) => predicate(value));
+
+    public (LazyCollection Matching, LazyCollection Remaining) Partition(string path)
+    {
+        var field = Collection.FieldSelector(path);
+        return Partition((row, key) => Arr.Truthy(field(row, key)));
+    }
+
+    public (LazyCollection Matching, LazyCollection Remaining) Partition(string path, object? expected) =>
+        Partition(path, "=", expected);
+
+    public (LazyCollection Matching, LazyCollection Remaining) Partition(string path, string comparison, object? expected) =>
+        Partition(Collection.FieldPredicate(path, comparison, expected));
+
     public LazyCollection MapToDictionary(Func<object?, string, (string Key, object? Value)> selector) =>
         new(() => Collect().MapToDictionary(selector));
 
