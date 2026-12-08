@@ -95,7 +95,7 @@ app.MapLaravelPost("/orders", (JsonElement input) => Results.Ok(input.GetPropert
     .WithJsonValidation(new Dictionary<string, string> { ["name"] = "required|string" });
 ```
 
-The current rules are `required`, `present`, `filled`, `string`, `array`, `boolean` (also `bool`), and `boolean:strict`. Use `sometimes`, `nullable`, and `bail` to control when rules run. Rule declarations are checked when the validator is constructed. [Laravel validation tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationValidatorTest.php)
+The current rules are `required`, `present`, `filled`, `string`, `array`, `boolean` (also `bool`), `boolean:strict`, `integer` (also `int`), and `numeric`. Both numeric rules accept a `:strict` modifier. Use `sometimes`, `nullable`, and `bail` to control when rules run. Rule declarations are checked when the validator is constructed. [Laravel validation tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationValidatorTest.php)
 
 `LaravelDotnet.Support.MessageBag` groups messages by field. `errors.Add("users.0.email", "Enter an email address.")` records a message. `errors.First("users.*.email")` returns the first match and `errors.Match("users.*.email")` retains the matching field names. Pass a format such as `":key: :message"` for display. `ToDictionary()` and `ToJson()` return the raw grouped messages.
 
@@ -115,11 +115,11 @@ The suite runs every row of the pinned Laravel route URI provider, named URL gen
 With PHP 8.2+ CLI, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` if PHP is outside your PATH.
 
 ```powershell
-./tools/route-fixtures.ps1 -Check   # Compare against the checked-in JSON
-./tools/route-fixtures.ps1          # Regenerate it
+./tools/fixtures.ps1 -Check   # Compare against the checked-in JSON
+./tools/fixtures.ps1          # Regenerate it
 ```
 
-The [upstream pin](tools/upstream.json) identifies the Laravel release, commit, and source hashes. The exporter loads the original PHP data provider, checks each expected result against Laravel's own parser, and writes the rows in provider order. To advance the pin, review the upstream changes, update the commit and hashes, regenerate the fixtures, and inspect the diff. The [CI workflow](.github/workflows/verify.yml) checks fixture equality and runs the .NET suite on pushes and pull requests. The [Laravel license](LICENSE.laravel.md) accompanies the ported behavior and test data.
+The [upstream pin](tools/upstream.json) identifies the Laravel release, commit, and source hashes. The route exporter verifies Laravel's own data provider against the PHP parser. The numeric exporter runs the pinned PHP validation methods against the same JSON inputs exercised by .NET. Use -Suite route-uri or -Suite numeric-validation to refresh a single suite. To advance the pin, review the upstream changes, update the commit and hashes, regenerate the fixtures, and inspect the diff. The [CI workflow](.github/workflows/verify.yml) checks fixture equality and runs the .NET suite on pushes and pull requests. The [Laravel license](LICENSE.laravel.md) accompanies the ported behavior and test data.
 
 ## Porting the next behavior
 

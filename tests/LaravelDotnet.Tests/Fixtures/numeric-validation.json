@@ -1,0 +1,233 @@
+[
+    {
+        "input": "null",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "true",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "false",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "0",
+        "integer": true,
+        "integer:strict": true,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "-0",
+        "integer": true,
+        "integer:strict": true,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "1",
+        "integer": true,
+        "integer:strict": true,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "-1",
+        "integer": true,
+        "integer:strict": true,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "1.0",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "0.1",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "1.23",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "1e3",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "1e14",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "9223372036854775807",
+        "integer": true,
+        "integer:strict": true,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "9223372036854775808",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": true
+    },
+    {
+        "input": "[]",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "{}",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"asdad\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"1\"",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"-1\"",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"1.23\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"+0\"",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"001\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"-01\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\" 42 \"",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"1e3\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\".5\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"1.\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"1,234\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"9223372036854775807\"",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"9223372036854775808\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": true,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"1\\u000b\"",
+        "integer": true,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"1\\f\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    },
+    {
+        "input": "\"1\\u0000\"",
+        "integer": false,
+        "integer:strict": false,
+        "numeric": false,
+        "numeric:strict": false
+    }
+]

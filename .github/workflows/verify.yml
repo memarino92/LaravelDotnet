@@ -15,6 +15,6 @@ jobs:
           global-json-file: global.json
       - name: Verify Laravel fixtures
         shell: pwsh
-        run: ./tools/route-fixtures.ps1 -Check
+        run: ./tools/fixtures.ps1 -Check
       - run: dotnet restore --locked-mode
       - run: dotnet test --no-restore -c Release

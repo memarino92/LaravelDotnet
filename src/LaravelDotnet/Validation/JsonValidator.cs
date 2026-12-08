@@ -6,9 +6,13 @@ using LaravelDotnet.Support;
 namespace LaravelDotnet.Validation;
 
 /// <summary>Validates JSON fields against Laravel pipe-delimited rules.</summary>
-public sealed class JsonValidator
+public sealed partial class JsonValidator
 {
-    private enum Rule { Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail }
+    private enum Rule
+    {
+        Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
+        Integer, IntegerStrict, Numeric, NumericStrict
+    }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Field(Segment[] Path, Rule[] Rules);
     private readonly Field[] fields;
@@ -38,6 +42,8 @@ public sealed class JsonValidator
         "string" => Rule.String, "bool" or "boolean" => Rule.Boolean,
         "bool:strict" or "boolean:strict" => Rule.BooleanStrict, "array" => Rule.Array,
         "sometimes" => Rule.Sometimes, "nullable" => Rule.Nullable, "bail" => Rule.Bail,
+        "int" or "integer" => Rule.Integer, "int:strict" or "integer:strict" => Rule.IntegerStrict,
+        "numeric" => Rule.Numeric, "numeric:strict" => Rule.NumericStrict,
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
@@ -99,6 +105,8 @@ public sealed class JsonValidator
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
                 Rule.Array when kind is not (JsonValueKind.Array or JsonValueKind.Object) => "must be an array.",
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
+                Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
+                Rule.Numeric or Rule.NumericStrict when !IsNumeric(value, rule == Rule.NumericStrict) => "must be a number.",
                 _ => null
             };
             if (error is null)

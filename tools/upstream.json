@@ -2,8 +2,19 @@
   "repository": "laravel/framework",
   "release": "v13.45.0",
   "commit": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
-  "files": {
-    "src/Illuminate/Routing/RouteUri.php": "73d6215f1e4faf5efaa8ef4a9654ec5e27720257d08aa9cf8def8a317ce7d995",
-    "tests/Routing/RouteUriTest.php": "c414b15cc17fef389d422de265903df896f4f257826c884950e7c8747efeec21"
+  "fixtures": {
+    "route-uri": {
+      "exporter": "export-route-fixtures.php",
+      "files": {
+        "src/Illuminate/Routing/RouteUri.php": "73d6215f1e4faf5efaa8ef4a9654ec5e27720257d08aa9cf8def8a317ce7d995",
+        "tests/Routing/RouteUriTest.php": "c414b15cc17fef389d422de265903df896f4f257826c884950e7c8747efeec21"
+      }
+    },
+    "numeric-validation": {
+      "exporter": "export-numeric-fixtures.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
+    }
   }
 }
