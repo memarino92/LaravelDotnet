@@ -6,6 +6,24 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void OnlyRebuildsSelectedPathsAndExceptRemovesPathsFromACopy()
+    {
+        var fluent = new Fluent(new Dictionary<string, object?> { ["name"] = "Taylor", ["age"] = "",
+            ["developer"] = new Dictionary<string, object?> { ["name"] = "Taylor", ["age"] = "", ["city"] = null } });
+        Assert.Equal(new[] { "name", "age" }, fluent.Only("name", "age", "missing").Keys);
+        Assert.Empty(fluent.Only("developer.skills"));
+        var selected = fluent.Only("developer.name", "developer.city", "developer.skills");
+        var nested = Assert.IsType<Dictionary<string, object?>>(selected["developer"]);
+        Assert.Equal(new[] { "name", "city" }, nested.Keys);
+        Assert.Equal("Taylor", nested["name"]);
+        Assert.Null(nested["city"]);
+        var rest = fluent.Except("developer.name", "age", "missing");
+        Assert.Equal(new[] { "name", "developer" }, rest.Keys);
+        Assert.Equal(new[] { "age", "city" }, Assert.IsType<Dictionary<string, object?>>(rest["developer"]).Keys);
+        Assert.True(fluent.Has("developer.name", "age"));
+    }
+
+    [Fact]
     public void SetWritesNestedAttributesAndExpandsWildcardSegments()
     {
         var fluent = new Fluent();

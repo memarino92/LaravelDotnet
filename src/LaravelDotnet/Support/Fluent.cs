@@ -50,6 +50,20 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Fluent Scope(string? path, object? fallback = null) => new(Arr.Wrap(Get(path, fallback)));
 
+    public Dictionary<string, object?> Only(params string[] keys)
+    {
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var missing = new object();
+        foreach (var key in keys)
+        {
+            var value = Get(key, missing);
+            if (!ReferenceEquals(value, missing)) Arr.SetPath(result, key, value);
+        }
+        return result;
+    }
+
+    public Dictionary<string, object?> Except(params string[] keys) => Arr.Except(attributes, keys);
+
     public Fluent Set(string path, object? value)
     {
         Arr.SetPath(attributes, path, Arr.Copy(value), expandWildcards: true);
