@@ -168,6 +168,8 @@ The [upstream pin](tools/upstream.json) identifies the Laravel release, commit, 
 
 Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
 
+After pushing the feature branch and opening its pull request, run `./tools/complete-port-pr.ps1 -Number 123` with the GitHub CLI authenticated. The command waits for the PR's verification workflow and all reported checks, rebase merges the tested commit, fast-forwards the checkout, and cleans up the merged branch. Rerunning it after a successful merge resumes cleanup. It preserves branch tips that have advanced since the merge.
+
 The named URL cases cover named and positional values, request-scoped defaults, trailing optional segments, extra query values, escaping, and generation errors. Models implement `IUrlRoutable.GetRouteKey(string? bindingField)` to participate in URL generation. A link to `{post:slug}` asks the model for its slug. An unqualified placeholder or query entry uses the default key. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)
 
 ## License
