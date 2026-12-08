@@ -6,6 +6,41 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void RandomCanRetainOriginalKeysAndCapturesTheSampleImmediately()
+    {
+        var users = new Dictionary<string, object?> { ["first"] = 1, ["second"] = 2, ["third"] = 3 };
+        var reads = 0;
+        var rows = LazyCollection.FromFactory(() => { reads++; return users; });
+        var sample = rows.Random(2, preserveKeys: true);
+        Assert.Equal(1, reads);
+        Assert.Equal(2, sample.Count());
+        Assert.All(sample, pair => Assert.Equal(users[pair.Key], pair.Value));
+        Assert.Equal(sample.All(), sample.All());
+        Assert.Equal(1, reads);
+        Assert.Equal(new[] { "0", "1" }, rows.Random("2").All().Keys);
+        Assert.Equal(users, rows.Random(collection => collection.Count, preserveKeys: true).All());
+        Assert.Contains(rows.Random(), users.Values);
+        Assert.Throws<ArgumentException>(() => rows.Random(4));
+    }
+
+    [Fact]
+    public void ShuffleDefersEnumerationAndKeepsEveryValue()
+    {
+        var reads = 0;
+        var rows = LazyCollection.FromFactory(() => { reads++; return new[] { 1, 2, 3, 4, 5 }; });
+        var shuffled = rows.Shuffle();
+        Assert.Equal(0, reads);
+        Assert.Equal(new[] { 1, 2, 3, 4, 5 }, shuffled.Select(pair => (int)pair.Value!).Order());
+        Assert.Equal(1, reads);
+        var users = LazyCollection.Make(new Dictionary<string, object?> {
+            ["first"] = new { name = "Taylor" }, ["second"] = new { name = "Jeffrey" }
+        }).Shuffle().Collect();
+        Assert.Equal(new[] { "0", "1" }, users.All().Keys);
+        Assert.True(users.ContainsField("name", "Taylor"));
+        Assert.True(users.ContainsField("name", "Jeffrey"));
+    }
+
+    [Fact]
     public void CollapseWithKeysStreamsNestedMapsAndLazyCollections()
     {
         var first = new Dictionary<string, object?> { ["a"] = 1, ["b"] = 2 };

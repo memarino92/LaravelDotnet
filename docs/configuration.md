@@ -6,6 +6,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 Use `Dot()` to flatten nested lazy collection keys such as `users.0.name` and `Undot()` to rebuild the nested structure. `Dot(depth)` caps the number of levels flattened. Each operation reads the full source when its result is enumerated.
 
+`Shuffle()` reads and shuffles the lazy collection on each enumeration. `Random()` reads immediately and returns one value. `Random(count)` captures a sample once and returns it as a lazy collection. Pass `preserveKeys: true` to retain the sampled entries’ keys.
+
 `Collapse()` streams one level of nested entries with consecutive numeric keys. `CollapseWithKeys()` keeps the inner keys, including repeated keys during iteration. Both skip scalar entries. Calling `All()` keeps the last value for each repeated key.
 
 `Before(value)` and `After(value)` return the adjacent value at the first match in a lazy collection, or null if the match or its neighbor is absent. Pass `strict: true` to distinguish types. `BeforeBy` and `AfterBy` accept predicates on the value and optional key and read only as far as the requested neighbor requires.

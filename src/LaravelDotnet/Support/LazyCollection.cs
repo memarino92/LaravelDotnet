@@ -32,6 +32,17 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Shuffle() => new(() => Collect().Shuffle());
+
+    public object? Random() => Collect().Random();
+
+    public LazyCollection Random(int count, bool preserveKeys = false) => Make(Collect().Random(count, preserveKeys));
+
+    public LazyCollection Random(string count, bool preserveKeys = false) => Make(Collect().Random(count, preserveKeys));
+
+    public LazyCollection Random(Func<Collection, int> count, bool preserveKeys = false) =>
+        Make(Collect().Random(count, preserveKeys));
+
     public LazyCollection Collapse() => new(() => CollapseEntries(preserveKeys: false));
 
     public LazyCollection CollapseWithKeys() => new(() => CollapseEntries(preserveKeys: true));
