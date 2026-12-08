@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Sole()` returns the only item in a collection. Supply a predicate or a field and expected value to select the sole matching row. Zero matches throw `KeyNotFoundException`. Multiple matches throw `MultipleItemsFoundException`, whose `Count` gives the number of matches.
+
 `Unique("user.id")` keeps the first row for each ID. `Duplicates("user.id")` returns the repeated IDs under their later source keys. Omit the path to compare whole values or pass a selector to compute a comparison value. Use `strict: true` to distinguish values such as the number 2 and the string `"2"`.
 
 `names.Zip(emails, roles)` groups values at the same position into a collection for each row. Output runs to the longest input and fills missing positions with null. Source keys do not affect pairing.
