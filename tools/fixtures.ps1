@@ -4,11 +4,13 @@ $ErrorActionPreference = 'Stop'
 $upstream = Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable
 $suites = if ($Suite) { $Suite } else { $upstream.fixtures.Keys }
 $fixtureDir = Join-Path $PSScriptRoot '../tests/LaravelDotnet.Tests/Fixtures'
+$destinations = @{}
 $scratch = [IO.Directory]::CreateTempSubdirectory('laravel-fixtures-')
 try {
     foreach ($name in $suites) {
         $spec = $upstream.fixtures[$name]
         if (!$spec) { throw "Unknown fixture suite [$name]." }
+        $destinations[$name] = if ($spec.destination) { Join-Path $PSScriptRoot $spec.destination } else { Join-Path $fixtureDir "$name.json" }
         foreach ($entry in $spec.files.GetEnumerator()) {
             $url = "https://raw.githubusercontent.com/$($upstream.repository)/$($upstream.commit)/$($entry.Key)"
             $file = Join-Path $scratch.FullName ([IO.Path]::GetFileName($entry.Key))
@@ -20,13 +22,13 @@ try {
         $generated = Join-Path $scratch.FullName "$name.json"
         & $Php (Join-Path $PSScriptRoot $spec.exporter) $scratch.FullName $generated
         if ($LASTEXITCODE -ne 0) { throw "PHP export failed for $name." }
-        if ($Check -and (Get-FileHash $generated).Hash -ne (Get-FileHash (Join-Path $fixtureDir "$name.json")).Hash) {
+        if ($Check -and (Get-FileHash $generated).Hash -ne (Get-FileHash $destinations[$name]).Hash) {
             throw "Fixture $name has changed. Run tools/fixtures.ps1 and review the diff."
         }
     }
     if (!$Check) {
         foreach ($name in $suites) {
-            Copy-Item -LiteralPath (Join-Path $scratch.FullName "$name.json") -Destination $fixtureDir
+            Copy-Item -LiteralPath (Join-Path $scratch.FullName "$name.json") -Destination $destinations[$name]
         }
     }
 } finally {
