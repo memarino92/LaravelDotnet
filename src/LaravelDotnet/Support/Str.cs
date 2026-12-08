@@ -4,6 +4,24 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Before(string subject, string delimiter) => SliceAt(subject, delimiter, last: false, after: false);
+    public static string BeforeLast(string subject, string delimiter) => SliceAt(subject, delimiter, last: true, after: false);
+    public static string After(string subject, string delimiter) => SliceAt(subject, delimiter, last: false, after: true);
+    public static string AfterLast(string subject, string delimiter) => SliceAt(subject, delimiter, last: true, after: true);
+
+    public static string Before(string subject, long delimiter) => Before(subject, delimiter.ToString(CultureInfo.InvariantCulture));
+    public static string BeforeLast(string subject, long delimiter) => BeforeLast(subject, delimiter.ToString(CultureInfo.InvariantCulture));
+    public static string After(string subject, long delimiter) => After(subject, delimiter.ToString(CultureInfo.InvariantCulture));
+    public static string AfterLast(string subject, long delimiter) => AfterLast(subject, delimiter.ToString(CultureInfo.InvariantCulture));
+
+    private static string SliceAt(string subject, string delimiter, bool last, bool after)
+    {
+        if (delimiter.Length == 0) return subject;
+        var index = last ? subject.LastIndexOf(delimiter, StringComparison.Ordinal) : subject.IndexOf(delimiter, StringComparison.Ordinal);
+        if (index < 0) return subject;
+        return after ? subject[(index + delimiter.Length)..] : subject[..index];
+    }
+
     public static string ChopStart(string subject, params string[] prefixes)
     {
         foreach (var prefix in prefixes)
