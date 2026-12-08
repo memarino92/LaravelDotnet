@@ -11,6 +11,7 @@ public sealed record ResourceActions(Delegate? Index = null, Delegate? Create = 
     Delegate? Show = null, Delegate? Edit = null, Delegate? Update = null, Delegate? Destroy = null)
 {
     public string? ResourceName { get; init; }
+    public bool Shallow { get; init; }
     public IReadOnlyDictionary<string, string>? Names { get; init; }
 }
 
@@ -101,16 +102,25 @@ public static class ResourceRouteExtensions
     private static RouteGroupBuilder MapActions(IEndpointRouteBuilder endpoints, string path, string member, ResourceActions actions)
     {
         ArgumentNullException.ThrowIfNull(actions);
-        var group = ResourceGroup(endpoints, path, actions);
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        path = path.Trim('/');
+        var prefixLength = path.LastIndexOf('/') + 1;
+        var lastDot = path.LastIndexOf('.');
+        var shallow = actions.Shallow && lastDot >= prefixLength;
+        // Both route groups inherit conventions applied to the returned registration.
+        var shared = shallow ? endpoints.MapGroup("") : null;
+        var group = ResourceGroup(shared ?? endpoints, path, actions);
+        var members = shared is null ? group : ResourceGroup(shared, path[..prefixLength] + path[(lastDot + 1)..], actions);
         var verbs = endpoints.ServiceProvider.GetService<IOptions<ResourceVerbs>>()?.Value ?? new ResourceVerbs();
         if (actions.Index is { } index) group.MapLaravelGet("", index).WithName("index");
         if (actions.Create is { } create) group.MapLaravelGet("/" + verbs.Create, create).WithName("create");
         if (actions.Store is { } store) group.MapLaravelPost("", store).WithName("store");
-        if (actions.Show is { } show) group.MapLaravelGet(member, show).WithName("show");
-        if (actions.Edit is { } edit) group.MapLaravelGet(member + "/" + verbs.Edit, edit).WithName("edit");
-        if (actions.Update is { } update) group.MapLaravelMatch(member, ["PUT", "PATCH"], update).WithName("update");
-        if (actions.Destroy is { } destroy) group.MapLaravelDelete(member, destroy).WithName("destroy");
-        return group;
+        // A singleton's show URL identifies its parent; only edit, update and destroy become shallow.
+        if (actions.Show is { } show) (member.Length == 0 ? group : members).MapLaravelGet(member, show).WithName("show");
+        if (actions.Edit is { } edit) members.MapLaravelGet(member + "/" + verbs.Edit, edit).WithName("edit");
+        if (actions.Update is { } update) members.MapLaravelMatch(member, ["PUT", "PATCH"], update).WithName("update");
+        if (actions.Destroy is { } destroy) members.MapLaravelDelete(member, destroy).WithName("destroy");
+        return shared ?? group;
     }
 
     private static RouteGroupBuilder ResourceGroup(IEndpointRouteBuilder endpoints, string path, ResourceActions? actions = null)
