@@ -98,6 +98,21 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder CrossJoin(string table, string first, string comparison, string second) =>
+        AddJoin("cross", table, new(first, comparison, second));
+
+    public SqliteQueryBuilder CrossJoin(string table, Action<SqliteJoinClause> configure) =>
+        AddConfiguredJoin("cross", table, configure);
+
+    public SqliteQueryBuilder RightJoin(string table, string first, string second) =>
+        RightJoin(table, first, "=", second);
+
+    public SqliteQueryBuilder RightJoin(string table, string first, string comparison, string second) =>
+        AddJoin("right", table, new(first, comparison, second));
+
+    public SqliteQueryBuilder RightJoin(string table, Action<SqliteJoinClause> configure) =>
+        AddConfiguredJoin("right", table, configure);
+
     private SqliteQueryBuilder AddJoin(string kind, string table, ColumnComparison condition)
     {
         joins.Add($"{kind} join {Wrap(table)} on {CompileColumnComparison(condition)}");
