@@ -447,6 +447,18 @@ public sealed class SqliteQueryBuilder(string table)
     public bool DoesntExist(DbConnection connection, DbTransaction? transaction = null) =>
         !Exists(connection, transaction);
 
+    public object? ExistsOr(DbConnection connection, Func<object?> fallback, DbTransaction? transaction = null)
+    {
+        ArgumentNullException.ThrowIfNull(fallback);
+        return Exists(connection, transaction) ? true : fallback();
+    }
+
+    public object? DoesntExistOr(DbConnection connection, Func<object?> fallback, DbTransaction? transaction = null)
+    {
+        ArgumentNullException.ThrowIfNull(fallback);
+        return DoesntExist(connection, transaction) ? true : fallback();
+    }
+
     public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null)
     {
         var command = connection.CreateCommand();

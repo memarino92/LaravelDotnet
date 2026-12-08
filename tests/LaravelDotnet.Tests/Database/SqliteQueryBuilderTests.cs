@@ -529,6 +529,24 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ExistenceCallbacksReturnTrueOrTheFallbackResult()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id)";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users");
+        Assert.Equal(123, users.ExistsOr(db, () => 123));
+        Assert.Equal(true, users.DoesntExistOr(db, () => throw new InvalidOperationException()));
+
+        setup.CommandText = "insert into users values (1)";
+        setup.ExecuteNonQuery();
+        Assert.Equal(123, users.DoesntExistOr(db, () => 123));
+        Assert.Equal(true, users.ExistsOr(db, () => throw new InvalidOperationException()));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
