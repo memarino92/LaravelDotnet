@@ -166,24 +166,44 @@ public static partial class Arr
         return value is IReadOnlyList<object?> readOnly ? readOnly.Select(Copy).ToArray() : value;
     }
 
-    internal static void SetPath(Dictionary<string, object?> root, string key, object? value)
+    internal static void SetPath(Dictionary<string, object?> root, string key, object? value, bool expandWildcards = false)
     {
         ArgumentNullException.ThrowIfNull(key);
         var segments = key.Split('.');
+        if (expandWildcards && segments[0] == "*")
+        {
+            foreach (var entry in ReplaceMap(root, segments.AsSpan(1), value)) root[entry.Key] = entry.Value;
+            return;
+        }
         root.TryGetValue(segments[0], out var child);
-        root[segments[0]] = Replace(child, segments.AsSpan(1), value);
+        root[segments[0]] = Replace(child, segments.AsSpan(1), value, expandWildcards);
+    }
+
+    private static Dictionary<string, object?> ReplaceMap(Dictionary<string, object?> map, ReadOnlySpan<string> rest, object? value)
+    {
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var entry in map) result.Add(entry.Key, Replace(entry.Value, rest, value, true));
+        return result;
     }
 
     // Copy only the path being edited. Readers retain a stable snapshot of the previous root.
-    private static object? Replace(object? node, ReadOnlySpan<string> path, object? value)
+    private static object? Replace(object? node, ReadOnlySpan<string> path, object? value, bool expandWildcards)
     {
         if (path.IsEmpty)
             return value;
         var key = path[0];
+        if (expandWildcards && key == "*")
+        {
+            if (node is Dictionary<string, object?> children) return ReplaceMap(children, path[1..], value);
+            var items = node as object?[] ?? [];
+            var result = new object?[items.Length];
+            for (var i = 0; i < items.Length; i++) result[i] = Replace(items[i], path[1..], value, true);
+            return result;
+        }
         if (node is Dictionary<string, object?> map)
         {
             map.TryGetValue(key, out var child);
-            return new Dictionary<string, object?>(map, StringComparer.Ordinal) { [key] = Replace(child, path[1..], value) };
+            return new Dictionary<string, object?>(map, StringComparer.Ordinal) { [key] = Replace(child, path[1..], value, expandWildcards) };
         }
 
         var list = node as object?[] ?? [];
@@ -191,7 +211,7 @@ public static partial class Arr
         {
             var updated = new object?[Math.Max(index + 1, list.Length)];
             list.CopyTo(updated, 0);
-            updated[index] = Replace(updated[index], path[1..], value);
+            updated[index] = Replace(updated[index], path[1..], value, expandWildcards);
             return updated;
         }
 
@@ -199,7 +219,7 @@ public static partial class Arr
         var expanded = new Dictionary<string, object?>(StringComparer.Ordinal);
         for (var i = 0; i < list.Length; i++)
             expanded.Add(i.ToString(CultureInfo.InvariantCulture), list[i]);
-        expanded[key] = Replace(null, path[1..], value);
+        expanded[key] = Replace(null, path[1..], value, expandWildcards);
         return expanded;
     }
 }
