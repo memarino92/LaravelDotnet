@@ -448,6 +448,38 @@ public class JsonValidatorTests
         Assert.Equal(1, Validate("""{"foo":["not","a","ulid"]}""", "ulid").Count);
     }
 
+    [Theory]
+    [InlineData("""{"foo":"bar","baz":"boom"}""", false, true)]
+    [InlineData("""{"foo":"bar"}""", false, true)]
+    [InlineData("""{"foo":"bar","baz":"bar"}""", true, false)]
+    [InlineData("""{"foo":"1e2","baz":"100"}""", false, true)]
+    [InlineData("""{"foo":null,"baz":null}""", true, false)]
+    [InlineData("""{"foo":"bar","baz":null}""", false, true)]
+    [InlineData("""{"foo":null}""", true, true)]
+    [InlineData("""{"foo":1,"baz":1.0}""", false, true)]
+    [InlineData("""{"foo":[1],"baz":{"0":1}}""", true, false)]
+    [InlineData("""{"foo":{"a":1,"b":2},"baz":{"b":2,"a":1}}""", false, true)]
+    public void ComparesFieldsStrictly(string json, bool same, bool different)
+    {
+        Assert.Equal(same, Validate(json, "same:baz").Count == 0);
+        Assert.Equal(different, Validate(json, "different:baz").Count == 0);
+    }
+
+    [Theory]
+    [InlineData("""{"foo":"bar","fuu":"baa","baz":"boom"}""", true)]
+    [InlineData("""{"foo":"bar","baz":"boom"}""", true)]
+    [InlineData("""{"foo":"bar","fuu":"bar","baz":"boom"}""", false)]
+    public void ComparesEachDifferentField(string json, bool passes) =>
+        Assert.Equal(passes, Validate(json, "different:fuu,baz").Count == 0);
+
+    [Fact]
+    public void ResolvesComparisonWildcardsToTheCurrentRow()
+    {
+        var errors = Validate("""{"rows":[{"a":1,"b":1},{"a":2,"b":3}]}""", "same:rows.*.b", "rows.*.a");
+        Assert.Equal(1, errors.Count);
+        Assert.Equal("The rows.1.a field must match rows.1.b.", errors.First("rows.1.a"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
