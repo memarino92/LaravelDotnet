@@ -16,7 +16,7 @@ public sealed partial class JsonValidator
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
-        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different
+        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -56,6 +56,8 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name == "confirmed")
+            return new Check(Rule.Confirmed, Others: colon < 0 ? null : [ParsePath(ParseChoices(token[(colon + 1)..])[0])]);
         if (name is "same" or "different")
         {
             if (colon < 0) throw new ArgumentException($"Validation rule {name} requires a field name.");
@@ -215,7 +217,7 @@ public sealed partial class JsonValidator
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
                 Rule.Numeric or Rule.NumericStrict when !IsNumeric(value, rule == Rule.NumericStrict) => "must be a number.",
                 Rule.SizeCheck => check.Size!.ErrorFor(field, value),
-                Rule.Same or Rule.Different => CompareFields(check, field, path, value, root),
+                Rule.Same or Rule.Different or Rule.Confirmed => CompareFields(check, field, path, value, root),
                 Rule.Decimal => check.Places!.ErrorFor(value),
                 Rule.Affix => check.Affix!.ErrorFor(value),
                 _ => null

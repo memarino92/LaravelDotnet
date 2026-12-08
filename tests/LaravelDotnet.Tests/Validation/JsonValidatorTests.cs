@@ -480,6 +480,33 @@ public class JsonValidatorTests
         Assert.Equal("The rows.1.a field must match rows.1.b.", errors.First("rows.1.a"));
     }
 
+    [Theory]
+    [InlineData("""{"password":"foo"}""", "confirmed", false)]
+    [InlineData("""{"password":"foo","password_confirmation":"bar"}""", "confirmed", false)]
+    [InlineData("""{"password":"foo","password_confirmation":"foo"}""", "confirmed", true)]
+    [InlineData("""{"password":"1e2","password_confirmation":"100"}""", "confirmed", false)]
+    [InlineData("""{"password":"foo","passwordConfirmation":"foo"}""", "confirmed:passwordConfirmation", true)]
+    [InlineData("""{"password":"foo","passwordConfirmation":"bar"}""", "confirmed:passwordConfirmation", false)]
+    public void ConfirmsFields(string json, string rule, bool passes)
+    {
+        var errors = Validate(json, rule, "password");
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes) Assert.Equal("The password field confirmation does not match.", errors.First("password"));
+    }
+
+    [Fact]
+    public void ConfirmsEachNestedWildcardRow()
+    {
+        const string json = """
+            {"foo":[{"bar":[{"password":"p0","password_confirmation":"p0"},{"password":"p1","password_confirmation":"p1"}]},
+                    {"bar":[{"password":"p2"},{"password":"p3","password_confirmation":"p2"}]}]}
+            """;
+        var errors = Validate(json, "confirmed", "foo.*.bar.*.password");
+        Assert.Equal(2, errors.Count);
+        Assert.True(errors.Has("foo.1.bar.0.password"));
+        Assert.True(errors.Has("foo.1.bar.1.password"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
