@@ -7,6 +7,40 @@ public static class Number
 {
     private static readonly AsyncLocal<CultureInfo?> Locale = new();
     private static readonly string[] FileSizeUnits = ["B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
+    private static readonly string[] LongUnits = ["", " thousand", " million", " billion", " trillion", " quadrillion"];
+    private static readonly string[] ShortUnits = ["", "K", "M", "B", "T", "Q"];
+
+    public static string Abbreviate(double number, int precision = 0, int? maxPrecision = null) =>
+        ForHumans(number, precision, maxPrecision, abbreviate: true);
+
+    public static string ForHumans(double number, int precision = 0, int? maxPrecision = null, bool abbreviate = false)
+    {
+        if (!double.IsFinite(number)) return Format(number, precision, maxPrecision);
+        var units = abbreviate ? ShortUnits : LongUnits;
+        var magnitude = Math.Abs(number);
+        var suffix = "";
+        while (magnitude >= 1e15)
+        {
+            magnitude /= 1e15;
+            suffix += units[^1];
+        }
+
+        var unit = 0;
+        var divisor = 1d;
+        while (magnitude >= divisor * 1000)
+        {
+            divisor *= 1000;
+            unit++;
+        }
+        var formatted = Format(magnitude / divisor, precision, maxPrecision);
+        if (formatted == Format(1000, precision, maxPrecision))
+        {
+            formatted = Format(magnitude / (divisor * 1000), precision, maxPrecision);
+            unit++;
+        }
+        var sign = number < 0 && formatted != Format(0, precision, maxPrecision) ? "-" : "";
+        return sign + formatted + units[unit] + suffix;
+    }
 
     public static string FileSize(double bytes, int precision = 0, int? maxPrecision = null)
     {
