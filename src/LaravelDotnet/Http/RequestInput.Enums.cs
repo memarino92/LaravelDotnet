@@ -1,6 +1,4 @@
 using System.Globalization;
-using System.Reflection;
-using System.Text.Json.Serialization;
 using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Http;
@@ -31,15 +29,6 @@ public sealed partial class RequestInput
 
     private static class EnumValues<T> where T : struct, Enum
     {
-        private static readonly Dictionary<string, T>? Names = ReadNames();
-
-        private static Dictionary<string, T>? ReadNames()
-        {
-            var fields = typeof(T).GetFields(BindingFlags.Public | BindingFlags.Static);
-            if (!fields.Any(field => field.IsDefined(typeof(JsonStringEnumMemberNameAttribute)))) return null;
-            return fields.ToDictionary(field => field.GetCustomAttribute<JsonStringEnumMemberNameAttribute>()?.Name ?? field.Name,
-                field => (T)field.GetValue(null)!, StringComparer.Ordinal);
-        }
 
         public static T? Read(object? value)
         {
@@ -50,7 +39,7 @@ public sealed partial class RequestInput
                 double number => PhpNumber.FloatText(number),
                 _ => Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""
             };
-            if (Names is not null) return Names.TryGetValue(text, out var named) ? named : null;
+            if (EnumNames<T>.Names is { } names) return names.TryGetValue(text, out var named) ? named : null;
             if (value is false) text = "0";
             if (!decimal.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var numeric))
                 return null;
