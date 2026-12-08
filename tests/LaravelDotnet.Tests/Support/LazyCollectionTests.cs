@@ -7,6 +7,30 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void RangeFiltersIncludeBothEndpointsAndCompareNumericStrings()
+    {
+        var rows = LazyCollection.Make(new object[] { 1, 2, 3, "3", 4 }).Map(value => new { v = value });
+        Assert.Equal(new[] { "0" }, rows.WhereNotBetween("v", new[] { 2, 4 }).All().Keys);
+        Assert.Equal(new[] { "1", "2", "3", "4" }, rows.WhereNotBetween("v", new[] { -1, 1 }).All().Keys);
+        Assert.Equal(new[] { "0", "1", "4" }, rows.WhereNotBetween("v", new[] { 3, 3 }).All().Keys);
+        var bounds = new Collection(new[] { 2, 3 });
+        Assert.Equal(new[] { "0", "4" }, rows.WhereNotBetween("v", bounds).All().Keys);
+        Assert.Equal(new[] { "1", "2", "3" }, rows.WhereBetween("v", bounds).All().Keys);
+    }
+
+    [Fact]
+    public void RangeFiltersCaptureFirstAndLastBoundsAndDeferSourceReads()
+    {
+        var visits = new List<object?>();
+        var bounds = new Collection(new[] { 2, 99, 3 });
+        var rows = LazyCollection.Range(1, 5).TapEach(visits.Add).WhereBetween(null, bounds);
+        bounds.Put("0", 5);
+        Assert.Empty(visits);
+        Assert.Equal(2, rows.First());
+        Assert.Equal(new object?[] { 1, 2 }, visits);
+    }
+
+    [Fact]
     public void MembershipFiltersComposeAndPreserveKeysUnderLooseAndStrictComparison()
     {
         var rows = LazyCollection.Make(new object[] { 1, 2, 3, "3", 4 }).Map(value => new { v = value });

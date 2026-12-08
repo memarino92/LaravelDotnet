@@ -55,6 +55,12 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection WhereBetween(string? path, object? bounds) =>
+        Filter(Collection.RangePredicate(path, bounds, include: true));
+
+    public LazyCollection WhereNotBetween(string? path, object? bounds) =>
+        Filter(Collection.RangePredicate(path, bounds, include: false));
+
     public LazyCollection WhereIn(string? path, object? values, bool strict = false) =>
         Filter(Collection.MembershipPredicate(path, values, strict, include: true));
 
