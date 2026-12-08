@@ -19,6 +19,21 @@ public sealed class Pipeline<T>(T value, IServiceProvider? services = null)
 {
     private readonly List<Pipe<T>> pipes = [];
     private Action<T>? onFinally;
+    private bool transactional;
+    private string? transactionName;
+
+    public Pipeline<T> WithinTransaction(string? name = null)
+    {
+        transactional = true;
+        transactionName = name;
+        return this;
+    }
+
+    public Pipeline<T> WithoutTransaction()
+    {
+        transactional = false;
+        return this;
+    }
 
     public Pipeline<T> When(bool condition, Action<Pipeline<T>> configure, Action<Pipeline<T>>? otherwise = null)
     {
@@ -74,7 +89,14 @@ public sealed class Pipeline<T>(T value, IServiceProvider? services = null)
             var next = chain;
             chain = input => stage(input, next);
         }
-        try { return chain(value); }
+        try
+        {
+            if (!transactional) return chain(value);
+            if (services is null) throw new InvalidOperationException("A transactional pipeline requires a service provider.");
+            var transaction = transactionName is null ? services.GetRequiredService<IPipelineTransaction>() :
+                services.GetRequiredKeyedService<IPipelineTransaction>(transactionName);
+            return transaction.Run(() => chain(value));
+        }
         finally { onFinally?.Invoke(value); }
     }
 

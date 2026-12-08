@@ -2,6 +2,8 @@
 
 ## Pipelines
 
+Register `services.AddSingleton<IPipelineTransaction, AmbientPipelineTransaction>()` and call `pipeline.WithinTransaction()` to run the stages and destination inside a synchronous .NET transaction scope. Participating resources commit on success and roll back on exception. The final callback runs after the scope closes. Supply a name to resolve a keyed `IPipelineTransaction` for a particular connection, or call `WithoutTransaction()` to disable the wrapper.
+
 Use `pipeline.Pipe<AuditStage>((stage, input, next) => stage.Record(input, next, "orders"))` to select a stage method and pass arguments. The pipeline resolves the service when execution reaches that stage. The method's parameter and return types are checked at compile time.
 
 `When(condition, configure)` applies a configuration callback immediately when the condition is true. `Unless` applies it when false. Both accept an optional alternative callback and return the pipeline. For example, `pipeline.When(auditEnabled, p => p.Pipe<AuditStage>())` appends the audit stage only when enabled.
