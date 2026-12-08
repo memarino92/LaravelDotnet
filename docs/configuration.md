@@ -2,6 +2,8 @@
 
 ## Collections
 
+`rows.Lazy()` snapshots the current entries of a collection. Use `LazyCollection.FromFactory(() => source)` to defer reading a source and start it again on each enumeration. `All()` materializes a dictionary, `Collect()` returns an ordinary collection and `Eager()` freezes the current entries in another lazy collection.
+
 `Every("age", ">=", 18)` checks all rows and `ContainsWhere("age", ">=", 18)` checks for any match. `Partition("age", ">=", 18)` returns the matching and remaining rows as two collections with their original keys.
 
 `HasSole()` checks for exactly one entry and `HasMany()` checks for two or more. Pass a callback or a field comparison such as `HasMany("age", ">", 18)` to count only matching entries.

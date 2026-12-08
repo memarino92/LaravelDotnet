@@ -18,6 +18,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
         this.items = items switch
         {
             Collection rows => rows.All(),
+            LazyCollection lazy => lazy.All(),
             IArrayable arrayable => Arr.Wrap(arrayable.ToArrayValue()),
             IEnumerable sequence when items is not string => Arr.CopyMap(Arr.IterableEntries(sequence)),
             IJsonable jsonable => Arr.Wrap(JsonData.Decode(jsonable.ToJson())),
@@ -39,6 +40,8 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public static object? Unwrap(object? value) => value is Collection rows ? rows.All() : value;
 
     public Collection Collect() => new(items);
+
+    public LazyCollection Lazy() => LazyCollection.Make(this);
 
     public Dictionary<string, object?> ToDictionary() =>
         items.ToDictionary(pair => pair.Key, pair => pair.Value is IArrayable item ? item.ToArrayValue() : Arr.Copy(pair.Value),
