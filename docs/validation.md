@@ -1,5 +1,7 @@
 # JSON validation
 
+`confirmed` on `password` requires a matching `password_confirmation` in the same object, including inside wildcard rows. Use `confirmed:passwordConfirmation` to specify a different confirmation field. The rule compares values with strict equality.
+
 `same:password` requires strict equality with the named field. `different:old_code,backup_code` rejects a match with either field. Dotted names can refer to nested values. A wildcard in `same:rows.*.code` refers to the corresponding row of the field being validated.
 
 `uuid:7` and `Str.IsUuid(value, 7)` require a version 7 UUID with the RFC variant. Versions 1 through 8 are supported. Use `uuid:0` for the nil UUID or `uuid:max` for the all-ones UUID. Version checks also accept compact hexadecimal strings and UUID URNs.

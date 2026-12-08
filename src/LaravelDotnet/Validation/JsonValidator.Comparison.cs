@@ -7,6 +7,13 @@ public sealed partial class JsonValidator
 {
     private static string? CompareFields(Check check, Field field, string[] path, JsonElement value, JsonElement root)
     {
+        const string mismatch = "confirmation does not match.";
+        if (check.Kind == Rule.Confirmed && check.Others is null)
+        {
+            var parent = root;
+            foreach (var segment in path.AsSpan(0, path.Length - 1)) parent = Child(parent, segment);
+            return StrictlyEqual(value, Child(parent, path[^1] + "_confirmation")) ? null : mismatch;
+        }
         string? firstName = null;
         foreach (var other in check.Others!)
         {
@@ -26,6 +33,7 @@ public sealed partial class JsonValidator
             }
             firstName ??= string.Join('.', resolved).Replace('_', ' ');
             var equal = StrictlyEqual(value, candidate);
+            if (check.Kind == Rule.Confirmed) return equal ? null : mismatch;
             if (check.Kind == Rule.Same) return equal ? null : $"must match {firstName}.";
             if (candidate.ValueKind != JsonValueKind.Undefined && equal) return $"and {firstName} must be different.";
         }
