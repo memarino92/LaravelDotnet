@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.PrependKeysWith(items, "test.")` adds the literal prefix to every top-level key, including numeric list indexes. Nested keys retain their original names.
+
 `Arr.Wrap(value)` returns a dictionary using the port's string keys. Null produces an empty dictionary, a scalar or object becomes the entry at `"0"`, and lists and dictionaries retain their entries.
 
 `Arr.Reject(items, (value, key) => key == "internal")` excludes matching entries and preserves the order and keys of the remaining entries.

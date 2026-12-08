@@ -2,6 +2,9 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static Dictionary<string, object?> PrependKeysWith(object items, string prefix) =>
+        Entries(items).ToDictionary(entry => prefix + entry.Key, entry => Copy(entry.Value), StringComparer.Ordinal);
+
     public static Dictionary<string, Dictionary<string, object?>> Select(object items, params string[]? keys)
     {
         var rows = new Dictionary<string, Dictionary<string, object?>>(StringComparer.Ordinal);
