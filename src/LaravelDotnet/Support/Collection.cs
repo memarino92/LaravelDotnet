@@ -44,6 +44,43 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public bool IsEmpty => Count == 0;
     public bool IsNotEmpty => Count != 0;
 
+    public object Sum(string? path = null) => Sum(FieldSelector(path));
+
+    public object Sum(Func<object?, object?> selector) => Sum((value, _) => selector(value));
+
+    public object Sum(Func<object?, string, object?> selector) => NumericAggregate(selector, average: false)!;
+
+    public object? Average(string? path = null) => NumericAggregate(FieldSelector(path), average: true);
+
+    public object? Average(Func<object?, object?> selector) => NumericAggregate((value, _) => selector(value), average: true);
+
+    private object? NumericAggregate(Func<object?, string, object?> selector, bool average)
+    {
+        long whole = 0;
+        double? floating = null;
+        var count = 0;
+        foreach (var (key, value) in this)
+        {
+            if (selector(value, key) is not { } resolved) continue;
+            count++;
+            var number = PhpNumber.ArithmeticValue(resolved);
+            if (number is long integer && floating is null)
+            {
+                var total = (decimal)whole + integer;
+                if (total is >= long.MinValue and <= long.MaxValue)
+                {
+                    whole = (long)total;
+                    continue;
+                }
+            }
+            floating = (floating ?? whole) + Convert.ToDouble(number, System.Globalization.CultureInfo.InvariantCulture);
+        }
+        if (!average) return floating is { } sum ? (object)sum : whole;
+        if (count == 0) return null;
+        if (floating is null && whole % count == 0) return whole / count;
+        return (floating ?? whole) / count;
+    }
+
     public Collection WhenEmpty(Func<Collection, Collection?> callback, Func<Collection, Collection?>? otherwise = null) =>
         (IsEmpty ? callback : otherwise)?.Invoke(this) ?? this;
 
