@@ -44,6 +44,8 @@ app.MapLaravelResource("posts", "post:slug", new ResourceActions(
 
 Supply `Create`, `Store`, `Edit`, `Update`, and `Destroy` handlers for the other five actions. Update accepts PUT and PATCH. `MapLaravelApiResource` registers the API actions and omits the create and edit pages. Use the returned route group to apply common metadata or endpoint filters.
 
+For a single resource at a fixed URL, use `MapLaravelSingleton("avatar", actions)`. Its default actions are show, edit, and update. `SingletonMode.Creatable` adds create, store, and destroy. `SingletonMode.Destroyable` adds destroy. `MapLaravelApiSingleton` applies the same modes and omits HTML form pages. For example, `avatar.update` accepts PUT and PATCH directly at `/avatar`. [Laravel singleton integration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Routing/RouteSingletonTest.php)
+
 ## Route metadata
 
 Call `WithRouteMetadata` on a route or group to attach a dictionary of application data. Child routes inherit the group's fields. Nested dictionaries merge by key, and a child list replaces the inherited list. Call `SetRouteMetadata` to replace all inherited fields. Handlers can read a dotted path such as `context.GetRouteMetadata("head.title", "Home")` or get a copy of the entire dictionary with `context.GetRouteMetadata()`. [Laravel route metadata tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RouteRegistrarTest.php)
