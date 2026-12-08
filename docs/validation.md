@@ -1,5 +1,7 @@
 # JSON validation
 
+`base64` checks for canonical standard Base64, including padding and zero bits in the unused part of the last character. For example, `YQ==` passes and `YQ` fails. Use `required|base64` to require a nonempty value.
+
 `in_array_keys:email,phone` requires at least one of the listed keys on the object being validated. A key with a null value counts. Apply the rule to a dotted field path to check a nested object.
 
 `array:name,username` and `array_keys:name,username` allow any subset of those keys and reject additional keys. Use `required_array_keys` alongside either rule to require specific entries. JSON array positions use their zero-based indexes.
