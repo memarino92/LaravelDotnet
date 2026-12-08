@@ -1,0 +1,15 @@
+# Events and pipelines
+
+## Pipelines
+
+Use `LaravelDotnet.Pipeline.Pipeline.Send(value)` to pass a value through synchronous middleware. `Through` replaces the stages and `Pipe` appends them. Each stage can change the input to the next stage, wrap its result, or return early. `ThenReturn()` uses the final input as the result. `Finally` receives the original input after success, a short circuit, or an exception. To resolve a registered `IPipe<T>` from DI when its turn arrives, pass the provider to `Send` and call `Pipe<TStage>()`. [Laravel pipeline tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Pipeline/PipelineTest.php)
+
+## Events
+
+Use `LaravelDotnet.Events.EventDispatcher` to register an action or a result-returning listener with `Listen`. `Dispatch("user.created", user)` runs exact listeners first, then matching wildcard listeners. Each receives the event name and ordered payload. Returning false stops propagation. `Until` returns the first non-null result. `Push` records a payload for later delivery through `Flush`, and `ForgetPushed` clears buffered registrations. [Laravel dispatcher tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Events/EventsDispatcherTest.php)
+
+For object events, register `Listen<OrderPlaced>(listener)` or listen for an implemented interface. `DispatchEvent(orderPlaced)` passes the same instance to each listener. Concrete listeners run before wildcard listeners and then interface listeners. A wildcard sees the full CLR type name. `UntilEvent` and `Forget<TEvent>` support the same typed registrations.
+
+Wrap a unit of work in `events.Defer(action)` or `await events.DeferAsync(callback)` to deliver events after the callback succeeds. Supply an optional list of exact event names to defer only those events. Each nested scope delivers its own events when it succeeds. Failed scopes discard their pending deliveries.
+
+Register `services.AddLaravelEvents(events => events.Listen<OrderPlaced, OrderListener>())` and add `OrderListener` to dependency injection. The dispatcher is scoped. It resolves each registered `IEventListener<TEvent>` when its turn arrives, honoring the listener's service lifetime. Group registrations in an `IEventSubscriber` and call `events.Subscribe(subscriber)` or `events.Subscribe<RegisteredSubscriber>()`. [Laravel subscriber tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Events/EventsSubscriberTest.php)

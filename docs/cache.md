@@ -1,0 +1,26 @@
+# Cache and rate limiting
+
+## Storage and locks
+
+`LaravelDotnet.Cache.ArrayCacheStore` stores values by reference within one process. Share an instance across requests to share its entries. Pass a `TimeSpan` to `Put` or `Touch`, or use `Forever` for a value without a deadline. Keys are literal strings, including dots. `Many` includes a null for every missing key. `Increment` and `Decrement` update counters atomically and retain a live entry's expiration. Pass a `TimeProvider` to control time in tests. [Laravel array cache tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheArrayStoreTest.php)
+
+Call `store.Lock("invoice:42", TimeSpan.FromSeconds(30))` to create a lock handle and `Acquire()` to try taking it. A zero duration holds the lock until release. A second handle can call `store.RestoreLock(name, ownerToken)` to refresh or release work on behalf of the original owner. The token applies to the same store instance. Cache entries and locks have independent lifetimes and flush operations.
+
+Use `handle.TryRun(action)` to run work immediately if the lease is available. Use `await handle.BlockAsync(wait, async token => ...)` to wait for a lease, run the callback, and release it even if the callback throws. The overload without a callback transfers responsibility for release to the caller. Contention beyond the wait raises `TimeoutException`. Waiting supports cancellation.
+
+Wrap the store in `new CacheRepository(store)` for Laravel's application-level cache behavior. With `Put`, omitting the lifetime stores the value indefinitely and passing zero removes it. `Add` writes a missing key, `Pull` reads and removes it, and `Remember("menu", lifetime, LoadMenu)` computes the value on a miss. `RememberWithWarmth` also reports whether the value was already cached. A cached null counts as a miss. [Laravel cache repository tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheRepositoryTest.php)
+
+## Rate limiting
+
+Use `new RateLimiter(cache)` to track attempts across callers sharing the same store. `Hit(key, decaySeconds)` starts a fixed window on the first hit. `TooManyAttempts`, `Remaining`, and `AvailableIn` report its state. `Attempt(key, maxAttempts, callback)` checks the budget before running the callback and counts the attempt when the callback returns. CI regenerates the key translation table with Laravel's PHP implementation. [Laravel rate limiter tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheRateLimiterTest.php)
+
+Attach one or more limits to an HTTP endpoint with `WithLaravelThrottle`. Share the limiter instance among endpoints that use the same budget. By default the budget is per authenticated name-identifier claim or remote IP address. Supply a partition function to key it by tenant or another application value.
+
+```csharp
+app.MapLaravelGet("/download", Download).WithLaravelThrottle(limiter,
+    new HttpRateLimit("downloads", 3, 1), new HttpRateLimit("downloads", 50, 60));
+```
+
+Accepted responses include `X-RateLimit-Limit` and `X-RateLimit-Remaining`. When any window is full, the endpoint returns HTTP 429 with `Retry-After` in seconds and `X-RateLimit-Reset` as a Unix timestamp. The handler only runs for admitted requests. [Laravel throttle middleware tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Http/ThrottleRequestsTest.php)
+
+To count only selected responses, set `CountWhen: response => response.StatusCode == 404` on an `HttpRateLimit`. The route runs before this predicate evaluates. Set `RejectionResponse` to return a custom `IResult` when that limit blocks the request.
