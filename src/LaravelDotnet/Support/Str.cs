@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Globalization;
 using System.Text;
 
@@ -5,6 +6,29 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string ReplaceArray(string search, IEnumerable replacements, string subject)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(search);
+        var source = replacements is IDictionary map ? map.Values : replacements;
+        using var values = source.Cast<object?>().GetEnumerator();
+        var parts = subject.Split(search, StringSplitOptions.None);
+        var result = new StringBuilder(parts[0]);
+        for (var i = 1; i < parts.Length; i++)
+        {
+            var value = values.MoveNext() ? values.Current : null;
+            result.Append(ReplacementText(value, search)).Append(parts[i]);
+        }
+        return result.ToString();
+    }
+
+    private static string ReplacementText(object? value, string fallback)
+    {
+        if (value is null || value.GetType().GetMethod(nameof(ToString), Type.EmptyTypes)?.DeclaringType == typeof(object))
+            return fallback;
+        try { return StringValue(value); }
+        catch (Exception ex) when (ex is not OutOfMemoryException) { return fallback; }
+    }
+
     public static string ReplaceStart(object search, string replacement, string subject)
     {
         var prefix = StringValue(search);

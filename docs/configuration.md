@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.ReplaceArray("?", new[] { "first", "second" }, "?/?/?")` returns `first/second/?`. Each original placeholder consumes one replacement. An exhausted sequence leaves the remaining placeholders in place.
+
 `Str.ReplaceStart("http://", "https://", url)` replaces a matching prefix. `Str.ReplaceEnd(".php", ".html", path)` replaces a matching suffix. Both use case-sensitive literal matching.
 
 `Str.ReplaceFirst("red", "blue", "red red")` returns `blue red`. Use `ReplaceLast` to replace the final literal match instead. Empty or missing search text leaves the subject unchanged.
