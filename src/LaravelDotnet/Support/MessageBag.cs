@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Support;
 
@@ -82,8 +81,7 @@ public sealed class MessageBag
             return [KeyValuePair.Create(key, exact)];
         if (!key.Contains('*'))
             return [];
-        var pattern = @"\A" + Regex.Escape(key).Replace(@"\*", ".*") + @"\z";
-        return groups.Where(group => Regex.IsMatch(group.Key, pattern, RegexOptions.Singleline | RegexOptions.NonBacktracking));
+        return groups.Where(group => Str.Is(key, group.Key));
     }
 
     private IEnumerable<string> FormatGroup(KeyValuePair<string, List<string>> group, string? format)
