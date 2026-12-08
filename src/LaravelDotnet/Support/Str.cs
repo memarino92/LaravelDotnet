@@ -6,6 +6,18 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Mask(string value, string character, int index, int? length = null)
+    {
+        if (character.Length == 0) return value;
+        var segment = Substr(value, index, length);
+        if (segment.Length == 0) return value;
+
+        var start = index < 0 ? Math.Max(0, Length(value) + index) : index;
+        var offset = Utf16Offset(value, start);
+        var replacement = Repeat(Substr(character, 0, 1), Length(segment));
+        return string.Concat(value.AsSpan(0, offset), replacement, value.AsSpan(offset + segment.Length));
+    }
+
     public static string Numbers(string value)
     {
         var digits = new StringBuilder(value.Length);
