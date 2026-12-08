@@ -1,0 +1,77 @@
+using System.Text.Json;
+using LaravelDotnet.Support;
+using LaravelDotnet.Validation;
+using Xunit;
+
+namespace LaravelDotnet.Tests.Validation;
+
+// Pinned upstream source: tests/Validation/ValidationValidatorTest.php.
+public class JsonValidatorTests
+{
+    private static MessageBag Validate(string data, string rules, string key = "foo")
+    {
+        using var json = JsonDocument.Parse(data);
+        return new JsonValidator(new Dictionary<string, string> { [key] = rules }).Validate(json.RootElement);
+    }
+
+    // testValidateRequired, testValidateFilled, testValidatePresent, testSometimesCanSkipRequiredRules
+    [Theory]
+    [InlineData("{}", "required", false)]
+    [InlineData("{}", "present", false)]
+    [InlineData("{}", "filled", true)]
+    [InlineData("{}", "sometimes|required", true)]
+    [InlineData("""{"foo":null}""", "present", true)]
+    [InlineData("""{"foo":null}""", "nullable|required", false)]
+    [InlineData("""{"foo":false}""", "required", true)]
+    [InlineData("""{"foo":0}""", "filled", true)]
+    [InlineData("""{"foo":" \t"}""", "filled", false)]
+    [InlineData("""{"foo":[]}""", "required|array", false)]
+    [InlineData("""{"foo":{}}""", "required", false)]
+    [InlineData("""{"foo":null}""", "array|nullable", true)]
+    [InlineData("""{"foo":" "}""", "boolean", true)]
+    public void ValidatesPresenceWithoutConflatingAbsentNullAndEmpty(string json, string rules, bool passes)
+        => Assert.Equal(passes, Validate(json, rules).Count == 0);
+
+    // testValidateBoolean and testValidateBooleanStrict
+    [Theory]
+    [InlineData("true", true, true)]
+    [InlineData("false", true, true)]
+    [InlineData("1", true, false)]
+    [InlineData("0", true, false)]
+    [InlineData("\"1\"", true, false)]
+    [InlineData("\"0\"", true, false)]
+    [InlineData("\"true\"", false, false)]
+    [InlineData("\"false\"", false, false)]
+    [InlineData("\"yes\"", false, false)]
+    [InlineData("1.5", false, false)]
+    public void ValidatesBooleansWithOptionalStrictMode(string raw, bool loose, bool strict)
+    {
+        var json = "{\"foo\":" + raw + "}";
+        Assert.Equal(loose, Validate(json, "Boolean").Count == 0);
+        Assert.Equal(strict, Validate(json, "bool:strict").Count == 0);
+    }
+
+    // testValidateImplicitEachWithAsterisksForRequiredNonExistingKey and testSometimesWorksOnNestedArrays
+    [Fact]
+    public void ReportsConcreteWildcardKeysForMissingLeaves()
+    {
+        const string json = """{"people":[{"cars":[{"model":"one"},{}]},{"cars":[{"model":null}]}]}""";
+        const string path = "people.*.cars.*.model";
+        var errors = Validate(json, "required|string", path);
+        Assert.Equal(["people.0.cars.1.model", "people.1.cars.0.model"], errors.Keys);
+        Assert.Equal("The people.0.cars.1.model field is required.", errors.First());
+        Assert.Equal(["people.1.cars.0.model"], Validate(json, "sometimes|required", path).Keys);
+        Assert.Empty(Validate("{}", "required", path).Keys);
+        Assert.Equal(["users.alice.email"], Validate("""{"users":{"alice":{}}}""", "required", "users.*.email").Keys);
+    }
+
+    [Fact]
+    public void SupportsLiteralDotsAndStarsAndStopsOnBail()
+    {
+        Assert.Equal(0, Validate("""{"a.b":{"*":"literal"}}""", "required|string", @"a\.b.\*").Count);
+        const string json = """{"foo":null}""";
+        Assert.Equal(2, Validate(json, "string|array").Count);
+        Assert.Equal(1, Validate(json, "string|array|bail").Count);
+        Assert.Throws<ArgumentException>(() => Validate("{}", "typo"));
+    }
+}
