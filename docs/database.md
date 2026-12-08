@@ -28,6 +28,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereLike("name", "Jane%")` uses SQLite LIKE, which ignores ASCII letter case by default. Pass `caseSensitive: true` to use SQLite GLOB with Laravel’s pattern conversion. In both modes, `%` matches any sequence and `_` matches one character. Use `WhereNotLike`, `OrWhereLike`, and `OrWhereNotLike` for exclusions and alternatives.
 
+`WhereNullSafeEquals("nickname", nickname)` compares a bound value with a column and treats two nulls as equal. Use `OrWhereNullSafeEquals` for an alternative condition. `Where("nickname", "<=>", nickname)` also supports Laravel’s null-safe equality operator.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
