@@ -58,6 +58,27 @@ public sealed partial class RequestInput
 
     private static bool IsFilterStart(char first) => char.IsAsciiDigit(first) || first is '+' or '-' or '.';
 
+    public double Clamp(string key, double min, double max, double fallback = 0)
+    {
+        var number = Input(key) switch
+        {
+            long integer => integer,
+            double native => native,
+            string text when TryNumericInput(text, out var parsed) => parsed,
+            _ => fallback
+        };
+        return Number.Clamp(number, min, max);
+    }
+
+    private static bool TryNumericInput(string text, out double number)
+    {
+        text = text.Trim(' ', '\t', '\r', '\n', '\v', '\f');
+        var prefix = PhpNumber.NumericPrefix().Match(text);
+        number = 0;
+        return prefix.Success && prefix.Length == text.Length &&
+            double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+    }
+
     private static int ScalarCount(object? value) =>
         value is true || value is ICollection { Count: > 0 } ? 1 : 0;
 

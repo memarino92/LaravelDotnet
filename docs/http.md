@@ -14,6 +14,8 @@ Use `Has` or `Missing` to check whether input keys exist. `Filled` treats missin
 
 Read scalar fields with `Boolean("remember")`, `Integer("page")`, or `Float("price")`. For example, `Integer("page", null, strict: true)` returns null for `"2items"`, while `Integer("page")` returns 2. All three accessors accept a fallback for missing fields.
 
+`input.Clamp("per_page", 1, 100, fallback: 25)` reads a numeric value and bounds it to the requested range. A missing or nonnumeric field uses the fallback, which is also bounded. This accessor returns a `double`. For integer arithmetic on an already typed value, `LaravelDotnet.Support.Number.Clamp` preserves its numeric type.
+
 ## Content negotiation
 
 Use `request.IsJson()` to check the incoming content type. For response negotiation, `request.Prefers("html", "json")` returns the best offered format, `Accepts` tests media types and wildcards, and `ExpectsJson` also accounts for AJAX and PJAX. CI imports Laravel's content preference data provider directly.
