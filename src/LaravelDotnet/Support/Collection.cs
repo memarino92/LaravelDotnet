@@ -877,6 +877,22 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection SortByDesc(Func<object?, string, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular) =>
         SortBy(selector, mode, descending: true);
 
+    public Collection SortByMany(IEnumerable<(string Path, bool Descending)> fields, CollectionSortMode mode = CollectionSortMode.Regular)
+    {
+        var comparer = CollectionOrdering.ComparerFor(mode);
+        IOrderedEnumerable<KeyValuePair<string, object?>>? ordered = null;
+        foreach (var (path, descending) in fields)
+        {
+            var select = FieldSelector(path);
+            object? SelectKey(KeyValuePair<string, object?> pair) => select(pair.Value, pair.Key);
+            if (ordered is null)
+                ordered = descending ? items.OrderByDescending(SelectKey, comparer) : items.OrderBy(SelectKey, comparer);
+            else
+                ordered = descending ? ordered.ThenByDescending(SelectKey, comparer) : ordered.ThenBy(SelectKey, comparer);
+        }
+        return ordered is null ? Collect() : new Collection(ordered);
+    }
+
     public object? Random() => Arr.Random(items);
 
     public Collection Random(int count, bool preserveKeys = false) => new(Arr.Random(items, count, preserveKeys));
