@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input.Fluent("user")` copies a nested input map or list into Fluent attributes. Missing and null fields return an empty instance or the supplied fallback map. Call `input.Fluent()` for all input fields or pass an array of field paths to select a subset.
+
 `request.RouteParameter("id", fallback)` reads the selected endpoint's route values. An omitted optional segment returns the fallback, which defaults to null. Before routing selects an endpoint, this method returns null.
 
 `input.WhenEnum<Status>("status", status => Handle(status))` runs the callback only for a filled field that resolves to a declared enum value. Pass a fallback factory for missing, blank, or unrecognized values. A falsy callback result returns the input snapshot.
