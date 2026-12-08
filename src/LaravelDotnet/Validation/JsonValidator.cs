@@ -13,10 +13,12 @@ public sealed partial class JsonValidator
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
-        Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal
+        Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
+        RequiredArrayKeys
     }
     private sealed record Segment(string Name, bool Wildcard);
-    private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null);
+    private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
+        string[]? Keys = null);
     private sealed record Field(Segment[] Path, Check[] Rules)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -50,6 +52,8 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name is "required_array_keys" or "requiredarraykeys")
+            return new Check(Rule.RequiredArrayKeys, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
         if (name == "decimal")
             return new Check(Rule.Decimal, Places: DecimalPlaces.Parse(colon < 0 ? "" : token[(colon + 1)..]));
         if (name is "min" or "max" or "between" or "size" or "digits" or "digits_between" or "min_digits" or "max_digits")
@@ -153,6 +157,9 @@ public sealed partial class JsonValidator
                 Rule.MacAddress when kind != JsonValueKind.String || !MacAddressPattern().IsMatch(value.GetString()!) =>
                     "must be a valid MAC address.",
                 Rule.Array when kind is not (JsonValueKind.Array or JsonValueKind.Object) => "must be an array.",
+                Rule.RequiredArrayKeys when kind is not (JsonValueKind.Array or JsonValueKind.Object)
+                    || check.Keys!.Any(k => Child(value, k).ValueKind == JsonValueKind.Undefined) =>
+                    $"must contain entries for: {string.Join(", ", check.Keys!)}.",
                 Rule.List when !IsList(value) => "must be a list.",
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",

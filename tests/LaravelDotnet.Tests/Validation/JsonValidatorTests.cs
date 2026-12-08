@@ -315,6 +315,23 @@ public class JsonValidatorTests
         Assert.Equal(passes, Validate("{\"foo\":" + raw + "}", rule).Count == 0);
     }
 
+    [Theory]
+    [InlineData("""{"foo":"bar","fee":"faa","laa":"lee"}""", "foo,fee,laa", true)]
+    [InlineData("""{"foo":"bar","fee":"faa","laa":"lee"}""", "foo,fee", true)]
+    [InlineData("""{"foo":"bar","fee":"faa","laa":"lee"}""", "foo,fee,boo,bar", false)]
+    [InlineData("\"not an array\"", "foo,fee,boo,bar", false)]
+    [InlineData("""{"a.b":null}""", "a.b", true)]
+    [InlineData("""{"a":{"b":true}}""", "a.b", false)]
+    [InlineData("[null,0]", "0,1", true)]
+    [InlineData("[null,0]", "01", false)]
+    public void RequiresImmediateArrayKeys(string raw, string keys, bool passes)
+    {
+        var errors = Validate("{\"foo\":" + raw + "}", "required_array_keys:" + keys);
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes)
+            Assert.Equal($"The foo field must contain entries for: {keys.Replace(",", ", ")}.", errors.First("foo"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
