@@ -469,6 +469,30 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void PagesBeforeAndAfterNullOrZeroIds()
+    {
+        Assert.Equal("select * from \"users\" where \"id\" is not null order by \"id\" desc limit 15",
+            new SqliteQueryBuilder("users").ForPageBeforeId(15, null).ToSql());
+        Assert.Equal("select * from \"users\" where \"id\" < @p0 order by \"id\" desc limit 15",
+            new SqliteQueryBuilder("users").ForPageBeforeId(15, 0).ToSql());
+        Assert.Equal("select * from \"users\" where \"id\" is not null order by \"id\" asc limit 15",
+            new SqliteQueryBuilder("users").ForPageAfterId(15, null).ToSql());
+        Assert.Equal("select * from \"users\" where \"id\" > @p0 order by \"id\" asc limit 15",
+            new SqliteQueryBuilder("users").ForPageAfterId().ToSql());
+    }
+
+    [Fact]
+    public void ReplacesOnlyThePageColumnOrderingAndBindsTheCursor()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").OrderByDesc("sequence").OrderBy("team")
+            .ForPageAfterId(3, 17, "sequence");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"sequence\" > @p0 order by \"team\" asc, \"sequence\" asc limit 3", command.CommandText);
+        Assert.Equal(17L, command.Parameters["@p0"].Value);
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

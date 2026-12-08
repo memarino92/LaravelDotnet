@@ -40,6 +40,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `Latest().Limit(1)` selects the newest row by `created_at`. Use `Oldest()` for ascending order or pass another column, as in `Latest("updated_at")`. Both append to any existing ordering.
 
+`ForPageAfterId(20, lastId)` selects up to 20 rows with IDs greater than the cursor in ascending ID order. `ForPageBeforeId` selects smaller IDs in descending order. Pass null to start with all non-null IDs or supply a third argument to use another integer column. Both methods retain ordering on other columns ahead of the cursor column.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
