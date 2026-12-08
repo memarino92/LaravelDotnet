@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Prepend(value)` inserts a value at the front and renumbers numeric keys. `Prepend(value, key)` places the given key first, replacing any old value for that key. `Unshift(first, second)` inserts multiple values at the front in argument order. All three calls mutate the collection.
+
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
 
 `Pull("user.name", fallback)` retrieves and removes an entry, including entries inside nested collections. An exact top-level key takes precedence over a dotted path. A missing entry returns the fallback, which defaults to null.

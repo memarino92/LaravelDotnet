@@ -383,6 +383,24 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection CollapseWithKeys() => new(Arr.Collapse(items, preserveKeys: true));
 
+    public Collection Prepend(object? value)
+    {
+        items = Arr.Prepend(items, value);
+        return this;
+    }
+
+    public Collection Prepend(object? value, string? key)
+    {
+        items = Arr.Prepend(items, value, key);
+        return this;
+    }
+
+    public Collection Unshift(params object?[] values)
+    {
+        items = new Collection(values).Merge(this).items;
+        return this;
+    }
+
     public Collection Pad(int size, object? value)
     {
         var length = Math.Abs(size);
