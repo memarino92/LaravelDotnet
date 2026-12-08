@@ -6,6 +6,31 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void PopRemovesFromTheEndAndReturnsMultipleValuesInRemovalOrder()
+    {
+        var rows = new Collection(new[] { "foo", "bar", "baz" });
+        Assert.Empty(Assert.IsType<Collection>(rows.Pop(-1)));
+        Assert.Equal(new[] { "baz", "bar" }, Assert.IsType<Collection>(rows.Pop(2)).All().Values);
+        Assert.Equal("foo", rows.Pop());
+        Assert.Null(rows.Pop());
+        var shortRows = new Collection(new[] { "foo", "bar" });
+        Assert.Equal(new[] { "bar", "foo" }, Assert.IsType<Collection>(shortRows.Pop(6)).All().Values);
+    }
+
+    [Fact]
+    public void ShiftRemovesFromTheFrontAndReindexesRemainingNumericKeys()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["4"] = "foo", ["name"] = "bar", ["8"] = "baz" });
+        Assert.Throws<ArgumentOutOfRangeException>(() => rows.Shift(-1));
+        Assert.Empty(Assert.IsType<Collection>(rows.Shift(0)));
+        Assert.Equal("foo", rows.Shift());
+        Assert.Equal(new[] { "name", "0" }, rows.All().Keys);
+        Assert.Equal(new[] { "bar", "baz" }, Assert.IsType<Collection>(rows.Shift(6)).All().Values);
+        Assert.Null(rows.Shift());
+        Assert.Empty(Assert.IsType<Collection>(rows.Shift(2)));
+    }
+
+    [Fact]
     public void SumSupportsWholeValuesNestedFieldsAndSelectors()
     {
         var rows = new Collection(new[] { new { meta = new { foo = 50 } }, new { meta = new { foo = 50 } } });
