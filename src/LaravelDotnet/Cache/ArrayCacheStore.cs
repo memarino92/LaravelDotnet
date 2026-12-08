@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Globalization;
-using System.Text.RegularExpressions;
+using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Cache;
 
@@ -149,7 +149,7 @@ public sealed partial class ArrayCacheStore(TimeProvider? timeProvider = null)
         if (value is string text)
         {
             // PHP integer casts accept a leading numeric portion and truncate a fraction toward zero.
-            var number = NumericPrefix().Match(text);
+            var number = PhpNumber.NumericPrefix().Match(text);
             if (!number.Success) return 0;
             if (long.TryParse(number.ValueSpan, NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer))
                 return integer;
@@ -165,6 +165,4 @@ public sealed partial class ArrayCacheStore(TimeProvider? timeProvider = null)
         };
     }
 
-    [GeneratedRegex(@"\A[ \t\r\n\f\v]*[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", RegexOptions.NonBacktracking)]
-    private static partial Regex NumericPrefix();
 }

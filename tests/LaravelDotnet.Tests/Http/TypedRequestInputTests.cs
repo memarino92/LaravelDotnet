@@ -1,0 +1,52 @@
+using System.Text;
+using System.Text.Json;
+using LaravelDotnet.Http;
+using Microsoft.AspNetCore.Http;
+using Xunit;
+
+namespace LaravelDotnet.Tests.Http;
+
+public class TypedRequestInputTests
+{
+    public static IEnumerable<object?[]> Cases()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "typed-request-input.json");
+        using var document = JsonDocument.Parse(File.ReadAllText(path));
+        foreach (var row in document.RootElement.EnumerateArray())
+            yield return [row.GetProperty("json").GetString(), row.GetProperty("boolean").GetBoolean(),
+                row.GetProperty("booleanStrict").Deserialize<bool?>(), row.GetProperty("integer").GetInt64(),
+                row.GetProperty("integerStrict").Deserialize<long?>(), row.GetProperty("float").GetDouble(),
+                row.GetProperty("floatStrict").Deserialize<double?>()];
+    }
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public async Task ReadsLaravelScalarValues(string json, bool boolean, bool? strictBoolean,
+        long integer, long? strictInteger, double number, double? strictNumber)
+    {
+        var request = new DefaultHttpContext().Request;
+        request.ContentType = "application/json";
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes(json));
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Equal(boolean, input.Boolean("field"));
+        Assert.Equal(strictBoolean, input.Boolean("field", null, strict: true));
+        Assert.Equal(integer, input.Integer("field"));
+        Assert.Equal(strictInteger, input.Integer("field", null, strict: true));
+        Assert.Equal(number, input.Float("field"));
+        Assert.Equal(strictNumber, input.Float("field", null, strict: true));
+    }
+
+    [Fact]
+    public async Task UsesExplicitDefaultsForMissingAndInvalidQueryFields()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.QueryString = new("?bad=maybe&zero=0");
+        var input = await request.ReadLaravelInputAsync();
+        Assert.True(input.Boolean("missing", true));
+        Assert.False(input.Boolean("zero", true, strict: true));
+        Assert.True(input.Boolean("bad", true, strict: true));
+        Assert.Equal(7L, input.Integer("bad", 7, strict: true));
+        Assert.Equal(7.5, input.Float("bad", 7.5, strict: true));
+        Assert.Equal(0L, input.Integer("zero", 7, strict: true));
+    }
+}

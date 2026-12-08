@@ -12,6 +12,8 @@ Use `await request.ReadLaravelInputAsync(context.RequestAborted)` to take a snap
 
 Use `Has` or `Missing` to check whether input keys exist. `Filled` treats missing values, null and blank strings as empty. Zero, false and empty lists count as filled. `Only` returns just the requested fields, rebuilding nested paths, and `Except` returns the remaining fields. Both return independent collections.
 
+Read scalar fields with `Boolean("remember")`, `Integer("page")`, or `Float("price")`. For example, `Integer("page", null, strict: true)` returns null for `"2items"`, while `Integer("page")` returns 2. All three accessors accept a fallback for missing fields.
+
 ## Content negotiation
 
 Use `request.IsJson()` to check the incoming content type. For response negotiation, `request.Prefers("html", "json")` returns the best offered format, `Accepts` tests media types and wildcards, and `ExpectsJson` also accounts for AJAX and PJAX. CI imports Laravel's content preference data provider directly.

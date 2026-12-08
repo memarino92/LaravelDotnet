@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Validation;
 
@@ -21,16 +22,12 @@ public sealed partial class JsonValidator
         var text = value.ValueKind switch
         {
             JsonValueKind.Number => value.GetDouble().ToString("G14", CultureInfo.InvariantCulture),
-            JsonValueKind.String => value.GetString()!.Trim(' ', '\t', '\r', '\n', '\v'),
+            JsonValueKind.String => PhpNumber.TrimFilter(value.GetString()!),
             JsonValueKind.True => "1",
             _ => null
         };
-        return text is not null && IntegerString().IsMatch(text) &&
-            long.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _);
+        return text is not null && PhpNumber.IsFilterInteger(text);
     }
-
-    [GeneratedRegex(@"\A[+-]?(?:0|[1-9][0-9]*)\z", RegexOptions.NonBacktracking)]
-    private static partial Regex IntegerString();
 
     [GeneratedRegex(@"\A[ \t\r\n]*[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?[ \t\r\n]*\z",
         RegexOptions.NonBacktracking)]
