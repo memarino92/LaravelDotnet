@@ -1,5 +1,7 @@
 # JSON validation
 
+`array:name,username` and `array_keys:name,username` allow any subset of those keys and reject additional keys. Use `required_array_keys` alongside either rule to require specific entries. JSON array positions use their zero-based indexes.
+
 `required_array_keys:name,email` checks that the input object contains both keys. Additional keys are allowed, and a key whose value is null counts as present. For arrays, use zero-based indexes as keys.
 
 Use `decimal:2` for exactly two fractional digits, or `decimal:2,4` for an inclusive range. Send a JSON string such as `"1.20"` to preserve trailing zeros. The rule accepts signed decimal notation and enables numeric comparisons with `min`, `max`, `between`, and `size`.

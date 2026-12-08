@@ -332,6 +332,32 @@ public class JsonValidatorTests
             Assert.Equal($"The foo field must contain entries for: {keys.Replace(",", ", ")}.", errors.First("foo"));
     }
 
+    [Theory]
+    [InlineData("""{"name":"Duilio","username":"duilio"}""", "name,username", true)]
+    [InlineData("""{"name":"Duilio"}""", "name,username", true)]
+    [InlineData("""{"name":"Duilio","username":"duilio","is_admin":true}""", "name,username", false)]
+    [InlineData("""{"key_1":"bar","key_3":"baz"}""", "key_1,key_2", false)]
+    [InlineData("""{"key_1":"bar","key_2":""}""", "key_1,key_2", true)]
+    [InlineData("""{"key_1":[]}""", "key_1", true)]
+    [InlineData("[]", "key_1,key_2", true)]
+    [InlineData("[1,2]", "0,1", true)]
+    [InlineData("[1,2]", "key_1", false)]
+    [InlineData("\"not an array\"", "key_1", false)]
+    [InlineData("null", "key_1", true)]
+    public void AllowsOnlyListedArrayKeys(string raw, string keys, bool passes)
+    {
+        var json = "{\"foo\":" + raw + "}";
+        Assert.Equal(passes, Validate(json, "nullable|array:" + keys).Count == 0);
+        var errors = Validate(json, "nullable|array_keys:" + keys);
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes)
+            Assert.Equal($"The foo field must only contain the following keys: {keys.Replace(",", ", ")}.", errors.First("foo"));
+    }
+
+    [Fact]
+    public void ArrayKeysRequiresAParameter() =>
+        Assert.Throws<ArgumentException>(() => Validate("{}", "array_keys"));
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
