@@ -6,6 +6,7 @@ namespace LaravelDotnet.Support;
 public static class Number
 {
     private static readonly AsyncLocal<CultureInfo?> Locale = new();
+    private static readonly AsyncLocal<string?> CurrencyCode = new();
 
     public static string Percentage(double number, int precision = 0, int? maxPrecision = null, string? locale = null)
     {
@@ -69,6 +70,31 @@ public static class Number
     public static string DefaultLocale => Locale.Value?.Name ?? "en";
 
     public static void UseLocale(string locale) => Locale.Value = CultureInfo.GetCultureInfo(locale);
+
+    public static string DefaultCurrency => CurrencyCode.Value ?? "USD";
+
+    public static void UseCurrency(string currency) => CurrencyCode.Value = currency;
+
+    public static T WithLocale<T>(string locale, Func<T> callback) =>
+        WithDefault(Locale, CultureInfo.GetCultureInfo(locale), callback);
+
+    public static T WithCurrency<T>(string currency, Func<T> callback) =>
+        WithDefault(CurrencyCode, currency, callback);
+
+    private static TResult WithDefault<TValue, TResult>(AsyncLocal<TValue?> slot, TValue value, Func<TResult> callback)
+        where TValue : class
+    {
+        var previous = slot.Value;
+        slot.Value = value;
+        try
+        {
+            return callback();
+        }
+        finally
+        {
+            slot.Value = previous;
+        }
+    }
 
     public static string Format<T>(T number, int? precision = null, int? maxPrecision = null, string? locale = null)
         where T : INumber<T>

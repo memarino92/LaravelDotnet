@@ -6,6 +6,35 @@ namespace LaravelDotnet.Tests.Support;
 public class NumberFormatTests
 {
     [Fact]
+    public async Task ScopedDefaultsRestoreTheCallerAndFlowThroughAsyncCallbacks()
+    {
+        Assert.Equal("USD", Number.DefaultCurrency);
+        var pending = Number.WithLocale("de", () => Number.WithCurrency("EUR", async () =>
+        {
+            await Task.Yield();
+            Assert.Equal("1M", Number.Abbreviate(999500));
+            Assert.Equal("de", Number.DefaultLocale);
+            Assert.Equal("EUR", Number.DefaultCurrency);
+            Assert.Equal("GBP", Number.WithCurrency("GBP", () => Number.DefaultCurrency));
+            return Number.DefaultCurrency;
+        }));
+        Assert.Equal("en", Number.DefaultLocale);
+        Assert.Equal("USD", Number.DefaultCurrency);
+        Assert.Equal("EUR", await pending);
+    }
+
+    [Fact]
+    public void ScopedDefaultsRestoreCustomValuesWhenCallbackThrows()
+    {
+        Number.UseCurrency("CAD");
+        Number.UseLocale("fr");
+        Assert.Throws<InvalidOperationException>(() => Number.WithCurrency("EUR", () =>
+            Number.WithLocale<string>("de", () => throw new InvalidOperationException())));
+        Assert.Equal("CAD", Number.DefaultCurrency);
+        Assert.Equal("fr", Number.DefaultLocale);
+    }
+
+    [Fact]
     public void FormatsPercentagePointsWithFixedOrMaximumPrecision()
     {
         Assert.Equal("0%", Number.Percentage(0, precision: 0));
