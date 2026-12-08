@@ -9,7 +9,7 @@ try {
     if ($packages.Count -ne 1) { throw 'Expected one framework package.' }
     $zip = [IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
     try {
-        foreach ($name in 'LICENSE', 'LICENSE.laravel.md', 'LICENSE.symfony.md', 'README.md') {
+        foreach ($name in 'LICENSE', 'LICENSE.laravel.md', 'LICENSE.symfony.md', 'LICENSE.doctrine.md', 'README.md') {
             $entry = $zip.GetEntry($name)
             if (!$entry) { throw "The package is missing $name." }
             $stream = $entry.Open()
@@ -24,7 +24,7 @@ try {
             throw 'The package must declare the MIT license expression and its embedded README.'
         }
     } finally { $zip.Dispose() }
-    Write-Output 'Verified the package license metadata, all three license notices, and the README.'
+    Write-Output 'Verified the package license metadata, license notices, and the README.'
 } finally {
     foreach ($file in $outputDir.EnumerateFiles()) { $file.Delete() }
     $outputDir.Delete()

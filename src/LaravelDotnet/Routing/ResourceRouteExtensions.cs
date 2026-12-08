@@ -1,3 +1,4 @@
+using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,6 +26,9 @@ public sealed class ResourceVerbs
 public static class ResourceRouteExtensions
 {
     private sealed class CustomResourceName;
+
+    public static RouteGroupBuilder MapLaravelResourceGroup(this IEndpointRouteBuilder endpoints, string path) =>
+        endpoints.MapLaravelResourceGroup(path, MemberName(path));
 
     /// <summary>Groups nested resources under a named member of a parent resource.</summary>
     public static RouteGroupBuilder MapLaravelResourceGroup(this IEndpointRouteBuilder endpoints, string path, string parameter)
@@ -64,6 +68,9 @@ public static class ResourceRouteExtensions
         endpoints.MapLaravelSingleton(path, WithoutPages(actions), mode);
 
     public static RouteGroupBuilder MapLaravelApiResource(this IEndpointRouteBuilder endpoints, string path,
+        ResourceActions actions) => endpoints.MapLaravelApiResource(path, MemberName(path), actions);
+
+    public static RouteGroupBuilder MapLaravelApiResource(this IEndpointRouteBuilder endpoints, string path,
         string parameter, ResourceActions actions) =>
         endpoints.MapLaravelResource(path, parameter, WithoutPages(actions));
 
@@ -71,6 +78,16 @@ public static class ResourceRouteExtensions
     {
         ArgumentNullException.ThrowIfNull(actions);
         return actions with { Create = null, Edit = null };
+    }
+
+    public static RouteGroupBuilder MapLaravelResource(this IEndpointRouteBuilder endpoints, string path,
+        ResourceActions actions) => endpoints.MapLaravelResource(path, MemberName(path), actions);
+
+    private static string MemberName(string path)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(path);
+        path = path.TrimEnd('/');
+        return Str.Singular(path[(path.LastIndexOf('/') + 1)..]).Replace('-', '_');
     }
 
     public static RouteGroupBuilder MapLaravelResource(this IEndpointRouteBuilder endpoints, string path,
