@@ -54,6 +54,27 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void AllowsOffsetWithoutAnExplicitLimit()
+    {
+        var query = new SqliteQueryBuilder("users").Limit(5).Limit(-1).Offset(-2);
+        Assert.Equal("select * from \"users\" limit 5 offset 0", query.ToSql());
+        Assert.Equal("select * from \"users\" limit -1 offset 3", query.Limit(null).Offset(3).ToSql());
+    }
+
+    [Theory]
+    [InlineData(2, 15, 15)]
+    [InlineData(0, 15, 0)]
+    [InlineData(-2, 15, 0)]
+    [InlineData(2, 0, 0)]
+    [InlineData(0, 0, 0)]
+    [InlineData(-2, 0, 0)]
+    public void SelectsTheRequestedPage(int page, int size, int offset)
+    {
+        var query = new SqliteQueryBuilder("users").ForPage(page, size);
+        Assert.Equal($"select * from \"users\" limit {size} offset {offset}", query.ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

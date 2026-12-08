@@ -8,6 +8,8 @@ public sealed class SqliteQueryBuilder(string table)
     private List<string>? columns;
     private readonly List<string> orders = [];
     private bool distinct;
+    private long? limit;
+    private long? offset;
 
     public SqliteQueryBuilder Select(params string[] columns)
     {
@@ -40,8 +42,28 @@ public sealed class SqliteQueryBuilder(string table)
     {
         var projection = columns is null ? "*" : string.Join(", ", columns.Select(Wrap));
         var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders);
-        return $"select {(distinct ? "distinct " : "")}{projection} from {from}{ordering}";
+        var sql = $"select {(distinct ? "distinct " : "")}{projection} from {from}{ordering}";
+        if (limit.HasValue || offset.HasValue)
+            sql += FormattableString.Invariant($" limit {limit ?? -1}");
+        if (offset.HasValue)
+            sql += FormattableString.Invariant($" offset {offset.Value}");
+        return sql;
     }
+
+    public SqliteQueryBuilder Limit(long? value)
+    {
+        if (value is null or >= 0) limit = value;
+        return this;
+    }
+
+    public SqliteQueryBuilder Offset(long value)
+    {
+        offset = Math.Max(0, value);
+        return this;
+    }
+
+    public SqliteQueryBuilder ForPage(int page, int perPage = 15) =>
+        Offset(((long)page - 1) * perPage).Limit(perPage);
 
     public SqliteQueryBuilder OrderBy(string column, string direction = "asc")
     {
