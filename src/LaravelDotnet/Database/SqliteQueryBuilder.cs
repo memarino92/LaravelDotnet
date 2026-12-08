@@ -580,6 +580,20 @@ public sealed class SqliteQueryBuilder(string table)
         return command.ExecuteNonQuery();
     }
 
+    public long InsertGetId(DbConnection connection, IReadOnlyDictionary<string, object?> values,
+        string? column = null, DbTransaction? transaction = null)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        var fields = values.Keys.ToArray();
+        var clause = fields.Length == 0 ? "default values" :
+            $"({string.Join(", ", fields.Select(Wrap))}) values {BindInsertRow(command, fields, values)}";
+        var returning = column is null ? "last_insert_rowid()" : Wrap(column);
+        command.CommandText = $"insert into {from} {clause} returning {returning}";
+        var id = command.ExecuteScalar();
+        return id is long key ? key : throw new InvalidOperationException("The insert did not return an integer ID.");
+    }
+
     private int ExecuteInsert(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction, bool ignore)
     {
         using var iterator = rows.GetEnumerator();
@@ -594,20 +608,25 @@ public sealed class SqliteQueryBuilder(string table)
             var row = iterator.Current;
             if (row.Count != columns.Length)
                 throw new ArgumentException("Batch rows must have the same columns.", nameof(rows));
-            var placeholders = new List<string>(columns.Length);
-            foreach (var column in columns)
-            {
-                if (!row.TryGetValue(column, out var value))
-                    throw new ArgumentException("Batch rows must have the same columns.", nameof(rows));
-                var name = FormattableString.Invariant($"@p{command.Parameters.Count}");
-                placeholders.Add(name);
-                AddParameter(command, name, value);
-            }
-            tuples.Add($"({string.Join(", ", placeholders)})");
+            tuples.Add(BindInsertRow(command, columns, row));
         } while (iterator.MoveNext());
         var verb = ignore ? "insert or ignore" : "insert";
         command.CommandText = $"{verb} into {from} ({string.Join(", ", columns.Select(Wrap))}) values {string.Join(", ", tuples)}";
         return command.ExecuteNonQuery();
+    }
+
+    private static string BindInsertRow(DbCommand command, string[] columns, IReadOnlyDictionary<string, object?> row)
+    {
+        var placeholders = new List<string>(columns.Length);
+        foreach (var column in columns)
+        {
+            if (!row.TryGetValue(column, out var value))
+                throw new ArgumentException("Batch rows must have the same columns.", nameof(row));
+            var name = FormattableString.Invariant($"@p{command.Parameters.Count}");
+            placeholders.Add(name);
+            AddParameter(command, name, value);
+        }
+        return $"({string.Join(", ", placeholders)})";
     }
 
     private DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction, string sql)

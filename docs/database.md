@@ -68,6 +68,8 @@ Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite 
 
 `target.InsertUsing(connection, ["email"], source.Select("address"))` inserts rows returned by the source query in a single statement and returns the inserted row count. Source filters and bindings apply. Pass an empty target column list to use table column order, or use `InsertOrIgnoreUsing` to skip SQLite constraint conflicts. Both methods accept a transaction.
 
+`InsertGetId(connection, values)` inserts one row and returns its SQLite row ID as a `long`. Pass an integer key column as the third argument to return that column. An empty dictionary inserts the table’s default values. This method uses SQLite’s `RETURNING` clause and accepts an optional transaction.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
