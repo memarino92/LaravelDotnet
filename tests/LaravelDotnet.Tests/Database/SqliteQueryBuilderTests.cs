@@ -205,6 +205,33 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void UsesQualifiedOrUnqualifiedColumnsAsRangeBounds()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereBetweenColumns("id", "users.created_at", "users.updated_at");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"id\" between \"users\".\"created_at\" and \"users\".\"updated_at\"", command.CommandText);
+        Assert.Empty(command.Parameters);
+        var outside = new SqliteQueryBuilder("users").WhereNotBetweenColumns("id", "created_at", "updated_at");
+        Assert.Equal("select * from \"users\" where \"id\" not between \"created_at\" and \"updated_at\"", outside.ToSql());
+    }
+
+    [Theory]
+    [InlineData(false, "between")]
+    [InlineData(true, "not between")]
+    public void AppendsAlternativeColumnRangeWithoutChangingExistingBindings(bool negate, string operation)
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").Where("id", 2);
+        if (negate) query.OrWhereNotBetweenColumns("id", "users.created_at", "users.updated_at");
+        else query.OrWhereBetweenColumns("id", "users.created_at", "users.updated_at");
+        using var command = query.CreateCommand(db);
+        Assert.Equal($"select * from \"users\" where \"id\" = @p0 or \"id\" {operation} \"users\".\"created_at\" and \"users\".\"updated_at\"", command.CommandText);
+        Assert.Single(command.Parameters);
+        Assert.Equal(2, command.Parameters["@p0"].Value);
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

@@ -20,6 +20,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereBetween("age", 18, 65)` matches ages from 18 through 65, including both endpoints. `WhereNotBetween` selects values outside that range. Use `OrWhereBetween` or `OrWhereNotBetween` to add an alternative range. Both endpoints are bound as command parameters.
 
+`WhereBetweenColumns("weight", "min_weight", "max_weight")` uses each row’s own minimum and maximum as inclusive bounds. Use `WhereNotBetweenColumns` for values outside the bounds, or `OrWhereBetweenColumns` and `OrWhereNotBetweenColumns` to append an alternative. All three column names may be table-qualified.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
