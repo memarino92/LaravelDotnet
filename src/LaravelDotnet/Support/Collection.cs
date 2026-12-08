@@ -78,6 +78,12 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Flatten(int depth = int.MaxValue) => new(Arr.Flatten(items, depth));
+
+    public Collection Collapse() => new(Arr.Collapse(items));
+
+    public Collection CollapseWithKeys() => new(Arr.Collapse(items, preserveKeys: true));
+
     public Collection Merge(object? source) =>
         new(Arr.Collapse(new[] { this, source as Collection ?? new Collection(source) }));
 

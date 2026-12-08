@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void FlattenTraversesArraysAndCollectionsUpToTheRequestedDepth()
+    {
+        var inner = new Collection(new Dictionary<string, object?> { ["tag"] = "#bar", ["more"] = new[] { "#baz" } });
+        var rows = new Collection(new object?[] { new object?[] { "#foo", inner }, "#zap" });
+        Assert.Equal(new[] { "#foo", "#bar", "#baz", "#zap" }, rows.Flatten().All().Values);
+        var one = rows.Flatten(1);
+        Assert.Equal(3, one.Count);
+        Assert.Same(inner, one.Get("1"));
+        var two = rows.Flatten(2);
+        Assert.Equal("#bar", two.Get("1"));
+        Assert.Equal("#baz", Assert.Single(Assert.IsType<object?[]>(two.Get("2"))));
+        Assert.Equal(new[] { "0", "1", "2", "3" }, two.All().Keys);
+    }
+
+    [Fact]
+    public void CollapseMergesOneLevelAndCanRetainInnerNumericKeys()
+    {
+        var rows = new Collection(new object?[] { Array.Empty<object>(), new Dictionary<string, object?> { ["7"] = "a", ["name"] = "old" },
+            new Collection(new Dictionary<string, object?> { ["3"] = "b", ["name"] = "new" }), "drop" });
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = "a", ["name"] = "new", ["1"] = "b" }, rows.Collapse().All());
+        Assert.Equal(new Dictionary<string, object?> { ["7"] = "a", ["name"] = "new", ["3"] = "b" }, rows.CollapseWithKeys().All());
+        Assert.Empty(new Collection(new[] { "a", "b", "c" }).CollapseWithKeys());
+        Assert.Empty(new Collection().Collapse());
+    }
+
+    [Fact]
     public void MergeReindexesNumericKeysAndUnionKeepsExistingKeys()
     {
         var rows = new Collection(new Dictionary<string, object?> { ["name"] = "Hello", ["7"] = "old" });

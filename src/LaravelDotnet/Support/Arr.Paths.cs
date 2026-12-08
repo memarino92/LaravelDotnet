@@ -5,7 +5,9 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
-    public static Dictionary<string, object?> Collapse(IEnumerable items)
+    public static Dictionary<string, object?> Collapse(IEnumerable items) => Collapse(items, preserveKeys: false);
+
+    internal static Dictionary<string, object?> Collapse(IEnumerable items, bool preserveKeys)
     {
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);
         var nextIndex = 0;
@@ -13,7 +15,7 @@ public static partial class Arr
         {
             if (row.Value is not IEnumerable nested || row.Value is string) continue;
             foreach (var (key, value) in IterableEntries(nested))
-                result[ReindexNumericKey(key, ref nextIndex)] = Copy(value);
+                result[preserveKeys ? key : ReindexNumericKey(key, ref nextIndex)] = Copy(value);
         }
         return result;
     }
@@ -45,7 +47,8 @@ public static partial class Arr
         void Append(IEnumerable current, int remaining)
         {
             if (!ancestors.Add(current)) throw new ArgumentException("Cannot flatten a cyclic collection.", nameof(items));
-            var values = Accessible(current) ? Entries(current).Select(pair => pair.Value) : current.Cast<object?>();
+            var values = current is Collection collection ? collection.Select(pair => pair.Value) :
+                Accessible(current) ? Entries(current).Select(pair => pair.Value) : current.Cast<object?>();
             foreach (var value in values)
             {
                 if (remaining > 0 && value is IEnumerable nested && value is not string)
