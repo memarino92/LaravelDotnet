@@ -32,6 +32,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereNot("status", "draft")` negates an equality comparison. Use `WhereNot("score", "<", 50)` to negate an explicit comparison or `OrWhereNot` to append a negated alternative. Each call negates only its own condition.
 
+`WhereDate("created_at", new DateOnly(2025, 1, 2))` matches timestamps on that calendar day. Supply a comparison such as `">="` before the date to select a range, or call `OrWhereDate` to append an alternative. Values can be ISO date strings, `DateOnly`, `DateTime`, or `DateTimeOffset`. Typed values use their own calendar date.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
