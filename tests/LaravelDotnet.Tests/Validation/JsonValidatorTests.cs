@@ -82,6 +82,25 @@ public class JsonValidatorTests
         if (!passes) Assert.Equal("The mac field must be a valid MAC address.", errors.First("mac"));
     }
 
+    // testValidateList
+    [Theory]
+    [InlineData("[1,2,3]", true)]
+    [InlineData("[]", true)]
+    [InlineData("{}", true)]
+    [InlineData("""{"1":1,"2":2}""", false)]
+    [InlineData("""{"bar":"baz"}""", false)]
+    [InlineData("""{"0":"a","1":"b","0":"c"}""", true)]
+    [InlineData("""{"0":"a","2":"b","1":"c"}""", false)]
+    [InlineData("""{"00":"a"}""", false)]
+    [InlineData("42", false)]
+    [InlineData("null", false)]
+    public void ValidatesSequentialListKeys(string raw, bool passes)
+    {
+        var errors = Validate("{\"foo\":" + raw + "}", "list");
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes) Assert.Equal("The foo field must be a list.", errors.First("foo"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
