@@ -4,6 +4,8 @@
 
 `fluent.Only("name", "developer.city")` returns a copied map containing the selected paths, retaining present null values and skipping missing paths. `Except` returns a copied map with the specified paths removed.
 
+`fluent.Integer("page.size")` and `fluent.Float("item.price")` accept numbers and numeric prefixes in strings. Pass `strict: true` to require a complete numeric value in the requested format. Both accept a nullable fallback. `IntegerOrElse` and `FloatOrElse` evaluate a fallback factory on demand.
+
 `fluent.String("user.name")` and its alias `Str` return .NET strings. Numeric inputs use invariant formatting and existing strings retain their spelling. Strict mode uses the fallback for arrays and booleans. `StringOrElse` computes the fallback on demand.
 
 `fluent.Boolean("user.active")` recognizes boolean values and strings such as `"on"` and `"yes"`. Use `Boolean(path, null, strict: true)` to distinguish a false value from missing, blank, or unrecognized input. `BooleanOrElse` accepts a fallback factory.
