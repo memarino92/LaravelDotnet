@@ -6,6 +6,28 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Theory]
+    [InlineData(4, new[] { 1, 2, 3, 0 })]
+    [InlineData(-4, new[] { 0, 1, 2, 3 })]
+    [InlineData(2, new[] { 1, 2, 3 })]
+    [InlineData(-2, new[] { 1, 2, 3 })]
+    public void PadExtendsEitherEndWithoutTruncating(int size, int[] expected)
+    {
+        var rows = new Collection(new[] { 1, 2, 3 });
+        Assert.Equal(expected, rows.Pad(size, 0).All().Values.Cast<int>());
+        Assert.Equal(3, rows.Count);
+    }
+
+    [Fact]
+    public void PadRetainsNamedKeysAndRenumbersNumericKeysWhenExtending()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["8"] = "a", ["name"] = "b" });
+        Assert.Equal(new[] { "8", "name" }, rows.Pad(2, null).All().Keys);
+        var padded = rows.Pad(-4, null).All();
+        Assert.Equal(new[] { "0", "1", "2", "name" }, padded.Keys);
+        Assert.Equal(new object?[] { null, null, "a", "b" }, padded.Values);
+    }
+
+    [Theory]
     [InlineData(1, 33.33)]
     [InlineData(2, 50.0)]
     [InlineData(3, 16.67)]
