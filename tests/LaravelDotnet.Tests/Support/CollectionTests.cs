@@ -5,6 +5,36 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void EmptyCallbacksRunOnlyOnEmptyCollections(bool useUnless)
+    {
+        var names = new Collection(new[] { "michael", "tom" });
+        Collection Apply(Collection rows, Func<Collection, Collection?> callback, Func<Collection, Collection?>? other = null) =>
+            useUnless ? rows.UnlessNotEmpty(callback, other) : rows.WhenEmpty(callback, other);
+        Assert.Same(names, Apply(names, _ => throw new InvalidOperationException()));
+        var added = Apply(new(), rows => rows.Concat(new[] { "adam" }));
+        Assert.Equal("adam", Assert.Single(added).Value);
+        var fallback = Apply(names, _ => throw new InvalidOperationException(), rows => rows.Concat(new[] { "taylor" }));
+        Assert.Equal(new[] { "michael", "tom", "taylor" }, fallback.All().Values);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void NonemptyCallbacksRunOnlyOnCollectionsWithEntries(bool useUnless)
+    {
+        var empty = new Collection();
+        var names = new Collection(new[] { "michael", "tom" });
+        Collection Apply(Collection rows, Func<Collection, Collection?> callback, Func<Collection, Collection?>? other = null) =>
+            useUnless ? rows.UnlessEmpty(callback, other) : rows.WhenNotEmpty(callback, other);
+        Assert.Same(empty, Apply(empty, _ => throw new InvalidOperationException()));
+        var added = Apply(names, rows => rows.Concat(new[] { "adam" }), _ => throw new InvalidOperationException());
+        Assert.Equal(new[] { "michael", "tom", "adam" }, added.All().Values);
+        Assert.Same(names, Apply(names, _ => null));
+    }
+
     [Fact]
     public void WhenPassesTheConditionToTheSelectedCallback()
     {
