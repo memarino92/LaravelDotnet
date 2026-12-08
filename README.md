@@ -74,6 +74,8 @@ Use `LaravelDotnet.Events.EventDispatcher` to register an action or a result-ret
 
 For object events, register `Listen<OrderPlaced>(listener)` or listen for an implemented interface. `DispatchEvent(orderPlaced)` passes the same instance to each listener. Concrete listeners run before wildcard listeners and then interface listeners. A wildcard sees the full CLR type name. `UntilEvent` and `Forget<TEvent>` support the same typed registrations.
 
+Wrap a unit of work in `events.Defer(action)` or `await events.DeferAsync(callback)` to deliver events after the callback succeeds. Supply an optional list of exact event names to defer only those events. Each nested scope delivers its own events when it succeeds. Failed scopes discard their pending deliveries.
+
 ## Configuration
 
 `LaravelDotnet.Configuration.ConfigRepository` accepts a dictionary of configuration values. Nested dictionaries and lists support dot notation. Literal top-level keys take precedence, so a stored key named `"app.name"` wins over the nested path. `Has` distinguishes a present null from a missing key. Use `GetValue<T>` for strict type checking, `GetMany` for multiple keys, and `All` for a snapshot.
