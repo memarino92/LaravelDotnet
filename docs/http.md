@@ -1,5 +1,7 @@
 # HTTP requests
 
+`request.RouteParameter("id", fallback)` reads the selected endpoint's route values. An omitted optional segment returns the fallback, which defaults to null. Before routing selects an endpoint, this method returns null.
+
 `input.WhenEnum<Status>("status", status => Handle(status))` runs the callback only for a filled field that resolves to a declared enum value. Pass a fallback factory for missing, blank, or unrecognized values. A falsy callback result returns the input snapshot.
 
 `input.Enum<Status>("status")` returns a defined enum value or a nullable fallback. A fallback factory runs only when conversion fails. Native enums use their integer values. To read string values, annotate a member with `JsonStringEnumMemberName`; unannotated members of that enum use their names. `input.Enums<Status>("statuses")` retains the keys of successfully converted entries.
