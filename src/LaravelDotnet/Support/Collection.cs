@@ -100,6 +100,14 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public string Join(string separator, string finalSeparator = "") =>
+        Arr.Join(items.Values.Select(Str.StringValue), separator, finalSeparator);
+
+    public string Implode(string path, string separator = "") => Pluck(path).Join(separator);
+
+    public string Implode(Func<object?, object?> selector, string separator = "") =>
+        string.Join(separator, this.Select(pair => Str.StringValue(selector(pair.Value))));
+
     public TResult Pipe<TResult>(Func<Collection, TResult> callback) => callback(this);
 
     public TResult PipeInto<TResult>() where TResult : class =>
