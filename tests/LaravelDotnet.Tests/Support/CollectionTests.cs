@@ -6,6 +6,36 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void ChunkPreservesOrReindexesKeysAndKeepsTheFinalShortChunk()
+    {
+        var rows = new Collection(Enumerable.Range(1, 10));
+        var chunks = rows.Chunk(3);
+        Assert.Equal(4, chunks.Count);
+        Assert.Equal(new object?[] { 1, 2, 3 }, Assert.IsType<Collection>(chunks.First()).All().Values);
+        Assert.Equal(10, Assert.IsType<Collection>(chunks.Last()).Get("9"));
+        Assert.Equal(10, Assert.IsType<Collection>(rows.Chunk(3, false).Last()).Get("0"));
+        Assert.Empty(rows.Chunk(0));
+        Assert.Empty(rows.Chunk(-1));
+        var named = new Collection(new { a = 1, b = 2, c = 3, d = 4, e = 5 });
+        Assert.Equal(new[] { "c", "d" }, Assert.IsType<Collection>(named.Chunk(2).Get("1")).All().Keys);
+    }
+
+    [Fact]
+    public void ChunkWhileStartsNewGroupsOnBoundariesAndPreservesSourceKeys()
+    {
+        var rows = new Collection(new { a = 1, b = 1, c = 2, d = 2, e = 3, f = 3, g = 3 });
+        var groups = rows.ChunkWhile((value, _, group) => Equals(value, group.Last()));
+        Assert.Equal(3, groups.Count);
+        Assert.Equal(new[] { "a", "b" }, Assert.IsType<Collection>(groups.First()).All().Keys);
+        Assert.Equal(new[] { "c", "d" }, Assert.IsType<Collection>(groups.Get("1")).All().Keys);
+        Assert.Equal(new[] { "e", "f", "g" }, Assert.IsType<Collection>(groups.Last()).All().Keys);
+        var numbers = new Collection(new[] { 1, 4, 9, 10, 11, 12, 15, 16, 19, 20, 21 });
+        var runs = numbers.ChunkWhile((value, _, group) => (int)value! == (int)group.Last()! + 1);
+        Assert.Equal(new object?[] { 1, 1, 4, 2, 3 }, runs.Map(group => ((Collection)group!).Count).All().Values);
+        Assert.Empty(new Collection().ChunkWhile((_, _, _) => throw new InvalidOperationException()));
+    }
+
+    [Fact]
     public void GroupMappingsAppendSelectedValuesInSourceOrder()
     {
         var rows = new Collection(new[] { new { id = 1, name = "A" }, new { id = 2, name = "B" },

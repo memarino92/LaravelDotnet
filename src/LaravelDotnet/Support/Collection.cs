@@ -49,6 +49,27 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Chunk(int size, bool preserveKeys = true)
+    {
+        if (size <= 0) return new Collection();
+        return new Collection(items.Chunk(size).Select(chunk => preserveKeys
+            ? new Collection(chunk)
+            : new Collection(chunk.Select(pair => pair.Value))));
+    }
+
+    public Collection ChunkWhile(Func<object?, string, Collection, bool> continues)
+    {
+        var chunks = new List<Collection>();
+        var current = new Collection();
+        foreach (var (key, value) in this)
+        {
+            if (current.IsNotEmpty && !continues(Arr.Copy(value), key, current)) current = new Collection();
+            if (current.IsEmpty) chunks.Add(current);
+            current.items.Add(key, value);
+        }
+        return new Collection(chunks);
+    }
+
     public Collection MapToDictionary(Func<object?, string, (string Key, object? Value)> selector)
     {
         var groups = this.Select(pair => selector(pair.Value, pair.Key))

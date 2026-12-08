@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Chunk(3)` returns collections of up to three items with their original keys. Use `preserveKeys: false` to number each chunk from zero. `ChunkWhile` keeps consecutive entries together while its callback returns true. The callback receives the next value, its original key, and the current chunk.
+
 `MapToDictionary((value, key) => (groupKey, groupValue))` gathers each group's values into an array in input order. `MapToGroups` takes the same callback and returns a collection for each group, so you can chain collection methods on the result.
 
 `MapWithKeys` builds a collection from the key/value pairs your callback returns for each row. The callback can also receive the original key and can return zero, one, or several pairs. Later values replace earlier values for the same key.
