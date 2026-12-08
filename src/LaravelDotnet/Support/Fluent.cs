@@ -52,6 +52,9 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Guid? Uuid(string path) => DataIdentifiers.ReadUuid(Get(path), path);
 
+    public double Clamp(string path, double min, double max, double fallback = 0) =>
+        PhpNumber.ClampValue(Get(path), min, max, fallback);
+
     public Ulid? Ulid(string path) => DataIdentifiers.ReadUlid(Get(path), path);
 
     public T? Enum<T>(string path, T? fallback = null) where T : struct, Enum

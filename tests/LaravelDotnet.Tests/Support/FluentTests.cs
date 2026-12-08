@@ -6,6 +6,22 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void ClampsNumericAttributesAndBoundsTheFallbackForOtherValues()
+    {
+        var data = new Fluent().Set("page.size", 100).Set("float", 9.24).Set("numeric_string", "50")
+            .Set("empty", "").Set("string", "string").Set("prefix", "12px").Set("bool", true);
+        Assert.Equal(100, data.Clamp("page.size", 100, 101));
+        Assert.Equal(10, data.Clamp("page.size", -10, 10));
+        Assert.Equal(25, data.Clamp("missing", 25, 100, 1));
+        Assert.Equal(100, data.Clamp("page.size", 1, 250, 99));
+        Assert.Equal(22.4, data.Clamp("page.size", 1.11, 22.4, 2));
+        Assert.Equal(9.24, data.Clamp("float", 1, 10));
+        Assert.Equal(50, data.Clamp("numeric_string", 1, 100));
+        foreach (var key in new[] { "empty", "string", "prefix", "bool" })
+            Assert.Equal(15, data.Clamp(key, 10, 100, 15));
+    }
+
+    [Fact]
     public void ReadsUuidAndUlidAttributes()
     {
         const string uuid = "a0a2a2d2-0b87-4a18-83f2-2529882be2de";
