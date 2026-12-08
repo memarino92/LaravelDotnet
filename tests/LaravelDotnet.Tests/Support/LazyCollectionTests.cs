@@ -7,6 +7,30 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void NullFiltersCheckTheFieldWithoutDiscardingFalseOrEmptyStrings()
+    {
+        var rows = LazyCollection.Make(new object?[] { "Taylor", null, "Bert", false, "" }).Map(name => new { name });
+        Assert.Equal(new[] { "1" }, rows.WhereNull("name").All().Keys);
+        Assert.Equal(new[] { "0", "2", "3", "4" }, rows.WhereNotNull("name").All().Keys);
+        Assert.Empty(rows.WhereNull());
+        Assert.Equal(rows.All(), rows.WhereNotNull().All());
+        Assert.Equal(rows.All(), rows.WhereNull("missing").All());
+    }
+
+    [Fact]
+    public void NullFiltersWithoutAPathCheckTheValueAndPreserveKeys()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Make(new object?[] { 1, null, 3, "null", false, true });
+        var matches = rows.TapEach(visits.Add).WhereNull();
+        Assert.Empty(visits);
+        Assert.Equal(new Dictionary<string, object?> { ["1"] = null }, matches.Take(1).All());
+        Assert.Equal(new object?[] { 1, null }, visits);
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = 1, ["2"] = 3, ["3"] = "null", ["4"] = false, ["5"] = true },
+            rows.WhereNotNull().All());
+    }
+
+    [Fact]
     public void RangeFiltersIncludeBothEndpointsAndCompareNumericStrings()
     {
         var rows = LazyCollection.Make(new object[] { 1, 2, 3, "3", 4 }).Map(value => new { v = value });
