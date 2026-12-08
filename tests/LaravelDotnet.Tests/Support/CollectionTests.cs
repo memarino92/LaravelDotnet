@@ -6,6 +6,30 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void FlipExchangesKeysWithStringAndIntegerValuesOnly()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", ["framework"] = "laravel",
+            ["integer"] = 1, ["null"] = null, ["false"] = false, ["true"] = true, ["float"] = 1.5,
+            ["array"] = Array.Empty<object>(), ["object"] = new object(), ["last"] = "taylor" });
+        Assert.Equal(new Dictionary<string, object?> { ["taylor"] = "last", ["laravel"] = "framework", ["1"] = "integer" }, rows.Flip().All());
+        Assert.Empty(new Collection().Flip());
+    }
+
+    [Fact]
+    public void CombinePairsValuesByPositionAndRequiresEqualLengths()
+    {
+        var numeric = new Collection(new[] { 1, 2, 3 });
+        var expected = new Dictionary<string, object?> { ["1"] = 4, ["2"] = 5, ["3"] = 6 };
+        Assert.Equal(expected, numeric.Combine(new[] { 4, 5, 6 }).All());
+        Assert.Equal(expected, numeric.Combine(new Collection(new[] { 4, 5, 6 })).All());
+        var names = new Collection(new Dictionary<string, object?> { ["1"] = "name", ["2"] = "family" });
+        var values = new Dictionary<string, object?> { ["2"] = "taylor", ["3"] = "otwell" };
+        Assert.Equal(new Dictionary<string, object?> { ["name"] = "taylor", ["family"] = "otwell" }, names.Combine(values).All());
+        Assert.Throws<ArgumentException>(() => numeric.Combine(new[] { 4, 5 }));
+        Assert.Throws<ArgumentException>(() => numeric.Combine(new[] { 4, 5, 6, 7 }));
+    }
+
+    [Fact]
     public void OnlyAndExceptSelectKeysInSourceOrder()
     {
         var rows = new Collection(new { first = "Taylor", last = "Otwell", email = "taylorotwell@gmail.com" });

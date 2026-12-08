@@ -16,7 +16,7 @@ public static partial class Arr
         return Where(items, (value, _) => candidates.Any(candidate => ValuesEqual(value, candidate, strict)) == include);
     }
 
-    private static bool Integral(object? value) => value is sbyte or byte or short or ushort or int or uint or long or ulong;
+    internal static bool Integral(object? value) => value is sbyte or byte or short or ushort or int or uint or long or ulong;
     private static bool Floating(object? value) => value is float or double or decimal;
 
     internal static bool Truthy(object? value) => value switch
