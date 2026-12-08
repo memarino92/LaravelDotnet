@@ -223,6 +223,27 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection TapEach(Action<object?> callback) => TapEach((value, _) => callback(value));
 
+    public LazyCollection Throttle(double seconds, TimeProvider? timeProvider = null, Action<TimeSpan>? sleep = null) =>
+        Throttle(TimeSpan.FromSeconds(seconds), timeProvider, sleep);
+
+    public LazyCollection Throttle(TimeSpan interval, TimeProvider? timeProvider = null, Action<TimeSpan>? sleep = null)
+    {
+        var clock = timeProvider ?? TimeProvider.System;
+        sleep ??= Thread.Sleep;
+        return new LazyCollection(Enumerate);
+
+        IEnumerable<KeyValuePair<string, object?>> Enumerate()
+        {
+            foreach (var pair in this)
+            {
+                var started = clock.GetUtcNow();
+                yield return pair;
+                var elapsed = clock.GetUtcNow() - started;
+                if (elapsed < interval) sleep(interval - elapsed);
+            }
+        }
+    }
+
     public LazyCollection WithHeartbeat(TimeSpan interval, Action callback, TimeProvider? timeProvider = null)
     {
         ArgumentNullException.ThrowIfNull(callback);
