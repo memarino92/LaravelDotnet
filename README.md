@@ -72,6 +72,8 @@ A missing model returns HTTP 404 before the handler runs. Set a route-specific r
 
 Use `LaravelDotnet.Events.EventDispatcher` to register an action or a result-returning listener with `Listen`. `Dispatch("user.created", user)` runs exact listeners first, then matching wildcard listeners. Each receives the event name and ordered payload. Returning false stops propagation. `Until` returns the first non-null result. `Push` records a payload for later delivery through `Flush`, and `ForgetPushed` clears buffered registrations. [Laravel dispatcher tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Events/EventsDispatcherTest.php)
 
+For object events, register `Listen<OrderPlaced>(listener)` or listen for an implemented interface. `DispatchEvent(orderPlaced)` passes the same instance to each listener. Concrete listeners run before wildcard listeners and then interface listeners. A wildcard sees the full CLR type name. `UntilEvent` and `Forget<TEvent>` support the same typed registrations.
+
 ## Configuration
 
 `LaravelDotnet.Configuration.ConfigRepository` accepts a dictionary of configuration values. Nested dictionaries and lists support dot notation. Literal top-level keys take precedence, so a stored key named `"app.name"` wins over the nested path. `Has` distinguishes a present null from a missing key. Use `GetValue<T>` for strict type checking, `GetMany` for multiple keys, and `All` for a snapshot.
