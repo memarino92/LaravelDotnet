@@ -1,5 +1,7 @@
 # JSON validation
 
+`ulid` validates 26-character ULIDs such as `01ARZ3NDEKTSV4RRFFQ69G5FAV`. It accepts either letter case and enforces the 128-bit limit. Use `Str.IsUlid(value)` for the same check outside a validator.
+
 `ip` accepts IPv4 and IPv6 address strings. Use `ipv4` or `ipv6` to require one family. Supply a bare address such as `127.0.0.1` or `2001:db8::1`. IPv4 uses four decimal octets, and IPv6 accepts compressed and IPv4-mapped forms.
 
 `base64` checks for canonical standard Base64, including padding and zero bits in the unused part of the last character. For example, `YQ==` passes and `YQ` fails. Use `required|base64` to require a nonempty value.
