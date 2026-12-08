@@ -1,7 +1,7 @@
 namespace LaravelDotnet.Cache;
 
 /// <summary>Laravel application-level cache reads, writes, and cache-aside callbacks.</summary>
-public sealed class CacheRepository(ArrayCacheStore store)
+public sealed partial class CacheRepository(ArrayCacheStore store)
 {
     public ArrayCacheStore Store { get; } = store ?? throw new ArgumentNullException(nameof(store));
 
