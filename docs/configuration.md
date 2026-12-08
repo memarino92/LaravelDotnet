@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Contains(value)` and `DoesntContain(value)` test membership using Laravel value comparison. Pass `strict: true` to distinguish types. `ContainsField("user.id", expected)` checks a nested field, and `ContainsBy((value, key) => ...)` stops at the first matching entry.
+
 `Search(value)` returns the original string key of the first matching entry, or null if no entry matches. Pass `strict: true` to distinguish numbers from numeric strings. `SearchBy` accepts a predicate over the value and optionally its key.
 
 `Reject(predicate)` returns entries for which the predicate is false, preserving their keys. `Reject()` removes truthy values, and `RejectValue(value)` removes entries equal to the supplied value under Laravel's loose comparison rules.
