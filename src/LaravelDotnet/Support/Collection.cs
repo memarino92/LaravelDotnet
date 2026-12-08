@@ -108,6 +108,22 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public bool Every(Func<object?, string, bool> predicate) => Arr.Every(this, predicate);
+
+    public bool Every(Func<object?, bool> predicate) => Every((value, _) => predicate(value));
+
+    public bool Every(string path)
+    {
+        var select = FieldSelector(path);
+        return Every((row, key) => Arr.Truthy(select(row, key)));
+    }
+
+    public bool Every(string path, object? expected)
+    {
+        var select = FieldSelector(path);
+        return Every((row, key) => Arr.ValuesEqual(select(row, key), expected, strict: false));
+    }
+
     public bool Contains(object? value, bool strict = false) => Search(value, strict) is not null;
 
     public bool DoesntContain(object? value, bool strict = false) => !Contains(value, strict);

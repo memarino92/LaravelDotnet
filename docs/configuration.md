@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Every(predicate)` stops at the first failing entry and returns true for an empty collection. Use `Every("active")` to check field truthiness, or `Every("role", "admin")` to compare a field across all rows.
+
 `Contains(value)` and `DoesntContain(value)` test membership using Laravel value comparison. Pass `strict: true` to distinguish types. `ContainsField("user.id", expected)` checks a nested field, and `ContainsBy((value, key) => ...)` stops at the first matching entry.
 
 `Search(value)` returns the original string key of the first matching entry, or null if no entry matches. Pass `strict: true` to distinguish numbers from numeric strings. `SearchBy` accepts a predicate over the value and optionally its key.
