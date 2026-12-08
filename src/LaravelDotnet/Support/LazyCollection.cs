@@ -55,6 +55,32 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Sliding(int size = 2, int step = 1)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
+        ArgumentOutOfRangeException.ThrowIfLessThan(step, 1);
+        return new LazyCollection(() => Reindex(Windows()));
+
+        IEnumerable<LazyCollection> Windows()
+        {
+            var window = new Dictionary<string, object?>(StringComparer.Ordinal);
+            var skip = 0;
+            foreach (var (key, value) in this)
+            {
+                if (skip > 0)
+                {
+                    skip--;
+                    continue;
+                }
+                window[key] = value;
+                if (window.Count < size) continue;
+                yield return Make(window);
+                window = window.Skip(step).ToDictionary(StringComparer.Ordinal);
+                skip = Math.Max(0, step - size);
+            }
+        }
+    }
+
     public LazyCollection ChunkWhile(Func<object?, string, Collection, bool> continues)
     {
         return new LazyCollection(() => Reindex(Groups()));

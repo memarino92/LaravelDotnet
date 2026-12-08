@@ -6,6 +6,49 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Theory]
+    [InlineData(0, 2, 1, 0)]
+    [InlineData(1, 2, 1, 0)]
+    [InlineData(2, 2, 1, 1)]
+    [InlineData(3, 2, 1, 2)]
+    [InlineData(1, 2, 3, 0)]
+    [InlineData(2, 2, 3, 1)]
+    [InlineData(3, 2, 3, 1)]
+    [InlineData(4, 2, 3, 1)]
+    [InlineData(5, 2, 3, 2)]
+    [InlineData(2, 3, 1, 0)]
+    [InlineData(3, 3, 1, 1)]
+    [InlineData(4, 3, 1, 2)]
+    [InlineData(2, 3, 2, 0)]
+    [InlineData(3, 3, 2, 1)]
+    [InlineData(4, 3, 2, 1)]
+    [InlineData(5, 3, 2, 2)]
+    [InlineData(6, 3, 2, 2)]
+    public void SlidingEmitsCompleteKeyedWindows(int count, int size, int step, int expectedCount)
+    {
+        var rows = LazyCollection.Times(count);
+        var windows = rows.Sliding(size, step).All();
+        Assert.Equal(expectedCount, windows.Count);
+        for (var i = 0; i < expectedCount; i++)
+            Assert.Equal(rows.Slice(i * step, size).All(), Assert.IsType<LazyCollection>(windows[i.ToString()]).All());
+    }
+
+    [Fact]
+    public void SlidingFillsByDistinctKeysAndStopsAsSoonAsRequestedWindowIsFull()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.FromFactory(() => new[] { KeyValuePair.Create<string, object?>("x", 1),
+            KeyValuePair.Create<string, object?>("x", 2), KeyValuePair.Create<string, object?>("y", 3),
+            KeyValuePair.Create<string, object?>("z", 4) }).TapEach(visited.Add);
+        var window = Assert.IsType<LazyCollection>(rows.Sliding().Take(1).All()["0"]);
+        Assert.Equal(new Dictionary<string, object?> { ["x"] = 2, ["y"] = 3 }, window.All());
+        Assert.Equal(new object?[] { 1, 2, 3 }, visited);
+        Assert.Throws<ArgumentOutOfRangeException>(() => rows.Sliding(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => rows.Sliding(-1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => rows.Sliding(2, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => rows.Sliding(2, -1));
+    }
+
     [Fact]
     public void ChunkWhileGroupsEqualNeighborsAndPreservesTheirKeys()
     {
