@@ -814,6 +814,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void UpdatesCountersUsingSignedAmountsAndExtraAssignments()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table accounting(user_id, wallet_1 real, wallet_2 real); insert into accounting values (1,0,0),(2,0,0)";
+        setup.ExecuteNonQuery();
+        var account = new SqliteQueryBuilder("accounting").Where("user_id", 2);
+        Assert.Equal(1, account.IncrementEach(db, new Dictionary<string, decimal> { ["wallet_1"] = 31.5m, ["wallet_2"] = -32.5m }));
+        Assert.Equal(1, account.Decrement(db, "wallet_1"));
+        var row = account.Sole(db);
+        Assert.Equal(30.5d, row["wallet_1"]);
+        Assert.Equal(-32.5d, row["wallet_2"]);
+        Assert.Equal(1, account.Increment(db, "wallet_1", 3000, new Dictionary<string, object?> { ["wallet_1"] = 1.5 }));
+        Assert.Equal(1.5d, account.Value(db, "wallet_1"));
+        Assert.Equal(0d, new SqliteQueryBuilder("accounting").Where("user_id", 1).Value(db, "wallet_1"));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

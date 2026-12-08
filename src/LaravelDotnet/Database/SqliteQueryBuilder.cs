@@ -561,11 +561,37 @@ public sealed class SqliteQueryBuilder(string table)
     }
 
     public int Update(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null)
+        => ExecuteUpdate(connection, values, null, "+", transaction);
+
+    public int Increment(DbConnection connection, string column, decimal amount = 1, IReadOnlyDictionary<string, object?>? extra = null, DbTransaction? transaction = null) =>
+        IncrementEach(connection, new Dictionary<string, decimal> { [column] = amount }, extra, transaction);
+
+    public int Decrement(DbConnection connection, string column, decimal amount = 1, IReadOnlyDictionary<string, object?>? extra = null, DbTransaction? transaction = null) =>
+        DecrementEach(connection, new Dictionary<string, decimal> { [column] = amount }, extra, transaction);
+
+    public int IncrementEach(DbConnection connection, IReadOnlyDictionary<string, decimal> amounts, IReadOnlyDictionary<string, object?>? extra = null, DbTransaction? transaction = null) =>
+        ExecuteUpdate(connection, extra, amounts, "+", transaction);
+
+    public int DecrementEach(DbConnection connection, IReadOnlyDictionary<string, decimal> amounts, IReadOnlyDictionary<string, object?>? extra = null, DbTransaction? transaction = null) =>
+        ExecuteUpdate(connection, extra, amounts, "-", transaction);
+
+    private int ExecuteUpdate(DbConnection connection, IReadOnlyDictionary<string, object?>? values, IReadOnlyDictionary<string, decimal>? amounts, string operation, DbTransaction? transaction)
     {
-        if (values.Count == 0) throw new ArgumentException("An update requires at least one column.", nameof(values));
+        if (values is not { Count: > 0 } && amounts is not { Count: > 0 })
+            throw new ArgumentException("An update requires at least one column.");
         var filter = CompileWriteFilter();
         using var command = CreateCommand(connection, transaction, "");
-        var assignments = new List<string>(values.Count);
+        var assignments = new List<string>();
+        if (amounts is not null)
+        foreach (var (column, amount) in amounts)
+        {
+            if (values?.ContainsKey(column) == true) continue;
+            var name = FormattableString.Invariant($"@set{assignments.Count}");
+            var field = Wrap(column);
+            assignments.Add($"{field} = {field} {operation} {name}");
+            AddParameter(command, name, amount.ToString("G29", System.Globalization.CultureInfo.InvariantCulture));
+        }
+        if (values is not null)
         foreach (var (column, value) in values)
         {
             var name = FormattableString.Invariant($"@set{assignments.Count}");
