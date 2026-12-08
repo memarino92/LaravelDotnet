@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.Map(items, (value, key) => ...)` transforms values and preserves their keys. Use `Arr.MapWithKeys` when each callback supplies its own key-value pairs. Later values replace earlier values with the same key. Both helpers also accept a value-only callback.
+
 `Arr.CrossJoin([sizes, colors])` returns one row per combination, with colors varying fastest. An empty dimension produces no rows. Zero dimensions produce one empty row.
 
 `Arr.Flatten(items)` collects nested dictionary and sequence values into one array in traversal order, including nulls. Supply a depth such as `Arr.Flatten(items, 1)` to flatten just one nested level.
