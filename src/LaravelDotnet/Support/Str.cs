@@ -4,6 +4,8 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Singular(string word) => EnglishInflector.Singular(word);
+
     /// <summary>Matches the entire value. Each asterisk matches zero or more characters, including newlines.</summary>
     public static bool Is(string? pattern, object? value, bool ignoreCase = false) =>
         Matches(pattern ?? "", StringValue(value), ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);

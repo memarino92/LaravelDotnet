@@ -2,7 +2,35 @@
   "repository": "laravel/framework",
   "release": "v13.45.0",
   "commit": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
+  "dependencies": {
+    "inflector": {
+      "repository": "doctrine/inflector",
+      "release": "2.1.1",
+      "commit": "46351b6812b7b6d52b82c3efa5dfb786a198ec88"
+    }
+  },
   "fixtures": {
+    "english-singular-rules": {
+      "dependency": "inflector",
+      "exporter": "export-singular-rules.php",
+      "destination": "../src/LaravelDotnet/Support/english-singular-rules.json",
+      "files": {
+        "src/Rules/English/Inflectible.php": "f873d343a2d3a1d8ff11daa53680d9abf63cee43058b1e63dbdb38da37be604b",
+        "src/Rules/English/Uninflected.php": "20f9dc511c2e1ce40579a42852abe2941e70351310d00542a2c36f28005ed382",
+        "src/Rules/Pattern.php": "b9e06161483826a210928e0184151aeee6790b0e50674c6be9c6a1f07435433a",
+        "src/Rules/Substitution.php": "f4f820de47e9e7fcaa9799951f2bd58412b6bbf0cb846e49aed3e06add08b541",
+        "src/Rules/Transformation.php": "68d176d1dff1c5d33b5288e7d01ccead9bfbf953f15931a715f38ed96b145935",
+        "src/Rules/Word.php": "d529854d75a8a844cf779dcf900ba95ff6ec37791ea572ee04398c634d1d12d0",
+        "src/WordInflector.php": "dea16696aa54979b82c1c6cecb5f08c7050e9c05b5a096c94728cceb97e2b7e4"
+      }
+    },
+    "english-inflection-cases": {
+      "dependency": "inflector",
+      "exporter": "export-inflection-cases.php",
+      "files": {
+        "tests/Rules/English/EnglishFunctionalTest.php": "c3801096ee6870a91dc8e45109217721d9dea5d7d5fd52a4a994674586a99f5b"
+      }
+    },
     "typed-request-input": {
       "exporter": "export-typed-input.php",
       "files": {

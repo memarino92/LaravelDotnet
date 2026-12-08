@@ -34,7 +34,7 @@ Use `context.HasNamedRoute("users", "posts.show")` to check that all supplied ro
 
 ## Resource routes
 
-`MapLaravelResource` registers the supplied handlers under Laravel's conventional action names. For example, this registers `posts.index` and `posts.show`. The second argument names the member parameter explicitly and accepts a binding field such as `post:slug`.
+`MapLaravelResource` registers the supplied handlers under Laravel's conventional action names. By default the member parameter is the English singular of the resource name, with hyphens converted to underscores. For example, `people` produces `{person}` and `foo-bars` produces `{foo_bar}`. Use the overload with an explicit parameter to customize it or specify a binding field. This example registers `posts.index` and `posts.show`.
 
 ```csharp
 app.MapLaravelResource("posts", "post:slug", new ResourceActions(
