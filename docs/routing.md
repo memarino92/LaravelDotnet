@@ -32,6 +32,18 @@ Use `context.RouteIs("admin.*", "dashboard")` to match the current route name. T
 
 Use `context.HasNamedRoute("users", "posts.show")` to check that all supplied route names exist. The lookup includes group prefixes and works for routes with required parameters.
 
+## Resource routes
+
+`MapLaravelResource` registers the supplied handlers under Laravel's conventional action names. For example, this registers `posts.index` and `posts.show`. The second argument names the member parameter explicitly and accepts a binding field such as `post:slug`.
+
+```csharp
+app.MapLaravelResource("posts", "post:slug", new ResourceActions(
+    Index: () => "All posts",
+    Show: (string post) => $"Post {post}"));
+```
+
+Supply `Create`, `Store`, `Edit`, `Update`, and `Destroy` handlers for the other five actions. Update accepts PUT and PATCH. `MapLaravelApiResource` registers the API actions and omits the create and edit pages. Use the returned route group to apply common metadata or endpoint filters.
+
 ## Route metadata
 
 Call `WithRouteMetadata` on a route or group to attach a dictionary of application data. Child routes inherit the group's fields. Nested dictionaries merge by key, and a child list replaces the inherited list. Call `SetRouteMetadata` to replace all inherited fields. Handlers can read a dotted path such as `context.GetRouteMetadata("head.title", "Home")` or get a copy of the entire dictionary with `context.GetRouteMetadata()`. [Laravel route metadata tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RouteRegistrarTest.php)
