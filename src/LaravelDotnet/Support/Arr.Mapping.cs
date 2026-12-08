@@ -66,12 +66,14 @@ public static partial class Arr
     }
 
     public static Dictionary<string, TResult> MapSpread<TResult>(object items, Func<IReadOnlyList<object?>, TResult> selector) =>
-        Map(items, (chunk, key) =>
-        {
-            if (chunk is not object?[] values)
-                throw new ArgumentException("Each spread row must be an indexed list.", nameof(items));
-            return selector([.. values, key]);
-        });
+        Map(items, (chunk, key) => selector(SpreadArguments(chunk, key)));
+
+    internal static object?[] SpreadArguments(object? chunk, string key) => chunk switch
+    {
+        object?[] values => [.. values, key],
+        Collection collection => [.. collection.Select(pair => pair.Value), key],
+        _ => throw new ArgumentException("Each spread row must be an indexed list or collection.", nameof(chunk))
+    };
 
     public static Dictionary<string, TResult> Map<TResult>(object items, Func<object?, TResult> selector) =>
         Map(items, (value, _) => selector(value));
