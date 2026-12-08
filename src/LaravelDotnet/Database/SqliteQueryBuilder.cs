@@ -492,6 +492,12 @@ public sealed class SqliteQueryBuilder(string table)
         };
     }
 
+    public object? Value(DbConnection connection, string column, DbTransaction? transaction = null) =>
+        First(connection, [column], transaction)?.Values.FirstOrDefault();
+
+    public object? SoleValue(DbConnection connection, string column, DbTransaction? transaction = null) =>
+        Sole(connection, [column], transaction).Values.First();
+
     public long Count(DbConnection connection, string column = "*", DbTransaction? transaction = null) =>
         Convert.ToInt64(Aggregate(connection, "count", column, transaction));
 

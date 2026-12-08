@@ -58,6 +58,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `Sole(connection)` requires exactly one matching row and accepts the same optional columns and transaction as `First`. It sets a two-row limit to detect duplicates. An empty result throws `RecordsNotFoundException`. A second row throws `MultipleRecordsFoundException` with a `Count` of two.
 
+`Value(connection, "name")` returns the first matching row’s name, or null if no row matches. `SoleValue(connection, "name")` requires exactly one matching row and uses the same exceptions as `Sole`. Either method returns null for a SQL null. An earlier `Select` takes precedence, in which case the first selected field supplies the value.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
