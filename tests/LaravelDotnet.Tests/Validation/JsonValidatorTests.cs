@@ -596,6 +596,34 @@ public class JsonValidatorTests
         Assert.Equal("The rows.0.foo field is prohibited when rows.0.consent is declined.", errors.First("rows.0.foo"));
     }
 
+    [Theory]
+    [InlineData("""{"email":"foo","emails":["foo"]}""", "emails", false)]
+    [InlineData("""{"email":"foo","emails":[]}""", "emails", true)]
+    [InlineData("""{"email":"foo","emails":""}""", "emails", true)]
+    [InlineData("""{"email":"foo","emails":null}""", "emails", true)]
+    [InlineData("""{"email":"foo","emails":false}""", "emails", false)]
+    [InlineData("""{"email":"foo","emails":["foo"]}""", "email_address,emails", false)]
+    [InlineData("""{"email":"foo"}""", "emails", true)]
+    [InlineData("""{"email":"foo","other":"foo"}""", "email_address,emails", true)]
+    [InlineData("""{"email":"foo","emails":"bar","email_address":"baz"}""", "emails,email_address", false)]
+    public void ProhibitsOtherNonemptyValues(string json, string others, bool passes)
+    {
+        var errors = Validate(json, "prohibits:" + others, "email");
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes)
+            Assert.Equal($"The email field prohibits {others.Replace(",", " / ").Replace('_', ' ')} from being present.",
+                errors.First("email"));
+    }
+
+    [Fact]
+    public void ProhibitsOnlyWithinTheMatchingRow()
+    {
+        var errors = Validate("""{"foo":[{"email":"foo","emails":"foo"},{"emails":"foo"}]}""",
+            "prohibits:foo.*.emails", "foo.*.email");
+        Assert.Equal(1, errors.Count);
+        Assert.True(errors.Has("foo.0.email"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]

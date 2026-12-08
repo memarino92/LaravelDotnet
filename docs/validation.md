@@ -1,5 +1,7 @@
 # JSON validation
 
+`prohibits:email_address,emails` on `email` requires both other fields to be absent or empty whenever `email` is nonempty. It works with dotted references and corresponding wildcard rows.
+
 `required_if_accepted:consent` requires the field when `consent` passes Laravel's `accepted` rule. `required_if_declined` uses the `declined` rule. The corresponding `prohibited_if_accepted` and `prohibited_if_declined` rules require the field to be absent or empty when their condition matches.
 
 `present_with:a,b` requires the target key when either reference exists. `missing_with:a,b` requires it to be absent in the same circumstances. Use `present_with_all` or `missing_with_all` to trigger only when every reference exists. Explicit null values count as present.
