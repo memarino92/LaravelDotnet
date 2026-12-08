@@ -6,6 +6,39 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void RandomReturnsASingleValueOrASampleOfTheRequestedSize()
+    {
+        var rows = Collection.Range(1, 6);
+        Assert.InRange(Assert.IsType<int>(rows.Random()), 1, 6);
+        foreach (var count in new[] { 0, 1, 2 })
+        {
+            var sample = rows.Random(count);
+            Assert.Equal(count, sample.Count);
+            Assert.Equal(count, sample.All().Values.Distinct().Count());
+            Assert.All(sample, entry => Assert.InRange(Assert.IsType<int>(entry.Value), 1, 6));
+            Assert.Equal(count, rows.Random(count.ToString()).Count);
+        }
+        Assert.Empty(new Collection().Random("0"));
+        Assert.Empty(new Collection().Random(0));
+        Assert.Throws<ArgumentException>(() => rows.Random(7));
+        Assert.Throws<ArgumentException>(() => new Collection().Random());
+    }
+
+    [Fact]
+    public void RandomSupportsComputedSampleSizesAndOriginalKeys()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["a"] = 1, ["b"] = 2, ["c"] = 3 });
+        Assert.Equal(rows.ToArray(), rows.Random(items => Math.Min(10, items.Count), preserveKeys: true).ToArray());
+        var sample = rows.Random(items => items.Count - 1, preserveKeys: true);
+        Assert.Equal(2, sample.Count);
+        Assert.All(sample, pair => Assert.Equal(rows.Get(pair.Key), pair.Value));
+        var shuffled = rows.Shuffle();
+        Assert.Equal(new[] { "0", "1", "2" }, shuffled.All().Keys);
+        Assert.Equal(new[] { 1, 2, 3 }, shuffled.All().Values.Cast<int>().Order());
+        Assert.Equal(new[] { "a", "b", "c" }, rows.All().Keys);
+    }
+
+    [Fact]
     public void RecursiveMergeCollectsCollidingValuesAndAppendsNestedLists()
     {
         var rows = new Collection(new Dictionary<string, object?> { ["name"] = "Hello", ["id"] = 1,
