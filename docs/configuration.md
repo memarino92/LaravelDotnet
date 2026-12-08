@@ -10,6 +10,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `SelectFields("first", "email")` streams a dictionary of selected fields per row under consecutive numeric keys. Missing fields are skipped. A null field list passes through the original rows and keys. Use `SelectFieldsFrom` to supply field names from a collection.
 
+`Pad(size, value)` streams existing entries and appends the value until the collection reaches the requested size. A negative size pads the beginning after collecting the source. Padding never shortens the collection.
+
 `WhereIn(path, values)` and `WhereNotIn(path, values)` capture the candidate values when called and stream matching rows with their original keys. Pass `strict: true` to distinguish numeric strings from numbers, or a null path to compare the row itself.
 
 `WhereBetween(path, bounds)` includes both endpoints. `WhereNotBetween(path, bounds)` returns entries outside that range. Both lazy filters use the first and last supplied bounds and preserve the keys of matching entries.

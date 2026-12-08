@@ -55,6 +55,30 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Pad(int size, object? value)
+    {
+        var padding = Arr.Copy(value);
+        if (size < 0) return new(() => Collect().Pad(size, padding));
+        return new(AppendPadding);
+
+        IEnumerable<KeyValuePair<string, object?>> AppendPadding()
+        {
+            long count = 0;
+            long highestKey = -1;
+            foreach (var pair in this)
+            {
+                count++;
+                if (Arr.TryNumericKey(pair.Key, out var index)) highestKey = Math.Max(highestKey, index);
+                yield return pair;
+            }
+            while (count++ < size)
+            {
+                highestKey = checked(highestKey + 1);
+                yield return KeyValuePair.Create(highestKey.ToString(CultureInfo.InvariantCulture), padding);
+            }
+        }
+    }
+
     public LazyCollection SelectFields(params string[]? fields)
     {
         if (fields is null) return new(() => this);
