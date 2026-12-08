@@ -84,7 +84,7 @@ Register `services.AddLaravelEvents(events => events.Listen<OrderPlaced, OrderLi
 
 ## Configuration
 
-`LaravelDotnet.Support.Arr` provides dotted lookups for dictionaries and lists. `Get` prefers literal keys, `Exists` checks a single key without traversal, and `Has` and `HasAny` distinguish missing entries from stored nulls. Use `GetOrElse` for a lazily evaluated default. [Laravel array helper tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Support/SupportArrTest.php)
+`LaravelDotnet.Support.Arr` provides dotted lookups for dictionaries and lists. `Get` prefers literal keys, `Exists` checks a single key without traversal, and `Has` and `HasAny` distinguish missing entries from stored nulls. Use `GetOrElse` for a lazily evaluated default. `Arr.Dot` flattens nested lists and maps with an optional prefix and depth limit. `Arr.Undot` rebuilds a nested structure from dotted keys. [Laravel array helper tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Support/SupportArrTest.php)
 
 `LaravelDotnet.Configuration.ConfigRepository` accepts a dictionary of configuration values. Nested dictionaries and lists support dot notation. Literal top-level keys take precedence, so a stored key named `"app.name"` wins over the nested path. `Has` distinguishes a present null from a missing key. Use `GetValue<T>` for strict type checking, `GetMany` for multiple keys, and `All` for a snapshot.
 

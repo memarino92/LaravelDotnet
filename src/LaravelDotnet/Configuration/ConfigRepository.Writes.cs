@@ -1,4 +1,5 @@
 using System.Globalization;
+using static LaravelDotnet.Support.Arr;
 
 namespace LaravelDotnet.Configuration;
 
@@ -77,42 +78,5 @@ public sealed partial class ConfigRepository
         var next = new Dictionary<string, object?>(items, StringComparer.Ordinal);
         SetPath(next, key, value);
         items = next;
-    }
-
-    private static void SetPath(Dictionary<string, object?> root, string key, object? value)
-    {
-        ArgumentNullException.ThrowIfNull(key);
-        var segments = key.Split('.');
-        root.TryGetValue(segments[0], out var child);
-        root[segments[0]] = Replace(child, segments.AsSpan(1), value);
-    }
-
-    // Copy only the path being edited. Readers retain a stable snapshot of the previous root.
-    private static object? Replace(object? node, ReadOnlySpan<string> path, object? value)
-    {
-        if (path.IsEmpty)
-            return value;
-        var key = path[0];
-        if (node is Dictionary<string, object?> map)
-        {
-            map.TryGetValue(key, out var child);
-            return new Dictionary<string, object?>(map, StringComparer.Ordinal) { [key] = Replace(child, path[1..], value) };
-        }
-
-        var list = node as object?[] ?? [];
-        if (LaravelDotnet.Support.Arr.TryIndex(key, out var index) && index <= list.Length)
-        {
-            var updated = new object?[Math.Max(index + 1, list.Length)];
-            list.CopyTo(updated, 0);
-            updated[index] = Replace(updated[index], path[1..], value);
-            return updated;
-        }
-
-        // A sparse index or a named entry turns a list into a PHP-style associative array.
-        var expanded = new Dictionary<string, object?>(StringComparer.Ordinal);
-        for (var i = 0; i < list.Length; i++)
-            expanded.Add(i.ToString(CultureInfo.InvariantCulture), list[i]);
-        expanded[key] = Replace(null, path[1..], value);
-        return expanded;
     }
 }

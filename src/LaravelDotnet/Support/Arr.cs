@@ -4,7 +4,7 @@ using System.Globalization;
 namespace LaravelDotnet.Support;
 
 /// <summary>Laravel-style key lookup for dictionaries and indexed lists.</summary>
-public static class Arr
+public static partial class Arr
 {
     public static bool Accessible(object? value) =>
         value is IDictionary or IList or IReadOnlyDictionary<string, object?> or IReadOnlyList<object?>;

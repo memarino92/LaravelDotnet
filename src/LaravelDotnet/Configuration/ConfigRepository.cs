@@ -1,6 +1,5 @@
-using System.Collections;
-using System.Globalization;
 using LaravelDotnet.Support;
+using static LaravelDotnet.Support.Arr;
 
 namespace LaravelDotnet.Configuration;
 
@@ -54,21 +53,4 @@ public sealed partial class ConfigRepository
 
     private static T Require<T>(string key, object? value) => value is T typed ? typed :
         throw new InvalidOperationException($"Configuration value for key [{key}] must be {typeof(T).Name}, {value?.GetType().Name ?? "null"} given.");
-
-    private static Dictionary<string, object?> CopyMap(IEnumerable<KeyValuePair<string, object?>> map)
-        => map.ToDictionary(pair => pair.Key, pair => Copy(pair.Value), StringComparer.Ordinal);
-
-    private static object? Copy(object? value)
-    {
-        if (value is IReadOnlyDictionary<string, object?> map)
-            return CopyMap(map);
-        if (value is IDictionary dictionary)
-        {
-            var copy = new Dictionary<string, object?>(StringComparer.Ordinal);
-            foreach (DictionaryEntry entry in dictionary)
-                copy.Add(Convert.ToString(entry.Key, CultureInfo.InvariantCulture)!, Copy(entry.Value));
-            return copy;
-        }
-        return value is IList list ? list.Cast<object?>().Select(Copy).ToArray() : value;
-    }
 }
