@@ -14,6 +14,8 @@ Chain `OrderBy("email").OrderByDesc("age")` to sort by email ascending, then age
 
 `WhereColumn("updated_at", ">", "created_at")` compares two columns in each row. Omit the operator for equality. Chain `WhereColumn` for AND or `OrWhereColumn` for OR. Both sides accept qualified column names.
 
+Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL nulls. Passing multiple columns requires every column to satisfy the check. The `OrWhereNull` and `OrWhereNotNull` variants append one OR condition per column.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

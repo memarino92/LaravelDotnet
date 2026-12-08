@@ -122,6 +122,26 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void TestsEachColumnForNullWithoutBindings()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereNull("id", "expires_at");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"id\" is null and \"expires_at\" is null", command.CommandText);
+        Assert.Empty(command.Parameters);
+        var present = new SqliteQueryBuilder("users").WhereNotNull("id", "expires_at");
+        Assert.Equal("select * from \"users\" where \"id\" is not null and \"expires_at\" is not null", present.ToSql());
+    }
+
+    [Fact]
+    public void AppendsEachAlternativeNullConditionWithOr()
+    {
+        var query = new SqliteQueryBuilder("users").WhereColumn("id", "owner_id")
+            .OrWhereNull("a", "b").OrWhereNotNull("c", "d");
+        Assert.Equal("select * from \"users\" where \"id\" = \"owner_id\" or \"a\" is null or \"b\" is null or \"c\" is not null or \"d\" is not null", query.ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
