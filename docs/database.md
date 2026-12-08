@@ -64,6 +64,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite statement. Each row must supply the same columns, in any order. An empty sequence succeeds without writing.
 
+`InsertOrIgnore(connection, rows)` uses SQLite’s `INSERT OR IGNORE` conflict handling and returns the number of rows inserted. It accepts one row or a batch. For example, a batch with two existing unique keys and one new key returns one.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

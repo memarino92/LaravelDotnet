@@ -553,8 +553,20 @@ public sealed class SqliteQueryBuilder(string table)
 
     public bool Insert(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction = null)
     {
+        ExecuteInsert(connection, rows, transaction, ignore: false);
+        return true;
+    }
+
+    public int InsertOrIgnore(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null) =>
+        values.Count == 0 ? 0 : InsertOrIgnore(connection, new[] { values }, transaction);
+
+    public int InsertOrIgnore(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction = null) =>
+        ExecuteInsert(connection, rows, transaction, ignore: true);
+
+    private int ExecuteInsert(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction, bool ignore)
+    {
         using var iterator = rows.GetEnumerator();
-        if (!iterator.MoveNext()) return true;
+        if (!iterator.MoveNext()) return 0;
         var columns = iterator.Current.Keys.ToArray();
         if (columns.Length == 0) throw new ArgumentException("Batch rows require at least one column.", nameof(rows));
         using var command = connection.CreateCommand();
@@ -576,9 +588,9 @@ public sealed class SqliteQueryBuilder(string table)
             }
             tuples.Add($"({string.Join(", ", placeholders)})");
         } while (iterator.MoveNext());
-        command.CommandText = $"insert into {from} ({string.Join(", ", columns.Select(Wrap))}) values {string.Join(", ", tuples)}";
-        command.ExecuteNonQuery();
-        return true;
+        var verb = ignore ? "insert or ignore" : "insert";
+        command.CommandText = $"{verb} into {from} ({string.Join(", ", columns.Select(Wrap))}) values {string.Join(", ", tuples)}";
+        return command.ExecuteNonQuery();
     }
 
     private DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction, string sql)
