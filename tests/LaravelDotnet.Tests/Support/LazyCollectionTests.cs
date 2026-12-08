@@ -7,6 +7,33 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void SelectFieldsProjectsMapsCollectionsAndObjectsAndReindexesTheRows()
+    {
+        var rows = LazyCollection.Make(new Dictionary<string, object?> {
+            ["a"] = new Dictionary<string, object?> { ["first"] = "Taylor", ["last"] = "Otwell", ["email"] = null },
+            ["b"] = new Collection(new Dictionary<string, object?> { ["first"] = "Jess", ["email"] = "jess@example.com" }),
+            ["c"] = new { first = "Taylor", last = "Otwell", email = (string?)null }
+        });
+        Assert.Equal(new[] { "a", "b", "c" }, rows.SelectFields(null).All().Keys);
+        var selected = rows.SelectFields("first", "email", "missing").All();
+        Assert.Equal(new[] { "0", "1", "2" }, selected.Keys);
+        Assert.Equal(new Dictionary<string, object?> { ["first"] = "Taylor", ["email"] = null }, Assert.IsType<Dictionary<string, object?>>(selected["0"]));
+        Assert.Equal(new Dictionary<string, object?> { ["first"] = "Jess", ["email"] = "jess@example.com" }, Assert.IsType<Dictionary<string, object?>>(selected["1"]));
+        Assert.Equal(new Dictionary<string, object?> { ["first"] = "Taylor" }, Assert.IsType<Dictionary<string, object?>>(selected["2"]));
+    }
+
+    [Fact]
+    public void SelectFieldsFromReadsOnlyRequestedRows()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 3).TapEach(visits.Add).Map(value => new { id = value });
+        var projected = rows.SelectFieldsFrom(new Collection(new[] { "id", "missing" }));
+        Assert.Empty(visits);
+        Assert.Equal(new Dictionary<string, object?> { ["id"] = 1 }, Assert.IsType<Dictionary<string, object?>>(projected.First()));
+        Assert.Equal(new object?[] { 1 }, visits);
+    }
+
+    [Fact]
     public void OnlyAndExceptAcceptNamedKeysAndCollectionsOfKeys()
     {
         var data = LazyCollection.Make(new Dictionary<string, object?> { ["first"] = "Taylor", ["last"] = "Otwell",
