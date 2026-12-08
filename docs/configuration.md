@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
+
 `Pull("user.name", fallback)` retrieves and removes an entry, including entries inside nested collections. An exact top-level key takes precedence over a dotted path. A missing entry returns the fallback, which defaults to null.
 
 `Transform((value, key) => ...)` replaces values in the same collection and preserves the keys. It also accepts a callback that takes only the value. Other references to the collection see the transformed values.

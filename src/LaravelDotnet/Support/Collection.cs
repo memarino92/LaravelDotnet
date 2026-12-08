@@ -53,6 +53,14 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public object? Pull(string path, object? fallback = null) => Arr.Pull(items, path, fallback);
 
+    public Collection Forget(params string[] keys)
+    {
+        foreach (var key in keys) items.Remove(key);
+        return this;
+    }
+
+    public Collection ForgetFrom(Collection keys) => Forget(keys.items.Values.Select(Arr.RowKey).ToArray());
+
     public object? Value(string path, object? fallback = null)
     {
         var segments = path.Split('.');
