@@ -765,6 +765,20 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void InsertGetIdReturnsTheInsertedKeyIncludingForDefaultValues()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id integer primary key, email text default 'default')";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users");
+        Assert.Equal(1L, users.InsertGetId(db, new Dictionary<string, object?> { ["email"] = "foo" }, "id"));
+        Assert.Equal(2L, users.InsertGetId(db, new Dictionary<string, object?>()));
+        Assert.Equal("default", users.Where("id", 2).Value(db, "email"));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
