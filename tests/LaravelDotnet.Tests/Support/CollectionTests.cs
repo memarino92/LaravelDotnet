@@ -5,6 +5,33 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void RecursiveMergeCollectsCollidingValuesAndAppendsNestedLists()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["name"] = "Hello", ["id"] = 1,
+            ["meta"] = new Dictionary<string, object?> { ["tags"] = new[] { "a", "b" }, ["roles"] = "admin" } });
+        var extra = new Collection(new Dictionary<string, object?> { ["id"] = 2,
+            ["meta"] = new Dictionary<string, object?> { ["tags"] = new[] { "c" }, ["roles"] = "editor" } });
+        var merged = rows.MergeRecursive(extra);
+        Assert.Equal("Hello", merged.Get("name"));
+        Assert.Equal(new object?[] { 1, 2 }, Assert.IsType<object?[]>(merged.Get("id")));
+        var meta = Assert.IsType<Dictionary<string, object?>>(merged.Get("meta"));
+        Assert.Equal(new object?[] { "a", "b", "c" }, Assert.IsType<object?[]>(meta["tags"]));
+        Assert.Equal(new object?[] { "admin", "editor" }, Assert.IsType<object?[]>(meta["roles"]));
+        Assert.Equal(1, rows.MergeRecursive(null).Get("id"));
+        Assert.Equal(1, rows.Get("id"));
+    }
+
+    [Fact]
+    public void RecursiveMergeKeepsNullValuesAndAppendsNumericKeys()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["nullable"] = null, ["8"] = "old" });
+        var merged = rows.MergeRecursive(new Dictionary<string, object?> { ["nullable"] = null, ["8"] = "new" });
+        Assert.Equal(new object?[] { null, null }, Assert.IsType<object?[]>(merged.Get("nullable")));
+        Assert.Equal("old", merged.Get("0"));
+        Assert.Equal("new", merged.Get("1"));
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
