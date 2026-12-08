@@ -83,10 +83,33 @@ public sealed class SqliteQueryBuilder(string table)
         }
         else
         {
-            var name = FormattableString.Invariant($"@p{bindings.Count}");
-            bindings.Add((name, value));
-            AddPredicate(conjunction, $"{identifier} {comparison} {name}");
+            AddPredicate(conjunction, $"{identifier} {comparison} {Bind(value)}");
         }
+        return this;
+    }
+
+    private string Bind(object? value)
+    {
+        var name = FormattableString.Invariant($"@p{bindings.Count}");
+        bindings.Add((name, value ?? DBNull.Value));
+        return name;
+    }
+
+    public SqliteQueryBuilder WhereBetween(string column, object? lower, object? upper) =>
+        AddRange("and", column, "between", lower, upper);
+
+    public SqliteQueryBuilder WhereNotBetween(string column, object? lower, object? upper) =>
+        AddRange("and", column, "not between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereBetween(string column, object? lower, object? upper) =>
+        AddRange("or", column, "between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereNotBetween(string column, object? lower, object? upper) =>
+        AddRange("or", column, "not between", lower, upper);
+
+    private SqliteQueryBuilder AddRange(string conjunction, string column, string comparison, object? lower, object? upper)
+    {
+        AddPredicate(conjunction, $"{Wrap(column)} {comparison} {Bind(lower)} and {Bind(upper)}");
         return this;
     }
 

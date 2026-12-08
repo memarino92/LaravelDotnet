@@ -171,6 +171,40 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void BindsBothRangeEndpointsInOrder()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereBetween("id", 1, 2);
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"id\" between @p0 and @p1", command.CommandText);
+        Assert.Equal(1, command.Parameters["@p0"].Value);
+        Assert.Equal(2, command.Parameters["@p1"].Value);
+        Assert.Equal("select * from \"users\" where \"id\" not between @p0 and @p1",
+            new SqliteQueryBuilder("users").WhereNotBetween("id", 1, 2).ToSql());
+    }
+
+    [Theory]
+    [InlineData(false, "between", 4)]
+    [InlineData(true, "not between", 2)]
+    public void CombinesAnAlternativeRangeWithAnExistingBinding(bool negate, string operation, int expectedCount)
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id); insert into users values (1), (2), (3), (4), (5)";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").Where("id", 1);
+        if (negate) query.OrWhereNotBetween("id", 3, 5);
+        else query.OrWhereBetween("id", 3, 5);
+        using var command = query.CreateCommand(db);
+        Assert.Equal($"select * from \"users\" where \"id\" = @p0 or \"id\" {operation} @p1 and @p2", command.CommandText);
+        using var rows = command.ExecuteReader();
+        var count = 0;
+        while (rows.Read()) count++;
+        Assert.Equal(expectedCount, count);
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
