@@ -6,6 +6,13 @@ namespace LaravelDotnet.Support;
 /// <summary>Laravel-style key lookup for dictionaries and indexed lists.</summary>
 public static partial class Arr
 {
+    public static Dictionary<string, object?> Wrap(object? value) => value switch
+    {
+        null => new(StringComparer.Ordinal),
+        _ when Accessible(value) => CopyMap(Entries(value)),
+        _ => new(StringComparer.Ordinal) { ["0"] = value }
+    };
+
     public static bool Accessible(object? value) =>
         value is IDictionary or IList or IReadOnlyDictionary<string, object?> or IReadOnlyList<object?>;
 
