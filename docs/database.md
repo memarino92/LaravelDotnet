@@ -84,6 +84,8 @@ Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite 
 
 Pass a callback to `Join` or `LeftJoin` for multiple column conditions. For example, `Join("contacts", j => j.On("users.id", "contacts.id").OrOn("users.name", "contacts.name"))` matches either column pair. Additional `On` calls combine conditions with AND.
 
+Inside a join callback, `Where("contacts.active", 1)` and `OrWhere` compare a column to a bound value. For example, `LeftJoin("contacts", j => j.On("users.id", "contacts.user_id").Where("contacts.active", 1))` retains users without active contacts.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

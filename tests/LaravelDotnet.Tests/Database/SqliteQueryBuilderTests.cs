@@ -912,6 +912,20 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CompilesBoundJoinConditionsConsistentlyAcrossExecutions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").Join("contacts", j =>
+            j.Where("users.id", "=", "foo").OrWhere("users.name", "bar"));
+        for (var i = 0; i < 2; i++)
+        {
+            using var command = query.CreateCommand(db);
+            Assert.Equal("select * from \"users\" inner join \"contacts\" on \"users\".\"id\" = @j0_0 or \"users\".\"name\" = @j0_1", command.CommandText);
+            Assert.Equal(new[] { "foo", "bar" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+        }
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
