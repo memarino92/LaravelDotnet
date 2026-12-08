@@ -6,6 +6,19 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static (string Target, string? Method) ParseCallback(string callback, string? defaultMethod = null)
+    {
+        var first = callback.IndexOf('@');
+        if (first < 0) return (callback, defaultMethod);
+        var separator = first;
+        if (callback.Contains("@anonymous\0", StringComparison.Ordinal))
+        {
+            separator = callback.LastIndexOf('@');
+            if (separator == first) return (callback, defaultMethod);
+        }
+        return (callback[..separator], callback[(separator + 1)..]);
+    }
+
     public static string[] UcSplit(string value)
     {
         var parts = new List<string>();

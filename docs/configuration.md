@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.ParseCallback("Controller@show")` returns the named tuple `(Target: "Controller", Method: "show")`. A callback without a method uses the optional default method or returns null for `Method`. PHP anonymous class names retain their embedded `@anonymous` marker.
+
 `Str.UcSplit("myPHPApp")` returns `["my", "P", "H", "P", "App"]`. Each Unicode uppercase letter starts a new part.
 
 `Str.Mask("person@example.com", "*", 0, 6)` returns `******@example.com`. Index and length count Unicode code points. A negative index counts from the end. Omit the length to mask the remainder. The first code point of the mask supplies each replacement.
