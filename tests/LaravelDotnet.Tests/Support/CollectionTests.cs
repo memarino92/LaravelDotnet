@@ -6,6 +6,31 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void EachVisitsKeyedValuesInOrderUntilTheCallbackStops()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["0"] = 1, ["1"] = 2, ["foo"] = "bar", ["bam"] = "baz" });
+        var visited = new Dictionary<string, object?>();
+        Assert.Same(rows, rows.Each((value, key) => visited.Add(key, value)));
+        Assert.Equal(rows.All(), visited);
+        visited.Clear();
+        Assert.Same(rows, rows.Each((value, key) => { visited.Add(key, value); return key != "foo"; }));
+        Assert.Equal(new[] { "0", "1", "foo" }, visited.Keys);
+    }
+
+    [Fact]
+    public void TapPassesAndReturnsTheOriginalCollection()
+    {
+        var rows = new Collection(new[] { 1, 2, 3 });
+        var tapped = rows.Tap(collection =>
+        {
+            Assert.Same(rows, collection);
+            Assert.Equal(1, Assert.Single(collection.Slice(0, 1)).Value);
+        });
+        Assert.Same(rows, tapped);
+        Assert.Equal(new object?[] { 1, 2, 3 }, tapped.All().Values);
+    }
+
+    [Fact]
     public void SpreadCallbacksReceiveTheRowValuesFollowedByItsOriginalKey()
     {
         var rows = new Collection(new object?[] { new object?[] { 1, "a" }, new Collection(new object?[] { 2, "b" }) });
