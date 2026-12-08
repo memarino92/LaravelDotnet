@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.IsList(items)` checks for consecutive keys starting at zero in iteration order. Empty collections qualify. `Arr.IsAssoc(items)` recognizes named, sparse, or out-of-order keys.
+
 `Arr.Join(["a", "b", "c"], ", ", " and ")` returns `a, b and c`. Omit the final separator to use the same separator throughout a string sequence.
 
 `Arr.MapSpread(rows, args => ...)` maps indexed rows of any width. The callback receives the row values in order followed by the outer key. For example, the first row `[1, "a"]` in a list supplies `[1, "a", "0"]`.
