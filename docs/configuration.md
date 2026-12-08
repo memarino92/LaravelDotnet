@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+On lazy collections, `HasSole()` and `HasMany()` check for exactly one or at least two entries. Both stop at the second match and accept a predicate or field comparison such as `HasMany("age", ">", 18)`. Laravel's older aliases `ContainsOneItem` and `ContainsManyItems` are also available.
+
 `lazy.Unique()` yields the first entry for each distinct value and preserves its key. Supply a field path or selector to compare a derived value. Use `strict: true` to distinguish numeric strings from numbers. Each enumeration tracks its own seen values.
 
 `lazy.Map(selector)`, `Filter(predicate)` and `Reject(predicate)` transform entries as they are read and preserve the source keys. Without a predicate, `Filter()` keeps truthy values and `Reject()` keeps falsy values under Laravel's rules.

@@ -31,6 +31,36 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public bool HasSole() => Take(2).Count() == 1;
+
+    public bool HasMany() => Take(2).Count() == 2;
+
+    public bool HasSole(Func<object?, string, bool> predicate) => Filter(predicate).HasSole();
+
+    public bool HasMany(Func<object?, string, bool> predicate) => Filter(predicate).HasMany();
+
+    public bool HasSole(Func<object?, bool> predicate) => Filter(predicate).HasSole();
+
+    public bool HasMany(Func<object?, bool> predicate) => Filter(predicate).HasMany();
+
+    public bool HasSole(string path, object? expected) => HasSole(path, "=", expected);
+
+    public bool HasMany(string path, object? expected) => HasMany(path, "=", expected);
+
+    public bool HasSole(string path, string comparison, object? expected) =>
+        HasSole(Collection.FieldPredicate(path, comparison, expected));
+
+    public bool HasMany(string path, string comparison, object? expected) =>
+        HasMany(Collection.FieldPredicate(path, comparison, expected));
+
+    public bool ContainsOneItem() => HasSole();
+
+    public bool ContainsOneItem(Func<object?, bool> predicate) => HasSole(predicate);
+
+    public bool ContainsOneItem(Func<object?, string, bool> predicate) => HasSole(predicate);
+
+    public bool ContainsManyItems() => HasMany();
+
     public LazyCollection Eager() => Make(All());
 
     public bool Has(params string[] keys)
