@@ -32,6 +32,10 @@ Use `context.RouteIs("admin.*", "dashboard")` to match the current route name. T
 
 Use `context.HasNamedRoute("users", "posts.show")` to check that all supplied route names exist. The lookup includes group prefixes and works for routes with required parameters.
 
+## Route metadata
+
+Call `WithRouteMetadata` on a route or group to attach a dictionary of application data. Child routes inherit the group's fields. Nested dictionaries merge by key, and a child list replaces the inherited list. Call `SetRouteMetadata` to replace all inherited fields. Handlers can read a dotted path such as `context.GetRouteMetadata("head.title", "Home")` or get a copy of the entire dictionary with `context.GetRouteMetadata()`. [Laravel route metadata tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RouteRegistrarTest.php)
+
 ## Resolve a model from a route
 
 Register an `IRouteModelResolver<Post>` in dependency injection and declare a `RouteModel<Post>` handler parameter. The resolver receives the URL value, the optional binding field, and the request cancellation token. Return a model on success or null when the record is missing.
