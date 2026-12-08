@@ -1,5 +1,7 @@
 # JSON validation
 
+`required_with:a,b` requires a value when either reference has a nonempty value. `required_with_all` requires both references to be nonempty. `required_without` triggers when either reference is missing or empty, and `required_without_all` triggers when both are missing or empty. Zero and false count as nonempty.
+
 `confirmed` on `password` requires a matching `password_confirmation` in the same object, including inside wildcard rows. Use `confirmed:passwordConfirmation` to specify a different confirmation field. The rule compares values with strict equality.
 
 `same:password` requires strict equality with the named field. `different:old_code,backup_code` rejects a match with either field. Dotted names can refer to nested values. A wildcard in `same:rows.*.code` refers to the corresponding row of the field being validated.

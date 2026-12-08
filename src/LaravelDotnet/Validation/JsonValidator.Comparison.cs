@@ -17,27 +17,55 @@ public sealed partial class JsonValidator
         string? firstName = null;
         foreach (var other in check.Others!)
         {
-            var resolved = new string[other.Length];
-            var wildcard = 0;
-            var candidate = root;
-            for (var i = 0; i < other.Length; i++)
-            {
-                var key = other[i].Name;
-                if (other[i].Wildcard)
-                {
-                    while (wildcard < field.Path.Length && !field.Path[wildcard].Wildcard) wildcard++;
-                    if (wildcard < path.Length) key = path[wildcard++];
-                }
-                resolved[i] = key;
-                candidate = Child(candidate, key);
-            }
-            firstName ??= string.Join('.', resolved).Replace('_', ' ');
+            var (candidate, name) = ResolveOther(other, field, path, root);
+            firstName ??= name;
             var equal = StrictlyEqual(value, candidate);
             if (check.Kind == Rule.Confirmed) return equal ? null : mismatch;
             if (check.Kind == Rule.Same) return equal ? null : $"must match {firstName}.";
             if (candidate.ValueKind != JsonValueKind.Undefined && equal) return $"and {firstName} must be different.";
         }
         return null;
+    }
+
+    private static (JsonElement Value, string Name) ResolveOther(Segment[] other, Field field, string[] path, JsonElement root)
+    {
+        var resolved = new string[other.Length];
+        var wildcard = 0;
+        var candidate = root;
+        for (var i = 0; i < other.Length; i++)
+        {
+            var key = other[i].Name;
+            if (other[i].Wildcard)
+            {
+                while (wildcard < field.Path.Length && !field.Path[wildcard].Wildcard) wildcard++;
+                if (wildcard < path.Length) key = path[wildcard++];
+            }
+            resolved[i] = key;
+            candidate = Child(candidate, key);
+        }
+        return (candidate, string.Join('.', resolved).Replace('_', ' '));
+    }
+
+    private static string? ConditionalRequiredError(Check check, Field field, string[] path, JsonElement root)
+    {
+        var others = check.Others!;
+        var present = 0;
+        var names = new string[others.Length];
+        for (var i = 0; i < others.Length; i++)
+        {
+            var (value, name) = ResolveOther(others[i], field, path, root);
+            names[i] = name;
+            if (!IsEmpty(value, IsBlank(value))) present++;
+        }
+        var list = string.Join(", ", names);
+        return check.Kind switch
+        {
+            Rule.RequiredWith when present > 0 => $"is required when {list} is present.",
+            Rule.RequiredWithAll when present == others.Length => $"is required when {list} are present.",
+            Rule.RequiredWithout when present < others.Length => $"is required when {list} is not present.",
+            Rule.RequiredWithoutAll when present == 0 => $"is required when none of {list} are present.",
+            _ => null
+        };
     }
 
     private static bool StrictlyEqual(JsonElement left, JsonElement right)

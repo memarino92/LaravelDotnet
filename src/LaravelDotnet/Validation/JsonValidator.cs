@@ -16,7 +16,8 @@ public sealed partial class JsonValidator
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
-        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed
+        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
+        RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -56,6 +57,17 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name is "required_with" or "required_with_all" or "required_without" or "required_without_all")
+        {
+            var kind = name switch
+            {
+                "required_with" => Rule.RequiredWith,
+                "required_with_all" => Rule.RequiredWithAll,
+                "required_without" => Rule.RequiredWithout,
+                _ => Rule.RequiredWithoutAll
+            };
+            return new Check(kind, Others: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]).Select(ParsePath).ToArray());
+        }
         if (name == "confirmed")
             return new Check(Rule.Confirmed, Others: colon < 0 ? null : [ParsePath(ParseChoices(token[(colon + 1)..])[0])]);
         if (name is "same" or "different")
@@ -165,12 +177,13 @@ public sealed partial class JsonValidator
         var missing = kind == JsonValueKind.Undefined;
         if (missing && field.Sometimes)
             return;
-        var blank = kind == JsonValueKind.String && value.GetString()!.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
+        var blank = IsBlank(value);
         var nullable = kind == JsonValueKind.Null && field.Nullable;
         foreach (var check in field.Rules)
         {
             var rule = check.Kind;
-            var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing;
+            var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing
+                or Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
             var error = rule switch
@@ -181,6 +194,8 @@ public sealed partial class JsonValidator
                 Rule.Accepted when Acceptance(value) != true => "must be accepted.",
                 Rule.Declined when Acceptance(value) != false => "must be declined.",
                 Rule.Required when IsEmpty(value, blank) => "is required.",
+                Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
+                    when IsEmpty(value, blank) => ConditionalRequiredError(check, field, path, root),
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
                 Rule.Ulid when kind != JsonValueKind.String || !Str.IsUlid(value.GetString()) => "must be a valid ULID.",
@@ -306,6 +321,9 @@ public sealed partial class JsonValidator
         }
         return true;
     }
+
+    private static bool IsBlank(JsonElement value) => value.ValueKind == JsonValueKind.String
+        && value.GetString()!.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
 
     private static bool IsEmpty(JsonElement value, bool blank) => value.ValueKind switch
     {

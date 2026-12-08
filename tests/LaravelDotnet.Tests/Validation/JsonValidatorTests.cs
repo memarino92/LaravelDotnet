@@ -507,6 +507,39 @@ public class JsonValidatorTests
         Assert.True(errors.Has("foo.1.bar.1.password"));
     }
 
+    [Theory]
+    [InlineData("""{"first":"Taylor"}""", false, true)]
+    [InlineData("""{"first":"Taylor","last":""}""", false, true)]
+    [InlineData("""{"first":""}""", true, false)]
+    [InlineData("{}", true, false)]
+    [InlineData("""{"first":"Taylor","last":"Otwell"}""", true, true)]
+    [InlineData("""{"last":"Otwell"}""", true, true)]
+    public void RequiresFieldWithOrWithoutAnother(string json, bool with, bool without)
+    {
+        Assert.Equal(with, Validate(json, "required_with:first", "last").Count == 0);
+        Assert.Equal(without, Validate(json, "required_without:first", "last").Count == 0);
+    }
+
+    [Theory]
+    [InlineData("""{"a":0,"b":false}""", false, false, true, true)]
+    [InlineData("""{"a":[],"b":false}""", false, true, false, true)]
+    [InlineData("""{"a":null,"b":" "}""", true, true, false, false)]
+    public void UsesNonemptyValuesForDependentRules(string json, bool with, bool withAll, bool without, bool withoutAll)
+    {
+        Assert.Equal(with, Validate(json, "required_with:a,b").Count == 0);
+        Assert.Equal(withAll, Validate(json, "required_with_all:a,b").Count == 0);
+        Assert.Equal(without, Validate(json, "required_without:a,b").Count == 0);
+        Assert.Equal(withoutAll, Validate(json, "required_without_all:a,b").Count == 0);
+    }
+
+    [Fact]
+    public void EvaluatesRequiredDependenciesInEachRow()
+    {
+        var errors = Validate("""{"rows":[{"a":1},{"a":null}]}""", "nullable|required_with:rows.*.a", "rows.*.b");
+        Assert.Equal(1, errors.Count);
+        Assert.Equal("The rows.0.b field is required when rows.0.a is present.", errors.First("rows.0.b"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
