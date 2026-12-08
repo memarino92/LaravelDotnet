@@ -6,6 +6,21 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Numbers(string value)
+    {
+        var digits = new StringBuilder(value.Length);
+        foreach (var character in value)
+        {
+            if (char.IsAsciiDigit(character)) digits.Append(character);
+        }
+        return digits.ToString();
+    }
+
+    public static string[] Numbers(IEnumerable<string> values) => values.Select(Numbers).ToArray();
+
+    public static Dictionary<TKey, string> Numbers<TKey>(IReadOnlyDictionary<TKey, string> values)
+        where TKey : notnull => values.ToDictionary(pair => pair.Key, pair => Numbers(pair.Value));
+
     public static string Squish(string value)
     {
         var text = value.AsSpan();

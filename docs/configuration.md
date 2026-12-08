@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.Numbers("(555) 123-4567")` returns `5551234567`. It keeps ASCII digits in order, including leading zeros. Pass a sequence or keyed dictionary to process each string separately.
+
 `Str.Squish("  Laravel\t PHP  ")` returns `Laravel PHP`. It trims invisible characters at the edges and collapses runs of whitespace and Hangul fillers to a single space.
 
 `Str.Words("Taylor Otwell", 1)` returns `Taylor...`. The default limit is 100 whitespace-delimited words. Pass a third argument to customize the ending. Inputs that fit retain their original whitespace.
