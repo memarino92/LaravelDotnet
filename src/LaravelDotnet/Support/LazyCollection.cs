@@ -31,6 +31,10 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Dot(int depth = int.MaxValue) => new(() => Collect().Dot(depth));
+
+    public LazyCollection Undot() => new(() => Collect().Undot());
+
     public object? Before(object? expected, bool strict = false) =>
         BeforeBy(value => Arr.ValuesEqual(value, expected, strict));
 

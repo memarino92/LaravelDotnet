@@ -6,6 +6,42 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void DotFlattensNestedMapsAndIndexedUsers()
+    {
+        var taylor = new Dictionary<string, object?> { ["name"] = "Taylor" };
+        var jeffrey = new Dictionary<string, object?> { ["name"] = "Jeffrey" };
+        var rows = LazyCollection.Make(new Dictionary<string, object?>
+        {
+            ["foo"] = new Dictionary<string, object?> { ["bar"] = "baz" },
+            ["user"] = new Dictionary<string, object?>(taylor)
+            {
+                ["profile"] = new Dictionary<string, object?> { ["age"] = 30 }
+            },
+            ["users"] = new[] { taylor, jeffrey }
+        });
+        var expected = new Dictionary<string, object?>
+        {
+            ["foo.bar"] = "baz", ["user.name"] = "Taylor", ["user.profile.age"] = 30,
+            ["users.0.name"] = "Taylor", ["users.1.name"] = "Jeffrey"
+        };
+        Assert.Equal(expected, rows.Dot().All());
+        Assert.True(rows.Dot(1).Has("user.profile"));
+        Assert.Equal(expected, rows.Dot().Undot().Dot().All());
+    }
+
+    [Fact]
+    public void DottedKeyTransformsReadTheFactoryOnEachEnumeration()
+    {
+        var calls = 0;
+        var rows = LazyCollection.FromFactory(() => new Dictionary<string, object?> { ["a.b"] = ++calls });
+        var nested = rows.Undot();
+        var flattened = nested.Dot();
+        Assert.Equal(0, calls);
+        Assert.Equal(1, flattened.All()["a.b"]);
+        Assert.Equal(2, flattened.All()["a.b"]);
+    }
+
+    [Fact]
     public void NeighborsUseTheFirstMatchAndRespectStrictComparison()
     {
         var rows = LazyCollection.Make(new object?[] { 1, "2", 3, 4 });
