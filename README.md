@@ -95,6 +95,8 @@ app.MapLaravelGet("/download", Download).WithLaravelThrottle(limiter,
 
 Accepted responses include `X-RateLimit-Limit` and `X-RateLimit-Remaining`. When any window is full, the endpoint returns HTTP 429 with `Retry-After` in seconds and `X-RateLimit-Reset` as a Unix timestamp. The handler only runs for admitted requests. [Laravel throttle middleware tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Http/ThrottleRequestsTest.php)
 
+To count only selected responses, set `CountWhen: response => response.StatusCode == 404` on an `HttpRateLimit`. The route runs before this predicate evaluates. Set `RejectionResponse` to return a custom `IResult` when that limit blocks the request.
+
 ## Validation
 
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.

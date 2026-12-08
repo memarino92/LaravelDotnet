@@ -90,25 +90,23 @@ public sealed class RateLimiter(CacheRepository cache)
 
     private long ReadCounter(string clean) => Convert.ToInt64(cache.Get(clean), CultureInfo.InvariantCulture);
 
-    internal (int Limit, long Remaining, long? RetryAfter, long? ResetAt) Consume(
-        (string Key, int Limit, int Seconds)[] windows)
+    internal readonly record struct Window(string Key, int Limit, int Seconds, bool Deferred);
+    internal readonly record struct Rejection(int Index, long RetryAfter, long ResetAt);
+
+    internal Rejection? TryConsume(Window[] windows)
     {
         lock (cache.Store.SyncRoot)
         {
-            foreach (var (key, limit, _) in windows)
+            for (var i = 0; i < windows.Length; i++)
             {
-                if (!TooManyAttempts(key, limit)) continue;
-                var retry = AvailableIn(key);
-                return (limit, 0, retry, cache.Store.UtcNow.ToUnixTimeSeconds() + retry);
+                var window = windows[i];
+                if (!TooManyAttempts(window.Key, window.Limit)) continue;
+                var retry = AvailableIn(window.Key);
+                return new(i, retry, cache.Store.UtcNow.ToUnixTimeSeconds() + retry);
             }
-
-            var limiting = (Limit: windows[0].Limit, Remaining: long.MaxValue);
-            foreach (var (key, limit, seconds) in windows)
-            {
-                var remaining = Math.Max(0, limit - Hit(key, seconds));
-                if (remaining < limiting.Remaining) limiting = (limit, remaining);
-            }
-            return (limiting.Limit, limiting.Remaining, null, null);
+            foreach (var window in windows)
+                if (!window.Deferred) Hit(window.Key, window.Seconds);
+            return null;
         }
     }
 

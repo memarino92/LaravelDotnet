@@ -6,6 +6,7 @@ using LaravelDotnet.Routing;
 using LaravelDotnet.Tests.Cache;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Xunit;
 
 namespace LaravelDotnet.Tests;
@@ -68,6 +69,45 @@ public class ThrottleRequestTests
         }));
         Assert.Equal(3, statuses.Count(s => s == HttpStatusCode.OK));
         Assert.Equal(9, statuses.Count(s => s == HttpStatusCode.TooManyRequests));
+    }
+
+    [Fact]
+    public async Task ConditionalLimitCountsOnlyMatchingResponsesAndReturnsConfiguredRejection()
+    {
+        var clock = new ManualClock();
+        var store = new ArrayCacheStore(clock);
+        var limiter = new RateLimiter(new(store));
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build();
+        var calls = 0;
+        app.MapLaravelGet("/lookup/{status}", (int status) =>
+        {
+            // Laravel's test checks both the counter and its timer inside the handler.
+            Assert.DoesNotContain(store.All(), e => e.Value.ExpiresAt > clock.GetUtcNow());
+            Interlocked.Increment(ref calls);
+            return Results.StatusCode(status);
+        }).WithLaravelThrottle(limiter, new HttpRateLimit("misses", 1, 60,
+            CountWhen: response => response.StatusCode == 404,
+            RejectionResponse: _ => Results.Text("ah ah ah", statusCode: 429)));
+        await app.StartAsync();
+        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var ok = await client.GetAsync("/lookup/200");
+        AssertHeaders(ok, 1, 1);
+        Assert.Empty(store.All());
+        using var missing = await client.GetAsync("/lookup/404");
+        Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+        AssertHeaders(missing, 1, 0);
+        clock.Advance(TimeSpan.FromSeconds(59));
+        using var blocked = await client.GetAsync("/lookup/200");
+        Assert.Equal(HttpStatusCode.TooManyRequests, blocked.StatusCode);
+        Assert.Equal("ah ah ah", await blocked.Content.ReadAsStringAsync());
+        Assert.Equal(TimeSpan.FromSeconds(1), blocked.Headers.RetryAfter?.Delta);
+        clock.Advance(TimeSpan.FromSeconds(1));
+        using var reopened = await client.GetAsync("/lookup/404");
+        Assert.Equal(HttpStatusCode.NotFound, reopened.StatusCode);
+        AssertHeaders(reopened, 1, 0);
+        Assert.Equal(3, calls);
     }
 
     private static void AssertHeaders(HttpResponseMessage response, int limit, int remaining)
