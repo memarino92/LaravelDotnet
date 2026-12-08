@@ -7,6 +7,37 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void FirstStopsAtTheMatchAndDefaultsOnlyWhenMissing()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.Make(new[] { "foo", "bar", "baz" }).TapEach(visited.Add);
+        Assert.Equal("foo", rows.First());
+        visited.Clear();
+        Assert.Equal("bar", rows.First(value => Equals(value, "bar")));
+        Assert.Equal(new object?[] { "foo", "bar" }, visited);
+        Assert.Equal("default", rows.First((_, key) => key == "3", "default"));
+        Assert.Equal("default", LazyCollection.Make().First(fallback: "default"));
+        Assert.Equal("foo", rows.First(fallback: "default"));
+        Assert.Null(LazyCollection.Make(new object?[] { null }).FirstOrElse(() => throw new InvalidOperationException()));
+    }
+
+    [Fact]
+    public void LastEvaluatesInSourceOrderAndReturnsTheLastMatchingValue()
+    {
+        var rows = LazyCollection.Make(new[] { 100, 200, 300 });
+        var keys = new List<string>();
+        Assert.Equal(300, rows.Last());
+        Assert.Equal(200, rows.Last((_, key) => { keys.Add(key); return key != "2"; }));
+        Assert.Equal(new[] { "0", "1", "2" }, keys);
+        Assert.Equal(200, rows.Last(value => (int)value! < 250));
+        Assert.Null(rows.Last(value => (int)value! > 300));
+        Assert.Equal("default", rows.Last(_ => false, "default"));
+        Assert.Equal("default", LazyCollection.Make().Last(fallback: "default"));
+        Assert.Null(LazyCollection.Make().Last());
+        Assert.Null(LazyCollection.Make(new object?[] { 1, null }).LastOrElse(() => throw new InvalidOperationException()));
+    }
+
+    [Fact]
     public void GetReturnsTheFirstMatchingValueAndOnlyDefaultsWhenAbsent()
     {
         var rows = LazyCollection.Make(new Dictionary<string, object?> { ["name"] = "taylor", ["framework"] = "laravel", ["email"] = null });

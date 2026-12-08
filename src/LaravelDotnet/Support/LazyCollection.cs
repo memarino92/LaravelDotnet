@@ -55,6 +55,34 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public object? First(Func<object?, string, bool>? predicate = null, object? fallback = null) =>
+        Arr.First(this, predicate, fallback);
+
+    public object? First(Func<object?, bool> predicate, object? fallback = null) =>
+        First((value, _) => predicate(value), fallback);
+
+    public object? FirstOrElse(Func<object?> fallback, Func<object?, string, bool>? predicate = null) =>
+        Arr.FirstOrElse(this, fallback, predicate);
+
+    public object? Last(Func<object?, string, bool>? predicate = null, object? fallback = null) =>
+        LastOrElse(() => fallback, predicate);
+
+    public object? Last(Func<object?, bool> predicate, object? fallback = null) =>
+        Last((value, _) => predicate(value), fallback);
+
+    public object? LastOrElse(Func<object?> fallback, Func<object?, string, bool>? predicate = null)
+    {
+        var found = false;
+        object? last = null;
+        foreach (var (key, value) in this)
+        {
+            if (predicate is not null && !predicate(value, key)) continue;
+            found = true;
+            last = value;
+        }
+        return found ? last : fallback();
+    }
+
     public object? Get(string? key, object? fallback = null) =>
         key is null ? null : Arr.First(this, (_, candidate) => Arr.ValuesEqual(candidate, key, strict: false), fallback);
 

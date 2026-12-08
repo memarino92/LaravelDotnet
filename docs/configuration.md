@@ -6,6 +6,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `Get(key, fallback)` stops at the first loosely matching key and returns its value, including null. `GetOrElse(key, factory)` computes a fallback only when the key is missing. A null key returns null immediately without opening the source.
 
+`First()` and `Last()` return values and accept an optional predicate and fallback. `First` stops at the first match. `Last` tests entries in source order and retains the latest match. Use `FirstOrElse` or `LastOrElse` when the fallback should be computed only on a miss.
+
 `Chunk(size)` yields lazy collections containing up to `size` distinct keys. A repeated key updates its value within the current group. With `preserveKeys: false`, each group keeps every value and starts its keys at zero. Nonpositive sizes produce no groups.
 
 `Sliding(size: 2, step: 1)` yields complete windows as lazy collections with the original keys. The default produces adjacent pairs. Smaller steps than the window size allow overlap, and larger steps leave gaps. Both arguments must be positive.
