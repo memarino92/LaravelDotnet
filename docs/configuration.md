@@ -2,6 +2,8 @@
 
 ## Collections
 
+`rows.KeyBy("user.id")` indexes entire rows by a nested field. A selector can compute the new key from the row and its original key. Repeated keys retain the last row, and a missing key field maps to the empty string.
+
 `rows.Pluck("user.email", "user.id")` collects email addresses keyed by user ID. Omit the key path to get sequential keys. Later rows replace earlier values that share a key. `PluckBy` accepts callbacks for computed values or keys.
 
 `Get("user.name")` looks up the literal collection key, including the dot. Supply a fallback value or use `GetOrElse` with a factory. A stored null counts as present. `Has` requires every supplied key and `HasAny` requires at least one.

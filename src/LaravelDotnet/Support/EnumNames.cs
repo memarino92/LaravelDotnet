@@ -3,6 +3,25 @@ using System.Text.Json.Serialization;
 
 namespace LaravelDotnet.Support;
 
+internal static class EnumNames
+{
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Type, Dictionary<Enum, string>> Keys = new();
+
+    internal static string Key(Enum value)
+    {
+        var keys = Keys.GetOrAdd(value.GetType(), type =>
+        {
+            var fields = type.GetFields(BindingFlags.Public | BindingFlags.Static);
+            if (!fields.Any(field => field.IsDefined(typeof(JsonStringEnumMemberNameAttribute)))) return [];
+            var result = new Dictionary<Enum, string>();
+            foreach (var field in fields)
+                result.TryAdd((Enum)field.GetValue(null)!, field.GetCustomAttribute<JsonStringEnumMemberNameAttribute>()?.Name ?? field.Name);
+            return result;
+        });
+        return keys.Count == 0 ? value.ToString("D") : keys[value];
+    }
+}
+
 internal static class EnumNames<T> where T : struct, Enum
 {
     internal static readonly IReadOnlyDictionary<string, T>? Names = ReadNames();
