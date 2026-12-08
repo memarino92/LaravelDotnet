@@ -591,6 +591,26 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void GetsRowsWithTemporaryColumnsAndPreservesTheOriginalSelect()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(foo, bar, baz); insert into users values (1, null, 'first'), (2, 'x', 'second')";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users").OrderBy("foo");
+        Assert.Equal(new[] { "foo", "bar", "baz" }, users.Get(db)[0].Keys);
+        var rows = users.Get(db, ["foo", "bar"]);
+        Assert.Equal(new[] { "foo", "bar" }, rows[0].Keys);
+        Assert.Null(rows[0]["bar"]);
+        Assert.Equal("x", rows[1]["bar"]);
+        Assert.Equal("first", users.Get(db, ["baz"])[0]["baz"]);
+        Assert.Equal("select * from \"users\" order by \"foo\" asc", users.ToSql());
+        Assert.Equal("second", Assert.Single(users.Select("baz as label").Where("foo", 2).Get(db, ["foo"]))["label"]);
+        Assert.Empty(users.Where("foo", 3).Get(db));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
