@@ -18,7 +18,7 @@ public sealed partial class JsonValidator
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
         RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
-        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined
+        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -71,7 +71,7 @@ public sealed partial class JsonValidator
             return new Check(kind, Others: [ParsePath(ParseChoices(token[(colon + 1)..])[0])]);
         }
         if (name is "required_with" or "required_with_all" or "required_without" or "required_without_all"
-            or "present_with" or "present_with_all" or "missing_with" or "missing_with_all")
+            or "present_with" or "present_with_all" or "missing_with" or "missing_with_all" or "prohibits")
         {
             var kind = name switch
             {
@@ -82,6 +82,7 @@ public sealed partial class JsonValidator
                 "present_with" => Rule.PresentWith,
                 "present_with_all" => Rule.PresentWithAll,
                 "missing_with" => Rule.MissingWith,
+                "prohibits" => Rule.Prohibits,
                 _ => Rule.MissingWithAll
             };
             if (colon < 0 && kind is (Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll))
@@ -213,6 +214,7 @@ public sealed partial class JsonValidator
                 Rule.Present when missing => "must be present.",
                 Rule.Missing when !missing => "must be missing.",
                 Rule.Prohibited when !IsEmpty(value, blank) => "is prohibited.",
+                Rule.Prohibits when !IsEmpty(value, blank) => ConditionalFieldError(check, field, path, root),
                 Rule.Accepted when Acceptance(value) != true => "must be accepted.",
                 Rule.Declined when Acceptance(value) != false => "must be declined.",
                 Rule.Required when IsEmpty(value, blank) => "is required.",

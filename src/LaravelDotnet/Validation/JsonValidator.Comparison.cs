@@ -71,6 +71,7 @@ public sealed partial class JsonValidator
         return check.Kind switch
         {
             Rule.RequiredWith when present > 0 => $"is required when {list} is present.",
+            Rule.Prohibits when present > 0 => $"prohibits {list} from being present.",
             Rule.RequiredWithAll when present == others.Length => $"is required when {list} are present.",
             Rule.RequiredWithout when present < others.Length => $"is required when {list} is not present.",
             Rule.RequiredWithoutAll when present == 0 => $"is required when none of {list} are present.",
