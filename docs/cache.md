@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+Create a memoized cache for one request or operation with `var memo = cache.CreateMemoizedStore()`. Its `Get` and `GetMultiple` methods share previously read values, including misses. Each instance has independent state. Later writes to the underlying repository become visible to a fresh instance.
+
 `cache.Remember("menu", LoadMenu, value => LifetimeFor(value))` computes the expiration from the newly loaded value. On a hit, both callbacks are skipped. The same overload on `RememberWithWarmth` also returns whether the value was cached.
 
 `cache.AddUntil(key, value, deadline)` writes a missing entry with an absolute expiration. `PutManyUntil(values, deadline)` applies one deadline to a batch. At or past the deadline, conditional adds return false and bulk writes remove the supplied keys.

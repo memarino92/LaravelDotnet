@@ -5,6 +5,8 @@ public sealed partial class CacheRepository(ArrayCacheStore store)
 {
     public ArrayCacheStore Store { get; } = store ?? throw new ArgumentNullException(nameof(store));
 
+    public MemoizedCacheStore CreateMemoizedStore() => new(this);
+
     private readonly Lock settingsLock = new();
     private TimeSpan? defaultCacheTime = TimeSpan.FromHours(1);
 
