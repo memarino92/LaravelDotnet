@@ -110,6 +110,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## Number helpers
 
+`Number.WithLocale("de", () => Number.Format(1234))` returns `1.234` and restores the caller's locale. `WithCurrency` scopes the currency code in the same way. `DefaultCurrency` starts at USD and `UseCurrency` changes it for the current async flow. Both scoped helpers return the callback result and restore the previous setting on exceptions.
+
 `Number.Percentage(12.5, precision: 2)` returns `12.50%`. Supply the value in percentage points. `maxPrecision` trims trailing fractional zeros, and `locale` controls separators and placement of the percent sign.
 
 `Number.ForHumans(1234, precision: 2)` returns `1.23 thousand`, and `Number.Abbreviate(1234, precision: 2)` returns `1.23K`. Both use the active locale for the numeric portion and advance to the next unit when rounding reaches 1,000.
