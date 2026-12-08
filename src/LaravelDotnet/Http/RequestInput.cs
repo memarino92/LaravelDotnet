@@ -15,10 +15,13 @@ public sealed partial class RequestInput
     private readonly bool useQuery;
     private readonly object updateLock = new();
     private readonly string[] fileKeys;
+    private readonly Dictionary<string, object?> routeParameters;
 
-    internal RequestInput(Dictionary<string, object?> query, Dictionary<string, object?> body, string[] fileKeys, bool useQuery)
+    internal RequestInput(Dictionary<string, object?> query, Dictionary<string, object?> body, string[] fileKeys,
+        bool useQuery, IDictionary<string, object?> routeParameters)
     {
         this.useQuery = useQuery;
+        this.routeParameters = Arr.CopyMap(routeParameters);
         this.fileKeys = fileKeys;
         NormalizeNestedLists(query);
         NormalizeNestedLists(body);
@@ -120,7 +123,7 @@ public static class RequestInputExtensions
                 fileKeys = RequestUrlExtensions.ParseFields(form.Files.Select(file => KeyValuePair.Create(file.Name, "")),
                     preserveDots: false).Keys.ToArray();
         }
-        return new(query, body, fileKeys, useQuery: !useFormFields && !request.IsJson());
+        return new(query, body, fileKeys, useQuery: !useFormFields && !request.IsJson(), request.RouteValues);
     }
 
     private static object? ConvertJson(JsonElement value)
