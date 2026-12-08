@@ -858,6 +858,22 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void GroupsColumnComparisonsWithTheRequestedConjunction()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereColumn([
+            new("first_name", "last_name"), new("updated_at", ">", "created_at")]);
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where (\"first_name\" = \"last_name\" and \"updated_at\" > \"created_at\")", command.CommandText);
+        Assert.Empty(command.Parameters);
+        var alternatives = new SqliteQueryBuilder("users").Where("xxxx", "xxxx")
+            .OrWhereColumn([new("foo", "_foo"), new("bar", "_bar")]).WhereColumn([]);
+        using var bound = alternatives.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"xxxx\" = @p0 or (\"foo\" = \"_foo\" or \"bar\" = \"_bar\")", bound.CommandText);
+        Assert.Single(bound.Parameters);
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
