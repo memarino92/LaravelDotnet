@@ -6,6 +6,28 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Theory]
+    [InlineData(3, 4, new[] { 1, 2, 3, 0 })]
+    [InlineData(5, 4, new[] { 1, 2, 3, 4, 5 })]
+    [InlineData(3, -4, new[] { 0, 1, 2, 3 })]
+    [InlineData(5, -4, new[] { 1, 2, 3, 4, 5 })]
+    public void PadExtendsEitherEndWithoutTruncating(int count, int size, int[] expected)
+    {
+        Assert.Equal(expected.Cast<object?>(), LazyCollection.Times(count).Pad(size, 0).All().Values);
+    }
+
+    [Fact]
+    public void RightPaddingStreamsOriginalKeysAndCountsDuplicateEntries()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 3).KeyBy(value => (int)value! == 2 ? "name" : "8")
+            .TapEach(visits.Add).Pad(5, null);
+        Assert.Equal(1, rows.First());
+        Assert.Equal(new object?[] { 1 }, visits);
+        Assert.Equal(new[] { "8", "name", "8", "9", "10" }, rows.Select(pair => pair.Key));
+        Assert.Equal(new object?[] { 1, 2, 3, null, null }, rows.Values().All().Values);
+    }
+
     [Fact]
     public void SelectFieldsProjectsMapsCollectionsAndObjectsAndReindexesTheRows()
     {
