@@ -1,5 +1,7 @@
 # JSON validation
 
+`digits:4` requires exactly four ASCII digits. `min_digits:4`, `max_digits:8`, and `digits_between:4,8` set inclusive bounds. Leading zeros count in strings, so `"0012"` passes `digits:4`.
+
 `starts_with:pre,alt` and `ends_with:.jpg,.png` accept any listed prefix or suffix. `doesnt_start_with` and `doesnt_end_with` reject a match. Comparisons are case-sensitive and apply to strings and numbers. Double-quote an alternative containing a comma.
 
 `alpha_num` accepts Unicode letters, combining marks, and numbers. `alpha_dash` also allows the ASCII hyphen and underscore. Append `:ascii` to restrict either rule to ASCII. JSON numbers are checked using their PHP string representation.

@@ -45,7 +45,7 @@ public sealed partial class JsonValidator
         public static SizeLimit Parse(string name, string argument)
         {
             var parts = argument.Split(',', StringSplitOptions.TrimEntries);
-            if (parts.Length != (name == "between" ? 2 : 1) ||
+            if (parts.Length != (name is "between" or "digits_between" ? 2 : 1) ||
                 DecimalSize.Parse(parts[0]) is not { } lower || DecimalSize.Parse(parts[^1]) is not { } upper)
                 throw new ArgumentException($"Invalid bounds for validation rule [{name}:{argument}].");
             return new(name, parts[0], parts[^1], lower, upper);
@@ -53,14 +53,19 @@ public sealed partial class JsonValidator
 
         public string? ErrorFor(Field field, JsonElement value)
         {
-            var size = Measure(field.Numeric, value);
-            if (size is not null && (Name == "max" || size.CompareTo(Lower) >= 0)
-                && (Name == "min" || size.CompareTo(Upper) <= 0))
+            var size = Name is "digits" or "min_digits" or "max_digits" or "digits_between"
+                ? CountDigits(value) : Measure(field.Numeric, value);
+            if (size is not null && (Name is "max" or "max_digits" || size.CompareTo(Lower) >= 0)
+                && (Name is "min" or "min_digits" || size.CompareTo(Upper) <= 0))
                 return null;
 
             var unit = field.Numeric ? "" : field.Array ? " items" : " characters";
             return Name switch
             {
+                "digits" => $"must be {LowerText} digits.",
+                "min_digits" => $"must have at least {LowerText} digits.",
+                "max_digits" => $"must not have more than {UpperText} digits.",
+                "digits_between" => $"must be between {LowerText} and {UpperText} digits.",
                 "min" when field.Array && !field.Numeric => $"must have at least {LowerText} items.",
                 "max" when field.Array && !field.Numeric => $"must not have more than {UpperText} items.",
                 "size" when field.Array && !field.Numeric => $"must contain {LowerText} items.",
@@ -91,6 +96,13 @@ public sealed partial class JsonValidator
                 _ => text.EnumerateRunes().Count()
             };
             return DecimalSize.Parse(length.ToString(CultureInfo.InvariantCulture));
+        }
+
+        private static DecimalSize? CountDigits(JsonElement value)
+        {
+            var text = TextOrNumber(value);
+            return text is not null && text.All(char.IsAsciiDigit)
+                ? DecimalSize.Parse(text.Length.ToString(CultureInfo.InvariantCulture)) : null;
         }
 
         public static string FloatText(double value)
