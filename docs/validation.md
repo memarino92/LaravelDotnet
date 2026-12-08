@@ -1,5 +1,7 @@
 # JSON validation
 
+`list` accepts JSON arrays. It also accepts objects whose keys, in insertion order, are consecutive decimal integers starting at zero, matching Laravel's associative JSON decoding. An empty array or object passes `list` on its own.
+
 Use `mac_address` for six hexadecimal octets separated consistently by colons or hyphens, or three groups of four hexadecimal digits separated by dots. `01:23:45:67:89:ab` and `0123.4567.89ab` both pass.
 
 The `hex_color` rule accepts CSS hexadecimal color strings with a leading `#` and three, four, six, or eight hexadecimal digits. For example, `#abc` and `#FF000080` both pass. Combine it with `required` to require a value.

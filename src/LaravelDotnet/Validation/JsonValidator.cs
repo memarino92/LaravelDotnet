@@ -11,7 +11,7 @@ public sealed partial class JsonValidator
     private enum Rule
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
-        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress
+        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null);
@@ -63,6 +63,7 @@ public sealed partial class JsonValidator
         "numeric" => Rule.Numeric, "numeric:strict" => Rule.NumericStrict,
         "hex_color" => Rule.HexColor,
         "mac_address" => Rule.MacAddress,
+        "list" => Rule.List,
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
@@ -128,6 +129,7 @@ public sealed partial class JsonValidator
                 Rule.MacAddress when kind != JsonValueKind.String || !MacAddressPattern().IsMatch(value.GetString()!) =>
                     "must be a valid MAC address.",
                 Rule.Array when kind is not (JsonValueKind.Array or JsonValueKind.Object) => "must be an array.",
+                Rule.List when !IsList(value) => "must be a list.",
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
                 Rule.Numeric or Rule.NumericStrict when !IsNumeric(value, rule == Rule.NumericStrict) => "must be a number.",
@@ -147,6 +149,23 @@ public sealed partial class JsonValidator
 
     [GeneratedRegex(@"\A(?:[0-9a-fA-F]{2}(?<sep>[:-])(?:[0-9a-fA-F]{2}\k<sep>){4}[0-9a-fA-F]{2}|(?:[0-9a-fA-F]{4}\.){2}[0-9a-fA-F]{4})\z")]
     private static partial Regex MacAddressPattern();
+
+    private static bool IsList(JsonElement value)
+    {
+        if (value.ValueKind == JsonValueKind.Array) return true;
+        if (value.ValueKind != JsonValueKind.Object) return false;
+
+        // PHP decodes JSON object names into array keys. Repeated keys retain their position.
+        var next = 0;
+        foreach (var property in value.EnumerateObject())
+        {
+            var key = property.Name;
+            if (!int.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out var index)
+                || index > next || key != index.ToString(CultureInfo.InvariantCulture)) return false;
+            if (index == next) next++;
+        }
+        return true;
+    }
 
     private static bool IsEmpty(JsonElement value, bool blank) => value.ValueKind switch
     {
