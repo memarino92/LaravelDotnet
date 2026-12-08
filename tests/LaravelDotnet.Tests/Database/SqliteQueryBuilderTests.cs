@@ -18,6 +18,23 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void AddsColumnsInOrderAndSkipsPreviouslySelectedNames()
+    {
+        var query = new SqliteQueryBuilder("users")
+            .Select("foo").AddSelect("bar").AddSelect("baz", "boom").AddSelect("bar");
+        Assert.Equal("select \"foo\", \"bar\", \"baz\", \"boom\" from \"users\"", query.ToSql());
+    }
+
+    [Fact]
+    public void DistinguishesImplicitAndExplicitWildcardProjections()
+    {
+        var query = new SqliteQueryBuilder("users");
+        Assert.Equal("select * from \"users\"", query.ToSql());
+        Assert.Equal("select \"name\" from \"users\"", query.AddSelect("name").ToSql());
+        Assert.Equal("select *, \"name\" from \"users\"", query.Select("*").AddSelect("name").ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
