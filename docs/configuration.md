@@ -18,4 +18,6 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## English word forms
 
+`Str.ChopStart("https://example.com", "http://", "https://")` returns `example.com`. Use `Str.ChopEnd` for suffixes. Both remove the first matching nonempty candidate once, using case-sensitive comparison.
+
 Use `Str.Singular("children")` and `Str.Plural("child")` for English word forms. `Str.Plural("post", 1000, prependCount: true)` returns `1,000 posts`. A collection supplies its count directly. `Str.PluralPascal("ProductCategory")` returns `ProductCategories` by inflecting the final word. CI regenerates the English rule tables and all word pairs from the pinned Doctrine Inflector release.

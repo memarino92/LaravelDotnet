@@ -23,6 +23,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 
 | Suite | Reference behavior |
 | --- | --- |
+| `string-chop` | Imports Laravel's prefix and suffix removal providers |
 | `route-uri` | Runs the Laravel URI provider against the upstream parser |
 | `redirect-routes` | Imports the upstream redirect provider for HTTP tests |
 | `numeric-validation` | Runs integer and numeric validation on the same JSON inputs exercised by .NET |
