@@ -6,6 +6,22 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void ConditionalCallbacksReceiveTheNestedValueAndReturnTheSelectedResult()
+    {
+        var data = new Fluent(new Dictionary<string, object?> { ["user"] = new Dictionary<string, object?>
+            { ["name"] = "Taylor", ["blank"] = "", ["nil"] = null } });
+        Assert.Equal("Taylor", data.WhenHas("user.name", value => value));
+        Assert.Equal("Taylor", data.WhenFilled("user.name", value => value));
+        Assert.Equal("absent", data.WhenMissing("user.email", value => value ?? "absent"));
+        Assert.Same(data, data.WhenHas("user.nil", value => { Assert.Null(value); return "0"; }));
+        Assert.Same(data, data.WhenFilled("user.blank", _ => throw new InvalidOperationException()));
+        Assert.Same(data, data.WhenMissing("user.nil", _ => throw new InvalidOperationException()));
+        Assert.Equal("fallback", data.WhenHas("user.email", _ => "wrong", () => "fallback"));
+        Assert.Null(data.WhenFilled("user.blank", _ => "wrong", () => null));
+        Assert.Equal(false, data.WhenMissing("user.name", _ => "wrong", () => false));
+    }
+
+    [Fact]
     public void PresenceChecksCountNullAndBlankValuesAndTraverseNestedAttributes()
     {
         var data = new Fluent(new Dictionary<string, object?> { ["name"] = "Taylor", ["city"] = null,

@@ -2,6 +2,8 @@
 
 ## Fluent attributes
 
+`WhenHas`, `WhenFilled`, and `WhenMissing` run a callback with the selected value when the condition holds. A truthy callback result is returned directly. A falsy result returns the Fluent instance for chaining. An optional fallback callback supplies the result when the condition fails.
+
 `Has` and `Exists` check that every supplied key exists, including null or blank attributes. `Missing` detects an absent key and `HasAny` checks for at least one present key. Use `Filled`, `IsNotFilled`, or `AnyFilled` to check values by dotted path. False, zero, and arrays count as filled.
 
 `new Fluent(new { name = "Taylor", age = 25 })` reads public instance fields and readable properties. Dictionaries keep their keys, and ordinary sequences receive numeric string keys in enumeration order.
