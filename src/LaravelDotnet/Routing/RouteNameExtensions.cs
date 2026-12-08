@@ -16,8 +16,7 @@ public static class RouteNameExtensions
             // Group final conventions run from the innermost group outward.
             var name = endpoint.Metadata.OfType<IEndpointNameMetadata>().LastOrDefault()?.EndpointName;
             if (name is null) return;
-            endpoint.Metadata.Add(new EndpointNameMetadata(prefix + name));
-            endpoint.Metadata.Add(new RouteNameMetadata(prefix + name));
+            SetName(endpoint, prefix + name);
         });
         return group;
     }
@@ -29,8 +28,7 @@ public static class RouteNameExtensions
         route.Add(endpoint =>
         {
             var name = endpoint.Metadata.OfType<IEndpointNameMetadata>().LastOrDefault()?.EndpointName + suffix;
-            endpoint.Metadata.Add(new EndpointNameMetadata(name));
-            endpoint.Metadata.Add(new RouteNameMetadata(name));
+            SetName(endpoint, name);
         });
         return route;
     }
@@ -40,4 +38,10 @@ public static class RouteNameExtensions
 
     public static bool RouteIs(this HttpContext context, params string[] patterns) =>
         context.CurrentRouteName() is { } name && Str.IsAny(patterns, name);
+
+    internal static void SetName(EndpointBuilder endpoint, string name)
+    {
+        endpoint.Metadata.Add(new EndpointNameMetadata(name));
+        endpoint.Metadata.Add(new RouteNameMetadata(name));
+    }
 }
