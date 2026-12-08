@@ -690,6 +690,16 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Reverse() => new(items.Reverse());
 
+    public object? Random() => Arr.Random(items);
+
+    public Collection Random(int count, bool preserveKeys = false) => new(Arr.Random(items, count, preserveKeys));
+
+    public Collection Random(string count, bool preserveKeys = false) => new(Arr.Random(items, count, preserveKeys));
+
+    public Collection Random(Func<Collection, int> count, bool preserveKeys = false) => Random(count(this), preserveKeys);
+
+    public Collection Shuffle() => new(Arr.Shuffle(items));
+
     public Collection SortKeys() => SortKeysUsing(Arr.CompareKeys);
 
     public Collection SortKeysDesc() => SortKeysUsing((left, right) => Arr.CompareKeys(right, left));
