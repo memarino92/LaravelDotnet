@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.Take("A🚀B", 2)` returns `A🚀`. A negative limit takes Unicode code points from the end, so `Str.Take("A🚀B", -2)` returns `🚀B`.
+
 `Str.StartsWith(value, prefixes)` and `Str.EndsWith(value, suffixes)` accept a single candidate or a sequence. Matching is case-sensitive and skips empty candidates. `Str.DoesntStartWith` and `Str.DoesntEndWith` return the inverse.
 
 `Str.SubstrCount("ab🙂cd🙂ef", "🙂", 0, 6)` returns 2. It counts non-overlapping, case-sensitive matches within the optional range. Offset and length use the same Unicode code-point units as `Str.Substr`.

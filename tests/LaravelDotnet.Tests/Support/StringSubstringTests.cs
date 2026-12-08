@@ -6,6 +6,19 @@ namespace LaravelDotnet.Tests.Support;
 public class StringSubstringTests
 {
     [Theory]
+    [InlineData("abcdef", 2, "ab")]
+    [InlineData("abcdef", -2, "ef")]
+    [InlineData("abcdef", 0, "")]
+    [InlineData("", 2, "")]
+    [InlineData("abcdef", 10, "abcdef")]
+    [InlineData("abcdef", 6, "abcdef")]
+    [InlineData("üöä", 1, "ü")]
+    [InlineData("A🚀", -1, "🚀")]
+    [InlineData("abc", int.MinValue, "abc")]
+    public void TakesCodePointsFromEitherEnd(string text, int limit, string expected) =>
+        Assert.Equal(expected, Str.Take(text, limit));
+
+    [Theory]
     [InlineData("БГДЖИЛЁ", -1, null, "Ё")]
     [InlineData("БГДЖИЛЁ", -2, null, "ЛЁ")]
     [InlineData("БГДЖИЛЁ", -3, 1, "И")]
