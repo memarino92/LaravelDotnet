@@ -280,6 +280,50 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection WhereIn(string? path, object? values, bool strict = false) =>
         FilterByMembership(path, values, strict, include: true);
 
+    public Collection WhereField(string? path) => WhereField(path, "=", true);
+
+    public Collection WhereField(string? path, object? expected) => WhereField(path, "=", expected);
+
+    public Collection WhereField(string? path, string comparison, object? expected) =>
+        Filter(FieldPredicate(path, comparison, expected));
+
+    private static Func<object?, string, bool> FieldPredicate(string? path, string comparison, object? expected)
+    {
+        var select = FieldSelector(path);
+        if (expected is Enum member) expected = EnumNames.BackingValue(member);
+        return (row, key) =>
+        {
+            var value = select(row, key);
+            return MatchesComparison(value is Enum field ? EnumNames.BackingValue(field) : value, comparison, expected);
+        };
+    }
+
+    private static bool MatchesComparison(object? left, string comparison, object? right)
+    {
+        static bool IsObject(object? value) => value is not null and not string && !value.GetType().IsValueType && !Arr.Accessible(value);
+        var leftObject = IsObject(left);
+        var rightObject = IsObject(right);
+        var strict = comparison is "===" or "!==";
+        if (leftObject != rightObject)
+        {
+            if (!strict && leftObject && right is string && DataString.Read(left, strict: true) is { } leftText) left = leftText;
+            else if (!strict && rightObject && left is string && DataString.Read(right, strict: true) is { } rightText) right = rightText;
+            else return comparison is "!=" or "<>" or "!==";
+        }
+        return comparison switch
+        {
+            "<" => Arr.CompareValues(left, right) < 0,
+            ">" => Arr.CompareValues(left, right) > 0,
+            "<=" => Arr.CompareValues(left, right) <= 0,
+            ">=" => Arr.CompareValues(left, right) >= 0,
+            "<=>" => Arr.CompareValues(left, right) != 0,
+            "===" => leftObject ? ReferenceEquals(left, right) : Arr.ValuesEqual(left, right, strict: true),
+            "!==" => leftObject ? !ReferenceEquals(left, right) : !Arr.ValuesEqual(left, right, strict: true),
+            "!=" or "<>" => !Arr.ValuesEqual(left, right, strict: false),
+            _ => Arr.ValuesEqual(left, right, strict: false)
+        };
+    }
+
     public Collection WhereBetween(string? path, object? bounds) => FilterByRange(path, bounds, include: true);
 
     public Collection WhereNotBetween(string? path, object? bounds) => FilterByRange(path, bounds, include: false);

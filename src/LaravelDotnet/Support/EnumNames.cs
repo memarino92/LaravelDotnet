@@ -7,7 +7,9 @@ internal static class EnumNames
 {
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<Type, Dictionary<Enum, string>> Keys = new();
 
-    internal static string Key(Enum value)
+    internal static string Key(Enum value) => Convert.ToString(BackingValue(value), System.Globalization.CultureInfo.InvariantCulture)!;
+
+    internal static object BackingValue(Enum value)
     {
         var keys = Keys.GetOrAdd(value.GetType(), type =>
         {
@@ -18,7 +20,7 @@ internal static class EnumNames
                 result.TryAdd((Enum)field.GetValue(null)!, field.GetCustomAttribute<JsonStringEnumMemberNameAttribute>()?.Name ?? field.Name);
             return result;
         });
-        return keys.Count == 0 ? value.ToString("D") : keys[value];
+        return keys.Count == 0 ? Convert.ChangeType(value, Enum.GetUnderlyingType(value.GetType())) : keys[value];
     }
 }
 

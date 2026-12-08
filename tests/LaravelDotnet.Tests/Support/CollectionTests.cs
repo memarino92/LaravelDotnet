@@ -6,6 +6,36 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Theory]
+    [InlineData("=", "23")]
+    [InlineData("==", "23")]
+    [InlineData("unknown", "23")]
+    [InlineData("===", "2")]
+    [InlineData("!==", "0134")]
+    [InlineData("!=", "014")]
+    [InlineData("<>", "014")]
+    [InlineData("<", "01")]
+    [InlineData(">", "4")]
+    [InlineData("<=", "0123")]
+    [InlineData(">=", "234")]
+    [InlineData("<=>", "014")]
+    public void FieldComparisonsFollowLaravelOperators(string comparison, string keys)
+    {
+        var rows = new Collection(new object[] { new { v = 1 }, new { v = 2 }, new { v = 3 }, new { v = "3" }, new { v = 4 } });
+        Assert.Equal(keys, string.Concat(rows.WhereField("v", comparison, 3).All().Keys));
+    }
+
+    [Fact]
+    public void FieldFiltersHandleTruthyFieldsObjectsAndChainedComparisons()
+    {
+        var marker = new object();
+        var rows = new Collection(new object[] { new { v = 1 }, new { v = marker }, new { v = (int?)null } });
+        Assert.Equal("0", Assert.Single(rows.WhereField("v")).Key);
+        Assert.Equal("1", Assert.Single(rows.WhereField("v", marker)).Key);
+        Assert.Empty(rows.WhereField("v", ">", marker).WhereField("v", 1));
+        Assert.Equal("0", Assert.Single(rows.WhereField("v", "!=", marker).WhereField("v", ">", 0)).Key);
+    }
+
+    [Theory]
     [InlineData(2, 4, "1234", "0")]
     [InlineData(-1, 1, "0", "1234")]
     [InlineData(3, 3, "23", "014")]
