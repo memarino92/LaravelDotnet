@@ -74,6 +74,10 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 [Laravel configuration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Config/RepositoryTest.php)
 
+## Validation messages
+
+`LaravelDotnet.Support.MessageBag` groups messages by field. `errors.Add("users.0.email", "Enter an email address.")` records a message. `errors.First("users.*.email")` returns the first match and `errors.Match("users.*.email")` retains the matching field names. Pass a format such as `":key: :message"` for display. `ToDictionary()` and `ToJson()` return the raw grouped messages.
+
 ## Verify the port
 
 From the repository root, use the SDK version in [global.json](global.json).
