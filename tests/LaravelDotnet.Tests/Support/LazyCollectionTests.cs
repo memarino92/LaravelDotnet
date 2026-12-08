@@ -6,6 +6,37 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Fact]
+    public void SkipWhileAndUntilKeepTheFirstEntryAtTheBoundary()
+    {
+        var rows = LazyCollection.Make(new[] { 1, 1, 2, 2, 3, 3, 4, 4 });
+        Assert.Equal(rows.All(), rows.SkipUntilValue(1).All());
+        Assert.Equal(rows.Skip(4).All(), rows.SkipUntilValue(3).All());
+        Assert.Empty(rows.SkipUntilValue(5));
+        Assert.Equal(rows.Skip(2).All(), rows.SkipWhileValue(1).All());
+        Assert.Equal(rows.All(), rows.SkipWhileValue(2).All());
+        Assert.Equal(rows.All(), rows.SkipWhileValue(5).All());
+        Assert.Equal(rows.Skip(4).All(), rows.SkipWhile(value => (int)value! < 3).All());
+        Assert.Equal(rows.Skip(4).All(), rows.SkipUntil((_, key) => key == "4").All());
+    }
+
+    [Fact]
+    public void TakeUntilAndWhileExcludeTheBoundaryAndStopReading()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 4);
+        var prefix = rows.TapEach(visits.Add).TakeUntilValue(3);
+        Assert.Equal(rows.Take(2).All(), prefix.All());
+        Assert.Equal(new object?[] { 1, 2, 3 }, visits);
+        Assert.Equal(rows.Take(2).All(), rows.TakeUntil(item => (int)item! >= 3).All());
+        Assert.Equal(rows.Take(2).All(), rows.TakeWhile((_, key) => key != "2").All());
+        Assert.Equal(rows.All(), rows.TakeUntilValue(99).All());
+        Assert.Equal(rows.All(), rows.TakeUntilValue("3").All());
+        Assert.Empty(rows.TakeWhileValue(2));
+        Assert.Empty(rows.TakeWhile(item => Equals(item, 99)));
+        Assert.Equal(new object?[] { 1, 1 }, LazyCollection.Make(new[] { 1, 1, 2, 2, 3, 3 }).TakeWhileValue(1).All().Values);
+    }
+
     [Theory]
     [InlineData(3, null, new[] { 4, 5, 6, 7, 8 })]
     [InlineData(-3, null, new[] { 6, 7, 8 })]
