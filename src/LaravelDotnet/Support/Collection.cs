@@ -69,6 +69,23 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Filter() => Filter(Arr.Truthy);
 
+    public Collection WhereIn(string? path, object? values, bool strict = false) =>
+        FilterByMembership(path, values, strict, include: true);
+
+    public Collection WhereNotIn(string? path, object? values, bool strict = false) =>
+        FilterByMembership(path, values, strict, include: false);
+
+    private Collection FilterByMembership(string? path, object? values, bool strict, bool include)
+    {
+        var candidates = (values as Collection ?? new Collection(values)).items.Values;
+        var select = FieldSelector(path);
+        return Filter((row, key) =>
+        {
+            var selected = select(row, key);
+            return candidates.Any(candidate => Arr.ValuesEqual(selected, candidate, strict)) == include;
+        });
+    }
+
     public Collection WhereNull(string? path = null)
     {
         var select = FieldSelector(path);

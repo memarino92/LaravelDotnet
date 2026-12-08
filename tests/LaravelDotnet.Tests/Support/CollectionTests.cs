@@ -6,6 +6,29 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void InclusionFiltersCompareFieldValuesAndKeepTheOriginalRows()
+    {
+        var rows = new Collection(new object[] { new { v = 1 }, new { v = 2 }, new { v = 3 }, new { v = "3" }, new { v = 4 } });
+        var candidates = new[] { 1, 3 };
+        Assert.Equal(new[] { "0", "2", "3" }, rows.WhereIn("v", candidates).All().Keys);
+        Assert.Equal(new[] { "0", "2" }, rows.WhereIn("v", candidates, strict: true).All().Keys);
+        Assert.Equal(new[] { "1", "4" }, rows.WhereNotIn("v", candidates).All().Keys);
+        Assert.Equal(new[] { "1", "3", "4" }, rows.WhereNotIn("v", candidates, strict: true).All().Keys);
+        Assert.Empty(rows.WhereIn("v", 2).WhereIn("v", candidates));
+        Assert.Equal("0", Assert.Single(rows.WhereIn("v", 1).WhereIn("v", candidates)).Key);
+        Assert.Equal("4", Assert.Single(rows.WhereNotIn("v", 2).WhereNotIn("v", candidates)).Key);
+    }
+
+    [Fact]
+    public void InclusionFiltersAcceptCollectionValuesAndNestedFields()
+    {
+        var rows = new Collection(new[] { new { user = new { id = 3 } }, new { user = new { id = 4 } } });
+        var candidates = new Collection(new { allowed = "3" });
+        Assert.Same(rows.First(), Assert.Single(rows.WhereIn("user.id", candidates)).Value);
+        Assert.Equal(rows.All(), rows.WhereNotIn("user.id", Array.Empty<int>()).All());
+    }
+
+    [Fact]
     public void NullFiltersDistinguishNullFromOtherFalsyValues()
     {
         var rows = new Collection(new object?[] { 1, null, 3, "null", false, true });
