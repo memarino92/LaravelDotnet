@@ -7,6 +7,41 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void RequiredLookupsAcceptFieldComparisonsAndCallbacks()
+    {
+        var foo = new { name = "foo" };
+        var users = LazyCollection.Make(new[] { foo, new { name = "bar" } });
+        Assert.Equal(foo, users.Sole("name", "foo"));
+        Assert.Equal(foo, users.Sole("name", "=", "foo"));
+        Assert.Equal(foo, users.FirstOrFail("name", "foo"));
+        Assert.Equal(foo, users.FirstOrFail("name", "=", "foo"));
+        var rows = LazyCollection.Make(new[] { "foo", "bar", "baz" });
+        Assert.Equal("bar", rows.Sole(value => Equals(value, "bar")));
+        Assert.Equal("bar", rows.FirstOrFail(value => Equals(value, "bar")));
+        Assert.Throws<KeyNotFoundException>(() => rows.Sole(_ => false));
+        Assert.Throws<KeyNotFoundException>(() => rows.FirstOrFail(_ => false));
+        Assert.Throws<KeyNotFoundException>(() => LazyCollection.Make().Sole());
+        Assert.Throws<KeyNotFoundException>(() => LazyCollection.Make().FirstOrFail());
+        Assert.Null(LazyCollection.Make(new object?[] { null }).FirstOrFail());
+    }
+
+    [Fact]
+    public void RequiredLookupsReadOnlyEnoughEntriesToDecide()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.Make(new[] { "foo", "bar", "bar", "baz" }).TapEach(visited.Add);
+        Assert.Equal("bar", rows.FirstOrFail(value => Equals(value, "bar")));
+        Assert.Equal(new object?[] { "foo", "bar" }, visited);
+        visited.Clear();
+        Assert.Throws<MultipleItemsFoundException>(() => rows.Sole(value => Equals(value, "bar")));
+        Assert.Equal(new object?[] { "foo", "bar", "bar" }, visited);
+        var sameKey = LazyCollection.FromFactory(() => new[] {
+            KeyValuePair.Create<string, object?>("a", 1), KeyValuePair.Create<string, object?>("a", 2)
+        });
+        Assert.Equal(2, sameKey.Sole());
+    }
+
+    [Fact]
     public void FirstStopsAtTheMatchAndDefaultsOnlyWhenMissing()
     {
         var visited = new List<object?>();
