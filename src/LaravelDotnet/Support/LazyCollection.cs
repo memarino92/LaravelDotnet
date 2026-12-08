@@ -33,6 +33,38 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection Eager() => Make(All());
 
+    public bool Has(params string[] keys)
+    {
+        var remaining = keys.ToHashSet(StringComparer.Ordinal);
+        foreach (var pair in this)
+        {
+            remaining.Remove(pair.Key);
+            if (remaining.Count == 0) return true;
+        }
+        return false;
+    }
+
+    public bool HasAny(params string[] keys)
+    {
+        var wanted = keys.ToHashSet(StringComparer.Ordinal);
+        return this.Any(pair => wanted.Contains(pair.Key));
+    }
+
+    public bool Contains(object? value, bool strict = false) =>
+        ContainsBy((candidate, _) => Arr.ValuesEqual(candidate, value, strict));
+
+    public bool DoesntContain(object? value, bool strict = false) => !Contains(value, strict);
+
+    public bool ContainsBy(Func<object?, string, bool> predicate) => this.Any(pair => predicate(pair.Value, pair.Key));
+
+    public bool ContainsBy(Func<object?, bool> predicate) => ContainsBy((value, _) => predicate(value));
+
+    public bool ContainsWhere(string path, string comparison, object? expected) =>
+        ContainsBy(Collection.FieldPredicate(path, comparison, expected));
+
+    public bool ContainsField(string path, object? expected, bool strict = false) =>
+        ContainsWhere(path, strict ? "===" : "=", expected);
+
     public LazyCollection Map(Func<object?, string, object?> selector) =>
         new(() => this.Select(pair => KeyValuePair.Create(pair.Key, selector(pair.Value, pair.Key))));
 

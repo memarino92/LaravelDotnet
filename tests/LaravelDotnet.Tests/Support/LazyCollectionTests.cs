@@ -6,6 +6,34 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void LazyKeyMembershipRequiresEveryDistinctRequestedKey()
+    {
+        var rows = LazyCollection.FromFactory(() => new[] { KeyValuePair.Create<string, object?>("a", 1),
+            KeyValuePair.Create<string, object?>("a", 2), KeyValuePair.Create<string, object?>("c", null) });
+        Assert.False(rows.Has("a", "b"));
+        Assert.True(rows.Has("a"));
+        Assert.True(rows.Has("c", "a", "c"));
+        Assert.True(rows.HasAny("missing", "c"));
+        Assert.False(rows.HasAny("missing"));
+    }
+
+    [Fact]
+    public void LazyValueMembershipStopsAtTheFirstMatch()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.Make(new[] { 1, 2, 3, 4, 5 }).TapEach(visited.Add);
+        Assert.False(rows.DoesntContain("3"));
+        Assert.Equal(new object?[] { 1, 2, 3 }, visited);
+        Assert.True(rows.DoesntContain(10));
+        Assert.False(rows.Contains("3", strict: true));
+        Assert.False(rows.ContainsBy(value => (int)value! > 10));
+        Assert.False(rows.ContainsWhere("value", ">", 10));
+        var users = LazyCollection.Make(new[] { new { name = "Taylor" }, new { name = "Jeffrey" } });
+        Assert.False(users.ContainsField("name", "Adam"));
+        Assert.True(users.ContainsField("name", "Taylor"));
+    }
+
+    [Fact]
     public void UniqueKeepsTheFirstKeyAndStartsFreshOnEachEnumeration()
     {
         var visited = new List<string>();
