@@ -6,6 +6,33 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void EveryAndContainsUseFieldComparisonOperators()
+    {
+        var ages = new Collection(new[] { new { age = 18 }, new { age = 20 }, new { age = 20 } });
+        Assert.True(ages.Every("age", ">=", 18));
+        Assert.False(ages.Every("age", ">=", 20));
+        Assert.True(new Collection().Every("age", ">=", 18));
+        var rows = new Collection(new object[] { new { v = 1 }, new { v = 3 }, new { v = "4" }, new { v = 5 } });
+        Assert.True(rows.ContainsWhere("v", "=", 4));
+        Assert.True(rows.ContainsWhere("v", "==", 4));
+        Assert.False(rows.ContainsWhere("v", "===", 4));
+        Assert.True(rows.ContainsWhere("v", ">", 4));
+    }
+
+    [Fact]
+    public void PartitionComparesFieldsAndKeepsOriginalKeysInBothGroups()
+    {
+        var rows = new Collection(new[] { new { name = "Tim", age = 17 }, new { name = "Agatha", age = 62 },
+            new { name = "Kristina", age = 33 }, new { name = "Tim", age = 41 } });
+        var (adults, minors) = rows.Partition("age", ">=", 18);
+        Assert.Equal(new[] { "1", "2", "3" }, adults.All().Keys);
+        Assert.Equal("0", Assert.Single(minors).Key);
+        var (tims, others) = rows.Partition("name", "Tim");
+        Assert.Equal(new[] { "0", "3" }, tims.All().Keys);
+        Assert.Equal(new[] { "1", "2" }, others.All().Keys);
+    }
+
+    [Fact]
     public void HasSoleAndHasManyCountEntriesIncludingNullValues()
     {
         var rows = new Collection(new object?[] { null, false });

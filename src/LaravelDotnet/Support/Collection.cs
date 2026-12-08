@@ -397,11 +397,11 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
         return Partition(row => Arr.Truthy(Arr.ReadRowPath(row, segments, 0)));
     }
 
-    public (Collection Matching, Collection Remaining) Partition(string path, object? expected)
-    {
-        var segments = path.Split('.');
-        return Partition(row => Arr.ValuesEqual(Arr.ReadRowPath(row, segments, 0), expected, strict: false));
-    }
+    public (Collection Matching, Collection Remaining) Partition(string path, object? expected) =>
+        Partition(path, "=", expected);
+
+    public (Collection Matching, Collection Remaining) Partition(string path, string comparison, object? expected) =>
+        Partition(FieldPredicate(path, comparison, expected));
 
     public Collection Values() => new(items.Values);
 
@@ -435,21 +435,19 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
         return Every((row, key) => Arr.Truthy(select(row, key)));
     }
 
-    public bool Every(string path, object? expected)
-    {
-        var select = FieldSelector(path);
-        return Every((row, key) => Arr.ValuesEqual(select(row, key), expected, strict: false));
-    }
+    public bool Every(string path, object? expected) => Every(path, "=", expected);
+
+    public bool Every(string path, string comparison, object? expected) => Every(FieldPredicate(path, comparison, expected));
 
     public bool Contains(object? value, bool strict = false) => Search(value, strict) is not null;
 
     public bool DoesntContain(object? value, bool strict = false) => !Contains(value, strict);
 
-    public bool ContainsField(string path, object? expected, bool strict = false)
-    {
-        var select = FieldSelector(path);
-        return SearchBy((row, key) => Arr.ValuesEqual(select(row, key), expected, strict)) is not null;
-    }
+    public bool ContainsField(string path, object? expected, bool strict = false) =>
+        ContainsWhere(path, strict ? "===" : "=", expected);
+
+    public bool ContainsWhere(string path, string comparison, object? expected) =>
+        ContainsBy(FieldPredicate(path, comparison, expected));
 
     public bool ContainsBy(Func<object?, string, bool> predicate) => SearchBy(predicate) is not null;
 
