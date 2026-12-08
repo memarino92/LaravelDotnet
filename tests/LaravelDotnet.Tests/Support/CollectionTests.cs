@@ -6,6 +6,39 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Theory]
+    [InlineData(3, null, "4,5,6,7,8")]
+    [InlineData(-3, null, "6,7,8")]
+    [InlineData(3, 3, "4,5,6")]
+    [InlineData(3, -1, "4,5,6,7")]
+    [InlineData(-5, 3, "4,5,6")]
+    [InlineData(-6, -2, "3,4,5,6")]
+    [InlineData(int.MinValue, 1, "1")]
+    [InlineData(1, int.MinValue, "")]
+    public void SliceSupportsSignedOffsetsAndLengths(int offset, int? length, string expected)
+    {
+        var rows = new Collection(Enumerable.Range(1, 8));
+        Assert.Equal(expected, string.Join(",", rows.Slice(offset, length).All().Values));
+    }
+
+    [Fact]
+    public void TakeSkipAndForPageRetainTheOriginalKeys()
+    {
+        var names = new Collection(new[] { "taylor", "dayle", "shawn" });
+        Assert.Equal(new[] { "taylor", "dayle" }, names.Take(2).All().Values);
+        Assert.Equal(new[] { "1", "2" }, names.Take(-2).All().Keys);
+        Assert.Equal(names.All(), names.Take(-5).All());
+        var numbers = new Collection(Enumerable.Range(1, 6));
+        Assert.Equal(new object?[] { 5, 6 }, numbers.Skip(4).All().Values);
+        Assert.Empty(numbers.Skip(10));
+        var pages = new Collection(new[] { "one", "two", "three", "four" });
+        Assert.Equal(new[] { "one", "two" }, pages.ForPage(0, 2).All().Values);
+        Assert.Equal(pages.ForPage(0, 2).All(), pages.ForPage(1, 2).All());
+        Assert.Equal(new[] { "2", "3" }, pages.ForPage(2, 2).All().Keys);
+        Assert.Empty(pages.ForPage(3, 2));
+        Assert.Empty(pages.ForPage(int.MaxValue, int.MaxValue));
+    }
+
+    [Theory]
     [InlineData(0, 2, 1, "")]
     [InlineData(1, 2, 1, "")]
     [InlineData(2, 2, 1, "1,2")]
