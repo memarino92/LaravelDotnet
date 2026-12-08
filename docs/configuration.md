@@ -14,6 +14,8 @@
 
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
 
+`ToJson()` and `ToString()` encode collections with consecutive numeric keys as JSON arrays and keyed collections as JSON objects. `ToPrettyJson()` uses four-space indentation. Both JSON methods accept serializer options. Derived collections can override `JsonSerialize()` to supply the value to encode.
+
 `Random()` returns one value. `Random(count, preserveKeys: true)` samples distinct entries and keeps their original keys. The count can also be a numeric string or a function of the collection. Requesting more entries than the collection contains throws. `Shuffle()` returns all values in random order with new numeric keys.
 
 `MergeRecursive(other)` combines entries at matching named keys, collecting scalar values into a list and merging nested dictionaries recursively. Numeric entries append in order.

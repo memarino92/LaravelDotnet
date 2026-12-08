@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text.Json;
 
 namespace LaravelDotnet.Support;
 
@@ -32,6 +33,14 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public static object? Unwrap(object? value) => value is Collection rows ? rows.All() : value;
 
     public Collection Collect() => new(items);
+
+    public virtual object? JsonSerialize() => All();
+
+    public string ToJson(JsonSerializerOptions? options = null) => Fluent.SerializeValue(JsonSerialize(), options);
+
+    public string ToPrettyJson(JsonSerializerOptions? options = null) => ToJson(Fluent.PrettyOptions(options));
+
+    public override string ToString() => ToJson();
 
     public static Collection Range(int from, int to, int step = 1)
     {
@@ -896,7 +905,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
         new(Arr.KeyBy(items, (row, key) => selector(Arr.Copy(row), key) switch
         {
             Enum value => EnumNames.Key(value),
-            Collection collection => new Fluent(collection).ToJson(),
+            Collection collection => collection.ToJson(),
             var value => value
         }));
 
