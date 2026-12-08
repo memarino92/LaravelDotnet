@@ -5,6 +5,28 @@ namespace LaravelDotnet.Tests.Cache;
 
 public class MemoizedTaggedCacheTests
 {
+    private enum Entry { [System.Text.Json.Serialization.JsonStringEnumMemberName("name")] Name }
+
+    [Fact]
+    public void MemoizedEnumKeysShareBackingNamesWithLiveTaggedEntries()
+    {
+        var cache = new CacheRepository(new());
+        var live = cache.Tags("foo");
+        var memo = cache.CreateMemoizedStore().Tags("foo");
+        live.Put(Entry.Name, "Tim", TimeSpan.FromMinutes(1));
+        Assert.Equal("Tim", memo.Get(Entry.Name));
+        live.Put("name", "Taylor");
+        Assert.Equal("Tim", memo.GetMultiple(new[] { Entry.Name })["name"]);
+        Assert.False(memo.Add(Entry.Name, 5));
+        Assert.Equal("Taylor", memo.Get("name"));
+        Assert.True(memo.Put(Entry.Name, 1));
+        Assert.Equal(2L, memo.Increment(Entry.Name));
+        Assert.Equal(1L, memo.Decrement(Entry.Name));
+        Assert.True(memo.Touch(Entry.Name, TimeSpan.FromSeconds(1)));
+        Assert.True(memo.Forget(Entry.Name));
+        Assert.Null(live.Get("name"));
+    }
+
     [Fact]
     public void TagFlushInvalidatesOverlappingNamespacesAndRefreshesTaggedMemoization()
     {
