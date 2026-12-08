@@ -2,9 +2,18 @@
 
 A community port of Laravel to .NET 10. Laravel PHP supplies the reference behavior. ASP.NET Core supplies hosting, endpoint dispatch, and handler injection. Laravel Rust takes a similar approach with Axum and Tokio. [Laravel Rust announcement](https://laravel.com/blog/introducing-laravel-for-rust)
 
-## First feature
+## Try a route
 
-Register a Laravel-style GET route in an ASP.NET Core application that references `src/LaravelDotnet`.
+Install the .NET SDK pinned in [global.json](global.json) (currently 10.0.102). From a directory where you keep projects, clone the port and create an ASP.NET Core app alongside it.
+
+```sh
+git clone https://github.com/memarino92/LaravelDotnet.git
+cd LaravelDotnet
+dotnet new web --framework net10.0 --output ../LaravelDemo
+dotnet add ../LaravelDemo/LaravelDemo.csproj reference src/LaravelDotnet/LaravelDotnet.csproj
+```
+
+Replace `../LaravelDemo/Program.cs` with the following code.
 
 ```csharp
 using LaravelDotnet.Routing;
@@ -14,7 +23,13 @@ app.MapLaravelGet("/posts/{post:slug}", (string post) => $"Post slug = {post}");
 app.Run();
 ```
 
-A GET for `/posts/first-post` returns `Post slug = first-post`. The handler receives the path value. The endpoint's `RouteUri.BindingFields` metadata records `post → slug` for a future model resolver. Optional parameters use `{post:slug?}` with a nullable handler parameter. GET endpoints also accept HEAD.
+From the repository root, start the app.
+
+```sh
+dotnet run --project ../LaravelDemo --no-launch-profile -- --urls http://127.0.0.1:5080
+```
+
+Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post slug = first-post`. The handler receives the path value. The endpoint's `RouteUri.BindingFields` metadata records `post → slug` for a future model resolver. Optional parameters use `{post:slug?}` with a nullable handler parameter. GET endpoints also accept HEAD.
 
 ## Verify the port
 
@@ -43,3 +58,7 @@ The [upstream pin](tools/upstream.json) identifies the Laravel release, commit, 
 Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
 
 The next routing slice is named URL generation. Register a named route, generate its URL with required and optional parameters, and check escaping and missing-parameter behavior against Laravel. That will exercise the same template in both directions. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)
+
+## License
+
+LaravelDotnet is distributed under the [MIT License](LICENSE). Code and test cases adapted from Laravel retain Taylor Otwell's [upstream MIT notice](LICENSE.laravel.md).
