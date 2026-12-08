@@ -56,6 +56,18 @@ public sealed partial class RequestInput
     }
 
     public Dictionary<string, object?> Array() => Arr.CopyMap(combined);
+
+    public Fluent Fluent() => new(combined);
+
+    public Fluent Fluent(string key, IReadOnlyDictionary<string, object?>? fallback = null)
+    {
+        var value = Input(key);
+        if (value is null) return fallback is null ? new() : new(fallback);
+        if (!Arr.Accessible(value)) throw new ArgumentException($"Input field '{key}' must contain a list or map.");
+        return new(Arr.Entries(value));
+    }
+
+    public Fluent Fluent(string[] keys) => new(Only(keys));
     public Dictionary<string, object?> Array(string key) => Arr.Wrap(Input(key));
     public Dictionary<string, object?> Array(string[] keys) => Only(keys);
 

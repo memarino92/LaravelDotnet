@@ -8,6 +8,24 @@ namespace LaravelDotnet.Tests.Http;
 
 public class TypedRequestInputTests
 {
+    [Fact]
+    public async Task ReadsRequestFieldsAsIndependentFluentAttributes()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.ContentType = "application/json";
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""{"user":{"name":"Michael","role":"admin"},"users":null}"""));
+        var input = await request.ReadLaravelInputAsync();
+        var user = input.Fluent("user");
+        Assert.Equal(new[] { "Michael", "admin" }, user.ToDictionary().Values);
+        Assert.True(input.Fluent("users").IsEmpty);
+        Assert.True(input.Fluent("not_found").IsEmpty);
+        Assert.Equal("guest", input.Fluent("users", new Dictionary<string, object?> { ["role"] = "guest" })["role"]);
+        Assert.Equal("Michael", input.Fluent().Get("user.name"));
+        Assert.Equal("admin", input.Fluent(["user.role"]).Get("user.role"));
+        user["name"] = "changed";
+        Assert.Equal("Michael", input.Input("user.name"));
+    }
+
     [Theory]
     [InlineData("?name=Taylor&age=", false, "name,age")]
     [InlineData("", true, "foo")]
