@@ -324,6 +324,24 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public Collection Map(Func<object?, object?> transform) => Map((value, _) => transform(value));
 
+    public Collection MapInto<T>() where T : class
+    {
+        var type = typeof(T);
+        var acceptsKey = type.GetConstructors().Any(constructor => constructor.GetParameters().Length == 2);
+        return Map((value, key) =>
+        {
+            if (acceptsKey)
+            {
+                try { return Activator.CreateInstance(type, value, key); }
+                catch (MissingMethodException) { /* Try a value-only constructor for this entry. */ }
+            }
+            return Activator.CreateInstance(type, new object?[] { value });
+        });
+    }
+
+    public Collection MapIntoEnum<T>() where T : struct, Enum =>
+        Map(value => EnumValues<T>.Read(value) ?? throw new ArgumentException($"No {typeof(T).Name} member matches the collection value."));
+
     public Collection Transform(Func<object?, string, object?> transform)
     {
         items = Map(transform).items;
