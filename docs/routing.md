@@ -46,6 +46,8 @@ Supply `Create`, `Store`, `Edit`, `Update`, and `Destroy` handlers for the other
 
 For a single resource at a fixed URL, use `MapLaravelSingleton("avatar", actions)`. Its default actions are show, edit, and update. `SingletonMode.Creatable` adds create, store, and destroy. `SingletonMode.Destroyable` adds destroy. `MapLaravelApiSingleton` applies the same modes and omits HTML form pages. For example, `avatar.update` accepts PUT and PATCH directly at `/avatar`. [Laravel singleton integration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Routing/RouteSingletonTest.php)
 
+Nest a resource under `app.MapLaravelResourceGroup("videos", "video:slug")`. Calling `MapLaravelSingleton("thumbnail", actions)` on that group gives `videos.thumbnail.show` the path `/videos/{video}/thumbnail`. Named links and incoming model resolution both use the parent's slug. Resource groups can nest multiple levels.
+
 ## Route metadata
 
 Call `WithRouteMetadata` on a route or group to attach a dictionary of application data. Child routes inherit the group's fields. Nested dictionaries merge by key, and a child list replaces the inherited list. Call `SetRouteMetadata` to replace all inherited fields. Handlers can read a dotted path such as `context.GetRouteMetadata("head.title", "Home")` or get a copy of the entire dictionary with `context.GetRouteMetadata()`. [Laravel route metadata tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RouteRegistrarTest.php)

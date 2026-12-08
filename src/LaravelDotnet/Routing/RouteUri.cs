@@ -14,6 +14,14 @@ public sealed partial class RouteUri
     public string Template { get; }
     public IReadOnlyDictionary<string, string> BindingFields { get; }
 
+    internal RouteUri WithChildBindings(string template, RouteUri? child)
+    {
+        var fields = new Dictionary<string, string>(BindingFields, StringComparer.Ordinal);
+        if (child is not null)
+            foreach (var (name, field) in child.BindingFields) fields[name] = field;
+        return new RouteUri(template, fields.ToFrozenDictionary(StringComparer.Ordinal));
+    }
+
     public static RouteUri Parse(string uri)
     {
         ArgumentNullException.ThrowIfNull(uri);
