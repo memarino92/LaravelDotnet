@@ -1,0 +1,34 @@
+using System.Text.Json;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+
+namespace LaravelDotnet.Validation;
+
+public static class ValidationEndpointExtensions
+{
+    /// <summary>Validates a handler's bound JSON input and returns field errors before invoking the handler.</summary>
+    public static RouteHandlerBuilder WithJsonValidation(this RouteHandlerBuilder route,
+        IReadOnlyDictionary<string, string> rules)
+    {
+        var validator = new JsonValidator(rules);
+        return route.Produces<ValidationErrorResponse>(StatusCodes.Status422UnprocessableEntity)
+            .AddEndpointFilterFactory((context, next) =>
+            {
+                var parameters = context.MethodInfo.GetParameters().Where(p => p.ParameterType == typeof(JsonElement)).ToArray();
+                if (parameters.Length != 1)
+                    throw new InvalidOperationException("WithJsonValidation requires exactly one JsonElement handler parameter.");
+                var position = parameters[0].Position;
+                return invocation =>
+                {
+                    var input = invocation.GetArgument<JsonElement>(position);
+                    if (input.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object))
+                        return ValueTask.FromResult<object?>(Results.BadRequest("Expected a JSON object or array."));
+
+                    var errors = validator.Validate(input);
+                    return errors.Count == 0 ? next(invocation) :
+                        ValueTask.FromResult<object?>(Results.Json(ValidationErrorResponse.FromMessages(errors),
+                            statusCode: StatusCodes.Status422UnprocessableEntity));
+                };
+            });
+    }
+}
