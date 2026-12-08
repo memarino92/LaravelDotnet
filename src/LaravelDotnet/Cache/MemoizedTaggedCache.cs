@@ -17,6 +17,30 @@ public sealed class MemoizedTaggedCache
         return memo.WithTagPrefix(tags, prefix => memo.Get(prefix + key, fallback));
     }
 
+    public bool Put(string key, object? value, TimeSpan? ttl = null) =>
+        WithKey(key, physical => memo.Put(physical, value, ttl));
+
+    public bool PutMany(IReadOnlyDictionary<string, object?> entries, TimeSpan? ttl = null)
+    {
+        var batch = new Dictionary<string, object?>(entries, StringComparer.Ordinal);
+        return memo.WithTagPrefix(tags, prefix =>
+            memo.PutMany(batch.ToDictionary(pair => prefix + pair.Key, pair => pair.Value, StringComparer.Ordinal), ttl));
+    }
+
+    public bool Add(string key, object? value, TimeSpan? ttl = null) =>
+        WithKey(key, physical => memo.Add(physical, value, ttl));
+
+    public bool Touch(string key, TimeSpan ttl) => WithKey(key, physical => memo.Touch(physical, ttl));
+    public bool Forget(string key) => WithKey(key, memo.Forget);
+    public long Increment(string key, long amount = 1) => WithKey(key, physical => memo.Increment(physical, amount));
+    public long Decrement(string key, long amount = 1) => WithKey(key, physical => memo.Decrement(physical, amount));
+
+    private T WithKey<T>(string key, Func<string, T> action)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+        return memo.WithTagPrefix(tags, prefix => action(prefix + key));
+    }
+
     public Dictionary<string, object?> GetMultiple(IEnumerable<string> keys, object? fallback = null)
     {
         var defaults = new Dictionary<string, object?>(StringComparer.Ordinal);
