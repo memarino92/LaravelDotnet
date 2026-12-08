@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Each((value, key) => ...)` visits entries in insertion order. A callback returning false stops iteration after that entry. `Tap(collection => ...)` calls the callback once with the collection itself. Both methods return the original collection for chaining.
+
 `MapSpread(args => ...)` and `EachSpread(args => ...)` pass the values of each indexed row or nested collection followed by the row's original key. `MapSpread` collects the callback results. `EachSpread` returns the source collection and stops early if the callback returns false.
 
 `Flatten()` collects nested values into a sequential collection. Pass a depth to limit how many levels it unwraps. `Collapse()` merges one level of sequences, skips scalar entries, and reindexes numeric keys. `CollapseWithKeys()` retains inner keys and replaces repeated keys with their last value.

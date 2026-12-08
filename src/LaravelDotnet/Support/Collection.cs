@@ -78,15 +78,27 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Each(Func<object?, string, bool> callback)
+    {
+        foreach (var (key, value) in this)
+            if (!callback(value, key)) break;
+        return this;
+    }
+
+    public Collection Each(Action<object?, string> callback) =>
+        Each((value, key) => { callback(value, key); return true; });
+
+    public Collection Tap(Action<Collection> callback)
+    {
+        callback(this);
+        return this;
+    }
+
     public Collection MapSpread<T>(Func<IReadOnlyList<object?>, T> selector) =>
         new(Arr.MapSpread(items, selector));
 
-    public Collection EachSpread(Func<IReadOnlyList<object?>, bool> callback)
-    {
-        foreach (var (key, value) in this)
-            if (!callback(Arr.SpreadArguments(value, key))) break;
-        return this;
-    }
+    public Collection EachSpread(Func<IReadOnlyList<object?>, bool> callback) =>
+        Each((value, key) => callback(Arr.SpreadArguments(value, key)));
 
     public Collection EachSpread(Action<IReadOnlyList<object?>> callback) =>
         EachSpread(args => { callback(args); return true; });
