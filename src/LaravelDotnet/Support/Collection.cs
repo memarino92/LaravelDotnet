@@ -6,7 +6,7 @@ public delegate void CollectionAccumulator<T>(ref T result, object? value, strin
 
 public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 {
-    private readonly Dictionary<string, object?> items;
+    private Dictionary<string, object?> items;
 
     public Collection(object? items = null)
     {
@@ -66,6 +66,14 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
         new(this.Select(pair => KeyValuePair.Create(pair.Key, transform(pair.Value, pair.Key))));
 
     public Collection Map(Func<object?, object?> transform) => Map((value, _) => transform(value));
+
+    public Collection Transform(Func<object?, string, object?> transform)
+    {
+        items = Map(transform).items;
+        return this;
+    }
+
+    public Collection Transform(Func<object?, object?> transform) => Transform((value, _) => transform(value));
 
     public Collection FlatMap(Func<object?, string, object?> transform) => Map(transform).Collapse();
 
