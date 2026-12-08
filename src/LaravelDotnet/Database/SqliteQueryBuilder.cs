@@ -166,7 +166,53 @@ public sealed class SqliteQueryBuilder(string table)
         return AddFormattedComparison(conjunction, column, comparison, "%H:%M:%S", time);
     }
 
-    private SqliteQueryBuilder AddFormattedComparison(string conjunction, string column, string comparison, string format, string value)
+    public SqliteQueryBuilder WhereDay(string column, object value) => WhereDay(column, "=", value);
+
+    public SqliteQueryBuilder WhereDay(string column, string comparison, object value) =>
+        AddCalendarPart("and", column, comparison, "%d", "dd", value);
+
+    public SqliteQueryBuilder OrWhereDay(string column, object value) => OrWhereDay(column, "=", value);
+
+    public SqliteQueryBuilder OrWhereDay(string column, string comparison, object value) =>
+        AddCalendarPart("or", column, comparison, "%d", "dd", value);
+
+    public SqliteQueryBuilder WhereMonth(string column, object value) => WhereMonth(column, "=", value);
+
+    public SqliteQueryBuilder WhereMonth(string column, string comparison, object value) =>
+        AddCalendarPart("and", column, comparison, "%m", "MM", value);
+
+    public SqliteQueryBuilder OrWhereMonth(string column, object value) => OrWhereMonth(column, "=", value);
+
+    public SqliteQueryBuilder OrWhereMonth(string column, string comparison, object value) =>
+        AddCalendarPart("or", column, comparison, "%m", "MM", value);
+
+    public SqliteQueryBuilder WhereYear(string column, object value) => WhereYear(column, "=", value);
+
+    public SqliteQueryBuilder WhereYear(string column, string comparison, object value) =>
+        AddCalendarPart("and", column, comparison, "%Y", "yyyy", value);
+
+    public SqliteQueryBuilder OrWhereYear(string column, object value) => OrWhereYear(column, "=", value);
+
+    public SqliteQueryBuilder OrWhereYear(string column, string comparison, object value) =>
+        AddCalendarPart("or", column, comparison, "%Y", "yyyy", value);
+
+    private SqliteQueryBuilder AddCalendarPart(string conjunction, string column, string comparison, string format, string dateFormat, object value)
+    {
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        object part = value switch
+        {
+            DateOnly date => date.ToString(dateFormat, culture),
+            DateTime time => time.ToString(dateFormat, culture),
+            DateTimeOffset instant => instant.ToString(dateFormat, culture),
+            int or string when format == "%Y" => value,
+            int number => number.ToString("D2", culture),
+            string text => int.Parse(text, culture).ToString("D2", culture),
+            _ => throw new ArgumentException("Expected a calendar part or date.", nameof(value))
+        };
+        return AddFormattedComparison(conjunction, column, comparison, format, part);
+    }
+
+    private SqliteQueryBuilder AddFormattedComparison(string conjunction, string column, string comparison, string format, object value)
     {
         ValidateComparison(comparison);
         AddPredicate(conjunction, $"strftime('{format}', {Wrap(column)}) {comparison} cast({Bind(value)} as text)");
