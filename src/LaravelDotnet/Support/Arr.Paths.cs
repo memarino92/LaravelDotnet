@@ -41,7 +41,7 @@ public static partial class Arr
         _ => 0
     };
 
-    private static IEnumerable<KeyValuePair<string, object?>> Entries(object items)
+    internal static IEnumerable<KeyValuePair<string, object?>> Entries(object items)
     {
         if (items is IReadOnlyDictionary<string, object?> map) return map;
         if (items is IDictionary dictionary) return MapEntries(dictionary);
