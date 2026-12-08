@@ -44,6 +44,8 @@ context.RouteUrl("posts.comment", [42, 7, "preview"], absolute: false, named: ne
 
 In middleware or a handler, call `context.SetRouteUrlDefaults(new { tenant = "acme" })` to supply a default for `{tenant}` throughout the current request. Explicit values take precedence. For a binding field such as `{tenant:slug}`, use a dictionary with the key `"tenant:slug"`. Defaults apply only to parameters declared on the destination route.
 
+Use `MapLaravelPost`, `MapLaravelPut`, `MapLaravelPatch`, `MapLaravelDelete`, `MapLaravelOptions`, or `MapLaravelQuery` for a specific HTTP method. Use `app.MapLaravelMatch("/webhook", ["GET", "POST"], handler)` to share a handler across methods. Including GET also enables HEAD. `MapLaravelAny` accepts the eight verbs in Laravel's router, including QUERY.
+
 ## Verify the port
 
 From the repository root, use the SDK version in [global.json](global.json).
