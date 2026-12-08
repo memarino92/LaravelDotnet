@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Text;
 using System.Text.Json;
 
@@ -13,13 +12,7 @@ public sealed partial class JsonValidator
 
         public string? ErrorFor(JsonElement value)
         {
-            var text = value.ValueKind switch
-            {
-                JsonValueKind.String => value.GetString(),
-                JsonValueKind.Number when value.TryGetInt64(out var integer) => integer.ToString(CultureInfo.InvariantCulture),
-                JsonValueKind.Number => SizeLimit.FloatText(value.GetDouble()),
-                _ => null
-            };
+            var text = TextOrNumber(value);
             if (text is not null)
             {
                 var match = choices.Any(choice => choice.Length > 0 && (prefix

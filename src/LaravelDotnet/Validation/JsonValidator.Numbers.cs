@@ -7,6 +7,14 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
+    private static string? TextOrNumber(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.String => value.GetString(),
+        JsonValueKind.Number when value.TryGetInt64(out var integer) => integer.ToString(CultureInfo.InvariantCulture),
+        JsonValueKind.Number => SizeLimit.FloatText(value.GetDouble()),
+        _ => null
+    };
+
     private static bool IsNumeric(JsonElement value, bool strict)
         => value.ValueKind == JsonValueKind.Number ||
             (!strict && value.ValueKind == JsonValueKind.String && NumericString().IsMatch(value.GetString()!));

@@ -283,6 +283,38 @@ public class JsonValidatorTests
         Assert.Equal($"The url field must {verb} with one of the following: {alternatives}.", errors.First("url"));
     }
 
+    [Theory]
+    [InlineData("\"12345\"", "digits:5", true)]
+    [InlineData("\"123\"", "digits:200", false)]
+    [InlineData("\"+2.37\"", "digits:5", false)]
+    [InlineData("\"2e7\"", "digits:3", false)]
+    [InlineData("\"12345\"", "digits_between:1,6", true)]
+    [InlineData("\"bar\"", "digits_between:1,10", false)]
+    [InlineData("\"123\"", "digits_between:4,5", false)]
+    [InlineData("\"+12.3\"", "digits_between:1,6", false)]
+    [InlineData("[\"12345\"]", "digits_between:1,6", false)]
+    [InlineData("\"12345\"", "min_digits:1", true)]
+    [InlineData("\"bar\"", "min_digits:1", false)]
+    [InlineData("\"123\"", "min_digits:4", false)]
+    [InlineData("\"+12.3\"", "min_digits:1", false)]
+    [InlineData("\"12345\"", "max_digits:6", true)]
+    [InlineData("\"bar\"", "max_digits:10", false)]
+    [InlineData("\"123\"", "max_digits:2", false)]
+    [InlineData("\"+12.3\"", "max_digits:6", false)]
+    [InlineData("[\"array\"]", "max_digits:5", false)]
+    [InlineData("123", "max_digits:5", true)]
+    [InlineData("123456", "max_digits:5", false)]
+    [InlineData("[\"array\"]", "min_digits:1", false)]
+    [InlineData("123", "min_digits:2", true)]
+    [InlineData("1", "min_digits:2", false)]
+    [InlineData("\"0012\"", "digits:4", true)]
+    [InlineData("\"१२३\"", "digits:3", false)]
+    [InlineData("123.0", "numeric|digits:3", true)]
+    public void CountsAsciiDigits(string raw, string rule, bool passes)
+    {
+        Assert.Equal(passes, Validate("{\"foo\":" + raw + "}", rule).Count == 0);
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]

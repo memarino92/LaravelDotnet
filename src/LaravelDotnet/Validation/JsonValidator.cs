@@ -50,7 +50,7 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
-        if (name is "min" or "max" or "between" or "size")
+        if (name is "min" or "max" or "between" or "size" or "digits" or "digits_between" or "min_digits" or "max_digits")
             return new Check(Rule.SizeCheck, SizeLimit.Parse(name, colon < 0 ? "" : token[(colon + 1)..]));
         if (name is "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with")
             return new Check(Rule.Affix, Affix: new AffixRule(name, colon < 0 ? [] : ParseChoices(token[(colon + 1)..])));
@@ -178,13 +178,7 @@ public sealed partial class JsonValidator
         var allowNumbers = rule is not (Rule.Alpha or Rule.AlphaAscii);
         var allowDashes = rule is Rule.AlphaDash or Rule.AlphaDashAscii;
         var ascii = rule is Rule.AlphaAscii or Rule.AlphaNumAscii or Rule.AlphaDashAscii;
-        var text = value.ValueKind switch
-        {
-            JsonValueKind.String => value.GetString(),
-            JsonValueKind.Number when allowNumbers => value.TryGetInt64(out var integer)
-                ? integer.ToString(CultureInfo.InvariantCulture) : SizeLimit.FloatText(value.GetDouble()),
-            _ => null
-        };
+        var text = allowNumbers || value.ValueKind == JsonValueKind.String ? TextOrNumber(value) : null;
         if (text is null) return false;
         foreach (var rune in text.EnumerateRunes())
         {
