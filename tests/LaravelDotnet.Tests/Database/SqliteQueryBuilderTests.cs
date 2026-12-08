@@ -85,6 +85,26 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void HavingBetweenBindsOnlyTheFirstTwoFlattenedValues()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id); insert into users values (1), (2), (2), (3)";
+        setup.ExecuteNonQuery();
+        foreach (var bounds in new object?[][] { [1, 2, 3], [new[] { 1, 2 }, new[] { 3, 4 }] })
+        {
+            var query = new SqliteQueryBuilder("users").HavingBetween("id", bounds);
+            Assert.Equal("select * from \"users\" having \"id\" between @h0 and @h1", query.ToSql());
+            using var command = query.CreateCommand(db);
+            Assert.Equal(2, command.Parameters.Count);
+            Assert.Equal(1, command.Parameters[0].Value);
+            Assert.Equal(2, command.Parameters[1].Value);
+            Assert.Equal(2L, query.GroupBy("id").Count(db));
+        }
+    }
+
+    [Fact]
     public void FiltersGroupsByAliasWithBoundHavingComparisons()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
