@@ -24,6 +24,14 @@ public sealed class SqliteJoinClause
         return name;
     }
 
+    public SqliteJoinClause WhereNull(string column) => Where(column, "=", null);
+
+    public SqliteJoinClause WhereNotNull(string column) => Where(column, "!=", null);
+
+    public SqliteJoinClause OrWhereNull(string column) => OrWhere(column, "=", null);
+
+    public SqliteJoinClause OrWhereNotNull(string column) => OrWhere(column, "!=", null);
+
     public SqliteJoinClause On(string first, string second) => On(first, "=", second);
 
     public SqliteJoinClause On(string first, string comparison, string second) =>

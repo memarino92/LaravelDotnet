@@ -926,6 +926,27 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CompilesNullChecksInJoinConditions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        void Check(Action<SqliteJoinClause> configure, string expected)
+        {
+            var query = new SqliteQueryBuilder("users").Join("contacts", join =>
+            {
+                join.On("users.id", "contacts.id");
+                configure(join);
+            });
+            using var command = query.CreateCommand(db);
+            Assert.Equal("select * from \"users\" inner join \"contacts\" on \"users\".\"id\" = \"contacts\".\"id\" " + expected, command.CommandText);
+            Assert.Empty(command.Parameters);
+        }
+        Check(j => j.WhereNull("contacts.deleted_at"), "and \"contacts\".\"deleted_at\" is null");
+        Check(j => j.OrWhereNull("contacts.deleted_at"), "or \"contacts\".\"deleted_at\" is null");
+        Check(j => j.WhereNotNull("contacts.deleted_at"), "and \"contacts\".\"deleted_at\" is not null");
+        Check(j => j.OrWhereNotNull("contacts.deleted_at"), "or \"contacts\".\"deleted_at\" is not null");
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

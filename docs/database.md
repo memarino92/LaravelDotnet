@@ -86,6 +86,8 @@ Pass a callback to `Join` or `LeftJoin` for multiple column conditions. For exam
 
 Inside a join callback, `Where("contacts.active", 1)` and `OrWhere` compare a column to a bound value. For example, `LeftJoin("contacts", j => j.On("users.id", "contacts.user_id").Where("contacts.active", 1))` retains users without active contacts.
 
+To exclude soft-deleted contacts while keeping every user, use `LeftJoin("contacts", j => j.On("users.id", "contacts.user_id").WhereNull("contacts.deleted_at"))`. Join callbacks also support `WhereNotNull`, `OrWhereNull`, and `OrWhereNotNull`.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
