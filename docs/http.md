@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input.WhenHas("name", value => $"Hello {value}")` runs the callback when the key exists. `WhenFilled` tests for a filled value and `WhenMissing` tests for an absent key. An optional fallback runs when the condition fails. A falsy callback result returns the input object, while a fallback result is returned directly.
+
 After `var input = await request.ReadLaravelInputAsync()`, use `input.Uuid("id")` to read a `Guid?`. Missing and blank fields return null. A nonempty invalid value throws `FormatException`.
 
 `request.BearerToken()` reads the Authorization header. It returns the text after the last case-insensitive `Bearer ` marker up to the next comma, or null when the marker is absent.
