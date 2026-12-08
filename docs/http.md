@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input.Enum<Status>("status")` returns a defined enum value or a nullable fallback. A fallback factory runs only when conversion fails. Native enums use their integer values. To read string values, annotate a member with `JsonStringEnumMemberName`; unannotated members of that enum use their names. `input.Enums<Status>("statuses")` retains the keys of successfully converted entries.
+
 `input.AllInput()` combines input and uploaded files recursively. Populated input values win a collision, while nulls, blank strings, and empty arrays yield to files. `AllInput("profile.name", "profile.avatar")` keeps the requested structure and includes missing keys with null values. `Only` omits missing keys. Use `Input` or `Array()` to read fields alone.
 
 `input.File("avatar")` returns the uploaded `IFormFile` for a single field. Use `input.File("photos.0")` for a member of a bracketed file group, `input.HasFile("photos")` to check the group, and `input.AllFiles()` for the complete file map. File streams belong to the active ASP.NET Core request.
