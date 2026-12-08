@@ -9,6 +9,21 @@ namespace LaravelDotnet.Tests.Http;
 public class TypedRequestInputTests
 {
     [Fact]
+    public async Task CollectReadsCombinedInputAndSelectedNestedFields()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.ContentType = "application/json";
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""{"authors":{"taylor":{"products":["forge","vapor","spark"]}}}"""));
+        request.QueryString = new("?email=test");
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Equal(new object?[] { "forge", "vapor", "spark" }, input.Collect("authors.taylor.products").All().Values);
+        Assert.Equal("test", Assert.Single(input.Collect("email")).Value);
+        Assert.Equal("authors", Assert.Single(input.Collect(["authors.taylor"])).Key);
+        Assert.Equal(2, input.Collect().Count);
+        Assert.Empty(input.Collect(["missing"]));
+    }
+
+    [Fact]
     public async Task ReadsRequestFieldsAsIndependentFluentAttributes()
     {
         var request = new DefaultHttpContext().Request;

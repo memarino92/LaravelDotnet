@@ -1,5 +1,7 @@
 # HTTP requests
 
+`RequestInput.Collect()` collects the combined input. Pass one dotted path to collect its value, or an array of paths to collect the selected fields with their keys.
+
 `input.Fluent("user")` copies a nested input map or list into Fluent attributes. Missing and null fields return an empty instance or the supplied fallback map. Call `input.Fluent()` for all input fields or pass an array of field paths to select a subset.
 
 `request.RouteParameter("id", fallback)` reads the selected endpoint's route values. An omitted optional segment returns the fallback, which defaults to null. Before routing selects an endpoint, this method returns null.
