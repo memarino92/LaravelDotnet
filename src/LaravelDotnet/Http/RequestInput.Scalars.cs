@@ -28,12 +28,7 @@ public sealed partial class RequestInput
     {
         if (strict && EmptyInput(key)) return fallback;
         var value = Input(key, fallback);
-        return FilterText(value)?.ToLowerInvariant() switch
-        {
-            "1" or "true" or "on" or "yes" => true,
-            "" or "0" or "false" or "off" or "no" => false,
-            _ => strict ? fallback : false
-        };
+        return DataBoolean.Read(value) ?? (strict ? fallback : false);
     }
 
     public long? Integer(string key, long? fallback = 0, bool strict = false)
