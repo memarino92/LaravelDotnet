@@ -42,6 +42,24 @@ public sealed class SqliteMigrationRepository
         command.ExecuteNonQuery();
     }
 
+    public IReadOnlyDictionary<string, int> GetMigrationBatches()
+    {
+        using var command = Command($"SELECT migration, batch FROM {table} ORDER BY batch, migration");
+        using var reader = command.ExecuteReader();
+        var batches = new Dictionary<string, int>(StringComparer.Ordinal);
+        while (reader.Read())
+        {
+            batches[reader.GetString(0)] = reader.GetInt32(1);
+        }
+        return batches;
+    }
+
+    public void DeleteRepository()
+    {
+        using var command = Command($"DROP TABLE {table}");
+        command.ExecuteNonQuery();
+    }
+
     public void Delete(string migration)
     {
         using var command = Command($"DELETE FROM {table} WHERE migration = @migration");

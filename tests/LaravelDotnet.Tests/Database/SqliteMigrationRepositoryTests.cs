@@ -50,6 +50,28 @@ public class SqliteMigrationRepositoryTests
     }
 
     [Fact]
+    public void LooksUpMigrationBatchesAndDropsOnlyTheConfiguredRepository()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var history = new SqliteMigrationRepository(db);
+        var tenant = new SqliteMigrationRepository(db, "tenant history");
+        history.CreateRepository();
+        tenant.CreateRepository();
+        Assert.Empty(tenant.GetMigrationBatches());
+        tenant.Log("z", 2);
+        tenant.Log("a", 2);
+        tenant.Log("first", 1);
+        tenant.Log("first", 3);
+        var batches = tenant.GetMigrationBatches();
+        Assert.Equal(new[] { "first", "a", "z" }, batches.Keys);
+        Assert.Equal(new[] { 3, 2, 2 }, batches.Values);
+        tenant.DeleteRepository();
+        Assert.False(tenant.RepositoryExists());
+        Assert.True(history.RepositoryExists());
+    }
+
+    [Fact]
     public void UsesTheSuppliedTableAndTransaction()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
