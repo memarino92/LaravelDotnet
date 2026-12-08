@@ -88,6 +88,8 @@ Inside a join callback, `Where("contacts.active", 1)` and `OrWhere` compare a co
 
 To exclude soft-deleted contacts while keeping every user, use `LeftJoin("contacts", j => j.On("users.id", "contacts.user_id").WhereNull("contacts.deleted_at"))`. Join callbacks also support `WhereNotNull`, `OrWhereNull`, and `OrWhereNotNull`.
 
+Inside a join callback, `WhereIn("contacts.kind", kinds)` restricts matching contacts to the supplied list. Use `WhereNotIn` for exclusions and the corresponding `OrWhereIn` or `OrWhereNotIn` for alternatives. Each item is bound separately.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

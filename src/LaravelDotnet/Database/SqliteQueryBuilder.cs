@@ -313,19 +313,20 @@ public sealed class SqliteQueryBuilder(string table)
 
     private SqliteQueryBuilder AddMembership<T>(string conjunction, string column, IEnumerable<T> values, bool negate)
     {
+        AddPredicate(conjunction, CompileMembership(column, values, negate, Bind));
+        return this;
+    }
+
+    internal static string CompileMembership<T>(string column, IEnumerable<T> values, bool negate, Func<object?, string> bind)
+    {
         var identifier = Wrap(column);
         var items = values.ToArray();
         if (items.Any(item => item is System.Collections.IEnumerable and not string and not byte[]))
             throw new ArgumentException("Membership values must be a flat sequence.", nameof(values));
 
-        if (items.Length == 0)
-            AddPredicate(conjunction, negate ? "1 = 1" : "0 = 1");
-        else
-        {
-            var parameters = string.Join(", ", items.Select(item => Bind(item)));
-            AddPredicate(conjunction, $"{identifier} {(negate ? "not in" : "in")} ({parameters})");
-        }
-        return this;
+        if (items.Length == 0) return negate ? "1 = 1" : "0 = 1";
+        var parameters = string.Join(", ", items.Select(item => bind(item)));
+        return $"{identifier} {(negate ? "not in" : "in")} ({parameters})";
     }
 
     public SqliteQueryBuilder WhereBetween(string column, object? lower, object? upper) =>

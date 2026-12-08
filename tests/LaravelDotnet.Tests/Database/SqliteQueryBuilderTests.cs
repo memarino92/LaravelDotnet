@@ -947,6 +947,28 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void BindsMembershipValuesInJoinConditions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        object?[] values = [48, "baz", null];
+        void Check(Action<SqliteJoinClause> configure, string conjunction, string operation)
+        {
+            var query = new SqliteQueryBuilder("users").Join("contacts", j =>
+            {
+                j.On("users.id", "contacts.id");
+                configure(j);
+            });
+            using var command = query.CreateCommand(db);
+            Assert.Equal($"select * from \"users\" inner join \"contacts\" on \"users\".\"id\" = \"contacts\".\"id\" {conjunction} \"contacts\".\"name\" {operation} (@j0_0, @j0_1, @j0_2)", command.CommandText);
+            Assert.Equal(new object[] { 48, "baz", DBNull.Value }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+        }
+        Check(j => j.WhereIn("contacts.name", values), "and", "in");
+        Check(j => j.OrWhereIn("contacts.name", values), "or", "in");
+        Check(j => j.WhereNotIn("contacts.name", values), "and", "not in");
+        Check(j => j.OrWhereNotIn("contacts.name", values), "or", "not in");
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
