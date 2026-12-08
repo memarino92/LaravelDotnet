@@ -1,4 +1,6 @@
 using LaravelDotnet.Support;
+using System.Collections;
+using System.Globalization;
 
 namespace LaravelDotnet.Http;
 
@@ -13,6 +15,28 @@ public sealed partial class RequestInput
     public bool Filled(params string[] keys) => keys.All(key => !EmptyInput(key));
     public bool IsNotFilled(params string[] keys) => keys.All(EmptyInput);
     public bool AnyFilled(params string[] keys) => keys.Any(key => !EmptyInput(key));
+
+    public object? WhenHas(string key, Func<object?, object?> callback, Func<object?>? fallback = null) =>
+        When(Has(key), key, callback, fallback);
+
+    public object? WhenFilled(string key, Func<object?, object?> callback, Func<object?>? fallback = null) =>
+        When(Filled(key), key, callback, fallback);
+
+    public object? WhenMissing(string key, Func<object?, object?> callback, Func<object?>? fallback = null) =>
+        When(Missing(key), key, callback, fallback);
+
+    private object? When(bool condition, string key, Func<object?, object?> callback, Func<object?>? fallback)
+    {
+        if (!condition) return fallback is null ? this : fallback();
+        var result = callback(Input(key));
+        return result switch
+        {
+            null or false or "" or "0" or ICollection { Count: 0 } => this,
+            sbyte or byte or short or ushort or int or uint or long or ulong or float or double or decimal
+                when Convert.ToDouble(result, CultureInfo.InvariantCulture) == 0 => this,
+            _ => result
+        };
+    }
 
     public Dictionary<string, object?> Only(params string[] keys)
     {

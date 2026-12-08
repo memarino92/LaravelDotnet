@@ -9,6 +9,27 @@ namespace LaravelDotnet.Tests.Http;
 public class TypedRequestInputTests
 {
     [Fact]
+    public async Task RunsOnlyTheSelectedInputCallback()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.QueryString = new("?name=Taylor&empty=&user[name]=Taylor");
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Equal("callback-Taylor", input.WhenHas("name", value => $"callback-{value}"));
+        Assert.Equal("callback-Taylor", input.WhenFilled("user.name", value => $"callback-{value}"));
+        Assert.Same(input, input.WhenHas("name", _ => null));
+        Assert.Same(input, input.WhenFilled("name", _ => false));
+        Assert.Same(input, input.WhenMissing("missing", value => value));
+        Assert.Equal("callback", input.WhenMissing("missing", _ => "callback"));
+        Assert.Same(input, input.WhenHas("missing", _ => throw new InvalidOperationException()));
+        Assert.Same(input, input.WhenFilled("empty", _ => throw new InvalidOperationException()));
+        Assert.Same(input, input.WhenMissing("name", _ => throw new InvalidOperationException()));
+        Assert.Equal("default", input.WhenHas("missing", _ => "wrong", () => "default"));
+        Assert.Equal("default", input.WhenFilled("empty", _ => "wrong", () => "default"));
+        Assert.Null(input.WhenMissing("empty", _ => "wrong", () => null));
+        Assert.Same(input, input.WhenHas("empty", _ => "0"));
+    }
+
+    [Fact]
     public async Task ReadsUuidValuesFromInput()
     {
         const string uuid = "a0a2a2d2-0b87-4a18-83f2-2529882be2de";
