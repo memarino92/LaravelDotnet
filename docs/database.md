@@ -16,6 +16,8 @@ Chain `OrderBy("email").OrderByDesc("age")` to sort by email ascending, then age
 
 Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL nulls. Passing multiple columns requires every column to satisfy the check. The `OrWhereNull` and `OrWhereNotNull` variants append one OR condition per column.
 
+`Where("id", 1)` tests equality against a bound value. Use `Where("age", ">=", 18)` for an explicit comparison or `OrWhere("name", name)` to add an alternative. `CreateCommand` binds each value to its named parameter. Equality and inequality with null compile to SQL null checks.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
