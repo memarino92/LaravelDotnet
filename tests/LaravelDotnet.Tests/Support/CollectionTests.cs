@@ -6,6 +6,20 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void SpreadCallbacksReceiveTheRowValuesFollowedByItsOriginalKey()
+    {
+        var rows = new Collection(new object?[] { new object?[] { 1, "a" }, new Collection(new object?[] { 2, "b" }) });
+        Assert.Equal(new[] { "1-a", "2-b" }, rows.MapSpread(args => $"{args[0]}-{args[1]}").All().Values);
+        Assert.Equal(new[] { "1-a-0", "2-b-1" }, rows.MapSpread(args => string.Join("-", args)).All().Values);
+        var visited = new List<string>();
+        Assert.Same(rows, rows.EachSpread(args => visited.Add(string.Join("-", args))));
+        Assert.Equal(new[] { "1-a-0", "2-b-1" }, visited);
+        visited.Clear();
+        rows.EachSpread(args => { visited.Add(string.Join("-", args)); return false; });
+        Assert.Equal("1-a-0", Assert.Single(visited));
+    }
+
+    [Fact]
     public void FlattenTraversesArraysAndCollectionsUpToTheRequestedDepth()
     {
         var inner = new Collection(new Dictionary<string, object?> { ["tag"] = "#bar", ["more"] = new[] { "#baz" } });

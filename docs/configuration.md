@@ -2,6 +2,8 @@
 
 ## Collections
 
+`MapSpread(args => ...)` and `EachSpread(args => ...)` pass the values of each indexed row or nested collection followed by the row's original key. `MapSpread` collects the callback results. `EachSpread` returns the source collection and stops early if the callback returns false.
+
 `Flatten()` collects nested values into a sequential collection. Pass a depth to limit how many levels it unwraps. `Collapse()` merges one level of sequences, skips scalar entries, and reindexes numeric keys. `CollapseWithKeys()` retains inner keys and replaces repeated keys with their last value.
 
 `Merge(source)` overwrites named keys and appends numeric entries with new sequential keys. `Replace(source)` overwrites matching keys, including numeric keys. `Union(source)` keeps existing entries and adds only missing keys. All three return a new collection.
