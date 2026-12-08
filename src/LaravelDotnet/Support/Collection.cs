@@ -192,6 +192,22 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public Dictionary<string, object?> All() => Arr.CopyMap(items);
 
+    public object? this[string? key]
+    {
+        get => Get(key);
+        set => Put(key, value);
+    }
+
+    public object? this[long index]
+    {
+        get => this[index.ToString(System.Globalization.CultureInfo.InvariantCulture)];
+        set => this[index.ToString(System.Globalization.CultureInfo.InvariantCulture)] = value;
+    }
+
+    public bool OffsetExists(string? key) => items.TryGetValue(key ?? "", out var value) && value is not null;
+
+    public bool OffsetExists(long index) => OffsetExists(index.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
     public object? Get(string? key, object? fallback = null) =>
         items.TryGetValue(key ?? "", out var value) ? Arr.Copy(value) : fallback;
 
