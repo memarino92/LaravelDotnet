@@ -20,6 +20,24 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     }
 
     public static Collection Make(object? items = null) => new(items);
+
+    public static Collection Range(int from, int to, int step = 1)
+    {
+        var distance = (long)to - from;
+        var stride = Math.Abs((long)step);
+        if (step == 0 || (distance > 0 && step < 0) || (distance != 0 && stride > Math.Abs(distance)))
+            throw new ArgumentOutOfRangeException(nameof(step));
+        var count = checked((int)(Math.Abs(distance) / stride + 1));
+        var increment = distance < 0 ? -stride : stride;
+        return new Collection(Enumerable.Range(0, count).Select(index => (int)(from + index * increment)));
+    }
+
+    public static Collection Times(int count, Func<int, object?>? callback = null)
+    {
+        if (count < 1) return new Collection();
+        var numbers = Enumerable.Range(1, count);
+        return callback is null ? new Collection(numbers) : new Collection(numbers.Select(callback));
+    }
     public int Count => items.Count;
     public bool IsEmpty => Count == 0;
     public bool IsNotEmpty => Count != 0;

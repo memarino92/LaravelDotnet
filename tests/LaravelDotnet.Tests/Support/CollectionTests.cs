@@ -5,6 +5,36 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(1, 5, "1,2,3,4,5")]
+    [InlineData(-2, 2, "-2,-1,0,1,2")]
+    [InlineData(-4, -2, "-4,-3,-2")]
+    [InlineData(5, 1, "5,4,3,2,1")]
+    [InlineData(2, -2, "2,1,0,-1,-2")]
+    [InlineData(-2, -4, "-2,-3,-4")]
+    public void RangeBuildsAscendingOrDescendingIntegerSequences(int from, int to, string expected)
+    {
+        Assert.Equal(expected, string.Join(",", Collection.Range(from, to).All().Values));
+    }
+
+    [Fact]
+    public void RangeRespectsStepAndHandlesIntegerBoundaries()
+    {
+        Assert.Equal(new object?[] { 1, 3, 5 }, Collection.Range(1, 6, 2).All().Values);
+        Assert.Equal(new object?[] { 5, 3, 1 }, Collection.Range(5, 1, -2).All().Values);
+        Assert.Equal(int.MaxValue, Assert.Single(Collection.Range(int.MaxValue, int.MaxValue)).Value);
+        Assert.Throws<ArgumentOutOfRangeException>(() => Collection.Range(1, 3, 0));
+    }
+
+    [Fact]
+    public void TimesUsesOneBasedValuesAndSkipsCallbacksForNonpositiveCounts()
+    {
+        Assert.Equal(new[] { "slug-1", "slug-2" }, Collection.Times(2, number => $"slug-{number}").All().Values);
+        Assert.Equal(new object?[] { 1, 2, 3, 4, 5 }, Collection.Times(5).All().Values);
+        Assert.Empty(Collection.Times(0, _ => throw new InvalidOperationException()));
+        Assert.Empty(Collection.Times(-4, _ => throw new InvalidOperationException()));
+    }
+
     private sealed record CollectionHolder(Collection Value);
 
     [Fact]
