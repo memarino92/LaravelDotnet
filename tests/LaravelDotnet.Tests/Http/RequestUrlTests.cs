@@ -9,6 +9,24 @@ namespace LaravelDotnet.Tests.Http;
 public class RequestUrlTests
 {
     [Theory]
+    [InlineData("http", "example.com", "example.com", "example.com")]
+    [InlineData("https", "example.com", "example.com", "example.com")]
+    [InlineData("http", "example.com:8080", "example.com", "example.com:8080")]
+    [InlineData("https", "example.com:8080", "example.com", "example.com:8080")]
+    [InlineData("http", "EXAMPLE.COM:80", "example.com", "example.com")]
+    [InlineData("https", "example.com:443", "example.com", "example.com")]
+    [InlineData("https", "[::1]:8080", "[::1]", "[::1]:8080")]
+    public void ReadsHostAndScheme(string scheme, string authority, string host, string httpHost)
+    {
+        var request = new DefaultHttpContext().Request;
+        request.Scheme = scheme;
+        request.Host = new HostString(authority);
+        Assert.Equal(host, request.LaravelHost());
+        Assert.Equal(httpHost, request.HttpHost());
+        Assert.Equal(scheme + "://" + httpHost, request.SchemeAndHttpHost());
+    }
+
+    [Theory]
     [InlineData("/foo/bar/", "?name=taylor", "https://foo.com/foo/bar?name=taylor")]
     [InlineData("/", "", "https://foo.com")]
     [InlineData("/", "?a=b", "https://foo.com/?a=b")]

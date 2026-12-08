@@ -7,12 +7,22 @@ namespace LaravelDotnet.Http;
 
 public static class RequestUrlExtensions
 {
-    public static string LaravelUrl(this HttpRequest request)
+    public static string LaravelHost(this HttpRequest request) =>
+        new HostString(request.Host.Host).ToUriComponent().ToLowerInvariant();
+
+    public static string HttpHost(this HttpRequest request)
     {
         var host = request.Host;
         if (host.Port == (request.IsHttps ? 443 : 80)) host = new HostString(host.Host);
+        return host.ToUriComponent().ToLowerInvariant();
+    }
+
+    public static string SchemeAndHttpHost(this HttpRequest request) => request.Scheme + "://" + request.HttpHost();
+
+    public static string LaravelUrl(this HttpRequest request)
+    {
         var path = request.PathBase.ToUriComponent() + RequestPathExtensions.EncodedPath(request);
-        return request.Scheme + "://" + host.ToUriComponent() + path.TrimEnd('/');
+        return request.SchemeAndHttpHost() + path.TrimEnd('/');
     }
 
     public static string FullUrl(this HttpRequest request)
