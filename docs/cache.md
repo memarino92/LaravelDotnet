@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+On a memoized tag view, `Flush()` invalidates the selected tags and refreshes all tagged reads on the next lookup. Untagged memoized reads retain their values. `Clear()` clears the entire underlying store and its memoized tagged and untagged reads.
+
 Use `Put`, `PutMany`, `Add`, `Touch`, `Forget`, `Increment`, and `Decrement` on a memoized tag view to update the underlying tagged entry. Each operation discards the affected memoized value, including a conditional add that finds an existing entry.
 
 `memo.Tags("foo", "bar")` shares memoized reads for that ordered tag set. Use `Get` or `GetMultiple` to reuse results across calls, or `Many(defaultsByKey)` for per-key fallbacks. Misses are memoized independently of their fallbacks. Clearing a participating tag makes subsequent reads use its new namespace.

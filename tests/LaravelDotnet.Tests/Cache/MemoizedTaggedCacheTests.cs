@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Cache;
 public class MemoizedTaggedCacheTests
 {
     [Fact]
+    public void TagFlushInvalidatesOverlappingNamespacesAndRefreshesTaggedMemoization()
+    {
+        var live = new CacheRepository(new());
+        var memo = live.CreateMemoizedStore();
+        var foo = memo.Tags("foo");
+        var both = memo.Tags("foo", "bar");
+        var other = memo.Tags("other");
+        both.Put("name", "Taylor");
+        other.Put("name", "before");
+        memo.Put("name", "plain");
+        Assert.Equal("Taylor", both.Get("name"));
+        Assert.Equal("before", other.Get("name"));
+        Assert.Equal("plain", memo.Get("name"));
+        live.Tags("other").Put("name", "after");
+        live.Put("name", "latest");
+        Assert.True(foo.Flush());
+        Assert.Null(both.Get("name"));
+        Assert.Equal("after", other.Get("name"));
+        Assert.Equal("plain", memo.Get("name"));
+        Assert.True(foo.Clear());
+        Assert.Empty(live.Store.All());
+        Assert.Null(memo.Get("name"));
+        Assert.Null(other.Get("name"));
+    }
+
+    [Fact]
     public void MutationsInvalidateMemoizedValuesIncludingFailedConditionalWrites()
     {
         var cache = new CacheRepository(new());

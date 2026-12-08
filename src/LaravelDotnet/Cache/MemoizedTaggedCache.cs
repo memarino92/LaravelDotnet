@@ -14,7 +14,7 @@ public sealed class MemoizedTaggedCache
     public object? Get(string key, object? fallback = null)
     {
         ArgumentNullException.ThrowIfNull(key);
-        return memo.WithTagPrefix(tags, prefix => memo.Get(prefix + key, fallback));
+        return memo.WithTagPrefix(tags, prefix => memo.GetTagged(prefix + key, fallback));
     }
 
     public bool Put(string key, object? value, TimeSpan? ttl = null) =>
@@ -32,6 +32,8 @@ public sealed class MemoizedTaggedCache
 
     public bool Touch(string key, TimeSpan ttl) => WithKey(key, physical => memo.Touch(physical, ttl));
     public bool Forget(string key) => WithKey(key, memo.Forget);
+    public bool Flush() => memo.FlushTags(tags);
+    public bool Clear() => memo.Clear();
     public long Increment(string key, long amount = 1) => WithKey(key, physical => memo.Increment(physical, amount));
     public long Decrement(string key, long amount = 1) => WithKey(key, physical => memo.Decrement(physical, amount));
 
@@ -53,7 +55,7 @@ public sealed class MemoizedTaggedCache
         var result = new Dictionary<string, object?>(defaults, StringComparer.Ordinal);
         return memo.WithTagPrefix(tags, prefix =>
         {
-            var found = memo.GetMultiple(result.Keys.Select(key => prefix + key));
+            var found = memo.GetTaggedMultiple(result.Keys.Select(key => prefix + key));
             foreach (var (key, value) in found)
                 if (value is not null) result[key[prefix.Length..]] = value;
             return result;
