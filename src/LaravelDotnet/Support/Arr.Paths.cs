@@ -77,6 +77,13 @@ public static partial class Arr
         }
     }
 
+    public static Dictionary<string, object?> Add(object items, string key, object? value)
+    {
+        var result = CopyMap(Entries(items));
+        if (Get(result, key) is null) SetPath(result, key, Copy(value));
+        return result;
+    }
+
     public static Dictionary<string, object?> Undot(object items)
     {
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);
