@@ -649,6 +649,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void SoleReturnsOneProjectedRowAndDistinguishesMissingAndMultipleMatches()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table posts(id, title); insert into posts values (1, 'Foo Post'), (2, 'Bar Post'), (3, 'Other Post')";
+        setup.ExecuteNonQuery();
+        var foo = new SqliteQueryBuilder("posts").Where("title", "Foo Post");
+        Assert.Equal(1L, Assert.Single(foo.Sole(db, ["id"])).Value);
+        var row = foo.Select("id", "title").Sole(db);
+        Assert.Equal(new[] { "id", "title" }, row.Keys);
+        Assert.Equal("Foo Post", row["title"]);
+        Assert.Throws<RecordsNotFoundException>(() => new SqliteQueryBuilder("posts").Where("title", "Baz Post").Sole(db));
+        var error = Assert.Throws<MultipleRecordsFoundException>(() => new SqliteQueryBuilder("posts").Limit(1).Sole(db));
+        Assert.Equal(2, error.Count);
+        Assert.Equal("2 records were found.", error.Message);
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

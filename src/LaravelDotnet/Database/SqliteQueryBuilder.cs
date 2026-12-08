@@ -480,6 +480,18 @@ public sealed class SqliteQueryBuilder(string table)
         DbConnection connection, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null) =>
         First(connection, selectedColumns, transaction) ?? throw new RecordNotFoundException();
 
+    public IReadOnlyDictionary<string, object?> Sole(
+        DbConnection connection, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null)
+    {
+        var rows = Limit(2).Get(connection, selectedColumns, transaction);
+        return rows.Count switch
+        {
+            0 => throw new RecordsNotFoundException(),
+            1 => rows[0],
+            _ => throw new MultipleRecordsFoundException(rows.Count)
+        };
+    }
+
     public long Count(DbConnection connection, string column = "*", DbTransaction? transaction = null) =>
         Convert.ToInt64(Aggregate(connection, "count", column, transaction));
 
