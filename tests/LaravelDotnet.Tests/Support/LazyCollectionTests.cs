@@ -7,6 +7,35 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void GroupByBuildsOrderedGroupsAndOptionallyPreservesSourceKeys()
+    {
+        var rows = LazyCollection.Make(new Dictionary<string, object?> {
+            ["10"] = new { rating = 1, url = "1" }, ["20"] = new { rating = 1, url = "1" },
+            ["30"] = new { rating = 2, url = "2" }
+        });
+        var visited = new List<string>();
+        var groups = rows.TapEach((_, key) => visited.Add(key)).GroupBy("rating", preserveKeys: true);
+        Assert.Empty(visited);
+        Assert.Equal(new[] { "10", "20" }, Assert.IsType<Collection>(groups.First()).All().Keys);
+        Assert.Equal(new[] { "10", "20", "30" }, visited);
+        Assert.Equal(new[] { "0", "1" }, Assert.IsType<Collection>(rows.GroupBy("url").First()).All().Keys);
+        Assert.Equal(rows.Collect().GroupBy("rating", true).ToJson(), groups.Collect().ToJson());
+    }
+
+    [Fact]
+    public void GroupBySupportsMultipleMembershipsNestedFieldsAndEnumKeys()
+    {
+        var rows = LazyCollection.Make(new[] {
+            new { staff = Staff.Joe, roles = new[] { "author", "reviewer" } },
+            new { staff = Staff.Joe, roles = new[] { "reviewer" } }
+        });
+        var nested = Assert.IsType<Collection>(rows.GroupByMany(new[] { "staff", "roles" }, true).Get("1"));
+        Assert.Equal(new[] { "0" }, Assert.IsType<Collection>(nested.Get("author")).All().Keys);
+        Assert.Equal(new[] { "0", "1" }, Assert.IsType<Collection>(nested.Get("reviewer")).All().Keys);
+        Assert.Equal(new[] { "group-0", "group-1" }, rows.GroupByValue((_, key) => $"group-{key}").All().Keys);
+    }
+
+    [Fact]
     public void DuplicatesRetainLaterKeysAndRespectStrictComparison()
     {
         var rows = LazyCollection.Make(new object?[] { 1, 2, 1, "laravel", null, "laravel", "php", null });
