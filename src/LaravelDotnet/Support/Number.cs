@@ -6,6 +6,16 @@ namespace LaravelDotnet.Support;
 public static class Number
 {
     private static readonly AsyncLocal<CultureInfo?> Locale = new();
+
+    public static string Percentage(double number, int precision = 0, int? maxPrecision = null, string? locale = null)
+    {
+        var culture = CultureInfo.GetCultureInfo(locale ?? DefaultLocale);
+        var magnitude = Format(Math.Abs(number), precision, maxPrecision, culture.Name);
+        var negative = number < 0 && magnitude != Format(0, precision, maxPrecision, culture.Name);
+        // Let the culture supply the order and spacing of the sign and percent symbol.
+        var pattern = (negative ? -0.01m : 0.01m).ToString("P0", culture);
+        return pattern.Replace("1", magnitude, StringComparison.Ordinal);
+    }
     private static readonly string[] FileSizeUnits = ["B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
     private static readonly string[] LongUnits = ["", " thousand", " million", " billion", " trillion", " quadrillion"];
     private static readonly string[] ShortUnits = ["", "K", "M", "B", "T", "Q"];

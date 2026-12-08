@@ -6,6 +6,34 @@ namespace LaravelDotnet.Tests.Support;
 public class NumberFormatTests
 {
     [Fact]
+    public void FormatsPercentagePointsWithFixedOrMaximumPrecision()
+    {
+        Assert.Equal("0%", Number.Percentage(0, precision: 0));
+        Assert.Equal("0%", Number.Percentage(0));
+        Assert.Equal("1%", Number.Percentage(1));
+        Assert.Equal("10.00%", Number.Percentage(10, precision: 2));
+        Assert.Equal("100%", Number.Percentage(100));
+        Assert.Equal("100.00%", Number.Percentage(100, precision: 2));
+        Assert.Equal("100.123%", Number.Percentage(100.1234, maxPrecision: 3));
+        Assert.Equal("300%", Number.Percentage(300));
+        Assert.Equal("1,000%", Number.Percentage(1000));
+        Assert.Equal("2%", Number.Percentage(1.75));
+        Assert.Equal("1.75%", Number.Percentage(1.75, precision: 2));
+        Assert.Equal("1.750%", Number.Percentage(1.75, precision: 3));
+        Assert.Equal("0%", Number.Percentage(0.12345));
+        Assert.Equal("0.00%", Number.Percentage(0, precision: 2));
+        Assert.Equal("0.12%", Number.Percentage(0.12345, precision: 2));
+        Assert.Equal("0.1235%", Number.Percentage(0.12345, precision: 4));
+        Assert.Equal("0%", Number.Percentage(-0.4));
+        Assert.Equal("0.0%", Number.Percentage(-0.04, precision: 1));
+        Assert.Equal("-0.4%", Number.Percentage(-0.4, precision: 1));
+        Assert.Equal("-5%", Number.Percentage(-5));
+        Assert.Equal("1.25%", Number.Percentage(1.25, precision: 5, maxPrecision: 3));
+        Assert.Equal(0.125m.ToString("P1", System.Globalization.CultureInfo.GetCultureInfo("de")),
+            Number.Percentage(12.5, precision: 1, locale: "de"));
+    }
+
+    [Fact]
     public void FormatsFileSizesInBinaryStepsUpToYottabytes()
     {
         Assert.Equal("0 B", Number.FileSize(0));
