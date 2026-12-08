@@ -70,6 +70,8 @@ var config = new ConfigRepository(new Dictionary<string, object?>
 bool debug = config.GetValue<bool>("app.debug");
 ```
 
+Write a dotted path with `config["app.debug"] = true` or update several paths together with `SetMany`. `Push` and `Prepend` create a list when its key is missing. `Unset` assigns null and preserves the key, matching Laravel's configuration repository.
+
 [Laravel configuration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Config/RepositoryTest.php)
 
 ## Verify the port
