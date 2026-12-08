@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.Take(items, 3)` returns the first three entries. A negative limit takes entries from the end in source order. Integer keys are renumbered from zero, and named keys are preserved.
+
 `Arr.IsList(items)` checks for consecutive keys starting at zero in iteration order. Empty collections qualify. `Arr.IsAssoc(items)` recognizes named, sparse, or out-of-order keys.
 
 `Arr.Join(["a", "b", "c"], ", ", " and ")` returns `a, b and c`. Omit the final separator to use the same separator throughout a string sequence.
