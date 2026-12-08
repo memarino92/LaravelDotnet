@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+`cache.Integer("count")` and `cache.Float("ratio")` read numeric values and accept numeric strings validated for the requested type. Both support a fallback on cache misses. A fractional string such as `"1.5"` is valid for `Float` and throws `ArgumentException` for `Integer`.
+
 `cache.String("title")`, `cache.Boolean("enabled")`, and `cache.Array("settings")` read typed values. Each accepts a fallback for a cache miss. A missing value without a fallback or a value of the wrong type throws `ArgumentException`. Array reads return a copied map with string keys.
 
 `await cache.WithoutOverlappingAsync("report", GenerateReportAsync)` runs a callback while holding a named store lock, returns its result, and releases the lock when the callback finishes. The default wait is ten seconds. Set `waitFor` to zero for a single acquisition attempt or set `lockFor` to expire the lease after a chosen duration.
