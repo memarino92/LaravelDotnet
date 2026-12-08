@@ -79,15 +79,16 @@ public sealed partial class RequestInput
     private object? When(bool condition, string key, Func<object?, object?> callback, Func<object?>? fallback)
     {
         if (!condition) return fallback is null ? this : fallback();
-        var result = callback(Read(state.All, key.Split('.'), null));
-        return result switch
+        return CallbackResult(callback(Read(state.All, key.Split('.'), null)));
+    }
+
+    private object? CallbackResult(object? result) => result switch
         {
             null or false or "" or "0" or ICollection { Count: 0 } => this,
             sbyte or byte or short or ushort or int or uint or long or ulong or float or double or decimal
                 when Convert.ToDouble(result, CultureInfo.InvariantCulture) == 0 => this,
             _ => result
         };
-    }
 
     public Dictionary<string, object?> Only(params string[] keys)
     {

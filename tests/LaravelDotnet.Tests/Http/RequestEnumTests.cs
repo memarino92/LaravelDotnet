@@ -12,6 +12,24 @@ public class RequestEnumTests
     private enum Number { Minus = -1, Zero = 0, Plus = 1 }
 
     [Fact]
+    public async Task RunsCallbackOnlyForMatchingEnumValues()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.QueryString = new("?status=A&invalid=invalid&empty=&zero=0");
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Equal(Letter.First, input.WhenEnum<Letter>("status", value => value));
+        Assert.Equal("callback-First", input.WhenEnum<Letter>("status", value => $"callback-{value}"));
+        Assert.Equal(Number.Zero, input.WhenEnum<Number>("zero", value => value));
+        Assert.Same(input, input.WhenEnum<Letter>("status", _ => null));
+        foreach (var key in new[] { "invalid", "empty", "missing" })
+        {
+            Assert.Same(input, input.WhenEnum<Letter>(key, _ => throw new InvalidOperationException()));
+            Assert.Equal("default", input.WhenEnum<Letter>(key, _ => "wrong", () => "default"));
+        }
+        Assert.Same(input, input.WhenEnum<Number>("status", _ => "wrong"));
+    }
+
+    [Fact]
     public async Task ReadsNamedAndIntegerEnumValues()
     {
         var request = new DefaultHttpContext().Request;
