@@ -7,6 +7,38 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void HeartbeatFiresBeforeTheCurrentValueAtEachElapsedInterval()
+    {
+        var clock = new ManualClock();
+        var start = clock.GetUtcNow();
+        var output = new List<object?>();
+        var numbers = LazyCollection.Make(Enumerable.Range(1, 10).ToArray())
+            .TapEach(value => clock.Advance(TimeSpan.FromMinutes(value switch
+            {
+                3 => 2, 4 => 3, 6 => 2, 9 => 4, _ => 0
+            })))
+            .WithHeartbeat(TimeSpan.FromMinutes(5), () => output.Add(clock.GetUtcNow()), clock)
+            .TapEach(output.Add);
+        Assert.Equal(Enumerable.Range(1, 10).Cast<object?>(), numbers.All().Values);
+        Assert.Equal(new object?[] { 1, 2, 3, start.AddMinutes(5), 4, 5, 6, 7, 8, start.AddMinutes(11), 9, 10 }, output);
+    }
+
+    [Fact]
+    public void HeartbeatStartsItsIntervalWhenEachEnumerationBegins()
+    {
+        var clock = new ManualClock();
+        var calls = 0;
+        var rows = LazyCollection.Make(new Dictionary<string, object?> { ["a"] = 1, ["b"] = 2 })
+            .TapEach(_ => clock.Advance(TimeSpan.FromSeconds(1)))
+            .WithHeartbeat(2, () => calls++, clock);
+        clock.Advance(TimeSpan.FromHours(1));
+        Assert.Equal(new[] { "a" }, rows.Take(1).All().Keys);
+        Assert.Equal(0, calls);
+        Assert.Equal(new[] { "a", "b" }, rows.All().Keys);
+        Assert.Equal(1, calls);
+    }
+
+    [Fact]
     public void TakeUntilTimeoutIncludesAndReportsTheEntryAtTheDeadline()
     {
         var clock = new ManualClock();

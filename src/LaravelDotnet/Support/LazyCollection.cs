@@ -178,6 +178,32 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection TapEach(Action<object?> callback) => TapEach((value, _) => callback(value));
 
+    public LazyCollection WithHeartbeat(TimeSpan interval, Action callback, TimeProvider? timeProvider = null)
+    {
+        ArgumentNullException.ThrowIfNull(callback);
+        var seconds = interval.Ticks / TimeSpan.TicksPerSecond;
+        var clock = timeProvider ?? TimeProvider.System;
+        return new LazyCollection(Enumerate);
+
+        IEnumerable<KeyValuePair<string, object?>> Enumerate()
+        {
+            var last = clock.GetUtcNow().ToUnixTimeSeconds();
+            foreach (var pair in this)
+            {
+                var now = clock.GetUtcNow().ToUnixTimeSeconds();
+                if (now - last >= seconds)
+                {
+                    callback();
+                    last = now;
+                }
+                yield return pair;
+            }
+        }
+    }
+
+    public LazyCollection WithHeartbeat(int seconds, Action callback, TimeProvider? timeProvider = null) =>
+        WithHeartbeat(TimeSpan.FromSeconds(seconds), callback, timeProvider);
+
     public LazyCollection TakeUntilTimeout(DateTimeOffset deadline, Action<object?, string?>? onTimeout = null,
         TimeProvider? timeProvider = null)
     {
