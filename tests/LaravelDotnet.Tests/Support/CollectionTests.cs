@@ -6,6 +6,31 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void CountByCountsValuesInOrderOfFirstOccurrence()
+    {
+        var words = new Collection(new[] { "foo", "foo", "foo", "bar", "bar", "foobar" });
+        var frequencies = words.CountBy();
+        Assert.Equal(new[] { "foo", "bar", "foobar" }, frequencies.All().Keys);
+        Assert.Equal(new object?[] { 3, 2, 1 }, frequencies.All().Values);
+        var flags = new Collection(new[] { true, true, false, false, false });
+        Assert.Equal(new Dictionary<string, object?> { ["1"] = 2, ["0"] = 3 }, flags.CountBy().All());
+        var numbers = new Collection(new[] { 1, 5, 1, 5, 5, 1 });
+        Assert.Equal(new Dictionary<string, object?> { ["1"] = 3, ["5"] = 3 }, numbers.CountBy().All());
+        Assert.Empty(new Collection().CountBy());
+    }
+
+    [Fact]
+    public void CountBySelectsNestedFieldsEnumBackingValuesAndComputedKeys()
+    {
+        var rows = new Collection(new[] { new { item = new { status = Status.A } }, new { item = new { status = Status.B } },
+            new { item = new { status = Status.B } } });
+        Assert.Equal(new Dictionary<string, object?> { ["a"] = 1, ["B"] = 2 }, rows.CountBy("item.status").All());
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = 1, ["1"] = 2 },
+            rows.CountBy((_, key) => key == "0" ? DayOfWeek.Sunday : DayOfWeek.Monday).All());
+        Assert.Equal(3, rows.CountBy("missing").Get(""));
+    }
+
+    [Fact]
     public void ReduceFoldsValuesInOrderWithOptionalInitialState()
     {
         var rows = new Collection(new[] { 1, 2, 3 });
