@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Net;
+using System.Net.Sockets;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -14,7 +16,7 @@ public sealed partial class JsonValidator
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
-        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64
+        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -87,6 +89,7 @@ public sealed partial class JsonValidator
         "missing" => Rule.Missing, "prohibited" => Rule.Prohibited,
         "ascii" => Rule.Ascii,
         "base64" => Rule.Base64,
+        "ip" => Rule.Ip, "ipv4" => Rule.Ipv4, "ipv6" => Rule.Ipv6,
         "alpha" => Rule.Alpha, "alpha:ascii" => Rule.AlphaAscii,
         "alpha_num" or "alphanum" => Rule.AlphaNum, "alpha_num:ascii" or "alphanum:ascii" => Rule.AlphaNumAscii,
         "alpha_dash" or "alphadash" => Rule.AlphaDash, "alpha_dash:ascii" or "alphadash:ascii" => Rule.AlphaDashAscii,
@@ -154,6 +157,9 @@ public sealed partial class JsonValidator
                 Rule.Required when IsEmpty(value, blank) => "is required.",
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
+                Rule.Ip or Rule.Ipv4 or Rule.Ipv6 when !IsIpAddress(value, rule) =>
+                    rule == Rule.Ip ? "must be a valid IP address." :
+                    rule == Rule.Ipv4 ? "must be a valid IPv4 address." : "must be a valid IPv6 address.",
                 Rule.Base64 when kind != JsonValueKind.String || !IsCanonicalBase64(value.GetString()!) =>
                     "must be a valid Base64 string.",
                 Rule.Alpha or Rule.AlphaAscii when !IsAlphabetic(value, rule) =>
@@ -226,6 +232,20 @@ public sealed partial class JsonValidator
             .All(index => allowed.Contains(index.ToString(CultureInfo.InvariantCulture))),
         _ => false
     };
+
+    private static bool IsIpAddress(JsonElement value, Rule rule)
+    {
+        if (value.ValueKind != JsonValueKind.String) return false;
+        var text = value.GetString()!;
+        if (text.AsSpan().ContainsAnyExcept("0123456789abcdefABCDEF:.") || !IPAddress.TryParse(text, out var ip))
+            return false;
+        if (ip.AddressFamily == AddressFamily.InterNetwork)
+            return rule != Rule.Ipv6 && ip.ToString() == text;
+        if (rule == Rule.Ipv4) return false;
+        if (!text.Contains('.')) return true;
+        var tail = text[(text.LastIndexOf(':') + 1)..];
+        return IPAddress.TryParse(tail, out var ipv4) && ipv4.ToString() == tail;
+    }
 
     private static bool IsCanonicalBase64(string text)
     {

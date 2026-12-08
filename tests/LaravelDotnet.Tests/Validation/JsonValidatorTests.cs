@@ -403,6 +403,26 @@ public class JsonValidatorTests
         Assert.Equal("The foo field must be a valid Base64 string.", errors.First("foo"));
     }
 
+    [Theory]
+    [InlineData("aslsdlks", false, false)]
+    [InlineData("127.0.0.1", true, false)]
+    [InlineData("::1", false, true)]
+    [InlineData("2001:DB8::a", false, true)]
+    [InlineData("::ffff:192.0.2.1", false, true)]
+    [InlineData("::ffff:192.0.02.1", false, false)]
+    [InlineData("127.1", false, false)]
+    [InlineData("127.0.0.01", false, false)]
+    [InlineData("0x7f000001", false, false)]
+    [InlineData("[::1]", false, false)]
+    [InlineData("fe80::1%2", false, false)]
+    public void ValidatesIpAddressFamilies(string ip, bool ipv4, bool ipv6)
+    {
+        var json = JsonSerializer.Serialize(new { foo = ip });
+        Assert.Equal(ipv4 || ipv6, Validate(json, "ip").Count == 0);
+        Assert.Equal(ipv4, Validate(json, "ipv4").Count == 0);
+        Assert.Equal(ipv6, Validate(json, "ipv6").Count == 0);
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
