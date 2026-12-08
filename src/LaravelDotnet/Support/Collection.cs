@@ -648,19 +648,21 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     }
 
     private Collection SelectOccurrences(Func<object?, string, object?> selector, bool strict, bool duplicates)
+        => new(SelectOccurrences(this, selector, strict, duplicates));
+
+    internal static IEnumerable<KeyValuePair<string, object?>> SelectOccurrences(
+        IEnumerable<KeyValuePair<string, object?>> source, Func<object?, string, object?> selector, bool strict, bool duplicates)
     {
         var seen = new List<object?>();
-        var result = new Collection();
-        foreach (var (key, value) in this)
+        foreach (var (key, value) in source)
         {
             var selected = selector(Arr.Copy(value), key);
             var repeated = seen.Any(previous => previous is Collection a && selected is Collection b
                 ? strict ? ReferenceEquals(a, b) : Arr.ValuesEqual(a.items, b.items, false)
                 : Arr.ValuesEqual(previous, selected, strict));
             if (!repeated) seen.Add(selected);
-            if (repeated == duplicates) result.items.Add(key, duplicates ? selected : value);
+            if (repeated == duplicates) yield return KeyValuePair.Create(key, duplicates ? selected : value);
         }
-        return result;
     }
 
     public Collection Zip(IEnumerable other, params List<IEnumerable> additional)

@@ -51,6 +51,14 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection Reject() => Reject(Arr.Truthy);
 
+    public LazyCollection Unique(string? path = null, bool strict = false) => Unique(Collection.FieldSelector(path), strict);
+
+    public LazyCollection Unique(Func<object?, string, object?> selector, bool strict = false) =>
+        new(() => Collection.SelectOccurrences(this, selector, strict, duplicates: false));
+
+    public LazyCollection Unique(Func<object?, object?> selector, bool strict = false) =>
+        Unique((value, _) => selector(value), strict);
+
     public LazyCollection Take(int count) => new(() => count < 0
         ? Enumerable.TakeLast(this, (int)Math.Min(-(long)count, int.MaxValue))
         : Enumerable.Take(this, count));

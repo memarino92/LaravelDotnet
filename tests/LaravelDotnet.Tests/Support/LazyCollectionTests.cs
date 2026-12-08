@@ -6,6 +6,28 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void UniqueKeepsTheFirstKeyAndStartsFreshOnEachEnumeration()
+    {
+        var visited = new List<string>();
+        var rows = LazyCollection.Make(new object?[] { 1, "1", 2, 2, 3 });
+        var unique = rows.TapEach((_, key) => visited.Add(key)).Unique();
+        Assert.Equal(new[] { "0", "2" }, unique.Take(2).All().Keys);
+        Assert.Equal(new[] { "0", "1", "2" }, visited);
+        Assert.Equal(new[] { "0", "2", "4" }, unique.All().Keys);
+        Assert.Equal(new[] { "0", "2", "4" }, unique.All().Keys);
+        Assert.Equal(new[] { "0", "1", "2", "4" }, rows.Unique(strict: true).All().Keys);
+    }
+
+    [Fact]
+    public void UniqueCanSelectIdentityByNestedFieldOrCallback()
+    {
+        var rows = LazyCollection.Make(new[] { new { user = new { id = 1 } }, new { user = new { id = 1 } },
+            new { user = new { id = 2 } } });
+        Assert.Equal(new[] { "0", "2" }, rows.Unique("user.id").All().Keys);
+        Assert.Equal(new[] { "0", "1" }, rows.Unique((_, key) => int.Parse(key) % 2).All().Keys);
+    }
+
+    [Fact]
     public void LazyMapAndFilterPreserveKeysAndOnlyVisitNeededEntries()
     {
         var visited = new List<string>();
