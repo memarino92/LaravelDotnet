@@ -55,6 +55,15 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection SelectFields(params string[]? fields)
+    {
+        if (fields is null) return new(() => this);
+        var selected = fields.ToArray();
+        return new(() => Reindex(this.Select(pair => Arr.SelectRow(pair.Value, selected))));
+    }
+
+    public LazyCollection SelectFieldsFrom(Collection fields) => SelectFields(fields.Items.Values.Select(Arr.RowKey).ToArray());
+
     public LazyCollection Only(params string[]? keys)
     {
         if (keys is null) return new(() => this);

@@ -65,23 +65,26 @@ public static partial class Arr
     {
         var rows = new Dictionary<string, Dictionary<string, object?>>(StringComparer.Ordinal);
         foreach (var (key, item) in Entries(items))
-        {
-            var selected = new Dictionary<string, object?>(StringComparer.Ordinal);
-            foreach (var field in keys ?? [])
-            {
-                if (Accessible(item) || item is Collection)
-                {
-                    if (TryKey(item, field, out var value)) selected[field] = Copy(value);
-                }
-                else if (item is not null && item is not string && !item.GetType().IsValueType)
-                {
-                    var value = ObjectField(item, field);
-                    if (value is not null) selected[field] = Copy(value);
-                }
-            }
-            rows.Add(key, selected);
-        }
+            rows.Add(key, SelectRow(item, keys ?? []));
         return rows;
+    }
+
+    internal static Dictionary<string, object?> SelectRow(object? item, string[] fields)
+    {
+        var selected = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var field in fields)
+        {
+            if (Accessible(item) || item is Collection)
+            {
+                if (TryKey(item, field, out var value)) selected[field] = Copy(value);
+            }
+            else if (item is not null && item is not string && !item.GetType().IsValueType)
+            {
+                var value = ObjectField(item, field);
+                if (value is not null) selected[field] = Copy(value);
+            }
+        }
+        return selected;
     }
 
     public static Dictionary<string, TResult> MapSpread<TResult>(object items, Func<IReadOnlyList<object?>, TResult> selector) =>
