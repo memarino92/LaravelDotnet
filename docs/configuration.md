@@ -2,6 +2,8 @@
 
 ## Fluent attributes
 
+`new Fluent(new { name = "Taylor", age = 25 })` reads public instance fields and readable properties. Dictionaries keep their keys, and ordinary sequences receive numeric string keys in enumeration order.
+
 `fluent.ToJson()` encodes sequential numeric keys as a JSON array and named or sparse keys as a JSON object. This also applies to nested attribute maps. `ToPrettyJson()` uses four-space indentation. Both accept `JsonSerializerOptions`.
 
 `fluent.Get("user.name")` follows a dotted path through attributes. `fluent.Scope("authors.taylor.products")` returns an independent Fluent instance containing that subtree. A scalar becomes a single indexed attribute. Both methods accept a fallback for missing paths.
