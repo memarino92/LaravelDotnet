@@ -26,6 +26,8 @@
 
 After `var input = await request.ReadLaravelInputAsync()`, use `input.Uuid("id")` to read a `Guid?`. Missing and blank fields return null. A nonempty invalid value throws `FormatException`.
 
+`input.Ulid("id")` returns a nullable `LaravelDotnet.Support.Ulid` with value equality and uppercase text formatting. It accepts lowercase input, returns null for missing or blank fields, and throws `FormatException` for malformed identifiers.
+
 `request.BearerToken()` reads the Authorization header. It returns the text after the last case-insensitive `Bearer ` marker up to the next comma, or null when the marker is absent.
 
 `request.IsAjax()` checks for `X-Requested-With: XMLHttpRequest`. `request.IsPjax()` checks the `X-PJAX` header using Laravel's truthiness rules. `request.IsPrefetch()` recognizes `X-Moz`, `Purpose`, and `Sec-Purpose`, including `Sec-Purpose: prefetch;prerender`.

@@ -111,6 +111,22 @@ public class TypedRequestInputTests
         Assert.Throws<FormatException>(() => input.Uuid("invalid"));
     }
 
+    [Fact]
+    public async Task ReadsUlidValuesFromInput()
+    {
+        const string canonical = "01ARZ3NDEKTSV4RRFFQ69G5FAV";
+        var request = new DefaultHttpContext().Request;
+        request.QueryString = new($"?empty=&ulid={canonical}&lower={canonical.ToLowerInvariant()}&invalid=invalid&uuid=a0a2a2d2-0b87-4a18-83f2-2529882be2de");
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Null(input.Ulid("empty"));
+        Assert.Null(input.Ulid("missing"));
+        var ulid = Assert.IsType<LaravelDotnet.Support.Ulid>(input.Ulid("ulid"));
+        Assert.Equal(canonical, ulid.ToString());
+        Assert.Equal(ulid, input.Ulid("lower"));
+        Assert.Throws<FormatException>(() => input.Ulid("invalid"));
+        Assert.Throws<FormatException>(() => input.Ulid("uuid"));
+    }
+
     public static IEnumerable<object?[]> Cases()
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "typed-request-input.json");
