@@ -6,6 +6,29 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void FlatMapCombinesTheMappedRowsIntoOneCollection()
+    {
+        var people = new Collection(new[] { new { name = "taylor", hobbies = new[] { "programming", "basketball" } },
+            new { name = "adam", hobbies = new[] { "music", "powerlifting" } } });
+        var hobbies = people.FlatMap(row => new Fluent(row!).Get("hobbies"));
+        Assert.Equal(new[] { "programming", "basketball", "music", "powerlifting" }, hobbies.All().Values);
+        Assert.Equal(new[] { "0", "1", "2", "3" }, hobbies.All().Keys);
+        Assert.Equal(2, people.Count);
+    }
+
+    [Fact]
+    public void FlatMapPassesSourceKeysAndCollapsesExactlyOneLevel()
+    {
+        var rows = new Collection(new { first = 1, second = 2 });
+        var result = rows.FlatMap((value, key) => new Collection(new Dictionary<string, object?>
+            { [key] = new object?[] { value }, ["shared"] = value }));
+        Assert.Equal(new[] { "first", "shared", "second" }, result.All().Keys);
+        Assert.Equal(1, Assert.Single(Assert.IsType<object?[]>(result.Get("first"))));
+        Assert.Equal(2, result.Get("shared"));
+        Assert.Empty(rows.FlatMap(value => value));
+    }
+
+    [Fact]
     public void EachVisitsKeyedValuesInOrderUntilTheCallbackStops()
     {
         var rows = new Collection(new Dictionary<string, object?> { ["0"] = 1, ["1"] = 2, ["foo"] = "bar", ["bam"] = "baz" });
