@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.SubstrCount("ab🙂cd🙂ef", "🙂", 0, 6)` returns 2. It counts non-overlapping, case-sensitive matches within the optional range. Offset and length use the same Unicode code-point units as `Str.Substr`.
+
 `Str.ParseCallback("Controller@show")` returns the named tuple `(Target: "Controller", Method: "show")`. A callback without a method uses the optional default method or returns null for `Method`. PHP anonymous class names retain their embedded `@anonymous` marker.
 
 `Str.UcSplit("myPHPApp")` returns `["my", "P", "H", "P", "App"]`. Each Unicode uppercase letter starts a new part.
