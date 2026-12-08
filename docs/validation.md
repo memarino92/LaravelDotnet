@@ -1,5 +1,7 @@
 # JSON validation
 
+`present_with:a,b` requires the target key when either reference exists. `missing_with:a,b` requires it to be absent in the same circumstances. Use `present_with_all` or `missing_with_all` to trigger only when every reference exists. Explicit null values count as present.
+
 `required_with:a,b` requires a value when either reference has a nonempty value. `required_with_all` requires both references to be nonempty. `required_without` triggers when either reference is missing or empty, and `required_without_all` triggers when both are missing or empty. Zero and false count as nonempty.
 
 `confirmed` on `password` requires a matching `password_confirmation` in the same object, including inside wildcard rows. Use `confirmed:passwordConfirmation` to specify a different confirmation field. The rule compares values with strict equality.
