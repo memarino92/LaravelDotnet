@@ -4,6 +4,22 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string ChopStart(string subject, params string[] prefixes)
+    {
+        foreach (var prefix in prefixes)
+            if (prefix.Length > 0 && subject.StartsWith(prefix, StringComparison.Ordinal))
+                return subject[prefix.Length..];
+        return subject;
+    }
+
+    public static string ChopEnd(string subject, params string[] suffixes)
+    {
+        foreach (var suffix in suffixes)
+            if (suffix.Length > 0 && subject.EndsWith(suffix, StringComparison.Ordinal))
+                return subject[..^suffix.Length];
+        return subject;
+    }
+
     public static string Singular(string word) => EnglishInflector.Singular.Inflect(word);
 
     public static string Plural(string word, long count = 2, bool prependCount = false)

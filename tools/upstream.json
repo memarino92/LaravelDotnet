@@ -10,6 +10,12 @@
     }
   },
   "fixtures": {
+    "string-chop": {
+      "exporter": "export-string-chop.php",
+      "files": {
+        "tests/Support/SupportStrTest.php": "0f98e271a84e3f94ecfecd666c75a79fd3fa99ece23dfaff1827ea6a37615655"
+      }
+    },
     "english-inflection-rules": {
       "dependency": "inflector",
       "exporter": "export-inflection-rules.php",
