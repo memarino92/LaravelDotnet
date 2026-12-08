@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+Tagged reads, writes, counters, and bulk lookups accept enum keys. By default the key is the enum's integer value in decimal. Use `JsonStringEnumMemberName` on members to select string backing names. Bulk results expose the resolved string keys.
+
 Read several keys from a tag set with `tagged.Many(keys)`. Use `tagged.Many(defaultsByKey)` for individual fallbacks or `tagged.GetMultiple(keys, fallback)` for a shared fallback. Results use the requested keys in input order.
 
 `cache.Tags("votes").Increment("count")` and `Decrement("count", amount)` update a counter atomically within its tag set. A missing counter starts at zero. Clearing a participating tag invalidates the counter along with the other tagged values.

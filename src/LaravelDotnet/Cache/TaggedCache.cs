@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Cache;
 
@@ -18,6 +19,15 @@ public sealed class TaggedCache
     {
         lock (repository.Store.SyncRoot) return repository.Get(ItemKey(key), fallback);
     }
+
+    public object? Get<T>(T key, object? fallback = null) where T : struct, Enum => Get(EnumNames<T>.Key(key), fallback);
+    public bool Put<T>(T key, object? value, TimeSpan? ttl = null) where T : struct, Enum => Put(EnumNames<T>.Key(key), value, ttl);
+    public long Increment<T>(T key, long amount = 1) where T : struct, Enum => Increment(EnumNames<T>.Key(key), amount);
+    public long Decrement<T>(T key, long amount = 1) where T : struct, Enum => Decrement(EnumNames<T>.Key(key), amount);
+    public Dictionary<string, object?> Many<T>(IEnumerable<T> keys) where T : struct, Enum =>
+        Many(keys.Select(EnumNames<T>.Key));
+    public Dictionary<string, object?> GetMultiple<T>(IEnumerable<T> keys, object? fallback = null) where T : struct, Enum =>
+        GetMultiple(keys.Select(EnumNames<T>.Key), fallback);
 
     public bool Put(string key, object? value, TimeSpan? ttl = null)
     {

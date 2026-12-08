@@ -5,6 +5,32 @@ namespace LaravelDotnet.Tests.Cache;
 
 public class TaggedCacheTests
 {
+    private enum FruitKey
+    {
+        [System.Text.Json.Serialization.JsonStringEnumMemberName("a")] Apple,
+        [System.Text.Json.Serialization.JsonStringEnumMemberName("e")] Empty,
+        [System.Text.Json.Serialization.JsonStringEnumMemberName("b")] Banana
+    }
+
+    [Fact]
+    public void EnumKeysUseTheirBackingValuesForReadsWritesAndCounters()
+    {
+        var tagged = new CacheRepository(new()).Tags("fruit");
+        tagged.Put(FruitKey.Apple, "apple");
+        tagged.Put("b", "banana");
+        FruitKey[] keys = [FruitKey.Apple, FruitKey.Empty, FruitKey.Banana];
+        var result = tagged.Many(keys);
+        Assert.Equal(new[] { "a", "e", "b" }, result.Keys);
+        Assert.Equal(new object?[] { "apple", null, "banana" }, result.Values);
+        Assert.Equal(547, tagged.GetMultiple(keys, 547)["e"]);
+        tagged.Put(FruitKey.Apple, 5);
+        Assert.Equal(6, tagged.Increment(FruitKey.Apple));
+        Assert.Equal(5, tagged.Decrement(FruitKey.Apple));
+        Assert.Equal(5L, tagged.Get("a"));
+        tagged.Put(DayOfWeek.Friday, "fri");
+        Assert.Equal("fri", tagged.Get("5"));
+    }
+
     [Fact]
     public void BulkReadsRetainRequestedKeysAndUseDefaultsWithinTheSelectedTags()
     {
