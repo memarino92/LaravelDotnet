@@ -56,6 +56,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `FindOr(connection, id, fallback)` returns the matching row or calls the fallback and returns its value. Pass selected columns after the fallback to limit the returned fields. The return type is `object?` because the fallback can supply a different type.
 
+`Sole(connection)` requires exactly one matching row and accepts the same optional columns and transaction as `First`. It sets a two-row limit to detect duplicates. An empty result throws `RecordsNotFoundException`. A second row throws `MultipleRecordsFoundException` with a `Count` of two.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
