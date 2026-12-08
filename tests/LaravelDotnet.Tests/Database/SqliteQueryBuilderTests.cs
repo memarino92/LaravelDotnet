@@ -261,6 +261,36 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void BindsMembershipValuesInTheirOriginalOrder()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereIn("id", new[] { 1, 2, 3 })
+            .OrWhereNotIn("id", new[] { 4, 5 });
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"id\" in (@p0, @p1, @p2) or \"id\" not in (@p3, @p4)", command.CommandText);
+        Assert.Equal(new object[] { 1, 2, 3, 4, 5 }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+    }
+
+    [Fact]
+    public void EmptyMembershipListsCompileToConstantsWithoutAddingBindings()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").Where("id", 1)
+            .OrWhereIn("id", Array.Empty<int>()).WhereNotIn("id", Array.Empty<int>());
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"id\" = @p0 or 0 = 1 and 1 = 1", command.CommandText);
+        Assert.Single(command.Parameters);
+    }
+
+    [Fact]
+    public void RejectsNestedMembershipListsBeforeAddingBindings()
+    {
+        var query = new SqliteQueryBuilder("users");
+        Assert.Throws<ArgumentException>(() => query.WhereIn("id", new object[] { 1, new[] { 2, 3 } }));
+        Assert.Equal("select * from \"users\" where \"id\" = @p0", query.Where("id", 7).ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

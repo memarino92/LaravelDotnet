@@ -95,6 +95,35 @@ public sealed class SqliteQueryBuilder(string table)
         return name;
     }
 
+    public SqliteQueryBuilder WhereIn<T>(string column, IEnumerable<T> values) =>
+        AddMembership("and", column, values, false);
+
+    public SqliteQueryBuilder WhereNotIn<T>(string column, IEnumerable<T> values) =>
+        AddMembership("and", column, values, true);
+
+    public SqliteQueryBuilder OrWhereIn<T>(string column, IEnumerable<T> values) =>
+        AddMembership("or", column, values, false);
+
+    public SqliteQueryBuilder OrWhereNotIn<T>(string column, IEnumerable<T> values) =>
+        AddMembership("or", column, values, true);
+
+    private SqliteQueryBuilder AddMembership<T>(string conjunction, string column, IEnumerable<T> values, bool negate)
+    {
+        var identifier = Wrap(column);
+        var items = values.ToArray();
+        if (items.Any(item => item is System.Collections.IEnumerable and not string and not byte[]))
+            throw new ArgumentException("Membership values must be a flat sequence.", nameof(values));
+
+        if (items.Length == 0)
+            AddPredicate(conjunction, negate ? "1 = 1" : "0 = 1");
+        else
+        {
+            var parameters = string.Join(", ", items.Select(item => Bind(item)));
+            AddPredicate(conjunction, $"{identifier} {(negate ? "not in" : "in")} ({parameters})");
+        }
+        return this;
+    }
+
     public SqliteQueryBuilder WhereBetween(string column, object? lower, object? upper) =>
         AddRange("and", column, "between", lower, upper);
 
