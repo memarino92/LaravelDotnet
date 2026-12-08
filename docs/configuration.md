@@ -2,6 +2,8 @@
 
 ## Collections
 
+`FirstWhere("material", "paper")` returns the first matching row or null. It accepts the same field comparisons as `WhereField`, or a predicate over the value and optionally its key. Evaluation stops at the first match.
+
 `WhereField("price", ">=", 10)` filters rows by a field comparison and preserves their keys. The two-argument form uses loose equality. Use `"==="` for strict equality, or pass just the path for Laravel's comparison with true. Use `Filter` for callback predicates.
 
 `WhereBetween("price", bounds)` keeps rows whose field lies between the first and last bounds, including both endpoints. `WhereNotBetween` keeps rows outside that range. Pass a null path to compare whole values. Both methods preserve keys.

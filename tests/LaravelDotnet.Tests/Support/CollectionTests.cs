@@ -5,6 +5,33 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void FirstWhereReturnsTheFirstMatchingRowOrNull()
+    {
+        var book = new { material = "paper", type = "book" };
+        var gasket = new { material = "rubber", type = "gasket" };
+        var rows = new Collection(new[] { book, gasket });
+        Assert.Same(book, rows.FirstWhere("material", "paper"));
+        Assert.Same(gasket, rows.FirstWhere("material", "rubber"));
+        Assert.Null(rows.FirstWhere("material", "nonexistent"));
+        Assert.Null(rows.FirstWhere("nonexistent", "key"));
+        Assert.Same(book, rows.FirstWhere(value => ReferenceEquals(value, book) ? true : throw new InvalidOperationException()));
+        Assert.Same(gasket, rows.FirstWhere((_, key) => key == "1"));
+        Assert.Null(rows.FirstWhere(_ => false));
+    }
+
+    [Fact]
+    public void FirstWhereComparesEnumBackingValuesAndSupportsExplicitOperators()
+    {
+        var first = new { id = 1, status = Status.A };
+        var second = new { id = 2, status = Status.B };
+        var rows = new Collection(new[] { first, second });
+        Assert.Same(first, rows.FirstWhere("status", "a"));
+        Assert.Same(second, rows.FirstWhere("status", Status.B));
+        Assert.Same(second, rows.FirstWhere("id", ">", 1));
+        Assert.Same(first, rows.FirstWhere("id"));
+    }
+
     [Theory]
     [InlineData("=", "23")]
     [InlineData("==", "23")]

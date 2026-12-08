@@ -1066,6 +1066,17 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public object? First(Func<object?, bool> predicate, object? fallback = null) =>
         First((value, _) => predicate(value), fallback);
 
+    public object? FirstWhere(string? path) => FirstWhere(path, "=", true);
+
+    public object? FirstWhere(string? path, object? expected) => FirstWhere(path, "=", expected);
+
+    public object? FirstWhere(string? path, string comparison, object? expected) =>
+        First(FieldPredicate(path, comparison, expected));
+
+    public object? FirstWhere(Func<object?, bool> predicate) => First(predicate);
+
+    public object? FirstWhere(Func<object?, string, bool> predicate) => First(predicate);
+
     public object? Last(Func<object?, string, bool>? predicate = null, object? fallback = null) =>
         Arr.Last(this, predicate, fallback);
 
