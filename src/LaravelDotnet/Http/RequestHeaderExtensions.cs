@@ -4,6 +4,24 @@ namespace LaravelDotnet.Http;
 
 public static class RequestHeaderExtensions
 {
+    public static Dictionary<string, string?[]> Header(this HttpRequest request) =>
+        request.Headers.GroupBy(pair => HeaderName(pair.Key), StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.SelectMany(pair => pair.Value).ToArray());
+
+    public static string? Header(this HttpRequest request, string key, string? fallback = null)
+    {
+        var name = key.Replace('_', '-');
+        foreach (var pair in request.Headers)
+            if (pair.Key.Replace('_', '-').Equals(name, StringComparison.OrdinalIgnoreCase))
+                return pair.Value.FirstOrDefault() ?? fallback;
+        return fallback;
+    }
+
+    private static string HeaderName(string key) => key.Replace('_', '-').ToLowerInvariant();
+
+    public static bool HasHeader(this HttpRequest request, string key) => request.Header(key) is not null;
+    public static string? UserAgent(this HttpRequest request) => request.Header("User-Agent");
+
     public static Dictionary<string, string> Cookie(this HttpRequest request) =>
         request.Cookies.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
 
