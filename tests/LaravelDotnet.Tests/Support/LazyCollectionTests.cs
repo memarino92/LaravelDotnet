@@ -7,6 +7,37 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void MappedGroupsReturnArraysOrLazyCollectionsInFirstSeenOrder()
+    {
+        var rows = LazyCollection.Make(new[] { "A", "B", "C", "B" });
+        static (string, object?) Select(object? name, string key) => ((string)name!, int.Parse(key) + 1);
+        var arrays = rows.MapToDictionary(Select).All();
+        Assert.Equal(new[] { "A", "B", "C" }, arrays.Keys);
+        Assert.Equal(new object?[] { 1 }, Assert.IsType<object?[]>(arrays["A"]));
+        Assert.Equal(new object?[] { 2, 4 }, Assert.IsType<object?[]>(arrays["B"]));
+        Assert.Equal(new object?[] { 3 }, Assert.IsType<object?[]>(arrays["C"]));
+        var groups = rows.MapToGroups(Select).All();
+        foreach (var (key, values) in arrays)
+            Assert.Equal((object?[])values!, Assert.IsType<LazyCollection>(groups[key]).All().Values);
+    }
+
+    [Fact]
+    public void MappedGroupsKeepNumericKeysAndReadTheSourceOnEnumeration()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Make(new[] { 1, 2, 3, 2, 1 });
+        var groups = rows.TapEach(visits.Add).MapToGroups((value, key) => (value!.ToString()!, key));
+        Assert.Empty(visits);
+        var all = groups.All();
+        Assert.Equal(new object?[] { 1, 2, 3, 2, 1 }, visits);
+        Assert.Equal(new[] { "1", "2", "3" }, all.Keys);
+        Assert.Equal(new object?[] { "0", "4" }, Assert.IsType<LazyCollection>(all["1"]).All().Values);
+        Assert.Equal(new object?[] { "1", "3" }, Assert.IsType<LazyCollection>(all["2"]).All().Values);
+        Assert.Equal(new object?[] { "2" }, Assert.IsType<LazyCollection>(all["3"]).All().Values);
+        Assert.Equal(visits, rows.All().Values);
+    }
+
+    [Fact]
     public void GroupByBuildsOrderedGroupsAndOptionallyPreservesSourceKeys()
     {
         var rows = LazyCollection.Make(new Dictionary<string, object?> {
