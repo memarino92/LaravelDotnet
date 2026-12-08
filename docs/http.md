@@ -1,5 +1,7 @@
 # HTTP requests
 
+`request.Cookie("name", "Guest")` reads a named cookie and uses the fallback when the name is missing. `request.Cookie()` returns all cookies exposed by ASP.NET Core, and `request.HasCookie("name")` checks for an exact name match.
+
 `input.Array()` returns all input as a dictionary. `input.Array("users")` returns one field as a PHP-style array with string keys, including `"0"`, `"1"`, and so on for indexed values. A scalar occupies key `"0"` and a missing field gives an empty dictionary. `input.Array(["users", "email"])` selects fields by name.
 
 `input.String("name")` and its alias `input.Str("name")` return a .NET string. Text retains its original formatting. Numbers use PHP's string representation. Supply `strict: true` with a fallback to use that fallback for booleans, nulls, and arrays.
