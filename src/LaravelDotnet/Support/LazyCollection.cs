@@ -10,6 +10,28 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     private LazyCollection(Func<IEnumerable<KeyValuePair<string, object?>>> entries) => this.entries = entries;
 
+    public static LazyCollection Range(int from, int to, int step = 1)
+    {
+        if (step == 0) throw new ArgumentOutOfRangeException(nameof(step));
+        var stride = Math.Abs((long)step);
+        var increment = from <= to ? stride : -stride;
+        return new LazyCollection(Enumerate);
+
+        IEnumerable<KeyValuePair<string, object?>> Enumerate()
+        {
+            long index = 0;
+            for (long value = from; increment > 0 ? value <= to : value >= to; value += increment)
+                yield return KeyValuePair.Create<string, object?>((index++).ToString(CultureInfo.InvariantCulture), (int)value);
+        }
+    }
+
+    public static LazyCollection Times(int count, Func<int, object?>? callback = null)
+    {
+        if (count < 1) return Make();
+        var numbers = Range(1, count);
+        return callback is null ? numbers : numbers.Map(value => callback((int)value!));
+    }
+
     public static LazyCollection Make(object? items = null)
     {
         if (items is LazyCollection lazy) return new LazyCollection(() => lazy);

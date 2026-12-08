@@ -7,6 +7,42 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Theory]
+    [InlineData(1, 5, 1, new[] { 1, 2, 3, 4, 5 })]
+    [InlineData(-2, 2, 1, new[] { -2, -1, 0, 1, 2 })]
+    [InlineData(-4, -2, 1, new[] { -4, -3, -2 })]
+    [InlineData(5, 1, 1, new[] { 5, 4, 3, 2, 1 })]
+    [InlineData(2, -2, 1, new[] { 2, 1, 0, -1, -2 })]
+    [InlineData(-2, -4, 1, new[] { -2, -3, -4 })]
+    [InlineData(1, 6, -2, new[] { 1, 3, 5 })]
+    [InlineData(5, 2, 8, new[] { 5 })]
+    public void RangeStreamsInEitherDirection(int from, int to, int step, int[] expected)
+    {
+        Assert.Equal(expected.Cast<object?>(), LazyCollection.Range(from, to, step).All().Values);
+    }
+
+    [Fact]
+    public void RangeRejectsZeroStepAndCanReadPartOfTheFullIntegerRange()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => LazyCollection.Range(1, 5, 0));
+        var first = LazyCollection.Range(int.MinValue, int.MaxValue).Take(2).All();
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = int.MinValue, ["1"] = int.MinValue + 1 }, first);
+    }
+
+    [Fact]
+    public void TimesInvokesItsCallbackOnlyForRequestedEntries()
+    {
+        var visits = new List<int>();
+        var rows = LazyCollection.Times(2, number => { visits.Add(number); return $"slug-{number}"; });
+        Assert.Empty(visits);
+        Assert.Equal("slug-1", rows.Take(1).All()["0"]);
+        Assert.Equal(new object?[] { "slug-1", "slug-2" }, rows.All().Values);
+        Assert.Equal(new[] { 1, 1, 2 }, visits);
+        Assert.Empty(LazyCollection.Times(0));
+        Assert.Empty(LazyCollection.Times(-4));
+        Assert.Equal(new object?[] { 1, 2, 3, 4, 5 }, LazyCollection.Times(5).All().Values);
+    }
+
+    [Theory]
     [InlineData(2, 0, 2)]
     [InlineData(3, 1, 2)]
     [InlineData(3, 4, 0)]
