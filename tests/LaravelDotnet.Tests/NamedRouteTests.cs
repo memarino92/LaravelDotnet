@@ -44,6 +44,42 @@ public class NamedRouteTests(NamedRouteApp app) : IClassFixture<NamedRouteApp>
         Assert.Equal(post, await client.GetStringAsync(path));
     }
 
+    // RoutingUrlGeneratorTest::testBasicRouteGeneration
+    [Fact]
+    public void BindsPositionsInTemplateOrderAfterNamedValues()
+    {
+        var context = app.Context();
+        Assert.Equal("/foo/taylor/breeze/otwell?fly=wall",
+            context.RouteUrl("bar", ["taylor", "otwell"], absolute: false, named: new { fly = "wall" }));
+        Assert.Equal("/foo/otwell/breeze/taylor",
+            context.RouteUrl("bar", ["otwell"], absolute: false, named: new { boom = "taylor" }));
+        Assert.Equal("/foo/taylor/breeze/otwell?wall&woz",
+            context.RouteUrl("bar", ["wall", "woz"], absolute: false, named: new { boom = "otwell", baz = "taylor" }));
+    }
+
+    // RoutingUrlGeneratorTest::testUrlGenerationWithOptionalParameters
+    [Fact]
+    public void BindsScalarsAndTrailingOptionalValues()
+    {
+        var context = app.Context();
+        Assert.Equal("/post/0", context.RouteUrl("post.method", 0, absolute: false));
+        Assert.Equal("/post/taylor", context.RouteUrl("post.method", "taylor", absolute: false));
+        Assert.Equal("/post/1/2", context.RouteUrl("post.method", [1, 2], absolute: false));
+        Assert.Equal("/post/1/2", context.RouteUrl("post.method", new[] { 1, 2 }, absolute: false));
+        var error = Assert.Throws<InvalidOperationException>(() => context.RouteUrl("bar", ["taylor"], absolute: false));
+        Assert.Contains("Missing parameter: boom", error.Message);
+    }
+
+    // RoutingUrlGeneratorTest::testNumericQueryParametersAreUrlEncoded
+    [Fact]
+    public void EncodesExtraPositionsAsBareQueryEntries()
+    {
+        var context = app.Context();
+        Assert.Equal("/?a=1&expires%3D", context.RouteUrl("home", ["expires="], absolute: false, named: new { a = 1 }));
+        Assert.Equal("https://www.foo.com:8443/app/posts/taylor?foo%20bar&x%26y",
+            context.RouteUrl("posts.show", ["taylor", "foo bar", "x&y"]));
+    }
+
     // testUrlGenerationThrowsExceptionForMissingParametersWithMeaningfulMessage
     [Fact]
     public void ReportsMissingRequiredValuesEvenWhenPresentOnTheCurrentRequest()
@@ -88,6 +124,7 @@ public sealed class NamedRouteApp : IAsyncLifetime
         app = builder.Build();
         app.MapLaravelGet("/", () => "home").WithName("home");
         app.MapLaravelGet("foo/{baz}/breeze/{boom}", () => "bar").WithName("bar");
+        app.MapLaravelGet("post/{post}/{method?}", () => "post").WithName("post.method");
         app.MapLaravelGet("posts/{post:slug?}", (string? post) => post ?? "index").WithName("posts.show");
         app.MapLaravelGet("/latest", (HttpContext context) =>
             Results.LocalRedirect(context.RouteUrl("posts.show", new { post = "first-post" }, absolute: false)));
