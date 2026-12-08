@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void EveryChecksAllRowsByFieldOrPredicateAndAcceptsAnEmptyCollection()
+    {
+        var empty = new Collection();
+        Assert.True(empty.Every("key", "value"));
+        Assert.True(empty.Every(_ => throw new InvalidOperationException()));
+        var rows = new Collection(new[] { new { age = 18 }, new { age = 20 }, new { age = 20 } });
+        Assert.False(rows.Every("age", 18));
+        Assert.True(rows.Every(row => new Fluent(row!).Integer("age") >= 18));
+        Assert.False(rows.Every(row => new Fluent(row!).Integer("age") >= 20));
+        Assert.True(new Collection(new object?[] { null, null }).Every(value => value is null));
+        var active = new Collection(new[] { new { active = true }, new { active = true } });
+        Assert.True(active.Every("active"));
+        Assert.False(active.Concat(new[] { new { active = false } }).Every("active"));
+    }
+
+    [Fact]
+    public void EverySuppliesOriginalKeysAndStopsOnTheFirstFailure()
+    {
+        var rows = new Collection(new { start = 1, stop = 2, unreachable = 3 });
+        Assert.False(rows.Every((_, key) => key switch
+        {
+            "start" => true, "stop" => false, _ => throw new InvalidOperationException()
+        }));
+    }
+
+    [Fact]
     public void MembershipChecksValuesUsingLooseOrStrictComparison()
     {
         var numbers = new Collection(new[] { 1, 3, 5 });
