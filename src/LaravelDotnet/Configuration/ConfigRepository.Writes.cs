@@ -37,7 +37,7 @@ public sealed partial class ConfigRepository
         lock (writeLock)
         {
             if (!TryFind(items, key, out var existing) || (!prepend && existing is null))
-                existing = Array.Empty<object?>();
+                existing = System.Array.Empty<object?>();
             object updated = existing switch
             {
                 object?[] list => prepend ? list.Prepend(owned).ToArray() : list.Append(owned).ToArray(),

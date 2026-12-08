@@ -22,6 +22,8 @@
 
 `Arr.String`, `Arr.Boolean`, `Arr.Integer`, and `Arr.Float` read typed scalar values by path. Pass a typed fallback for missing keys. A missing key without a fallback, a present null, or a mismatched type throws `ArgumentException`. Integer and floating-point results use `long` and `double`.
 
+`Arr.Array(items, "settings.roles")` reads a list or dictionary as a copied map with string keys. Indexed entries use keys such as `"0"`. Supply a list or dictionary fallback for missing paths. A present scalar or null throws `ArgumentException`.
+
 `Arr.Map(items, (value, key) => ...)` transforms values and preserves their keys. Use `Arr.MapWithKeys` when each callback supplies its own key-value pairs. Later values replace earlier values with the same key. Both helpers also accept a value-only callback.
 
 `Arr.CrossJoin([sizes, colors])` returns one row per combination, with colors varying fastest. An empty dimension produces no rows. Zero dimensions produce one empty row.
