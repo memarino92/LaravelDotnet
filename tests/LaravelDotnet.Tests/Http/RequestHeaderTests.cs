@@ -7,6 +7,23 @@ namespace LaravelDotnet.Tests.Http;
 public class RequestHeaderTests
 {
     [Theory]
+    [InlineData("Bearer fooBearerbar", "fooBearerbar")]
+    [InlineData("bearer fooBearerbar", "fooBearerbar")]
+    [InlineData("Basic foo, Bearer bar", "bar")]
+    [InlineData("Bearer foo,bar", "foo")]
+    [InlineData("bearer foo,bar", "foo")]
+    [InlineData("foo,bar", null)]
+    [InlineData("Bearer first, Bearer second", "second")]
+    [InlineData("Bearer ", "")]
+    [InlineData(null, null)]
+    public void ExtractsBearerToken(string? header, string? expected)
+    {
+        var request = new DefaultHttpContext().Request;
+        if (header is not null) request.Headers.Authorization = header;
+        Assert.Equal(expected, request.BearerToken());
+    }
+
+    [Theory]
     [InlineData("X-Moz", "", false)]
     [InlineData("X-Moz", "prefetch", true)]
     [InlineData("X-Moz", "Prefetch", true)]
