@@ -9,7 +9,8 @@ using Microsoft.AspNetCore.Http;
 namespace LaravelDotnet.Routing;
 
 public sealed record HttpRateLimit(string Name, int MaxAttempts, int DecaySeconds,
-    Func<HttpContext, string>? PartitionBy = null);
+    Func<HttpContext, string>? PartitionBy = null, Func<HttpResponse, bool>? CountWhen = null,
+    Func<HttpContext, IResult>? RejectionResponse = null);
 
 public static class ThrottleExtensions
 {
@@ -34,33 +35,43 @@ public static class ThrottleExtensions
             var next = endpoint.RequestDelegate!;
             endpoint.RequestDelegate = async context =>
             {
-                var windows = policies.Select(p => (WindowKey(p, context), p.MaxAttempts, p.DecaySeconds)).Distinct().ToArray();
-                var decision = limiter.Consume(windows);
-                context.Response.OnStarting(() =>
+                var rules = policies.Select(p => (Policy: p, Window: new RateLimiter.Window(WindowKey(p, context),
+                    p.MaxAttempts, p.DecaySeconds, p.CountWhen is not null))).DistinctBy(r => r.Window.Key).ToArray();
+                var rejection = limiter.TryConsume(rules.Select(r => r.Window).ToArray());
+                if (rejection is { } blocked)
                 {
+                    var policy = rules[blocked.Index].Policy;
                     var headers = context.Response.Headers;
-                    if (decision.RetryAfter is { } retry)
-                    {
-                        headers.RetryAfter = retry.ToString(CultureInfo.InvariantCulture);
-                        headers["X-RateLimit-Reset"] = decision.ResetAt!.Value.ToString(CultureInfo.InvariantCulture);
-                    }
-                    else if (long.TryParse(headers["X-RateLimit-Remaining"], CultureInfo.InvariantCulture, out var existing)
-                        && existing <= decision.Remaining) return Task.CompletedTask;
-
-                    headers["X-RateLimit-Limit"] = decision.Limit.ToString(CultureInfo.InvariantCulture);
-                    headers["X-RateLimit-Remaining"] = decision.Remaining.ToString(CultureInfo.InvariantCulture);
-                    return Task.CompletedTask;
-                });
-                if (decision.RetryAfter.HasValue)
-                {
-                    context.Response.StatusCode = StatusCodes.Status429TooManyRequests;
-                    await context.Response.WriteAsJsonAsync(new { message = "Too Many Attempts." }, context.RequestAborted);
+                    headers.RetryAfter = blocked.RetryAfter.ToString(CultureInfo.InvariantCulture);
+                    headers["X-RateLimit-Reset"] = blocked.ResetAt.ToString(CultureInfo.InvariantCulture);
+                    SetBudgetHeaders(headers, policy.MaxAttempts, 0);
+                    var response = policy.RejectionResponse?.Invoke(context)
+                        ?? Results.Json(new { message = "Too Many Attempts." }, statusCode: StatusCodes.Status429TooManyRequests);
+                    await response.ExecuteAsync(context);
                     return;
                 }
+                context.Response.OnStarting(() =>
+                {
+                    foreach (var (policy, window) in rules)
+                    {
+                        if (policy.CountWhen?.Invoke(context.Response) == true)
+                            limiter.Hit(window.Key, window.Seconds);
+                        SetBudgetHeaders(context.Response.Headers, window.Limit, limiter.Remaining(window.Key, window.Limit));
+                    }
+                    return Task.CompletedTask;
+                });
                 await next(context);
             };
         });
         return route;
+    }
+
+    private static void SetBudgetHeaders(IHeaderDictionary headers, int limit, long remaining)
+    {
+        if (long.TryParse(headers["X-RateLimit-Remaining"], CultureInfo.InvariantCulture, out var existing) && existing <= remaining)
+            return;
+        headers["X-RateLimit-Limit"] = limit.ToString(CultureInfo.InvariantCulture);
+        headers["X-RateLimit-Remaining"] = remaining.ToString(CultureInfo.InvariantCulture);
     }
 
     private static string WindowKey(HttpRateLimit policy, HttpContext context)
