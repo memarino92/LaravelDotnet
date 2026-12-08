@@ -27,7 +27,7 @@ public static partial class Arr
         _ => true
     };
 
-    private static bool ValuesEqual(object? left, object? right, bool strict)
+    internal static bool ValuesEqual(object? left, object? right, bool strict)
     {
         if (!strict && (left is bool || right is bool)) return Truthy(left) == Truthy(right);
         if (left is null || right is null)

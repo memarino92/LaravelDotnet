@@ -59,6 +59,21 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Skip(int count) => Slice(count);
 
+    public Collection SkipWhile(Func<object?, string, bool> predicate) =>
+        new(Enumerable.SkipWhile(this, entry => predicate(entry.Value, entry.Key)));
+
+    public Collection TakeWhile(Func<object?, string, bool> predicate) =>
+        new(Enumerable.TakeWhile(this, entry => predicate(entry.Value, entry.Key)));
+
+    public Collection SkipUntil(Func<object?, string, bool> predicate) => SkipWhile((value, key) => !predicate(value, key));
+
+    public Collection TakeUntil(Func<object?, string, bool> predicate) => TakeWhile((value, key) => !predicate(value, key));
+
+    public Collection SkipWhileValue(object? value) => SkipWhile((item, _) => Arr.ValuesEqual(item, value, strict: true));
+    public Collection TakeWhileValue(object? value) => TakeWhile((item, _) => Arr.ValuesEqual(item, value, strict: true));
+    public Collection SkipUntilValue(object? value) => SkipUntil((item, _) => Arr.ValuesEqual(item, value, strict: true));
+    public Collection TakeUntilValue(object? value) => TakeUntil((item, _) => Arr.ValuesEqual(item, value, strict: true));
+
     public Collection Take(int count) => count < 0 ? Slice(count) : Slice(0, count);
 
     public Collection ForPage(int page, int perPage)

@@ -2,6 +2,8 @@
 
 ## Collections
 
+`TakeWhile` and `SkipWhile` test consecutive entries from the start. `TakeUntil` stops before the first match, while `SkipUntil` includes that match in its result. Predicates receive the value and original key. The corresponding `Value` methods, such as `SkipUntilValue(3)`, use strict Laravel value comparison.
+
 `Slice(offset, length)`, `Take(count)`, `Skip(count)`, and `ForPage(page, perPage)` preserve entry keys. A negative slice offset starts from the end, and a negative length leaves that many trailing entries out. `Take(-2)` returns the last two entries. Page numbering starts at one.
 
 `Sliding()` returns overlapping pairs with their original keys. Set `size` and `step` to change the window length and the distance between starting positions. Only complete windows are returned, and both arguments must be positive.
