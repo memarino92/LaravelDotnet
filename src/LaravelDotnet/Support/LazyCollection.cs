@@ -55,6 +55,26 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public object? Sole(Func<object?, string, bool>? predicate = null) =>
+        (predicate is null ? this : Filter(predicate)).Take(2).Collect().Sole();
+
+    public object? Sole(Func<object?, bool> predicate) => Sole((value, _) => predicate(value));
+
+    public object? Sole(string path, object? expected) => Sole(path, "=", expected);
+
+    public object? Sole(string path, string comparison, object? expected) =>
+        Sole(Collection.FieldPredicate(path, comparison, expected));
+
+    public object? FirstOrFail(Func<object?, string, bool>? predicate = null) =>
+        FirstOrElse(() => throw new KeyNotFoundException("No matching item was found."), predicate);
+
+    public object? FirstOrFail(Func<object?, bool> predicate) => FirstOrFail((value, _) => predicate(value));
+
+    public object? FirstOrFail(string path, object? expected) => FirstOrFail(path, "=", expected);
+
+    public object? FirstOrFail(string path, string comparison, object? expected) =>
+        FirstOrFail(Collection.FieldPredicate(path, comparison, expected));
+
     public object? First(Func<object?, string, bool>? predicate = null, object? fallback = null) =>
         Arr.First(this, predicate, fallback);
 
