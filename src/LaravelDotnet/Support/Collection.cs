@@ -75,6 +75,28 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public object Sum(string? path = null) => Sum(FieldSelector(path));
 
+    public object? Min(string? path = null) => Extremum(FieldSelector(path), maximum: false);
+
+    public object? Max(string? path = null) => Extremum(FieldSelector(path), maximum: true);
+
+    public object? Min(Func<object?, object?> selector) => Extremum((value, _) => selector(value), maximum: false);
+
+    public object? Max(Func<object?, object?> selector) => Extremum((value, _) => selector(value), maximum: true);
+
+    private object? Extremum(Func<object?, string, object?> selector, bool maximum)
+    {
+        object? result = null;
+        foreach (var (key, item) in this)
+        {
+            if (maximum && item is null) continue;
+            var value = selector(item, key);
+            if (value is null) continue;
+            var order = Arr.CompareValues(value, result);
+            if (result is null || (maximum ? order > 0 : order < 0)) result = value;
+        }
+        return result;
+    }
+
     public object Sum(Func<object?, object?> selector) => Sum((value, _) => selector(value));
 
     public object Sum(Func<object?, string, object?> selector) => NumericAggregate(selector, average: false)!;

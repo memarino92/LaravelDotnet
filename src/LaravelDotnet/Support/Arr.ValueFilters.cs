@@ -70,4 +70,29 @@ public static partial class Arr
             return x.CompareTo(y);
         return double.Parse(a, CultureInfo.InvariantCulture).CompareTo(double.Parse(b, CultureInfo.InvariantCulture));
     }
+
+    internal static int CompareValues(object? left, object? right)
+    {
+        if (ReferenceEquals(left, right)) return 0;
+        if (left is null && right is string text) return string.CompareOrdinal("", text);
+        if (right is null && left is string other) return string.CompareOrdinal(other, "");
+        if (left is null or bool || right is null or bool) return Truthy(left).CompareTo(Truthy(right));
+        if (Accessible(left) || Accessible(right))
+        {
+            if (!Accessible(left)) return -1;
+            if (!Accessible(right)) return 1;
+            var count = EntryCount(left).CompareTo(EntryCount(right));
+            if (count != 0) return count;
+            foreach (var (key, value) in Entries(left))
+            {
+                if (!TryKey(right, key, out var candidate)) return 1;
+                var order = CompareValues(value, candidate);
+                if (order != 0) return order;
+            }
+            return 0;
+        }
+        if ((left is string || Integral(left) || Floating(left)) && (right is string || Integral(right) || Floating(right)))
+            return CompareKeys(Convert.ToString(left, CultureInfo.InvariantCulture)!, Convert.ToString(right, CultureInfo.InvariantCulture)!);
+        return Comparer<object>.Default.Compare(left, right);
+    }
 }
