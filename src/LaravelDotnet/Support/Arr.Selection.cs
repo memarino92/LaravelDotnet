@@ -5,6 +5,24 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static Dictionary<string, object?> Prepend(object items, object? value)
+    {
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal) { ["0"] = Copy(value) };
+        var nextIndex = 1;
+        foreach (var entry in Entries(items))
+            result.Add(ReindexNumericKey(entry.Key, ref nextIndex), Copy(entry.Value));
+        return result;
+    }
+
+    public static Dictionary<string, object?> Prepend(object items, object? value, string? key)
+    {
+        key ??= "";
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal) { [key] = Copy(value) };
+        foreach (var entry in Entries(items))
+            if (entry.Key != key) result.Add(entry.Key, Copy(entry.Value));
+        return result;
+    }
+
     public static Dictionary<string, object?> Reject(object items, Func<object?, string, bool> predicate)
     {
         ArgumentNullException.ThrowIfNull(predicate);
