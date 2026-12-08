@@ -25,7 +25,7 @@ public static class NamedRouteExtensions
     /// <summary>Generates a URL for an endpoint registered with WithName.</summary>
     public static string RouteUrl(this HttpContext context, string name, object? parameters = null, bool absolute = true)
     {
-        if (parameters is not null && Type.GetTypeCode(parameters.GetType()) != TypeCode.Object)
+        if (parameters is IUrlRoutable || (parameters is not null && Type.GetTypeCode(parameters.GetType()) != TypeCode.Object))
             return context.RouteUrl(name, [parameters], absolute);
 
         // Keep dictionaries and sequences of named pairs on the RouteValueDictionary path.
@@ -55,6 +55,17 @@ public static class NamedRouteExtensions
             foreach (var (key, fallback) in defaults)
                 if (!values.TryGetValue(key, out var value) || value is null or "")
                     values[key] = fallback;
+        }
+        if (endpoint.Metadata.GetMetadata<RouteUri>() is { } route)
+        {
+            foreach (var (nameInTemplate, field) in route.BindingFields)
+                if (values.TryGetValue(nameInTemplate, out var value) && value is IUrlRoutable model)
+                    values[nameInTemplate] = model.GetRouteKey(field);
+        }
+        foreach (var (key, value) in values)
+        {
+            if (value is IUrlRoutable model)
+                values[key] = model.GetRouteKey();
         }
         var links = context.RequestServices.GetRequiredService<LinkGenerator>();
         var request = context.Request;
@@ -124,6 +135,7 @@ public static class NamedRouteExtensions
         }
 
         return string.Join("&", positional.Skip(index).Select(value =>
-            Uri.EscapeDataString(Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""))).Trim('&');
+            Uri.EscapeDataString(Convert.ToString(value is IUrlRoutable model ? model.GetRouteKey() : value,
+                CultureInfo.InvariantCulture) ?? ""))).Trim('&');
     }
 }
