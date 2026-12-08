@@ -6,6 +6,7 @@ public sealed class SqliteQueryBuilder(string table)
 {
     private readonly string from = Wrap(table);
     private List<string>? columns;
+    private readonly List<string> orders = [];
     private bool distinct;
 
     public SqliteQueryBuilder Select(params string[] columns)
@@ -38,7 +39,38 @@ public sealed class SqliteQueryBuilder(string table)
     public string ToSql()
     {
         var projection = columns is null ? "*" : string.Join(", ", columns.Select(Wrap));
-        return $"select {(distinct ? "distinct " : "")}{projection} from {from}";
+        var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders);
+        return $"select {(distinct ? "distinct " : "")}{projection} from {from}{ordering}";
+    }
+
+    public SqliteQueryBuilder OrderBy(string column, string direction = "asc")
+    {
+        orders.Add(CompileOrder(column, direction));
+        return this;
+    }
+
+    public SqliteQueryBuilder OrderByDesc(string column) => OrderBy(column, "desc");
+
+    public SqliteQueryBuilder Reorder()
+    {
+        orders.Clear();
+        return this;
+    }
+
+    public SqliteQueryBuilder Reorder(string column, string direction = "asc")
+    {
+        var replacement = CompileOrder(column, direction);
+        orders.Clear();
+        orders.Add(replacement);
+        return this;
+    }
+
+    private static string CompileOrder(string column, string direction)
+    {
+        var normalized = direction?.ToLowerInvariant();
+        if (normalized is not ("asc" or "desc"))
+            throw new ArgumentException("Order direction must be asc or desc.", nameof(direction));
+        return $"{Wrap(column)} {normalized}";
     }
 
     public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null)
