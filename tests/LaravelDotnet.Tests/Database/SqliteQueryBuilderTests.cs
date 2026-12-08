@@ -493,6 +493,42 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ChecksExistenceWithTheCurrentFiltersAndPagination()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id); insert into users values (1), (2)";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users");
+        Assert.True(users.Exists(db));
+        var query = users.Where("id", 2);
+        var originalSql = query.ToSql();
+        Assert.False(query.DoesntExist(db));
+        Assert.Equal(originalSql, query.ToSql());
+        Assert.False(query.Offset(1).Exists(db));
+        Assert.True(query.DoesntExist(db));
+    }
+
+    [Fact]
+    public void ChecksExistenceInTheSuppliedTransaction()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id)";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users");
+        using var transaction = db.BeginTransaction();
+        setup.Transaction = transaction;
+        setup.CommandText = "insert into users values (1)";
+        setup.ExecuteNonQuery();
+        Assert.True(users.Exists(db, transaction));
+        transaction.Rollback();
+        Assert.True(users.DoesntExist(db));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
