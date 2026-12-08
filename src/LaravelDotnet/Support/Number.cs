@@ -6,6 +6,21 @@ namespace LaravelDotnet.Support;
 public static class Number
 {
     private static readonly AsyncLocal<CultureInfo?> Locale = new();
+    private static readonly string[] FileSizeUnits = ["B", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"];
+
+    public static string FileSize(double bytes, int precision = 0, int? maxPrecision = null)
+    {
+        var unit = 0;
+        if (double.IsFinite(bytes))
+        {
+            while (unit < FileSizeUnits.Length - 1 && Math.Abs(bytes) / 1024 > 0.9)
+            {
+                bytes /= 1024;
+                unit++;
+            }
+        }
+        return $"{Format(bytes, precision, maxPrecision)} {FileSizeUnits[unit]}";
+    }
 
     public static string DefaultLocale => Locale.Value?.Name ?? "en";
 
