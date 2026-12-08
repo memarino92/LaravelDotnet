@@ -16,6 +16,12 @@ public static partial class Arr
     public static bool Accessible(object? value) =>
         value is IDictionary or IList or IReadOnlyDictionary<string, object?> or IReadOnlyList<object?>;
 
+    public static Dictionary<string, object?> Array(object? items, string? key, object? fallback = null)
+    {
+        var value = Get(items, key, fallback);
+        return Accessible(value) ? CopyMap(Entries(value!)) : throw WrongType(key, "an array", value);
+    }
+
     public static bool Exists(object? items, string key) => TryKey(items, key, out _);
 
     public static bool IsList(object items)
