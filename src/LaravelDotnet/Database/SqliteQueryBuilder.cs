@@ -344,9 +344,27 @@ public sealed class SqliteQueryBuilder(string table)
 
     private SqliteQueryBuilder AddColumnComparison(string conjunction, string first, string comparison, string second)
     {
-        ValidateComparison(comparison);
-        AddPredicate(conjunction, $"{Wrap(first)} {comparison} {Wrap(second)}");
+        AddPredicate(conjunction, CompileColumnComparison(new(first, comparison, second)));
         return this;
+    }
+
+    public SqliteQueryBuilder WhereColumn(IEnumerable<ColumnComparison> comparisons) =>
+        AddColumnGroup("and", comparisons);
+
+    public SqliteQueryBuilder OrWhereColumn(IEnumerable<ColumnComparison> comparisons) =>
+        AddColumnGroup("or", comparisons);
+
+    private SqliteQueryBuilder AddColumnGroup(string conjunction, IEnumerable<ColumnComparison> comparisons)
+    {
+        var predicate = string.Join($" {conjunction} ", comparisons.Select(CompileColumnComparison));
+        if (predicate.Length > 0) AddPredicate(conjunction, $"({predicate})");
+        return this;
+    }
+
+    private static string CompileColumnComparison(ColumnComparison comparison)
+    {
+        ValidateComparison(comparison.Operator);
+        return $"{Wrap(comparison.First)} {comparison.Operator} {Wrap(comparison.Second)}";
     }
 
     private static void ValidateComparison(string comparison)
