@@ -5,6 +5,29 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void MultiLevelGroupingCombinesFieldsAndCallbacks(bool preserveKeys)
+    {
+        var rows = new Collection(new Dictionary<string, object?> {
+            ["10"] = new { skill = 1, roles = new[] { "Role_1", "Role_3" } },
+            ["20"] = new { skill = 1, roles = new[] { "Role_1", "Role_2" } },
+            ["30"] = new { skill = 2, roles = new[] { "Role_1" } },
+            ["40"] = new { skill = 2, roles = new[] { "Role_2" } }
+        });
+        var role = Collection.FieldSelector("roles");
+        var result = rows.GroupByMany([Collection.FieldSelector("skill"), (row, key) => role(row, key)], preserveKeys);
+        var first = Assert.IsType<Collection>(result.Get("1"));
+        var second = Assert.IsType<Collection>(result.Get("2"));
+        Assert.Equal(new[] { "Role_1", "Role_3", "Role_2" }, first.All().Keys);
+        Assert.Equal(new[] { "Role_1", "Role_2" }, second.All().Keys);
+        var shared = Assert.IsType<Collection>(first.Get("Role_1"));
+        Assert.Equal(preserveKeys ? new[] { "10", "20" } : new[] { "0", "1" }, shared.All().Keys);
+        Assert.Same(rows.Get("40"), Assert.Single(Assert.IsType<Collection>(second.Get("Role_2"))).Value);
+        Assert.Equal(result.ToJson(), rows.GroupByMany(new[] { "skill", "roles" }, preserveKeys).ToJson());
+    }
+
     [Fact]
     public void GroupByPreservesWholeRowsAndNormalizesGroupKeys()
     {

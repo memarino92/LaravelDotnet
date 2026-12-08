@@ -537,7 +537,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection Duplicates(Func<object?, string, object?> selector, bool strict = false) =>
         SelectOccurrences(selector, strict, duplicates: true);
 
-    private static Func<object?, string, object?> FieldSelector(string? path)
+    public static Func<object?, string, object?> FieldSelector(string? path)
     {
         if (path is null) return (value, _) => value;
         var segments = path.Split('.');
@@ -1082,6 +1082,23 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
         MapToDictionary(selector).Map(values => new Collection(values));
 
     public Collection GroupBy(string path, bool preserveKeys = false) => GroupByValue(FieldSelector(path), preserveKeys);
+
+    public Collection GroupByMany(IEnumerable<string> paths, bool preserveKeys = false) =>
+        GroupByMany(paths.Select(FieldSelector), preserveKeys);
+
+    public Collection GroupByMany(IEnumerable<Func<object?, string, object?>> selectors, bool preserveKeys = false)
+    {
+        var levels = selectors.ToArray();
+        if (levels.Length == 0) return Collect();
+        return GroupLevel(this, 0);
+
+        Collection GroupLevel(Collection rows, int level)
+        {
+            var groups = rows.GroupByValue(levels[level], preserveKeys);
+            if (level + 1 == levels.Length) return groups;
+            return groups.Map(group => GroupLevel((Collection)group!, level + 1));
+        }
+    }
 
     public Collection GroupByValue(Func<object?, object?> selector, bool preserveKeys = false) =>
         GroupByValue((value, _) => selector(value), preserveKeys);
