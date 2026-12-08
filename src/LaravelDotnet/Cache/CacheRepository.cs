@@ -5,6 +5,10 @@ public sealed class CacheRepository(ArrayCacheStore store)
 {
     public ArrayCacheStore Store { get; } = store ?? throw new ArgumentNullException(nameof(store));
 
+    public Task<T> WithoutOverlappingAsync<T>(string key, Func<CancellationToken, Task<T>> callback,
+        TimeSpan lockFor = default, TimeSpan? waitFor = null, string? owner = null, CancellationToken cancellationToken = default) =>
+        Store.Lock(key, lockFor, owner).BlockAsync(waitFor ?? TimeSpan.FromSeconds(10), callback, cancellationToken);
+
     public bool Has(string key) => Store.Get(key) is not null;
     public bool Missing(string key) => !Has(key);
     public object? Get(string key, object? fallback = null) => Store.Get(key) ?? fallback;
