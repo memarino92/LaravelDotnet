@@ -55,6 +55,24 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection GroupBy(string path, bool preserveKeys = false) =>
+        GroupByValue(Collection.FieldSelector(path), preserveKeys);
+
+    public LazyCollection GroupByValue(Func<object?, object?> selector, bool preserveKeys = false) =>
+        GroupByValue((row, _) => selector(row), preserveKeys);
+
+    public LazyCollection GroupByValue(Func<object?, string, object?> selector, bool preserveKeys = false) =>
+        new(() => Collect().GroupByValue(selector, preserveKeys));
+
+    public LazyCollection GroupByMany(IEnumerable<string> paths, bool preserveKeys = false) =>
+        GroupByMany(paths.Select(Collection.FieldSelector), preserveKeys);
+
+    public LazyCollection GroupByMany(IEnumerable<Func<object?, string, object?>> selectors, bool preserveKeys = false)
+    {
+        var levels = selectors.ToArray();
+        return new(() => Collect().GroupByMany(levels, preserveKeys));
+    }
+
     public LazyCollection Duplicates(string? path = null, bool strict = false) =>
         Duplicates(Collection.FieldSelector(path), strict);
 
