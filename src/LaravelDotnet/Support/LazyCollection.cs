@@ -528,6 +528,18 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public bool DoesntContain(object? value, bool strict = false) => !Contains(value, strict);
 
+    public string? Search(object? expected, bool strict = false) =>
+        SearchBy((value, _) => Arr.ValuesEqual(value, expected, strict));
+
+    public string? SearchBy(Func<object?, bool> predicate) => SearchBy((value, _) => predicate(value));
+
+    public string? SearchBy(Func<object?, string, bool> predicate)
+    {
+        foreach (var (key, value) in this)
+            if (predicate(value, key)) return key;
+        return null;
+    }
+
     public bool ContainsBy(Func<object?, string, bool> predicate) => this.Any(pair => predicate(pair.Value, pair.Key));
 
     public bool ContainsBy(Func<object?, bool> predicate) => ContainsBy((value, _) => predicate(value));

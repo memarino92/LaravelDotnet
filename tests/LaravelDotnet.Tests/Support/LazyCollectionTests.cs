@@ -7,6 +7,35 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void SearchReturnsTheFirstMatchingKeyAndStopsAtThatEntry()
+    {
+        var rows = LazyCollection.Make(new Collection(new object[] { 1, 2, 3, 4, 5, 2, 5 }).Put("foo", "bar"));
+        var visits = new List<object?>();
+        Assert.Equal("1", rows.TapEach(visits.Add).Search("2"));
+        Assert.Equal(new object?[] { 1, 2 }, visits);
+        Assert.Equal("1", rows.Search(2));
+        Assert.Equal("foo", rows.Search("bar"));
+        Assert.Equal("4", rows.SearchBy(value => value is int n && n > 4));
+        Assert.Equal("foo", rows.SearchBy((value, key) => value is string && key == "foo"));
+        Assert.Null(rows.Search(6));
+        Assert.Null(rows.Search("foo"));
+        Assert.Null(rows.SearchBy(_ => false));
+    }
+
+    [Fact]
+    public void StrictSearchDistinguishesFalseZeroNumbersStringsAndArrays()
+    {
+        var rows = LazyCollection.Make(new object[] { false, 0, 1, Array.Empty<int>(), "" });
+        Assert.Null(rows.Search("false", true));
+        Assert.Null(rows.Search("1", true));
+        Assert.Equal("0", rows.Search(false, true));
+        Assert.Equal("1", rows.Search(0, true));
+        Assert.Equal("2", rows.Search(1, true));
+        Assert.Equal("3", rows.Search(Array.Empty<int>(), true));
+        Assert.Equal("4", rows.Search("", true));
+    }
+
+    [Fact]
     public void ExtremaCompareFieldsAndCallbacksAcrossObjectsAndDictionaries()
     {
         var rows = LazyCollection.Make(new object?[] { new { foo = 10 },
