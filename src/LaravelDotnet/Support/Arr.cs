@@ -6,6 +6,9 @@ namespace LaravelDotnet.Support;
 /// <summary>Laravel-style key lookup for dictionaries and indexed lists.</summary>
 public static partial class Arr
 {
+    internal static bool IsEmptyField(object? value) =>
+        value is null || value is string text && text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
+
     public static Dictionary<string, object?> Wrap(object? value) => value switch
     {
         null => new(StringComparer.Ordinal),

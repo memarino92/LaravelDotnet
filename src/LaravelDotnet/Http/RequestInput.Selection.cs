@@ -116,10 +116,5 @@ public sealed partial class RequestInput
 
     public Dictionary<string, object?> Except(params string[] keys) => Arr.Except(state.All, keys);
 
-    private bool EmptyInput(string key) => Input(key) switch
-    {
-        null => true,
-        string text => text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty,
-        _ => false
-    };
+    private bool EmptyInput(string key) => Arr.IsEmptyField(Input(key));
 }
