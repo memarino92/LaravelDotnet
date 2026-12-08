@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+`Keys()` and `Values()` stream keys or values under consecutive numeric keys starting at zero. Collection keys are represented as strings. `Flip()` swaps keys with string or integer values and skips other values. Duplicate flipped keys remain visible during iteration.
+
 `LazyCollection.Range(from, to, step)` streams integers toward the inclusive end using the magnitude of a nonzero step. `LazyCollection.Times(count, callback)` streams 1 through count and optionally transforms each requested number. Zero and negative counts give an empty sequence.
 
 `Throttle(interval)` spaces out iteration using seconds or a `TimeSpan`. When the consumer resumes after a yield, enumeration waits for the remaining interval, accounting for time spent processing the value. A full traversal includes the wait after the last entry. Supply a `TimeProvider` and a sleep callback to test timing without real delays.

@@ -55,6 +55,21 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Values() => new(() => Reindex(this.Select(pair => pair.Value)));
+
+    public LazyCollection Keys() => new(() => Reindex(this.Select(pair => pair.Key)));
+
+    private static IEnumerable<KeyValuePair<string, object?>> Reindex(IEnumerable<object?> values)
+    {
+        long index = 0;
+        foreach (var value in values)
+            yield return KeyValuePair.Create((index++).ToString(CultureInfo.InvariantCulture), value);
+    }
+
+    public LazyCollection Flip() => new(() => this
+        .Where(pair => pair.Value is string || Arr.Integral(pair.Value))
+        .Select(pair => KeyValuePair.Create<string, object?>(Arr.RowKey(pair.Value), pair.Key)));
+
     public LazyCollection Remember()
     {
         var cache = new List<KeyValuePair<string, object?>>();
