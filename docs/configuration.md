@@ -2,6 +2,8 @@
 
 ## Collections
 
+`WhereField("price", ">=", 10)` filters rows by a field comparison and preserves their keys. The two-argument form uses loose equality. Use `"==="` for strict equality, or pass just the path for Laravel's comparison with true. Use `Filter` for callback predicates.
+
 `WhereBetween("price", bounds)` keeps rows whose field lies between the first and last bounds, including both endpoints. `WhereNotBetween` keeps rows outside that range. Pass a null path to compare whole values. Both methods preserve keys.
 
 `Mode()` returns every most frequent non-null value in first-seen order, or null if there are none. Pass a dotted path to count field values. Integer keys, including equivalent numeric strings, produce a `long` result. Fractional values retain their numeric type.
