@@ -27,10 +27,22 @@ public sealed partial class EventDispatcher
     }
 
     public void Listen<TListener>(string name) where TListener : class, IEventListener<EventContext> =>
-        Listen(name, message => Resolve<TListener>().Handle(message));
+        Listen<TListener>(name, static (listener, message) => listener.Handle(message));
+
+    public void Listen<TListener>(string name, Func<TListener, EventContext, object?> invoke) where TListener : class
+    {
+        ArgumentNullException.ThrowIfNull(invoke);
+        Listen(name, message => invoke(Resolve<TListener>(), message));
+    }
 
     public void Listen<TEvent, TListener>() where TEvent : class where TListener : class, IEventListener<TEvent> =>
-        Listen<TEvent>(message => Resolve<TListener>().Handle(message));
+        Listen<TEvent, TListener>(static (listener, message) => listener.Handle(message));
+
+    public void Listen<TEvent, TListener>(Func<TListener, TEvent, object?> invoke) where TEvent : class where TListener : class
+    {
+        ArgumentNullException.ThrowIfNull(invoke);
+        Listen<TEvent>(message => invoke(Resolve<TListener>(), message));
+    }
 
     private T Resolve<T>() where T : class =>
         (services ?? throw new InvalidOperationException("A service provider is required for listener resolution."))

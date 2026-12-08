@@ -51,6 +51,27 @@ public class EventSubscriberTests
 
     private sealed record Order(int Number);
 
+    [Fact]
+    public void ExplicitListenerMethodsAreResolvedLazilyForEachRegistration()
+    {
+        var log = new List<string>();
+        using var provider = new ServiceCollection()
+            .AddTransient(_ => { log.Add("create"); return new CustomListener(); }).BuildServiceProvider();
+        var events = new EventDispatcher(provider);
+        events.Listen<CustomListener>("event", (listener, context) => listener.Receive(context.Payload[0]));
+        events.Listen<CustomListener>("event", (listener, context) => listener.Receive(context.Payload[0]));
+        events.Listen<Order, CustomListener>((listener, order) => listener.Receive(order.Number));
+        Assert.Empty(log);
+        Assert.Equal(new object?[] { "foo", "foo" }, events.Dispatch("event", "foo"));
+        Assert.Equal(27, events.UntilEvent(new Order(27)));
+        Assert.Equal(new[] { "create", "create", "create" }, log);
+    }
+
+    private sealed class CustomListener
+    {
+        public object? Receive(object? value) => value;
+    }
+
     private sealed class Subscriber(List<string> log) : IEventSubscriber
     {
         public void Subscribe(EventDispatcher events) =>
