@@ -2,6 +2,8 @@
 
 ## Collections
 
+`names.Zip(emails, roles)` groups values at the same position into a collection for each row. Output runs to the longest input and fills missing positions with null. Source keys do not affect pairing.
+
 `sizes.CrossJoin(colors, styles)` returns a collection containing every combination of one value from each input. Rows are arrays in argument order, with the final input varying fastest. An empty input produces an empty result.
 
 `Dot()` turns nested map and list entries into dotted keys such as `meta.tags.0`. Pass a depth to keep deeper values nested. `Undot()` builds a nested collection of attributes from dotted keys.

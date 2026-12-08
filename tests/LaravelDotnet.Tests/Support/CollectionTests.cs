@@ -6,6 +6,25 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void ZipMakesOneCollectionPerPositionAndPadsShorterInputsWithNull()
+    {
+        var numbers = new Collection(new[] { 1, 2, 3 });
+        var pairs = numbers.Zip(new Collection(new[] { 4, 5, 6 }));
+        Assert.Equal(3, pairs.Count);
+        Assert.Equal(new object?[] { 1, 4 }, Assert.IsType<Collection>(pairs.Get("0")).All().Values);
+        Assert.Equal(new object?[] { 2, 5 }, Assert.IsType<Collection>(pairs.Get("1")).All().Values);
+        Assert.Equal(new object?[] { 3, 6 }, Assert.IsType<Collection>(pairs.Get("2")).All().Values);
+        var full = numbers.Zip(new[] { 4, 5, 6 }, new[] { 7, 8, 9 });
+        Assert.Equal(new object?[] { 3, 6, 9 }, Assert.IsType<Collection>(full.Last()).All().Values);
+        var padded = numbers.Zip(new[] { 4, 5, 6 }, new[] { 7 });
+        Assert.Equal(new object?[] { 1, 4, 7 }, Assert.IsType<Collection>(padded.First()).All().Values);
+        Assert.Equal(new object?[] { 2, 5, null }, Assert.IsType<Collection>(padded.Get("1")).All().Values);
+        Assert.Equal(new object?[] { 3, 6, null }, Assert.IsType<Collection>(padded.Last()).All().Values);
+        var longer = new Collection().Zip(new Dictionary<string, object?> { ["a"] = "foo" });
+        Assert.Equal(new object?[] { null, "foo" }, Assert.IsType<Collection>(longer.First()).All().Values);
+    }
+
+    [Fact]
     public void CrossJoinBuildsOrderedProductsFromArraysAndKeyedCollections()
     {
         var numbers = new Collection(new[] { 1, 2 });
