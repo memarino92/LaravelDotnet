@@ -7,6 +7,32 @@ public static class Str
 {
     public static int Length(string value) => value.EnumerateRunes().Count();
 
+    public static string Substr(string value, int start, int? length = null)
+    {
+        var count = Length(value);
+        var first = start < 0 ? Math.Max(0, count + start) : Math.Min(start, count);
+        var size = length switch
+        {
+            null => count - first,
+            < 0 => Math.Max(0, count + length.Value - first),
+            _ => Math.Min(count - first, length.Value)
+        };
+        if (size == 0) return "";
+        var offset = Utf16Offset(value.AsSpan(), first);
+        return value.Substring(offset, Utf16Offset(value.AsSpan(offset), size));
+    }
+
+    private static int Utf16Offset(ReadOnlySpan<char> text, int codePoints)
+    {
+        var offset = 0;
+        foreach (var rune in text.EnumerateRunes())
+        {
+            if (codePoints-- == 0) break;
+            offset += rune.Utf16SequenceLength;
+        }
+        return offset;
+    }
+
     public static string? CharAt(string value, int index)
     {
         if (index < 0) index += Length(value);
