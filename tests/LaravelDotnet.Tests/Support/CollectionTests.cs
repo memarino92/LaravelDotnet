@@ -5,6 +5,33 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void JoinUsesTheFinalSeparatorOnlyBetweenTheLastTwoItems()
+    {
+        var rows = new Collection(new[] { "a", "b", "c" });
+        Assert.Equal("a, b, c", rows.Join(", "));
+        Assert.Equal("a, b and c", rows.Join(", ", " and "));
+        Assert.Equal("a and b", rows.Take(2).Join(", ", " and "));
+        Assert.Equal("a", rows.Take(1).Join(", ", " and "));
+        Assert.Equal("", new Collection().Join(", ", " and "));
+        Assert.Equal("abc", rows.Join(""));
+    }
+
+    [Fact]
+    public void ImplodeJoinsAFieldOrTheResultOfASelector()
+    {
+        var rows = new Collection(new[] { new { name = "taylor", email = "foo" }, new { name = "dayle", email = "bar" } });
+        Assert.Equal("foobar", rows.Implode("email"));
+        Assert.Equal("foo,bar", rows.Implode("email", ","));
+        Assert.Equal("taylor-foo,dayle-bar", rows.Implode(row =>
+        {
+            var data = new Fluent(row!);
+            return data.String("name") + "-" + data.String("email");
+        }, ","));
+        Assert.Equal("foo_bar", new Collection(new[] { new System.Text.StringBuilder("foo"),
+            new System.Text.StringBuilder("bar") }).Join("_"));
+    }
+
     [Theory]
     [InlineData(1, 5, "1,2,3,4,5")]
     [InlineData(-2, 2, "-2,-1,0,1,2")]

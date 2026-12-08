@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Join(", ", " and ")` joins collection values with an optional final separator. Use `Implode("user.email", ",")` to join a field from each row, or pass a selector to compute the text for each entry. The default separator for `Implode` is the empty string.
+
 `Collection.Range(from, to, step)` creates an ascending or descending integer range with a default step of one. `Collection.Times(count, callback)` calls the callback for each integer from one through count. Omit the callback to collect the integers themselves.
 
 `Pipe(callback)` passes the collection to a callback and returns its result. `PipeInto<T>()` constructs a class using a public constructor that accepts the collection. `PipeThrough(stage1, stage2)` sends each result to the next stage, starting with the original collection.
