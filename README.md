@@ -78,6 +78,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 `LaravelDotnet.Cache.ArrayCacheStore` stores values by reference within one process. Share an instance across requests to share its entries. Pass a `TimeSpan` to `Put` or `Touch`, or use `Forever` for a value without a deadline. Keys are literal strings, including dots. `Many` includes a null for every missing key. `Increment` and `Decrement` update counters atomically and retain a live entry's expiration. Pass a `TimeProvider` to control time in tests. [Laravel array cache tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheArrayStoreTest.php)
 
+Call `store.Lock("invoice:42", TimeSpan.FromSeconds(30))` to create a lock handle and `Acquire()` to try taking it. A zero duration holds the lock until release. A second handle can call `store.RestoreLock(name, ownerToken)` to refresh or release work on behalf of the original owner. The token applies to the same store instance. Cache entries and locks have independent lifetimes and flush operations.
+
 ## Validation
 
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.
