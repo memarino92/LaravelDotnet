@@ -32,6 +32,35 @@ public class JsonValidatorTests
     public void ValidatesPresenceWithoutConflatingAbsentNullAndEmpty(string json, string rules, bool passes)
         => Assert.Equal(passes, Validate(json, rules).Count == 0);
 
+    // testValidateHexColor and testValidateHexColorDoesNotThrowOnNonStringValue
+    [Theory]
+    [InlineData("#FFF", true)]
+    [InlineData("#FFFF", true)]
+    [InlineData("#FFFFFF", true)]
+    [InlineData("#FF000080", true)]
+    [InlineData("#00FF0080", true)]
+    [InlineData("#abcD", true)]
+    [InlineData("#GGG", false)]
+    [InlineData("#GGGG", false)]
+    [InlineData("#123AB", false)]
+    [InlineData("#GGGGGG", false)]
+    [InlineData("#GGGGGGG", false)]
+    [InlineData("#FFGG00FF", false)]
+    [InlineData("#00FF008X", false)]
+    [InlineData("fff", false)]
+    public void ValidatesHexColors(string color, bool passes)
+    {
+        var errors = Validate(JsonSerializer.Serialize(new { color }), "hex_color", "color");
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes) Assert.Equal("The color field must be a valid hexadecimal color.", errors.First("color"));
+    }
+
+    [Fact]
+    public void RejectsNonStringHexColors()
+    {
+        Assert.Equal(1, Validate("""{"foo":["array"]}""", "hex_color").Count);
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
