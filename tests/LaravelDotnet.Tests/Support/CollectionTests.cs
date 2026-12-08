@@ -6,6 +6,35 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void SearchReturnsTheOriginalKeyOfTheFirstMatchingValue()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["0"] = 1, ["1"] = 2, ["2"] = 3, ["3"] = 4,
+            ["4"] = 5, ["5"] = 2, ["6"] = 5, ["foo"] = "bar" });
+        Assert.Equal("1", rows.Search(2));
+        Assert.Equal("1", rows.Search("2"));
+        Assert.Equal("foo", rows.Search("bar"));
+        Assert.Equal("4", rows.SearchBy(value => value is int number && number > 4));
+        Assert.Equal("foo", rows.SearchBy((value, key) => key == "foo" && value is string));
+        Assert.Null(rows.Search(6));
+        Assert.Null(rows.Search("foo"));
+        Assert.Null(rows.SearchBy(_ => false));
+    }
+
+    [Fact]
+    public void StrictSearchDistinguishesPrimitiveTypesAndComparesArraysByValue()
+    {
+        var rows = new Collection(new object?[] { false, 0, 1, Array.Empty<object>(), "", null });
+        Assert.Null(rows.Search("false", strict: true));
+        Assert.Null(rows.Search("1", strict: true));
+        Assert.Equal("0", rows.Search(false, strict: true));
+        Assert.Equal("1", rows.Search(0, strict: true));
+        Assert.Equal("2", rows.Search(1, strict: true));
+        Assert.Equal("3", rows.Search(Array.Empty<object>(), strict: true));
+        Assert.Equal("4", rows.Search("", strict: true));
+        Assert.Equal("5", rows.Search(null, strict: true));
+    }
+
+    [Fact]
     public void RejectRemovesMatchingValuesOrEntriesPassingThePredicate()
     {
         var rows = new Collection(new[] { "foo", "bar" });

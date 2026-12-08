@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Search(value)` returns the original string key of the first matching entry, or null if no entry matches. Pass `strict: true` to distinguish numbers from numeric strings. `SearchBy` accepts a predicate over the value and optionally its key.
+
 `Reject(predicate)` returns entries for which the predicate is false, preserving their keys. `Reject()` removes truthy values, and `RejectValue(value)` removes entries equal to the supplied value under Laravel's loose comparison rules.
 
 `Sole()` returns the only item in a collection. Supply a predicate or a field and expected value to select the sole matching row. Zero matches throw `KeyNotFoundException`. Multiple matches throw `MultipleItemsFoundException`, whose `Count` gives the number of matches.
