@@ -6,6 +6,68 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Theory]
+    [InlineData("123", 123, 123L)]
+    [InlineData(456, 456, 456L)]
+    [InlineData("0", 0, 0L)]
+    [InlineData("-5", -5, -5L)]
+    [InlineData("+5", 5, 5L)]
+    [InlineData(" 901 ", 901, 901L)]
+    [InlineData("123.45", 123, null)]
+    [InlineData("1.0", 1, null)]
+    [InlineData("078", 78, null)]
+    [InlineData("1ab", 1, null)]
+    [InlineData("2_000", 2, null)]
+    [InlineData("1e3", 1000, null)]
+    [InlineData("nan", 0, null)]
+    [InlineData("", 0, null)]
+    public void IntegerReadsNumericAttributes(object value, long expected, long? strict)
+    {
+        var data = new Fluent().Set("nested.number", value);
+        Assert.Equal(expected, data.Integer("nested.number"));
+        Assert.Equal(strict, data.Integer("nested.number", null, strict: true));
+    }
+
+    [Theory]
+    [InlineData("1.23", 1.23, 1.23)]
+    [InlineData(45.6, 45.6, 45.6)]
+    [InlineData("123", 123, 123d)]
+    [InlineData(5, 5, 5d)]
+    [InlineData("0", 0, 0d)]
+    [InlineData("-1.5", -1.5, -1.5)]
+    [InlineData(".6", .6, .6)]
+    [InlineData("0.78", .78, .78)]
+    [InlineData(" 90.1 ", 90.1, 90.1)]
+    [InlineData("1e3", 1000, 1000d)]
+    [InlineData("1.ab", 1, null)]
+    [InlineData("1,000", 1, null)]
+    [InlineData("nan", 0, null)]
+    [InlineData("INF", 0, null)]
+    [InlineData("", 0, null)]
+    public void FloatReadsNumericAttributes(object value, double expected, double? strict)
+    {
+        var data = new Fluent().Set("nested.number", value);
+        Assert.Equal(expected, data.Float("nested.number"));
+        Assert.Equal(strict, data.Float("nested.number", null, strict: true));
+    }
+
+    [Fact]
+    public void NumericAccessorsUseFallbacksForMissingAndInvalidStrictValues()
+    {
+        var data = new Fluent().Set("list", new[] { "1" }).Set("zero", "0").Set("flag", true);
+        Assert.Equal(123456, data.Integer("missing", 123456));
+        Assert.Equal(123.456, data.Float("missing", 123.456));
+        foreach (var path in new[] { "list", "flag", "missing" })
+        {
+            Assert.Null(data.Integer(path, null, strict: true));
+            Assert.Null(data.Float(path, null, strict: true));
+            Assert.Equal(7, data.IntegerOrElse(path, () => 7, strict: true));
+            Assert.Equal(7.5, data.FloatOrElse(path, () => 7.5, strict: true));
+        }
+        Assert.Equal(0, data.IntegerOrElse("zero", () => throw new InvalidOperationException(), strict: true));
+        Assert.Equal(0, data.FloatOrElse("zero", () => throw new InvalidOperationException(), strict: true));
+    }
+
+    [Theory]
     [InlineData(123, "123")]
     [InlineData("456", "456")]
     [InlineData(123.456, "123.456")]
