@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Mode()` returns every most frequent non-null value in first-seen order, or null if there are none. Pass a dotted path to count field values. Integer keys, including equivalent numeric strings, produce a `long` result. Fractional values retain their numeric type.
+
 `Median()` orders the non-null values and returns the middle entry for an odd count or the average of the middle pair for an even count. Pass a dotted field path to find the median of row values. An empty selection returns null.
 
 `Min()` and `Max()` return the smallest or largest value, preserving its type. Pass a dotted field path or selector to compare projected values. Empty collections and projections containing only nulls return null.

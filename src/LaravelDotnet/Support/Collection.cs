@@ -90,6 +90,31 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
         return new Collection(new[] { sorted[middle - 1], sorted[middle] }).Average();
     }
 
+    public object?[]? Mode(string? path = null)
+    {
+        var rows = path is null ? this : Pluck(path);
+        var counts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var fractions = new Dictionary<string, object>(StringComparer.Ordinal);
+        var highest = 0;
+        foreach (var value in rows.items.Values)
+        {
+            if (value is null) continue;
+            string key;
+            if (value is float or double or decimal)
+            {
+                key = PhpNumber.FloatText(Convert.ToDouble(value, System.Globalization.CultureInfo.InvariantCulture));
+                fractions[key] = value;
+            }
+            else key = Arr.RowKey(value);
+            var count = counts[key] = counts.GetValueOrDefault(key) + 1;
+            highest = Math.Max(highest, count);
+        }
+        if (highest == 0) return null;
+        return counts.Where(pair => pair.Value == highest)
+            .Select(pair => Arr.TryNumericKey(pair.Key, out var number) ? number : fractions.GetValueOrDefault(pair.Key, pair.Key))
+            .ToArray();
+    }
+
     public object? Min(Func<object?, object?> selector) => Extremum((value, _) => selector(value), maximum: false);
 
     public object? Max(Func<object?, object?> selector) => Extremum((value, _) => selector(value), maximum: true);
