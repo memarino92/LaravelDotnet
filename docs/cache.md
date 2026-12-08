@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+`memo.Lock(name)` and `memo.RestoreLock(name, owner)` use the same leases as the underlying store. A lock acquired through one view can be released through another with its owner token. `memo.FlushLocks()` releases the store's leases independently of memoized reads.
+
 Writes through a memoized store invalidate the affected local entries before updating the repository. This applies to `Put`, `PutMany`, `Touch`, `Increment`, `Decrement`, and `Forget`. Calling `Clear()` clears both the instance's memoized values and the underlying cache.
 
 Create a memoized cache for one request or operation with `var memo = cache.CreateMemoizedStore()`. Its `Get` and `GetMultiple` methods share previously read values, including misses. Each instance has independent state. Later writes to the underlying repository become visible to a fresh instance.
