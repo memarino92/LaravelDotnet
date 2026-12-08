@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void ValueSetOperationsIgnoreKeysAndKeepEveryMatchingOccurrence()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["id"] = 1, ["first_word"] = "Hello", ["again"] = "Hello" });
+        var other = new Collection(new Dictionary<string, object?> { ["different_key"] = "Hello", ["last_word"] = "World" });
+        Assert.Equal(new[] { "first_word", "again" }, rows.Intersect(other).All().Keys);
+        Assert.Equal(KeyValuePair.Create<string, object?>("id", 1), Assert.Single(rows.Diff(other)));
+        Assert.Empty(rows.Intersect(null));
+        Assert.Equal(rows.ToArray(), rows.Diff(null).ToArray());
+        Assert.Equal("id", Assert.Single(rows.Intersect(new[] { "1" })).Key);
+        Assert.Empty(rows.Intersect(new[] { "01" }));
+    }
+
+    [Fact]
+    public void CustomValueComparisonsCanMatchCaseInsensitively()
+    {
+        var rows = new Collection(new[] { "green", "brown", "blue" });
+        var other = new Collection(new[] { "GREEN", "brown", "yellow" });
+        static int Compare(object? a, object? b) => StringComparer.OrdinalIgnoreCase.Compare((string?)a, (string?)b);
+        Assert.Equal(new[] { "green", "brown" }, rows.IntersectUsing(other, Compare).All().Values);
+        Assert.Equal("blue", Assert.Single(rows.DiffUsing(other, Compare)).Value);
+        Assert.Equal(new[] { "green", "blue" }, rows.Diff(other).All().Values);
+        Assert.Empty(rows.IntersectUsing(null, Compare));
+        Assert.Equal(rows.ToArray(), rows.DiffUsing(null, Compare).ToArray());
+    }
+
+    [Fact]
     public void KeyIntersectionKeepsMatchingSourceEntriesRegardlessOfTheirValues()
     {
         var people = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", ["family"] = "otwell", ["age"] = 26 });
