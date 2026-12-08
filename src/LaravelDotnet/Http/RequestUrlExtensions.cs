@@ -19,6 +19,9 @@ public static class RequestUrlExtensions
 
     public static string SchemeAndHttpHost(this HttpRequest request) => request.Scheme + "://" + request.HttpHost();
 
+    public static string Root(this HttpRequest request) =>
+        request.SchemeAndHttpHost() + request.PathBase.ToUriComponent().TrimEnd('/');
+
     public static string LaravelUrl(this HttpRequest request)
     {
         var path = request.PathBase.ToUriComponent() + RequestPathExtensions.EncodedPath(request);
