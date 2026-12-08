@@ -50,6 +50,16 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Fluent Scope(string? path, object? fallback = null) => new(Arr.Wrap(Get(path, fallback)));
 
+    public bool Has(params string[] keys) => keys.Length == 0 || Arr.Has(attributes, keys);
+    public bool Exists(params string[] keys) => Has(keys);
+    public bool Missing(params string[] keys) => !Has(keys);
+    public bool HasAny(params string[] keys) => Arr.HasAny(attributes, keys);
+    public bool Filled(params string[] keys) => keys.All(key => !EmptyField(key));
+    public bool IsNotFilled(params string[] keys) => keys.All(EmptyField);
+    public bool AnyFilled(params string[] keys) => keys.Any(key => !EmptyField(key));
+
+    private bool EmptyField(string key) => Arr.IsEmptyField(Arr.ReadRowPath(attributes, key.Split('.'), 0));
+
     public Fluent Fill(IEnumerable<KeyValuePair<string, object?>> values)
     {
         var updates = new Dictionary<string, object?>(StringComparer.Ordinal);

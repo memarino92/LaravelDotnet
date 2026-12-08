@@ -2,6 +2,8 @@
 
 ## Fluent attributes
 
+`Has` and `Exists` check that every supplied key exists, including null or blank attributes. `Missing` detects an absent key and `HasAny` checks for at least one present key. Use `Filled`, `IsNotFilled`, or `AnyFilled` to check values by dotted path. False, zero, and arrays count as filled.
+
 `new Fluent(new { name = "Taylor", age = 25 })` reads public instance fields and readable properties. Dictionaries keep their keys, and ordinary sequences receive numeric string keys in enumeration order.
 
 `fluent.ToJson()` encodes sequential numeric keys as a JSON array and named or sparse keys as a JSON object. This also applies to nested attribute maps. `ToPrettyJson()` uses four-space indentation. Both accept `JsonSerializerOptions`.

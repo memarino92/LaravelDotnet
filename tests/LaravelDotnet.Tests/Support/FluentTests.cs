@@ -6,6 +6,33 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void PresenceChecksCountNullAndBlankValuesAndTraverseNestedAttributes()
+    {
+        var data = new Fluent(new Dictionary<string, object?> { ["name"] = "Taylor", ["city"] = null,
+            ["foo"] = new Dictionary<string, object?> { ["bar"] = "bar", ["baz"] = "" } });
+        Assert.True(data.Has("name", "city", "foo.baz"));
+        Assert.True(data.Exists("foo.bar"));
+        Assert.False(data.Has("foo.bar", "foo.bax"));
+        Assert.True(data.Missing("name", "email"));
+        Assert.False(data.Missing("city"));
+        Assert.True(data.HasAny("email", "foo.baz"));
+        Assert.False(data.HasAny("email", "foo.bax"));
+    }
+
+    [Fact]
+    public void FilledChecksAcceptZeroFalseAndArraysAndRejectBlankOrMissingFields()
+    {
+        var data = new Fluent(new { name = "Taylor", age = "", city = "   ", zero = "0", flag = false,
+            foo = new Dictionary<string, object?> { ["bar"] = "hello", ["baz"] = "" } });
+        Assert.True(data.Filled("name", "zero", "flag", "foo", "foo.bar"));
+        Assert.False(data.Filled("name", "email"));
+        Assert.True(data.IsNotFilled("age", "city", "foo.baz", "missing"));
+        Assert.False(data.IsNotFilled("name", "missing"));
+        Assert.True(data.AnyFilled("age", "foo.bar"));
+        Assert.False(data.AnyFilled("foo.baz", "missing"));
+    }
+
+    [Fact]
     public void ConstructorReadsPublicObjectAttributesAndIndexedSequences()
     {
         var fluent = new Fluent(new { name = "Taylor", age = 25 });
