@@ -8,6 +8,26 @@ public sealed partial class RequestInput
 {
     private static readonly object Absent = new();
 
+    public RequestInput Merge(IReadOnlyDictionary<string, object?> values) => Update(values, replace: false, onlyMissing: false);
+    public RequestInput MergeIfMissing(IReadOnlyDictionary<string, object?> values) => Update(values, replace: false, onlyMissing: true);
+    public RequestInput Replace(IReadOnlyDictionary<string, object?> values) => Update(values, replace: true, onlyMissing: false);
+
+    private RequestInput Update(IReadOnlyDictionary<string, object?> values, bool replace, bool onlyMissing)
+    {
+        lock (updateLock)
+        {
+            var current = state;
+            var source = useQuery ? current.Query : current.Body;
+            var updated = replace ? Arr.CopyMap(values) : new Dictionary<string, object?>(source, StringComparer.Ordinal);
+            if (!replace)
+                foreach (var (path, value) in values)
+                    if (!onlyMissing || !Arr.Has(current.Combined, path))
+                        Arr.SetPath(updated, path, Arr.Copy(value));
+            state = useQuery ? CreateState(updated, current.Body) : CreateState(current.Query, updated);
+        }
+        return this;
+    }
+
     public Dictionary<string, object?> Array() => AllInput();
     public Dictionary<string, object?> Array(string key) => Arr.Wrap(Input(key));
     public Dictionary<string, object?> Array(string[] keys) => Only(keys);
