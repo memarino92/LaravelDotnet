@@ -5,6 +5,27 @@ namespace LaravelDotnet.Support;
 
 internal static partial class PhpNumber
 {
+    internal static double ClampValue(object? value, double min, double max, double fallback)
+    {
+        var number = value switch
+        {
+            byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal =>
+                Convert.ToDouble(value, CultureInfo.InvariantCulture),
+            string text when TryNumericInput(text, out var parsed) => parsed,
+            _ => fallback
+        };
+        return Number.Clamp(number, min, max);
+    }
+
+    private static bool TryNumericInput(string text, out double number)
+    {
+        text = text.Trim(' ', '\t', '\r', '\n', '\v', '\f');
+        var prefix = PhpNumber.NumericPrefix().Match(text);
+        number = 0;
+        return prefix.Success && prefix.Length == text.Length &&
+            double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+    }
+
     internal static string FloatText(double value)
     {
         var text = value.ToString("G14", CultureInfo.InvariantCulture);
