@@ -94,6 +94,8 @@ Group join conditions with a nested callback, for example `j.On("users.id", "con
 
 `RightJoin("contacts", "users.id", "contacts.user_id")` retains unmatched contacts and returns null for their user columns. `CrossJoin` accepts an optional column comparison, as in `CrossJoin("colors", "sizes.code", "=", "colors.code")`. Both methods also accept a join callback.
 
+`JoinWhere("photos", "photos.visible", "=", 1)` creates an inner join whose ON condition compares a column to a bound value. `LeftJoinWhere` and `RightJoinWhere` use the same arguments for outer joins.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
