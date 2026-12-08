@@ -87,7 +87,8 @@ public static class ResourceRouteExtensions
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         path = path.TrimEnd('/');
-        return Str.Singular(path[(path.LastIndexOf('/') + 1)..]).Replace('-', '_');
+        var last = Math.Max(path.LastIndexOf('/'), path.LastIndexOf('.'));
+        return Str.Singular(path[(last + 1)..]).Replace('-', '_');
     }
 
     public static RouteGroupBuilder MapLaravelResource(this IEndpointRouteBuilder endpoints, string path,
@@ -116,9 +117,16 @@ public static class ResourceRouteExtensions
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         path = path.Trim('/');
-        var name = path[(path.LastIndexOf('/') + 1)..];
-        if (name.Length == 0 || path.Contains('.'))
-            throw new ArgumentException("Supply a resource path such as users or admin/users.", nameof(path));
+        var prefixLength = path.LastIndexOf('/') + 1;
+        var name = path[prefixLength..];
+        var segments = name.Split('.');
+        if (segments.Any(string.IsNullOrEmpty))
+            throw new ArgumentException("Supply a resource name for each level of the path.", nameof(path));
+        if (segments.Length > 1)
+        {
+            var parents = segments[..^1].Select(segment => segment + "/{" + MemberName(segment) + "}");
+            path = path[..prefixLength] + string.Join('/', parents) + "/" + segments[^1];
+        }
         var group = endpoints.MapGroup("/" + path);
         var overrides = actions?.Names?.ToDictionary(StringComparer.Ordinal);
         var resourceName = actions?.ResourceName;
