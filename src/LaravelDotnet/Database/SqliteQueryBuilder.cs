@@ -7,6 +7,7 @@ public sealed class SqliteQueryBuilder(string table)
     private readonly string from = Wrap(table);
     private readonly string tableQualifier = Quote(GetTableName(table));
     private readonly List<string> joins = [];
+    private int nextJoinScope;
     private List<string>? columns;
     private readonly List<string> groups = [];
     private readonly List<string> predicates = [];
@@ -84,9 +85,10 @@ public sealed class SqliteQueryBuilder(string table)
 
     private SqliteQueryBuilder AddConfiguredJoin(string kind, string table, Action<SqliteJoinClause> configure)
     {
-        var clause = new SqliteJoinClause();
+        var clause = new SqliteJoinClause(nextJoinScope++);
         configure(clause);
         joins.Add($"{kind} join {Wrap(table)}{clause.Compile()}");
+        bindings.AddRange(clause.Bindings);
         return this;
     }
 
@@ -132,9 +134,15 @@ public sealed class SqliteQueryBuilder(string table)
 
     private SqliteQueryBuilder AddValueComparison(string conjunction, string column, string comparison, object? value, bool negate = false)
     {
+        var predicate = CompileValueComparison(column, comparison, value, Bind);
+        AddPredicate(conjunction, negate ? "not " + predicate : predicate);
+        return this;
+    }
+
+    internal static string CompileValueComparison(string column, string comparison, object? value, Func<object?, string> bind)
+    {
         if (comparison != "<=>") ValidateComparison(comparison);
         var identifier = Wrap(column);
-        var prefix = negate ? "not " : "";
         if (value is null or DBNull)
         {
             var condition = comparison switch
@@ -143,14 +151,10 @@ public sealed class SqliteQueryBuilder(string table)
                 "!=" or "<>" => "is not null",
                 _ => throw new ArgumentException("A null value requires an equality or inequality comparison.", nameof(comparison))
             };
-            AddPredicate(conjunction, $"{prefix}{identifier} {condition}");
+            return $"{identifier} {condition}";
         }
-        else
-        {
-            var sqlOperator = comparison == "<=>" ? "is" : comparison;
-            AddPredicate(conjunction, $"{prefix}{identifier} {sqlOperator} {Bind(value)}");
-        }
-        return this;
+        var sqlOperator = comparison == "<=>" ? "is" : comparison;
+        return $"{identifier} {sqlOperator} {bind(value)}";
     }
 
     public SqliteQueryBuilder WhereNullSafeEquals(string column, object? value) =>

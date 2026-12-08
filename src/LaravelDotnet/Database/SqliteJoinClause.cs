@@ -4,7 +4,25 @@ public sealed class SqliteJoinClause
 {
     private readonly List<string> conditions = [];
 
-    internal SqliteJoinClause() { }
+    private readonly int scope;
+    internal List<(string Name, object Value)> Bindings { get; } = [];
+
+    internal SqliteJoinClause(int scope) => this.scope = scope;
+
+    public SqliteJoinClause Where(string column, object? value) => Where(column, "=", value);
+    public SqliteJoinClause Where(string column, string comparison, object? value) =>
+        Append("and", SqliteQueryBuilder.CompileValueComparison(column, comparison, value, Bind));
+
+    public SqliteJoinClause OrWhere(string column, object? value) => OrWhere(column, "=", value);
+    public SqliteJoinClause OrWhere(string column, string comparison, object? value) =>
+        Append("or", SqliteQueryBuilder.CompileValueComparison(column, comparison, value, Bind));
+
+    private string Bind(object? value)
+    {
+        var name = FormattableString.Invariant($"@j{scope}_{Bindings.Count}");
+        Bindings.Add((name, value ?? DBNull.Value));
+        return name;
+    }
 
     public SqliteJoinClause On(string first, string second) => On(first, "=", second);
 
@@ -17,8 +35,10 @@ public sealed class SqliteJoinClause
         Add("or", new(first, comparison, second));
 
     private SqliteJoinClause Add(string conjunction, ColumnComparison comparison)
+        => Append(conjunction, SqliteQueryBuilder.CompileColumnComparison(comparison));
+
+    private SqliteJoinClause Append(string conjunction, string predicate)
     {
-        var predicate = SqliteQueryBuilder.CompileColumnComparison(comparison);
         conditions.Add(conditions.Count == 0 ? predicate : $"{conjunction} {predicate}");
         return this;
     }
