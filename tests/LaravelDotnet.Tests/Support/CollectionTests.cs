@@ -6,6 +6,29 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void NullFiltersDistinguishNullFromOtherFalsyValues()
+    {
+        var rows = new Collection(new object?[] { 1, null, 3, "null", false, true });
+        Assert.Equal(new Dictionary<string, object?> { ["1"] = null }, rows.WhereNull().All());
+        Assert.Equal(new[] { "0", "2", "3", "4", "5" }, rows.WhereNotNull().All().Keys);
+        Assert.Equal(new object?[] { 1, 3, "null", false, true }, rows.WhereNotNull().All().Values);
+    }
+
+    [Fact]
+    public void NullFiltersReadNestedPathsAndPreserveCompleteRows()
+    {
+        var rows = new Collection(new object[] { new { user = new { name = "Taylor" } },
+            new { user = new { name = (string?)null } }, new { user = new { name = "Bert" } },
+            new { user = new { name = false } }, new { user = new { name = "" } }, new { missing = true } });
+        Assert.Empty(rows.WhereNull());
+        Assert.Equal(rows.All(), rows.WhereNotNull().All());
+        Assert.Equal(new[] { "1", "5" }, rows.WhereNull("user.name").All().Keys);
+        var present = rows.WhereNotNull("user.name");
+        Assert.Equal(new[] { "0", "2", "3", "4" }, present.All().Keys);
+        Assert.Same(rows.Get("3"), present.Get("3"));
+    }
+
+    [Fact]
     public void WhereInstanceOfMatchesAnySuppliedTypeAndKeepsKeys()
     {
         var rows = new Collection(new object?[] { "one", "two", new Collection(), "three", 4, null });

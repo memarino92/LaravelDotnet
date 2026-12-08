@@ -69,6 +69,18 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Filter() => Filter(Arr.Truthy);
 
+    public Collection WhereNull(string? path = null)
+    {
+        var select = FieldSelector(path);
+        return Filter((row, key) => select(row, key) is null);
+    }
+
+    public Collection WhereNotNull(string? path = null)
+    {
+        var select = FieldSelector(path);
+        return Filter((row, key) => select(row, key) is not null);
+    }
+
     public Collection Reject(Func<object?, string, bool> predicate) => Filter((value, key) => !predicate(value, key));
 
     public Collection Reject(Func<object?, bool> predicate) => Filter(value => !predicate(value));
