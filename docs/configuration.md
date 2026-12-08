@@ -22,6 +22,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `Every(predicate)` checks entries in order and stops at the first failure. It returns true for an empty collection. Pass a field path to test truthiness, or use a comparison such as `Every("age", ">=", 18)`.
 
+`Reduce(reducer, initial)` folds lazy entries in source order, passing the accumulator, value and key to the reducer. `ReduceInto` lets the callback update the accumulator by reference. `ReduceSpread` carries an array of results between entries. All three consume the source once and include repeated keys.
+
 `Duplicates()` returns repeated values under their later source keys. Supply a path or callback to compare and return selected values, and `strict: true` to distinguish types. Enumeration first collects the source, so repeated source keys resolve to their last value before the comparison.
 
 `MapWithKeys` takes a selector that returns zero or more key/value pairs per row and streams them in order. `FlatMap` takes a selector that returns groups of values and streams one level of their contents under consecutive numeric keys. Both selectors can also receive the original key.

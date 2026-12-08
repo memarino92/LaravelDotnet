@@ -7,6 +7,34 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void ReduceAndReduceIntoPassOriginalKeysAndEveryOccurrence()
+    {
+        var rows = LazyCollection.Range(1, 3);
+        Assert.Equal(6, rows.KeyBy(_ => "same").Reduce((carry, value, _) => (int)(carry ?? 0) + (int)value!));
+        Assert.Equal(6, rows.ReduceInto(0, (ref int sum, object? value, string _) => sum += (int)value!));
+        var named = LazyCollection.Make(new Dictionary<string, object?> { ["foo"] = "bar", ["baz"] = "qux" });
+        Assert.Equal("foobarbazqux", named.Reduce((carry, value, key) => carry + key + value, ""));
+        Assert.Equal("foobarbazqux", named.ReduceInto("", (ref string text, object? value, string key) => text += key + value));
+        var evens = LazyCollection.Range(1, 5).ReduceInto(new List<int>(), (ref List<int> result, object? value, string _) =>
+        {
+            if ((int)value! % 2 == 0) result.Add((int)value!);
+        });
+        Assert.Equal(new[] { 2, 4 }, evens);
+        Assert.Equal(42, LazyCollection.Make().Reduce((_, _, _) => throw new InvalidOperationException(), 42));
+    }
+
+    [Fact]
+    public void ReduceSpreadCarriesMultipleAccumulatorsAndRejectsNullResults()
+    {
+        var rows = LazyCollection.Range(-1, 5);
+        var result = rows.ReduceSpread((carry, value, _) => new object?[] {
+            (int)carry[0]! + (int)value!, Math.Max((int)carry[1]!, (int)value!), Math.Min((int)carry[2]!, (int)value!)
+        }, 0, int.MinValue, int.MaxValue);
+        Assert.Equal(new object?[] { 14, 5, -1 }, result);
+        Assert.Throws<InvalidOperationException>(() => rows.ReduceSpread((_, _, _) => null!));
+    }
+
+    [Fact]
     public void EveryChecksFieldsComparisonsAndPredicatesIncludingEmptySources()
     {
         var empty = LazyCollection.Make();

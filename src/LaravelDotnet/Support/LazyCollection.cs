@@ -55,6 +55,21 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public T Reduce<T>(Func<T, object?, string, T> reducer, T initial) =>
+        this.Aggregate(initial, (carry, entry) => reducer(carry, entry.Value, entry.Key));
+
+    public object? Reduce(Func<object?, object?, string, object?> reducer) => Reduce(reducer, null);
+
+    public T ReduceInto<T>(T initial, CollectionAccumulator<T> accumulator)
+    {
+        foreach (var (key, value) in this) accumulator(ref initial, value, key);
+        return initial;
+    }
+
+    public object?[] ReduceSpread(Func<object?[], object?, string, object?[]> reducer, params object?[] initial) =>
+        Reduce((carry, value, key) => reducer(carry, value, key) ??
+            throw new InvalidOperationException("The reducer must return an array of accumulators."), initial);
+
     public bool Every(Func<object?, string, bool> predicate) => Arr.Every(this, predicate);
 
     public bool Every(Func<object?, bool> predicate) => Every((value, _) => predicate(value));
