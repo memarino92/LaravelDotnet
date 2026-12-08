@@ -42,6 +42,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `ForPageAfterId(20, lastId)` selects up to 20 rows with IDs greater than the cursor in ascending ID order. `ForPageBeforeId` selects smaller IDs in descending order. Pass null to start with all non-null IDs or supply a third argument to use another integer column. Both methods retain ordering on other columns ahead of the cursor column.
 
+`query.Exists(connection)` executes a SQLite existence check using the query’s current filters, bindings, and pagination. `DoesntExist(connection)` returns true when the query has no rows. Both accept an optional transaction and leave the builder ready for reuse.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

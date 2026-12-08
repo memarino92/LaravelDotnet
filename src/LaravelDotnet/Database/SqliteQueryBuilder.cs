@@ -437,6 +437,16 @@ public sealed class SqliteQueryBuilder(string table)
         return (column, $"{Wrap(column)} {normalized}");
     }
 
+    public bool Exists(DbConnection connection, DbTransaction? transaction = null)
+    {
+        using var command = CreateCommand(connection, transaction);
+        command.CommandText = $"select exists({command.CommandText}) as \"exists\"";
+        return Convert.ToBoolean(command.ExecuteScalar());
+    }
+
+    public bool DoesntExist(DbConnection connection, DbTransaction? transaction = null) =>
+        !Exists(connection, transaction);
+
     public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null)
     {
         var command = connection.CreateCommand();
