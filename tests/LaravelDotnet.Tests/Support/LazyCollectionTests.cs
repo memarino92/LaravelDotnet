@@ -1,10 +1,36 @@
 using LaravelDotnet.Support;
+using LaravelDotnet.Tests.Cache;
 using Xunit;
 
 namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Fact]
+    public void TakeUntilTimeoutIncludesAndReportsTheEntryAtTheDeadline()
+    {
+        var clock = new ManualClock();
+        var deadline = clock.GetUtcNow().AddMinutes(2);
+        var expired = new List<(object?, string?)>();
+        var numbers = LazyCollection.Make(Enumerable.Range(1, 10).ToArray())
+            .TapEach(_ => clock.Advance(TimeSpan.FromMinutes(1)))
+            .TakeUntilTimeout(deadline, (value, key) => expired.Add((value, key)), clock);
+        Assert.Equal(new object?[] { 1, 2 }, numbers.All().Values);
+        Assert.Equal(new (object?, string?)[] { (2, "1") }, expired);
+    }
+
+    [Fact]
+    public void AlreadyExpiredCollectionReportsTimeoutWithoutOpeningSource()
+    {
+        var clock = new ManualClock();
+        var expired = new List<(object?, string?)>();
+        var numbers = LazyCollection.FromFactory(() => throw new InvalidOperationException())
+            .TakeUntilTimeout(clock.GetUtcNow(), (value, key) => expired.Add((value, key)), clock);
+        Assert.Empty(expired);
+        Assert.Empty(numbers);
+        Assert.Equal(new (object?, string?)[] { (null, null) }, expired);
+    }
+
     [Fact]
     public void RandomCanRetainOriginalKeysAndCapturesTheSampleImmediately()
     {

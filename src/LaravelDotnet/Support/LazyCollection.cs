@@ -178,6 +178,30 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection TapEach(Action<object?> callback) => TapEach((value, _) => callback(value));
 
+    public LazyCollection TakeUntilTimeout(DateTimeOffset deadline, Action<object?, string?>? onTimeout = null,
+        TimeProvider? timeProvider = null)
+    {
+        var clock = timeProvider ?? TimeProvider.System;
+        var deadlineSeconds = deadline.ToUnixTimeSeconds();
+        return new LazyCollection(Enumerate);
+
+        IEnumerable<KeyValuePair<string, object?>> Enumerate()
+        {
+            if (clock.GetUtcNow().ToUnixTimeSeconds() >= deadlineSeconds)
+            {
+                onTimeout?.Invoke(null, null);
+                yield break;
+            }
+            foreach (var pair in this)
+            {
+                yield return pair;
+                if (clock.GetUtcNow().ToUnixTimeSeconds() < deadlineSeconds) continue;
+                onTimeout?.Invoke(pair.Value, pair.Key);
+                yield break;
+            }
+        }
+    }
+
     public IEnumerator<KeyValuePair<string, object?>> GetEnumerator()
     {
         foreach (var (key, value) in entries()) yield return KeyValuePair.Create(key, Arr.Copy(value));
