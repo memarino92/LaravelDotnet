@@ -55,6 +55,21 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public bool Every(Func<object?, string, bool> predicate) => Arr.Every(this, predicate);
+
+    public bool Every(Func<object?, bool> predicate) => Every((value, _) => predicate(value));
+
+    public bool Every(string path)
+    {
+        var select = Collection.FieldSelector(path);
+        return Every((row, key) => Arr.Truthy(select(row, key)));
+    }
+
+    public bool Every(string path, object? expected) => Every(path, "=", expected);
+
+    public bool Every(string path, string comparison, object? expected) =>
+        Every(Collection.FieldPredicate(path, comparison, expected));
+
     public (LazyCollection Matching, LazyCollection Remaining) Partition(Func<object?, string, bool> predicate)
     {
         var matching = new Dictionary<string, object?>(StringComparer.Ordinal);
