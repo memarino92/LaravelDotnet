@@ -6,6 +6,36 @@ namespace LaravelDotnet.Tests.Support;
 public class NumberFormatTests
 {
     [Fact]
+    public void FormatsFileSizesInBinaryStepsUpToYottabytes()
+    {
+        Assert.Equal("0 B", Number.FileSize(0));
+        Assert.Equal("0.00 B", Number.FileSize(0, precision: 2));
+        Assert.Equal("1 B", Number.FileSize(1));
+        Assert.Equal("1 KB", Number.FileSize(1024));
+        Assert.Equal("2 KB", Number.FileSize(2048));
+        Assert.Equal("2.00 KB", Number.FileSize(2048, precision: 2));
+        Assert.Equal("1.23 KB", Number.FileSize(1264, precision: 2));
+        Assert.Equal("1.234 KB", Number.FileSize(1264.12345, maxPrecision: 3));
+        Assert.Equal("1.234 KB", Number.FileSize(1264, 3));
+        Assert.Equal("5 GB", Number.FileSize(1024d * 1024 * 1024 * 5));
+        Assert.Equal("10 TB", Number.FileSize((Math.Pow(1024, 4)) * 10));
+        Assert.Equal("10 PB", Number.FileSize((Math.Pow(1024, 5)) * 10));
+        Assert.Equal("1 ZB", Number.FileSize(Math.Pow(1024, 7)));
+        Assert.Equal("1 YB", Number.FileSize(Math.Pow(1024, 8)));
+        Assert.Equal("1,024 YB", Number.FileSize(Math.Pow(1024, 9)));
+        Assert.Equal("-1 B", Number.FileSize(-1));
+        Assert.Equal("-2 KB", Number.FileSize(-2048));
+        Assert.Equal("-2.00 KB", Number.FileSize(-2048, precision: 2));
+        Assert.Equal("-1.23 KB", Number.FileSize(-1264, precision: 2));
+        Assert.Equal("-5 GB", Number.FileSize(-1024d * 1024 * 1024 * 5));
+        Assert.Equal("∞ B", Number.FileSize(double.PositiveInfinity));
+        Assert.Equal("-∞ B", Number.FileSize(double.NegativeInfinity));
+        Assert.Equal("NaN B", Number.FileSize(double.NaN));
+        Assert.Equal("921.60 B", Number.FileSize(921.6, precision: 2));
+        Assert.Equal("0.90 KB", Number.FileSize(922, precision: 2));
+    }
+
+    [Fact]
     public void FormatsNumbersWithFixedOrMaximumPrecisionAndLocale()
     {
         Assert.Equal("0", Number.Format(0));
