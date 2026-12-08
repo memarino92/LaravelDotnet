@@ -1250,12 +1250,15 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection KeyBy(Func<object?, object?> selector) => KeyBy((row, _) => selector(row));
 
     public Collection KeyBy(Func<object?, string, object?> selector) =>
-        new(Arr.KeyBy(items, (row, key) => selector(Arr.Copy(row), key) switch
-        {
-            Enum value => EnumNames.Key(value),
-            Collection collection => collection.ToJson(),
-            var value => value
-        }));
+        new(Arr.KeyBy(items, (row, key) => SelectedKey(selector(Arr.Copy(row), key))));
+
+    internal static string SelectedKey(object? value) => value switch
+    {
+        Enum member => EnumNames.Key(member),
+        Collection collection => collection.ToJson(),
+        LazyCollection lazy => lazy.Collect().ToJson(),
+        _ => Arr.RowKey(value)
+    };
 
     public Collection Pluck(string? valuePath, string? keyPath = null) =>
         keyPath is null ? new(Arr.Pluck(items, valuePath)) : new(Arr.Pluck(items, valuePath, keyPath));

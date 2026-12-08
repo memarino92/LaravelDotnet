@@ -10,6 +10,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `WhereNull(path)` selects entries whose field is missing or null. `WhereNotNull(path)` keeps present values, including false and empty strings. Omit the path to check each lazy collection value directly.
 
+`KeyBy(path)` streams whole rows under keys selected from a field. A callback may compute the key from the row and its original key. Repeated keys remain visible during iteration, and `All()` retains the last row for each key.
+
 `Get(key, fallback)` stops at the first loosely matching key and returns its value, including null. `GetOrElse(key, factory)` computes a fallback only when the key is missing. A null key returns null immediately without opening the source.
 
 `First()` and `Last()` return values and accept an optional predicate and fallback. `First` stops at the first match. `Last` tests entries in source order and retains the latest match. Use `FirstOrElse` or `LastOrElse` when the fallback should be computed only on a miss.

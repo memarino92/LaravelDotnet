@@ -55,6 +55,14 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection KeyBy(string path) => KeyBy(Collection.FieldSelector(path));
+
+    public LazyCollection KeyBy(Func<object?, object?> selector) => KeyBy((row, _) => selector(row));
+
+    public LazyCollection KeyBy(Func<object?, string, object?> selector) =>
+        new(() => this.Select(pair => KeyValuePair.Create(
+            Collection.SelectedKey(selector(Arr.Copy(pair.Value), pair.Key)), pair.Value)));
+
     public LazyCollection WhereNull(string? path = null) => WhereField(path, "===", null);
 
     public LazyCollection WhereNotNull(string? path = null) => WhereField(path, "!==", null);

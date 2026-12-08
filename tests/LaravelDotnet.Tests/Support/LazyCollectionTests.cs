@@ -7,6 +7,32 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void KeyByUsesAttributesCallbacksEnumsAndCollectionKeys()
+    {
+        var users = new[] { new { rating = 1, name = (string?)"Taylor", status = Staff.Taylor },
+            new { rating = 2, name = (string?)null, status = Staff.Joe } };
+        var rows = LazyCollection.Make(users);
+        Assert.Equal(users, rows.KeyBy("rating").All().Values.Cast<object>());
+        Assert.Equal(new[] { "1", "2" }, rows.KeyBy("rating").All().Keys);
+        Assert.Equal(new[] { "2", "4" }, rows.KeyBy(row => (int)new Fluent(row!).Get("rating")! * 2).All().Keys);
+        Assert.Equal(new[] { "Taylor", "" }, rows.KeyBy("name").All().Keys);
+        Assert.Equal(new[] { "0", "1" }, rows.KeyBy("status").All().Keys);
+        Assert.Equal(new[] { "0-Taylor", "1-" }, rows.KeyBy((row, key) => $"{key}-{new Fluent(row!).Get("name")}").All().Keys);
+        Assert.Equal(new[] { "[0,\"Taylor\"]", "[1,null]" }, rows.KeyBy((row, key) =>
+            LazyCollection.Make(new object?[] { int.Parse(key), new Fluent(row!).Get("name") })).All().Keys);
+    }
+
+    [Fact]
+    public void KeyByStreamsCollisionsAndAllKeepsTheLastValue()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 3).TapEach(visits.Add).KeyBy(_ => "same");
+        Assert.Equal(new[] { "same", "same" }, rows.Take(2).Select(pair => pair.Key));
+        Assert.Equal(new object?[] { 1, 2 }, visits);
+        Assert.Equal(3, rows.All()["same"]);
+    }
+
+    [Fact]
     public void NullFiltersCheckTheFieldWithoutDiscardingFalseOrEmptyStrings()
     {
         var rows = LazyCollection.Make(new object?[] { "Taylor", null, "Bert", false, "" }).Map(name => new { name });
