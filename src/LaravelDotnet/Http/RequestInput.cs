@@ -8,24 +8,32 @@ namespace LaravelDotnet.Http;
 /// <summary>A snapshot of Laravel request input. Body keys take precedence over query keys at the root.</summary>
 public sealed partial class RequestInput
 {
-    private readonly Dictionary<string, object?> query;
-    private readonly Dictionary<string, object?> body;
-    private readonly Dictionary<string, object?> combined;
+    private sealed record InputState(Dictionary<string, object?> Query, Dictionary<string, object?> Body,
+        Dictionary<string, object?> Combined);
+    private volatile InputState state;
+    private Dictionary<string, object?> combined => state.Combined;
+    private readonly bool useQuery;
+    private readonly object updateLock = new();
     private readonly string[] fileKeys;
 
-    internal RequestInput(Dictionary<string, object?> query, Dictionary<string, object?> body, string[] fileKeys)
+    internal RequestInput(Dictionary<string, object?> query, Dictionary<string, object?> body, string[] fileKeys, bool useQuery)
     {
-        this.query = query;
+        this.useQuery = useQuery;
         this.fileKeys = fileKeys;
-        this.body = body;
         NormalizeNestedLists(query);
         NormalizeNestedLists(body);
-        combined = new(body, StringComparer.Ordinal);
-        foreach (var pair in query) combined.TryAdd(pair.Key, pair.Value);
+        state = CreateState(query, body);
     }
 
-    public object? Query(string key, object? fallback = null) => query.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
-    public object? Body(string key, object? fallback = null) => body.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
+    private static InputState CreateState(Dictionary<string, object?> query, Dictionary<string, object?> body)
+    {
+        var combined = new Dictionary<string, object?>(body, StringComparer.Ordinal);
+        foreach (var pair in query) combined.TryAdd(pair.Key, pair.Value);
+        return new(query, body, combined);
+    }
+
+    public object? Query(string key, object? fallback = null) => state.Query.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
+    public object? Body(string key, object? fallback = null) => state.Body.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
     public Dictionary<string, object?> AllInput() => Arr.CopyMap(combined);
     public string[] Keys() => [.. combined.Keys, .. fileKeys];
 
@@ -112,7 +120,7 @@ public static class RequestInputExtensions
                 fileKeys = RequestUrlExtensions.ParseFields(form.Files.Select(file => KeyValuePair.Create(file.Name, "")),
                     preserveDots: false).Keys.ToArray();
         }
-        return new(query, body, fileKeys);
+        return new(query, body, fileKeys, useQuery: !useFormFields && !request.IsJson());
     }
 
     private static object? ConvertJson(JsonElement value)

@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input.Merge(values)` updates the input snapshot using dotted field names. An asterisk in a merge key is literal. `MergeIfMissing` adds keys absent from the original combined input, and `Replace` replaces the active source using the supplied top-level keys. These methods return the same `RequestInput`. GET and HEAD use the query source, while JSON and other request bodies use the body source.
+
 `input.Keys()` lists top-level body and query keys followed by uploaded file field names. A group such as `photos[0]` and `photos[1]` contributes one file key, `photos`. An input field and a file with the same name each contribute an entry.
 
 `request.Header("Accept", fallback)` returns the first header value. Header names are case-insensitive, and underscores resolve like hyphens. Use `request.Header()` for a snapshot containing every value under lowercase names, `request.HasHeader(name)` to test presence, and `request.UserAgent()` to read the user agent.
