@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.CrossJoin([sizes, colors])` returns one row per combination, with colors varying fastest. An empty dimension produces no rows. Zero dimensions produce one empty row.
+
 `Arr.Flatten(items)` collects nested dictionary and sequence values into one array in traversal order, including nulls. Supply a depth such as `Arr.Flatten(items, 1)` to flatten just one nested level.
 
 `Arr.First` and `Arr.Last` return the first or last value matching an optional value/key predicate. A matching null is returned as null. Use `FirstOrElse` or `LastOrElse` to compute a fallback only when no match exists.
