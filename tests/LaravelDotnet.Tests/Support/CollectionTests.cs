@@ -6,6 +6,27 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void NumericSortComparesFractionalValuesAndNumericStrings()
+    {
+        var rows = new Collection(new object[] { new { price = 1.5 }, new { price = "10.5" }, new { price = 1.2 },
+            new { price = "10.2" }, new { price = 1.9 } });
+        var expected = new object[] { 1.2, 1.5, 1.9, "10.2", "10.5" };
+        Assert.Equal(expected, rows.SortBy("price", CollectionSortMode.Numeric).Pluck("price").All().Values);
+        Assert.Equal(expected.Reverse(), rows.SortByDesc("price", CollectionSortMode.Numeric).Pluck("price").All().Values);
+    }
+
+    [Fact]
+    public void StringSortModesCanIgnoreCaseOrUseTheCurrentCulture()
+    {
+        var rows = new Collection(new[] { "img1", "Img101", "img10", "Img11" });
+        Assert.Equal(new[] { "img1", "img10", "Img11", "Img101" }, rows.Sort(CollectionSortMode.NaturalIgnoreCase).All().Values);
+        Assert.Equal(new[] { "img1", "img10", "Img101", "Img11" }, rows.Sort(CollectionSortMode.StringIgnoreCase).All().Values);
+        Assert.Equal(rows.ToArray(), rows.Sort(CollectionSortMode.Numeric).ToArray());
+        var names = new[] { "Österreich", "Oesterreich", "Zeta" };
+        Assert.Equal(names.Order(StringComparer.CurrentCulture), new Collection(names).Sort(CollectionSortMode.LocaleString).All().Values);
+    }
+
+    [Fact]
     public void SortByOrdersRowsByNestedFieldsAndPreservesTies()
     {
         var rows = new Collection(new[] { new { person = new { name = "taylor" } },
