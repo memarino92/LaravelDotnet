@@ -18,3 +18,6 @@ jobs:
         run: ./tools/fixtures.ps1 -Check
       - run: dotnet restore --locked-mode
       - run: dotnet test --no-restore -c Release
+      - name: Verify package contents
+        shell: pwsh
+        run: ./tools/verify-package.ps1
