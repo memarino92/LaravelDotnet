@@ -55,6 +55,19 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Nth(int step, int offset = 0)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(step, 1);
+        return new LazyCollection(() => Reindex(SelectedValues()));
+
+        IEnumerable<object?> SelectedValues()
+        {
+            long position = 0;
+            foreach (var pair in Slice(offset))
+                if (position++ % step == 0) yield return pair.Value;
+        }
+    }
+
     public LazyCollection Sliding(int size = 2, int step = 1)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
