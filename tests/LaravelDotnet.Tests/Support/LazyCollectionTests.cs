@@ -7,6 +7,35 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void OnlyAndExceptAcceptNamedKeysAndCollectionsOfKeys()
+    {
+        var data = LazyCollection.Make(new Dictionary<string, object?> { ["first"] = "Taylor", ["last"] = "Otwell",
+            ["email"] = "taylorotwell@gmail.com" });
+        Assert.Equal(data.All(), data.Only(null).All());
+        Assert.Equal(data.All(), data.Except(null).All());
+        Assert.Equal(new[] { "first" }, data.Only("first", "missing").All().Keys);
+        Assert.Equal(new[] { "first" }, data.Except("last", "email", "missing").All().Keys);
+        Assert.Equal(new[] { "first", "email" }, data.OnlyFrom(new Collection(new[] { "email", "first" })).All().Keys);
+        Assert.Equal(new[] { "first", "email" }, data.ExceptFrom(new Collection(new[] { "last" })).All().Keys);
+        Assert.Equal(data.All(), data.ExceptFrom(data.Collect()).All());
+    }
+
+    [Fact]
+    public void OnlyStopsAfterTheFirstOccurrenceOfEachRequestedKeyWhileExceptCollects()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 5).KeyBy(value => (int)value! < 3 ? "a" : "b").TapEach(visits.Add);
+        var selected = rows.Only("b", "a", "a");
+        Assert.Equal(new Dictionary<string, object?> { ["a"] = 1, ["b"] = 3 }, selected.All());
+        Assert.Equal(new object?[] { 1, 2, 3 }, visits);
+        visits.Clear();
+        Assert.Equal(selected.All(), new Dictionary<string, object?> { ["a"] = 1, ["b"] = 3 });
+        visits.Clear();
+        Assert.Equal(5, rows.Except("a").First());
+        Assert.Equal(new object?[] { 1, 2, 3, 4, 5 }, visits);
+    }
+
+    [Fact]
     public void SearchReturnsTheFirstMatchingKeyAndStopsAtThatEntry()
     {
         var rows = LazyCollection.Make(new Collection(new object[] { 1, 2, 3, 4, 5, 2, 5 }).Put("foo", "bar"));

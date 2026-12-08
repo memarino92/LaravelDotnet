@@ -55,6 +55,34 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Only(params string[]? keys)
+    {
+        if (keys is null) return new(() => this);
+        var requested = keys.ToHashSet(StringComparer.Ordinal);
+        return new(Enumerate);
+
+        IEnumerable<KeyValuePair<string, object?>> Enumerate()
+        {
+            var remaining = new HashSet<string>(requested, StringComparer.Ordinal);
+            foreach (var pair in this)
+            {
+                if (!remaining.Remove(pair.Key)) continue;
+                yield return pair;
+                if (remaining.Count == 0) yield break;
+            }
+        }
+    }
+
+    public LazyCollection OnlyFrom(Collection keys) => Only(keys.Items.Values.Select(Arr.RowKey).ToArray());
+
+    public LazyCollection Except(params string[]? keys)
+    {
+        var excluded = keys?.ToArray();
+        return new(() => Collect().Except(excluded));
+    }
+
+    public LazyCollection ExceptFrom(Collection keys) => new(() => Collect().ExceptFrom(keys));
+
     public object? Min(string? path = null) => Collection.Extremum(this, Collection.FieldSelector(path), maximum: false);
 
     public object? Max(string? path = null) => Collection.Extremum(this, Collection.FieldSelector(path), maximum: true);
