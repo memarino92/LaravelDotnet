@@ -32,7 +32,7 @@ From the repository root, start the app.
 dotnet run --project ../LaravelDemo --no-launch-profile -- --urls http://127.0.0.1:5080
 ```
 
-Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post slug = first-post`. The handler receives the path value. The endpoint's `RouteUri.BindingFields` metadata records `post → slug` for a future model resolver. Optional parameters use `{post:slug?}` with a nullable handler parameter. GET endpoints also accept HEAD.
+Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post slug = first-post`. The handler receives the path value. The endpoint's `RouteUri.BindingFields` metadata records `post → slug` for model lookup. Optional parameters use `{post:slug?}` with a nullable handler parameter. GET endpoints also accept HEAD.
 
 Open [the redirect](http://127.0.0.1:5080/latest) to follow a generated URL to that same post. Give a route a name with `WithName`, then call `HttpContext.RouteUrl` with named values. It defaults to an absolute URL using the request's scheme, host, and path base. Pass `absolute: false` for a root-relative path. Extra named values become query parameters. A missing required value raises an exception identifying the route and parameters.
 
@@ -45,6 +45,18 @@ context.RouteUrl("posts.comment", [42, 7, "preview"], absolute: false, named: ne
 In middleware or a handler, call `context.SetRouteUrlDefaults(new { tenant = "acme" })` to supply a default for `{tenant}` throughout the current request. Explicit values take precedence. For a binding field such as `{tenant:slug}`, use a dictionary with the key `"tenant:slug"`. Defaults apply only to parameters declared on the destination route.
 
 Use `MapLaravelPost`, `MapLaravelPut`, `MapLaravelPatch`, `MapLaravelDelete`, `MapLaravelOptions`, or `MapLaravelQuery` for a specific HTTP method. Use `app.MapLaravelMatch("/webhook", ["GET", "POST"], handler)` to share a handler across methods. Including GET also enables HEAD. `MapLaravelAny` accepts the eight verbs in Laravel's router, including QUERY.
+
+## Resolve a model from a route
+
+Register an `IRouteModelResolver<Post>` in dependency injection and declare a `RouteModel<Post>` handler parameter. The resolver receives the URL value, the optional binding field, and the request cancellation token. Return a model on success or null when the record is missing.
+
+```csharp
+builder.Services.AddScoped<IRouteModelResolver<Post>, PostResolver>();
+// After building the app
+app.MapLaravelGet("/posts/{post:slug}", (RouteModel<Post> post) => post.Value);
+```
+
+A missing model returns HTTP 404 before the handler runs. Set a route-specific response with `.WhenModelMissing(context => Results.Redirect("/posts"))`. For an optional segment, a nullable wrapper lets the handler distinguish an omitted segment from a lookup that failed.
 
 ## Verify the port
 
