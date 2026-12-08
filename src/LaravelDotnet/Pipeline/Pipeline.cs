@@ -44,11 +44,18 @@ public sealed class Pipeline<T>(T value, IServiceProvider? services = null)
         return this;
     }
 
-    public Pipeline<T> Pipe<TPipe>() where TPipe : class, IPipe<T> => Pipe((input, next) =>
+    public Pipeline<T> Pipe<TPipe>() where TPipe : class, IPipe<T> =>
+        Pipe<TPipe>(static (stage, input, next) => stage.Handle(input, next));
+
+    public Pipeline<T> Pipe<TPipe>(Func<TPipe, T, Func<T, T>, T> invoke) where TPipe : class
     {
-        if (services is null) throw new InvalidOperationException("Resolving a pipeline stage requires a service provider.");
-        return services.GetRequiredService<TPipe>().Handle(input, next);
-    });
+        ArgumentNullException.ThrowIfNull(invoke);
+        return Pipe((input, next) =>
+        {
+            if (services is null) throw new InvalidOperationException("Resolving a pipeline stage requires a service provider.");
+            return invoke(services.GetRequiredService<TPipe>(), input, next);
+        });
+    }
 
     public Pipeline<T> Finally(Action<T> callback)
     {
