@@ -80,6 +80,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 Call `store.Lock("invoice:42", TimeSpan.FromSeconds(30))` to create a lock handle and `Acquire()` to try taking it. A zero duration holds the lock until release. A second handle can call `store.RestoreLock(name, ownerToken)` to refresh or release work on behalf of the original owner. The token applies to the same store instance. Cache entries and locks have independent lifetimes and flush operations.
 
+Use `handle.TryRun(action)` to run work immediately if the lease is available. Use `await handle.BlockAsync(wait, async token => ...)` to wait for a lease, run the callback, and release it even if the callback throws. The overload without a callback transfers responsibility for release to the caller. Contention beyond the wait raises `TimeoutException`. Waiting supports cancellation.
+
 ## Validation
 
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.

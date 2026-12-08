@@ -68,10 +68,10 @@ public sealed partial class ArrayCacheStore
             }
         }
 
-        public bool IsOwnedBy(string owner)
+        public bool IsOwnedBy(string? owner)
         {
             lock (store.gate)
-                return store.leases.TryGetValue(name, out var lease) && lease.Owner == owner;
+                return store.leases.GetValueOrDefault(name)?.Owner == owner;
         }
 
         public bool IsOwnedByCurrentProcess() => IsOwnedBy(Owner);
@@ -92,6 +92,56 @@ public sealed partial class ArrayCacheStore
         {
             lock (store.gate)
                 store.leases.Remove(name);
+        }
+
+        public bool TryRun(Action callback)
+        {
+            ArgumentNullException.ThrowIfNull(callback);
+            if (!Acquire()) return false;
+            try
+            {
+                callback();
+                return true;
+            }
+            finally
+            {
+                Release();
+            }
+        }
+
+        /// <summary>Waits for ownership. The caller releases the lock after this method returns.</summary>
+        public async Task BlockAsync(TimeSpan wait, CancellationToken cancellationToken = default,
+            TimeSpan? retryInterval = null)
+        {
+            var interval = retryInterval ?? TimeSpan.FromMilliseconds(250);
+            if (interval < TimeSpan.FromMilliseconds(1) || interval.TotalMilliseconds > int.MaxValue)
+                throw new ArgumentOutOfRangeException(nameof(retryInterval));
+            var start = store.clock.GetTimestamp();
+            while (true)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                if (Acquire()) return;
+                // Laravel exits when another full polling interval would reach the deadline.
+                var elapsed = store.clock.GetElapsedTime(start);
+                if (wait <= elapsed || interval >= wait - elapsed)
+                    throw new TimeoutException($"Timed out acquiring cache lock '{name}'.");
+                await Task.Delay(interval, store.clock, cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        public async Task<T> BlockAsync<T>(TimeSpan wait, Func<CancellationToken, Task<T>> callback,
+            CancellationToken cancellationToken = default, TimeSpan? retryInterval = null)
+        {
+            ArgumentNullException.ThrowIfNull(callback);
+            await BlockAsync(wait, cancellationToken, retryInterval).ConfigureAwait(false);
+            try
+            {
+                return await callback(cancellationToken).ConfigureAwait(false);
+            }
+            finally
+            {
+                Release();
+            }
         }
 
         private Lease NewLease(DateTimeOffset now, TimeSpan ttl) =>
