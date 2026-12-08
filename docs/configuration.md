@@ -14,7 +14,7 @@
 
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
 
-`Collection.Make(source)` and the constructor copy another collection's entries directly. For custom sources they read an `IArrayable` projection, enumerable entries, or an `IJsonSerializable` projection in that order. A scalar projection becomes one entry. Custom rows can also implement `IJsonSerializable.JsonSerialize()` to control their JSON output.
+`Collection.Make(source)` and the constructor copy another collection's entries directly. For custom sources they read an `IArrayable` projection, enumerable entries, encoded JSON from `IJsonable`, or an `IJsonSerializable` projection in that order. A scalar projection becomes one entry. When encoding a row implementing both JSON contracts, `JsonSerialize()` takes precedence over `ToJson()`.
 
 `ToDictionary()` exports collection entries with their keys and asks each `IArrayable` item for its array representation. Nested collections and Fluent rows implement this contract. Custom rows can implement `ToArrayValue()` to control their dictionary and JSON output.
 

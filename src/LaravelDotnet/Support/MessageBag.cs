@@ -3,7 +3,7 @@ using System.Text.Json;
 namespace LaravelDotnet.Support;
 
 /// <summary>Collects validation messages by field, preserving field and message order.</summary>
-public sealed class MessageBag
+public sealed class MessageBag : IJsonable
 {
     private readonly OrderedDictionary<string, List<string>> groups = new(StringComparer.Ordinal);
 

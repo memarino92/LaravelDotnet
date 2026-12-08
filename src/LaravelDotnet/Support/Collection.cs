@@ -5,7 +5,7 @@ namespace LaravelDotnet.Support;
 
 public delegate void CollectionAccumulator<T>(ref T result, object? value, string key);
 
-public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable, IJsonSerializable
+public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable, IJsonSerializable, IJsonable
 {
     private Dictionary<string, object?> items;
 
@@ -18,6 +18,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
             Collection rows => rows.All(),
             IArrayable arrayable => Arr.Wrap(arrayable.ToArrayValue()),
             IEnumerable sequence when items is not string => Arr.CopyMap(Arr.IterableEntries(sequence)),
+            IJsonable jsonable => Arr.Wrap(JsonData.Decode(jsonable.ToJson())),
             IJsonSerializable serializable => Arr.Wrap(serializable.JsonSerialize()),
             null or string or decimal => Arr.Wrap(items),
             _ when items.GetType().IsPrimitive || items.GetType().IsEnum => Arr.Wrap(items),

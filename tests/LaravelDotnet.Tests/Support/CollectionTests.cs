@@ -5,6 +5,29 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    private sealed class EncodedRow : IJsonable, IJsonSerializable
+    {
+        public string ToJson(System.Text.Json.JsonSerializerOptions? options = null) => """{"foo":"bar","ids":[2]}""";
+        public object JsonSerialize() => "projected";
+    }
+
+    private sealed record EncodedOnly(string Json) : IJsonable
+    {
+        public string ToJson(System.Text.Json.JsonSerializerOptions? options = null) => Json;
+    }
+
+    [Fact]
+    public void EncodedJsonSourcesBecomeCollectionEntries()
+    {
+        var source = new EncodedRow();
+        var rows = new Collection(source);
+        Assert.Equal("bar", rows.Get("foo"));
+        Assert.Equal(new object?[] { 2L }, Assert.IsType<object?[]>(rows.Get("ids")));
+        Assert.Equal("""["projected",{"foo":"bar"}]""",
+            new Collection(new object[] { source, new EncodedOnly("""{"foo":"bar"}""") }).ToJson());
+        Assert.Empty(new Collection(new EncodedOnly("invalid")));
+    }
+
     private sealed record JsonItem(object? Value) : IJsonSerializable
     {
         public object? JsonSerialize() => Value;
