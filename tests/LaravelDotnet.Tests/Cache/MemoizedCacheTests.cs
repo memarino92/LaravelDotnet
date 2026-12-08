@@ -6,6 +6,45 @@ namespace LaravelDotnet.Tests.Cache;
 public class MemoizedCacheTests
 {
     [Fact]
+    public void WritesInvalidateAffectedKeysWhileClearingInvalidatesAllKeys()
+    {
+        var live = new CacheRepository(new());
+        var memo = live.CreateMemoizedStore();
+        memo.PutMany(new Dictionary<string, object?> { ["name.0"] = "Tim", ["name.1"] = "Taylor" });
+        Assert.Equal(new[] { "Tim", "Taylor" }, memo.GetMultiple(["name.0", "name.1"]).Values);
+        live.Put("name.1", "unseen");
+        memo.PutMany(new Dictionary<string, object?> { ["name.0"] = "MacDonald" }, TimeSpan.FromMinutes(1));
+        Assert.Equal(new[] { "MacDonald", "Taylor" }, memo.GetMultiple(["name.0", "name.1"]).Values);
+        memo.Put("name.1", "Otwell");
+        Assert.Equal("Otwell", memo.Get("name.1"));
+        Assert.Equal("Otwell", live.Get("name.1"));
+        Assert.True(memo.Forget("name.0"));
+        Assert.Null(memo.Get("name.0"));
+        Assert.True(memo.Clear());
+        Assert.Null(memo.Get("name.1"));
+        Assert.Empty(live.Store.All());
+    }
+
+    [Fact]
+    public void CountersAndTouchInvalidatePreviousReads()
+    {
+        var clock = new ManualClock();
+        var live = new CacheRepository(new(clock));
+        var memo = live.CreateMemoizedStore();
+        memo.Put("count", 1L);
+        Assert.Equal(1L, memo.Get("count"));
+        Assert.Equal(2L, memo.Increment("count"));
+        Assert.Equal(2L, memo.Get("count"));
+        Assert.Equal(1L, memo.Decrement("count"));
+        Assert.Equal(1L, memo.Get("count"));
+        live.Put("count", 3L);
+        Assert.True(memo.Touch("count", TimeSpan.FromSeconds(5)));
+        Assert.Equal(3L, memo.Get("count"));
+        clock.Advance(TimeSpan.FromSeconds(5));
+        Assert.True(live.Missing("count"));
+    }
+
+    [Fact]
     public void MemoizesSingleReadsIncludingMissesWithinOneInstance()
     {
         var live = new CacheRepository(new());
