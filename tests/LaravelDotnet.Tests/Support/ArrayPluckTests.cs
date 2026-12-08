@@ -6,6 +6,34 @@ namespace LaravelDotnet.Tests.Support;
 public class ArrayPluckTests
 {
     [Fact]
+    public void KeysSelectedValuesOrWholeRowsByAnotherField()
+    {
+        var rows = new[] { new { name = "Taylor", role = "developer" }, new { name = "Abigail", role = "developer" } };
+        var roles = Arr.Pluck(rows, "role", "name");
+        Assert.Equal(new[] { "Taylor", "Abigail" }, roles.Keys);
+        Assert.Equal(new[] { "developer", "developer" }, roles.Values);
+        Assert.Same(rows[0], Arr.Pluck(rows, null, "name")["Taylor"]);
+        var users = new[] { new { user = new[] { "taylor", "otwell" } }, new { user = new[] { "dayle", "rees" } } };
+        var expected = new Dictionary<string, object?> { ["taylor"] = "otwell", ["dayle"] = "rees" };
+        Assert.Equal(expected, Arr.Pluck(users, "user.1", "user.0"));
+        Assert.Equal(expected, Arr.PluckPath(users, ["user", "1"], ["user", "0"]));
+    }
+
+    private sealed record DateKey(string Text)
+    {
+        public override string ToString() => Text;
+    }
+
+    [Fact]
+    public void StringifiesObjectKeysAndReplacesEarlierMatches()
+    {
+        var start = new DateKey("2017-07-25 00:00:00");
+        var end = new DateKey("2017-07-30 00:00:00");
+        var rows = new[] { new { start, end = start }, new { start, end } };
+        Assert.Same(end, Arr.Pluck(rows, "end", "start")[start.Text]);
+    }
+
+    [Fact]
     public void PlucksNestedValuesFromMapsListsAndObjects()
     {
         object[] rows = [new { developer = new { name = "Taylor" } },

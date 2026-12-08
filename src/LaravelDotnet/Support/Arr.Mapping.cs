@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace LaravelDotnet.Support;
 
 public static partial class Arr
@@ -24,19 +26,20 @@ public static partial class Arr
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);
         foreach (var (originalKey, row) in Entries(items))
         {
-            var resolved = selector(row, originalKey);
-            var key = resolved switch
-            {
-                null => "",
-                bool flag => flag ? "1" : "0",
-                float or double or decimal => decimal.Truncate(Convert.ToDecimal(resolved, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture),
-                var value when Accessible(value) => throw new ArgumentException("An array cannot be used as a key."),
-                var value => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture) ?? ""
-            };
+            var key = RowKey(selector(row, originalKey));
             result[key] = Copy(row);
         }
         return result;
     }
+
+    private static string RowKey(object? value) => value switch
+    {
+        null => "",
+        bool flag => flag ? "1" : "0",
+        float or double or decimal => decimal.Truncate(Convert.ToDecimal(value, CultureInfo.InvariantCulture)).ToString(CultureInfo.InvariantCulture),
+        _ when Accessible(value) => throw new ArgumentException("An array cannot be used as a key."),
+        _ => Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""
+    };
 
     public static Dictionary<string, object?> PrependKeysWith(object items, string prefix) =>
         Entries(items).ToDictionary(entry => prefix + entry.Key, entry => Copy(entry.Value), StringComparer.Ordinal);

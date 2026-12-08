@@ -22,6 +22,8 @@
 
 `Arr.Pluck(rows, "users.*.first")` extracts a value per row in order. Wildcards collect nested values and missing fields yield null. Pass a null path for complete rows, or use `Arr.PluckPath(rows, "user", "0")` for explicit path segments.
 
+Pass a third argument to index plucked values by another field. For example, `Arr.Pluck(rows, "role", "name")` returns a map of names to roles. When keys repeat, the last row supplies the value.
+
 `Arr.HasAll(items, "name", "user.city")` checks that every supplied path exists. Present null and empty values count. Calling it without any keys returns false.
 
 `Arr.String`, `Arr.Boolean`, `Arr.Integer`, and `Arr.Float` read typed scalar values by path. Pass a typed fallback for missing keys. A missing key without a fallback, a present null, or a mismatched type throws `ArgumentException`. Integer and floating-point results use `long` and `double`.
