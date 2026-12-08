@@ -6,6 +6,40 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void ReduceFoldsValuesInOrderWithOptionalInitialState()
+    {
+        var rows = new Collection(new[] { 1, 2, 3 });
+        Assert.Equal(6, rows.Reduce((carry, value, _) => (int)(carry ?? 0) + (int)value!));
+        Assert.Equal(16, rows.Reduce((carry, value, _) => carry + (int)value!, 10));
+        var named = new Collection(new { foo = "bar", baz = "qux" });
+        Assert.Equal("foobarbazqux", named.Reduce((carry, value, key) => carry + key + value, ""));
+        Assert.Equal(123, new Collection().Reduce((_, _, _) => throw new InvalidOperationException(), 123));
+    }
+
+    [Fact]
+    public void ReduceIntoUpdatesValueAndReferenceAccumulators()
+    {
+        var rows = new Collection(Enumerable.Range(1, 5));
+        Assert.Equal(15, rows.ReduceInto(0, (ref int sum, object? value, string _) => sum += (int)value!));
+        var evens = rows.ReduceInto(new List<int>(), (ref List<int> result, object? value, string _) =>
+        {
+            if ((int)value! % 2 == 0) result.Add((int)value);
+        });
+        Assert.Equal(new[] { 2, 4 }, evens);
+    }
+
+    [Fact]
+    public void ReduceSpreadCarriesMultipleResultsAcrossEntries()
+    {
+        var rows = new Collection(Enumerable.Range(-1, 7));
+        var result = rows.ReduceSpread((carry, value, _) =>
+            [(int)carry[0]! + (int)value!, Math.Max((int)carry[1]!, (int)value), Math.Min((int)carry[2]!, (int)value)],
+            0, int.MinValue, int.MaxValue);
+        Assert.Equal(new object?[] { 14, 5, -1 }, result);
+        Assert.Throws<InvalidOperationException>(() => rows.ReduceSpread((_, _, _) => null!));
+    }
+
+    [Fact]
     public void PrefixOperationsUseStrictValuesAndStopAtTheFirstBoundary()
     {
         var rows = new Collection(new[] { 1, 1, 2, 2, 3, 3, 4, 4 });
