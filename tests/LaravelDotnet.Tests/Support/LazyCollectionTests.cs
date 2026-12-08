@@ -7,6 +7,34 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void ConcatAppendsArrayAndCollectionValuesWithConsecutiveKeys(bool wrap)
+    {
+        var letters = new[] { "a", "b", "c" };
+        var names = new Dictionary<string, object?> { ["who"] = "Jonny", ["preposition"] = "from", ["where"] = "Laroe" };
+        var rows = LazyCollection.Range(4, 6)
+            .Concat(wrap ? LazyCollection.Make(letters) : letters)
+            .Concat(wrap ? LazyCollection.Make(names) : names)
+            .Concat(wrap ? LazyCollection.Make(names) : names).All();
+        Assert.Equal(new object?[] { 4, 5, 6, "a", "b", "c", "Jonny", "from", "Laroe", "Jonny", "from", "Laroe" }, rows.Values);
+        Assert.Equal(Enumerable.Range(0, 12).Select(i => i.ToString()), rows.Keys);
+    }
+
+    [Fact]
+    public void ConcatReindexesBothSourcesAndOpensTheSecondOnlyWhenNeeded()
+    {
+        var visits = new List<object?>();
+        var left = LazyCollection.Range(1, 2).KeyBy(_ => "same");
+        var right = LazyCollection.Range(3, 5).TapEach(visits.Add);
+        var rows = left.Concat(right);
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = 1, ["1"] = 2 }, rows.Take(2).All());
+        Assert.Empty(visits);
+        Assert.Equal(new object?[] { 1, 2, 3 }, rows.Take(3).All().Values);
+        Assert.Equal(new object?[] { 3 }, visits);
+    }
+
+    [Theory]
     [InlineData(3, 4, new[] { 1, 2, 3, 0 })]
     [InlineData(5, 4, new[] { 1, 2, 3, 4, 5 })]
     [InlineData(3, -4, new[] { 0, 1, 2, 3 })]
