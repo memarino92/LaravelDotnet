@@ -69,7 +69,7 @@ public static partial class Arr
             var selected = new Dictionary<string, object?>(StringComparer.Ordinal);
             foreach (var field in keys ?? [])
             {
-                if (Accessible(item))
+                if (Accessible(item) || item is Collection)
                 {
                     if (TryKey(item, field, out var value)) selected[field] = Copy(value);
                 }

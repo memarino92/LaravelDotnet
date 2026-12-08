@@ -467,6 +467,12 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection OnlyFrom(Collection keys) => Only(keys.items.Values.Select(Arr.RowKey).ToArray());
 
+    public Collection SelectFields(params string[]? fields) =>
+        fields is null ? new Collection(items) : new Collection(Arr.Select(items, fields));
+
+    public Collection SelectFieldsFrom(Collection fields) =>
+        SelectFields(fields.items.Values.Select(Arr.RowKey).ToArray());
+
     public Collection ExceptFrom(Collection keys) => Except(keys.items.Values.Select(Arr.RowKey).ToArray());
 
     public Collection Reverse() => new(items.Reverse());

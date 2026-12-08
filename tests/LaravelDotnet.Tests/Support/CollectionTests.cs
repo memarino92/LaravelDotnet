@@ -5,6 +5,31 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData("dictionary")]
+    [InlineData("collection")]
+    [InlineData("object")]
+    public void SelectFieldsProjectsEachRowAndPreservesItsOuterKey(string shape)
+    {
+        object Row(string first, string last, string email)
+        {
+            var fields = new Dictionary<string, object?> { ["first"] = first, ["last"] = last, ["email"] = email };
+            return shape switch { "dictionary" => fields, "collection" => new Collection(fields), _ => new { first, last, email } };
+        }
+        var rows = new Collection(new Dictionary<string, object?> {
+            ["a"] = Row("Taylor", "Otwell", "taylor@example.com"),
+            ["b"] = Row("Jess", "Archer", "jess@example.com")
+        });
+        Assert.Equal(rows.All(), rows.SelectFields(null).All());
+        var names = rows.SelectFields("first", "missing");
+        Assert.Equal(new[] { "a", "b" }, names.All().Keys);
+        Assert.Equal(KeyValuePair.Create<string, object?>("first", "Taylor"),
+            Assert.Single(Assert.IsType<Dictionary<string, object?>>(names.Get("a"))));
+        var selected = rows.SelectFieldsFrom(new Collection(new[] { "first", "email" }));
+        Assert.Equal(new Dictionary<string, object?> { ["first"] = "Jess", ["email"] = "jess@example.com" },
+            Assert.IsType<Dictionary<string, object?>>(selected.Get("b")));
+    }
+
     [Fact]
     public void PrependInsertsAtTheFrontAndDistinguishesAnOmittedKey()
     {
