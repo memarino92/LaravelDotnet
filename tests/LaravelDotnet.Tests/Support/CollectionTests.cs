@@ -6,6 +6,36 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void ForgetRemovesLiteralKeysAndKeepsTheRemainingEntriesInPlace()
+    {
+        var indexed = new Collection(new[] { "foo", "bar", "baz" });
+        Assert.Same(indexed, indexed.Forget("0", "2"));
+        Assert.Equal(KeyValuePair.Create<string, object?>("1", "bar"), Assert.Single(indexed));
+
+        var named = new Collection(new Dictionary<string, object?> {
+            ["name"] = "taylor", ["foo"] = "bar", ["baz"] = "qux"
+        });
+        named.Forget("foo").Forget("missing");
+        Assert.Equal(new[] { "name", "baz" }, named.All().Keys);
+        named.ForgetFrom(new Collection(new[] { "foo", "baz" }));
+        Assert.Equal(KeyValuePair.Create<string, object?>("name", "taylor"), Assert.Single(named));
+    }
+
+    [Fact]
+    public void ForgetAcceptsACollectionOfNumericKeysAndTreatsDotsLiterally()
+    {
+        var indexed = new Collection(new[] { "foo", "bar", "baz" });
+        indexed.ForgetFrom(new Collection(new[] { 0, 2 }));
+        Assert.Equal("1", Assert.Single(indexed).Key);
+
+        var rows = new Collection(new Dictionary<string, object?> {
+            ["a.b"] = 1, ["a"] = new Dictionary<string, object?> { ["b"] = 2 }
+        });
+        rows.Forget("a.b").Forget("a.b");
+        Assert.Equal(2, rows.Pull("a.b"));
+    }
+
+    [Fact]
     public void PullReturnsAndRemovesTheEntryWithoutReindexing()
     {
         var rows = new Collection(new[] { "foo", "bar" });
