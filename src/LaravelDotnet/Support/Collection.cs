@@ -23,6 +23,16 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public bool IsNotEmpty => Count != 0;
     public Dictionary<string, object?> All() => Arr.CopyMap(items);
 
+    public object? Get(string? key, object? fallback = null) =>
+        items.TryGetValue(key ?? "", out var value) ? Arr.Copy(value) : fallback;
+
+    public object? GetOrElse(string? key, Func<object?> fallback) =>
+        items.TryGetValue(key ?? "", out var value) ? Arr.Copy(value) : fallback();
+
+    public bool Has(params string?[] keys) => keys.All(key => items.ContainsKey(key ?? ""));
+
+    public bool HasAny(params string?[] keys) => keys.Any(key => items.ContainsKey(key ?? ""));
+
     public Collection Map(Func<object?, string, object?> transform) =>
         new(this.Select(pair => KeyValuePair.Create(pair.Key, transform(pair.Value, pair.Key))));
 

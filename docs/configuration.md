@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Get("user.name")` looks up the literal collection key, including the dot. Supply a fallback value or use `GetOrElse` with a factory. A stored null counts as present. `Has` requires every supplied key and `HasAny` requires at least one.
+
 `First()` and `Last()` return values in insertion order and accept an optional predicate and fallback. Use `FirstOrElse` or `LastOrElse` for a fallback factory. `FirstOrFail` throws `KeyNotFoundException` when no entry matches, and treats a matching null as a value.
 
 `Map` transforms values and `Filter` keeps matching entries. Both preserve keys and return a new collection. Callbacks can receive the value alone or the value and its key. Calling `Filter()` drops values Laravel treats as false, including the string `"0"`. Use `Values()` to reindex the result or `Keys()` to collect the original string keys.
