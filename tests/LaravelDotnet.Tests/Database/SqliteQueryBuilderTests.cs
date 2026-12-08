@@ -565,6 +565,32 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ExecutesAggregatesAndThenTheOriginalSelect()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, name); insert into users values (2,'foo'), (4,'bar'), (4,'baz')";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users").Select("name").Where("id", 2);
+        Assert.Equal(1L, users.Count(db));
+        Assert.Equal(2L, users.Sum(db, "id"));
+        using var command = users.CreateCommand(db);
+        Assert.Equal("foo", command.ExecuteScalar());
+
+        var distinct = new SqliteQueryBuilder("users").Distinct();
+        Assert.Equal(3d, distinct.Average(db, "id"));
+        Assert.Equal(6L, distinct.Sum(db, "id"));
+        Assert.Equal("bar", distinct.Min(db, "name"));
+        Assert.Equal("foo", distinct.Max(db, "name"));
+        distinct.Where("id", 0);
+        Assert.Equal(0L, distinct.Sum(db, "id"));
+        Assert.Null(distinct.Average(db, "id"));
+        Assert.Null(distinct.Min(db, "name"));
+        Assert.Null(distinct.Max(db, "name"));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
