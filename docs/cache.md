@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+`CacheRepository.Get`, `Put`, `Touch`, and the typed getters accept enum keys using the same backing values as tagged caches. For example, touching an enum member annotated with `[JsonStringEnumMemberName("foo")]` updates the lifetime of the entry named `"foo"`.
+
 Tagged reads, writes, counters, and bulk lookups accept enum keys. By default the key is the enum's integer value in decimal. Use `JsonStringEnumMemberName` on members to select string backing names. Bulk results expose the resolved string keys.
 
 Read several keys from a tag set with `tagged.Many(keys)`. Use `tagged.Many(defaultsByKey)` for individual fallbacks or `tagged.GetMultiple(keys, fallback)` for a shared fallback. Results use the requested keys in input order.
