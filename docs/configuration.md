@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+`Search(value)` returns the first matching entry’s key, or null on a miss. Use `strict: true` to distinguish types, or `SearchBy(predicate)` to test the value and optional key. Both stop at the first match.
+
 `WhereIn(path, values)` and `WhereNotIn(path, values)` capture the candidate values when called and stream matching rows with their original keys. Pass `strict: true` to distinguish numeric strings from numbers, or a null path to compare the row itself.
 
 `WhereBetween(path, bounds)` includes both endpoints. `WhereNotBetween(path, bounds)` returns entries outside that range. Both lazy filters use the first and last supplied bounds and preserve the keys of matching entries.
