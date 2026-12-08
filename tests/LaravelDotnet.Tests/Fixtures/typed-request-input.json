@@ -1,0 +1,479 @@
+[
+    {
+        "json": "{}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":null}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":false}",
+        "boolean": false,
+        "booleanStrict": false,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":true}",
+        "boolean": true,
+        "booleanStrict": true,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":0}",
+        "boolean": false,
+        "booleanStrict": false,
+        "integer": 0,
+        "integerStrict": 0,
+        "float": 0,
+        "floatStrict": 0
+    },
+    {
+        "json": "{\"field\":1}",
+        "boolean": true,
+        "booleanStrict": true,
+        "integer": 1,
+        "integerStrict": 1,
+        "float": 1,
+        "floatStrict": 1
+    },
+    {
+        "json": "{\"field\":456}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 456,
+        "integerStrict": 456,
+        "float": 456,
+        "floatStrict": 456
+    },
+    {
+        "json": "{\"field\":-1}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": -1,
+        "integerStrict": -1,
+        "float": -1,
+        "floatStrict": -1
+    },
+    {
+        "json": "{\"field\":1.0}",
+        "boolean": true,
+        "booleanStrict": true,
+        "integer": 1,
+        "integerStrict": 1,
+        "float": 1,
+        "floatStrict": 1
+    },
+    {
+        "json": "{\"field\":45.6}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 45,
+        "integerStrict": null,
+        "float": 45.6,
+        "floatStrict": 45.6
+    },
+    {
+        "json": "{\"field\":[]}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":[\"1\"]}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":{\"x\":1}}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"false\"}",
+        "boolean": false,
+        "booleanStrict": false,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\" TRUE \"}",
+        "boolean": true,
+        "booleanStrict": true,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"1\"}",
+        "boolean": true,
+        "booleanStrict": true,
+        "integer": 1,
+        "integerStrict": 1,
+        "float": 1,
+        "floatStrict": 1
+    },
+    {
+        "json": "{\"field\":\"0\"}",
+        "boolean": false,
+        "booleanStrict": false,
+        "integer": 0,
+        "integerStrict": 0,
+        "float": 0,
+        "floatStrict": 0
+    },
+    {
+        "json": "{\"field\":\"on\"}",
+        "boolean": true,
+        "booleanStrict": true,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"off\"}",
+        "boolean": false,
+        "booleanStrict": false,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"yes\"}",
+        "boolean": true,
+        "booleanStrict": true,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"no\"}",
+        "boolean": false,
+        "booleanStrict": false,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"2\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 2,
+        "integerStrict": 2,
+        "float": 2,
+        "floatStrict": 2
+    },
+    {
+        "json": "{\"field\":\"maybe\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"   \"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"123\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 123,
+        "integerStrict": 123,
+        "float": 123,
+        "floatStrict": 123
+    },
+    {
+        "json": "{\"field\":\"123.45\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 123,
+        "integerStrict": null,
+        "float": 123.45,
+        "floatStrict": 123.45
+    },
+    {
+        "json": "{\"field\":\"078\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 78,
+        "integerStrict": null,
+        "float": 78,
+        "floatStrict": 78
+    },
+    {
+        "json": "{\"field\":\" 901 \"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 901,
+        "integerStrict": 901,
+        "float": 901,
+        "floatStrict": 901
+    },
+    {
+        "json": "{\"field\":\"nan\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"1ab\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"2_000\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 2,
+        "integerStrict": null,
+        "float": 2,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"-5\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": -5,
+        "integerStrict": -5,
+        "float": -5,
+        "floatStrict": -5
+    },
+    {
+        "json": "{\"field\":\"+5\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 5,
+        "integerStrict": 5,
+        "float": 5,
+        "floatStrict": 5
+    },
+    {
+        "json": "{\"field\":\"1.0\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": 1
+    },
+    {
+        "json": "{\"field\":\"1e3\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1000,
+        "integerStrict": null,
+        "float": 1000,
+        "floatStrict": 1000
+    },
+    {
+        "json": "{\"field\":\".6\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0.6,
+        "floatStrict": 0.6
+    },
+    {
+        "json": "{\"field\":\"0.78\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0.78,
+        "floatStrict": 0.78
+    },
+    {
+        "json": "{\"field\":\" 90.1\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 90,
+        "integerStrict": null,
+        "float": 90.1,
+        "floatStrict": 90.1
+    },
+    {
+        "json": "{\"field\":\"1.ab\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"INF\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"1,000\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"-1.5\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": -1,
+        "integerStrict": null,
+        "float": -1.5,
+        "floatStrict": -1.5
+    },
+    {
+        "json": "{\"field\":\"1\\u000b\"}",
+        "boolean": true,
+        "booleanStrict": true,
+        "integer": 1,
+        "integerStrict": 1,
+        "float": 1,
+        "floatStrict": 1
+    },
+    {
+        "json": "{\"field\":\"1\\f\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"1\\u0000\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 1,
+        "integerStrict": null,
+        "float": 1,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"9223372036854775807\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 9223372036854775807,
+        "integerStrict": 9223372036854775807,
+        "float": 9.223372036854776e+18,
+        "floatStrict": 9.223372036854776e+18
+    },
+    {
+        "json": "{\"field\":\"9223372036854775808\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 9223372036854775807,
+        "integerStrict": null,
+        "float": 9.223372036854776e+18,
+        "floatStrict": 9.223372036854776e+18
+    },
+    {
+        "json": "{\"field\":\"1e-999\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"0e3\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": null
+    },
+    {
+        "json": "{\"field\":\"0e0\"}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 0,
+        "integerStrict": null,
+        "float": 0,
+        "floatStrict": 0
+    },
+    {
+        "json": "{\"field\":9.223372036854776e+18}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": -9223372036854775808,
+        "integerStrict": null,
+        "float": 9.223372036854776e+18,
+        "floatStrict": 9.223372036854776e+18
+    },
+    {
+        "json": "{\"field\":-9.223372036854778e+18}",
+        "boolean": false,
+        "booleanStrict": null,
+        "integer": 9223372036854773760,
+        "integerStrict": null,
+        "float": -9.223372036854778e+18,
+        "floatStrict": -9.223372036854778e+18
+    }
+]

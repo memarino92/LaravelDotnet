@@ -3,6 +3,12 @@
   "release": "v13.45.0",
   "commit": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
   "fixtures": {
+    "typed-request-input": {
+      "exporter": "export-typed-input.php",
+      "files": {
+        "src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8"
+      }
+    },
     "content-negotiation": {
       "exporter": "export-content-negotiation.php",
       "files": {

@@ -28,5 +28,6 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `numeric-validation` | Runs integer and numeric validation on the same JSON inputs exercised by .NET |
 | `rate-limiter-keys` | Regenerates the PHP key translation table embedded in the framework |
 | `content-negotiation` | Imports the HTTP request content preference provider |
+| `typed-request-input` | Runs strict and loose request conversions against the pinned PHP trait |
 
-When changing the Laravel pin, update the commit and hashes, regenerate the reference data, and review the diff. The [CI workflow](../.github/workflows/verify.yml) checks all five datasets before running the Release tests. Code and cases adapted from Laravel retain the [upstream license](../LICENSE.laravel.md).
+When changing the Laravel pin, update the commit and hashes, regenerate the reference data, and review the diff. The [CI workflow](../.github/workflows/verify.yml) checks all datasets before running the Release tests. Code and cases adapted from Laravel retain the [upstream license](../LICENSE.laravel.md).
