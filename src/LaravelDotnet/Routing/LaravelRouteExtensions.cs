@@ -6,6 +6,14 @@ namespace LaravelDotnet.Routing;
 
 public static class LaravelRouteExtensions
 {
+    private sealed record MissingModelHandler(Func<HttpContext, IResult> Respond);
+
+    public static RouteHandlerBuilder WhenModelMissing(this RouteHandlerBuilder route, Func<HttpContext, IResult> respond)
+    {
+        ArgumentNullException.ThrowIfNull(respond);
+        return route.WithMetadata(new MissingModelHandler(respond));
+    }
+
     public static RouteHandlerBuilder MapLaravelGet(this IEndpointRouteBuilder endpoints, string uri, Delegate handler)
         => endpoints.MapLaravelMatch(uri, [HttpMethods.Get], handler);
 
@@ -47,6 +55,21 @@ public static class LaravelRouteExtensions
 
         var route = RouteUri.Parse(uri);
         return endpoints.MapMethods(route.Template, verbs, handler)
-            .WithMetadata(route);
+            .WithMetadata(route)
+            .AddEndpointFilterFactory((context, next) =>
+            {
+                if (!context.MethodInfo.GetParameters().Any(p => typeof(IRouteModelArgument).IsAssignableFrom(p.ParameterType)))
+                    return next;
+
+                return invocation =>
+                {
+                    if (!invocation.Arguments.Any(arg => arg is IRouteModelArgument { IsMissing: true }))
+                        return next(invocation);
+
+                    var http = invocation.HttpContext;
+                    var missing = http.GetEndpoint()?.Metadata.GetMetadata<MissingModelHandler>();
+                    return ValueTask.FromResult<object?>(missing?.Respond(http) ?? Results.NotFound());
+                };
+            });
     }
 }
