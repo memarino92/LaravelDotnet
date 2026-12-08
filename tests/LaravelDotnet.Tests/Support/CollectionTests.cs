@@ -6,6 +6,27 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void SortAndSortDescPreserveKeysAndSupportCustomComparisons()
+    {
+        var rows = new Collection(new[] { -1, -3, -2, -4, -5, 0, 5, 3, 1, 2, 4 });
+        var expected = Enumerable.Range(-5, 11).ToArray();
+        Assert.Equal(expected, rows.Sort().All().Values.Cast<int>());
+        Assert.Equal(expected.Reverse(), rows.SortDesc().All().Values.Cast<int>());
+        Assert.Equal(rows.Sort().ToArray(), rows.Sort((a, b) => ((int)a!).CompareTo((int)b!)).ToArray());
+        Assert.Equal("4", rows.Sort().All().Keys.First());
+    }
+
+    [Fact]
+    public void NaturalSortingComparesDigitRunsAndKeepsEqualEntriesInOrder()
+    {
+        var rows = new Collection(new[] { "T2", "T1", "T10", "T2" });
+        Assert.Equal(new[] { "T1", "T10", "T2", "T2" }, rows.Sort().All().Values);
+        Assert.Equal(new[] { "1", "0", "3", "2" }, rows.Sort(CollectionSortMode.Natural).All().Keys);
+        Assert.Equal(new[] { "2", "0", "3", "1" }, rows.SortDesc(CollectionSortMode.Natural).All().Keys);
+        Assert.Equal(new[] { "T2", "T1", "T10", "T2" }, rows.All().Values);
+    }
+
+    [Fact]
     public void EveryAndContainsUseFieldComparisonOperators()
     {
         var ages = new Collection(new[] { new { age = 18 }, new { age = 20 }, new { age = 20 } });

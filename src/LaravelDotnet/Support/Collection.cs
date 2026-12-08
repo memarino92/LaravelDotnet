@@ -847,6 +847,15 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public Collection Reverse() => new(items.Reverse());
 
+    public Collection Sort(CollectionSortMode mode = CollectionSortMode.Regular) =>
+        new(items.OrderBy(pair => pair.Value, CollectionOrdering.ComparerFor(mode)));
+
+    public Collection SortDesc(CollectionSortMode mode = CollectionSortMode.Regular) =>
+        new(items.OrderByDescending(pair => pair.Value, CollectionOrdering.ComparerFor(mode)));
+
+    public Collection Sort(Comparison<object?> comparison) =>
+        new(items.OrderBy(pair => pair.Value, Comparer<object?>.Create(comparison)));
+
     public object? Random() => Arr.Random(items);
 
     public Collection Random(int count, bool preserveKeys = false) => new(Arr.Random(items, count, preserveKeys));

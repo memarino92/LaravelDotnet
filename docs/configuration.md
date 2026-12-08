@@ -50,6 +50,8 @@
 
 `Collection.Wrap(value)` copies entries from arrays, dictionaries and collections, wraps a scalar or object as one entry, and returns an empty collection for null. Pass a factory as the second argument to construct a derived collection. `Collection.Unwrap(value)` extracts a collection's dictionary or returns the supplied value. `rows.Collect()` creates an independent base collection with the same entries.
 
+`Sort()` and `SortDesc()` order values while preserving their keys and the original order of ties. Use `CollectionSortMode.Natural` for labels such as T2 and T10, `CollectionSortMode.String` for ordinal string comparisons, or pass a comparison delegate to `Sort`.
+
 `SortKeys()` and `SortKeysDesc()` return a collection ordered by its keys, keeping each value attached to its key. Numeric keys compare by value. Pass a comparison such as `StringComparer.OrdinalIgnoreCase.Compare` to `SortKeysUsing` for custom ordering.
 
 `Multiply(3)` returns a new collection containing three repetitions of the original values in order, with consecutive numeric keys. A zero or negative multiplier returns an empty collection.
