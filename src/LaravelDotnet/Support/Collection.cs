@@ -100,6 +100,15 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Zip(IEnumerable other, params List<IEnumerable> additional)
+    {
+        var columns = additional.Prepend(other).Select(source => Arr.IterableEntries(source).Select(pair => pair.Value).ToArray())
+            .Prepend(items.Values.ToArray()).ToArray();
+        var length = columns.Max(column => column.Length);
+        return new Collection(Enumerable.Range(0, length).Select(index =>
+            new Collection(columns.Select(column => index < column.Length ? column[index] : null))));
+    }
+
     public Collection CrossJoin(params List<IEnumerable> dimensions) =>
         new(Arr.CrossJoin(dimensions.Prepend(items)));
 
