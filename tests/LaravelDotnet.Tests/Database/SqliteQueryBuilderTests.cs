@@ -969,6 +969,33 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void NestsAlternativeGroupsInsideALeftJoin()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").LeftJoin("contacts", j =>
+            j.On("users.id", "contacts.id").Where("contacts.is_active", 1).OrOn(group =>
+                group.OrWhere(g => g.Where("contacts.country", "UK").OrOn("contacts.type", "users.type"))
+                    .Where(g => g.Where("contacts.country", "US").OrWhereNull("contacts.is_partner"))));
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" left join \"contacts\" on \"users\".\"id\" = \"contacts\".\"id\" and \"contacts\".\"is_active\" = @j0_0 or ((\"contacts\".\"country\" = @j0_g0_g0_0 or \"contacts\".\"type\" = \"users\".\"type\") and (\"contacts\".\"country\" = @j0_g0_g1_0 or \"contacts\".\"is_partner\" is null))", command.CommandText);
+        Assert.Equal(new object[] { 1, "UK", "US" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+    }
+
+    [Fact]
+    public void GroupsJoinAlternativesAfterTheKeyComparison()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id); create table contacts(id, country, is_partner); insert into users values (1),(2); insert into contacts values (1,'CA',1),(3,'US',0)";
+        setup.ExecuteNonQuery();
+        var rows = new SqliteQueryBuilder("users").LeftJoin("contacts", j => j.On("users.id", "contacts.id")
+            .Where(g => g.Where("contacts.country", "US").OrWhere("contacts.is_partner", 1)))
+            .Select("contacts.country").OrderBy("users.id").Get(db);
+        Assert.Equal(new object?[] { "CA", null }, rows.Select(row => row["country"]));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
