@@ -4,6 +4,8 @@
 
 `fluent.Only("name", "developer.city")` returns a copied map containing the selected paths, retaining present null values and skipping missing paths. `Except` returns a copied map with the specified paths removed.
 
+`fluent.Enum<Status>("user.status")` reads a numeric enum value or a string mapped with `JsonStringEnumMemberName`. Supply a fallback value or factory for missing and invalid inputs. `Enums<Status>` returns valid entries with their original keys. `WhenEnum<Status>` calls the supplied function with the parsed value.
+
 `fluent.Set("computer.color", "silver")` creates or replaces nested map and list entries and returns the same instance. Use a wildcard such as `users.*.active` to update every existing member of a collection. Indexer assignment treats the entire key literally.
 
 `WhenHas`, `WhenFilled`, and `WhenMissing` run a callback with the selected value when the condition holds. A truthy callback result is returned directly. A falsy result returns the Fluent instance for chaining. An optional fallback callback supplies the result when the condition fails.

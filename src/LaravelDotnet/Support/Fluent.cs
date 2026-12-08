@@ -50,6 +50,32 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Fluent Scope(string? path, object? fallback = null) => new(Arr.Wrap(Get(path, fallback)));
 
+    public T? Enum<T>(string path, T? fallback = null) where T : struct, Enum
+    {
+        var value = Get(path);
+        return Arr.IsEmptyField(value) ? fallback : EnumValues<T>.Read(value) ?? fallback;
+    }
+
+    public T? Enum<T>(string path, Func<T?> fallback) where T : struct, Enum =>
+        Enum<T>(path) ?? fallback();
+
+    public Dictionary<string, T> Enums<T>(string path) where T : struct, Enum
+    {
+        var result = new Dictionary<string, T>(StringComparer.Ordinal);
+        var value = Get(path);
+        if (Arr.IsEmptyField(value)) return result;
+        foreach (var (key, item) in Arr.Wrap(value))
+            if (EnumValues<T>.Read(item) is { } parsed) result[key] = parsed;
+        return result;
+    }
+
+    public object? WhenEnum<T>(string path, Func<T, object?> callback, Func<object?>? fallback = null) where T : struct, Enum
+    {
+        if (Enum<T>(path) is not { } parsed) return fallback is null ? this : fallback();
+        var result = callback(parsed);
+        return Arr.Truthy(result) ? result : this;
+    }
+
     public Dictionary<string, object?> Only(params string[] keys)
     {
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);

@@ -5,6 +5,26 @@ namespace LaravelDotnet.Tests.Support;
 
 public class FluentTests
 {
+    private enum Status { [System.Text.Json.Serialization.JsonStringEnumMemberName("pending")] Pending, Active }
+
+    [Fact]
+    public void ReadsNestedEnumsAndPreservesKeysOfValidValues()
+    {
+        var data = new Fluent().Set("user.status", "pending").Set("zero", 0)
+            .Set("values", new[] { "pending", "invalid", "Active" }).Set("empty", "");
+        Assert.Equal(Status.Pending, data.Enum<Status>("user.status", () => throw new InvalidOperationException()));
+        Assert.Equal(DayOfWeek.Sunday, data.Enum<DayOfWeek>("zero"));
+        Assert.Null(data.Enum<Status>("missing"));
+        Assert.Equal(Status.Active, data.Enum<Status>("empty", () => Status.Active));
+        Assert.Equal(new Dictionary<string, Status> { ["0"] = Status.Pending, ["2"] = Status.Active }, data.Enums<Status>("values"));
+        Assert.Equal(Status.Pending, data.Enums<Status>("user.status")["0"]);
+        Assert.Empty(data.Enums<Status>("missing"));
+        Assert.Equal("Pending", data.WhenEnum<Status>("user.status", status => status.ToString()));
+        Assert.Same(data, data.WhenEnum<Status>("user.status", _ => false));
+        Assert.Same(data, data.WhenEnum<Status>("missing", _ => throw new InvalidOperationException()));
+        Assert.Equal("fallback", data.WhenEnum<Status>("empty", _ => "wrong", () => "fallback"));
+    }
+
     [Fact]
     public void OnlyRebuildsSelectedPathsAndExceptRemovesPathsFromACopy()
     {
