@@ -78,6 +78,23 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Merge(object? source) =>
+        new(Arr.Collapse(new[] { this, source as Collection ?? new Collection(source) }));
+
+    public Collection Replace(object? source)
+    {
+        var result = new Collection(items);
+        foreach (var (key, value) in source as Collection ?? new Collection(source)) result.items[key] = value;
+        return result;
+    }
+
+    public Collection Union(object? source)
+    {
+        var result = new Collection(items);
+        foreach (var (key, value) in source as Collection ?? new Collection(source)) result.items.TryAdd(key, value);
+        return result;
+    }
+
     public Collection Concat(IEnumerable source)
     {
         var result = new Collection(items);
