@@ -6,6 +6,24 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string[] UcSplit(string value)
+    {
+        var parts = new List<string>();
+        var start = 0;
+        var offset = 0;
+        foreach (var rune in value.EnumerateRunes())
+        {
+            if (offset > start && Rune.IsUpper(rune))
+            {
+                parts.Add(value[start..offset]);
+                start = offset;
+            }
+            offset += rune.Utf16SequenceLength;
+        }
+        if (start < value.Length) parts.Add(value[start..]);
+        return parts.ToArray();
+    }
+
     public static string Mask(string value, string character, int index, int? length = null)
     {
         if (character.Length == 0) return value;
