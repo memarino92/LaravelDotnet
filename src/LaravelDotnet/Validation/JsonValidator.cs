@@ -17,7 +17,8 @@ public sealed partial class JsonValidator
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
         RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
-        RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll
+        RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
+        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -57,6 +58,18 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined")
+        {
+            if (colon < 0) throw new ArgumentException($"Validation rule {name} requires a field name.");
+            var kind = name switch
+            {
+                "required_if_accepted" => Rule.RequiredIfAccepted,
+                "required_if_declined" => Rule.RequiredIfDeclined,
+                "prohibited_if_accepted" => Rule.ProhibitedIfAccepted,
+                _ => Rule.ProhibitedIfDeclined
+            };
+            return new Check(kind, Others: [ParsePath(ParseChoices(token[(colon + 1)..])[0])]);
+        }
         if (name is "required_with" or "required_with_all" or "required_without" or "required_without_all"
             or "present_with" or "present_with_all" or "missing_with" or "missing_with_all")
         {
@@ -191,7 +204,8 @@ public sealed partial class JsonValidator
             var rule = check.Kind;
             var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing
                 or Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
-                or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll;
+                or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll
+                or Rule.RequiredIfAccepted or Rule.RequiredIfDeclined;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
             var error = rule switch
@@ -202,6 +216,8 @@ public sealed partial class JsonValidator
                 Rule.Accepted when Acceptance(value) != true => "must be accepted.",
                 Rule.Declined when Acceptance(value) != false => "must be declined.",
                 Rule.Required when IsEmpty(value, blank) => "is required.",
+                Rule.RequiredIfAccepted or Rule.RequiredIfDeclined when IsEmpty(value, blank) => ConsentError(check, field, path, root),
+                Rule.ProhibitedIfAccepted or Rule.ProhibitedIfDeclined when !IsEmpty(value, blank) => ConsentError(check, field, path, root),
                 Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
                     when IsEmpty(value, blank) => ConditionalFieldError(check, field, path, root),
                 Rule.PresentWith or Rule.PresentWithAll when missing => ConditionalFieldError(check, field, path, root),
