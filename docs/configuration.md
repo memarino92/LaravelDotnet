@@ -110,6 +110,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## Number helpers
 
+`Number.Percentage(12.5, precision: 2)` returns `12.50%`. Supply the value in percentage points. `maxPrecision` trims trailing fractional zeros, and `locale` controls separators and placement of the percent sign.
+
 `Number.ForHumans(1234, precision: 2)` returns `1.23 thousand`, and `Number.Abbreviate(1234, precision: 2)` returns `1.23K`. Both use the active locale for the numeric portion and advance to the next unit when rounding reaches 1,000.
 
 `Number.FileSize(1264, precision: 2)` returns `1.23 KB`. File sizes scale by powers of 1024 through YB and use the current number locale. Use `maxPrecision` to drop trailing zeros.
