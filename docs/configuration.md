@@ -2,6 +2,8 @@
 
 ## Collections
 
+`WhereBetween("price", bounds)` keeps rows whose field lies between the first and last bounds, including both endpoints. `WhereNotBetween` keeps rows outside that range. Pass a null path to compare whole values. Both methods preserve keys.
+
 `Mode()` returns every most frequent non-null value in first-seen order, or null if there are none. Pass a dotted path to count field values. Integer keys, including equivalent numeric strings, produce a `long` result. Fractional values retain their numeric type.
 
 `Median()` orders the non-null values and returns the middle entry for an odd count or the average of the middle pair for an even count. Pass a dotted field path to find the median of row values. An empty selection returns null.

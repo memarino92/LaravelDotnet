@@ -5,6 +5,27 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(2, 4, "1234", "0")]
+    [InlineData(-1, 1, "0", "1234")]
+    [InlineData(3, 3, "23", "014")]
+    [InlineData(2, 3, "123", "04")]
+    public void BetweenFiltersIncludeEndpointsAndCompareNumericStrings(int lower, int upper, string inside, string outside)
+    {
+        var rows = new Collection(new object[] { new { v = 1 }, new { v = 2 }, new { v = 3 }, new { v = "3" }, new { v = 4 } });
+        Assert.Equal(inside, string.Concat(rows.WhereBetween("v", new[] { lower, upper }).All().Keys));
+        Assert.Equal(outside, string.Concat(rows.WhereNotBetween("v", new Collection(new[] { lower, upper })).All().Keys));
+    }
+
+    [Fact]
+    public void BetweenUsesTheFirstAndLastBoundsInTheirSuppliedOrder()
+    {
+        var rows = Collection.Range(1, 4);
+        Assert.Equal(new object?[] { 2, 3 }, rows.WhereBetween(null, new[] { 2, 100, 3 }).All().Values);
+        Assert.Empty(rows.WhereBetween(null, new[] { 4, 2 }));
+        Assert.Equal(rows.ToArray(), rows.WhereNotBetween(null, new[] { 4, 2 }).ToArray());
+    }
+
     [Fact]
     public void ModeReturnsAllMostFrequentValuesInFirstSeenOrder()
     {
