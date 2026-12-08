@@ -1,5 +1,7 @@
 # JSON validation
 
+`ip` accepts IPv4 and IPv6 address strings. Use `ipv4` or `ipv6` to require one family. Supply a bare address such as `127.0.0.1` or `2001:db8::1`. IPv4 uses four decimal octets, and IPv6 accepts compressed and IPv4-mapped forms.
+
 `base64` checks for canonical standard Base64, including padding and zero bits in the unused part of the last character. For example, `YQ==` passes and `YQ` fails. Use `required|base64` to require a nonempty value.
 
 `in_array_keys:email,phone` requires at least one of the listed keys on the object being validated. A key with a null value counts. Apply the rule to a dotted field path to check a nested object.
