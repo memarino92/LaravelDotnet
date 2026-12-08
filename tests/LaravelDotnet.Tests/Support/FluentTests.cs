@@ -6,6 +6,26 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void JsonPreservesPhpListAndMapShapes()
+    {
+        var fluent = new Fluent();
+        Assert.Equal("[]", fluent.ToJson());
+        fluent["0"] = "foo";
+        Assert.Equal("""["foo"]""", fluent.ToJson());
+        fluent["2"] = new Dictionary<string, object?> { ["0"] = "nested" };
+        Assert.Equal("""{"0":"foo","2":["nested"]}""", fluent.ToJson());
+    }
+
+    [Fact]
+    public void PrettyJsonUsesFourSpacesAndKeepsInsertionOrder()
+    {
+        var fluent = new Fluent(new Dictionary<string, object?> { ["foo"] = "bar", ["bar"] = "foo" });
+        var expected = fluent.ToJson(new System.Text.Json.JsonSerializerOptions { WriteIndented = true, IndentSize = 4 });
+        Assert.Equal(expected, fluent.ToPrettyJson());
+        Assert.Contains("\n    \"foo\"", expected);
+    }
+
+    [Fact]
     public void NestedLookupAndScopeReadScalarsListsAndFallbacks()
     {
         var fluent = new Fluent(new Dictionary<string, object?>

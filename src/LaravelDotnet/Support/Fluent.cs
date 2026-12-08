@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text.Json;
 
 namespace LaravelDotnet.Support;
 
@@ -37,6 +38,29 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public bool Remove(string key) => attributes.Remove(key);
     public Dictionary<string, object?> ToDictionary() => Arr.CopyMap(attributes);
+
+    public string ToJson(JsonSerializerOptions? options = null) =>
+        JsonSerializer.Serialize(JsonValue(attributes, 0, options is { MaxDepth: > 0 } ? options.MaxDepth : 64), options);
+
+    public string ToPrettyJson(JsonSerializerOptions? options = null)
+    {
+        var pretty = options is null ? new JsonSerializerOptions() : new JsonSerializerOptions(options);
+        pretty.WriteIndented = true;
+        pretty.IndentSize = 4;
+        return ToJson(pretty);
+    }
+
+    private static object? JsonValue(object? value, int depth, int maxDepth)
+    {
+        if (value is Fluent fluent) value = fluent.attributes;
+        if (!Arr.Accessible(value)) return value;
+        if (depth >= maxDepth) throw new JsonException("Fluent attributes exceed the allowed JSON depth.");
+        var entries = Arr.Entries(value!);
+        object? ConvertValue(KeyValuePair<string, object?> entry) => JsonValue(entry.Value, depth + 1, maxDepth);
+        return Arr.IsList(value!) ? entries.Select(ConvertValue).ToArray() :
+            entries.ToDictionary(entry => entry.Key, ConvertValue, StringComparer.Ordinal);
+    }
+
     public IEnumerator<KeyValuePair<string, object?>> GetEnumerator() => ToDictionary().GetEnumerator();
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
