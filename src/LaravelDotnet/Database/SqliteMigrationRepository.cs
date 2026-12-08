@@ -70,6 +70,25 @@ public sealed class SqliteMigrationRepository
     public IReadOnlyList<MigrationRecord> GetLast()
     {
         using var command = Command($"SELECT id, migration, batch FROM {table} WHERE batch = (SELECT MAX(batch) FROM {table}) ORDER BY migration DESC");
+        return ReadRecords(command);
+    }
+
+    public IReadOnlyList<MigrationRecord> GetMigrations(int steps)
+    {
+        using var command = Command($"SELECT id, migration, batch FROM {table} WHERE batch >= 1 ORDER BY batch DESC, migration DESC LIMIT @steps");
+        Bind(command, "@steps", steps);
+        return ReadRecords(command);
+    }
+
+    public IReadOnlyList<MigrationRecord> GetMigrationsByBatch(int batch)
+    {
+        using var command = Command($"SELECT id, migration, batch FROM {table} WHERE batch = @batch ORDER BY migration DESC");
+        Bind(command, "@batch", batch);
+        return ReadRecords(command);
+    }
+
+    private static IReadOnlyList<MigrationRecord> ReadRecords(DbCommand command)
+    {
         using var reader = command.ExecuteReader();
         var records = new List<MigrationRecord>();
         while (reader.Read()) records.Add(new(reader.GetInt64(0), reader.GetString(1), reader.GetInt32(2)));

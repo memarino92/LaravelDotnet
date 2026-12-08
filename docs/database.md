@@ -10,3 +10,5 @@ history.Log("2026_01_01_create_posts", batch);
 ```
 
 `GetRan()` lists names by batch and then name. `GetLast()` returns the latest batch in descending migration-name order for rollback. `Delete(name)` removes that migration’s history. An empty history has no last batch and its next batch is 1.
+
+Use `GetMigrations(steps)` to select rollback records across positive-numbered batches, newest batch first and descending by migration name within each batch. Use `GetMigrationsByBatch(batch)` to select one batch in descending migration-name order.
