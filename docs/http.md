@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input.Keys()` lists top-level body and query keys followed by uploaded file field names. A group such as `photos[0]` and `photos[1]` contributes one file key, `photos`. An input field and a file with the same name each contribute an entry.
+
 `request.Header("Accept", fallback)` returns the first header value. Header names are case-insensitive, and underscores resolve like hyphens. Use `request.Header()` for a snapshot containing every value under lowercase names, `request.HasHeader(name)` to test presence, and `request.UserAgent()` to read the user agent.
 
 `request.Cookie("name", "Guest")` reads a named cookie and uses the fallback when the name is missing. `request.Cookie()` returns all cookies exposed by ASP.NET Core, and `request.HasCookie("name")` checks for an exact name match.

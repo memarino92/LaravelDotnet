@@ -11,10 +11,12 @@ public sealed partial class RequestInput
     private readonly Dictionary<string, object?> query;
     private readonly Dictionary<string, object?> body;
     private readonly Dictionary<string, object?> combined;
+    private readonly string[] fileKeys;
 
-    internal RequestInput(Dictionary<string, object?> query, Dictionary<string, object?> body)
+    internal RequestInput(Dictionary<string, object?> query, Dictionary<string, object?> body, string[] fileKeys)
     {
         this.query = query;
+        this.fileKeys = fileKeys;
         this.body = body;
         NormalizeNestedLists(query);
         NormalizeNestedLists(body);
@@ -25,6 +27,7 @@ public sealed partial class RequestInput
     public object? Query(string key, object? fallback = null) => query.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
     public object? Body(string key, object? fallback = null) => body.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
     public Dictionary<string, object?> AllInput() => Arr.CopyMap(combined);
+    public string[] Keys() => [.. combined.Keys, .. fileKeys];
 
     private static void NormalizeNestedLists(Dictionary<string, object?> map)
     {
@@ -79,6 +82,8 @@ public static class RequestInputExtensions
     {
         var query = RequestUrlExtensions.ParseQuery(request, preserveDots: false);
         Dictionary<string, object?> body = new(StringComparer.Ordinal);
+        string[] fileKeys = [];
+        var useFormFields = !HttpMethods.IsGet(request.Method) && !HttpMethods.IsHead(request.Method);
         if (request.IsJson())
         {
             request.EnableBuffering();
@@ -96,13 +101,18 @@ public static class RequestInputExtensions
             catch (JsonException) { /* Laravel casts an invalid or empty JSON body to an empty input bag. */ }
             finally { request.Body.Position = initialPosition; }
         }
-        else if (!HttpMethods.IsGet(request.Method) && !HttpMethods.IsHead(request.Method) && request.HasFormContentType)
+        else if (request.HasFormContentType && (useFormFields ||
+            request.ContentType!.StartsWith("multipart/form-data", StringComparison.OrdinalIgnoreCase)))
         {
             var form = await request.ReadFormAsync(cancellationToken);
-            body = RequestUrlExtensions.ParseFields(form.SelectMany(field =>
-                field.Value.Select(value => KeyValuePair.Create(field.Key, value ?? ""))), preserveDots: false);
+            if (useFormFields)
+                body = RequestUrlExtensions.ParseFields(form.SelectMany(field =>
+                    field.Value.Select(value => KeyValuePair.Create(field.Key, value ?? ""))), preserveDots: false);
+            if (form.Files.Count > 0)
+                fileKeys = RequestUrlExtensions.ParseFields(form.Files.Select(file => KeyValuePair.Create(file.Name, "")),
+                    preserveDots: false).Keys.ToArray();
         }
-        return new(query, body);
+        return new(query, body, fileKeys);
     }
 
     private static object? ConvertJson(JsonElement value)
