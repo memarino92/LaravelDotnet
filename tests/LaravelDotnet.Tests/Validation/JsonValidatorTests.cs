@@ -174,6 +174,37 @@ public class JsonValidatorTests
         Assert.Equal(1, Validate("""{"foo":null}""", "ascii").Count);
     }
 
+    [Theory]
+    [InlineData("aslsdlks", true, true)]
+    [InlineData("aslsdlks\n1\n1", false, false)]
+    [InlineData("http://google.com", false, false)]
+    [InlineData("ユニコードを基盤技術と", true, false)]
+    [InlineData("ユニコード を基盤技術と", false, false)]
+    [InlineData("नमस्कार", true, false)]
+    [InlineData("आपका स्वागत है", false, false)]
+    [InlineData("Continuación", true, false)]
+    [InlineData("ofreció su dimisión", false, false)]
+    [InlineData("❤", false, false)]
+    [InlineData("123", false, false)]
+    [InlineData("abc123", false, false)]
+    [InlineData("abc\n", false, false)]
+    [InlineData("𐐀", true, false)]
+    [InlineData("\u0301", true, false)]
+    public void ValidatesAlphabeticText(string text, bool unicode, bool ascii)
+    {
+        var json = JsonSerializer.Serialize(new { foo = text });
+        Assert.Equal(unicode, Validate(json, "Alpha").Count == 0);
+        Assert.Equal(ascii, Validate(json, "Alpha:ascii").Count == 0);
+    }
+
+    [Theory]
+    [InlineData("alpha")]
+    [InlineData("alpha:ascii")]
+    public void RejectsNumericValuesForAlphabeticFields(string rule)
+    {
+        Assert.Equal("The foo field must only contain letters.", Validate("""{"foo":123}""", rule).First("foo"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]

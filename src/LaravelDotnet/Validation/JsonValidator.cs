@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using LaravelDotnet.Support;
@@ -12,7 +13,7 @@ public sealed partial class JsonValidator
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
-        Missing, Prohibited, Ascii
+        Missing, Prohibited, Ascii, Alpha, AlphaAscii
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null);
@@ -68,6 +69,7 @@ public sealed partial class JsonValidator
         "accepted" => Rule.Accepted, "declined" => Rule.Declined,
         "missing" => Rule.Missing, "prohibited" => Rule.Prohibited,
         "ascii" => Rule.Ascii,
+        "alpha" => Rule.Alpha, "alpha:ascii" => Rule.AlphaAscii,
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
@@ -132,6 +134,8 @@ public sealed partial class JsonValidator
                 Rule.Required when IsEmpty(value, blank) => "is required.",
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
+                Rule.Alpha or Rule.AlphaAscii when !IsAlphabetic(value, rule == Rule.AlphaAscii) =>
+                    "must only contain letters.",
                 Rule.Ascii when kind != JsonValueKind.String || !Str.IsAscii(value.GetString()) =>
                     "must only contain single-byte alphanumeric characters and symbols.",
                 Rule.HexColor when kind != JsonValueKind.String || !HexColorPattern().IsMatch(value.GetString()!) =>
@@ -159,6 +163,19 @@ public sealed partial class JsonValidator
 
     [GeneratedRegex(@"\A(?:[0-9a-fA-F]{2}(?<sep>[:-])(?:[0-9a-fA-F]{2}\k<sep>){4}[0-9a-fA-F]{2}|(?:[0-9a-fA-F]{4}\.){2}[0-9a-fA-F]{4})\z")]
     private static partial Regex MacAddressPattern();
+
+    private static bool IsAlphabetic(JsonElement value, bool ascii)
+    {
+        if (value.ValueKind != JsonValueKind.String) return false;
+        foreach (var rune in value.GetString()!.EnumerateRunes())
+        {
+            if (ascii && !rune.IsAscii) return false;
+            if (!Rune.IsLetter(rune) && Rune.GetUnicodeCategory(rune) is not
+                (UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark))
+                return false;
+        }
+        return true;
+    }
 
     private static bool IsList(JsonElement value)
     {
