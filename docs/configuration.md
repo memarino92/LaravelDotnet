@@ -2,6 +2,8 @@
 
 ## Collections
 
+`var (free, paid) = courses.Partition("free");` splits entries by the truthiness of a field. Supply a second argument to compare a field with a value, or a predicate for comparisons such as age limits. Both groups preserve their original keys and order.
+
 `CountBy()` counts occurrences of each scalar value. Pass a dotted field path or a selector receiving the row and its key to count by a category. The resulting keys follow the order in which each category first appears.
 
 `Reduce((sum, value, key) => sum + (int)value!, 0)` folds entries in insertion order. Omitting the seed starts with null. `ReduceInto` passes a typed accumulator by reference. `ReduceSpread` passes an array of accumulators and uses the array returned by each callback for the next entry.

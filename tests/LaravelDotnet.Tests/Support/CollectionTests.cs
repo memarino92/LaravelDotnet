@@ -6,6 +6,41 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void PartitionEvaluatesEachEntryOnceAndPreservesKeysInBothGroups()
+    {
+        var data = new Collection(Enumerable.Range(1, 10));
+        var calls = 0;
+        var (first, second) = data.Partition(value => { calls++; return (int)value! <= 5; });
+        Assert.Equal(10, calls);
+        Assert.Equal(Enumerable.Range(1, 5).Cast<object?>(), first.All().Values);
+        Assert.Equal(Enumerable.Range(6, 5).Cast<object?>(), second.All().Values);
+        var words = new Collection(new[] { "zero", "one", "two", "three" });
+        var (even, odd) = words.Partition((_, key) => key is "0" or "2");
+        Assert.Equal(new[] { "0", "2" }, even.All().Keys);
+        Assert.Equal(new[] { "one", "three" }, odd.All().Values);
+        var empty = new Collection().Partition(_ => true);
+        Assert.Empty(empty.Matching);
+        Assert.Empty(empty.Remaining);
+    }
+
+    [Fact]
+    public void PartitionReadsFieldTruthinessOrMatchesAFieldValue()
+    {
+        var courses = new Collection(new { a = new { free = true }, b = new { free = false }, c = new { free = true } });
+        var (free, paid) = courses.Partition("free");
+        Assert.Equal(new[] { "a", "c" }, free.All().Keys);
+        Assert.Equal("b", Assert.Single(paid).Key);
+        var people = new Collection(new[] { new { name = "Tim", age = 17 }, new { name = "Agatha", age = 62 },
+            new { name = "Kristina", age = 33 }, new { name = "Tim", age = 41 } });
+        var names = people.Partition("name", "Tim");
+        Assert.Equal(new[] { "0", "3" }, names.Matching.All().Keys);
+        Assert.Equal(new[] { "1", "2" }, names.Remaining.All().Keys);
+        var adults = people.Partition(row => new Fluent(row!).Integer("age") >= 18);
+        Assert.Equal(new[] { "1", "2", "3" }, adults.Matching.All().Keys);
+        Assert.Equal("0", Assert.Single(adults.Remaining).Key);
+    }
+
+    [Fact]
     public void CountByCountsValuesInOrderOfFirstOccurrence()
     {
         var words = new Collection(new[] { "foo", "foo", "foo", "bar", "bar", "foobar" });
