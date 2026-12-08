@@ -4,23 +4,30 @@ using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Support;
 
-internal static class EnglishInflector
+internal sealed class EnglishInflector
 {
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
-    private static readonly Regex Uninflected;
-    private static readonly FrozenDictionary<string, string> Irregular;
-    private static readonly (Regex Pattern, string Replacement)[] Transformations;
+    private readonly Regex uninflected;
+    private readonly FrozenDictionary<string, string> irregular;
+    private readonly (Regex Pattern, string Replacement)[] transformations;
+    internal static EnglishInflector Singular { get; }
+    internal static EnglishInflector Plural { get; }
 
     static EnglishInflector()
     {
-        using var stream = typeof(EnglishInflector).Assembly.GetManifestResourceStream("LaravelDotnet.Support.EnglishSingularRules")!;
+        using var stream = typeof(EnglishInflector).Assembly.GetManifestResourceStream("LaravelDotnet.Support.EnglishInflectionRules")!;
         using var document = JsonDocument.Parse(stream);
-        var rules = document.RootElement;
+        Singular = new(document.RootElement.GetProperty("singular"));
+        Plural = new(document.RootElement.GetProperty("plural"));
+    }
+
+    private EnglishInflector(JsonElement rules)
+    {
         var patterns = rules.GetProperty("uninflected").EnumerateArray().Select(p => p.GetString());
-        Uninflected = new Regex("^(?:" + string.Join('|', patterns) + ")$", Options);
-        Irregular = rules.GetProperty("irregular").EnumerateObject()
+        uninflected = new Regex("^(?:" + string.Join('|', patterns) + ")$", Options);
+        irregular = rules.GetProperty("irregular").EnumerateObject()
             .ToFrozenDictionary(pair => pair.Name, pair => pair.Value.GetString()!, StringComparer.OrdinalIgnoreCase);
-        Transformations = rules.GetProperty("transformations").EnumerateArray().Select(rule =>
+        transformations = rules.GetProperty("transformations").EnumerateArray().Select(rule =>
         {
             var pattern = new Regex(rule[0].GetString()!, Options);
             // PHP replaces a reference to an absent capture with an empty string.
@@ -34,11 +41,11 @@ internal static class EnglishInflector
         }).ToArray();
     }
 
-    public static string Singular(string word)
+    public string Inflect(string word)
     {
-        if (word.Length == 0 || Uninflected.IsMatch(word)) return word;
-        if (Irregular.TryGetValue(word, out var irregular)) return MatchCase(irregular, word);
-        foreach (var (pattern, replacement) in Transformations)
+        if (word.Length == 0 || uninflected.IsMatch(word)) return word;
+        if (irregular.TryGetValue(word, out var substitute)) return MatchCase(substitute, word);
+        foreach (var (pattern, replacement) in transformations)
             if (pattern.IsMatch(word)) return MatchCase(pattern.Replace(word, replacement), word);
         return word;
     }
