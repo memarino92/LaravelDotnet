@@ -11,7 +11,7 @@ public sealed partial class JsonValidator
     private enum Rule
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
-        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List
+        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null);
@@ -64,6 +64,7 @@ public sealed partial class JsonValidator
         "hex_color" => Rule.HexColor,
         "mac_address" => Rule.MacAddress,
         "list" => Rule.List,
+        "accepted" => Rule.Accepted, "declined" => Rule.Declined,
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
@@ -115,12 +116,14 @@ public sealed partial class JsonValidator
         foreach (var check in field.Rules)
         {
             var rule = check.Kind;
-            var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present;
+            var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
             var error = rule switch
             {
                 Rule.Present when missing => "must be present.",
+                Rule.Accepted when Acceptance(value) != true => "must be accepted.",
+                Rule.Declined when Acceptance(value) != false => "must be declined.",
                 Rule.Required when IsEmpty(value, blank) => "is required.",
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
@@ -173,6 +176,20 @@ public sealed partial class JsonValidator
         JsonValueKind.Array => value.GetArrayLength() == 0,
         JsonValueKind.Object => !value.EnumerateObject().Any(),
         _ => blank
+    };
+
+    private static bool? Acceptance(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.True => true,
+        JsonValueKind.False => false,
+        JsonValueKind.Number when value.TryGetInt64(out var integer) && integer is 0 or 1 => integer == 1,
+        JsonValueKind.String => value.GetString() switch
+        {
+            "on" or "yes" or "true" or "1" => true,
+            "off" or "no" or "false" or "0" => false,
+            _ => null
+        },
+        _ => null
     };
 
     private static bool IsBoolean(JsonElement value, bool strict) => value.ValueKind switch
