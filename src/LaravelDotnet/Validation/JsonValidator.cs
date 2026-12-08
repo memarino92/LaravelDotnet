@@ -13,10 +13,10 @@ public sealed partial class JsonValidator
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
-        Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii
+        Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix
     }
     private sealed record Segment(string Name, bool Wildcard);
-    private sealed record Check(Rule Kind, SizeLimit? Size = null);
+    private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null);
     private sealed record Field(Segment[] Path, Check[] Rules)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -52,6 +52,8 @@ public sealed partial class JsonValidator
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
         if (name is "min" or "max" or "between" or "size")
             return new Check(Rule.SizeCheck, SizeLimit.Parse(name, colon < 0 ? "" : token[(colon + 1)..]));
+        if (name is "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with")
+            return new Check(Rule.Affix, Affix: new AffixRule(name, colon < 0 ? [] : ParseChoices(token[(colon + 1)..])));
         return new Check(ParseSimpleRule(token));
     }
 
@@ -154,6 +156,7 @@ public sealed partial class JsonValidator
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
                 Rule.Numeric or Rule.NumericStrict when !IsNumeric(value, rule == Rule.NumericStrict) => "must be a number.",
                 Rule.SizeCheck => check.Size!.ErrorFor(field, value),
+                Rule.Affix => check.Affix!.ErrorFor(value),
                 _ => null
             };
             if (error is null)
