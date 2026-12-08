@@ -6,6 +6,37 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void GroupByPreservesWholeRowsAndNormalizesGroupKeys()
+    {
+        var first = new { rating = (object?)1 };
+        var second = new { rating = (object?)"1" };
+        var third = new { rating = (object?)null };
+        var fourth = new { rating = (object?)Status.A };
+        var rows = new Collection(new object[] { first, second, third, fourth });
+        var groups = rows.GroupBy("rating");
+        Assert.Equal(new[] { "1", "", "a" }, groups.All().Keys);
+        Assert.Equal(new object[] { first, second }, Assert.IsType<Collection>(groups.Get("1")).All().Values);
+        Assert.Same(third, Assert.Single(Assert.IsType<Collection>(groups.Get(""))).Value);
+        Assert.Same(fourth, Assert.Single(Assert.IsType<Collection>(groups.Get("a"))).Value);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void GroupingCallbacksCanAssignSeveralOrNoGroups(bool preserveKeys)
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["10"] = 1, ["20"] = 2, ["30"] = 3 });
+        var groups = rows.GroupByValue((_, key) => key switch {
+            "10" => new[] { "one", "three" }, "20" => new[] { "one", "two" }, _ => Array.Empty<string>()
+        }, preserveKeys);
+        Assert.Equal(new[] { "one", "three", "two" }, groups.All().Keys);
+        var shared = Assert.IsType<Collection>(groups.Get("one"));
+        Assert.Equal(preserveKeys ? new[] { "10", "20" } : new[] { "0", "1" }, shared.All().Keys);
+        Assert.Equal(new object?[] { 1, 2 }, shared.All().Values);
+        Assert.Equal(2, Assert.Single(Assert.IsType<Collection>(groups.Get("two"))).Value);
+    }
+
+    [Fact]
     public void SortByManyAppliesEachDirectionAndPreservesTiesAndOriginalKeys()
     {
         var rows = new Collection(new[] { new { team = "b", sort = 1 }, new { team = "a", sort = 1 },
