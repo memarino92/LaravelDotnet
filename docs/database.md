@@ -52,6 +52,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `query.Get(connection)` returns a list of rows keyed by result column name, with SQL nulls represented by C# nulls. Use `Get(connection, ["id", "name"])` to select columns for one call. An existing `Select` takes precedence. Use aliases to give identically named columns separate keys. An empty result returns an empty list.
 
+`First(connection)` applies a limit of one and returns a row or null. `Find(connection, id)` adds an equality filter on `id` before fetching the first row. Both retain those query changes on the builder. Use `FirstOrFail(connection)` to throw `RecordNotFoundException` for an empty result. All three accept optional columns and a transaction.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

@@ -611,6 +611,26 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void RetrievesTheFirstMatchingRowOrFindsOneById()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, foo); insert into users values (1,'bar'), (2,'baz')";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users");
+        Assert.Equal("bar", users.Find(db, 1, ["foo"])!["foo"]);
+        Assert.Equal("select * from \"users\" where \"id\" = @p0 limit 1", users.ToSql());
+        Assert.Equal("baz", new SqliteQueryBuilder("users").OrderByDesc("id").First(db)!["foo"]);
+        Assert.Equal("bar", users.FirstOrFail(db)["foo"]);
+        var missing = new SqliteQueryBuilder("users");
+        Assert.Null(missing.Find(db, 3));
+        Assert.Null(missing.First(db));
+        var error = Assert.Throws<RecordNotFoundException>(() => missing.FirstOrFail(db));
+        Assert.Equal("No record found for the given query.", error.Message);
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
