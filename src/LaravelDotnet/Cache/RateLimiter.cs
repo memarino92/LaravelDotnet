@@ -90,6 +90,28 @@ public sealed class RateLimiter(CacheRepository cache)
 
     private long ReadCounter(string clean) => Convert.ToInt64(cache.Get(clean), CultureInfo.InvariantCulture);
 
+    internal (int Limit, long Remaining, long? RetryAfter, long? ResetAt) Consume(
+        (string Key, int Limit, int Seconds)[] windows)
+    {
+        lock (cache.Store.SyncRoot)
+        {
+            foreach (var (key, limit, _) in windows)
+            {
+                if (!TooManyAttempts(key, limit)) continue;
+                var retry = AvailableIn(key);
+                return (limit, 0, retry, cache.Store.UtcNow.ToUnixTimeSeconds() + retry);
+            }
+
+            var limiting = (Limit: windows[0].Limit, Remaining: long.MaxValue);
+            foreach (var (key, limit, seconds) in windows)
+            {
+                var remaining = Math.Max(0, limit - Hit(key, seconds));
+                if (remaining < limiting.Remaining) limiting = (limit, remaining);
+            }
+            return (limiting.Limit, limiting.Remaining, null, null);
+        }
+    }
+
     private static FrozenDictionary<char, string> LoadKeyMap()
     {
         using var stream = typeof(RateLimiter).Assembly.GetManifestResourceStream("LaravelDotnet.Cache.RateLimiterKeys")!;
