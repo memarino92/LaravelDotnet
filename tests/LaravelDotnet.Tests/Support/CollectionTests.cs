@@ -6,6 +6,34 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void GetReadsLiteralKeysAndCallsTheDefaultOnlyForAbsentEntries()
+    {
+        var data = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", [""] = 1,
+            ["nullable"] = null, ["user.name"] = "literal", ["user"] = new { email = "foo" } });
+        Assert.Equal("taylor", data.Get("name"));
+        Assert.Equal(1, data.Get(null));
+        Assert.Equal("literal", data.Get("user.name"));
+        Assert.Equal("default", data.Get("user.email", "default"));
+        Assert.Null(data.GetOrElse("nullable", () => throw new InvalidOperationException()));
+        Assert.Equal("fallback", data.GetOrElse("missing", () => "fallback"));
+    }
+
+    [Fact]
+    public void HasAndHasAnyCheckThePresenceOfLiteralKeys()
+    {
+        var data = new Collection(new { id = 1, first = "Hello", second = (string?)null });
+        Assert.True(data.Has("first"));
+        Assert.False(data.Has("third"));
+        Assert.True(data.Has("first", "second"));
+        Assert.False(data.Has("third", "first"));
+        Assert.True(data.HasAny("first", "second"));
+        Assert.True(data.HasAny("first", "fourth"));
+        Assert.False(data.HasAny("third", "fourth"));
+        Assert.False(data.HasAny());
+        Assert.False(new Collection().HasAny("first"));
+    }
+
+    [Fact]
     public void FirstAndLastReadValuesAndSupportPredicatesAndFallbacks()
     {
         var data = new Collection(new[] { "foo", "bar", "baz" });
