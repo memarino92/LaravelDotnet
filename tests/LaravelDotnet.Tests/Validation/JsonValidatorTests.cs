@@ -152,6 +152,28 @@ public class JsonValidatorTests
         if (!prohibited) Assert.Equal("The foo field is prohibited.", prohibition.First("foo"));
     }
 
+    [Theory]
+    [InlineData("Dusseldorf", true)]
+    [InlineData("Düsseldorf", false)]
+    [InlineData("abc\t\n\r\u0010\u0013", true)]
+    [InlineData("abc\u007f", false)]
+    [InlineData("abc\0", false)]
+    public void ValidatesAsciiText(string text, bool passes)
+    {
+        Assert.Equal(passes, Str.IsAscii(text));
+        var errors = Validate(JsonSerializer.Serialize(new { foo = text }), "ascii");
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes) Assert.Equal("The foo field must only contain single-byte alphanumeric characters and symbols.", errors.First("foo"));
+    }
+
+    [Fact]
+    public void RequiresStringsForAsciiValidation()
+    {
+        Assert.True(Str.IsAscii(null));
+        Assert.Equal(1, Validate("""{"foo":["array"]}""", "ascii").Count);
+        Assert.Equal(1, Validate("""{"foo":null}""", "ascii").Count);
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]

@@ -6,6 +6,14 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static bool IsAscii(string? value)
+    {
+        // These control characters are accepted by Laravel's portable-ascii dependency.
+        foreach (var c in value.AsSpan())
+            if (c is not (>= ' ' and <= '~' or '\t' or '\n' or '\r' or '\u0010' or '\u0013')) return false;
+        return true;
+    }
+
     public static int SubstrCount(string value, string needle, int offset = 0, int? length = null)
     {
         ArgumentException.ThrowIfNullOrEmpty(needle);
