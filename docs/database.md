@@ -80,6 +80,8 @@ Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite 
 
 `WhereColumn([new("first_name", "last_name"), new("updated_at", ">", "created_at")])` groups column comparisons in parentheses and joins them with AND. `OrWhereColumn` joins the group to the query with OR and uses OR inside the group. A two-argument `ColumnComparison` uses equality.
 
+`Join("contacts", "users.id", "contacts.user_id")` adds an inner join on equality. Supply an explicit comparison between the column names for other operators. `LeftJoin` retains unmatched base rows and `CrossJoin("colors")` pairs every base row with every color. Qualify selected columns when the tables share names.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

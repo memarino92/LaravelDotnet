@@ -874,6 +874,32 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void JoinsTablesUsingColumnComparisons()
+    {
+        var query = new SqliteQueryBuilder("users").Join("contacts", "users.id", "contacts.id")
+            .LeftJoin("photos", "users.id", "=", "photos.id");
+        Assert.Equal("select * from \"users\" inner join \"contacts\" on \"users\".\"id\" = \"contacts\".\"id\" left join \"photos\" on \"users\".\"id\" = \"photos\".\"id\"", query.ToSql());
+        Assert.Equal("select * from \"sizes\" cross join \"colors\"", new SqliteQueryBuilder("sizes").CrossJoin("colors").ToSql());
+    }
+
+    [Fact]
+    public void JoinedReadsAndWritesUseTheMatchingBaseRows()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, name); create table photos(owner); insert into users values (1,'a'),(2,'b'); insert into photos values (2)";
+        setup.ExecuteNonQuery();
+        var left = new SqliteQueryBuilder("users as u").LeftJoin("photos", "u.id", "photos.owner")
+            .Select("photos.owner").OrderBy("u.id").Get(db);
+        Assert.Equal(new object?[] { null, 2L }, left.Select(row => row["owner"]));
+        var joined = new SqliteQueryBuilder("users as u").Join("photos", "u.id", "photos.owner");
+        Assert.Equal(1, joined.Update(db, new Dictionary<string, object?> { ["name"] = "changed" }));
+        Assert.Equal(1, joined.Delete(db));
+        Assert.Equal("a", new SqliteQueryBuilder("users").SoleValue(db, "name"));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
