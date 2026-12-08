@@ -5,12 +5,27 @@ namespace LaravelDotnet.Database;
 public sealed class SqliteQueryBuilder(string table)
 {
     private readonly string from = Wrap(table);
-    private string[] columns = ["*"];
+    private List<string>? columns;
     private bool distinct;
 
     public SqliteQueryBuilder Select(params string[] columns)
     {
-        this.columns = columns.Select(Wrap).ToArray();
+        Array.ForEach(columns, column => ArgumentException.ThrowIfNullOrEmpty(column));
+        this.columns = columns.ToList();
+        return this;
+    }
+
+    public SqliteQueryBuilder AddSelect(params string[] columns)
+    {
+        Array.ForEach(columns, column => ArgumentException.ThrowIfNullOrEmpty(column));
+        foreach (var column in columns)
+        {
+            this.columns ??= [];
+            if (!this.columns.Contains(column))
+            {
+                this.columns.Add(column);
+            }
+        }
         return this;
     }
 
@@ -22,7 +37,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     public string ToSql()
     {
-        var projection = string.Join(", ", columns);
+        var projection = columns is null ? "*" : string.Join(", ", columns.Select(Wrap));
         return $"select {(distinct ? "distinct " : "")}{projection} from {from}";
     }
 
