@@ -6,6 +6,10 @@ Import `LaravelDotnet.Http` for request path helpers. `request.LaravelPath()` st
 
 `request.LaravelUrl()` returns the absolute URL without the query. Use `FullUrl()` for its normalized query, `FullUrlIs(patterns)` for matching, and `FullUrlWithQuery` or `FullUrlWithoutQuery` to generate a modified URL. `Arr.Query` encodes dictionary and list values using bracket notation and RFC 3986 escaping.
 
+## Request input
+
+Use `await request.ReadLaravelInputAsync(context.RequestAborted)` to take a snapshot of request fields. `Input("user.name")` reads a nested value. `Input("users.*.id")` selects across a list. JSON or form fields take precedence over query fields with the same top-level key. `Query` and `Body` read their respective sources, and `AllInput()` returns a copy of the combined fields. Read the snapshot before consuming the body in a handler.
+
 ## Content negotiation
 
 Use `request.IsJson()` to check the incoming content type. For response negotiation, `request.Prefers("html", "json")` returns the best offered format, `Accepts` tests media types and wildcards, and `ExpectsJson` also accounts for AJAX and PJAX. CI imports Laravel's content preference data provider directly.

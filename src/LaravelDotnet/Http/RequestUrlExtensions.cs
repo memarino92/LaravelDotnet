@@ -73,14 +73,23 @@ public static class RequestUrlExtensions
         }
     }
 
-    private static QueryMap ParseQuery(HttpRequest request, bool preserveDots)
+    internal static Dictionary<string, object?> ParseQuery(HttpRequest request, bool preserveDots)
     {
-        var root = new QueryMap();
         var query = request.QueryString.HasValue ? request.QueryString.Value[1..] : "";
-        foreach (var pair in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
+        return ParseFields(query.Split('&', StringSplitOptions.RemoveEmptyEntries).Select(pair =>
         {
             var separator = pair.IndexOf('=');
-            var key = WebUtility.UrlDecode(separator < 0 ? pair : pair[..separator]).Split('\0')[0].TrimStart(' ');
+            return KeyValuePair.Create(WebUtility.UrlDecode(separator < 0 ? pair : pair[..separator]),
+                separator < 0 ? "" : WebUtility.UrlDecode(pair[(separator + 1)..]));
+        }), preserveDots);
+    }
+
+    internal static Dictionary<string, object?> ParseFields(IEnumerable<KeyValuePair<string, string>> fields, bool preserveDots)
+    {
+        var root = new QueryMap();
+        foreach (var (field, value) in fields)
+        {
+            var key = field.Split('\0')[0].TrimStart(' ');
             var bracket = key.IndexOf('[');
             var name = bracket < 0 ? key : key[..bracket];
             if (name.Length == 0) continue;
@@ -101,7 +110,7 @@ public static class RequestUrlExtensions
                 var part = map.Key(parts[i]);
                 if (part is null) break;
                 if (i == parts.Count - 1)
-                    map[part] = separator < 0 ? "" : WebUtility.UrlDecode(pair[(separator + 1)..]);
+                    map[part] = value;
                 else
                 {
                     if (map.GetValueOrDefault(part) is not QueryMap next) map[part] = next = new();
