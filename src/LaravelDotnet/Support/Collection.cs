@@ -192,6 +192,38 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public bool ContainsBy(Func<object?, string, bool> predicate) => SearchBy(predicate) is not null;
 
+    public object? Before(object? expected, bool strict = false) =>
+        BeforeBy(value => Arr.ValuesEqual(value, expected, strict));
+
+    public object? After(object? expected, bool strict = false) =>
+        AfterBy(value => Arr.ValuesEqual(value, expected, strict));
+
+    public object? BeforeBy(Func<object?, bool> predicate) => BeforeBy((value, _) => predicate(value));
+
+    public object? BeforeBy(Func<object?, string, bool> predicate)
+    {
+        object? previous = null;
+        foreach (var (key, value) in this)
+        {
+            if (predicate(value, key)) return previous;
+            previous = value;
+        }
+        return null;
+    }
+
+    public object? AfterBy(Func<object?, bool> predicate) => AfterBy((value, _) => predicate(value));
+
+    public object? AfterBy(Func<object?, string, bool> predicate)
+    {
+        using var entries = GetEnumerator();
+        while (entries.MoveNext())
+        {
+            var (key, value) = entries.Current;
+            if (predicate(value, key)) return entries.MoveNext() ? entries.Current.Value : null;
+        }
+        return null;
+    }
+
     public string? Search(object? expected, bool strict = false) =>
         SearchBy((value, _) => Arr.ValuesEqual(value, expected, strict));
 

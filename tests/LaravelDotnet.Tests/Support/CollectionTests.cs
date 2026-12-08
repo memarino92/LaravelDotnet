@@ -6,6 +6,38 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void NeighborsUseTheFirstMatchingValueInIterationOrder()
+    {
+        var rows = new Collection(new Dictionary<string, object?> {
+            ["0"] = 1, ["1"] = 2, ["2"] = 3, ["3"] = 4, ["4"] = 2, ["5"] = 5,
+            ["name"] = "taylor", ["framework"] = "laravel"
+        });
+        Assert.Equal(1, rows.Before("2"));
+        Assert.Equal(3, rows.After(2));
+        Assert.Equal(5, rows.BeforeBy(value => value is string));
+        Assert.Equal("laravel", rows.AfterBy((_, key) => key == "name"));
+        Assert.Equal("taylor", rows.Before("laravel"));
+        Assert.Null(rows.Before(1));
+        Assert.Null(rows.After("laravel"));
+        Assert.Null(rows.Before("name"));
+        Assert.Null(rows.After("name"));
+        Assert.Null(rows.BeforeBy(_ => false));
+        Assert.Null(rows.AfterBy(_ => false));
+    }
+
+    [Fact]
+    public void StrictNeighborsDistinguishNumbersBooleansStringsAndArrays()
+    {
+        var rows = new Collection(new object[] { false, 0, 1, Array.Empty<object>(), "" });
+        Assert.Null(rows.Before("1", strict: true));
+        Assert.Null(rows.After("1", strict: true));
+        Assert.Equal(false, rows.Before(0, strict: true));
+        Assert.Equal(0, rows.After(false, strict: true));
+        Assert.Equal(1, rows.Before(Array.Empty<object>(), strict: true));
+        Assert.Equal("", rows.After(Array.Empty<object>(), strict: true));
+    }
+
+    [Fact]
     public void ValueReadsTheFirstRowContainingTheRequestedPath()
     {
         var rows = new Collection(new[] {

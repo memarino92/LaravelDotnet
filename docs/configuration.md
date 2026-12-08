@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Before(value)` and `After(value)` return the neighbor of the first match in iteration order, or null when the match or neighbor is missing. Pass `strict: true` for strict value comparisons. `BeforeBy` and `AfterBy` accept predicates over a value or a value and its key.
+
 `Value("user.name", fallback)` returns a field from the first row containing that path. If every row lacks the field, it returns the supplied fallback, which defaults to null.
 
 `WhereIn("user.id", ids)` keeps rows whose field matches a candidate value. `WhereNotIn` keeps the other rows. Both preserve keys and accept `strict: true` to distinguish numbers from numeric strings. A null path compares each whole entry.
