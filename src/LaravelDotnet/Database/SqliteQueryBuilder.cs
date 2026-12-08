@@ -41,9 +41,11 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
-    public string ToSql()
+    public string ToSql() => CompileProjection(columns);
+
+    private string CompileProjection(IEnumerable<string>? selected)
     {
-        var projection = columns is null ? "*" : string.Join(", ", columns.Select(Wrap));
+        var projection = selected is null ? "*" : string.Join(", ", selected.Select(Wrap));
         return CompileSelect((distinct ? "distinct " : "") + projection, includeOrdering: true);
     }
 
@@ -440,6 +442,23 @@ public sealed class SqliteQueryBuilder(string table)
         if (normalized is not ("asc" or "desc"))
             throw new ArgumentException("Order direction must be asc or desc.", nameof(direction));
         return (column, $"{Wrap(column)} {normalized}");
+    }
+
+    public IReadOnlyList<IReadOnlyDictionary<string, object?>> Get(
+        DbConnection connection, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null)
+    {
+        using var command = CreateCommand(connection, transaction, CompileProjection(columns ?? selectedColumns));
+        using var reader = command.ExecuteReader();
+        var names = Enumerable.Range(0, reader.FieldCount).Select(reader.GetName).ToArray();
+        var rows = new List<IReadOnlyDictionary<string, object?>>();
+        while (reader.Read())
+        {
+            var row = new Dictionary<string, object?>(names.Length, StringComparer.Ordinal);
+            for (var i = 0; i < names.Length; i++)
+                row[names[i]] = reader.IsDBNull(i) ? null : reader.GetValue(i);
+            rows.Add(row);
+        }
+        return rows;
     }
 
     public long Count(DbConnection connection, string column = "*", DbTransaction? transaction = null) =>

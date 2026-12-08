@@ -50,6 +50,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `Sum`, `Average`, `Min`, and `Max` take a connection, column name, and optional transaction. They respect filters and `Distinct()`. When there are no non-null values, `Sum` returns zero and the others return null. `Average` returns a nullable double. The other three preserve SQLite’s scalar result type.
 
+`query.Get(connection)` returns a list of rows keyed by result column name, with SQL nulls represented by C# nulls. Use `Get(connection, ["id", "name"])` to select columns for one call. An existing `Select` takes precedence. Use aliases to give identically named columns separate keys. An empty result returns an empty list.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
