@@ -55,6 +55,25 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Chunk(int size, bool preserveKeys = true)
+    {
+        if (size <= 0) return Make();
+        return new LazyCollection(() => Reindex(Groups()));
+
+        IEnumerable<LazyCollection> Groups()
+        {
+            var group = new Dictionary<string, object?>(StringComparer.Ordinal);
+            foreach (var (key, value) in this)
+            {
+                group[preserveKeys ? key : group.Count.ToString(CultureInfo.InvariantCulture)] = value;
+                if (group.Count < size) continue;
+                yield return Make(group);
+                group.Clear();
+            }
+            if (group.Count > 0) yield return Make(group);
+        }
+    }
+
     public LazyCollection Values() => new(() => Reindex(this.Select(pair => pair.Value)));
 
     public LazyCollection Keys() => new(() => Reindex(this.Select(pair => pair.Key)));

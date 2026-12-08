@@ -7,6 +7,35 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void ChunkYieldsLazyGroupsWithOriginalKeysAndAPartialFinalGroup()
+    {
+        var rows = LazyCollection.Range(1, 10);
+        var chunks = rows.Chunk(3).All();
+        Assert.Equal(4, chunks.Count);
+        Assert.Equal(rows.Take(3).All(), Assert.IsType<LazyCollection>(chunks["0"]).All());
+        Assert.Equal(new Dictionary<string, object?> { ["9"] = 10 }, Assert.IsType<LazyCollection>(chunks["3"]).All());
+        Assert.Empty(rows.Chunk(0));
+        Assert.Empty(rows.Chunk(-1));
+    }
+
+    [Fact]
+    public void ChunkFillsByDistinctKeysUnlessReindexingAndStopsWhenFull()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.FromFactory(() => new[] {
+            KeyValuePair.Create<string, object?>("a", 1), KeyValuePair.Create<string, object?>("a", 2),
+            KeyValuePair.Create<string, object?>("b", 3), KeyValuePair.Create<string, object?>("c", 4)
+        }).TapEach(visited.Add);
+        var first = Assert.IsType<LazyCollection>(rows.Chunk(2).Take(1).All()["0"]);
+        Assert.Equal(new Dictionary<string, object?> { ["a"] = 2, ["b"] = 3 }, first.All());
+        Assert.Equal(new object?[] { 1, 2, 3 }, visited);
+        visited.Clear();
+        var reindexed = Assert.IsType<LazyCollection>(rows.Chunk(2, preserveKeys: false).Take(1).All()["0"]);
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = 1, ["1"] = 2 }, reindexed.All());
+        Assert.Equal(new object?[] { 1, 2 }, visited);
+    }
+
+    [Fact]
     public void SkipWhileAndUntilKeepTheFirstEntryAtTheBoundary()
     {
         var rows = LazyCollection.Make(new[] { 1, 1, 2, 2, 3, 3, 4, 4 });
