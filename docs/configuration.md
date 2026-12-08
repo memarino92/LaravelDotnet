@@ -16,6 +16,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `Median()` and `Mode()` collect the source immediately and ignore nulls. Supply a field path to summarize values from rows. The median averages the middle pair for even counts. The mode returns every most-frequent value in first-seen order. Both return null when no non-null values remain.
 
+`Sum()` and `Average()` aggregate lazy entries in one pass, including repeated source keys. Both accept a field path or selector. Null values are skipped. An empty sum is zero and an empty average is null.
+
 `GroupBy(path)` collects the source on enumeration and returns an eager `Collection` for each group within the lazy result. Use `GroupByValue` for callback keys or `GroupByMany` for nested groups. Pass `preserveKeys: true` to retain source keys inside groups. An array-valued grouping field places a row in each listed group.
 
 `MapToDictionary` and `MapToGroups` accept a callback returning a group key and a value for each row. Both collect the source on enumeration. `MapToDictionary` returns an array of values per group, while `MapToGroups` wraps each group in a lazy collection.

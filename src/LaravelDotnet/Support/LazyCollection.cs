@@ -55,6 +55,18 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public object Sum(string? path = null) => Sum(Collection.FieldSelector(path));
+
+    public object Sum(Func<object?, object?> selector) => Sum((value, _) => selector(value));
+
+    public object Sum(Func<object?, string, object?> selector) => Collection.NumericAggregate(this, selector, average: false)!;
+
+    public object? Average(string? path = null) => Average(Collection.FieldSelector(path));
+
+    public object? Average(Func<object?, object?> selector) => Average((value, _) => selector(value));
+
+    public object? Average(Func<object?, string, object?> selector) => Collection.NumericAggregate(this, selector, average: true);
+
     public object? Median(string? path = null) => Collect().Median(path);
 
     public object?[]? Mode(string? path = null) => Collect().Mode(path);
