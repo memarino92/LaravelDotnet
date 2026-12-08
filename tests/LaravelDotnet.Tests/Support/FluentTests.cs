@@ -5,6 +5,41 @@ namespace LaravelDotnet.Tests.Support;
 
 public class FluentTests
 {
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(false, false)]
+    [InlineData(1, true)]
+    [InlineData(0, false)]
+    [InlineData("1", true)]
+    [InlineData("0", false)]
+    [InlineData("true", true)]
+    [InlineData("false", false)]
+    [InlineData("on", true)]
+    [InlineData("off", false)]
+    [InlineData("yes", true)]
+    [InlineData("no", false)]
+    public void ReadsRecognizedBooleanAttributes(object value, bool expected)
+    {
+        var data = new Fluent().Set("user.active", value);
+        Assert.Equal(expected, data.Boolean("user.active"));
+        Assert.Equal(expected, data.BooleanOrElse("user.active", () => throw new InvalidOperationException(), strict: true));
+    }
+
+    [Fact]
+    public void BooleanUsesTheStrictFallbackForEmptyAndUnrecognizedAttributes()
+    {
+        var data = new Fluent().Set("two", "2").Set("maybe", "maybe").Set("empty", "")
+            .Set("blank", "   ").Set("list", new[] { "1" });
+        foreach (var path in new[] { "two", "maybe", "empty", "blank", "list", "missing" })
+        {
+            Assert.False(data.Boolean(path));
+            Assert.Null(data.Boolean(path, null, strict: true));
+            Assert.True(data.BooleanOrElse(path, () => true, strict: true));
+        }
+        Assert.True(data.Boolean("missing", true));
+        Assert.False(data.Boolean("maybe", true));
+    }
+
     [Fact]
     public void ReadsArraysFromAllAttributesSelectedPathsOrOneField()
     {

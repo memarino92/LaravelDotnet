@@ -59,6 +59,22 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Guid? Uuid(string path) => DataIdentifiers.ReadUuid(Get(path), path);
 
+    public bool? Boolean(string path, bool? fallback = false, bool strict = false)
+    {
+        var value = Get(path, fallback);
+        if (strict && Arr.IsEmptyField(value)) return fallback;
+        return DataBoolean.Read(value) ?? (strict ? fallback : false);
+    }
+
+    public bool? BooleanOrElse(string path, Func<bool?> fallback, bool strict = false)
+    {
+        var missing = new object();
+        var value = Get(path, missing);
+        if (ReferenceEquals(value, missing)) return strict ? fallback() : fallback() == true;
+        if (strict && Arr.IsEmptyField(value)) return fallback();
+        return DataBoolean.Read(value) ?? (strict ? fallback() : false);
+    }
+
     public double Clamp(string path, double min, double max, double fallback = 0) =>
         PhpNumber.ClampValue(Get(path), min, max, fallback);
 

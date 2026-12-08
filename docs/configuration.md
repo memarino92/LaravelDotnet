@@ -4,6 +4,8 @@
 
 `fluent.Only("name", "developer.city")` returns a copied map containing the selected paths, retaining present null values and skipping missing paths. `Except` returns a copied map with the specified paths removed.
 
+`fluent.Boolean("user.active")` recognizes boolean values and strings such as `"on"` and `"yes"`. Use `Boolean(path, null, strict: true)` to distinguish a false value from missing, blank, or unrecognized input. `BooleanOrElse` accepts a fallback factory.
+
 `fluent.Array()` copies all attributes. Pass a list of paths to select fields or one path to read its value as a dictionary. A scalar occupies key `"0"`, a missing field returns an empty dictionary, and a nested `Fluent` supplies its attributes.
 
 `fluent.Clamp("page.size", 1, 100, fallback: 25)` bounds a number or numeric string to the inclusive range. Missing and nonnumeric values use the fallback, which is also clamped.
