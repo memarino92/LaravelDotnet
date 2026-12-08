@@ -4,6 +4,20 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static (Dictionary<string, object?> Passed, Dictionary<string, object?> Failed) Partition(
+        object items, Func<object?, string, bool> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+        var passed = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var failed = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var (key, value) in Entries(items))
+        {
+            var target = predicate(value, key) ? passed : failed;
+            target.Add(key, Copy(value));
+        }
+        return (passed, failed);
+    }
+
     public static Dictionary<string, object?> Only(object items, params string[] keys)
     {
         var selected = keys.ToHashSet(StringComparer.Ordinal);
