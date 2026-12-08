@@ -4,6 +4,7 @@ public sealed class MemoizedCacheStore
 {
     private readonly CacheRepository repository;
     private readonly Dictionary<string, object?> values = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, object?> taggedValues = new(StringComparer.Ordinal);
     private readonly Lock gate = new();
     private readonly Dictionary<string, MemoizedTaggedCache> tagged = new(StringComparer.Ordinal);
 
@@ -27,6 +28,15 @@ public sealed class MemoizedCacheStore
 
     internal MemoizedCacheStore(CacheRepository repository) => this.repository = repository;
 
+    internal bool FlushTags(TaggedCache tags)
+    {
+        lock (gate)
+        {
+            taggedValues.Clear();
+            return tags.Clear();
+        }
+    }
+
     public ArrayCacheStore.CacheLock Lock(string name, TimeSpan duration = default, string? owner = null) =>
         repository.Store.Lock(name, duration, owner);
 
@@ -45,7 +55,7 @@ public sealed class MemoizedCacheStore
     {
         lock (gate)
         {
-            foreach (var key in entries.Keys) values.Remove(key);
+            foreach (var key in entries.Keys) InvalidateKey(key);
             return repository.PutMany(entries, ttl);
         }
     }
@@ -62,7 +72,7 @@ public sealed class MemoizedCacheStore
     {
         lock (gate)
         {
-            values.Remove(key);
+            InvalidateKey(key);
             return write();
         }
     }
@@ -72,28 +82,44 @@ public sealed class MemoizedCacheStore
         lock (gate)
         {
             values.Clear();
+            taggedValues.Clear();
             return repository.Clear();
         }
     }
 
-    public object? Get(string key, object? fallback = null)
+    private void InvalidateKey(string key)
+    {
+        values.Remove(key);
+        taggedValues.Remove(key);
+    }
+
+    public object? Get(string key, object? fallback = null) => Read(values, key, fallback);
+
+    internal object? GetTagged(string key, object? fallback) => Read(taggedValues, key, fallback);
+
+    private object? Read(Dictionary<string, object?> cache, string key, object? fallback)
     {
         lock (gate)
         {
-            if (!values.TryGetValue(key, out var value)) values[key] = value = repository.Get(key);
+            if (!cache.TryGetValue(key, out var value)) cache[key] = value = repository.Get(key);
             return value ?? fallback;
         }
     }
 
-    public Dictionary<string, object?> GetMultiple(IEnumerable<string> keys, object? fallback = null)
+    public Dictionary<string, object?> GetMultiple(IEnumerable<string> keys, object? fallback = null) =>
+        ReadMultiple(values, keys, fallback);
+
+    internal Dictionary<string, object?> GetTaggedMultiple(IEnumerable<string> keys) => ReadMultiple(taggedValues, keys, null);
+
+    private Dictionary<string, object?> ReadMultiple(Dictionary<string, object?> cache, IEnumerable<string> keys, object? fallback)
     {
         var requested = keys.Distinct(StringComparer.Ordinal).ToArray();
         lock (gate)
         {
-            var missing = requested.Where(key => !values.ContainsKey(key)).ToArray();
+            var missing = requested.Where(key => !cache.ContainsKey(key)).ToArray();
             if (missing.Length > 0)
-                foreach (var pair in repository.Many(missing)) values.Add(pair.Key, pair.Value);
-            return requested.ToDictionary(key => key, key => values[key] ?? fallback, StringComparer.Ordinal);
+                foreach (var pair in repository.Many(missing)) cache.Add(pair.Key, pair.Value);
+            return requested.ToDictionary(key => key, key => cache[key] ?? fallback, StringComparer.Ordinal);
         }
     }
 }
