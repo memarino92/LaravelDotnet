@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void GetOrPutReturnsExistingEntriesAndOnlyComputesMissingValues()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", ["email"] = "foo", ["empty"] = null });
+        Assert.Equal("taylor", rows.GetOrPut("name", null));
+        Assert.Equal("foo", rows.GetOrPutWith("email", () => throw new InvalidOperationException()));
+        Assert.Null(rows.GetOrPutWith("empty", () => throw new InvalidOperationException()));
+        Assert.Equal("male", rows.GetOrPutWith("gender", () => "male"));
+        Assert.Equal("male", rows.Get("gender"));
+        Assert.Equal("male", rows.GetOrPut("gender", "other"));
+        Assert.Throws<InvalidOperationException>(() => rows.GetOrPutWith("missing", () => throw new InvalidOperationException()));
+        Assert.False(rows.Has("missing"));
+    }
+
+    [Fact]
+    public void GetOrPutWithANullKeyChecksTheEmptyKeyBeforeAppending()
+    {
+        var names = new Collection(new[] { "taylor", "shawn" });
+        Assert.Equal("dayle", names.GetOrPut(null, "dayle"));
+        Assert.Equal("john", names.GetOrPutWith(null, () => "john"));
+        Assert.Equal(new[] { "taylor", "shawn", "dayle", "john" }, names.All().Values);
+        names.Put("", "empty key");
+        Assert.Equal("empty key", names.GetOrPut(null, "other"));
+        Assert.Equal(5, names.Count);
+    }
+
+    [Fact]
     public void PutWritesLiteralKeysAndPushAppendsInArgumentOrder()
     {
         var rows = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", ["email"] = "foo" });

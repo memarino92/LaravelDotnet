@@ -198,6 +198,16 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public object? GetOrElse(string? key, Func<object?> fallback) =>
         items.TryGetValue(key ?? "", out var value) ? Arr.Copy(value) : fallback();
 
+    public object? GetOrPut(string? key, object? value) => GetOrPutWith(key, () => value);
+
+    public object? GetOrPutWith(string? key, Func<object?> factory)
+    {
+        if (items.TryGetValue(key ?? "", out var existing)) return Arr.Copy(existing);
+        var value = factory();
+        Put(key, value);
+        return value;
+    }
+
     public object? Pull(string path, object? fallback = null)
     {
         if (!items.TryGetValue(path, out var value)) return Arr.Pull(items, path, fallback);
