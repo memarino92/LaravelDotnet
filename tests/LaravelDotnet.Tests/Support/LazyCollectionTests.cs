@@ -7,6 +7,29 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void ExtremaCompareFieldsAndCallbacksAcrossObjectsAndDictionaries()
+    {
+        var rows = LazyCollection.Make(new object?[] { new { foo = 10 },
+            new Dictionary<string, object?> { ["foo"] = 20 }, new { foo = (int?)null } });
+        Assert.Equal(10, rows.Min("foo"));
+        Assert.Equal(20, rows.Max("foo"));
+        Assert.Equal(10, rows.Min(row => new Fluent(row!).Get("foo")));
+        Assert.Equal(20, rows.Max(row => new Fluent(row!).Get("foo")));
+        Assert.Null(rows.Min("missing"));
+        Assert.Null(rows.Max("missing"));
+    }
+
+    [Fact]
+    public void ExtremaReadEveryEntryIncludingRepeatedKeysAndIgnoreNullValues()
+    {
+        var values = LazyCollection.Make(new object?[] { 1, null, 5, 0, 4 }).KeyBy(_ => "same");
+        Assert.Equal(0, values.Min());
+        Assert.Equal(5, values.Max());
+        Assert.Null(LazyCollection.Make().Min());
+        Assert.Null(LazyCollection.Make().Max());
+    }
+
+    [Fact]
     public void SumUsesValuesFieldsOrCallbacksAndCountsRepeatedSourceKeys()
     {
         var rows = LazyCollection.Make(new[] { new { foo = 50 }, new { foo = 50 } }).KeyBy(_ => "same");

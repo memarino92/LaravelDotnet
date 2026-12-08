@@ -80,9 +80,9 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public object Sum(string? path = null) => Sum(FieldSelector(path));
 
-    public object? Min(string? path = null) => Extremum(FieldSelector(path), maximum: false);
+    public object? Min(string? path = null) => Extremum(this, FieldSelector(path), maximum: false);
 
-    public object? Max(string? path = null) => Extremum(FieldSelector(path), maximum: true);
+    public object? Max(string? path = null) => Extremum(this, FieldSelector(path), maximum: true);
 
     public object? Median(string? path = null)
     {
@@ -120,14 +120,15 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
             .ToArray();
     }
 
-    public object? Min(Func<object?, object?> selector) => Extremum((value, _) => selector(value), maximum: false);
+    public object? Min(Func<object?, object?> selector) => Extremum(this, (value, _) => selector(value), maximum: false);
 
-    public object? Max(Func<object?, object?> selector) => Extremum((value, _) => selector(value), maximum: true);
+    public object? Max(Func<object?, object?> selector) => Extremum(this, (value, _) => selector(value), maximum: true);
 
-    private object? Extremum(Func<object?, string, object?> selector, bool maximum)
+    internal static object? Extremum(IEnumerable<KeyValuePair<string, object?>> entries,
+        Func<object?, string, object?> selector, bool maximum)
     {
         object? result = null;
-        foreach (var (key, item) in this)
+        foreach (var (key, item) in entries)
         {
             if (maximum && item is null) continue;
             var value = selector(item, key);

@@ -18,6 +18,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `Sum()` and `Average()` aggregate lazy entries in one pass, including repeated source keys. Both accept a field path or selector. Null values are skipped. An empty sum is zero and an empty average is null.
 
+`Min()` and `Max()` return the smallest and largest selected values in one pass. Supply a field path or callback to compare values from rows. Both return null when there are no non-null selected values.
+
 `GroupBy(path)` collects the source on enumeration and returns an eager `Collection` for each group within the lazy result. Use `GroupByValue` for callback keys or `GroupByMany` for nested groups. Pass `preserveKeys: true` to retain source keys inside groups. An array-valued grouping field places a row in each listed group.
 
 `MapToDictionary` and `MapToGroups` accept a callback returning a group key and a value for each row. Both collect the source on enumeration. `MapToDictionary` returns an array of values per group, while `MapToGroups` wraps each group in a lazy collection.
