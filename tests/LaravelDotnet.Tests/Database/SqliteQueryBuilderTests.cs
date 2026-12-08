@@ -103,6 +103,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ComparesTwoColumnsWithImplicitEqualityOrExplicitOperators()
+    {
+        var names = new SqliteQueryBuilder("users").WhereColumn("first_name", "last_name")
+            .OrWhereColumn("first_name", "middle_name");
+        Assert.Equal("select * from \"users\" where \"first_name\" = \"last_name\" or \"first_name\" = \"middle_name\"", names.ToSql());
+        var dates = new SqliteQueryBuilder("users").WhereColumn("updated_at", ">", "created_at");
+        Assert.Equal("select * from \"users\" where \"updated_at\" > \"created_at\"", dates.ToSql());
+    }
+
+    [Fact]
+    public void CombinesQualifiedColumnComparisonsBeforeOrdering()
+    {
+        var query = new SqliteQueryBuilder("users").OrderBy("id").OrWhereColumn("users.a", "<", "users.b")
+            .WhereColumn("users.c", "!=", "users.d");
+        Assert.Equal("select * from \"users\" where \"users\".\"a\" < \"users\".\"b\" and \"users\".\"c\" != \"users\".\"d\" order by \"id\" asc", query.ToSql());
+        Assert.Throws<ArgumentException>(() => query.WhereColumn("a", "unknown", "b"));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
