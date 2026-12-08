@@ -205,6 +205,41 @@ public class JsonValidatorTests
         Assert.Equal("The foo field must only contain letters.", Validate("""{"foo":123}""", rule).First("foo"));
     }
 
+    [Theory]
+    [InlineData("asls13dlks", true, true, true, true)]
+    [InlineData("http://g232oogle.com", false, false, false, false)]
+    [InlineData("http://-g232oogle.com", false, false, false, false)]
+    [InlineData("asls1-_3dlks", false, false, true, true)]
+    [InlineData("१२३", true, false, true, false)]
+    [InlineData("٧٨٩", true, false, true, false)]
+    [InlineData("नमस्कार", true, false, true, false)]
+    [InlineData("नमस्कार-_", false, false, true, false)]
+    [InlineData("ユニコードを基盤技術と123", true, false, true, false)]
+    [InlineData("ユニコードを基盤技術と-_123", false, false, true, false)]
+    [InlineData("abc\n", false, false, false, false)]
+    public void ValidatesAlphanumericFields(string text, bool num, bool asciiNum, bool dash, bool asciiDash)
+    {
+        var json = JsonSerializer.Serialize(new { foo = text });
+        Assert.Equal(num, Validate(json, "alpha_num").Count == 0);
+        Assert.Equal(asciiNum, Validate(json, "AlphaNum:ascii").Count == 0);
+        Assert.Equal(dash, Validate(json, "alpha_dash").Count == 0);
+        Assert.Equal(asciiDash, Validate(json, "AlphaDash:ascii").Count == 0);
+    }
+
+    [Theory]
+    [InlineData("123", true, true)]
+    [InlineData("-123", false, true)]
+    [InlineData("123.0", true, true)]
+    [InlineData("1e-7", false, false)]
+    [InlineData("1.5", false, false)]
+    [InlineData("true", false, false)]
+    public void ChecksNumericInputsAfterStringConversion(string raw, bool num, bool dash)
+    {
+        var json = "{\"foo\":" + raw + "}";
+        Assert.Equal(num, Validate(json, "alpha_num").Count == 0);
+        Assert.Equal(dash, Validate(json, "alpha_dash").Count == 0);
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
