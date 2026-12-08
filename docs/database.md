@@ -48,6 +48,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `query.Count(connection)` counts rows matching the query. Pass a column to count its non-null values, or use `query.Distinct().Count(connection, "name")` to count unique non-null names. Counting preserves the builder’s selected columns and ordering for subsequent queries.
 
+`Sum`, `Average`, `Min`, and `Max` take a connection, column name, and optional transaction. They respect filters and `Distinct()`. When there are no non-null values, `Sum` returns zero and the others return null. `Average` returns a nullable double. The other three preserve SQLite’s scalar result type.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

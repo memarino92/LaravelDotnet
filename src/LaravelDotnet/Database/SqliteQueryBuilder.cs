@@ -442,13 +442,29 @@ public sealed class SqliteQueryBuilder(string table)
         return (column, $"{Wrap(column)} {normalized}");
     }
 
-    public long Count(DbConnection connection, string column = "*", DbTransaction? transaction = null)
+    public long Count(DbConnection connection, string column = "*", DbTransaction? transaction = null) =>
+        Convert.ToInt64(Aggregate(connection, "count", column, transaction));
+
+    public object Sum(DbConnection connection, string column, DbTransaction? transaction = null) =>
+        Aggregate(connection, "sum", column, transaction) ?? 0L;
+
+    public double? Average(DbConnection connection, string column, DbTransaction? transaction = null) =>
+        Aggregate(connection, "avg", column, transaction) is { } value ? Convert.ToDouble(value) : null;
+
+    public object? Min(DbConnection connection, string column, DbTransaction? transaction = null) =>
+        Aggregate(connection, "min", column, transaction);
+
+    public object? Max(DbConnection connection, string column, DbTransaction? transaction = null) =>
+        Aggregate(connection, "max", column, transaction);
+
+    private object? Aggregate(DbConnection connection, string function, string column, DbTransaction? transaction)
     {
         var argument = Wrap(column);
         if (distinct && column != "*") argument = "distinct " + argument;
-        var sql = CompileSelect($"count({argument}) as \"aggregate\"", includeOrdering: groups.Count > 0);
+        var sql = CompileSelect($"{function}({argument}) as \"aggregate\"", includeOrdering: groups.Count > 0);
         using var command = CreateCommand(connection, transaction, sql);
-        return Convert.ToInt64(command.ExecuteScalar());
+        var result = command.ExecuteScalar();
+        return result is DBNull ? null : result;
     }
 
     public bool Exists(DbConnection connection, DbTransaction? transaction = null)
