@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Percentage(predicate, precision: 2)` returns the percentage of entries matching a value or value-and-key predicate, rounded to the requested precision. An empty collection returns null.
+
 `Before(value)` and `After(value)` return the neighbor of the first match in iteration order, or null when the match or neighbor is missing. Pass `strict: true` for strict value comparisons. `BeforeBy` and `AfterBy` accept predicates over a value or a value and its key.
 
 `Value("user.name", fallback)` returns a field from the first row containing that path. If every row lacks the field, it returns the supplied fallback, which defaults to null.

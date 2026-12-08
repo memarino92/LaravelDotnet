@@ -78,6 +78,21 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Filter() => Filter(Arr.Truthy);
 
+    public double? Percentage(Func<object?, bool> predicate, int precision = 2) =>
+        Percentage((value, _) => predicate(value), precision);
+
+    public double? Percentage(Func<object?, string, bool> predicate, int precision = 2)
+    {
+        if (IsEmpty) return null;
+        var matches = this.Count(pair => predicate(pair.Value, pair.Key));
+        var percentage = 100m * matches / Count;
+        if (precision >= 0)
+            return (double)Math.Round(percentage, Math.Min(precision, 28), MidpointRounding.AwayFromZero);
+        if (precision < -2) return 0;
+        var scale = precision == -1 ? 10m : 100m;
+        return (double)(Math.Round(percentage / scale, MidpointRounding.AwayFromZero) * scale);
+    }
+
     public Collection WhereIn(string? path, object? values, bool strict = false) =>
         FilterByMembership(path, values, strict, include: true);
 
