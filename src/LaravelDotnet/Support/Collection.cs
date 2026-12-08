@@ -49,6 +49,16 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection MapToDictionary(Func<object?, string, (string Key, object? Value)> selector)
+    {
+        var groups = this.Select(pair => selector(pair.Value, pair.Key))
+            .GroupBy(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+        return new(groups.Select(group => KeyValuePair.Create(group.Key, (object?)group.ToArray())));
+    }
+
+    public Collection MapToGroups(Func<object?, string, (string Key, object? Value)> selector) =>
+        MapToDictionary(selector).Map(values => new Collection(values));
+
     public Collection MapWithKeys<T>(Func<object?, IEnumerable<KeyValuePair<string, T>>> selector) =>
         new(Arr.MapWithKeys(items, selector));
 

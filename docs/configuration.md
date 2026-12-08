@@ -2,6 +2,8 @@
 
 ## Collections
 
+`MapToDictionary((value, key) => (groupKey, groupValue))` gathers each group's values into an array in input order. `MapToGroups` takes the same callback and returns a collection for each group, so you can chain collection methods on the result.
+
 `MapWithKeys` builds a collection from the key/value pairs your callback returns for each row. The callback can also receive the original key and can return zero, one, or several pairs. Later values replace earlier values for the same key.
 
 `rows.KeyBy("user.id")` indexes entire rows by a nested field. A selector can compute the new key from the row and its original key. Repeated keys retain the last row, and a missing key field maps to the empty string.
