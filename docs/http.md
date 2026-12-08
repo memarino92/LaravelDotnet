@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input.String("name")` and its alias `input.Str("name")` return a .NET string. Text retains its original formatting. Numbers use PHP's string representation. Supply `strict: true` with a fallback to use that fallback for booleans, nulls, and arrays.
+
 `input.WhenHas("name", value => $"Hello {value}")` runs the callback when the key exists. `WhenFilled` tests for a filled value and `WhenMissing` tests for an absent key. An optional fallback runs when the condition fails. A falsy callback result returns the input object, while a fallback result is returned directly.
 
 After `var input = await request.ReadLaravelInputAsync()`, use `input.Uuid("id")` to read a `Guid?`. Missing and blank fields return null. A nonempty invalid value throws `FormatException`.
