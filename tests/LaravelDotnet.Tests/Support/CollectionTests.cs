@@ -6,6 +6,37 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void MembershipChecksValuesUsingLooseOrStrictComparison()
+    {
+        var numbers = new Collection(new[] { 1, 3, 5 });
+        Assert.True(numbers.Contains(1));
+        Assert.True(numbers.Contains("1"));
+        Assert.False(numbers.Contains("1", strict: true));
+        Assert.True(numbers.DoesntContain(2));
+        Assert.True(numbers.DoesntContain("2"));
+        Assert.False(new Collection(new[] { "1" }).DoesntContain(1));
+        var emptyValue = new Collection(new object?[] { null });
+        foreach (var value in new object?[] { false, null, Array.Empty<object>(), 0, "" })
+            Assert.True(emptyValue.Contains(value));
+        var zero = new Collection(new[] { 0 });
+        foreach (var value in new object?[] { 0, "0", false, null })
+            Assert.False(zero.DoesntContain(value));
+    }
+
+    [Fact]
+    public void MembershipCanMatchNestedFieldsAndKeyedPredicatesIncludingNull()
+    {
+        var rows = new Collection(new[] { new { meta = new { v = 1 } }, new { meta = new { v = 3 } } });
+        Assert.True(rows.ContainsField("meta.v", "1"));
+        Assert.False(rows.ContainsField("meta.v", "1", strict: true));
+        Assert.False(rows.ContainsField("meta.v", 2));
+        var nullable = new Collection(new Dictionary<string, object?> { [""] = null, ["next"] = 1 });
+        Assert.True(nullable.Contains(null, strict: true));
+        Assert.True(nullable.ContainsBy((value, key) => value is null && key == ""));
+        Assert.False(nullable.ContainsBy((value, _) => value is string));
+    }
+
+    [Fact]
     public void SearchReturnsTheOriginalKeyOfTheFirstMatchingValue()
     {
         var rows = new Collection(new Dictionary<string, object?> { ["0"] = 1, ["1"] = 2, ["2"] = 3, ["3"] = 4,

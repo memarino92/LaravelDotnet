@@ -108,6 +108,18 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public bool Contains(object? value, bool strict = false) => Search(value, strict) is not null;
+
+    public bool DoesntContain(object? value, bool strict = false) => !Contains(value, strict);
+
+    public bool ContainsField(string path, object? expected, bool strict = false)
+    {
+        var select = FieldSelector(path);
+        return SearchBy((row, key) => Arr.ValuesEqual(select(row, key), expected, strict)) is not null;
+    }
+
+    public bool ContainsBy(Func<object?, string, bool> predicate) => SearchBy(predicate) is not null;
+
     public string? Search(object? expected, bool strict = false) =>
         SearchBy((value, _) => Arr.ValuesEqual(value, expected, strict));
 
