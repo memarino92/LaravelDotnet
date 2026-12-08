@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.Substr("A🚀BC", 1, -1)` returns `🚀B`. Start and length count Unicode code points. A negative start counts back from the end, and a negative length omits that many trailing code points.
+
 `Str.Length("A🚀")` returns 2. `Str.CharAt(value, index)` uses zero-based Unicode code-point indexes, accepts negative indexes from the end, and returns null outside the string.
 
 `Str.Repeat("ab", 3)` returns `ababab`. The count must be nonnegative. `Str.Reverse("A🚀B")` returns `B🚀A` by reversing Unicode code points.
