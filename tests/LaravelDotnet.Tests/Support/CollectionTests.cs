@@ -6,6 +6,37 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void FirstAndLastReadValuesAndSupportPredicatesAndFallbacks()
+    {
+        var data = new Collection(new[] { "foo", "bar", "baz" });
+        Assert.Equal("foo", data.First());
+        Assert.Equal("baz", data.Last());
+        Assert.Equal("bar", data.First(value => Equals(value, "bar")));
+        var numbers = new Collection(new[] { 100, 200, 300 });
+        Assert.Equal(200, numbers.Last(value => (int)value! < 250));
+        Assert.Equal(200, numbers.Last((_, key) => key != "2"));
+        Assert.Null(numbers.Last(value => (int)value! > 300));
+        Assert.Equal("default", numbers.First((_, _) => false, "default"));
+        Assert.Equal("default", numbers.Last((_, _) => false, "default"));
+        Assert.Equal("default", new Collection().First(fallback: "default"));
+        Assert.Equal("default", new Collection().LastOrElse(() => "default"));
+    }
+
+    [Fact]
+    public void FirstOrFailStopsOnAMatchIncludingNullAndThrowsForNoMatch()
+    {
+        var data = new Collection(new object?[] { null, "second", "third" });
+        Assert.Null(data.FirstOrFail());
+        Assert.Null(data.FirstOrElse(() => throw new InvalidOperationException()));
+        Assert.Equal("second", data.FirstOrFail((_, key) => key switch
+        {
+            "0" => false, "1" => true, _ => throw new InvalidOperationException()
+        }));
+        Assert.Throws<KeyNotFoundException>(() => new Collection().FirstOrFail());
+        Assert.Throws<KeyNotFoundException>(() => data.FirstOrFail((_, _) => false));
+    }
+
+    [Fact]
     public void MapPreservesKeysAndLeavesTheOriginalValuesIntact()
     {
         var data = new Collection(new[] { 1, 2, 3 });

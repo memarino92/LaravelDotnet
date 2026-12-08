@@ -39,6 +39,27 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public object? First(Func<object?, string, bool>? predicate = null, object? fallback = null) =>
+        Arr.First(this, predicate, fallback);
+
+    public object? First(Func<object?, bool> predicate, object? fallback = null) =>
+        First((value, _) => predicate(value), fallback);
+
+    public object? Last(Func<object?, string, bool>? predicate = null, object? fallback = null) =>
+        Arr.Last(this, predicate, fallback);
+
+    public object? Last(Func<object?, bool> predicate, object? fallback = null) =>
+        Last((value, _) => predicate(value), fallback);
+
+    public object? FirstOrElse(Func<object?> fallback, Func<object?, string, bool>? predicate = null) =>
+        Arr.FirstOrElse(this, fallback, predicate);
+
+    public object? LastOrElse(Func<object?> fallback, Func<object?, string, bool>? predicate = null) =>
+        Arr.LastOrElse(this, fallback, predicate);
+
+    public object? FirstOrFail(Func<object?, string, bool>? predicate = null) =>
+        FirstOrElse(() => throw new KeyNotFoundException("No matching item was found."), predicate);
+
     public IEnumerator<KeyValuePair<string, object?>> GetEnumerator() =>
         items.Select(pair => KeyValuePair.Create(pair.Key, Arr.Copy(pair.Value))).GetEnumerator();
 

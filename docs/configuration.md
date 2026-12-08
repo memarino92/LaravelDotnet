@@ -2,6 +2,8 @@
 
 ## Collections
 
+`First()` and `Last()` return values in insertion order and accept an optional predicate and fallback. Use `FirstOrElse` or `LastOrElse` for a fallback factory. `FirstOrFail` throws `KeyNotFoundException` when no entry matches, and treats a matching null as a value.
+
 `Map` transforms values and `Filter` keeps matching entries. Both preserve keys and return a new collection. Callbacks can receive the value alone or the value and its key. Calling `Filter()` drops values Laravel treats as false, including the string `"0"`. Use `Values()` to reindex the result or `Keys()` to collect the original string keys.
 
 Use `Collection.Make(source)` or `new Collection(source)` to collect a scalar, sequence, or map. Numeric keys use invariant strings. `All()` returns a copy of the keyed items. `Count`, `IsEmpty`, and `IsNotEmpty` describe the collection.
