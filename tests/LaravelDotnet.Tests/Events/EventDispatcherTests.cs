@@ -7,6 +7,32 @@ namespace LaravelDotnet.Tests.Events;
 public class EventDispatcherTests
 {
     [Fact]
+    public void ListenerLookupReturnsIndependentSnapshotsWithoutInvokingListeners()
+    {
+        var events = new EventDispatcher();
+        events.Listen<object>(_ => "one");
+        events.Listen<object>(_ => "two");
+        var snapshot = events.GetListeners<object>();
+        Assert.Equal(2, snapshot.Count);
+        events.Listen<object>(_ => "three");
+        Assert.Equal(3, events.GetListeners<object>().Count);
+        Assert.Equal(2, snapshot.Count);
+    }
+
+    [Fact]
+    public void WildcardLookupIgnoresExactRegistrations()
+    {
+        var events = new EventDispatcher();
+        events.Listen("foo", _ => "exact");
+        Assert.False(events.HasWildcardListeners("foo"));
+        events.Listen("foo*", _ => "wildcard");
+        Assert.True(events.HasWildcardListeners("foo"));
+        Assert.False(events.HasWildcardListeners("bar"));
+        var context = new EventContext("foo", []);
+        Assert.Equal(new[] { "exact", "wildcard" }, events.GetListeners("foo").Select(listener => listener(context)));
+    }
+
+    [Fact]
     public void DispatchesExactThenWildcardListenersAndPreservesDuplicateRegistrations()
     {
         var events = new EventDispatcher();

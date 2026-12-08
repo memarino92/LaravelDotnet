@@ -55,8 +55,20 @@ public sealed partial class EventDispatcher(IServiceProvider? services = null)
     public bool HasListeners(string name)
     {
         lock (gate)
-            return exact.ContainsKey(name) || wildcards.Keys.Any(pattern => Str.Is(pattern, name));
+            return exact.ContainsKey(name) || MatchesWildcard(name);
     }
+
+    public bool HasWildcardListeners(string name)
+    {
+        lock (gate) return MatchesWildcard(name);
+    }
+
+    private bool MatchesWildcard(string name) => wildcards.Keys.Any(pattern => Str.Is(pattern, name));
+
+    public IReadOnlyList<Func<EventContext, object?>> GetListeners(string name) => ListenerSnapshot(name, null);
+
+    public IReadOnlyList<Func<EventContext, object?>> GetListeners<TEvent>() where TEvent : class =>
+        ListenerSnapshot(typeof(TEvent).FullName ?? typeof(TEvent).Name, typeof(TEvent));
 
     public void Forget(string name)
     {
@@ -114,10 +126,8 @@ public sealed partial class EventDispatcher(IServiceProvider? services = null)
     private IDictionary<string, List<Func<EventContext, object?>>> Table(string name) =>
         name.Contains('*') ? wildcards : exact;
 
-    private object? Invoke(string name, IReadOnlyList<object?> payload, List<object?>? responses, Type? eventType = null)
+    private List<Func<EventContext, object?>> ListenerSnapshot(string name, Type? eventType)
     {
-        if (activeScope.Value?.TryEnqueue(name, payload, eventType, halt: responses is null) == true)
-            return null;
         List<Func<EventContext, object?>> listeners;
         lock (gate)
         {
@@ -130,8 +140,15 @@ public sealed partial class EventDispatcher(IServiceProvider? services = null)
                 foreach (var contract in eventType.GetInterfaces())
                     if (typed.TryGetValue(contract, out var implementations)) listeners.AddRange(implementations);
         }
+        return listeners;
+    }
+
+    private object? Invoke(string name, IReadOnlyList<object?> payload, List<object?>? responses, Type? eventType = null)
+    {
+        if (activeScope.Value?.TryEnqueue(name, payload, eventType, halt: responses is null) == true)
+            return null;
         var message = new EventContext(name, payload);
-        foreach (var listener in listeners)
+        foreach (var listener in ListenerSnapshot(name, eventType))
         {
             var result = listener(message);
             if (responses is null && result is not null) return result;
