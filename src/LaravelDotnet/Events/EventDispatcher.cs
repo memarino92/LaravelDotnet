@@ -5,7 +5,7 @@ namespace LaravelDotnet.Events;
 public sealed record EventContext(string Name, IReadOnlyList<object?> Payload);
 
 /// <summary>Synchronous, in-process event listeners with Laravel propagation semantics.</summary>
-public sealed partial class EventDispatcher
+public sealed partial class EventDispatcher(IServiceProvider? services = null)
 {
     private readonly Lock gate = new();
     private readonly Dictionary<string, List<Func<EventContext, object?>>> exact = new(StringComparer.Ordinal);
