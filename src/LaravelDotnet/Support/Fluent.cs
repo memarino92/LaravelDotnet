@@ -60,6 +60,22 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     private bool EmptyField(string key) => Arr.IsEmptyField(Arr.ReadRowPath(attributes, key.Split('.'), 0));
 
+    public object? WhenHas(string key, Func<object?, object?> callback, Func<object?>? fallback = null) =>
+        When(Has(key), key, callback, fallback);
+
+    public object? WhenFilled(string key, Func<object?, object?> callback, Func<object?>? fallback = null) =>
+        When(Filled(key), key, callback, fallback);
+
+    public object? WhenMissing(string key, Func<object?, object?> callback, Func<object?>? fallback = null) =>
+        When(Missing(key), key, callback, fallback);
+
+    private object? When(bool matches, string key, Func<object?, object?> callback, Func<object?>? fallback)
+    {
+        if (!matches) return fallback is null ? this : fallback();
+        var result = callback(Get(key));
+        return Arr.Truthy(result) ? result : this;
+    }
+
     public Fluent Fill(IEnumerable<KeyValuePair<string, object?>> values)
     {
         var updates = new Dictionary<string, object?>(StringComparer.Ordinal);

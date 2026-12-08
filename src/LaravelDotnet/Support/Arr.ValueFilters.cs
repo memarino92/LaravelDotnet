@@ -19,7 +19,7 @@ public static partial class Arr
     private static bool Integral(object? value) => value is sbyte or byte or short or ushort or int or uint or long or ulong;
     private static bool Floating(object? value) => value is float or double or decimal;
 
-    private static bool Truthy(object? value) => value switch
+    internal static bool Truthy(object? value) => value switch
     {
         null or false or "" or "0" => false,
         _ when Integral(value) || Floating(value) => Convert.ToDouble(value, CultureInfo.InvariantCulture) != 0,
