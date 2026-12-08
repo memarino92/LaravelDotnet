@@ -10,10 +10,10 @@
     }
   },
   "fixtures": {
-    "english-singular-rules": {
+    "english-inflection-rules": {
       "dependency": "inflector",
-      "exporter": "export-singular-rules.php",
-      "destination": "../src/LaravelDotnet/Support/english-singular-rules.json",
+      "exporter": "export-inflection-rules.php",
+      "destination": "../src/LaravelDotnet/Support/english-inflection-rules.json",
       "files": {
         "src/Rules/English/Inflectible.php": "f873d343a2d3a1d8ff11daa53680d9abf63cee43058b1e63dbdb38da37be604b",
         "src/Rules/English/Uninflected.php": "20f9dc511c2e1ce40579a42852abe2941e70351310d00542a2c36f28005ed382",

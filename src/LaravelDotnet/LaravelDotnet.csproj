@@ -6,7 +6,7 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <EmbeddedResource Include="Cache/rate-limiter-keys.json" LogicalName="LaravelDotnet.Cache.RateLimiterKeys" />
-    <EmbeddedResource Include="Support/english-singular-rules.json" LogicalName="LaravelDotnet.Support.EnglishSingularRules" />
+    <EmbeddedResource Include="Support/english-inflection-rules.json" LogicalName="LaravelDotnet.Support.EnglishInflectionRules" />
     <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 </Project>

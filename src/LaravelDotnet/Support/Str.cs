@@ -4,7 +4,38 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
-    public static string Singular(string word) => EnglishInflector.Singular(word);
+    public static string Singular(string word) => EnglishInflector.Singular.Inflect(word);
+
+    public static string Plural(string word, long count = 2, bool prependCount = false)
+    {
+        var value = count is 1 or -1 || !Pluralizable(word) ? word : EnglishInflector.Plural.Inflect(word);
+        return prependCount ? count.ToString("N0", CultureInfo.InvariantCulture) + " " + value : value;
+    }
+
+    public static string Plural<T>(string word, IReadOnlyCollection<T> items, bool prependCount = false) =>
+        Plural(word, items.Count, prependCount);
+
+    public static string PluralPascal(string word, long count = 2)
+    {
+        var last = word.AsSpan().LastIndexOfAnyInRange('A', 'Z');
+        return last <= 0 ? Plural(word, count) : word[..last] + Plural(word[last..], count);
+    }
+
+    public static string PluralPascal<T>(string word, IReadOnlyCollection<T> items) => PluralPascal(word, items.Count);
+
+    public static string PluralStudly(string word, long count = 2) => PluralPascal(word, count);
+    public static string PluralStudly<T>(string word, IReadOnlyCollection<T> items) => PluralPascal(word, items.Count);
+
+    private static bool Pluralizable(string word)
+    {
+        if (word.Equals("recommended", StringComparison.OrdinalIgnoreCase) ||
+            word.Equals("related", StringComparison.OrdinalIgnoreCase)) return false;
+        // Laravel accepts a trailing ASCII letter/digit or a non-ASCII BMP code point.
+        var text = word.AsSpan();
+        if (text.EndsWith("\n")) text = text[..^1];
+        return !text.IsEmpty && !text.Contains('\n') && (char.IsAsciiLetterOrDigit(text[^1]) ||
+            (text[^1] >= 0x80 && !char.IsSurrogate(text[^1])));
+    }
 
     /// <summary>Matches the entire value. Each asterisk matches zero or more characters, including newlines.</summary>
     public static bool Is(string? pattern, object? value, bool ignoreCase = false) =>

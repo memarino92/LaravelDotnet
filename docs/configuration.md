@@ -15,3 +15,7 @@ bool debug = config.GetValue<bool>("app.debug");
 Write a dotted path with `config["app.debug"] = true` or update several paths together with `SetMany`. `Push` and `Prepend` create a list when its key is missing. `Unset` assigns null and preserves the key, matching Laravel's configuration repository.
 
 [Laravel configuration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Config/RepositoryTest.php)
+
+## English word forms
+
+Use `Str.Singular("children")` and `Str.Plural("child")` for English word forms. `Str.Plural("post", 1000, prependCount: true)` returns `1,000 posts`. A collection supplies its count directly. `Str.PluralPascal("ProductCategory")` returns `ProductCategories` by inflecting the final word. CI regenerates the English rule tables and all word pairs from the pinned Doctrine Inflector release.
