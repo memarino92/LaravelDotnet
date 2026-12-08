@@ -7,6 +7,21 @@ namespace LaravelDotnet.Tests.Http;
 public class RequestHeaderTests
 {
     [Fact]
+    public void ReadsHeadersAndUserAgent()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.Headers["Do-This"] = new[] { "foo", "bar" };
+        request.Headers.UserAgent = "Laravel";
+        Assert.Equal("foo", request.Header("do-this"));
+        Assert.Equal("foo", request.Header("DO_THIS"));
+        Assert.Equal("default", request.Header("do-that", "default"));
+        Assert.True(request.HasHeader("Do-This"));
+        Assert.False(request.HasHeader("do-that"));
+        Assert.Equal(new[] { "foo", "bar" }, request.Header()["do-this"]);
+        Assert.Equal("Laravel", request.UserAgent());
+    }
+
+    [Fact]
     public void ReadsCookieValuesAndDefaults()
     {
         var request = new DefaultHttpContext().Request;
