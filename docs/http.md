@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input["id"]` reads an input field, then falls back to a route parameter captured with the snapshot. An explicitly null input value takes precedence. `ContainsKey` checks existence, including null values. Indexer assignment and `Remove(key)` update a literal top-level key on the active input source.
+
 `input.Merge(values)` updates the input snapshot using dotted field names. An asterisk in a merge key is literal. `MergeIfMissing` adds keys absent from the original combined input, and `Replace` replaces the active source using the supplied top-level keys. These methods return the same `RequestInput`. GET and HEAD use the query source, while JSON and other request bodies use the body source.
 
 `input.Keys()` lists top-level body and query keys followed by uploaded file field names. A group such as `photos[0]` and `photos[1]` contributes one file key, `photos`. An input field and a file with the same name each contribute an entry.

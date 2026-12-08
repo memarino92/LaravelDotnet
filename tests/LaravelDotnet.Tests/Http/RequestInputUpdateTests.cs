@@ -7,6 +7,44 @@ namespace LaravelDotnet.Tests.Http;
 
 public class RequestInputUpdateTests
 {
+    [Fact]
+    public async Task ReadsInputBeforeRouteParametersIncludingExplicitNull()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.ContentType = "application/json";
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""{"name":null,"foo":{"bar":null,"baz":""}}"""));
+        request.RouteValues["name"] = "Taylor";
+        request.RouteValues["id"] = "foo";
+        var input = await request.ReadLaravelInputAsync();
+        Assert.True(input.ContainsKey("name"));
+        Assert.Null(input["name"]);
+        Assert.True(input.ContainsKey("foo.bar"));
+        Assert.Null(input["foo.bar"]);
+        Assert.True(input.ContainsKey("foo.baz"));
+        Assert.Equal("", input["foo.baz"]);
+        Assert.True(input.ContainsKey("id"));
+        Assert.Equal("foo", input["id"]);
+        Assert.False(input.ContainsKey("absent"));
+        Assert.Null(input["absent"]);
+    }
+
+    [Fact]
+    public async Task SetsAndRemovesLiteralKeysOnTheActiveSource()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.Method = "HEAD";
+        request.QueryString = new("?name=Taylor");
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Equal("Taylor", input["name"]);
+        input["name.first"] = "literal";
+        Assert.Equal("literal", input.Query("name.first"));
+        input.Remove("name");
+        Assert.Null(input.Input("name"));
+        Assert.Equal("literal", input["name.first"]);
+        input.Remove("name.first");
+        Assert.False(input.ContainsKey("name.first"));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

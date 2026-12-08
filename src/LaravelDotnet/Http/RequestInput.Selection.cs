@@ -8,6 +8,33 @@ public sealed partial class RequestInput
 {
     private static readonly object Absent = new();
 
+    public object? this[string key]
+    {
+        get => Arr.TryGet(combined, key, out var value) ? Arr.Copy(value) : Arr.Copy(routeParameters.GetValueOrDefault(key));
+        set => UpdateKey(key, value, remove: false);
+    }
+
+    public bool ContainsKey(string key)
+    {
+        var fields = new Dictionary<string, object?>(combined, StringComparer.Ordinal);
+        foreach (var pair in routeParameters) fields.TryAdd(pair.Key, pair.Value);
+        return Arr.Has(fields, key);
+    }
+
+    public void Remove(string key) => UpdateKey(key, null, remove: true);
+
+    private void UpdateKey(string key, object? value, bool remove)
+    {
+        lock (updateLock)
+        {
+            var current = state;
+            var updated = new Dictionary<string, object?>(useQuery ? current.Query : current.Body, StringComparer.Ordinal);
+            if (remove) updated.Remove(key);
+            else updated[key] = Arr.Copy(value);
+            state = useQuery ? CreateState(updated, current.Body) : CreateState(current.Query, updated);
+        }
+    }
+
     public RequestInput Merge(IReadOnlyDictionary<string, object?> values) => Update(values, replace: false, onlyMissing: false);
     public RequestInput MergeIfMissing(IReadOnlyDictionary<string, object?> values) => Update(values, replace: false, onlyMissing: true);
     public RequestInput Replace(IReadOnlyDictionary<string, object?> values) => Update(values, replace: true, onlyMissing: false);
