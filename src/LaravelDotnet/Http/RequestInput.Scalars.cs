@@ -7,6 +7,13 @@ namespace LaravelDotnet.Http;
 
 public sealed partial class RequestInput
 {
+    public Guid? Uuid(string key)
+    {
+        if (EmptyInput(key)) return null;
+        var digits = Str.UuidDigits(Input(key)) ?? throw new FormatException($"The input field '{key}' is not a UUID.");
+        return Guid.ParseExact(digits, "N");
+    }
+
     public bool? Boolean(string key, bool? fallback = false, bool strict = false)
     {
         if (strict && EmptyInput(key)) return fallback;
