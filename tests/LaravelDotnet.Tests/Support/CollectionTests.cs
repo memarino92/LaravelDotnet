@@ -5,6 +5,30 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void OnlyAndExceptSelectKeysInSourceOrder()
+    {
+        var rows = new Collection(new { first = "Taylor", last = "Otwell", email = "taylorotwell@gmail.com" });
+        Assert.Equal(rows.All(), rows.Only(null).All());
+        Assert.Equal(rows.All(), rows.Except(null).All());
+        Assert.Empty(rows.Only());
+        Assert.Equal(new[] { "first", "email" }, rows.Only("email", "missing", "first").All().Keys);
+        Assert.Equal(new[] { "first", "email" }, rows.Except("last").All().Keys);
+        Assert.Equal("first", Assert.Single(rows.Except("last", "email", "missing")).Key);
+        Assert.Equal("first", Assert.Single(rows.OnlyFrom(new Collection(new[] { "first", "missing" }))).Key);
+        Assert.Equal("first", Assert.Single(rows.ExceptFrom(new Collection(new[] { "last", "email" }))).Key);
+        Assert.Equal(rows.All(), rows.ExceptFrom(rows).All());
+    }
+
+    [Fact]
+    public void ExceptRemovesNestedKeysFromACopyAndOnlyUsesLiteralKeys()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["user"] = new Dictionary<string, object?> { ["name"] = "Taylor" } });
+        Assert.Empty(rows.Only("user.name"));
+        Assert.Empty(Assert.IsType<Dictionary<string, object?>>(rows.Except("user.name").Get("user")));
+        Assert.Equal("Taylor", Assert.IsType<Dictionary<string, object?>>(rows.Get("user"))["name"]);
+    }
+
     [Theory]
     [InlineData(4, 0, "ae")]
     [InlineData(4, 1, "bf")]

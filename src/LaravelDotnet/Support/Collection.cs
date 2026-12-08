@@ -78,6 +78,14 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Only(params string[]? keys) => keys is null ? new(items) : new(Arr.Only(items, keys));
+
+    public Collection Except(params string[]? keys) => keys is null ? new(items) : new(Arr.Except(items, keys));
+
+    public Collection OnlyFrom(Collection keys) => Only(keys.items.Values.Select(Arr.RowKey).ToArray());
+
+    public Collection ExceptFrom(Collection keys) => Except(keys.items.Values.Select(Arr.RowKey).ToArray());
+
     public Collection Reverse() => new(items.Reverse());
 
     public Collection Nth(int step, int offset = 0)
