@@ -747,6 +747,24 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void InsertsSelectedRowsWithSourceBindingsAndOptionalTargetColumns()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table table1(foo unique); create table table2(bar, foreign_id); insert into table2 values ('a', 5), ('b', 6), ('c', 7)";
+        setup.ExecuteNonQuery();
+        var target = new SqliteQueryBuilder("table1").Where("foo", "unused");
+        var source = new SqliteQueryBuilder("table2").Select("bar").Where("foreign_id", 5);
+        Assert.Equal(1, target.InsertUsing(db, ["foo"], source));
+        Assert.Equal(0, target.InsertOrIgnoreUsing(db, ["foo"], source));
+        var others = new SqliteQueryBuilder("table2").Select("bar").Where("foreign_id", ">", 5);
+        Assert.Equal(2, target.InsertUsing(db, [], others));
+        Assert.Equal(0, target.InsertOrIgnoreUsing(db, ["*"], others));
+        Assert.Equal(new object?[] { "a", "b", "c" }, new SqliteQueryBuilder("table1").OrderBy("foo").Get(db).Select(row => row["foo"]));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

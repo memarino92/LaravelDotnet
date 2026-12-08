@@ -563,6 +563,23 @@ public sealed class SqliteQueryBuilder(string table)
     public int InsertOrIgnore(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction = null) =>
         ExecuteInsert(connection, rows, transaction, ignore: true);
 
+    public int InsertUsing(DbConnection connection, IEnumerable<string> columns, SqliteQueryBuilder source, DbTransaction? transaction = null) =>
+        ExecuteInsertUsing(connection, columns, source, transaction, ignore: false);
+
+    public int InsertOrIgnoreUsing(DbConnection connection, IEnumerable<string> columns, SqliteQueryBuilder source, DbTransaction? transaction = null) =>
+        ExecuteInsertUsing(connection, columns, source, transaction, ignore: true);
+
+    private int ExecuteInsertUsing(DbConnection connection, IEnumerable<string> columns, SqliteQueryBuilder source, DbTransaction? transaction, bool ignore)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        var fields = columns.ToArray();
+        var targetColumns = fields is [] or ["*"] ? "" : $" ({string.Join(", ", fields.Select(Wrap))})";
+        var verb = ignore ? "insert or ignore" : "insert";
+        var sql = $"{verb} into {from}{targetColumns} {source.ToSql()}";
+        using var command = source.CreateCommand(connection, transaction, sql);
+        return command.ExecuteNonQuery();
+    }
+
     private int ExecuteInsert(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction, bool ignore)
     {
         using var iterator = rows.GetEnumerator();
