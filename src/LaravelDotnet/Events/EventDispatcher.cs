@@ -9,6 +9,7 @@ public sealed class EventDispatcher
 {
     private readonly Lock gate = new();
     private readonly Dictionary<string, List<Func<EventContext, object?>>> exact = new(StringComparer.Ordinal);
+    private readonly Dictionary<Type, List<Func<EventContext, object?>>> typed = [];
     private readonly OrderedDictionary<string, List<Func<EventContext, object?>>> wildcards = new(StringComparer.Ordinal);
 
     public void Listen(string name, Func<EventContext, object?> listener)
@@ -27,6 +28,28 @@ public sealed class EventDispatcher
     {
         ArgumentNullException.ThrowIfNull(listener);
         Listen(name, message => { listener(message); return null; });
+    }
+
+    public void Listen<TEvent>(Func<TEvent, object?> listener) where TEvent : class
+    {
+        ArgumentNullException.ThrowIfNull(listener);
+        lock (gate)
+        {
+            if (!typed.TryGetValue(typeof(TEvent), out var listeners))
+                typed[typeof(TEvent)] = listeners = [];
+            listeners.Add(message => listener((TEvent)message.Payload[0]!));
+        }
+    }
+
+    public void Listen<TEvent>(Action<TEvent> listener) where TEvent : class
+    {
+        ArgumentNullException.ThrowIfNull(listener);
+        Listen<TEvent>(message => { listener(message); return null; });
+    }
+
+    public void Forget<TEvent>() where TEvent : class
+    {
+        lock (gate) typed.Remove(typeof(TEvent));
     }
 
     public bool HasListeners(string name)
@@ -51,6 +74,26 @@ public sealed class EventDispatcher
     public object? Until(string name, params object?[] payload) =>
         Invoke(name, Array.AsReadOnly(payload.ToArray()), responses: null);
 
+    public IReadOnlyList<object?> DispatchEvent(object message)
+    {
+        ArgumentNullException.ThrowIfNull(message);
+        var responses = new List<object?>();
+        InvokeObject(message, responses);
+        return responses;
+    }
+
+    public object? UntilEvent(object message)
+    {
+        ArgumentNullException.ThrowIfNull(message);
+        return InvokeObject(message, responses: null);
+    }
+
+    private object? InvokeObject(object message, List<object?>? responses)
+    {
+        var type = message.GetType();
+        return Invoke(type.FullName ?? type.Name, Array.AsReadOnly<object?>([message]), responses, type);
+    }
+
     public void Push(string name, params object?[] payload)
     {
         var captured = payload.ToArray();
@@ -71,14 +114,19 @@ public sealed class EventDispatcher
     private IDictionary<string, List<Func<EventContext, object?>>> Table(string name) =>
         name.Contains('*') ? wildcards : exact;
 
-    private object? Invoke(string name, IReadOnlyList<object?> payload, List<object?>? responses)
+    private object? Invoke(string name, IReadOnlyList<object?> payload, List<object?>? responses, Type? eventType = null)
     {
         List<Func<EventContext, object?>> listeners;
         lock (gate)
         {
             listeners = exact.TryGetValue(name, out var registered) ? [.. registered] : [];
+            if (eventType is not null && typed.TryGetValue(eventType, out var concrete))
+                listeners.AddRange(concrete);
             foreach (var (pattern, matches) in wildcards)
                 if (Str.Is(pattern, name)) listeners.AddRange(matches);
+            if (eventType is not null && typed.Count > 0)
+                foreach (var contract in eventType.GetInterfaces())
+                    if (typed.TryGetValue(contract, out var implementations)) listeners.AddRange(implementations);
         }
         var message = new EventContext(name, payload);
         foreach (var listener in listeners)
