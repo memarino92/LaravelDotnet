@@ -18,14 +18,7 @@ public static partial class Arr
             var numeric = key.TrimEnd(' ', '\t', '\r', '\n', '\f', '\v');
             if (numeric.Length != 0 && PhpNumber.NumericPrefix().Match(numeric).Length == numeric.Length)
                 yield return Str.StringValue(value);
-            else if (value switch
-            {
-                null or false or "" or "0" => false,
-                sbyte or byte or short or ushort or int or uint or long or ulong or float or double or decimal =>
-                    Convert.ToDouble(value, System.Globalization.CultureInfo.InvariantCulture) != 0,
-                _ when Accessible(value) => EntryCount(value) != 0,
-                _ => true
-            }) yield return key;
+            else if (Truthy(value)) yield return key;
         }
     }
 

@@ -26,6 +26,8 @@ Pass a third argument to index plucked values by another field. For example, `Ar
 
 `Arr.HasAll(items, "name", "user.city")` checks that every supplied path exists. Present null and empty values count. Calling it without any keys returns false.
 
+`Arr.OnlyValues(items, values)` keeps entries matching any supplied value. `Arr.ExceptValues` removes them. Both preserve the original keys and accept a scalar or a list of candidates. Pass `strict: true` to distinguish numeric strings, numbers, and booleans.
+
 `Arr.Random(items)` picks one value. Supply a count to sample entries without replacement in their original order. Pass `preserveKeys: true` to retain the source keys. Requesting more entries than exist throws `ArgumentException`. `Arr.Shuffle(items)` returns the values in random order.
 
 `Arr.ToCssClasses(items)` joins class names in input order. Numeric keys contribute their values, while named keys contribute the class name when their condition is truthy. `Arr.ToCssStyles(items)` applies the same selection to CSS declarations and ends each declaration with a semicolon.
