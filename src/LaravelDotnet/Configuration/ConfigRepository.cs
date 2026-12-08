@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Globalization;
+using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Configuration;
 
@@ -48,28 +49,8 @@ public sealed partial class ConfigRepository
     private static bool TryFind(Dictionary<string, object?> items, string key, out object? value)
     {
         ArgumentNullException.ThrowIfNull(key);
-        if (items.TryGetValue(key, out value))
-            return true;
-
-        value = items;
-        foreach (var segment in key.Split('.'))
-        {
-            if (value is Dictionary<string, object?> map && map.TryGetValue(segment, out value))
-                continue;
-            if (value is object?[] list && TryIndex(segment, out var index) && index < list.Length)
-            {
-                value = list[index];
-                continue;
-            }
-            value = null;
-            return false;
-        }
-        return true;
+        return Arr.TryGet(items, key, out value);
     }
-
-    private static bool TryIndex(string key, out int index)
-        => int.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out index)
-            && key == index.ToString(CultureInfo.InvariantCulture);
 
     private static T Require<T>(string key, object? value) => value is T typed ? typed :
         throw new InvalidOperationException($"Configuration value for key [{key}] must be {typeof(T).Name}, {value?.GetType().Name ?? "null"} given.");

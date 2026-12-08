@@ -100,7 +100,7 @@ public sealed partial class ConfigRepository
         }
 
         var list = node as object?[] ?? [];
-        if (TryIndex(key, out var index) && index <= list.Length)
+        if (LaravelDotnet.Support.Arr.TryIndex(key, out var index) && index <= list.Length)
         {
             var updated = new object?[Math.Max(index + 1, list.Length)];
             list.CopyTo(updated, 0);
