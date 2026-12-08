@@ -1,5 +1,9 @@
 # Configuration and array helpers
 
+## Fluent attributes
+
+`LaravelDotnet.Support.Fluent` holds ordered attributes. Construct it from key/value pairs, read or write literal keys with the indexer, and use `Fill` to merge more attributes. `Value(key, fallback)` uses the fallback only for a missing key. Enumerate the attributes or call `ToDictionary()` for a snapshot.
+
 `Arr.PrependKeysWith(items, "test.")` adds the literal prefix to every top-level key, including numeric list indexes. Nested keys retain their original names.
 
 `Arr.Wrap(value)` returns a dictionary using the port's string keys. Null produces an empty dictionary, a scalar or object becomes the entry at `"0"`, and lists and dictionaries retain their entries.
