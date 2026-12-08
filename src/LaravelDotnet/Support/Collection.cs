@@ -49,6 +49,27 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Pluck(string? valuePath, string? keyPath = null) =>
+        keyPath is null ? new(Arr.Pluck(items, valuePath)) : new(Arr.Pluck(items, valuePath, keyPath));
+
+    public Collection PluckBy(string? valuePath, Func<object?, object?> keySelector)
+    {
+        var segments = valuePath?.Split('.') ?? [];
+        return PluckBy(row => Arr.ReadRowPath(row, segments, 0), keySelector);
+    }
+
+    public Collection PluckBy(Func<object?, object?> valueSelector, Func<object?, object?>? keySelector = null)
+    {
+        if (keySelector is null) return new(this.Select(pair => valueSelector(pair.Value)));
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var (_, row) in this)
+        {
+            var value = valueSelector(row);
+            result[Arr.RowKey(keySelector(row))] = value;
+        }
+        return new(result);
+    }
+
     public object? First(Func<object?, string, bool>? predicate = null, object? fallback = null) =>
         Arr.First(this, predicate, fallback);
 

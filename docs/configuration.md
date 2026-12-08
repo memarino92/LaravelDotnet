@@ -2,6 +2,8 @@
 
 ## Collections
 
+`rows.Pluck("user.email", "user.id")` collects email addresses keyed by user ID. Omit the key path to get sequential keys. Later rows replace earlier values that share a key. `PluckBy` accepts callbacks for computed values or keys.
+
 `Get("user.name")` looks up the literal collection key, including the dot. Supply a fallback value or use `GetOrElse` with a factory. A stored null counts as present. `Has` requires every supplied key and `HasAny` requires at least one.
 
 `First()` and `Last()` return values in insertion order and accept an optional predicate and fallback. Use `FirstOrElse` or `LastOrElse` for a fallback factory. `FirstOrFail` throws `KeyNotFoundException` when no entry matches, and treats a matching null as a value.

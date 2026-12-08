@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void PluckReadsFieldsFromObjectsAndMapsAndOverwritesDuplicateKeys()
+    {
+        var rows = new Collection(new object[] { new { name = "taylor", email = "foo" },
+            new Dictionary<string, object?> { ["name"] = "dayle", ["email"] = "bar" } });
+        Assert.Equal(new[] { "foo", "bar" }, rows.Pluck("email").All().Values);
+        Assert.Equal(new Dictionary<string, object?> { ["taylor"] = "foo", ["dayle"] = "bar" }, rows.Pluck("email", "name").All());
+        var cars = new Collection(new[] { new { brand = "Tesla", color = "red" }, new { brand = "Pagani", color = "white" },
+            new { brand = "Tesla", color = "black" }, new { brand = "Pagani", color = "orange" } });
+        Assert.Equal(new Dictionary<string, object?> { ["Tesla"] = "black", ["Pagani"] = "orange" }, cars.Pluck("color", "brand").All());
+    }
+
+    [Fact]
+    public void PluckSupportsNestedPathsAndComputedKeysAndValues()
+    {
+        var rows = new Collection(new[] { new { name = "amir", skill = new { backend = new[] { "php", "python" } } },
+            new { name = "taylor", skill = new { backend = new[] { "php", "asp", "java" } } } });
+        var backends = rows.Pluck("skill.backend");
+        Assert.Equal(new[] { "php", "python" }, Assert.IsType<object?[]>(backends.Get("0")));
+        Assert.Equal(new[] { "php", "asp", "java" }, Assert.IsType<object?[]>(backends.Get("1")));
+        Assert.Equal(new[] { "amir (verified)", "taylor (verified)" },
+            rows.PluckBy(row => new Fluent(row!).Get("name") + " (verified)").All().Values);
+        Assert.Equal(new Dictionary<string, object?> { ["php/python"] = "amir", ["php/asp/java"] = "taylor" },
+            rows.PluckBy("name", row => string.Join("/", new Fluent(row!).Array("skill.backend").Values)).All());
+    }
+
+    [Fact]
     public void GetReadsLiteralKeysAndCallsTheDefaultOnlyForAbsentEntries()
     {
         var data = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", [""] = 1,
