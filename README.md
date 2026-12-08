@@ -56,6 +56,8 @@ For a group of named routes, `app.MapGroup("/api").WithNamePrefix("api.")` turns
 
 Use `context.RouteIs("admin.*", "dashboard")` to match the current route name. The same wildcard matching is available through `LaravelDotnet.Support.Str.Is(pattern, value)` and `Str.IsAny(patterns, value)`. An asterisk matches any number of characters. Pass `ignoreCase: true` when using the string helpers for case-insensitive matching. [Laravel string tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Support/SupportStrTest.php)
 
+Import `LaravelDotnet.Http` for request path helpers. `request.LaravelPath()` strips surrounding slashes, returning `/` for the root. `DecodedPath()` decodes the application-relative path once, `Segment(1)` reads its first nonempty segment, and `PathIs("posts/*", "/")` tests wildcard patterns. Query strings and the application's mount path are excluded. [Laravel request tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Http/HttpRequestTest.php)
+
 ## Resolve a model from a route
 
 Register an `IRouteModelResolver<Post>` in dependency injection and declare a `RouteModel<Post>` handler parameter. The resolver receives the URL value, the optional binding field, and the request cancellation token. Return a model on success or null when the record is missing.
