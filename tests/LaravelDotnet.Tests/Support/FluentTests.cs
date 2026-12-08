@@ -6,6 +6,36 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Theory]
+    [InlineData(123, "123")]
+    [InlineData("456", "456")]
+    [InlineData(123.456, "123.456")]
+    [InlineData("123.456", "123.456")]
+    [InlineData("0.000", "0.000")]
+    [InlineData("abc", "abc")]
+    [InlineData("", "")]
+    public void StringAndStrPreserveTextAndFormatNumbers(object value, string expected)
+    {
+        var data = new Fluent().Set("field.value", value);
+        Assert.Equal(expected, data.String("field.value"));
+        Assert.Equal(expected, data.Str("field.value", "default", strict: true));
+        Assert.Equal(expected, data.StringOrElse("field.value", () => throw new InvalidOperationException(), strict: true));
+    }
+
+    [Fact]
+    public void StringUsesFallbacksForMissingAndStrictlyUnsupportedValues()
+    {
+        var data = new Fluent().Set("list", new[] { "a", "b" }).Set("flag", true);
+        Assert.Equal("", data.Str("missing"));
+        Assert.Equal("default", data.Str("missing", "default"));
+        Assert.Equal("1", data.String("flag"));
+        foreach (var path in new[] { "list", "flag", "missing" })
+        {
+            Assert.Equal("", data.String(path, strict: true));
+            Assert.Equal("default", data.StringOrElse(path, () => "default", strict: true));
+        }
+    }
+
+    [Theory]
     [InlineData(true, true)]
     [InlineData(false, false)]
     [InlineData(1, true)]
