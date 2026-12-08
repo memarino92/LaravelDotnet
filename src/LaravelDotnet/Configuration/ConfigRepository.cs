@@ -4,24 +4,28 @@ using System.Globalization;
 namespace LaravelDotnet.Configuration;
 
 /// <summary>Stores Laravel configuration with case-sensitive keys and dotted path lookup.</summary>
-public sealed class ConfigRepository
+public sealed partial class ConfigRepository
 {
-    private readonly Dictionary<string, object?> items;
+    private volatile Dictionary<string, object?> items;
 
     public ConfigRepository(IReadOnlyDictionary<string, object?>? items = null)
     {
         this.items = items is null ? new(StringComparer.Ordinal) : CopyMap(items);
     }
 
-    public object? this[string key] => Get(key);
+    public object? this[string key]
+    {
+        get => Get(key);
+        set => Set(key, value);
+    }
 
-    public bool Has(string key) => TryFind(key, out _);
+    public bool Has(string key) => TryFind(items, key, out _);
 
     public object? Get(string key, object? defaultValue = null)
-        => TryFind(key, out var value) ? Copy(value) : defaultValue;
+        => TryFind(items, key, out var value) ? Copy(value) : defaultValue;
 
     public object? GetOrElse(string key, Func<object?> defaultFactory)
-        => TryFind(key, out var value) ? Copy(value) : defaultFactory();
+        => TryFind(items, key, out var value) ? Copy(value) : defaultFactory();
 
     public T GetValue<T>(string key) => Require<T>(key, Get(key));
 
@@ -33,14 +37,15 @@ public sealed class ConfigRepository
     public Dictionary<string, object?> GetMany(IEnumerable<KeyValuePair<string, object?>> defaults)
     {
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var snapshot = items;
         foreach (var (key, fallback) in defaults)
-            result[key] = Get(key, fallback);
+            result[key] = TryFind(snapshot, key, out var value) ? Copy(value) : fallback;
         return result;
     }
 
     public Dictionary<string, object?> All() => CopyMap(items);
 
-    private bool TryFind(string key, out object? value)
+    private static bool TryFind(Dictionary<string, object?> items, string key, out object? value)
     {
         ArgumentNullException.ThrowIfNull(key);
         if (items.TryGetValue(key, out value))
