@@ -6,6 +6,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `TakeUntilTimeout(deadline, onTimeout, timeProvider)` checks an absolute deadline in whole Unix seconds before opening the source and after each yielded entry. The optional callback receives the last value and key, or two nulls if enumeration starts at or after the deadline. The optional clock defaults to `TimeProvider.System`.
 
+`WithHeartbeat(interval, callback)` starts a fresh interval on each enumeration. When an entry arrives after at least one interval has elapsed, the callback runs once before that entry is yielded, and the interval starts again. Supply seconds or a `TimeSpan` in whole seconds, and optionally a `TimeProvider` for deterministic timing.
+
 Use `Dot()` to flatten nested lazy collection keys such as `users.0.name` and `Undot()` to rebuild the nested structure. `Dot(depth)` caps the number of levels flattened. Each operation reads the full source when its result is enumerated.
 
 `Shuffle()` reads and shuffles the lazy collection on each enumeration. `Random()` reads immediately and returns one value. `Random(count)` captures a sample once and returns it as a lazy collection. Pass `preserveKeys: true` to retain the sampled entries’ keys.
