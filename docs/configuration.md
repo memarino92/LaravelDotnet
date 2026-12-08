@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.Swap(replacements, subject)` applies a dictionary of literal substitutions in a single pass over the input. When keys overlap at the same position, the longest matching key wins. Replacement text is emitted verbatim.
+
 `Str.ReplaceArray("?", new[] { "first", "second" }, "?/?/?")` returns `first/second/?`. Each original placeholder consumes one replacement. An exhausted sequence leaves the remaining placeholders in place.
 
 `Str.ReplaceStart("http://", "https://", url)` replaces a matching prefix. `Str.ReplaceEnd(".php", ".html", path)` replaces a matching suffix. Both use case-sensitive literal matching.
