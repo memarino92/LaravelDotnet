@@ -42,7 +42,7 @@ public static partial class Arr
         return result;
     }
 
-    private static string ReindexNumericKey(string key, ref int nextIndex) =>
+    internal static string ReindexNumericKey(string key, ref int nextIndex) =>
         long.TryParse(key, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var index) &&
         key == index.ToString(CultureInfo.InvariantCulture) ? (nextIndex++).ToString(CultureInfo.InvariantCulture) : key;
 

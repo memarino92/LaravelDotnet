@@ -49,6 +49,34 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Split(int numberOfGroups)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(numberOfGroups, 1);
+        var size = Math.DivRem(Count, numberOfGroups, out var remainder);
+        var groups = new List<Collection>(Math.Min(Count, numberOfGroups));
+        using var entries = items.GetEnumerator();
+        for (var i = 0; i < Math.Min(Count, numberOfGroups); i++)
+        {
+            var group = new Collection();
+            var nextIndex = 0;
+            var length = size + (i < remainder ? 1 : 0);
+            for (var j = 0; j < length; j++)
+            {
+                entries.MoveNext();
+                var (key, value) = entries.Current;
+                group.items.Add(Arr.ReindexNumericKey(key, ref nextIndex), Arr.Copy(value));
+            }
+            groups.Add(group);
+        }
+        return new Collection(groups);
+    }
+
+    public Collection SplitIn(int numberOfGroups)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(numberOfGroups, 1);
+        return Chunk((int)Math.Ceiling((double)Count / numberOfGroups));
+    }
+
     public Collection Chunk(int size, bool preserveKeys = true)
     {
         if (size <= 0) return new Collection();

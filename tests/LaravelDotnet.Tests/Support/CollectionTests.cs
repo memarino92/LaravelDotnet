@@ -5,6 +5,39 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(4, 2, "2,2")]
+    [InlineData(10, 2, "5,5")]
+    [InlineData(3, 2, "2,1")]
+    [InlineData(4, 3, "2,1,1")]
+    [InlineData(5, 3, "2,2,1")]
+    [InlineData(10, 6, "2,2,2,2,1,1")]
+    [InlineData(2, 5, "1,1")]
+    [InlineData(0, 2, "")]
+    public void SplitDistributesRemaindersAmongTheFirstGroups(int count, int groups, string sizes)
+    {
+        var rows = new Collection(Enumerable.Range(1, count));
+        var split = rows.Split(groups).Select(entry => Assert.IsType<Collection>(entry.Value)).ToArray();
+        Assert.Equal(sizes, string.Join(",", split.Select(group => group.Count)));
+        Assert.Equal(rows.All().Values, split.SelectMany(group => group.All().Values));
+        Assert.All(split, group => Assert.True(group.Has("0")));
+    }
+
+    [Fact]
+    public void SplitReindexesOnlyNumericKeysAndSplitInKeepsOriginalKeys()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["name"] = "first", ["7"] = 2, ["-1"] = 3 });
+        Assert.Equal(new[] { "name", "0", "1" }, Assert.IsType<Collection>(rows.Split(1).First()).All().Keys);
+        var groups = new Collection(Enumerable.Range(1, 10)).SplitIn(3);
+        Assert.Equal(new object?[] { 4, 4, 2 }, groups.Map(value => ((Collection)value!).Count).All().Values);
+        Assert.Equal(new[] { "8", "9" }, Assert.IsType<Collection>(groups.Last()).All().Keys);
+        foreach (var invalid in new[] { -1, 0 })
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => rows.Split(invalid));
+            Assert.Throws<ArgumentOutOfRangeException>(() => rows.SplitIn(invalid));
+        }
+    }
+
     [Fact]
     public void ChunkPreservesOrReindexesKeysAndKeepsTheFinalShortChunk()
     {
