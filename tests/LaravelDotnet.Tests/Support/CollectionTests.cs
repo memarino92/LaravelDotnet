@@ -5,6 +5,31 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void SumSupportsWholeValuesNestedFieldsAndSelectors()
+    {
+        var rows = new Collection(new[] { new { meta = new { foo = 50 } }, new { meta = new { foo = 50 } } });
+        Assert.Equal(100L, rows.Sum("meta.foo"));
+        Assert.Equal(100L, rows.Sum(_ => 50));
+        Assert.Equal(1L, rows.Sum((_, key) => key));
+        Assert.Equal(15L, Collection.Range(1, 5).Sum());
+        Assert.Equal(0L, new Collection().Sum("foo"));
+        Assert.IsType<double>(new Collection(new object[] { long.MaxValue, 1 }).Sum());
+    }
+
+    [Fact]
+    public void AverageExcludesMissingAndNullFieldsAndPreservesTheNumericResultType()
+    {
+        var rows = new Collection(new object[] { new { foo = "4" },
+            new Dictionary<string, object?> { ["foo"] = "2" }, new { foo = (int?)null }, new { other = 1 } });
+        Assert.Equal(3L, rows.Average("foo"));
+        Assert.Equal(3L, Collection.Range(1, 5).Average(value => value));
+        Assert.Equal(1.5, Collection.Range(1, 2).Average());
+        Assert.Equal(0L, new Collection(new[] { 0 }).Average());
+        Assert.Null(new Collection().Average());
+        Assert.Null(rows.Average("missing"));
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

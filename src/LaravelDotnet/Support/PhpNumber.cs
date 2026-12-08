@@ -5,6 +5,20 @@ namespace LaravelDotnet.Support;
 
 internal static partial class PhpNumber
 {
+    internal static object ArithmeticValue(object value)
+    {
+        if (value is bool flag) return flag ? 1L : 0L;
+        if (value is ulong unsigned && unsigned > long.MaxValue) return (double)unsigned;
+        if (Arr.Integral(value)) return Convert.ToInt64(value, CultureInfo.InvariantCulture);
+        if (value is float or double or decimal) return Convert.ToDouble(value, CultureInfo.InvariantCulture);
+        if (value is string text && NumericPrefix().Match(text) is { Success: true } match)
+        {
+            if (long.TryParse(match.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var integer)) return integer;
+            return double.Parse(match.Value, NumberStyles.Float, CultureInfo.InvariantCulture);
+        }
+        throw new ArgumentException("Expected a numeric collection value.", nameof(value));
+    }
+
     internal static double ClampValue(object? value, double min, double max, double fallback)
     {
         var number = value switch

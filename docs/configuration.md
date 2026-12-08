@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Sum()` and `Average()` aggregate numeric entries. Pass a dotted field path or a selector to aggregate row values. Integral sums and exact integer averages return a boxed `long`; floating-point results return a boxed `double`. Nulls and missing fields are skipped. With no values, the sum is zero and the average is null.
+
 `WhenEmpty(rows => ...)` and `WhenNotEmpty(rows => ...)` choose a callback based on the number of entries. Both accept an optional second callback for the opposite case. `UnlessEmpty` and `UnlessNotEmpty` provide the inverse conditions.
 
 `When(condition, callback, otherwise)` runs the callback when the condition is truthy under Laravel's rules. `Unless` runs it when the condition is falsy. Both callbacks receive the collection and the original condition. The optional alternative runs when the primary callback is skipped. A null callback result continues the chain with the original collection.
