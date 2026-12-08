@@ -8,6 +8,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `Sliding(size: 2, step: 1)` yields complete windows as lazy collections with the original keys. The default produces adjacent pairs. Smaller steps than the window size allow overlap, and larger steps leave gaps. Both arguments must be positive.
 
+`Nth(step, offset)` selects the entry at the offset and every `step` entries thereafter, reindexing the result from zero. The offset defaults to zero. A negative offset counts back from the end and requires reading the full source. The step must be positive.
+
 `ChunkWhile((value, key, group) => ...)` starts the first group with the first entry. The predicate decides whether each subsequent entry joins the current group or starts the next. For example, `ChunkWhile((value, _, group) => Equals(group.Last(), value))` groups adjacent equal values and preserves their keys.
 
 `SkipWhile`, `SkipUntil`, `TakeWhile`, and `TakeUntil` accept predicates on the value and optional key. Each operates on the leading run and preserves source keys. For example, `SkipUntilValue(3)` includes the first integer 3, and `TakeUntilValue(3)` stops just before it. The value variants use strict equality.

@@ -7,6 +7,38 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Theory]
+    [InlineData(4, 0, "ae")]
+    [InlineData(4, 1, "bf")]
+    [InlineData(4, 2, "c")]
+    [InlineData(4, 3, "d")]
+    [InlineData(2, 2, "ce")]
+    [InlineData(1, 2, "cdef")]
+    [InlineData(1, -2, "ef")]
+    [InlineData(2, -4, "ce")]
+    [InlineData(4, -2, "e")]
+    [InlineData(2, -2, "e")]
+    public void NthSelectsPositionsFromTheOffsetAndReindexes(int step, int offset, string expected)
+    {
+        var rows = LazyCollection.Make(new Dictionary<string, object?> {
+            ["6"] = "a", ["4"] = "b", ["7"] = "c", ["1"] = "d", ["5"] = "e", ["3"] = "f"
+        });
+        var result = rows.Nth(step, offset).All();
+        Assert.Equal(expected.Select(letter => letter.ToString()), result.Values);
+        Assert.Equal(Enumerable.Range(0, expected.Length).Select(index => index.ToString()), result.Keys);
+    }
+
+    [Fact]
+    public void NthValidatesStepAndStreamsForwardSelections()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.Range(1, 10).TapEach(visited.Add);
+        Assert.Throws<ArgumentOutOfRangeException>(() => rows.Nth(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => rows.Nth(-1));
+        Assert.Equal(new object?[] { 2, 5 }, rows.Nth(3, 1).Take(2).All().Values);
+        Assert.Equal(new object?[] { 1, 2, 3, 4, 5 }, visited);
+    }
+
+    [Theory]
     [InlineData(0, 2, 1, 0)]
     [InlineData(1, 2, 1, 0)]
     [InlineData(2, 2, 1, 1)]
