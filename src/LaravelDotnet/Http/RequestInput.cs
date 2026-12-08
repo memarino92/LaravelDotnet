@@ -9,7 +9,7 @@ namespace LaravelDotnet.Http;
 public sealed partial class RequestInput
 {
     private sealed record InputState(Dictionary<string, object?> Query, Dictionary<string, object?> Body,
-        Dictionary<string, object?> Combined);
+        Dictionary<string, object?> Combined, Dictionary<string, object?> All);
     private volatile InputState state;
     private Dictionary<string, object?> combined => state.Combined;
     private readonly bool useQuery;
@@ -29,16 +29,43 @@ public sealed partial class RequestInput
         state = CreateState(query, body);
     }
 
-    private static InputState CreateState(Dictionary<string, object?> query, Dictionary<string, object?> body)
+    private InputState CreateState(Dictionary<string, object?> query, Dictionary<string, object?> body)
     {
         var combined = new Dictionary<string, object?>(body, StringComparer.Ordinal);
         foreach (var pair in query) combined.TryAdd(pair.Key, pair.Value);
-        return new(query, body, combined);
+        return new(query, body, combined, files.Count == 0 ? combined : MergeFiles(combined, files));
+    }
+
+    private static Dictionary<string, object?> MergeFiles(object input, object uploads)
+    {
+        var result = Arr.Entries(input).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+        foreach (var (key, file) in Arr.Entries(uploads))
+        {
+            result.TryGetValue(key, out var value);
+            if (value is null or System.Collections.ICollection { Count: 0 }
+                || value is string text && text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty)
+                result[key] = file;
+            else if (Arr.Accessible(value) && Arr.Accessible(file))
+            {
+                var merged = MergeFiles(value, file!);
+                result[key] = Arr.IsList(merged) ? merged.Values.ToArray() : merged;
+            }
+        }
+        return result;
     }
 
     public object? Query(string key, object? fallback = null) => state.Query.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
     public object? Body(string key, object? fallback = null) => state.Body.TryGetValue(key, out var value) ? Arr.Copy(value) : fallback;
-    public Dictionary<string, object?> AllInput() => Arr.CopyMap(combined);
+    public Dictionary<string, object?> AllInput() => Arr.CopyMap(state.All);
+
+    public Dictionary<string, object?> AllInput(params string[] keys)
+    {
+        var all = state.All;
+        if (keys.Length == 0) return Arr.CopyMap(all);
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var key in keys) Arr.SetPath(result, key, Arr.Copy(Arr.Get(all, key)));
+        return result;
+    }
     public string[] Keys() => [.. combined.Keys, .. files.Keys];
 
     public Dictionary<string, object?> AllFiles() => Arr.CopyMap(files);
