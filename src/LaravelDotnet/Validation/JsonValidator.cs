@@ -16,7 +16,7 @@ public sealed partial class JsonValidator
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
-        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid
+        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -90,6 +90,7 @@ public sealed partial class JsonValidator
         "ascii" => Rule.Ascii,
         "base64" => Rule.Base64,
         "ulid" => Rule.Ulid,
+        "uuid" => Rule.Uuid,
         "ip" => Rule.Ip, "ipv4" => Rule.Ipv4, "ipv6" => Rule.Ipv6,
         "alpha" => Rule.Alpha, "alpha:ascii" => Rule.AlphaAscii,
         "alpha_num" or "alphanum" => Rule.AlphaNum, "alpha_num:ascii" or "alphanum:ascii" => Rule.AlphaNumAscii,
@@ -159,6 +160,7 @@ public sealed partial class JsonValidator
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
                 Rule.Ulid when kind != JsonValueKind.String || !Str.IsUlid(value.GetString()) => "must be a valid ULID.",
+                Rule.Uuid when kind != JsonValueKind.String || !Str.IsUuid(value.GetString()) => "must be a valid UUID.",
                 Rule.Ip or Rule.Ipv4 or Rule.Ipv6 when !IsIpAddress(value, rule) =>
                     rule == Rule.Ip ? "must be a valid IP address." :
                     rule == Rule.Ipv4 ? "must be a valid IPv4 address." : "must be a valid IPv6 address.",

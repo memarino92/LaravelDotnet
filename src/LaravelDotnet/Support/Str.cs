@@ -6,6 +6,20 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static bool IsUuid(object? value)
+    {
+        if (value is not string { Length: 36 } text) return false;
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (i is 8 or 13 or 18 or 23)
+            {
+                if (text[i] != '-') return false;
+            }
+            else if (!char.IsAsciiHexDigit(text[i])) return false;
+        }
+        return true;
+    }
+
     public static bool IsUlid(object? value) =>
         value is string { Length: 26 } text && text[0] is >= '0' and <= '7' &&
         !text.AsSpan(1).ContainsAnyExcept("0123456789ABCDEFGHJKMNPQRSTVWXYZabcdefghjkmnpqrstvwxyz");
