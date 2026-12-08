@@ -493,6 +493,18 @@ public sealed class SqliteQueryBuilder(string table)
         return AddHavingCondition(conjunction, $"{Wrap(column)} {comparison} {BindHaving(value)}");
     }
 
+    public SqliteQueryBuilder HavingNull(string column) =>
+        AddHavingCondition("and", $"{Wrap(column)} is null");
+
+    public SqliteQueryBuilder OrHavingNull(string column) =>
+        AddHavingCondition("or", $"{Wrap(column)} is null");
+
+    public SqliteQueryBuilder HavingNotNull(string column) =>
+        AddHavingCondition("and", $"{Wrap(column)} is not null");
+
+    public SqliteQueryBuilder OrHavingNotNull(string column) =>
+        AddHavingCondition("or", $"{Wrap(column)} is not null");
+
     public SqliteQueryBuilder HavingBetween(string column, params object?[] bounds)
     {
         var values = FlattenBounds(bounds).Take(2).ToArray();

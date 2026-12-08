@@ -85,6 +85,35 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CompilesChainedHavingNullChecks()
+    {
+        var users = new SqliteQueryBuilder("users");
+        Assert.Equal("select * from \"users\" having \"email\" is null", users.HavingNull("email").ToSql());
+        Assert.Equal("select * from \"users\" having \"email\" is null and \"phone\" is null", users.HavingNull("phone").ToSql());
+        Assert.Equal("select * from \"users\" having \"email\" is null or \"phone\" is null",
+            new SqliteQueryBuilder("users").OrHavingNull("email").OrHavingNull("phone").ToSql());
+
+        users = new SqliteQueryBuilder("users");
+        Assert.Equal("select * from \"users\" having \"email\" is not null", users.HavingNotNull("email").ToSql());
+        Assert.Equal("select * from \"users\" having \"email\" is not null and \"phone\" is not null", users.HavingNotNull("phone").ToSql());
+        Assert.Equal("select * from \"users\" having \"email\" is not null or \"phone\" is not null",
+            new SqliteQueryBuilder("users").OrHavingNotNull("email").OrHavingNotNull("phone").ToSql());
+    }
+
+    [Fact]
+    public void FiltersGroupedAliasesByNullability()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(email); insert into users values (null), (null), ('a'), ('b')";
+        setup.ExecuteNonQuery();
+        SqliteQueryBuilder Groups() => new SqliteQueryBuilder("users").Select("email as foo_email").GroupBy("email");
+        Assert.Equal(1L, Groups().HavingNull("foo_email").Count(db));
+        Assert.Equal(2L, Groups().HavingNotNull("foo_email").Count(db));
+    }
+
+    [Fact]
     public void HavingBetweenBindsOnlyTheFirstTwoFlattenedValues()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
