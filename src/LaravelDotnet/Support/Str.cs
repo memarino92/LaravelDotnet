@@ -288,6 +288,35 @@ public static class Str
 
     public static int Length(string value) => value.EnumerateRunes().Count();
 
+    public static string PadLeft(string value, int length, string pad = " ") =>
+        Pad(value, length, pad, StringAlignment.LeftPadding);
+
+    public static string PadRight(string value, int length, string pad = " ") =>
+        Pad(value, length, pad, StringAlignment.RightPadding);
+
+    public static string PadBoth(string value, int length, string pad = " ") =>
+        Pad(value, length, pad, StringAlignment.Both);
+
+    private enum StringAlignment { LeftPadding, RightPadding, Both }
+
+    private static string Pad(string value, int length, string pad, StringAlignment alignment)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(pad);
+        var current = Length(value);
+        if (length <= current) return value;
+        var extra = length - current;
+        var left = alignment switch
+        {
+            StringAlignment.LeftPadding => extra,
+            StringAlignment.RightPadding => 0,
+            _ => extra / 2
+        };
+        var patternLength = Length(pad);
+        string Padding(int count) => Repeat(pad, count / patternLength) +
+            (count % patternLength == 0 ? "" : Substr(pad, 0, count % patternLength));
+        return Padding(left) + value + Padding(extra - left);
+    }
+
     public static int? Position(string value, string needle, int offset = 0)
     {
         if (offset != 0)

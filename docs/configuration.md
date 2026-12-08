@@ -64,6 +64,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 `Str.Numbers("(555) 123-4567")` returns `5551234567`. It keeps ASCII digits in order, including leading zeros. Pass a sequence or keyed dictionary to process each string separately.
 
+`Str.PadLeft`, `Str.PadRight`, and `Str.PadBoth` extend a string to a length measured in Unicode code points. Pass a repeating padding string or omit it to use spaces. For example, `Str.PadBoth("Alien", 10, "_")` returns `"__Alien___"`.
+
 `Str.Squish("  Laravel\t PHP  ")` returns `Laravel PHP`. It trims invisible characters at the edges and collapses runs of whitespace and Hangul fillers to a single space.
 
 `Str.Words("Taylor Otwell", 1)` returns `Taylor...`. The default limit is 100 whitespace-delimited words. Pass a third argument to customize the ending. Inputs that fit retain their original whitespace.
