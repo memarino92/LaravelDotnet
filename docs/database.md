@@ -10,6 +10,8 @@ Chain `OrderBy("email").OrderByDesc("age")` to sort by email ascending, then age
 
 `OrderBy("id").ForPage(2, 15)` returns rows 16 through 30 in ID order. Page numbers start at one and the default page size is 15. Call `Limit(count)` and `Offset(count)` to set the two values independently. `Limit(null)` clears the row limit.
 
+`Select("team", "role").GroupBy("team", "role")` returns one row per team and role combination. Repeated `GroupBy` calls append grouping columns. SQLite groups rows before applying ordering and pagination.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

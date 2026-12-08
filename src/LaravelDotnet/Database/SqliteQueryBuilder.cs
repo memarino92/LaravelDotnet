@@ -6,6 +6,7 @@ public sealed class SqliteQueryBuilder(string table)
 {
     private readonly string from = Wrap(table);
     private List<string>? columns;
+    private readonly List<string> groups = [];
     private readonly List<string> orders = [];
     private bool distinct;
     private long? limit;
@@ -42,12 +43,20 @@ public sealed class SqliteQueryBuilder(string table)
     {
         var projection = columns is null ? "*" : string.Join(", ", columns.Select(Wrap));
         var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders);
-        var sql = $"select {(distinct ? "distinct " : "")}{projection} from {from}{ordering}";
+        var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
+        var sql = $"select {(distinct ? "distinct " : "")}{projection} from {from}{grouping}{ordering}";
         if (limit.HasValue || offset.HasValue)
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
         if (offset.HasValue)
             sql += FormattableString.Invariant($" offset {offset.Value}");
         return sql;
+    }
+
+    public SqliteQueryBuilder GroupBy(params string[] columns)
+    {
+        var identifiers = Array.ConvertAll(columns, Wrap);
+        groups.AddRange(identifiers);
+        return this;
     }
 
     public SqliteQueryBuilder Limit(long? value)
