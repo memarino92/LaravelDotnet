@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.Wrap(value)` returns a dictionary using the port's string keys. Null produces an empty dictionary, a scalar or object becomes the entry at `"0"`, and lists and dictionaries retain their entries.
+
 `Arr.Reject(items, (value, key) => key == "internal")` excludes matching entries and preserves the order and keys of the remaining entries.
 
 `Arr.Every(items, predicate)` and `Arr.Some(items, predicate)` pass the value and key to the predicate and stop as soon as the result is known. On empty input, `Every` returns true and `Some` returns false.
