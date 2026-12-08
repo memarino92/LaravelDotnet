@@ -6,6 +6,34 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Theory]
+    [InlineData(3, null, new[] { 4, 5, 6, 7, 8 })]
+    [InlineData(-3, null, new[] { 6, 7, 8 })]
+    [InlineData(3, 3, new[] { 4, 5, 6 })]
+    [InlineData(3, -1, new[] { 4, 5, 6, 7 })]
+    [InlineData(-5, 3, new[] { 4, 5, 6 })]
+    [InlineData(-6, -2, new[] { 3, 4, 5, 6 })]
+    public void SliceSupportsOffsetsAndLengthsFromEitherEnd(int offset, int? length, int[] expected)
+    {
+        var slice = LazyCollection.Range(1, 8).Slice(offset, length).All();
+        Assert.Equal(expected.Cast<object?>(), slice.Values);
+        Assert.Equal(expected.Select(value => (value - 1).ToString()), slice.Keys);
+    }
+
+    [Fact]
+    public void ForwardSlicesStopAtTheirLengthAndNegativeSkipConsumesTheSource()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.Range(1, 5).TapEach(visited.Add);
+        var slice = rows.Slice(1, 2);
+        Assert.Empty(visited);
+        Assert.Equal(new object?[] { 2, 3 }, slice.All().Values);
+        Assert.Equal(new object?[] { 1, 2, 3 }, visited);
+        visited.Clear();
+        Assert.Empty(rows.Skip(-1));
+        Assert.Equal(new object?[] { 1, 2, 3, 4, 5 }, visited);
+    }
+
     [Fact]
     public void KeysAndValuesReindexTheRequestedEntries()
     {
