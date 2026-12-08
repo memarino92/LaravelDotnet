@@ -35,6 +35,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void OrdersByMultipleColumnsAndReplacesOrClearsTheOrdering()
+    {
+        var query = new SqliteQueryBuilder("users").OrderBy("email").OrderBy("age", "DESC");
+        Assert.Equal("select * from \"users\" order by \"email\" asc, \"age\" desc", query.ToSql());
+        Assert.Equal("select * from \"users\" order by \"email\" desc", query.Reorder("email", "desc").ToSql());
+        Assert.Equal("select * from \"users\"", query.Reorder().ToSql());
+        Assert.Equal("select * from \"users\" order by \"name\" desc", query.OrderByDesc("name").ToSql());
+    }
+
+    [Fact]
+    public void RejectsInvalidDirectionWithoutChangingExistingOrders()
+    {
+        var query = new SqliteQueryBuilder("users").OrderBy("name");
+        Assert.Throws<ArgumentException>(() => query.OrderBy("age", "asec"));
+        Assert.Throws<ArgumentException>(() => query.Reorder("age", "asec"));
+        Assert.Equal("select * from \"users\" order by \"name\" asc", query.ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

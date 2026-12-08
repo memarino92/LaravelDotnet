@@ -6,6 +6,8 @@
 
 `Select("name")` replaces the selected columns. `AddSelect("email", "created_at")` appends columns in order and skips names already selected. To include every table column along with an aliased column, start with `Select("*")` before calling `AddSelect`.
 
+Chain `OrderBy("email").OrderByDesc("age")` to sort by email ascending, then age descending. `Reorder("name", "desc")` replaces all previous ordering. `Reorder()` clears it.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
