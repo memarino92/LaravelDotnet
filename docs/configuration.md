@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.Flatten(items)` collects nested dictionary and sequence values into one array in traversal order, including nulls. Supply a depth such as `Arr.Flatten(items, 1)` to flatten just one nested level.
+
 `Arr.First` and `Arr.Last` return the first or last value matching an optional value/key predicate. A matching null is returned as null. Use `FirstOrElse` or `LastOrElse` to compute a fallback only when no match exists.
 
 `Arr.Where(items, (value, key) => value is string)` selects entries and preserves their keys and order. `Arr.WhereNotNull(items)` removes null entries while retaining zero, false, empty strings, and empty lists.

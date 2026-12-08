@@ -5,6 +5,28 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static object?[] Flatten(IEnumerable items, int depth = int.MaxValue)
+    {
+        var result = new List<object?>();
+        var ancestors = new HashSet<object>(ReferenceEqualityComparer.Instance);
+        Append(items, depth <= 0 ? int.MaxValue : depth);
+        return result.ToArray();
+
+        void Append(IEnumerable current, int remaining)
+        {
+            if (!ancestors.Add(current)) throw new ArgumentException("Cannot flatten a cyclic collection.", nameof(items));
+            var values = Accessible(current) ? Entries(current).Select(pair => pair.Value) : current.Cast<object?>();
+            foreach (var value in values)
+            {
+                if (remaining > 0 && value is IEnumerable nested && value is not string)
+                    Append(nested, remaining - 1);
+                else
+                    result.Add(value);
+            }
+            ancestors.Remove(current);
+        }
+    }
+
     public static Dictionary<string, object?> Dot(object items, string prefix = "", int depth = int.MaxValue)
     {
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);
