@@ -461,6 +461,18 @@ public sealed class SqliteQueryBuilder(string table)
         return rows;
     }
 
+    public IReadOnlyDictionary<string, object?>? First(
+        DbConnection connection, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null) =>
+        Limit(1).Get(connection, selectedColumns, transaction).FirstOrDefault();
+
+    public IReadOnlyDictionary<string, object?>? Find(
+        DbConnection connection, object? id, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null) =>
+        Where("id", id).First(connection, selectedColumns, transaction);
+
+    public IReadOnlyDictionary<string, object?> FirstOrFail(
+        DbConnection connection, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null) =>
+        First(connection, selectedColumns, transaction) ?? throw new RecordNotFoundException();
+
     public long Count(DbConnection connection, string column = "*", DbTransaction? transaction = null) =>
         Convert.ToInt64(Aggregate(connection, "count", column, transaction));
 
