@@ -11,7 +11,7 @@ public sealed partial class JsonValidator
     private enum Rule
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
-        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck
+        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null);
@@ -61,6 +61,7 @@ public sealed partial class JsonValidator
         "sometimes" => Rule.Sometimes, "nullable" => Rule.Nullable, "bail" => Rule.Bail,
         "int" or "integer" => Rule.Integer, "int:strict" or "integer:strict" => Rule.IntegerStrict,
         "numeric" => Rule.Numeric, "numeric:strict" => Rule.NumericStrict,
+        "hex_color" => Rule.HexColor,
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
@@ -121,6 +122,8 @@ public sealed partial class JsonValidator
                 Rule.Required when IsEmpty(value, blank) => "is required.",
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
+                Rule.HexColor when kind != JsonValueKind.String || !HexColorPattern().IsMatch(value.GetString()!) =>
+                    "must be a valid hexadecimal color.",
                 Rule.Array when kind is not (JsonValueKind.Array or JsonValueKind.Object) => "must be an array.",
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
@@ -135,6 +138,9 @@ public sealed partial class JsonValidator
                 break;
         }
     }
+
+    [GeneratedRegex("^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")]
+    private static partial Regex HexColorPattern();
 
     private static bool IsEmpty(JsonElement value, bool blank) => value.ValueKind switch
     {
