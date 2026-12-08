@@ -28,6 +28,8 @@
 
 `Prepend(value)` inserts a value at the front and renumbers numeric keys. `Prepend(value, key)` places the given key first, replacing any old value for that key. `Unshift(first, second)` inserts multiple values at the front in argument order. All three calls mutate the collection.
 
+Read and write literal collection keys with `rows["name"]` or `rows[0]`. Assigning to `rows[null]` appends an entry. `OffsetExists(key)` checks for a non-null value. `Has(key)` includes stored nulls.
+
 `GetOrPut(key, value)` returns the stored entry, inserting the supplied value only when the key is missing. `GetOrPutWith(key, factory)` computes the value lazily. An existing null counts as present. A null key checks the empty-string key first and appends on a miss.
 
 `Put(key, value)` writes a literal key in place. A null key appends the value. `Push(first, second)` appends values in argument order using numeric keys. Both return the same collection.

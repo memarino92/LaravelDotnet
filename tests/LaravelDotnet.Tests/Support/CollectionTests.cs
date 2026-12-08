@@ -6,6 +6,39 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void IndexersReadReplaceAppendAndRemoveLiteralKeys()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["name"] = "taylor" });
+        Assert.Equal("taylor", rows["name"]);
+        rows["name"] = "dayle";
+        Assert.True(rows.OffsetExists("name"));
+        Assert.Equal("dayle", rows["name"]);
+        rows.Forget("name");
+        Assert.False(rows.OffsetExists("name"));
+        rows[null] = "jason";
+        Assert.Equal("jason", rows[0]);
+        rows[0] = "foo";
+        Assert.Equal("foo", rows["0"]);
+    }
+
+    [Fact]
+    public void OffsetExistsChecksForANonNullValueAtNumericAndNamedKeys()
+    {
+        var rows = new Collection(new object?[] { "foo", false, null });
+        Assert.True(rows.OffsetExists(0));
+        Assert.True(rows.OffsetExists(1));
+        Assert.False(rows.OffsetExists(2));
+        Assert.False(rows.OffsetExists(1000));
+        Assert.Null(rows[2]);
+        rows["k1"] = "foo";
+        rows["k2"] = null;
+        Assert.True(rows.OffsetExists("k1"));
+        Assert.False(rows.OffsetExists("k2"));
+        Assert.True(rows.Has("k2"));
+        Assert.False(rows.OffsetExists("k3"));
+    }
+
+    [Fact]
     public void GetOrPutReturnsExistingEntriesAndOnlyComputesMissingValues()
     {
         var rows = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", ["email"] = "foo", ["empty"] = null });
