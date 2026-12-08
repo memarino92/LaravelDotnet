@@ -7,6 +7,37 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void MedianReturnsTheMiddleValueOrAverageOfTheMiddlePair()
+    {
+        Assert.Equal(2L, LazyCollection.Make(new[] { 1, 2, 2, 4 }).Median());
+        var rows = LazyCollection.Make(new object?[] { null, 4, 1, 2 }).Map(value => new { foo = value });
+        Assert.Equal(2, rows.Median("foo"));
+        Assert.Equal(1.5, LazyCollection.Make(new[] { 1, 1, 2, 4 }).Map(value => new { foo = value }).Median("foo"));
+        Assert.Null(rows.Median("missing"));
+        Assert.Null(LazyCollection.Make().Median());
+    }
+
+    [Fact]
+    public void ModeKeepsTiesInOrderAndPreservesFractionalValues()
+    {
+        Assert.Equal(new object?[] { 1L, 2L }, LazyCollection.Make(new[] { 1, 2, 2, 1 }).Mode());
+        Assert.Equal(new object?[] { 3L }, LazyCollection.Make(new object?[] { null, 3 }).Mode());
+        Assert.Null(LazyCollection.Make(new object?[] { null, null }).Mode());
+        Assert.Equal(new object?[] { 1.5 }, LazyCollection.Make(new[] { 1.5, 1.5, 2.5 }).Mode());
+        var rows = LazyCollection.Make(new[] { 0.5, 0.7, 0.7 }).Map(value => new { foo = value });
+        Assert.Equal(new object?[] { 0.7 }, rows.Mode("foo"));
+        Assert.Null(rows.Mode("missing"));
+    }
+
+    [Fact]
+    public void MedianAndModeUseTheLastValueOfEachRepeatedSourceKey()
+    {
+        var rows = LazyCollection.Range(1, 3).KeyBy(_ => "same");
+        Assert.Equal(3, rows.Median());
+        Assert.Equal(new object?[] { 3L }, rows.Mode());
+    }
+
+    [Fact]
     public void ReduceAndReduceIntoPassOriginalKeysAndEveryOccurrence()
     {
         var rows = LazyCollection.Range(1, 3);

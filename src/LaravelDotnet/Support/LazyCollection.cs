@@ -55,6 +55,10 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public object? Median(string? path = null) => Collect().Median(path);
+
+    public object?[]? Mode(string? path = null) => Collect().Mode(path);
+
     public T Reduce<T>(Func<T, object?, string, T> reducer, T initial) =>
         this.Aggregate(initial, (carry, entry) => reducer(carry, entry.Value, entry.Key));
 
