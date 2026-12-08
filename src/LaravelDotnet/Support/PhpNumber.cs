@@ -5,6 +5,17 @@ namespace LaravelDotnet.Support;
 
 internal static partial class PhpNumber
 {
+    internal static string FloatText(double value)
+    {
+        var text = value.ToString("G14", CultureInfo.InvariantCulture);
+        var e = text.IndexOf('E');
+        if (e < 0) return text;
+        var mantissa = text[..e];
+        var exponent = int.Parse(text.AsSpan(e + 1), CultureInfo.InvariantCulture);
+        return (mantissa.Contains('.') ? mantissa : mantissa + ".0") + "E" +
+            exponent.ToString("+0;-0;0", CultureInfo.InvariantCulture);
+    }
+
     internal static string TrimFilter(string text) => text.Trim(' ', '\t', '\r', '\n', '\v');
 
     internal static bool IsFilterInteger(string text) => IntegerString().IsMatch(text) &&

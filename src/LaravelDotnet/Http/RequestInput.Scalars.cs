@@ -7,10 +7,23 @@ namespace LaravelDotnet.Http;
 
 public sealed partial class RequestInput
 {
+    public string String(string key, string? fallback = null, bool strict = false) => Input(key, fallback) switch
+    {
+        string text => text,
+        long number => number.ToString(CultureInfo.InvariantCulture),
+        double number => PhpNumber.FloatText(number),
+        _ when strict => fallback ?? "",
+        true => "1",
+        null or false => "",
+        _ => "Array"
+    };
+
+    public string Str(string key, string? fallback = null, bool strict = false) => String(key, fallback, strict);
+
     public Guid? Uuid(string key)
     {
         if (EmptyInput(key)) return null;
-        var digits = Str.UuidDigits(Input(key)) ?? throw new FormatException($"The input field '{key}' is not a UUID.");
+        var digits = Support.Str.UuidDigits(Input(key)) ?? throw new FormatException($"The input field '{key}' is not a UUID.");
         return Guid.ParseExact(digits, "N");
     }
 

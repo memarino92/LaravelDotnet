@@ -8,6 +8,30 @@ namespace LaravelDotnet.Tests.Http;
 
 public class TypedRequestInputTests
 {
+    [Theory]
+    [InlineData("123", "123", "123")]
+    [InlineData("\"456\"", "456", "456")]
+    [InlineData("123.456", "123.456", "123.456")]
+    [InlineData("\"123.456\"", "123.456", "123.456")]
+    [InlineData("\"0.000\"", "0.000", "0.000")]
+    [InlineData("\"abc\"", "abc", "abc")]
+    [InlineData("\"\"", "", "")]
+    [InlineData("true", "1", "default")]
+    [InlineData("null", "", "default")]
+    [InlineData("[]", "Array", "default")]
+    public async Task ReadsStringValues(string raw, string expected, string strict)
+    {
+        var request = new DefaultHttpContext().Request;
+        request.ContentType = "application/json";
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes("{\"field\":" + raw + "}"));
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Equal(expected, input.String("field"));
+        Assert.Equal(expected, input.Str("field"));
+        Assert.Equal(strict, input.String("field", "default", strict: true));
+        Assert.Equal("", input.String("missing"));
+        Assert.Equal("default", input.Str("missing", "default"));
+    }
+
     [Fact]
     public async Task RunsOnlyTheSelectedInputCallback()
     {

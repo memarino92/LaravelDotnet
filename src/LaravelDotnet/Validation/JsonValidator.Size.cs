@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Validation;
 
@@ -83,7 +84,7 @@ public sealed partial class JsonValidator
             {
                 JsonValueKind.String => value.GetString()!,
                 JsonValueKind.Number when value.TryGetInt64(out var integer) => integer.ToString(CultureInfo.InvariantCulture),
-                JsonValueKind.Number => FloatText(value.GetDouble()),
+                JsonValueKind.Number => PhpNumber.FloatText(value.GetDouble()),
                 JsonValueKind.True => "1",
                 _ => ""
             };
@@ -105,16 +106,5 @@ public sealed partial class JsonValidator
                 ? DecimalSize.Parse(text.Length.ToString(CultureInfo.InvariantCulture)) : null;
         }
 
-        public static string FloatText(double value)
-        {
-            var text = value.ToString("G14", CultureInfo.InvariantCulture);
-            var e = text.IndexOf('E');
-            if (e < 0)
-                return text;
-            var mantissa = text[..e];
-            var exponent = int.Parse(text.AsSpan(e + 1), CultureInfo.InvariantCulture);
-            return (mantissa.Contains('.') ? mantissa : mantissa + ".0") + "E" +
-                exponent.ToString("+0;-0;0", CultureInfo.InvariantCulture);
-        }
     }
 }

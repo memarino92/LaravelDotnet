@@ -39,7 +39,7 @@ public sealed partial class JsonValidator
     {
         JsonValueKind.String => value.GetString(),
         JsonValueKind.Number when value.TryGetInt64(out var integer) => integer.ToString(CultureInfo.InvariantCulture),
-        JsonValueKind.Number => SizeLimit.FloatText(value.GetDouble()),
+        JsonValueKind.Number => PhpNumber.FloatText(value.GetDouble()),
         _ => null
     };
 
