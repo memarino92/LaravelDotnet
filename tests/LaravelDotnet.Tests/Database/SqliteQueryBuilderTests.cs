@@ -85,6 +85,21 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void FiltersGroupsByAliasWithBoundHavingComparisons()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(email); insert into users values ('a'), ('b'), ('b'), ('c')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").Select("email as label").GroupBy("email")
+            .OrHaving("label", "b").OrHaving("label", "=", "c").OrderBy("label");
+        Assert.Equal("select \"email\" as \"label\" from \"users\" group by \"email\" having \"label\" = @h0 or \"label\" = @h1 order by \"label\" asc", query.ToSql());
+        Assert.Equal(2L, query.Count(db));
+        Assert.Equal(1L, new SqliteQueryBuilder("users").GroupBy("email").Having("email", ">", "a").Having("email", "b").Count(db));
+    }
+
+    [Fact]
     public void AppliesGroupingBeforeOrderingAndPagination()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
