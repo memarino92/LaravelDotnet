@@ -2,6 +2,14 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static Dictionary<string, TResult> MapSpread<TResult>(object items, Func<IReadOnlyList<object?>, TResult> selector) =>
+        Map(items, (chunk, key) =>
+        {
+            if (chunk is not object?[] values)
+                throw new ArgumentException("Each spread row must be an indexed list.", nameof(items));
+            return selector([.. values, key]);
+        });
+
     public static Dictionary<string, TResult> Map<TResult>(object items, Func<object?, TResult> selector) =>
         Map(items, (value, _) => selector(value));
 
