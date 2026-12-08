@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+On a memoized tag view, `GetOrElse(key, factory)` computes a fallback on a miss. `GetMultipleOrElse(keys, factory)` calls the factory once per distinct missing key. Each fallback belongs to that read, so the next lookup can supply a different one.
+
 Memoized tagged reads and single-key mutations accept the same enum keys as live tagged caches. `memo.Tags("foo").Get(Entry.Name)` shares the memoized entry for that member's backing key.
 
 On a memoized tag view, `Flush()` invalidates the selected tags and refreshes all tagged reads on the next lookup. Untagged memoized reads retain their values. `Clear()` clears the entire underlying store and its memoized tagged and untagged reads.

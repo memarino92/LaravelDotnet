@@ -20,6 +20,15 @@ public sealed class MemoizedTaggedCache
     }
 
     public object? Get<T>(T key, object? fallback = null) where T : struct, Enum => Get(EnumNames<T>.Key(key), fallback);
+
+    public object? GetOrElse(string key, Func<object?> fallback) => Get(key) ?? fallback();
+
+    public Dictionary<string, object?> GetMultipleOrElse(IEnumerable<string> keys, Func<object?> fallback)
+    {
+        var result = GetMultiple(keys);
+        foreach (var key in result.Keys) result[key] ??= fallback();
+        return result;
+    }
     public bool Put<T>(T key, object? value, TimeSpan? ttl = null) where T : struct, Enum => Put(EnumNames<T>.Key(key), value, ttl);
     public bool Add<T>(T key, object? value, TimeSpan? ttl = null) where T : struct, Enum => Add(EnumNames<T>.Key(key), value, ttl);
     public bool Touch<T>(T key, TimeSpan ttl) where T : struct, Enum => Touch(EnumNames<T>.Key(key), ttl);
