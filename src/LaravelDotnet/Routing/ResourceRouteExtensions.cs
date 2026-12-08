@@ -5,12 +5,18 @@ namespace LaravelDotnet.Routing;
 
 /// <summary>Endpoint handlers for a resource. Omitted handlers leave their routes unregistered.</summary>
 public sealed record ResourceActions(Delegate? Index = null, Delegate? Create = null, Delegate? Store = null,
-    Delegate? Show = null, Delegate? Edit = null, Delegate? Update = null, Delegate? Destroy = null);
+    Delegate? Show = null, Delegate? Edit = null, Delegate? Update = null, Delegate? Destroy = null)
+{
+    public string? ResourceName { get; init; }
+    public IReadOnlyDictionary<string, string>? Names { get; init; }
+}
 
 public enum SingletonMode { Default, Creatable, Destroyable }
 
 public static class ResourceRouteExtensions
 {
+    private sealed class CustomResourceName;
+
     /// <summary>Groups nested resources under a named member of a parent resource.</summary>
     public static RouteGroupBuilder MapLaravelResourceGroup(this IEndpointRouteBuilder endpoints, string path, string parameter)
     {
@@ -68,7 +74,7 @@ public static class ResourceRouteExtensions
     private static RouteGroupBuilder MapActions(IEndpointRouteBuilder endpoints, string path, string member, ResourceActions actions)
     {
         ArgumentNullException.ThrowIfNull(actions);
-        var group = ResourceGroup(endpoints, path);
+        var group = ResourceGroup(endpoints, path, actions);
         if (actions.Index is { } index) group.MapLaravelGet("", index).WithName("index");
         if (actions.Create is { } create) group.MapLaravelGet("/create", create).WithName("create");
         if (actions.Store is { } store) group.MapLaravelPost("", store).WithName("store");
@@ -79,13 +85,25 @@ public static class ResourceRouteExtensions
         return group;
     }
 
-    private static RouteGroupBuilder ResourceGroup(IEndpointRouteBuilder endpoints, string path)
+    private static RouteGroupBuilder ResourceGroup(IEndpointRouteBuilder endpoints, string path, ResourceActions? actions = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         path = path.Trim('/');
         var name = path[(path.LastIndexOf('/') + 1)..];
         if (name.Length == 0 || path.Contains('.'))
             throw new ArgumentException("Supply a resource path such as users or admin/users.", nameof(path));
-        return endpoints.MapGroup("/" + path).WithNamePrefix(name + ".");
+        var group = endpoints.MapGroup("/" + path);
+        var overrides = actions?.Names?.ToDictionary(StringComparer.Ordinal);
+        var resourceName = actions?.ResourceName;
+        ((IEndpointConventionBuilder)group).Finally(endpoint =>
+        {
+            if (endpoint.Metadata.OfType<CustomResourceName>().Any()) return;
+            var action = endpoint.Metadata.OfType<IEndpointNameMetadata>().LastOrDefault()?.EndpointName;
+            if (action is null) return;
+            var custom = overrides?.GetValueOrDefault(action);
+            RouteNameExtensions.SetName(endpoint, custom ?? (resourceName ?? name) + "." + action);
+            if (custom is not null || resourceName is not null) endpoint.Metadata.Add(new CustomResourceName());
+        });
+        return group;
     }
 }

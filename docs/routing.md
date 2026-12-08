@@ -48,6 +48,8 @@ For a single resource at a fixed URL, use `MapLaravelSingleton("avatar", actions
 
 Nest a resource under `app.MapLaravelResourceGroup("videos", "video:slug")`. Calling `MapLaravelSingleton("thumbnail", actions)` on that group gives `videos.thumbnail.show` the path `/videos/{video}/thumbnail`. Named links and incoming model resolution both use the parent's slug. Resource groups can nest multiple levels.
 
+To change generated names, set `ResourceActions.ResourceName` for the entire resource or supply a `Names` dictionary for individual actions. For example, mapping `"show"` to `"profile"` lets a handler generate the resource's URL with `context.RouteUrl("profile")`. Unchanged actions retain their conventional names.
+
 ## Route metadata
 
 Call `WithRouteMetadata` on a route or group to attach a dictionary of application data. Child routes inherit the group's fields. Nested dictionaries merge by key, and a child list replaces the inherited list. Call `SetRouteMetadata` to replace all inherited fields. Handlers can read a dotted path such as `context.GetRouteMetadata("head.title", "Home")` or get a copy of the entire dictionary with `context.GetRouteMetadata()`. [Laravel route metadata tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RouteRegistrarTest.php)
