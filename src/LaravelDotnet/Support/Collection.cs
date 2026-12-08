@@ -1081,6 +1081,30 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection MapToGroups(Func<object?, string, (string Key, object? Value)> selector) =>
         MapToDictionary(selector).Map(values => new Collection(values));
 
+    public Collection GroupBy(string path, bool preserveKeys = false) => GroupByValue(FieldSelector(path), preserveKeys);
+
+    public Collection GroupByValue(Func<object?, object?> selector, bool preserveKeys = false) =>
+        GroupByValue((value, _) => selector(value), preserveKeys);
+
+    public Collection GroupByValue(Func<object?, string, object?> selector, bool preserveKeys = false)
+    {
+        var groups = new Dictionary<string, Collection>(StringComparer.Ordinal);
+        foreach (var (key, value) in items)
+        {
+            var selected = selector(Arr.Copy(value), key);
+            IEnumerable<object?> memberships = Arr.Accessible(selected)
+                ? Arr.Entries(selected!).Select(entry => entry.Value) : [selected];
+            foreach (var membership in memberships)
+            {
+                var name = membership is Enum member ? EnumNames.Key(member) : Arr.RowKey(membership);
+                if (!groups.TryGetValue(name, out var group)) groups[name] = group = new Collection();
+                var entryKey = preserveKeys ? key : group.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                group.items[entryKey] = Arr.Copy(value);
+            }
+        }
+        return new Collection(groups);
+    }
+
     public Collection MapWithKeys<T>(Func<object?, IEnumerable<KeyValuePair<string, T>>> selector) =>
         new(Arr.MapWithKeys(items, selector));
 
