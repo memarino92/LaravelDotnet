@@ -59,6 +59,18 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Guid? Uuid(string path) => DataIdentifiers.ReadUuid(Get(path), path);
 
+    public string String(string path, string? fallback = null, bool strict = false) =>
+        DataString.Read(Get(path, fallback), strict) ?? fallback ?? "";
+
+    public string Str(string path, string? fallback = null, bool strict = false) => String(path, fallback, strict);
+
+    public string StringOrElse(string path, Func<string?> fallback, bool strict = false)
+    {
+        var missing = new object();
+        var value = Get(path, missing);
+        return (ReferenceEquals(value, missing) ? null : DataString.Read(value, strict)) ?? fallback() ?? "";
+    }
+
     public bool? Boolean(string path, bool? fallback = false, bool strict = false)
     {
         var value = Get(path, fallback);

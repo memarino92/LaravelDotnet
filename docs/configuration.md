@@ -4,6 +4,8 @@
 
 `fluent.Only("name", "developer.city")` returns a copied map containing the selected paths, retaining present null values and skipping missing paths. `Except` returns a copied map with the specified paths removed.
 
+`fluent.String("user.name")` and its alias `Str` return .NET strings. Numeric inputs use invariant formatting and existing strings retain their spelling. Strict mode uses the fallback for arrays and booleans. `StringOrElse` computes the fallback on demand.
+
 `fluent.Boolean("user.active")` recognizes boolean values and strings such as `"on"` and `"yes"`. Use `Boolean(path, null, strict: true)` to distinguish a false value from missing, blank, or unrecognized input. `BooleanOrElse` accepts a fallback factory.
 
 `fluent.Array()` copies all attributes. Pass a list of paths to select fields or one path to read its value as a dictionary. A scalar occupies key `"0"`, a missing field returns an empty dictionary, and a nested `Fluent` supplies its attributes.
