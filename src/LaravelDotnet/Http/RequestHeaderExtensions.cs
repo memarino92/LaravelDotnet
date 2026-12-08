@@ -4,6 +4,18 @@ namespace LaravelDotnet.Http;
 
 public static class RequestHeaderExtensions
 {
+    public static string? BearerToken(this HttpRequest request)
+    {
+        const string scheme = "Bearer ";
+        var header = request.Headers.Authorization.FirstOrDefault();
+        if (header is null) return null;
+        var position = header.LastIndexOf(scheme, StringComparison.OrdinalIgnoreCase);
+        if (position < 0) return null;
+        var start = position + scheme.Length;
+        var comma = header.IndexOf(',', start);
+        return comma < 0 ? header[start..] : header[start..comma];
+    }
+
     public static bool IsAjax(this HttpRequest request) =>
         request.Headers["X-Requested-With"].FirstOrDefault() == "XMLHttpRequest";
 
