@@ -5,6 +5,32 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(1, 33.33)]
+    [InlineData(2, 50.0)]
+    [InlineData(3, 16.67)]
+    [InlineData(5, 0.0)]
+    public void PercentageCountsTheShareOfMatchingEntries(int target, double expected)
+    {
+        var rows = new Collection(new[] { 1, 1, 2, 2, 2, 3 });
+        Assert.Equal(expected, rows.Percentage(value => Equals(value, target)));
+    }
+
+    [Fact]
+    public void PercentageSupportsNestedRowsKeysAndPrecision()
+    {
+        var rows = new Collection(new[] { "foo", "bar", "bar", "baz" }
+            .Select(foo => new Dictionary<string, object?> { ["foo"] = foo }));
+        double? Share(string field) => rows.Percentage(row => Equals(((Dictionary<string, object?>)row!)["foo"], field));
+        Assert.Equal(25.0, Share("foo"));
+        Assert.Equal(50.0, Share("bar"));
+        Assert.Equal(25.0, Share("baz"));
+        Assert.Equal(0.0, Share("test"));
+        Assert.Equal(30.0, rows.Percentage((_, key) => key == "0", precision: -1));
+        Assert.Equal(13.0, Collection.Range(1, 8).Percentage(value => Equals(value, 1), precision: 0));
+        Assert.Null(new Collection().Percentage(_ => throw new InvalidOperationException()));
+    }
+
     [Fact]
     public void NeighborsUseTheFirstMatchingValueInIterationOrder()
     {
