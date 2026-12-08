@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void PrependInsertsAtTheFrontAndDistinguishesAnOmittedKey()
+    {
+        var rows = new Collection(new[] { "one", "two", "three", "four" });
+        Assert.Same(rows, rows.Prepend("zero"));
+        Assert.Equal(new[] { "zero", "one", "two", "three", "four" }, rows.All().Values);
+        var named = new Collection(new Dictionary<string, object?> { ["one"] = 1, ["two"] = 2 });
+        named.Prepend(0, "zero");
+        Assert.Equal(new[] { "zero", "one", "two" }, named.All().Keys);
+        named.Prepend(1, null).Prepend(2, "");
+        Assert.Equal(new[] { "", "zero", "one", "two" }, named.All().Keys);
+        Assert.Equal(2, named.First());
+    }
+
+    [Fact]
+    public void UnshiftKeepsArgumentOrderAndCanInsertANestedArrayAsOneEntry()
+    {
+        var rows = new Collection(new[] { 4, 5, 6 });
+        Assert.Same(rows, rows.Unshift((object)new[] { "a", "b", "c" }));
+        rows.Unshift("Jonny", "from", "Laroe").Unshift();
+        var values = rows.All().Values.ToArray();
+        Assert.Equal(new object?[] { "Jonny", "from", "Laroe" }, values[..3]);
+        Assert.Equal(new object?[] { "a", "b", "c" }, Assert.IsType<object?[]>(values[3]));
+        Assert.Equal(new object?[] { 4, 5, 6 }, values[4..]);
+    }
+
+    [Fact]
     public void ForgetRemovesLiteralKeysAndKeepsTheRemainingEntriesInPlace()
     {
         var indexed = new Collection(new[] { "foo", "bar", "baz" });
