@@ -525,6 +525,28 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
         return Filter((_, key) => other.items.ContainsKey(key));
     }
 
+    public Collection Intersect(object? source) => FilterSetValues(source, include: true);
+
+    public Collection Diff(object? source) => FilterSetValues(source, include: false);
+
+    private Collection FilterSetValues(object? source, bool include)
+    {
+        var other = source as Collection ?? new Collection(source);
+        var values = other.items.Values.Select(value => DataString.Read(value, strict: false)).ToHashSet(StringComparer.Ordinal);
+        return Filter(value => values.Contains(DataString.Read(value, strict: false)) == include);
+    }
+
+    public Collection IntersectUsing(object? source, Comparison<object?> compare) => FilterSetValues(source, compare, include: true);
+
+    public Collection DiffUsing(object? source, Comparison<object?> compare) => FilterSetValues(source, compare, include: false);
+
+    private Collection FilterSetValues(object? source, Comparison<object?> compare, bool include)
+    {
+        var other = source as Collection ?? new Collection(source);
+        var values = new SortedSet<object?>(other.items.Values, Comparer<object?>.Create(compare));
+        return Filter(value => values.Contains(value) == include);
+    }
+
     public Collection DiffKeys(object? source)
     {
         var other = source as Collection ?? new Collection(source);
