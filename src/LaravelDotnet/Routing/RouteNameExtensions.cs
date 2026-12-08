@@ -1,3 +1,4 @@
+using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
@@ -36,4 +37,7 @@ public static class RouteNameExtensions
 
     public static string? CurrentRouteName(this HttpContext context) =>
         context.GetEndpoint()?.Metadata.GetMetadata<IEndpointNameMetadata>()?.EndpointName;
+
+    public static bool RouteIs(this HttpContext context, params string[] patterns) =>
+        context.CurrentRouteName() is { } name && Str.IsAny(patterns, name);
 }

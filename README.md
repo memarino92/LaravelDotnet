@@ -54,6 +54,8 @@ Constrain a route or group with `WhereNumber("id")`, `WhereAlpha`, `WhereAlphaNu
 
 For a group of named routes, `app.MapGroup("/api").WithNamePrefix("api.")` turns a child named `users` into `api.users`. Prefixes compose across nested groups. Include the separator in the prefix. Use `AppendName` to build a route name in pieces and `context.CurrentRouteName()` to read the selected endpoint's name.
 
+Use `context.RouteIs("admin.*", "dashboard")` to match the current route name. The same wildcard matching is available through `LaravelDotnet.Support.Str.Is(pattern, value)` and `Str.IsAny(patterns, value)`. An asterisk matches any number of characters. Pass `ignoreCase: true` when using the string helpers for case-insensitive matching. [Laravel string tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Support/SupportStrTest.php)
+
 ## Resolve a model from a route
 
 Register an `IRouteModelResolver<Post>` in dependency injection and declare a `RouteModel<Post>` handler parameter. The resolver receives the URL value, the optional binding field, and the request cancellation token. Return a model on success or null when the record is missing.
