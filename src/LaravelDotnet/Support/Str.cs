@@ -6,6 +6,22 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Words(string value, int words = 100, string end = "...")
+    {
+        if (words <= 0) return value;
+
+        var index = 0;
+        while (index < value.Length && char.IsWhiteSpace(value[index])) index++;
+        for (var count = 0; count < words && index < value.Length; count++)
+        {
+            while (index < value.Length && !char.IsWhiteSpace(value[index])) index++;
+            while (index < value.Length && char.IsWhiteSpace(value[index])) index++;
+        }
+
+        if (index == value.Length) return value;
+        return string.Concat(value.AsSpan(0, index).TrimEnd(" \t\n\r\0\v"), end);
+    }
+
     public static string Swap(IReadOnlyDictionary<string, string> replacements, string subject)
     {
         var candidates = replacements.Where(pair => pair.Key.Length > 0)
