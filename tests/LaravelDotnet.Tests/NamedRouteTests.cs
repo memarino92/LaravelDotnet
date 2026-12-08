@@ -125,6 +125,8 @@ public sealed class NamedRouteApp : IAsyncLifetime
         app.MapLaravelGet("/", () => "home").WithName("home");
         app.MapLaravelGet("foo/{baz}/breeze/{boom}", () => "bar").WithName("bar");
         app.MapLaravelGet("post/{post}/{method?}", () => "post").WithName("post.method");
+        app.MapLaravelGet("tenantPostUser/{tenant}/{post}/{user}/{method?}", () => "post").WithName("tenant.post.user");
+        app.MapLaravelGet("tenantSlugPost/{tenant:slug}/{post}", () => "post").WithName("tenant.slug.post");
         app.MapLaravelGet("posts/{post:slug?}", (string? post) => post ?? "index").WithName("posts.show");
         app.MapLaravelGet("/latest", (HttpContext context) =>
             Results.LocalRedirect(context.RouteUrl("posts.show", new { post = "first-post" }, absolute: false)));
