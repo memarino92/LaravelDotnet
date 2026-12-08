@@ -43,8 +43,11 @@ public static partial class Arr
     }
 
     internal static string ReindexNumericKey(string key, ref int nextIndex) =>
-        long.TryParse(key, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var index) &&
-        key == index.ToString(CultureInfo.InvariantCulture) ? (nextIndex++).ToString(CultureInfo.InvariantCulture) : key;
+        TryNumericKey(key, out _) ? (nextIndex++).ToString(CultureInfo.InvariantCulture) : key;
+
+    internal static bool TryNumericKey(string key, out long index) =>
+        long.TryParse(key, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out index) &&
+        key == index.ToString(CultureInfo.InvariantCulture);
 
     public static Dictionary<string, object?> Where(object items, Func<object?, string, bool> predicate)
     {

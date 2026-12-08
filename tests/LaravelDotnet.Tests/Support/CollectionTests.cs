@@ -6,6 +6,26 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void ConcatAppendsSequenceAndCollectionValuesAndIgnoresTheirKeys()
+    {
+        var original = new Collection(new[] { 4, 5, 6 });
+        var named = new Dictionary<string, object?> { ["who"] = "Jonny", ["preposition"] = "from", ["where"] = "Laroe" };
+        var rows = original.Concat(new[] { "a", "b", "c" }).Concat(named).Concat(new Collection(named));
+        Assert.Equal(new object?[] { 4, 5, 6, "a", "b", "c", "Jonny", "from", "Laroe", "Jonny", "from", "Laroe" }, rows.All().Values);
+        Assert.Equal("Laroe", rows.Get("11"));
+        Assert.Equal(3, original.Count);
+    }
+
+    [Fact]
+    public void ConcatAppendsAfterTheLargestIntegerKeyAndPreservesExistingKeys()
+    {
+        var original = new Collection(new Dictionary<string, object?> { ["08"] = "text", ["5"] = 5, ["2"] = 2 });
+        Assert.Equal(new[] { "08", "5", "2", "6" }, original.Concat(new[] { 6 }).All().Keys);
+        var negative = new Collection(new Dictionary<string, object?> { ["-5"] = 1 });
+        Assert.Equal(2, negative.Concat(new[] { 2 }).Get("-4"));
+    }
+
+    [Fact]
     public void FlipExchangesKeysWithStringAndIntegerValuesOnly()
     {
         var rows = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", ["framework"] = "laravel",

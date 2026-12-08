@@ -78,6 +78,22 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Concat(IEnumerable source)
+    {
+        var result = new Collection(items);
+        long? highest = null;
+        foreach (var key in items.Keys)
+            if (Arr.TryNumericKey(key, out var index) && (highest is null || index > highest))
+                highest = index;
+
+        foreach (var (_, value) in Arr.IterableEntries(source))
+        {
+            highest = checked((highest ?? -1) + 1);
+            result.items.Add(highest.Value.ToString(System.Globalization.CultureInfo.InvariantCulture), Arr.Copy(value));
+        }
+        return result;
+    }
+
     public Collection Flip()
     {
         var flipped = new Dictionary<string, object?>(StringComparer.Ordinal);
