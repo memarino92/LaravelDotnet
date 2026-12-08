@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.Reject(items, (value, key) => key == "internal")` excludes matching entries and preserves the order and keys of the remaining entries.
+
 `Arr.Every(items, predicate)` and `Arr.Some(items, predicate)` pass the value and key to the predicate and stop as soon as the result is known. On empty input, `Every` returns true and `Some` returns false.
 
 `Arr.Select(rows, "name", "age")` projects each row onto the requested literal keys and keeps its outer key. Missing fields are skipped. Present null dictionary entries are retained, while null object properties are omitted.

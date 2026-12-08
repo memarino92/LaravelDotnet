@@ -5,6 +5,12 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static Dictionary<string, object?> Reject(object items, Func<object?, string, bool> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+        return Where(items, (value, key) => !predicate(value, key));
+    }
+
     public static Dictionary<string, object?> Take(object items, int limit)
     {
         var entries = Entries(items);
