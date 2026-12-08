@@ -6,6 +6,10 @@ Work one observable contract at a time. Select a case from the pinned Laravel te
 
 After pushing the feature branch and opening its pull request, run `./tools/complete-port-pr.ps1 -Number 123` with the GitHub CLI authenticated. The command waits for the PR's verification workflow and all reported checks, rebase merges the tested commit, fast-forwards the checkout, and cleans up the merged branch. Rerunning it after a successful merge resumes cleanup. It preserves branch tips that have advanced since the merge.
 
+## Verify the distributable package
+
+After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, README, and NuGet license expression match the repository. CI runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
+
 ## Refresh reference cases
 
 With PHP 8.2+ CLI, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` if PHP is outside your PATH.
