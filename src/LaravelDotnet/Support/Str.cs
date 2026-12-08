@@ -5,6 +5,17 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static int Length(string value) => value.EnumerateRunes().Count();
+
+    public static string? CharAt(string value, int index)
+    {
+        if (index < 0) index += Length(value);
+        if (index < 0 || index >= value.Length) return null;
+        foreach (var rune in value.EnumerateRunes())
+            if (index-- == 0) return rune.ToString();
+        return null;
+    }
+
     public static string Repeat(string value, int times)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(times);

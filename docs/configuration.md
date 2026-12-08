@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.Length("A🚀")` returns 2. `Str.CharAt(value, index)` uses zero-based Unicode code-point indexes, accepts negative indexes from the end, and returns null outside the string.
+
 `Str.Repeat("ab", 3)` returns `ababab`. The count must be nonnegative. `Str.Reverse("A🚀B")` returns `B🚀A` by reversing Unicode code points.
 
 `Str.Start("assets", "/")` returns `/assets`, and `Str.Finish("assets///", "/")` returns `assets/`. Each helper keeps exactly one copy of the supplied prefix or suffix at that end.
