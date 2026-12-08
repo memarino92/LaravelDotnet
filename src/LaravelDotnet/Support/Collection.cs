@@ -44,6 +44,18 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public bool IsEmpty => Count == 0;
     public bool IsNotEmpty => Count != 0;
 
+    public Collection WhenEmpty(Func<Collection, Collection?> callback, Func<Collection, Collection?>? otherwise = null) =>
+        (IsEmpty ? callback : otherwise)?.Invoke(this) ?? this;
+
+    public Collection WhenNotEmpty(Func<Collection, Collection?> callback, Func<Collection, Collection?>? otherwise = null) =>
+        (IsNotEmpty ? callback : otherwise)?.Invoke(this) ?? this;
+
+    public Collection UnlessEmpty(Func<Collection, Collection?> callback, Func<Collection, Collection?>? otherwise = null) =>
+        WhenNotEmpty(callback, otherwise);
+
+    public Collection UnlessNotEmpty(Func<Collection, Collection?> callback, Func<Collection, Collection?>? otherwise = null) =>
+        WhenEmpty(callback, otherwise);
+
     public Collection When(object? condition, Func<Collection, object?, Collection?> callback,
         Func<Collection, object?, Collection?>? otherwise = null) =>
         (Arr.Truthy(condition) ? callback : otherwise)?.Invoke(this, condition) ?? this;

@@ -2,6 +2,8 @@
 
 ## Collections
 
+`WhenEmpty(rows => ...)` and `WhenNotEmpty(rows => ...)` choose a callback based on the number of entries. Both accept an optional second callback for the opposite case. `UnlessEmpty` and `UnlessNotEmpty` provide the inverse conditions.
+
 `When(condition, callback, otherwise)` runs the callback when the condition is truthy under Laravel's rules. `Unless` runs it when the condition is falsy. Both callbacks receive the collection and the original condition. The optional alternative runs when the primary callback is skipped. A null callback result continues the chain with the original collection.
 
 `SelectFields("first", "email")` projects each row into a dictionary with the requested fields, skips missing fields and preserves the outer keys. Pass null to copy all rows or use `SelectFieldsFrom(fields)` with a collection of field names.
