@@ -291,6 +291,35 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ConvertsLikeWildcardsForCaseSensitiveSqliteMatching()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(description); insert into users values ('Hell* World?!'), ('hell* World?!'), ('Hello World?!')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").WhereLike("description", "Hell* _orld?%", true);
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"description\" glob @p0", command.CommandText);
+        Assert.Equal("Hell[*] ?orld[?]*", command.Parameters["@p0"].Value);
+        using var reader = command.ExecuteReader();
+        Assert.True(reader.Read());
+        Assert.Equal("Hell* World?!", reader.GetString(0));
+        Assert.False(reader.Read());
+    }
+
+    [Fact]
+    public void CombinesLikeAndGlobWithNegationAndAlternatives()
+    {
+        var query = new SqliteQueryBuilder("users").WhereLike("name", "John%").OrWhereLike("name", "Jane%", true)
+            .WhereNotLike("name", "%Doe%", true).OrWhereNotLike("name", "%Smith%");
+        using var db = new SqliteConnection("Data Source=:memory:");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"name\" like @p0 or \"name\" glob @p1 and \"name\" not glob @p2 or \"name\" not like @p3", command.CommandText);
+        Assert.Equal(new[] { "John%", "Jane*", "*Doe*", "%Smith%" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

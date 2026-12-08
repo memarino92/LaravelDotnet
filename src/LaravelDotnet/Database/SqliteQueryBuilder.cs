@@ -95,6 +95,29 @@ public sealed class SqliteQueryBuilder(string table)
         return name;
     }
 
+    public SqliteQueryBuilder WhereLike(string column, string pattern, bool caseSensitive = false) =>
+        AddPattern("and", column, pattern, caseSensitive, false);
+
+    public SqliteQueryBuilder OrWhereLike(string column, string pattern, bool caseSensitive = false) =>
+        AddPattern("or", column, pattern, caseSensitive, false);
+
+    public SqliteQueryBuilder WhereNotLike(string column, string pattern, bool caseSensitive = false) =>
+        AddPattern("and", column, pattern, caseSensitive, true);
+
+    public SqliteQueryBuilder OrWhereNotLike(string column, string pattern, bool caseSensitive = false) =>
+        AddPattern("or", column, pattern, caseSensitive, true);
+
+    private SqliteQueryBuilder AddPattern(string conjunction, string column, string pattern, bool caseSensitive, bool negate)
+    {
+        ArgumentNullException.ThrowIfNull(pattern);
+        var comparison = caseSensitive ? "glob" : "like";
+        if (negate) comparison = "not " + comparison;
+        if (caseSensitive)
+            pattern = pattern.Replace("*", "[*]").Replace("?", "[?]").Replace("%", "*").Replace("_", "?");
+        AddPredicate(conjunction, $"{Wrap(column)} {comparison} {Bind(pattern)}");
+        return this;
+    }
+
     public SqliteQueryBuilder WhereIn<T>(string column, IEnumerable<T> values) =>
         AddMembership("and", column, values, false);
 

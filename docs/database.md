@@ -26,6 +26,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereIn("id", ids)` matches any value in a sequence, and `WhereNotIn` excludes those values. Each item gets its own parameter. An empty inclusion list matches no rows, and an empty exclusion list matches all rows. Use `OrWhereIn` or `OrWhereNotIn` to append an alternative condition.
 
+`WhereLike("name", "Jane%")` uses SQLite LIKE, which ignores ASCII letter case by default. Pass `caseSensitive: true` to use SQLite GLOB with Laravel’s pattern conversion. In both modes, `%` matches any sequence and `_` matches one character. Use `WhereNotLike`, `OrWhereLike`, and `OrWhereNotLike` for exclusions and alternatives.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
