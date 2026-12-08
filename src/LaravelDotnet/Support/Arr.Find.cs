@@ -3,8 +3,31 @@ using System.Globalization;
 
 namespace LaravelDotnet.Support;
 
+public sealed class MultipleItemsFoundException(int count)
+    : InvalidOperationException($"Expected one matching item, found {count}.")
+{
+    public int Count { get; } = count;
+}
+
 public static partial class Arr
 {
+    public static object? Sole(object items, Func<object?, string, bool>? predicate = null)
+    {
+        object? match = null;
+        var count = 0;
+        foreach (var (key, value) in IterableEntries(items))
+        {
+            if (predicate is not null && !predicate(value, key)) continue;
+            if (++count == 1) match = value;
+        }
+        return count switch
+        {
+            0 => throw new KeyNotFoundException("No matching item was found."),
+            1 => Copy(match),
+            _ => throw new MultipleItemsFoundException(count)
+        };
+    }
+
     public static bool Every(object items, Func<object?, string, bool> predicate) =>
         IterableEntries(items).All(entry => predicate(entry.Value, entry.Key));
 
