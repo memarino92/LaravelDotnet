@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+`Chunk(size)` yields lazy collections containing up to `size` distinct keys. A repeated key updates its value within the current group. With `preserveKeys: false`, each group keeps every value and starts its keys at zero. Nonpositive sizes produce no groups.
+
 `SkipWhile`, `SkipUntil`, `TakeWhile`, and `TakeUntil` accept predicates on the value and optional key. Each operates on the leading run and preserves source keys. For example, `SkipUntilValue(3)` includes the first integer 3, and `TakeUntilValue(3)` stops just before it. The value variants use strict equality.
 
 `Skip(count)` skips leading entries. A negative count consumes the entire lazy source. `Slice(offset, length)` preserves keys and streams forward for nonnegative bounds. Omit the length to read the remainder. Negative offsets count from the end and negative lengths exclude trailing entries, so either requires collecting the source at enumeration time.
