@@ -1,5 +1,7 @@
 # JSON validation
 
+Use `decimal:2` for exactly two fractional digits, or `decimal:2,4` for an inclusive range. Send a JSON string such as `"1.20"` to preserve trailing zeros. The rule accepts signed decimal notation and enables numeric comparisons with `min`, `max`, `between`, and `size`.
+
 `digits:4` requires exactly four ASCII digits. `min_digits:4`, `max_digits:8`, and `digits_between:4,8` set inclusive bounds. Leading zeros count in strings, so `"0012"` passes `digits:4`.
 
 `starts_with:pre,alt` and `ends_with:.jpg,.png` accept any listed prefix or suffix. `doesnt_start_with` and `doesnt_end_with` reject a match. Comparisons are case-sensitive and apply to strings and numbers. Double-quote an alternative containing a comma.

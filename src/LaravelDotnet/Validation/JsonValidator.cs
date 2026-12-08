@@ -13,16 +13,16 @@ public sealed partial class JsonValidator
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
-        Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix
+        Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal
     }
     private sealed record Segment(string Name, bool Wildcard);
-    private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null);
+    private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null);
     private sealed record Field(Segment[] Path, Check[] Rules)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
         public bool Nullable { get; } = Rules.Any(r => r.Kind == Rule.Nullable);
         public bool Bail { get; } = Rules.Any(r => r.Kind == Rule.Bail);
-        public bool Numeric { get; } = Rules.Any(r => r.Kind is Rule.Integer or Rule.Numeric or Rule.IntegerStrict or Rule.NumericStrict);
+        public bool Numeric { get; } = Rules.Any(r => r.Kind is Rule.Integer or Rule.Numeric or Rule.IntegerStrict or Rule.NumericStrict or Rule.Decimal);
         public bool Array { get; } = Rules.Any(r => r.Kind == Rule.Array);
     }
     private readonly Field[] fields;
@@ -50,6 +50,8 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name == "decimal")
+            return new Check(Rule.Decimal, Places: DecimalPlaces.Parse(colon < 0 ? "" : token[(colon + 1)..]));
         if (name is "min" or "max" or "between" or "size" or "digits" or "digits_between" or "min_digits" or "max_digits")
             return new Check(Rule.SizeCheck, SizeLimit.Parse(name, colon < 0 ? "" : token[(colon + 1)..]));
         if (name is "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with")
@@ -156,6 +158,7 @@ public sealed partial class JsonValidator
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
                 Rule.Numeric or Rule.NumericStrict when !IsNumeric(value, rule == Rule.NumericStrict) => "must be a number.",
                 Rule.SizeCheck => check.Size!.ErrorFor(field, value),
+                Rule.Decimal => check.Places!.ErrorFor(value),
                 Rule.Affix => check.Affix!.ErrorFor(value),
                 _ => null
             };
