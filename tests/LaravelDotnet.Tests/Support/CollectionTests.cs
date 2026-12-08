@@ -6,6 +6,31 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void ValueReadsTheFirstRowContainingTheRequestedPath()
+    {
+        var rows = new Collection(new[] {
+            new { id = 1, name = "Hello", pivot = new { value = "foo" } },
+            new { id = 2, name = "World", pivot = new { value = "bar" } }
+        });
+        var second = rows.WhereIn("id", 2);
+        Assert.Equal("Hello", rows.Value("name"));
+        Assert.Equal("World", second.Value("name"));
+        Assert.Equal(new { value = "foo" }, rows.Value("pivot"));
+        Assert.Equal("foo", rows.Value("pivot.value"));
+        Assert.Equal("bar", second.Value("pivot.value"));
+    }
+
+    [Fact]
+    public void ValueSkipsMissingFieldsAndStopsAtAnExplicitNull()
+    {
+        var rows = new Collection(new object[] { new { id = 1 },
+            new Dictionary<string, object?> { ["name"] = null }, new { name = "later" } });
+        Assert.Null(rows.Value("name", "fallback"));
+        Assert.Equal("fallback", rows.Value("missing", "fallback"));
+        Assert.Equal("later", rows.WhereNotNull("name").Value("name"));
+    }
+
+    [Fact]
     public void InclusionFiltersCompareFieldValuesAndKeepTheOriginalRows()
     {
         var rows = new Collection(new object[] { new { v = 1 }, new { v = 2 }, new { v = 3 }, new { v = "3" }, new { v = 4 } });

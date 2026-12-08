@@ -49,6 +49,15 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public object? GetOrElse(string? key, Func<object?> fallback) =>
         items.TryGetValue(key ?? "", out var value) ? Arr.Copy(value) : fallback();
 
+    public object? Value(string path, object? fallback = null)
+    {
+        var segments = path.Split('.');
+        foreach (var row in items.Values)
+            if (Arr.HasRowPath(row, segments))
+                return Arr.Copy(Arr.ReadRowPath(row, segments, 0, fallback));
+        return fallback;
+    }
+
     public bool Has(params string?[] keys) => keys.All(key => items.ContainsKey(key ?? ""));
 
     public bool HasAny(params string?[] keys) => keys.Any(key => items.ContainsKey(key ?? ""));
