@@ -2,6 +2,47 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static Dictionary<string, object?> KeyBy(object items, string path)
+    {
+        var segments = path.Split('.');
+        return KeyBy(items, (row, _) =>
+        {
+            foreach (var segment in segments)
+                row = Accessible(row) ? GetField(row, segment) : ObjectField(row, segment);
+            return row;
+        });
+    }
+
+    private static object? GetField(object? row, string field) => TryKey(row, field, out var value) ? value : null;
+
+    private static object? ObjectField(object? item, string field)
+    {
+        if (item is null || item is string || item.GetType().IsValueType) return null;
+        const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
+        var property = item.GetType().GetProperty(field, flags);
+        return property is { GetMethod.IsPublic: true } && property.GetIndexParameters().Length == 0
+            ? property.GetValue(item) : item.GetType().GetField(field, flags)?.GetValue(item);
+    }
+
+    public static Dictionary<string, object?> KeyBy(object items, Func<object?, string, object?> selector)
+    {
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var (originalKey, row) in Entries(items))
+        {
+            var resolved = selector(row, originalKey);
+            var key = resolved switch
+            {
+                null => "",
+                bool flag => flag ? "1" : "0",
+                float or double or decimal => decimal.Truncate(Convert.ToDecimal(resolved, System.Globalization.CultureInfo.InvariantCulture)).ToString(System.Globalization.CultureInfo.InvariantCulture),
+                var value when Accessible(value) => throw new ArgumentException("An array cannot be used as a key."),
+                var value => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture) ?? ""
+            };
+            result[key] = Copy(row);
+        }
+        return result;
+    }
+
     public static Dictionary<string, object?> PrependKeysWith(object items, string prefix) =>
         Entries(items).ToDictionary(entry => prefix + entry.Key, entry => Copy(entry.Value), StringComparer.Ordinal);
 
@@ -19,10 +60,7 @@ public static partial class Arr
                 }
                 else if (item is not null && item is not string && !item.GetType().IsValueType)
                 {
-                    const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
-                    var property = item.GetType().GetProperty(field, flags);
-                    var value = property is { GetMethod.IsPublic: true } && property.GetIndexParameters().Length == 0
-                        ? property.GetValue(item) : item.GetType().GetField(field, flags)?.GetValue(item);
+                    var value = ObjectField(item, field);
                     if (value is not null) selected[field] = Copy(value);
                 }
             }

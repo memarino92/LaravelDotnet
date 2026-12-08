@@ -18,6 +18,8 @@
 
 `Arr.MapSpread(rows, args => ...)` maps indexed rows of any width. The callback receives the row values in order followed by the outer key. For example, the first row `[1, "a"]` in a list supplies `[1, "a", "0"]`.
 
+`Arr.KeyBy(rows, "id")` indexes complete rows by a field, including dotted paths through nested maps or public object members. A selector can compute the key from the row and original key. Later rows replace earlier ones when their keys match.
+
 `Arr.HasAll(items, "name", "user.city")` checks that every supplied path exists. Present null and empty values count. Calling it without any keys returns false.
 
 `Arr.String`, `Arr.Boolean`, `Arr.Integer`, and `Arr.Float` read typed scalar values by path. Pass a typed fallback for missing keys. A missing key without a fallback, a present null, or a mismatched type throws `ArgumentException`. Integer and floating-point results use `long` and `double`.
