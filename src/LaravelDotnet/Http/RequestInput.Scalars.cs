@@ -72,17 +72,10 @@ public sealed partial class RequestInput
         if (value is long integer) return integer;
         if (value is double native) return strict && !double.IsFinite(native) ? fallback : native;
         if (value is not string text) return strict ? fallback : ScalarCount(value);
-        if (strict) text = PhpNumber.TrimFilter(text);
+        if (strict) return PhpNumber.TryFilterFloat(text, out var filtered) ? filtered : fallback;
         var prefix = PhpNumber.NumericPrefix().Match(text);
-        if (!prefix.Success) return strict ? fallback : 0;
-        var number = double.Parse(prefix.ValueSpan, CultureInfo.InvariantCulture);
-        // PHP's float filter rejects a zero result when the input contains a nonzero digit, even in its exponent.
-        if (strict && (prefix.Length != text.Length || !IsFilterStart(text[0]) || !double.IsFinite(number) ||
-            (number == 0 && text.AsSpan().IndexOfAnyInRange('1', '9') >= 0))) return fallback;
-        return number;
+        return prefix.Success ? double.Parse(prefix.ValueSpan, CultureInfo.InvariantCulture) : 0;
     }
-
-    private static bool IsFilterStart(char first) => char.IsAsciiDigit(first) || first is '+' or '-' or '.';
 
     public double Clamp(string key, double min, double max, double fallback = 0)
     {

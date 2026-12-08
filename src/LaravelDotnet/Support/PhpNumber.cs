@@ -21,6 +21,17 @@ internal static partial class PhpNumber
     internal static bool IsFilterInteger(string text) => IntegerString().IsMatch(text) &&
         long.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _);
 
+    internal static bool TryFilterFloat(string source, out double number)
+    {
+        var text = TrimFilter(source);
+        number = 0;
+        if (text.Length == 0 || !(char.IsAsciiDigit(text[0]) || text[0] is '+' or '-' or '.')) return false;
+        // PHP rejects a zero result if even the exponent contains a nonzero digit.
+        return NumericPrefix().Match(text).Length == text.Length &&
+            double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out number) && double.IsFinite(number) &&
+            (number != 0 || text.AsSpan().IndexOfAnyInRange('1', '9') < 0);
+    }
+
     [GeneratedRegex(@"\A[+-]?(?:0|[1-9][0-9]*)\z", RegexOptions.NonBacktracking)]
     private static partial Regex IntegerString();
 
