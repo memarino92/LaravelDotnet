@@ -7,6 +7,31 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void EveryChecksFieldsComparisonsAndPredicatesIncludingEmptySources()
+    {
+        var empty = LazyCollection.Make();
+        Assert.True(empty.Every("key", "value"));
+        Assert.True(empty.Every(_ => false));
+        var ages = LazyCollection.Make(new[] { 18, 20, 20 }).Map(value => new { age = value });
+        Assert.False(ages.Every("age", 18));
+        Assert.True(ages.Every("age", ">=", 18));
+        Assert.True(ages.Every(row => (int)new Fluent(row!).Get("age")! >= 18));
+        Assert.False(ages.Every(row => (int)new Fluent(row!).Get("age")! >= 20));
+        Assert.True(LazyCollection.Make(new object?[2]).Every(value => value is null));
+        Assert.True(LazyCollection.Make(new[] { true, true }).Map(active => new { active }).Every("active"));
+        Assert.False(LazyCollection.Make(new[] { true, true, false }).Map(active => new { active }).Every("active"));
+    }
+
+    [Fact]
+    public void EveryStopsAtTheFirstFailingKey()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 5).TapEach(visits.Add);
+        Assert.False(rows.Every((_, key) => key != "2"));
+        Assert.Equal(new object?[] { 1, 2, 3 }, visits);
+    }
+
+    [Fact]
     public void PartitionPreservesKeysAndSupportsFieldsComparisonsAndCallbacks()
     {
         var rows = LazyCollection.Make(new Dictionary<string, object?> {
