@@ -728,6 +728,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void InsertOrIgnoreCountsInsertedRowsAndSkipsConflicts()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(email text unique not null)";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users");
+        var foo = new Dictionary<string, object?> { ["email"] = "foo" };
+        var bar = new Dictionary<string, object?> { ["email"] = "bar" };
+        Assert.Equal(1, users.InsertOrIgnore(db, foo));
+        Assert.Equal(0, users.InsertOrIgnore(db, foo));
+        Assert.Equal(1, users.InsertOrIgnore(db, new[] { foo, bar, bar }));
+        Assert.Equal(0, users.InsertOrIgnore(db, Array.Empty<Dictionary<string, object?>>()));
+        Assert.Equal(0, users.InsertOrIgnore(db, new Dictionary<string, object?>()));
+        Assert.Equal(2L, users.Count(db));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
