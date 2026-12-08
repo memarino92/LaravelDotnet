@@ -76,6 +76,8 @@ Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite 
 
 `Increment(connection, "votes")` adds one in the database. `Decrement` subtracts one. Supply a decimal amount to change the step, or use `IncrementEach` and `DecrementEach` with a dictionary of column amounts. Extra column assignments run in the same update and take precedence when a column appears in both dictionaries.
 
+`Upsert(connection, rows, ["email"], ["name"])` inserts new rows and updates only the name when an email already exists. The conflict columns must match a unique constraint. Omit the update list to update all supplied fields. An explicitly empty update list runs a regular insert and returns one on success for a nonempty batch.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
