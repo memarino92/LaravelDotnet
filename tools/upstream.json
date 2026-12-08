@@ -3,6 +3,12 @@
   "release": "v13.45.0",
   "commit": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
   "fixtures": {
+    "redirect-routes": {
+      "exporter": "export-redirect-fixtures.php",
+      "files": {
+        "tests/Integration/Routing/RouteRedirectTest.php": "e88ff8ae3b45399b5f10d1a9785db1aa97908263284d4cc01230a39d721fe0a4"
+      }
+    },
     "rate-limiter-keys": {
       "exporter": "export-rate-limiter-keys.php",
       "destination": "../src/LaravelDotnet/Cache/rate-limiter-keys.json",
