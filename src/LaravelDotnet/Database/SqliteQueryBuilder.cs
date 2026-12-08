@@ -549,20 +549,34 @@ public sealed class SqliteQueryBuilder(string table)
         CreateCommand(connection, transaction, ToSql());
 
     public bool Insert(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null)
+        => values.Count == 0 || Insert(connection, new[] { values }, transaction);
+
+    public bool Insert(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction = null)
     {
-        if (values.Count == 0) return true;
+        using var iterator = rows.GetEnumerator();
+        if (!iterator.MoveNext()) return true;
+        var columns = iterator.Current.Keys.ToArray();
+        if (columns.Length == 0) throw new ArgumentException("Batch rows require at least one column.", nameof(rows));
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
-        var fields = new List<string>(values.Count);
-        var placeholders = new List<string>(values.Count);
-        foreach (var (column, value) in values)
+        var tuples = new List<string>();
+        do
         {
-            fields.Add(Wrap(column));
-            var name = FormattableString.Invariant($"@p{placeholders.Count}");
-            placeholders.Add(name);
-            AddParameter(command, name, value);
-        }
-        command.CommandText = $"insert into {from} ({string.Join(", ", fields)}) values ({string.Join(", ", placeholders)})";
+            var row = iterator.Current;
+            if (row.Count != columns.Length)
+                throw new ArgumentException("Batch rows must have the same columns.", nameof(rows));
+            var placeholders = new List<string>(columns.Length);
+            foreach (var column in columns)
+            {
+                if (!row.TryGetValue(column, out var value))
+                    throw new ArgumentException("Batch rows must have the same columns.", nameof(rows));
+                var name = FormattableString.Invariant($"@p{command.Parameters.Count}");
+                placeholders.Add(name);
+                AddParameter(command, name, value);
+            }
+            tuples.Add($"({string.Join(", ", placeholders)})");
+        } while (iterator.MoveNext());
+        command.CommandText = $"insert into {from} ({string.Join(", ", columns.Select(Wrap))}) values {string.Join(", ", tuples)}";
         command.ExecuteNonQuery();
         return true;
     }
