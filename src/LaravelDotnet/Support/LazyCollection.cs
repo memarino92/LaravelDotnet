@@ -55,6 +55,28 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Pluck(string? valuePath, string? keyPath = null)
+    {
+        var keySegments = keyPath?.Split('.');
+        return PluckBy(valuePath, keySegments is null ? null : row => Arr.ReadRowPath(row, keySegments, 0));
+    }
+
+    public LazyCollection PluckBy(string? valuePath, Func<object?, object?>? keySelector)
+    {
+        var segments = valuePath?.Split('.') ?? [];
+        return PluckBy(row => Arr.ReadRowPath(row, segments, 0), keySelector);
+    }
+
+    public LazyCollection PluckBy(Func<object?, object?> valueSelector, Func<object?, object?>? keySelector = null)
+    {
+        if (keySelector is null) return new(() => Reindex(this.Select(pair => valueSelector(pair.Value))));
+        return new(() => this.Select(pair =>
+        {
+            var value = valueSelector(pair.Value);
+            return KeyValuePair.Create(Arr.RowKey(keySelector(pair.Value)), value);
+        }));
+    }
+
     public LazyCollection KeyBy(string path) => KeyBy(Collection.FieldSelector(path));
 
     public LazyCollection KeyBy(Func<object?, object?> selector) => KeyBy((row, _) => selector(row));

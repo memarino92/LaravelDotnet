@@ -12,6 +12,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `KeyBy(path)` streams whole rows under keys selected from a field. A callback may compute the key from the row and its original key. Repeated keys remain visible during iteration, and `All()` retains the last row for each key.
 
+`Pluck("profile.email")` streams field values with consecutive keys. Supply a second path to select the key from each row, or use `PluckBy` for callback selectors. Enumerating the result preserves duplicate selected keys, and materializing with `All()` keeps the last value for each key.
+
 `Get(key, fallback)` stops at the first loosely matching key and returns its value, including null. `GetOrElse(key, factory)` computes a fallback only when the key is missing. A null key returns null immediately without opening the source.
 
 `First()` and `Last()` return values and accept an optional predicate and fallback. `First` stops at the first match. `Last` tests entries in source order and retains the latest match. Use `FirstOrElse` or `LastOrElse` when the fallback should be computed only on a miss.

@@ -7,6 +7,34 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void PluckReadsFieldsFromObjectsAndMapsAndCanSelectKeys()
+    {
+        var rows = LazyCollection.Make(new object[] { new { name = "taylor", email = "foo" },
+            new Dictionary<string, object?> { ["name"] = "dayle", ["email"] = "bar" } });
+        Assert.Equal(new Dictionary<string, object?> { ["taylor"] = "foo", ["dayle"] = "bar" }, rows.Pluck("email", "name").All());
+        Assert.Equal(new object?[] { "foo", "bar" }, rows.Pluck("email").All().Values);
+        var users = LazyCollection.Make(new[] { new { name = "amir", skill = new { backend = "php/python" } },
+            new { name = "taylor", skill = new { backend = "php/asp/java" } } });
+        Assert.Equal(new object?[] { "php/python", "php/asp/java" }, users.Pluck("skill.backend").All().Values);
+        Assert.Equal(new object?[] { "amir (verified)", "taylor (verified)" },
+            users.PluckBy(row => $"{new Fluent(row!).Get("name")} (verified)").All().Values);
+        Assert.Equal(users.Pluck("name", "skill.backend").All(), users.PluckBy("name", row => new Fluent(row!).Get("skill.backend")).All());
+    }
+
+    [Fact]
+    public void PluckStreamsDuplicateKeysUntilMaterialized()
+    {
+        var rows = LazyCollection.Make(new[] { new { brand = "Tesla", color = "red" }, new { brand = "Pagani", color = "white" },
+            new { brand = "Tesla", color = "black" }, new { brand = "Pagani", color = "orange" } });
+        var visited = new List<string>();
+        var colors = rows.TapEach((_, key) => visited.Add(key)).Pluck("color", "brand");
+        Assert.Equal("red", colors.First());
+        Assert.Equal(new[] { "0" }, visited);
+        Assert.Equal(new[] { "Tesla", "Pagani", "Tesla", "Pagani" }, colors.Select(pair => pair.Key));
+        Assert.Equal(new Dictionary<string, object?> { ["Tesla"] = "black", ["Pagani"] = "orange" }, colors.All());
+    }
+
+    [Fact]
     public void KeyByUsesAttributesCallbacksEnumsAndCollectionKeys()
     {
         var users = new[] { new { rating = 1, name = (string?)"Taylor", status = Staff.Taylor },
