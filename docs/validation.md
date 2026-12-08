@@ -1,5 +1,7 @@
 # JSON validation
 
+`alpha_num` accepts Unicode letters, combining marks, and numbers. `alpha_dash` also allows the ASCII hyphen and underscore. Append `:ascii` to restrict either rule to ASCII. JSON numbers are checked using their PHP string representation.
+
 Use `alpha` for strings made of Unicode letters and combining marks, including accented letters and scripts such as Devanagari. `alpha:ascii` restricts letters to A–Z and a–z.
 
 The `ascii` rule accepts printable ASCII text, tab, line feed, carriage return, and the U+0010 and U+0013 control characters. Use `Str.IsAscii(text)` for the same character check outside validation. The helper treats null as an empty string.

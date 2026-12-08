@@ -93,7 +93,7 @@ public sealed partial class JsonValidator
             return DecimalSize.Parse(length.ToString(CultureInfo.InvariantCulture));
         }
 
-        private static string FloatText(double value)
+        public static string FloatText(double value)
         {
             var text = value.ToString("G14", CultureInfo.InvariantCulture);
             var e = text.IndexOf('E');
