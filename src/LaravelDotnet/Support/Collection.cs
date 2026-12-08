@@ -49,6 +49,12 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection MapWithKeys<T>(Func<object?, IEnumerable<KeyValuePair<string, T>>> selector) =>
+        new(Arr.MapWithKeys(items, selector));
+
+    public Collection MapWithKeys<T>(Func<object?, string, IEnumerable<KeyValuePair<string, T>>> selector) =>
+        new(Arr.MapWithKeys(items, selector));
+
     public Collection KeyBy(string path)
     {
         var segments = path.Split('.');
