@@ -14,7 +14,7 @@ public sealed partial class JsonValidator
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
-        RequiredArrayKeys, ArrayKeys, InArrayKeys
+        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -86,6 +86,7 @@ public sealed partial class JsonValidator
         "accepted" => Rule.Accepted, "declined" => Rule.Declined,
         "missing" => Rule.Missing, "prohibited" => Rule.Prohibited,
         "ascii" => Rule.Ascii,
+        "base64" => Rule.Base64,
         "alpha" => Rule.Alpha, "alpha:ascii" => Rule.AlphaAscii,
         "alpha_num" or "alphanum" => Rule.AlphaNum, "alpha_num:ascii" or "alphanum:ascii" => Rule.AlphaNumAscii,
         "alpha_dash" or "alphadash" => Rule.AlphaDash, "alpha_dash:ascii" or "alphadash:ascii" => Rule.AlphaDashAscii,
@@ -153,6 +154,8 @@ public sealed partial class JsonValidator
                 Rule.Required when IsEmpty(value, blank) => "is required.",
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
+                Rule.Base64 when kind != JsonValueKind.String || !IsCanonicalBase64(value.GetString()!) =>
+                    "must be a valid Base64 string.",
                 Rule.Alpha or Rule.AlphaAscii when !IsAlphabetic(value, rule) =>
                     "must only contain letters.",
                 Rule.AlphaNum or Rule.AlphaNumAscii when !IsAlphabetic(value, rule) =>
@@ -223,6 +226,19 @@ public sealed partial class JsonValidator
             .All(index => allowed.Contains(index.ToString(CultureInfo.InvariantCulture))),
         _ => false
     };
+
+    private static bool IsCanonicalBase64(string text)
+    {
+        const string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        if (text.Length == 0 || text.Length % 4 != 0) return false;
+        var padding = text.EndsWith("==", StringComparison.Ordinal) ? 2 : text.EndsWith('=') ? 1 : 0;
+        var digits = text.AsSpan(0, text.Length - padding);
+        if (digits.ContainsAnyExcept(alphabet)) return false;
+
+        // Unused bits in the final sextet must be zero for a canonical encoding.
+        var unusedBits = (1 << (2 * padding)) - 1;
+        return (alphabet.IndexOf(digits[^1]) & unusedBits) == 0;
+    }
 
     private static bool IsList(JsonElement value)
     {

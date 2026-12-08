@@ -378,6 +378,31 @@ public class JsonValidatorTests
                 errors.First(field));
     }
 
+    [Theory]
+    [InlineData("TGFyYXZlbA==", true)]
+    [InlineData("not-base64!", false)]
+    [InlineData("YQ", false)]
+    [InlineData("YQ==", true)]
+    [InlineData("YR==", false)]
+    [InlineData("YWI=", true)]
+    [InlineData("YWJ=", false)]
+    [InlineData("+///", true)]
+    [InlineData("YW Jj", false)]
+    [InlineData("AA=A", false)]
+    [InlineData("", false)]
+    public void RequiresCanonicalBase64(string text, bool passes)
+    {
+        var json = JsonSerializer.Serialize(new { foo = text });
+        Assert.Equal(passes, Validate(json, "required|base64").Count == 0);
+    }
+
+    [Fact]
+    public void RejectsNonStringBase64Values()
+    {
+        var errors = Validate("""{"foo":["array"]}""", "base64");
+        Assert.Equal("The foo field must be a valid Base64 string.", errors.First("foo"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
