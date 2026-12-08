@@ -81,6 +81,29 @@ public class PipelineTests
         Assert.Throws<InvalidOperationException>(() => PipelineBuilder.Send("foo").Pipe<Uppercase>().ThenReturn());
     }
 
+    [Fact]
+    public void CallsTheSelectedStageMethodWithItsArgumentsInOrder()
+    {
+        var stage = new ParameterStage();
+        using var services = new ServiceCollection().AddSingleton(stage).BuildServiceProvider();
+        var result = PipelineBuilder.Send("foo", services)
+            .Pipe<ParameterStage>((pipe, input, next) => pipe.Record(input, next, "one", "two"))
+            .ThenReturn();
+        Assert.Equal("foo", result);
+        Assert.Equal(new[] { "one", "two" }, stage.Parameters);
+    }
+
+    private sealed class ParameterStage : IPipe<string>
+    {
+        public string[] Parameters { get; private set; } = [];
+        public string Handle(string value, Func<string, string> next) => throw new InvalidOperationException();
+        public string Record(string value, Func<string, string> next, string first, string second)
+        {
+            Parameters = [first, second];
+            return next(value);
+        }
+    }
+
     private sealed class Uppercase : IPipe<string>
     {
         public string Handle(string value, Func<string, string> next) => next(value.ToUpperInvariant());
