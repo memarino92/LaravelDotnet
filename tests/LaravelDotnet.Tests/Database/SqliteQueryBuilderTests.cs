@@ -779,6 +779,23 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void UpdatesMatchingRowsWithBoundValuesAndRespectsAnOrderedLimit()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id integer primary key, email, name); insert into users(id) values (1),(2),(3)";
+        setup.ExecuteNonQuery();
+        var target = new SqliteQueryBuilder("users").Where("id", 1);
+        Assert.Equal(1, target.Update(db, new Dictionary<string, object?> { ["email"] = "foo", ["name"] = "bar" }));
+        Assert.Equal("bar", target.Value(db, "name"));
+        var limited = new SqliteQueryBuilder("users").Where("id", ">", 1).OrderByDesc("id").Limit(1);
+        Assert.Equal(1, limited.Update(db, new Dictionary<string, object?> { ["email"] = "latest" }));
+        var users = new SqliteQueryBuilder("users").OrderBy("id").Get(db, ["email"]);
+        Assert.Equal(new object?[] { "foo", null, "latest" }, users.Select(row => row["email"]));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

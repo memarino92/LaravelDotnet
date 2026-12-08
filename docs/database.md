@@ -70,6 +70,8 @@ Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite 
 
 `InsertGetId(connection, values)` inserts one row and returns its SQLite row ID as a `long`. Pass an integer key column as the third argument to return that column. An empty dictionary inserts the table’s default values. This method uses SQLite’s `RETURNING` clause and accepts an optional transaction.
 
+`query.Where("id", 1).Update(connection, values)` writes the supplied column values and returns SQLite’s affected-row count. With no filter it updates the whole table. A limit selects target row IDs using the query’s ordering and offset. Values are bound independently of filter parameters, and the optional transaction applies to the write.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
