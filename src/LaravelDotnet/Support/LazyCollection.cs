@@ -55,6 +55,24 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection WhereField(string? path) => WhereField(path, "=", true);
+
+    public LazyCollection WhereField(string? path, object? expected) => WhereField(path, "=", expected);
+
+    public LazyCollection WhereField(string? path, string comparison, object? expected) =>
+        Filter(Collection.FieldPredicate(path, comparison, expected));
+
+    public object? FirstWhere(string? path) => FirstWhere(path, "=", true);
+
+    public object? FirstWhere(string? path, object? expected) => FirstWhere(path, "=", expected);
+
+    public object? FirstWhere(string? path, string comparison, object? expected) =>
+        First(Collection.FieldPredicate(path, comparison, expected));
+
+    public object? FirstWhere(Func<object?, bool> predicate) => First(predicate);
+
+    public object? FirstWhere(Func<object?, string, bool> predicate) => First(predicate);
+
     public object? Sole(Func<object?, string, bool>? predicate = null) =>
         (predicate is null ? this : Filter(predicate)).Take(2).Collect().Sole();
 

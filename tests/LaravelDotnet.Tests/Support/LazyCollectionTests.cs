@@ -6,6 +6,40 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    private enum Staff { Taylor, Joe, James }
+
+    [Fact]
+    public void FirstWhereFindsFieldsAndStopsAtTheFirstMatchingRow()
+    {
+        var book = new { material = "paper", type = "book" };
+        var gasket = new { material = "rubber", type = "gasket" };
+        var rows = LazyCollection.Make(new[] { book, gasket });
+        Assert.Same(book, rows.FirstWhere("material", "paper"));
+        Assert.Same(gasket, rows.FirstWhere("material", "rubber"));
+        Assert.Null(rows.FirstWhere("material", "nonexistent"));
+        Assert.Null(rows.FirstWhere("nonexistent", "key"));
+        Assert.Same(book, rows.FirstWhere(value => ReferenceEquals(value, book) ? true : throw new InvalidOperationException()));
+        Assert.Same(gasket, rows.FirstWhere((_, key) => key == "1"));
+        Assert.Null(rows.FirstWhere(_ => false));
+    }
+
+    [Fact]
+    public void WhereFieldStreamsComparisonsAndFirstWhereRecognizesEnumValues()
+    {
+        var staff = new[] { new { id = 1, name = Staff.Taylor }, new { id = 2, name = Staff.Joe },
+            new { id = 3, name = Staff.James } };
+        var visited = new List<string>();
+        var rows = LazyCollection.Make(staff).TapEach((_, key) => visited.Add(key));
+        var selected = rows.WhereField("id", ">", 1);
+        Assert.Empty(visited);
+        Assert.Equal(new[] { "1" }, selected.Take(1).All().Keys);
+        Assert.Equal(new[] { "0", "1" }, visited);
+        Assert.Same(staff[0], rows.FirstWhere("name", Staff.Taylor));
+        Assert.Same(staff[1], rows.FirstWhere("name", Staff.Joe));
+        Assert.Same(staff[2], rows.FirstWhere("name", Staff.James));
+        Assert.Same(staff[0], rows.FirstWhere("id"));
+    }
+
     [Fact]
     public void RequiredLookupsAcceptFieldComparisonsAndCallbacks()
     {
