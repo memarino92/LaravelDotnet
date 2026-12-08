@@ -668,6 +668,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void RetrievesTheFirstOrOnlyScalarValue()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, foo); insert into users values (1, 'bar'), (2, null)";
+        setup.ExecuteNonQuery();
+        var user = new SqliteQueryBuilder("users").Where("id", 1);
+        Assert.Equal("bar", user.Value(db, "foo"));
+        Assert.Equal("bar", user.SoleValue(db, "foo as label"));
+        Assert.Equal(1L, user.Select("id", "foo").Value(db, "foo"));
+        var missing = new SqliteQueryBuilder("users").Where("id", 3);
+        Assert.Null(missing.Value(db, "foo"));
+        Assert.Throws<RecordsNotFoundException>(() => missing.SoleValue(db, "foo"));
+        Assert.Throws<MultipleRecordsFoundException>(() => new SqliteQueryBuilder("users").SoleValue(db, "foo"));
+        Assert.Null(new SqliteQueryBuilder("users").Where("id", 2).SoleValue(db, "foo"));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
