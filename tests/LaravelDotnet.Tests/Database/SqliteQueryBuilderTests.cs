@@ -85,6 +85,24 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void GroupsNestedHavingsAndImportsOnlyTheirBindings()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var users = new SqliteQueryBuilder("users").Having("email", "foo").OrHaving(group =>
+            group.Where("id", "ignored").Having("name", "bar").Having("age", 25));
+        using var command = users.CreateCommand(db);
+        Assert.Equal("select * from \"users\" having \"email\" = @h0 or (\"name\" = @h1 and \"age\" = @h2)", command.CommandText);
+        Assert.Equal(3, command.Parameters.Count);
+        Assert.Equal("foo", command.Parameters["@h0"].Value);
+        Assert.Equal("bar", command.Parameters["@h1"].Value);
+        Assert.Equal(25, command.Parameters["@h2"].Value);
+        users.Having(group => group.Where("id", 1));
+        Assert.Equal(command.CommandText, users.ToSql());
+        users.Having(group => group.Having(inner => inner.Having("active", true)));
+        Assert.EndsWith(" and ((\"active\" = @h3))", users.ToSql());
+    }
+
+    [Fact]
     public void CompilesChainedHavingNullChecks()
     {
         var users = new SqliteQueryBuilder("users");
