@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.UcSplit("myPHPApp")` returns `["my", "P", "H", "P", "App"]`. Each Unicode uppercase letter starts a new part.
+
 `Str.Mask("person@example.com", "*", 0, 6)` returns `******@example.com`. Index and length count Unicode code points. A negative index counts from the end. Omit the length to mask the remainder. The first code point of the mask supplies each replacement.
 
 `Str.Numbers("(555) 123-4567")` returns `5551234567`. It keeps ASCII digits in order, including leading zeros. Pass a sequence or keyed dictionary to process each string separately.
