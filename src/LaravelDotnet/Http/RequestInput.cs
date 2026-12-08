@@ -141,7 +141,7 @@ public static class RequestInputExtensions
             {
                 request.Body.Position = 0;
                 using var json = await JsonDocument.ParseAsync(request.Body, cancellationToken: cancellationToken);
-                var value = ConvertJson(json.RootElement);
+                var value = JsonData.ConvertJson(json.RootElement);
                 if (value is Dictionary<string, object?> map) body = map;
                 else if (value is object?[] list)
                     for (var i = 0; i < list.Length; i++) body[i.ToString(CultureInfo.InvariantCulture)] = list[i];
@@ -162,22 +162,5 @@ public static class RequestInputExtensions
                     preserveDots: false);
         }
         return new(query, body, files, useQuery: !useFormFields && !request.IsJson(), request.RouteValues);
-    }
-
-    private static object? ConvertJson(JsonElement value)
-    {
-        if (value.ValueKind == JsonValueKind.Object)
-        {
-            var map = new Dictionary<string, object?>(StringComparer.Ordinal);
-            foreach (var property in value.EnumerateObject()) map[property.Name] = ConvertJson(property.Value);
-            return map;
-        }
-        return value.ValueKind switch
-        {
-            JsonValueKind.Array => value.EnumerateArray().Select(ConvertJson).ToArray(),
-            JsonValueKind.String => value.GetString(), JsonValueKind.True => true, JsonValueKind.False => false,
-            JsonValueKind.Number when value.TryGetInt64(out var integer) => integer,
-            JsonValueKind.Number => value.GetDouble(), _ => null
-        };
     }
 }

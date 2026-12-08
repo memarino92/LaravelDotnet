@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace LaravelDotnet.Support;
 
-public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable
+public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable, IJsonable
 {
     private readonly Dictionary<string, object?> attributes = new(StringComparer.Ordinal);
 
@@ -225,6 +225,7 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>,
             value = serializable.JsonSerialize();
         }
         if (value is Fluent fluent) value = fluent.attributes;
+        else if (value is IJsonable jsonable) value = JsonData.Decode(jsonable.ToJson());
         else if (value is IArrayable item)
         {
             if (depth >= maxDepth) throw new JsonException("Array representation exceeds the allowed JSON depth.");
