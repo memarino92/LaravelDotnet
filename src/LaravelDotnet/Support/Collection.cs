@@ -856,6 +856,27 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection Sort(Comparison<object?> comparison) =>
         new(items.OrderBy(pair => pair.Value, Comparer<object?>.Create(comparison)));
 
+    public Collection SortBy(string path, CollectionSortMode mode = CollectionSortMode.Regular, bool descending = false) =>
+        SortBy(FieldSelector(path), mode, descending);
+
+    public Collection SortBy(Func<object?, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular, bool descending = false) =>
+        SortBy((value, _) => selector(value), mode, descending);
+
+    public Collection SortBy(Func<object?, string, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular, bool descending = false)
+    {
+        var comparer = CollectionOrdering.ComparerFor(mode);
+        object? SelectKey(KeyValuePair<string, object?> pair) => selector(Arr.Copy(pair.Value), pair.Key);
+        return new Collection(descending ? items.OrderByDescending(SelectKey, comparer) : items.OrderBy(SelectKey, comparer));
+    }
+
+    public Collection SortByDesc(string path, CollectionSortMode mode = CollectionSortMode.Regular) => SortBy(path, mode, descending: true);
+
+    public Collection SortByDesc(Func<object?, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular) =>
+        SortBy(selector, mode, descending: true);
+
+    public Collection SortByDesc(Func<object?, string, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular) =>
+        SortBy(selector, mode, descending: true);
+
     public object? Random() => Arr.Random(items);
 
     public Collection Random(int count, bool preserveKeys = false) => new(Arr.Random(items, count, preserveKeys));

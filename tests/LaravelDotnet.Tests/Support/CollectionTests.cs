@@ -6,6 +6,28 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void SortByOrdersRowsByNestedFieldsAndPreservesTies()
+    {
+        var rows = new Collection(new[] { new { person = new { name = "taylor" } },
+            new { person = new { name = "dayle" } }, new { person = new { name = "taylor" } } });
+        Assert.Equal(new[] { "1", "0", "2" }, rows.SortBy("person.name", CollectionSortMode.String).All().Keys);
+        Assert.Equal(new[] { "0", "2", "1" }, rows.SortByDesc("person.name").All().Keys);
+        Assert.Equal(rows.SortByDesc("person.name").ToArray(), rows.SortBy("person.name", descending: true).ToArray());
+    }
+
+    [Fact]
+    public void SortByComputesOneSortKeyPerEntry()
+    {
+        var rows = new Collection(new[] { "taylor", "dayle" });
+        var visited = new List<string>();
+        var sorted = rows.SortBy((value, key) => { visited.Add(key); return value; });
+        Assert.Equal(new[] { "0", "1" }, visited);
+        Assert.Equal(new[] { "dayle", "taylor" }, sorted.All().Values);
+        Assert.Equal(new[] { "taylor", "dayle" }, rows.SortByDesc(value => value).All().Values);
+        Assert.Equal(new[] { "1", "0" }, rows.SortByDesc((_, key) => key).All().Keys);
+    }
+
+    [Fact]
     public void SortAndSortDescPreserveKeysAndSupportCustomComparisons()
     {
         var rows = new Collection(new[] { -1, -3, -2, -4, -5, 0, 5, 3, 1, 2, 4 });
