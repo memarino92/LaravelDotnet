@@ -110,6 +110,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## Number helpers
 
+`Number.Format(1234.5, precision: 2)` returns `1,234.50`. Use `maxPrecision` to omit trailing fractional zeros or `locale: "de"` for German separators. Formatting defaults to English. `Number.UseLocale` changes the default for the current async execution context.
+
 `Number.Pairs(20, 10)` returns the inclusive ranges `(0, 9)`, `(10, 19)`, and `(20, 20)`. Use `start` to set the first lower bound and `offset: 0` for adjacent ranges that share endpoints. Fractional steps are supported.
 
 ## String helpers

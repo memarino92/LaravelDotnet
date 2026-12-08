@@ -1,9 +1,41 @@
+using System.Globalization;
 using System.Numerics;
 
 namespace LaravelDotnet.Support;
 
 public static class Number
 {
+    private static readonly AsyncLocal<CultureInfo?> Locale = new();
+
+    public static string DefaultLocale => Locale.Value?.Name ?? "en";
+
+    public static void UseLocale(string locale) => Locale.Value = CultureInfo.GetCultureInfo(locale);
+
+    public static string Format<T>(T number, int? precision = null, int? maxPrecision = null, string? locale = null)
+        where T : INumber<T>
+    {
+        var culture = CultureInfo.GetCultureInfo(locale ?? DefaultLocale);
+        var digits = maxPrecision ?? precision ?? 3;
+        ArgumentOutOfRangeException.ThrowIfNegative(digits);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(digits, 999);
+        var format = "N" + digits.ToString(CultureInfo.InvariantCulture);
+        var text = number.ToString(format, culture);
+        if (!T.IsFinite(number)) return text;
+        if (T.IsNegative(number))
+        {
+            var zero = T.Zero.ToString(format, culture);
+            if (text.Replace(culture.NumberFormat.NegativeSign, "", StringComparison.Ordinal) == zero) text = zero;
+        }
+        if (digits == 0 || (precision.HasValue && !maxPrecision.HasValue)) return text;
+
+        var separator = culture.NumberFormat.NumberDecimalSeparator;
+        var point = text.LastIndexOf(separator, StringComparison.Ordinal);
+        if (point < 0) return text;
+        var end = text.Length;
+        while (end > point + separator.Length && text[end - 1] == '0') end--;
+        return end == point + separator.Length ? text[..point] : text[..end];
+    }
+
     public static IReadOnlyList<(double Lower, double Upper)> Pairs(double to, double by, double start = 0, double offset = 1)
     {
         if (!double.IsFinite(to)) throw new ArgumentOutOfRangeException(nameof(to));
