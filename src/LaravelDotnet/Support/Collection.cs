@@ -23,6 +23,22 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public bool IsNotEmpty => Count != 0;
     public Dictionary<string, object?> All() => Arr.CopyMap(items);
 
+    public Collection Map(Func<object?, string, object?> transform) =>
+        new(this.Select(pair => KeyValuePair.Create(pair.Key, transform(pair.Value, pair.Key))));
+
+    public Collection Map(Func<object?, object?> transform) => Map((value, _) => transform(value));
+
+    public Collection Filter(Func<object?, string, bool> predicate) =>
+        new(this.Where(pair => predicate(pair.Value, pair.Key)));
+
+    public Collection Filter(Func<object?, bool> predicate) => Filter((value, _) => predicate(value));
+
+    public Collection Filter() => Filter(Arr.Truthy);
+
+    public Collection Values() => new(items.Values);
+
+    public Collection Keys() => new(items.Keys);
+
     public IEnumerator<KeyValuePair<string, object?>> GetEnumerator() =>
         items.Select(pair => KeyValuePair.Create(pair.Key, Arr.Copy(pair.Value))).GetEnumerator();
 
