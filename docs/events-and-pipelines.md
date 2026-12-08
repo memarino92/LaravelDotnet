@@ -2,6 +2,8 @@
 
 ## Pipelines
 
+`When(condition, configure)` applies a configuration callback immediately when the condition is true. `Unless` applies it when false. Both accept an optional alternative callback and return the pipeline. For example, `pipeline.When(auditEnabled, p => p.Pipe<AuditStage>())` appends the audit stage only when enabled.
+
 Use `LaravelDotnet.Pipeline.Pipeline.Send(value)` to pass a value through synchronous middleware. `Through` replaces the stages and `Pipe` appends them. Each stage can change the input to the next stage, wrap its result, or return early. `ThenReturn()` uses the final input as the result. `Finally` receives the original input after success, a short circuit, or an exception. To resolve a registered `IPipe<T>` from DI when its turn arrives, pass the provider to `Send` and call `Pipe<TStage>()`. [Laravel pipeline tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Pipeline/PipelineTest.php)
 
 ## Events

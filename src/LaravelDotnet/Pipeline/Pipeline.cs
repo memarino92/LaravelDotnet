@@ -20,6 +20,16 @@ public sealed class Pipeline<T>(T value, IServiceProvider? services = null)
     private readonly List<Pipe<T>> pipes = [];
     private Action<T>? onFinally;
 
+    public Pipeline<T> When(bool condition, Action<Pipeline<T>> configure, Action<Pipeline<T>>? otherwise = null)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        (condition ? configure : otherwise)?.Invoke(this);
+        return this;
+    }
+
+    public Pipeline<T> Unless(bool condition, Action<Pipeline<T>> configure, Action<Pipeline<T>>? otherwise = null) =>
+        When(!condition, configure, otherwise);
+
     public Pipeline<T> Through(params Pipe<T>[] stages)
     {
         ArgumentNullException.ThrowIfNull(stages);
