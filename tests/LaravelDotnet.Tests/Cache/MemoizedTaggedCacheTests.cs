@@ -5,6 +5,22 @@ namespace LaravelDotnet.Tests.Cache;
 
 public class MemoizedTaggedCacheTests
 {
+    [Fact]
+    public void LazyDefaultsRunOnlyForMissingValuesAndAreNeverMemoized()
+    {
+        var cache = new CacheRepository(new());
+        var view = cache.CreateMemoizedStore().Tags("foo");
+        view.Put("present", false);
+        var calls = 0;
+        var result = view.GetMultipleOrElse(["missing", "present", "missing"], () => { calls++; return "fallback"; });
+        Assert.Equal(new object?[] { "fallback", false }, result.Values);
+        Assert.Equal(1, calls);
+        Assert.Null(view.GetMultiple(["missing"])["missing"]);
+        Assert.Equal(false, view.GetOrElse("present", () => throw new InvalidOperationException()));
+        Assert.Equal("second", view.GetOrElse("missing", () => "second"));
+        Assert.Null(view.Get("missing"));
+    }
+
     private enum Entry { [System.Text.Json.Serialization.JsonStringEnumMemberName("name")] Name }
 
     [Fact]
