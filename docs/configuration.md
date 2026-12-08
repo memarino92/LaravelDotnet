@@ -110,6 +110,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## Number helpers
 
+`Number.Trim(12.0)` returns a boxed `long`, and `Number.Trim(12.30)` returns a boxed `double` equal to 12.3. The integer overload preserves the full 64-bit value. Infinity and NaN remain floating-point values.
+
 `Number.WithLocale("de", () => Number.Format(1234))` returns `1.234` and restores the caller's locale. `WithCurrency` scopes the currency code in the same way. `DefaultCurrency` starts at USD and `UseCurrency` changes it for the current async flow. Both scoped helpers return the callback result and restore the previous setting on exceptions.
 
 `Number.Percentage(12.5, precision: 2)` returns `12.50%`. Supply the value in percentage points. `maxPrecision` trims trailing fractional zeros, and `locale` controls separators and placement of the percent sign.

@@ -6,6 +6,17 @@ namespace LaravelDotnet.Support;
 public static class Number
 {
     private static readonly AsyncLocal<CultureInfo?> Locale = new();
+
+    public static long Trim(long number) => number;
+
+    public static object Trim(double number)
+    {
+        if (double.IsFinite(number) && Math.Truncate(number) == number &&
+            long.TryParse(number.ToString("R", CultureInfo.InvariantCulture), NumberStyles.Integer,
+                CultureInfo.InvariantCulture, out var integer))
+            return integer;
+        return number;
+    }
     private static readonly AsyncLocal<string?> CurrencyCode = new();
 
     public static string Percentage(double number, int precision = 0, int? maxPrecision = null, string? locale = null)

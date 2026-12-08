@@ -6,6 +6,20 @@ namespace LaravelDotnet.Tests.Support;
 public class NumberFormatTests
 {
     [Fact]
+    public void TrimReturnsIntegersForWholeNumbersAndPreservesOtherDoubles()
+    {
+        Assert.Equal(12L, Number.Trim(12));
+        Assert.Equal(120L, Number.Trim(120));
+        Assert.Equal(long.MaxValue, Number.Trim(long.MaxValue));
+        Assert.Equal(12L, Assert.IsType<long>(Number.Trim(12.0)));
+        Assert.Equal(0L, Assert.IsType<long>(Number.Trim(-0.0)));
+        foreach (var number in new[] { 12.3, 12.30, 12.3456789, 12.34567890000, 1e30,
+            double.PositiveInfinity, double.NegativeInfinity })
+            Assert.Equal(number, Assert.IsType<double>(Number.Trim(number)));
+        Assert.True(double.IsNaN(Assert.IsType<double>(Number.Trim(double.NaN))));
+    }
+
+    [Fact]
     public async Task ScopedDefaultsRestoreTheCallerAndFlowThroughAsyncCallbacks()
     {
         Assert.Equal("USD", Number.DefaultCurrency);
