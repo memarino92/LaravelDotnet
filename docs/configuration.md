@@ -14,6 +14,8 @@
 
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
 
+`Pop()` removes the last entry and `Shift()` removes the first. Both return its value or null on an empty collection. A count greater than one returns a collection of removed values in removal order. Zero returns an empty collection. A negative count is empty for `Pop` and throws for `Shift`.
+
 `Pull("user.name", fallback)` retrieves and removes an entry, including entries inside nested collections. An exact top-level key takes precedence over a dotted path. A missing entry returns the fallback, which defaults to null.
 
 `Transform((value, key) => ...)` replaces values in the same collection and preserves the keys. It also accepts a callback that takes only the value. Other references to the collection see the transformed values.

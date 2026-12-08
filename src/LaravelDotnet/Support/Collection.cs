@@ -111,6 +111,25 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public object? Pull(string path, object? fallback = null) => Arr.Pull(items, path, fallback);
 
+    public object? Pop(int count = 1)
+    {
+        if (count < 1) return new Collection();
+        var removed = items.TakeLast(Math.Min(count, Count)).Reverse().ToArray();
+        foreach (var pair in removed) items.Remove(pair.Key);
+        return count == 1 ? removed.FirstOrDefault().Value : new Collection(removed.Select(pair => pair.Value));
+    }
+
+    public object? Shift(int count = 1)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+        if (count == 0) return new Collection();
+        var removed = items.Take(count).Select(pair => pair.Value).ToArray();
+        var nextIndex = 0;
+        items = items.Skip(removed.Length).ToDictionary(
+            pair => Arr.ReindexNumericKey(pair.Key, ref nextIndex), pair => pair.Value, StringComparer.Ordinal);
+        return count == 1 ? removed.FirstOrDefault() : new Collection(removed);
+    }
+
     public Collection Forget(params string[] keys)
     {
         foreach (var key in keys) items.Remove(key);
