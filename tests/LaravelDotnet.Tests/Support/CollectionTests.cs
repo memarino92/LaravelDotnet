@@ -5,6 +5,29 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    private enum Status { [System.Text.Json.Serialization.JsonStringEnumMemberName("a")] A, B }
+
+    [Fact]
+    public void KeyByIndexesWholeRowsByAttributesOrComputedKeys()
+    {
+        var rows = new Collection(new[] { new { rating = 1, name = "first" }, new { rating = 2, name = "second" } });
+        Assert.Equal(rows.Get("0"), rows.KeyBy("rating").Get("1"));
+        Assert.Equal(new[] { "2", "4" }, rows.KeyBy(row => (int)new Fluent(row!).Get("rating")! * 2).All().Keys);
+        Assert.Equal(new[] { "0-first", "1-second" }, rows.KeyBy((row, key) => key + "-" + new Fluent(row!).Get("name")).All().Keys);
+        Assert.Equal(new[] { "[0,\"first\"]", "[1,\"second\"]" }, rows.KeyBy((row, key) =>
+            new Collection(new object?[] { int.Parse(key), new Fluent(row!).Get("name") })).All().Keys);
+        Assert.Equal(rows.Get("1"), rows.KeyBy(_ => "duplicate").Get("duplicate"));
+        Assert.Equal(rows.Get("1"), rows.KeyBy("missing").Get(""));
+    }
+
+    [Fact]
+    public void KeyByUsesEnumBackingValues()
+    {
+        var rows = new Collection(new[] { new { status = Status.A }, new { status = Status.B } });
+        Assert.Equal(new[] { "a", "B" }, rows.KeyBy("status").All().Keys);
+        Assert.Equal("1", Assert.Single(rows.KeyBy(_ => DayOfWeek.Monday)).Key);
+    }
+
     [Fact]
     public void PluckReadsFieldsFromObjectsAndMapsAndOverwritesDuplicateKeys()
     {

@@ -49,6 +49,22 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection KeyBy(string path)
+    {
+        var segments = path.Split('.');
+        return KeyBy((row, _) => Arr.ReadRowPath(row, segments, 0));
+    }
+
+    public Collection KeyBy(Func<object?, object?> selector) => KeyBy((row, _) => selector(row));
+
+    public Collection KeyBy(Func<object?, string, object?> selector) =>
+        new(Arr.KeyBy(items, (row, key) => selector(Arr.Copy(row), key) switch
+        {
+            Enum value => EnumNames.Key(value),
+            Collection collection => new Fluent(collection).ToJson(),
+            var value => value
+        }));
+
     public Collection Pluck(string? valuePath, string? keyPath = null) =>
         keyPath is null ? new(Arr.Pluck(items, valuePath)) : new(Arr.Pluck(items, valuePath, keyPath));
 
