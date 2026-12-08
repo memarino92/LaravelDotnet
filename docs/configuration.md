@@ -34,6 +34,8 @@
 
 `Arr.Prepend(items, value)` puts a value first and renumbers numeric keys. Supply a third argument to prepend under a specific key and preserve all other keys. An explicit null key maps to the empty string.
 
+`Arr.Add(items, "product.price", 100)` returns a copy with a value at a missing or null path. Existing non-null values are preserved. Use string paths such as `"1.1"` for nested numeric keys.
+
 `Arr.First` and `Arr.Last` return the first or last value matching an optional value/key predicate. A matching null is returned as null. Use `FirstOrElse` or `LastOrElse` to compute a fallback only when no match exists.
 
 `Arr.Sole(items, predicate)` returns the unique matching value. Omit the predicate to require a single item in the entire input. Zero matches throw `KeyNotFoundException`. Multiple matches throw `MultipleItemsFoundException` with the match count in `Count`.
