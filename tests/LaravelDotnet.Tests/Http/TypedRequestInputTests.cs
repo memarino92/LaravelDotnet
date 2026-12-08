@@ -8,6 +8,26 @@ namespace LaravelDotnet.Tests.Http;
 
 public class TypedRequestInputTests
 {
+    [Fact]
+    public async Task ReadsArraysAndSelectsNamedInputs()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.ContentType = "application/json";
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""
+            {"users":["1","2","3"],"roles":["4","5","6"],"email":"test@example.com"}
+            """));
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Equal(new object?[] { "1", "2", "3" }, input.Array("users").Values);
+        Assert.Equal("test@example.com", input.Array("email")["0"]);
+        Assert.Empty(input.Array("missing"));
+        Assert.Empty(input.Array(["missing"]));
+        Assert.Equal(new object?[] { "4", "5", "6" }, Assert.IsType<object?[]>(input.Array(["roles"])["roles"]));
+        Assert.Equal(new[] { "users", "email" }, input.Array(["users", "email"]).Keys);
+        Assert.Equal(new[] { "users", "roles", "email" }, input.Array().Keys);
+        var empty = await new DefaultHttpContext().Request.ReadLaravelInputAsync();
+        Assert.Empty(empty.Array());
+    }
+
     [Theory]
     [InlineData("123", "123", "123")]
     [InlineData("\"456\"", "456", "456")]

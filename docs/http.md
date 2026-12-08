@@ -1,5 +1,7 @@
 # HTTP requests
 
+`input.Array()` returns all input as a dictionary. `input.Array("users")` returns one field as a PHP-style array with string keys, including `"0"`, `"1"`, and so on for indexed values. A scalar occupies key `"0"` and a missing field gives an empty dictionary. `input.Array(["users", "email"])` selects fields by name.
+
 `input.String("name")` and its alias `input.Str("name")` return a .NET string. Text retains its original formatting. Numbers use PHP's string representation. Supply `strict: true` with a fallback to use that fallback for booleans, nulls, and arrays.
 
 `input.WhenHas("name", value => $"Hello {value}")` runs the callback when the key exists. `WhenFilled` tests for a filled value and `WhenMissing` tests for an absent key. An optional fallback runs when the condition fails. A falsy callback result returns the input object, while a fallback result is returned directly.
