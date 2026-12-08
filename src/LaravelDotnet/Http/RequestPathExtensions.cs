@@ -27,7 +27,7 @@ public static class RequestPathExtensions
     public static bool PathIs(this HttpRequest request, params string[] patterns) =>
         Str.IsAny(patterns, request.DecodedPath());
 
-    private static string EncodedPath(HttpRequest request)
+    internal static string EncodedPath(HttpRequest request)
     {
         // PathString can no longer distinguish an escaped percent from a literal percent.
         // Prefer the original target when it still describes the current (possibly mounted) request.
