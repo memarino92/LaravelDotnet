@@ -12,6 +12,8 @@ Chain `OrderBy("email").OrderByDesc("age")` to sort by email ascending, then age
 
 `Select("team", "role").GroupBy("team", "role")` returns one row per team and role combination. Repeated `GroupBy` calls append grouping columns. SQLite groups rows before applying ordering and pagination.
 
+`WhereColumn("updated_at", ">", "created_at")` compares two columns in each row. Omit the operator for equality. Chain `WhereColumn` for AND or `OrWhereColumn` for OR. Both sides accept qualified column names.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

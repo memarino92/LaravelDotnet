@@ -7,6 +7,7 @@ public sealed class SqliteQueryBuilder(string table)
     private readonly string from = Wrap(table);
     private List<string>? columns;
     private readonly List<string> groups = [];
+    private readonly List<string> predicates = [];
     private readonly List<string> orders = [];
     private bool distinct;
     private long? limit;
@@ -44,12 +45,33 @@ public sealed class SqliteQueryBuilder(string table)
         var projection = columns is null ? "*" : string.Join(", ", columns.Select(Wrap));
         var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders);
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
-        var sql = $"select {(distinct ? "distinct " : "")}{projection} from {from}{grouping}{ordering}";
+        var filter = predicates.Count == 0 ? "" : " where " + string.Join(" ", predicates);
+        var sql = $"select {(distinct ? "distinct " : "")}{projection} from {from}{filter}{grouping}{ordering}";
         if (limit.HasValue || offset.HasValue)
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
         if (offset.HasValue)
             sql += FormattableString.Invariant($" offset {offset.Value}");
         return sql;
+    }
+
+    public SqliteQueryBuilder WhereColumn(string first, string second) => WhereColumn(first, "=", second);
+
+    public SqliteQueryBuilder WhereColumn(string first, string comparison, string second) =>
+        AddColumnComparison("and", first, comparison, second);
+
+    public SqliteQueryBuilder OrWhereColumn(string first, string second) => OrWhereColumn(first, "=", second);
+
+    public SqliteQueryBuilder OrWhereColumn(string first, string comparison, string second) =>
+        AddColumnComparison("or", first, comparison, second);
+
+    private SqliteQueryBuilder AddColumnComparison(string conjunction, string first, string comparison, string second)
+    {
+        if (comparison is not ("=" or "==" or "!=" or "<>" or "<" or "<=" or ">" or ">="))
+            throw new ArgumentException("Expected a comparison operator.", nameof(comparison));
+
+        var prefix = predicates.Count == 0 ? "" : conjunction + " ";
+        predicates.Add($"{prefix}{Wrap(first)} {comparison} {Wrap(second)}");
+        return this;
     }
 
     public SqliteQueryBuilder GroupBy(params string[] columns)
