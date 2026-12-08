@@ -5,6 +5,30 @@ namespace LaravelDotnet.Tests.Cache;
 
 public class TaggedCacheTests
 {
+    [Fact]
+    public void BulkReadsRetainRequestedKeysAndUseDefaultsWithinTheSelectedTags()
+    {
+        var cache = new CacheRepository(new());
+        var fruit = cache.Tags("fruit");
+        fruit.Put("a", "apple");
+        fruit.Put("b", "banana");
+        fruit.Put("c", "orange");
+        string[] keys = ["a", "e", "b", "d", "c"];
+        var values = fruit.Many(keys);
+        Assert.Equal(keys, values.Keys);
+        Assert.Equal(new object?[] { "apple", null, "banana", null, "orange" }, values.Values);
+        var defaults = new Dictionary<string, object?>
+        {
+            ["a"] = 147, ["e"] = 547, ["b"] = "hello world!", ["x"] = "hello world!", ["d"] = null, ["c"] = null
+        };
+        Assert.Equal(new object?[] { "apple", 547, "banana", "hello world!", null, "orange" }, fruit.Many(defaults).Values);
+        var colors = cache.Tags("fruit", "color");
+        colors.Put("a", "red");
+        colors.Put("e", "blue");
+        colors.Put("d", "yellow");
+        Assert.Equal(new object?[] { "red", "blue", 547, "yellow", 547 }, colors.GetMultiple(keys, 547).Values);
+    }
+
     [Theory]
     [InlineData(false, 5, 6, 7, 10, 8, 1, 10)]
     [InlineData(true, 50, 49, 48, 45, 47, -1, -10)]
