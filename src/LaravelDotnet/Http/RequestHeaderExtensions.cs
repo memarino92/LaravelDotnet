@@ -4,6 +4,18 @@ namespace LaravelDotnet.Http;
 
 public static class RequestHeaderExtensions
 {
+    public static Dictionary<string, string> Cookie(this HttpRequest request) =>
+        request.Cookies.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+
+    public static string? Cookie(this HttpRequest request, string key, string? fallback = null)
+    {
+        foreach (var pair in request.Cookies)
+            if (pair.Key == key) return pair.Value;
+        return fallback;
+    }
+
+    public static bool HasCookie(this HttpRequest request, string key) => request.Cookie(key) is not null;
+
     public static string? BearerToken(this HttpRequest request)
     {
         const string scheme = "Bearer ";

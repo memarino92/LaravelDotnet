@@ -6,6 +6,20 @@ namespace LaravelDotnet.Tests.Http;
 
 public class RequestHeaderTests
 {
+    [Fact]
+    public void ReadsCookieValuesAndDefaults()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.Headers.Cookie = "name=Taylor; foo=bar";
+        Assert.Equal(new Dictionary<string, string> { ["name"] = "Taylor", ["foo"] = "bar" }, request.Cookie());
+        Assert.Equal("Taylor", request.Cookie("name"));
+        Assert.Equal("Taylor", request.Cookie("name", "Amir"));
+        Assert.Equal("Bob", request.Cookie("unknown", "Bob"));
+        Assert.True(request.HasCookie("foo"));
+        Assert.False(request.HasCookie("qu"));
+        Assert.Null(request.Cookie("Name"));
+    }
+
     [Theory]
     [InlineData("Bearer fooBearerbar", "fooBearerbar")]
     [InlineData("bearer fooBearerbar", "fooBearerbar")]
