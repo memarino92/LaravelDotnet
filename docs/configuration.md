@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.Squish("  Laravel\t PHP  ")` returns `Laravel PHP`. It trims invisible characters at the edges and collapses runs of whitespace and Hangul fillers to a single space.
+
 `Str.Words("Taylor Otwell", 1)` returns `Taylor...`. The default limit is 100 whitespace-delimited words. Pass a third argument to customize the ending. Inputs that fit retain their original whitespace.
 
 `Str.Swap(replacements, subject)` applies a dictionary of literal substitutions in a single pass over the input. When keys overlap at the same position, the longest matching key wins. Replacement text is emitted verbatim.
