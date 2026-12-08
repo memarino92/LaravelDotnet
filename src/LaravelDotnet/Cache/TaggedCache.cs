@@ -38,6 +38,16 @@ public sealed class TaggedCache
         }
     }
 
+    public long Increment(string key, long amount = 1)
+    {
+        lock (repository.Store.SyncRoot) return repository.Store.Increment(ItemKey(key), amount);
+    }
+
+    public long Decrement(string key, long amount = 1)
+    {
+        lock (repository.Store.SyncRoot) return repository.Store.Decrement(ItemKey(key), amount);
+    }
+
     private string ResetTag(string tagKey)
     {
         var id = Guid.NewGuid().ToString("N");

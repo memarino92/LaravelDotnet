@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+`cache.Tags("votes").Increment("count")` and `Decrement("count", amount)` update a counter atomically within its tag set. A missing counter starts at zero. Clearing a participating tag invalidates the counter along with the other tagged values.
+
 `cache.Tags("products", "featured")` creates a cache view for an ordered set of tags. Use `Put`, `PutUntil`, and `Get` on that view. Calling `cache.Tags("featured").Clear()` invalidates entries in every tag set containing `featured`. Untagged entries and disjoint tag sets keep their values.
 
 Register `services.AddLaravelCache()` to share an in-memory `ArrayCacheStore` and `CacheRepository` across requests. Inject `MemoizedCacheStore` into a scoped service or endpoint to reuse reads for the current request. Each new service scope starts with an empty memoization dictionary.

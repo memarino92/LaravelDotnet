@@ -5,6 +5,29 @@ namespace LaravelDotnet.Tests.Cache;
 
 public class TaggedCacheTests
 {
+    [Theory]
+    [InlineData(false, 5, 6, 7, 10, 8, 1, 10)]
+    [InlineData(true, 50, 49, 48, 45, 47, -1, -10)]
+    public void CountersUseTheCurrentTagNamespace(bool decrement, long initial, long first, long second,
+        long third, long fourth, long missing, long missingByTen)
+    {
+        var cache = new CacheRepository(new());
+        var tagged = cache.Tags("bop");
+        long Change(string key, long amount = 1) => decrement ? tagged.Decrement(key, amount) : tagged.Increment(key, amount);
+        tagged.Put("foo", initial, TimeSpan.FromSeconds(10));
+        Assert.Equal(first, Change("foo"));
+        Assert.Equal(second, Change("foo"));
+        Assert.Equal(third, Change("foo", 3));
+        Assert.Equal(fourth, Change("foo", -2));
+        Assert.Equal(missing, Change("x"));
+        Assert.Equal(missingByTen, Change("y", 10));
+        Assert.Equal(fourth, cache.Tags("bop").Get("foo"));
+        Assert.Null(cache.Get("foo"));
+        cache.Tags("bop").Clear();
+        Assert.Null(tagged.Get("foo"));
+        Assert.Equal(missing, Change("foo"));
+    }
+
     [Fact]
     public void ClearingOneTagInvalidatesAllOverlappingNamespaces()
     {
