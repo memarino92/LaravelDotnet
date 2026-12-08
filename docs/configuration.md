@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+`TakeUntilTimeout(deadline, onTimeout, timeProvider)` checks an absolute deadline in whole Unix seconds before opening the source and after each yielded entry. The optional callback receives the last value and key, or two nulls if enumeration starts at or after the deadline. The optional clock defaults to `TimeProvider.System`.
+
 Use `Dot()` to flatten nested lazy collection keys such as `users.0.name` and `Undot()` to rebuild the nested structure. `Dot(depth)` caps the number of levels flattened. Each operation reads the full source when its result is enumerated.
 
 `Shuffle()` reads and shuffles the lazy collection on each enumeration. `Random()` reads immediately and returns one value. `Random(count)` captures a sample once and returns it as a lazy collection. Pass `preserveKeys: true` to retain the sampled entries’ keys.
