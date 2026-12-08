@@ -44,6 +44,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `query.Exists(connection)` executes a SQLite existence check using the query’s current filters, bindings, and pagination. `DoesntExist(connection)` returns true when the query has no rows. Both accept an optional transaction and leave the builder ready for reuse.
 
+`query.ExistsOr(connection, fallback)` returns `true` when the query matches a row. On an empty result it calls the fallback and returns its value. `DoesntExistOr` reverses the condition and calls the fallback only when a row exists. Both methods return `object?` to accommodate either result.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
