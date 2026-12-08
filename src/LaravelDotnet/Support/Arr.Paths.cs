@@ -84,6 +84,37 @@ public static partial class Arr
         return result;
     }
 
+    public static Dictionary<string, object?> Push(Dictionary<string, object?> items, string? key, params object?[] values)
+    {
+        var target = Array(items, key, System.Array.Empty<object?>());
+        long? largest = null;
+        foreach (var existing in target.Keys)
+            if (long.TryParse(existing, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var n) &&
+                n.ToString(CultureInfo.InvariantCulture) == existing && (largest is null || n > largest))
+                largest = n;
+        var appended = new List<string>(values.Length);
+        foreach (var value in values)
+        {
+            largest = checked((largest ?? -1) + 1);
+            var index = largest.Value.ToString(CultureInfo.InvariantCulture);
+            target.Add(index, Copy(value));
+            appended.Add(index);
+        }
+        if (key is null)
+        {
+            foreach (var index in appended) items.Add(index, target[index]);
+        }
+        else
+        {
+            var top = key.Split('.')[0];
+            var updated = new Dictionary<string, object?>(StringComparer.Ordinal);
+            if (items.TryGetValue(top, out var child)) updated[top] = Copy(child);
+            SetPath(updated, key, IsList(target) ? target.Values.ToArray() : target);
+            items[top] = updated[top];
+        }
+        return items;
+    }
+
     public static Dictionary<string, object?> Undot(object items)
     {
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);
