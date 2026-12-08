@@ -7,6 +7,30 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void SortByAcceptsCallbacksAndDescendingOrder()
+    {
+        var names = LazyCollection.Make(new[] { "taylor", "dayle" });
+        Assert.Equal(new object?[] { "dayle", "taylor" }, names.SortBy(value => value).All().Values);
+        Assert.Equal(new object?[] { "taylor", "dayle" }, names.SortBy(value => value, descending: true).All().Values);
+        Assert.Equal(names.SortByDesc(value => value).All(), names.SortBy(value => value, descending: true).All());
+        Assert.Equal(new[] { "1", "0" }, names.SortByDesc((_, key) => key).All().Keys);
+    }
+
+    [Fact]
+    public void SortByManyBreaksTiesByLaterFieldsAndPreservesKeys()
+    {
+        var visits = new List<string>();
+        var rows = LazyCollection.Make(new[] { new { team = "b", rank = 1 }, new { team = "a", rank = 1 },
+            new { team = "a", rank = 2 }, new { team = "a", rank = 1 } }).TapEach((_, key) => visits.Add(key));
+        var sorted = rows.SortByMany(new[] { ("team", false), ("rank", true) });
+        Assert.Empty(visits);
+        Assert.Equal(new[] { "2", "1", "3", "0" }, sorted.All().Keys);
+        Assert.Equal(new[] { "0", "1", "2", "3" }, visits);
+        Assert.Equal(new[] { "0", "1", "3", "2" }, rows.SortBy("rank").All().Keys);
+        Assert.Equal(new[] { "2", "0", "1", "3" }, rows.SortByDesc("rank").All().Keys);
+    }
+
+    [Fact]
     public void SortOrdersValuesAndRetainsTheirKeys()
     {
         var numbers = LazyCollection.Make(new[] { 5, 3, 1, 2, 4 });

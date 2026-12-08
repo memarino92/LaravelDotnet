@@ -63,6 +63,30 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection SortDesc(CollectionSortMode mode = CollectionSortMode.Regular) => new(() => Collect().SortDesc(mode));
 
+    public LazyCollection SortBy(string path, CollectionSortMode mode = CollectionSortMode.Regular, bool descending = false) =>
+        SortBy(Collection.FieldSelector(path), mode, descending);
+
+    public LazyCollection SortBy(Func<object?, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular, bool descending = false) =>
+        SortBy((row, _) => selector(row), mode, descending);
+
+    public LazyCollection SortBy(Func<object?, string, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular, bool descending = false) =>
+        new(() => Collect().SortBy(selector, mode, descending));
+
+    public LazyCollection SortByDesc(string path, CollectionSortMode mode = CollectionSortMode.Regular) =>
+        SortBy(path, mode, descending: true);
+
+    public LazyCollection SortByDesc(Func<object?, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular) =>
+        SortBy(selector, mode, descending: true);
+
+    public LazyCollection SortByDesc(Func<object?, string, object?> selector, CollectionSortMode mode = CollectionSortMode.Regular) =>
+        SortBy(selector, mode, descending: true);
+
+    public LazyCollection SortByMany(IEnumerable<(string Path, bool Descending)> fields, CollectionSortMode mode = CollectionSortMode.Regular)
+    {
+        var levels = fields.ToArray();
+        return new(() => Collect().SortByMany(levels, mode));
+    }
+
     public LazyCollection SortKeys() => new(() => Collect().SortKeys());
 
     public LazyCollection SortKeysDesc() => new(() => Collect().SortKeysDesc());
