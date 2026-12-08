@@ -363,6 +363,14 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection CollapseWithKeys() => new(Arr.Collapse(items, preserveKeys: true));
 
+    public Collection Pad(int size, object? value)
+    {
+        var length = Math.Abs(size);
+        if (length <= Count) return new Collection(items);
+        var padding = new Collection(Enumerable.Repeat(value, length - Count));
+        return size < 0 ? padding.Merge(this) : Merge(padding);
+    }
+
     public Collection Merge(object? source) =>
         new(Arr.Collapse(new[] { this, source as Collection ?? new Collection(source) }));
 

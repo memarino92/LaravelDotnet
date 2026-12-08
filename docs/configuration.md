@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Pad(5, value)` appends copies of a value until the collection has five entries. Use a negative size to prepend them. The method returns a new collection and preserves all existing entries.
+
 `Percentage(predicate, precision: 2)` returns the percentage of entries matching a value or value-and-key predicate, rounded to the requested precision. An empty collection returns null.
 
 `Before(value)` and `After(value)` return the neighbor of the first match in iteration order, or null when the match or neighbor is missing. Pass `strict: true` for strict value comparisons. `BeforeBy` and `AfterBy` accept predicates over a value or a value and its key.
