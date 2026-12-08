@@ -42,6 +42,8 @@ Pass a scalar for a single route parameter or a collection of positional values 
 context.RouteUrl("posts.comment", [42, 7, "preview"], absolute: false, named: new { page = 2 });
 ```
 
+In middleware or a handler, call `context.SetRouteUrlDefaults(new { tenant = "acme" })` to supply a default for `{tenant}` throughout the current request. Explicit values take precedence. For a binding field such as `{tenant:slug}`, use a dictionary with the key `"tenant:slug"`. Defaults apply only to parameters declared on the destination route.
+
 ## Verify the port
 
 From the repository root, use the SDK version in [global.json](global.json).
@@ -68,7 +70,7 @@ The [upstream pin](tools/upstream.json) identifies the Laravel release, commit, 
 
 Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
 
-The named URL cases cover named and positional values, trailing optional segments, extra query values, escaping, and generation errors. URL defaults and model-valued parameters are future work. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)
+The named URL cases cover named and positional values, request-scoped defaults, trailing optional segments, extra query values, escaping, and generation errors. Model-valued parameters are future work. [Upstream URL generator tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RoutingUrlGeneratorTest.php)
 
 ## License
 
