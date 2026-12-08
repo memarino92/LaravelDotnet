@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Split(3)` distributes items as evenly as possible among up to three groups, giving the first groups any extra items. Numeric keys restart at zero in each group. `SplitIn(3)` preserves keys and fills each group to the same capacity before starting the next. For ten items the group sizes are 4/3/3 and 4/4/2 respectively.
+
 `Chunk(3)` returns collections of up to three items with their original keys. Use `preserveKeys: false` to number each chunk from zero. `ChunkWhile` keeps consecutive entries together while its callback returns true. The callback receives the next value, its original key, and the current chunk.
 
 `MapToDictionary((value, key) => (groupKey, groupValue))` gathers each group's values into an array in input order. `MapToGroups` takes the same callback and returns a collection for each group, so you can chain collection methods on the result.
