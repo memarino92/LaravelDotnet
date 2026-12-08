@@ -10,6 +10,8 @@ public sealed class SqliteQueryBuilder(string table)
     private int nextJoinScope;
     private List<string>? columns;
     private readonly List<string> groups = [];
+    private readonly List<string> havings = [];
+    private readonly List<object?> havingValues = [];
     private readonly List<string> predicates = [];
     private readonly List<(string Name, object Value)> bindings = [];
     private readonly List<(string Column, string Sql)> orders = [];
@@ -57,7 +59,8 @@ public sealed class SqliteQueryBuilder(string table)
         var ordering = includeOrdering && orders.Count > 0 ? " order by " + string.Join(", ", orders.Select(order => order.Sql)) : "";
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
         var joined = joins.Count == 0 ? "" : " " + string.Join(" ", joins);
-        var sql = $"select {projection} from {from}{joined}{CompileFilter()}{grouping}{ordering}";
+        var having = havings.Count == 0 ? "" : " having " + string.Join(" ", havings);
+        var sql = $"select {projection} from {from}{joined}{CompileFilter()}{grouping}{having}{ordering}";
         if (limit.HasValue || offset.HasValue)
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
         if (offset.HasValue)
@@ -474,6 +477,25 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder Having(string column, object? value) => Having(column, "=", value);
+
+    public SqliteQueryBuilder Having(string column, string comparison, object? value) =>
+        AddHaving("and", column, comparison, value);
+
+    public SqliteQueryBuilder OrHaving(string column, object? value) => OrHaving(column, "=", value);
+
+    public SqliteQueryBuilder OrHaving(string column, string comparison, object? value) =>
+        AddHaving("or", column, comparison, value);
+
+    private SqliteQueryBuilder AddHaving(string conjunction, string column, string comparison, object? value)
+    {
+        ValidateComparison(comparison);
+        var condition = FormattableString.Invariant($"{Wrap(column)} {comparison} @h{havingValues.Count}");
+        havings.Add(havings.Count == 0 ? condition : $"{conjunction} {condition}");
+        havingValues.Add(value);
+        return this;
+    }
+
     public SqliteQueryBuilder Limit(long? value)
     {
         if (value is null or >= 0) limit = value;
@@ -610,7 +632,10 @@ public sealed class SqliteQueryBuilder(string table)
     {
         var argument = Wrap(column);
         if (distinct && column != "*") argument = "distinct " + argument;
-        var sql = CompileSelect($"{function}({argument}) as \"aggregate\"", includeOrdering: groups.Count > 0);
+        var projection = $"{function}({argument}) as \"aggregate\"";
+        var sql = havings.Count == 0
+            ? CompileSelect(projection, includeOrdering: groups.Count > 0)
+            : $"select {projection} from ({ToSql()}) as \"temp_table\"";
         using var command = CreateCommand(connection, transaction, sql);
         var result = command.ExecuteScalar();
         return result is DBNull ? null : result;
@@ -648,7 +673,7 @@ public sealed class SqliteQueryBuilder(string table)
     public int Delete(DbConnection connection, object? id = null, DbTransaction? transaction = null)
     {
         if (id is not null) Where("id", id);
-        using var command = CreateCommand(connection, transaction, $"delete from {from}{CompileWriteFilter()}");
+        using var command = CreateCommand(connection, transaction, $"delete from {from}{CompileWriteFilter()}", limit.HasValue || joins.Count > 0);
         return command.ExecuteNonQuery();
     }
 
@@ -672,7 +697,7 @@ public sealed class SqliteQueryBuilder(string table)
         if (values is not { Count: > 0 } && amounts is not { Count: > 0 })
             throw new ArgumentException("An update requires at least one column.");
         var filter = CompileWriteFilter();
-        using var command = CreateCommand(connection, transaction, "");
+        using var command = CreateCommand(connection, transaction, "", limit.HasValue || joins.Count > 0);
         var assignments = new List<string>();
         if (amounts is not null)
         foreach (var (column, amount) in amounts)
@@ -794,13 +819,18 @@ public sealed class SqliteQueryBuilder(string table)
         return $"({string.Join(", ", placeholders)})";
     }
 
-    private DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction, string sql)
+    private DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction, string sql, bool includeHaving = true)
     {
         var command = connection.CreateCommand();
         command.CommandText = sql;
         command.Transaction = transaction;
         foreach (var (name, value) in bindings)
             AddParameter(command, name, value);
+        if (includeHaving)
+        {
+            for (int i = 0; i < havingValues.Count; i++)
+                AddParameter(command, FormattableString.Invariant($"@h{i}"), havingValues[i]);
+        }
         return command;
     }
 

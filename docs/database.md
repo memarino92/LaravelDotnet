@@ -96,6 +96,8 @@ Group join conditions with a nested callback, for example `j.On("users.id", "con
 
 `JoinWhere("photos", "photos.visible", "=", 1)` creates an inner join whose ON condition compares a column to a bound value. `LeftJoinWhere` and `RightJoinWhere` use the same arguments for outer joins.
 
+`GroupBy("team").Having("team", ">", 1)` filters grouped rows before ordering. Use `OrHaving` for alternatives. Both methods accept a selected alias and default to equality when the operator is omitted. `Count(connection)` counts the groups that pass the filter.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
