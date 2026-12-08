@@ -33,6 +33,18 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection Eager() => Make(All());
 
+    public LazyCollection Take(int count) => new(() => count < 0
+        ? Enumerable.TakeLast(this, (int)Math.Min(-(long)count, int.MaxValue))
+        : Enumerable.Take(this, count));
+
+    public LazyCollection TapEach(Action<object?, string> callback) => new(() => this.Select(pair =>
+    {
+        callback(Arr.Copy(pair.Value), pair.Key);
+        return pair;
+    }));
+
+    public LazyCollection TapEach(Action<object?> callback) => TapEach((value, _) => callback(value));
+
     public IEnumerator<KeyValuePair<string, object?>> GetEnumerator()
     {
         foreach (var (key, value) in entries()) yield return KeyValuePair.Create(key, Arr.Copy(value));

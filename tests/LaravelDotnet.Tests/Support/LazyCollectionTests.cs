@@ -6,6 +6,35 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void TapEachRunsOnlyForConsumedEntriesAndTakeStopsAtTheLimit()
+    {
+        var tapped = new Dictionary<string, object?>();
+        IEnumerable<int> Source()
+        {
+            for (var i = 1; i <= 5; i++) yield return i;
+            throw new InvalidOperationException("Read past the requested limit.");
+        }
+        var rows = LazyCollection.FromFactory(Source).TapEach((value, key) => tapped.Add(key, value));
+        Assert.Empty(tapped);
+        Assert.Empty(rows.Take(0));
+        var result = rows.Take(5).All();
+        Assert.Equal(new object?[] { 1, 2, 3, 4, 5 }, result.Values);
+        Assert.Equal(result, tapped);
+    }
+
+    [Fact]
+    public void NegativeTakeReturnsTheLastEntriesWithTheirOriginalKeys()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.Make(new Dictionary<string, object?> { ["a"] = 1, ["b"] = 2, ["c"] = 3 });
+        var tail = rows.Take(-2).TapEach(visited.Add);
+        Assert.Empty(visited);
+        Assert.Equal(new[] { "b", "c" }, tail.All().Keys);
+        Assert.Equal(new object?[] { 2, 3 }, visited);
+        Assert.Equal(rows.ToArray(), rows.Take(int.MinValue).ToArray());
+    }
+
+    [Fact]
     public void ConvertingToLazySnapshotsTheOriginalEntries()
     {
         var rows = Collection.Range(1, 5);

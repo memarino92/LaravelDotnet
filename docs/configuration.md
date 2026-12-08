@@ -2,6 +2,8 @@
 
 ## Collections
 
+`lazy.TapEach((value, key) => ...).Take(5)` runs the callback only as entries are consumed and stops after the fifth entry. A negative count returns the final entries in source order and requires traversing the source to its end.
+
 `rows.Lazy()` snapshots the current entries of a collection. Use `LazyCollection.FromFactory(() => source)` to defer reading a source and start it again on each enumeration. `All()` materializes a dictionary, `Collect()` returns an ordinary collection and `Eager()` freezes the current entries in another lazy collection.
 
 `Every("age", ">=", 18)` checks all rows and `ContainsWhere("age", ">=", 18)` checks for any match. `Partition("age", ">=", 18)` returns the matching and remaining rows as two collections with their original keys.
