@@ -55,6 +55,33 @@ public sealed partial class ArrayCacheStore(TimeProvider? timeProvider = null)
 
     public bool Forever(string key, object? value) => Put(key, value, TimeSpan.Zero);
 
+    internal bool TryAdd(string key, object? value, TimeSpan ttl)
+    {
+        lock (gate)
+        {
+            var now = clock.GetUtcNow();
+            if (LiveEntry(key, now)?.Value is not null) return false;
+            entries[key] = new(value, ExpiresAt(now, ttl));
+            return true;
+        }
+    }
+
+    internal object? Take(string key)
+    {
+        lock (gate)
+        {
+            var value = LiveEntry(key, clock.GetUtcNow())?.Value;
+            entries.Remove(key);
+            return value;
+        }
+    }
+
+    internal TimeSpan DurationUntil(DateTimeOffset deadline)
+    {
+        var remaining = deadline - clock.GetUtcNow();
+        return TimeSpan.FromSeconds(Math.Ceiling(remaining.TotalSeconds));
+    }
+
     public bool Touch(string key, TimeSpan ttl)
     {
         lock (gate)

@@ -1,0 +1,91 @@
+using LaravelDotnet.Cache;
+using Xunit;
+
+namespace LaravelDotnet.Tests.Cache;
+
+// Ported from Laravel tests/Cache/CacheRepositoryTest.php.
+public class CacheRepositoryTests
+{
+    [Fact]
+    public void ReadsAndBulkDefaultsDistinguishNullFromFalse()
+    {
+        var cache = new CacheRepository(new());
+        cache.PutMany(new Dictionary<string, object?> { ["foo"] = false, ["bar"] = null });
+        Assert.True(cache.Has("foo"));
+        Assert.True(cache.Missing("bar"));
+        Assert.Equal(false, cache.GetOrElse("foo", () => throw new InvalidOperationException()));
+        Assert.Equal(42, cache.GetOrElse("bar", () => 42));
+        var values = cache.Many(new Dictionary<string, object?> { ["foo"] = true, ["bar"] = 1, ["baz"] = 2 });
+        Assert.Equal(false, values["foo"]);
+        Assert.Equal(1, values["bar"]);
+        Assert.Equal(2, values["baz"]);
+        Assert.Equal(false, cache.Pull("foo", true));
+        Assert.Equal(true, cache.Pull("foo", true));
+    }
+
+    [Fact]
+    public void NullLifetimeStoresForeverAndNonpositiveLifetimeRemoves()
+    {
+        var clock = new ManualClock();
+        var cache = new CacheRepository(new(clock));
+        Assert.True(cache.Put("foo", "old"));
+        clock.Advance(TimeSpan.FromDays(3650));
+        Assert.Equal("old", cache.Get("foo"));
+        Assert.True(cache.Put("foo", "new", TimeSpan.Zero));
+        Assert.True(cache.Missing("foo"));
+        Assert.False(cache.Put("foo", "new", TimeSpan.FromSeconds(-1)));
+        var deadline = clock.GetUtcNow().AddMilliseconds(100);
+        Assert.True(cache.PutUntil("foo", "new", deadline));
+        clock.Advance(TimeSpan.FromMilliseconds(999));
+        Assert.Equal("new", cache.Get("foo"));
+        clock.Advance(TimeSpan.FromMilliseconds(1));
+        Assert.True(cache.Missing("foo"));
+        cache.Put("foo", 10);
+        Assert.True(cache.TouchUntil("foo", deadline));
+        Assert.True(cache.Missing("foo"));
+    }
+
+    [Fact]
+    public void RemovingMultipleKeysAttemptsEveryKeyEvenAfterAMiss()
+    {
+        var cache = new CacheRepository(new());
+        var batch = new Dictionary<string, object?> { ["a"] = 1, ["b"] = 2 };
+        Assert.True(cache.PutMany(batch));
+        cache.Forget("a");
+        Assert.False(cache.PutMany(batch, TimeSpan.Zero));
+        Assert.True(cache.Missing("b"));
+        Assert.True(cache.PutMany(batch, TimeSpan.FromSeconds(5)));
+        Assert.True(cache.ForgetMany(["a", "b"]));
+    }
+
+    [Fact]
+    public void AddPreservesExistingValuesAndTreatsNullAndExpiredEntriesAsMissing()
+    {
+        var clock = new ManualClock();
+        var cache = new CacheRepository(new(clock));
+        Assert.False(cache.Add("foo", 9, TimeSpan.Zero));
+        cache.Put("foo", null);
+        Assert.True(cache.Add("foo", 5, TimeSpan.FromSeconds(1)));
+        Assert.False(cache.Add("foo", 8));
+        Assert.Equal(5, cache.Get("foo"));
+        clock.Advance(TimeSpan.FromSeconds(1));
+        Assert.True(cache.Add("foo", 8));
+        var winners = Enumerable.Range(0, 64).AsParallel().Count(i => cache.Add("other", i));
+        Assert.Equal(1, winners);
+    }
+
+    [Fact]
+    public void RememberReportsHitsAndCachesSuccessfulCallbacks()
+    {
+        var clock = new ManualClock();
+        var cache = new CacheRepository(new(clock));
+        var ttl = TimeSpan.FromSeconds(1);
+        Assert.Equal(((object?)"created", false), cache.RememberWithWarmth("foo", ttl, () => "created"));
+        Assert.Equal(((object?)"created", true), cache.RememberWithWarmth("foo", ttl, () => throw new InvalidOperationException()));
+        clock.Advance(ttl);
+        Assert.Throws<InvalidOperationException>(() => cache.Remember("foo", ttl, () => throw new InvalidOperationException()));
+        Assert.Equal(0, cache.RememberForever("foo", () => 0));
+        clock.Advance(TimeSpan.FromDays(3650));
+        Assert.Equal(0, cache.Remember("foo", ttl, () => 1));
+    }
+}
