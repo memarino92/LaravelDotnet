@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void PullReturnsAndRemovesTheEntryWithoutReindexing()
+    {
+        var rows = new Collection(new[] { "foo", "bar" });
+        Assert.Null(rows.Pull("-1"));
+        Assert.Null(rows.Pull("2"));
+        Assert.Equal("foo", rows.Pull("0"));
+        Assert.Equal("1", Assert.Single(rows).Key);
+        Assert.Equal("bar", rows.Pull("1"));
+        Assert.Empty(rows);
+        Assert.Equal("fallback", rows.Pull("0", "fallback"));
+    }
+
+    [Fact]
+    public void PullTraversesAndMutatesNestedCollections()
+    {
+        var leaf = new Collection(new Dictionary<string, object?> { ["bar"] = "baz", ["test"] = "value" });
+        var middle = new Collection(new object[] { "value", leaf });
+        var rows = new Collection(new object[] { middle, "bar" });
+        Assert.Equal("value", rows.Pull("0.1.test"));
+        Assert.Same(middle, rows.Get("0"));
+        Assert.Same(leaf, middle.Get("1"));
+        Assert.Equal(KeyValuePair.Create<string, object?>("bar", "baz"), Assert.Single(leaf));
+        Assert.Equal("bar", rows.Get("1"));
+    }
+
+    [Fact]
     public void TransformReplacesValuesOnTheSameCollectionAndPreservesKeys()
     {
         var names = new Collection(new Dictionary<string, object?> { ["first"] = "taylor", ["last"] = "otwell" });

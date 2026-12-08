@@ -73,6 +73,7 @@ public static partial class Arr
 
     internal static bool TryKey(object? items, string key, out object? value)
     {
+        if (items is Collection collection) return collection.Items.TryGetValue(key, out value);
         if (items is IReadOnlyDictionary<string, object?> map) return map.TryGetValue(key, out value);
         if (items is IDictionary dictionary)
         {

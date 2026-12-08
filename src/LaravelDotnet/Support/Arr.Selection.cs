@@ -122,6 +122,13 @@ public static partial class Arr
         if (!TryKey(node, path[0], out var child)) return false;
         if (path.Length > 1 && !RemovePath(child, path[1..], out child)) return false;
 
+        if (node is Collection collection)
+        {
+            if (path.Length == 1) collection.Items.Remove(path[0]);
+            else collection.Items[path[0]] = child;
+            return true;
+        }
+
         var copy = Entries(node!).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
         if (path.Length == 1) copy.Remove(path[0]);
         else copy[path[0]] = child;

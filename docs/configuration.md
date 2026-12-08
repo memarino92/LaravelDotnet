@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Pull("user.name", fallback)` retrieves and removes an entry, including entries inside nested collections. An exact top-level key takes precedence over a dotted path. A missing entry returns the fallback, which defaults to null.
+
 `Transform((value, key) => ...)` replaces values in the same collection and preserves the keys. It also accepts a callback that takes only the value. Other references to the collection see the transformed values.
 
 `Pad(5, value)` appends copies of a value until the collection has five entries. Use a negative size to prepend them. The method returns a new collection and preserves all existing entries.
