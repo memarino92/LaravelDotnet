@@ -256,6 +256,28 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
         ? Enumerable.SkipWhile(this, _ => true)
         : Enumerable.Skip(this, count));
 
+    public LazyCollection SkipWhile(Func<object?, string, bool> predicate) =>
+        new(() => Enumerable.SkipWhile(this, pair => predicate(pair.Value, pair.Key)));
+
+    public LazyCollection TakeWhile(Func<object?, string, bool> predicate) =>
+        new(() => Enumerable.TakeWhile(this, pair => predicate(pair.Value, pair.Key)));
+
+    public LazyCollection SkipUntil(Func<object?, string, bool> predicate) =>
+        SkipWhile((value, key) => !predicate(value, key));
+
+    public LazyCollection TakeUntil(Func<object?, string, bool> predicate) =>
+        TakeWhile((value, key) => !predicate(value, key));
+
+    public LazyCollection SkipWhile(Func<object?, bool> predicate) => SkipWhile((value, _) => predicate(value));
+    public LazyCollection TakeWhile(Func<object?, bool> predicate) => TakeWhile((value, _) => predicate(value));
+    public LazyCollection SkipUntil(Func<object?, bool> predicate) => SkipUntil((value, _) => predicate(value));
+    public LazyCollection TakeUntil(Func<object?, bool> predicate) => TakeUntil((value, _) => predicate(value));
+
+    public LazyCollection SkipWhileValue(object? value) => SkipWhile(item => Arr.ValuesEqual(item, value, strict: true));
+    public LazyCollection TakeWhileValue(object? value) => TakeWhile(item => Arr.ValuesEqual(item, value, strict: true));
+    public LazyCollection SkipUntilValue(object? value) => SkipUntil(item => Arr.ValuesEqual(item, value, strict: true));
+    public LazyCollection TakeUntilValue(object? value) => TakeUntil(item => Arr.ValuesEqual(item, value, strict: true));
+
     public LazyCollection Slice(int offset, int? length = null)
     {
         if (offset < 0 || length < 0) return new(() => Collect().Slice(offset, length));
