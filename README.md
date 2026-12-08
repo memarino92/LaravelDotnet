@@ -50,6 +50,8 @@ Use `app.MapLaravelFallback(() => Results.Text("Page missing", statusCode: 404))
 
 Register `app.MapLaravelRedirect("users/{user}", "/members/{user}")` for a 302 redirect. Use `MapLaravelPermanentRedirect` for 301 or pass an explicit redirect status. Destination path parameters use matching source names, including optional parameters. Relative destinations produce relative Location headers. CI imports every row of the [Laravel redirect route provider](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Routing/RouteRedirectTest.php).
 
+Constrain a route or group with `WhereNumber("id")`, `WhereAlpha`, `WhereAlphaNumeric`, `WhereUuid`, or `WhereUlid`. Use `WhereIn("format", "json", "csv")` for alternatives or `Where("code", "[A-Z]{2}")` for a .NET regular expression. Matching covers the whole parameter, and a rejected value can match another endpoint. [Laravel route registration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Routing/RouteRegistrarTest.php)
+
 ## Resolve a model from a route
 
 Register an `IRouteModelResolver<Post>` in dependency injection and declare a `RouteModel<Post>` handler parameter. The resolver receives the URL value, the optional binding field, and the request cancellation token. Return a model on success or null when the record is missing.
