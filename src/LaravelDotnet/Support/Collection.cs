@@ -460,6 +460,12 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection CollapseWithKeys() => new(Arr.Collapse(items, preserveKeys: true));
 
+    public Collection Multiply(int multiplier)
+    {
+        if (multiplier <= 0 || IsEmpty) return new Collection();
+        return new Collection(Enumerable.Repeat(items.Values, multiplier).SelectMany(values => values));
+    }
+
     public Collection Prepend(object? value)
     {
         items = Arr.Prepend(items, value);

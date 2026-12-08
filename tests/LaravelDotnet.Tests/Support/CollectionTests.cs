@@ -5,6 +5,30 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(3)]
+    public void MultiplyRepeatsWholeRowsInOrder(int multiplier)
+    {
+        var nested = new Dictionary<string, object?> { ["tags"] = new[] { "a", "b" }, ["0"] = "admin" };
+        var rows = new Collection(new Dictionary<string, object?> { ["name"] = "Hello", ["9"] = 1, ["row"] = nested });
+        var result = rows.Multiply(multiplier);
+        Assert.Equal(3 * Math.Max(0, multiplier), result.Count);
+        Assert.Equal(Enumerable.Range(0, result.Count).Select(i => i.ToString()), result.All().Keys);
+        for (var i = 0; i < multiplier; i++)
+        {
+            var values = result.Slice(i * 3, 3).All().Values.ToArray();
+            Assert.Equal("Hello", values[0]);
+            Assert.Equal(1, values[1]);
+            var row = Assert.IsType<Dictionary<string, object?>>(values[2]);
+            Assert.Equal("admin", row["0"]);
+            Assert.Equal(new object?[] { "a", "b" }, Assert.IsType<object?[]>(row["tags"]));
+        }
+        Assert.Equal(3, rows.Count);
+    }
+
     [Fact]
     public void SpliceRemovesTheRequestedRangeAndReturnsItsEntries()
     {

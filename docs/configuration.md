@@ -14,6 +14,8 @@
 
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
 
+`Multiply(3)` returns a new collection containing three repetitions of the original values in order, with consecutive numeric keys. A zero or negative multiplier returns an empty collection.
+
 `Splice(offset, length, replacement)` edits a collection in place and returns the removed entries. Omit the length to remove through the end, or use zero to insert without removing anything. Negative offsets count from the end. A negative length leaves that many trailing entries intact.
 
 `Pop()` removes the last entry and `Shift()` removes the first. Both return its value or null on an empty collection. A count greater than one returns a collection of removed values in removal order. Zero returns an empty collection. A negative count is empty for `Pop` and throws for `Shift`.
