@@ -6,6 +6,16 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void ConstructorReadsPublicObjectAttributesAndIndexedSequences()
+    {
+        var fluent = new Fluent(new { name = "Taylor", age = 25 });
+        Assert.Equal(new Dictionary<string, object?> { ["name"] = "Taylor", ["age"] = 25 }, fluent.ToDictionary());
+        Assert.Equal(new object?[] { "foo" }, new Fluent(new[] { "foo" }).ToDictionary().Values);
+        Assert.Equal("foo", new Fluent(new List<string> { "foo" }.Where(_ => true))["0"]);
+        Assert.Equal(25, new Fluent(new Dictionary<string, int> { ["age"] = 25 })["age"]);
+    }
+
+    [Fact]
     public void JsonPreservesPhpListAndMapShapes()
     {
         var fluent = new Fluent();

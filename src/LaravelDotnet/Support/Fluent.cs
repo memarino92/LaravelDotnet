@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Reflection;
 using System.Text.Json;
 
 namespace LaravelDotnet.Support;
@@ -10,6 +11,27 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
     public Fluent() { }
 
     public Fluent(IEnumerable<KeyValuePair<string, object?>> attributes) => Fill(attributes);
+
+    public Fluent(object attributes) => Fill(ObjectAttributes(attributes));
+
+    private static IEnumerable<KeyValuePair<string, object?>> ObjectAttributes(object source)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        if (source is IEnumerable<KeyValuePair<string, object?>> pairs) return pairs;
+        if (Arr.Accessible(source)) return Arr.Entries(source);
+        if (source is string || source.GetType().IsPrimitive || source is decimal || source.GetType().IsEnum)
+            throw new ArgumentException("Fluent attributes require a collection or an object with public members.", nameof(source));
+        if (source is IEnumerable sequence)
+            return sequence.Cast<object?>().Select((value, index) =>
+                KeyValuePair.Create(index.ToString(System.Globalization.CultureInfo.InvariantCulture), value));
+
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public;
+        var type = source.GetType();
+        var properties = type.GetProperties(flags)
+            .Where(property => property.GetMethod?.IsPublic == true && property.GetIndexParameters().Length == 0)
+            .Select(property => KeyValuePair.Create(property.Name, property.GetValue(source)));
+        return properties.Concat(type.GetFields(flags).Select(field => KeyValuePair.Create(field.Name, field.GetValue(source))));
+    }
 
     public int Count => attributes.Count;
     public bool IsEmpty => Count == 0;
