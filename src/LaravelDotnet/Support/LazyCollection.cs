@@ -55,6 +55,10 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection WhereNull(string? path = null) => WhereField(path, "===", null);
+
+    public LazyCollection WhereNotNull(string? path = null) => WhereField(path, "!==", null);
+
     public LazyCollection WhereBetween(string? path, object? bounds) =>
         Filter(Collection.RangePredicate(path, bounds, include: true));
 
