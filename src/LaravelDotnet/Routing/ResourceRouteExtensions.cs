@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace LaravelDotnet.Routing;
 
@@ -12,6 +14,13 @@ public sealed record ResourceActions(Delegate? Index = null, Delegate? Create = 
 }
 
 public enum SingletonMode { Default, Creatable, Destroyable }
+
+/// <summary>URL segments used for resource form pages in this application.</summary>
+public sealed class ResourceVerbs
+{
+    public string Create { get; set; } = "create";
+    public string Edit { get; set; } = "edit";
+}
 
 public static class ResourceRouteExtensions
 {
@@ -75,11 +84,12 @@ public static class ResourceRouteExtensions
     {
         ArgumentNullException.ThrowIfNull(actions);
         var group = ResourceGroup(endpoints, path, actions);
+        var verbs = endpoints.ServiceProvider.GetService<IOptions<ResourceVerbs>>()?.Value ?? new ResourceVerbs();
         if (actions.Index is { } index) group.MapLaravelGet("", index).WithName("index");
-        if (actions.Create is { } create) group.MapLaravelGet("/create", create).WithName("create");
+        if (actions.Create is { } create) group.MapLaravelGet("/" + verbs.Create, create).WithName("create");
         if (actions.Store is { } store) group.MapLaravelPost("", store).WithName("store");
         if (actions.Show is { } show) group.MapLaravelGet(member, show).WithName("show");
-        if (actions.Edit is { } edit) group.MapLaravelGet(member + "/edit", edit).WithName("edit");
+        if (actions.Edit is { } edit) group.MapLaravelGet(member + "/" + verbs.Edit, edit).WithName("edit");
         if (actions.Update is { } update) group.MapLaravelMatch(member, ["PUT", "PATCH"], update).WithName("update");
         if (actions.Destroy is { } destroy) group.MapLaravelDelete(member, destroy).WithName("destroy");
         return group;
