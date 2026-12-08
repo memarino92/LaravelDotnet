@@ -833,6 +833,31 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void UpsertsRowsByUniqueKeyAndUpdatesOnlyRequestedColumns()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(email text unique, name, note)";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users");
+        var foo = new Dictionary<string, object?> { ["email"] = "foo", ["name"] = "bar", ["note"] = "original" };
+        var foo2 = new Dictionary<string, object?> { ["note"] = null, ["name"] = "bar2", ["email"] = "foo2" };
+        Assert.Equal(2, users.Upsert(db, new[] { foo, foo2 }, ["email"]));
+        foo["name"] = "changed";
+        foo["note"] = "replacement";
+        Assert.Equal(1, users.Upsert(db, new[] { foo }, ["email"], ["name"]));
+        var row = new SqliteQueryBuilder("users").Where("email", "foo").Sole(db);
+        Assert.Equal("changed", row["name"]);
+        Assert.Equal("original", row["note"]);
+        Assert.Equal(1, users.Upsert(db, new[] { foo }, ["email"]));
+        Assert.Equal("replacement", new SqliteQueryBuilder("users").Where("email", "foo").Value(db, "note"));
+        Assert.Throws<SqliteException>(() => users.Upsert(db, new[] { foo }, ["email"], []));
+        Assert.Equal(0, users.Upsert(db, Array.Empty<Dictionary<string, object?>>(), ["email"]));
+        Assert.Throws<ArgumentException>(() => users.Upsert(db, new[] { foo }, []));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

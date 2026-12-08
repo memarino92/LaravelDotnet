@@ -648,7 +648,16 @@ public sealed class SqliteQueryBuilder(string table)
         return id is long key ? key : throw new InvalidOperationException("The insert did not return an integer ID.");
     }
 
-    private int ExecuteInsert(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction, bool ignore)
+    public int Upsert(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows,
+        IEnumerable<string> uniqueBy, IEnumerable<string>? updateColumns = null, DbTransaction? transaction = null)
+    {
+        var keys = uniqueBy.Select(Wrap).ToArray();
+        if (keys.Length == 0) throw new ArgumentException("Supply at least one unique column.", nameof(uniqueBy));
+        return ExecuteInsert(connection, rows, transaction, false, keys, updateColumns?.ToArray());
+    }
+
+    private int ExecuteInsert(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction,
+        bool ignore, string[]? conflictKeys = null, string[]? updateColumns = null)
     {
         using var iterator = rows.GetEnumerator();
         if (!iterator.MoveNext()) return 0;
@@ -666,6 +675,16 @@ public sealed class SqliteQueryBuilder(string table)
         } while (iterator.MoveNext());
         var verb = ignore ? "insert or ignore" : "insert";
         command.CommandText = $"{verb} into {from} ({string.Join(", ", columns.Select(Wrap))}) values {string.Join(", ", tuples)}";
+        if (conflictKeys is not null)
+        {
+            if (updateColumns is [])
+            {
+                command.ExecuteNonQuery();
+                return 1;
+            }
+            var assignments = (updateColumns ?? columns).Select(Wrap).Select(field => $"{field} = excluded.{field}");
+            command.CommandText += $" on conflict ({string.Join(", ", conflictKeys)}) do update set {string.Join(", ", assignments)}";
+        }
         return command.ExecuteNonQuery();
     }
 
