@@ -94,7 +94,7 @@ public sealed class TaggedCache
         return NamespacePrefix() + key;
     }
 
-    private string NamespacePrefix()
+    internal string NamespacePrefix()
     {
         var ids = tagKeys.Select(tagKey => repository.Get(tagKey) as string ?? ResetTag(tagKey));
         var tagNamespace = string.Join('|', ids);

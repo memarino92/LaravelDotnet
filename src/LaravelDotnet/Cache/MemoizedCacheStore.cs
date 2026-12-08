@@ -5,6 +5,25 @@ public sealed class MemoizedCacheStore
     private readonly CacheRepository repository;
     private readonly Dictionary<string, object?> values = new(StringComparer.Ordinal);
     private readonly Lock gate = new();
+    private readonly Dictionary<string, MemoizedTaggedCache> tagged = new(StringComparer.Ordinal);
+
+    public MemoizedTaggedCache Tags(params string[] names)
+    {
+        var identity = System.Text.Json.JsonSerializer.Serialize(names);
+        lock (gate)
+        {
+            if (!tagged.TryGetValue(identity, out var view))
+                tagged[identity] = view = new(this, repository.Tags(names));
+            return view;
+        }
+    }
+
+    internal T WithTagPrefix<T>(TaggedCache tags, Func<string, T> operation)
+    {
+        lock (gate)
+        lock (repository.Store.SyncRoot)
+            return operation(tags.NamespacePrefix());
+    }
 
     internal MemoizedCacheStore(CacheRepository repository) => this.repository = repository;
 
