@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.ReplaceFirst("red", "blue", "red red")` returns `blue red`. Use `ReplaceLast` to replace the final literal match instead. Empty or missing search text leaves the subject unchanged.
+
 `Str.Position("🚀a🚀b", "🚀", 1)` returns 2. Both the search offset and the result count Unicode code points. The search is case-sensitive and returns null for a missing needle.
 
 `Str.Substr("A🚀BC", 1, -1)` returns `🚀B`. Start and length count Unicode code points. A negative start counts back from the end, and a negative length omits that many trailing code points.
