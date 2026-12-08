@@ -11,7 +11,7 @@ public sealed partial class JsonValidator
     private enum Rule
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
-        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor
+        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null);
@@ -62,6 +62,7 @@ public sealed partial class JsonValidator
         "int" or "integer" => Rule.Integer, "int:strict" or "integer:strict" => Rule.IntegerStrict,
         "numeric" => Rule.Numeric, "numeric:strict" => Rule.NumericStrict,
         "hex_color" => Rule.HexColor,
+        "mac_address" => Rule.MacAddress,
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
@@ -124,6 +125,8 @@ public sealed partial class JsonValidator
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
                 Rule.HexColor when kind != JsonValueKind.String || !HexColorPattern().IsMatch(value.GetString()!) =>
                     "must be a valid hexadecimal color.",
+                Rule.MacAddress when kind != JsonValueKind.String || !MacAddressPattern().IsMatch(value.GetString()!) =>
+                    "must be a valid MAC address.",
                 Rule.Array when kind is not (JsonValueKind.Array or JsonValueKind.Object) => "must be an array.",
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
@@ -141,6 +144,9 @@ public sealed partial class JsonValidator
 
     [GeneratedRegex("^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")]
     private static partial Regex HexColorPattern();
+
+    [GeneratedRegex(@"\A(?:[0-9a-fA-F]{2}(?<sep>[:-])(?:[0-9a-fA-F]{2}\k<sep>){4}[0-9a-fA-F]{2}|(?:[0-9a-fA-F]{4}\.){2}[0-9a-fA-F]{4})\z")]
+    private static partial Regex MacAddressPattern();
 
     private static bool IsEmpty(JsonElement value, bool blank) => value.ValueKind switch
     {
