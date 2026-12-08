@@ -365,6 +365,35 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ComparesOnlyTheDatePortionOfASqliteTimestamp()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(created_at); insert into users values ('2015-12-21 23:59:59'), ('2015-12-22 00:00:00')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").WhereDate("created_at", "=", "2015-12-21");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where strftime('%Y-%m-%d', \"created_at\") = cast(@p0 as text)", command.CommandText);
+        Assert.Equal("2015-12-21", command.Parameters["@p0"].Value);
+        using var reader = command.ExecuteReader();
+        Assert.True(reader.Read());
+        Assert.Equal("2015-12-21 23:59:59", reader.GetString(0));
+        Assert.False(reader.Read());
+    }
+
+    [Fact]
+    public void BindsTypedDatesUsingTheirCalendarDate()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereDate("created_at", new DateOnly(2025, 1, 2))
+            .OrWhereDate("updated_at", ">", new DateTimeOffset(2025, 1, 3, 23, 45, 0, TimeSpan.FromHours(-5)));
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where strftime('%Y-%m-%d', \"created_at\") = cast(@p0 as text) or strftime('%Y-%m-%d', \"updated_at\") > cast(@p1 as text)", command.CommandText);
+        Assert.Equal(new[] { "2025-01-02", "2025-01-03" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

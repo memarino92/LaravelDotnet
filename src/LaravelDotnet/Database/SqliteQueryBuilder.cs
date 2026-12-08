@@ -119,6 +119,31 @@ public sealed class SqliteQueryBuilder(string table)
         return name;
     }
 
+    public SqliteQueryBuilder WhereDate(string column, object value) => WhereDate(column, "=", value);
+
+    public SqliteQueryBuilder WhereDate(string column, string comparison, object value) =>
+        AddDateComparison("and", column, comparison, value);
+
+    public SqliteQueryBuilder OrWhereDate(string column, object value) => OrWhereDate(column, "=", value);
+
+    public SqliteQueryBuilder OrWhereDate(string column, string comparison, object value) =>
+        AddDateComparison("or", column, comparison, value);
+
+    private SqliteQueryBuilder AddDateComparison(string conjunction, string column, string comparison, object value)
+    {
+        ValidateComparison(comparison);
+        var date = value switch
+        {
+            DateOnly day => day.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+            DateTime time => time.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+            DateTimeOffset instant => instant.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture),
+            string text => text,
+            _ => throw new ArgumentException("Expected a date, timestamp, or date string.", nameof(value))
+        };
+        AddPredicate(conjunction, $"strftime('%Y-%m-%d', {Wrap(column)}) {comparison} cast({Bind(date)} as text)");
+        return this;
+    }
+
     public SqliteQueryBuilder WhereLike(string column, string pattern, bool caseSensitive = false) =>
         AddPattern("and", column, pattern, caseSensitive, false);
 
