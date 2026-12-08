@@ -18,6 +18,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `Where("id", 1)` tests equality against a bound value. Use `Where("age", ">=", 18)` for an explicit comparison or `OrWhere("name", name)` to add an alternative. `CreateCommand` binds each value to its named parameter. Equality and inequality with null compile to SQL null checks.
 
+`WhereBetween("age", 18, 65)` matches ages from 18 through 65, including both endpoints. `WhereNotBetween` selects values outside that range. Use `OrWhereBetween` or `OrWhereNotBetween` to add an alternative range. Both endpoints are bound as command parameters.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
