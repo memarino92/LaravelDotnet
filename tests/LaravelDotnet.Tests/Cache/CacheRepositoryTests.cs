@@ -7,6 +7,34 @@ namespace LaravelDotnet.Tests.Cache;
 public class CacheRepositoryTests
 {
     [Fact]
+    public async Task RunsCallbackUnderTheRequestedLeaseAndReleasesIt()
+    {
+        var cache = new CacheRepository(new());
+        var result = await cache.WithoutOverlappingAsync("foo", _ =>
+        {
+            Assert.True(cache.Store.Lock("foo").IsOwnedBy("my-owner"));
+            Assert.False(cache.Store.Lock("foo").Acquire());
+            return Task.FromResult("bar");
+        }, lockFor: TimeSpan.FromSeconds(30), waitFor: TimeSpan.FromSeconds(15), owner: "my-owner");
+        Assert.Equal("bar", result);
+        Assert.False(cache.Store.Lock("foo").IsLocked());
+    }
+
+    [Fact]
+    public async Task SkipsCallbackWhenTheWaitExpires()
+    {
+        var cache = new CacheRepository(new());
+        Assert.True(cache.Store.Lock("foo", TimeSpan.FromSeconds(10)).Acquire());
+        var called = false;
+        await Assert.ThrowsAsync<TimeoutException>(() => cache.WithoutOverlappingAsync("foo", _ =>
+        {
+            called = true;
+            return Task.FromResult("bar");
+        }, waitFor: TimeSpan.Zero));
+        Assert.False(called);
+    }
+
+    [Fact]
     public void ReadsAndBulkDefaultsDistinguishNullFromFalse()
     {
         var cache = new CacheRepository(new());
