@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void MergeReindexesNumericKeysAndUnionKeepsExistingKeys()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["name"] = "Hello", ["7"] = "old" });
+        var incoming = new Collection(new Dictionary<string, object?> { ["name"] = "World", ["id"] = 1, ["7"] = "new" });
+        var merged = rows.Merge(incoming);
+        Assert.Equal(new[] { "name", "0", "id", "1" }, merged.All().Keys);
+        Assert.Equal(new object?[] { "World", "old", 1, "new" }, merged.All().Values);
+        Assert.Equal(new[] { "name", "0" }, rows.Merge(null).All().Keys);
+        Assert.Equal(new Dictionary<string, object?> { ["name"] = "Hello", ["7"] = "old", ["id"] = 1 }, rows.Union(incoming).All());
+        Assert.Equal(rows.All(), rows.Union(null).All());
+        Assert.Equal("Hello", rows.Get("name"));
+    }
+
+    [Fact]
+    public void ReplaceOverwritesMatchingNumericOrNamedKeysAndAppendsNewKeys()
+    {
+        var rows = new Collection(new[] { "a", "b", "c" });
+        var updates = new Dictionary<string, object?> { ["1"] = "d", ["2"] = "e", ["3"] = "f", ["4"] = "g" };
+        Assert.Equal(new[] { "a", "d", "e", "f", "g" }, rows.Replace(updates).All().Values);
+        Assert.Equal(rows.Replace(updates).All(), rows.Replace(new Collection(updates)).All());
+        Assert.Equal(rows.All(), rows.Replace(null).All());
+        var named = new Collection(new { name = "amir", family = "otwell" });
+        Assert.Equal(new object?[] { "taylor", "otwell", 26 }, named.Replace(new { name = "taylor", age = 26 }).All().Values);
+    }
+
+    [Fact]
     public void ConcatAppendsSequenceAndCollectionValuesAndIgnoresTheirKeys()
     {
         var original = new Collection(new[] { 4, 5, 6 });
