@@ -4,6 +4,17 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Between(string subject, object from, object to) => BetweenCore(subject, from, to, last: true);
+    public static string BetweenFirst(string subject, object from, object to) => BetweenCore(subject, from, to, last: false);
+
+    private static string BetweenCore(string subject, object from, object to, bool last)
+    {
+        var start = StringValue(from);
+        var end = StringValue(to);
+        if (start.Length == 0 || end.Length == 0) return subject;
+        return SliceAt(After(subject, start), end, last, after: false);
+    }
+
     public static string Before(string subject, string delimiter) => SliceAt(subject, delimiter, last: false, after: false);
     public static string BeforeLast(string subject, string delimiter) => SliceAt(subject, delimiter, last: true, after: false);
     public static string After(string subject, string delimiter) => SliceAt(subject, delimiter, last: false, after: true);

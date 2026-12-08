@@ -16,7 +16,9 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 [Laravel configuration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Config/RepositoryTest.php)
 
-## English word forms
+## String helpers
+
+`Str.Between("[a][b]", "[", "]")` returns `a][b` using the last closing delimiter. `Str.BetweenFirst` returns `a` using the first closing delimiter after the opening match.
 
 `Str.Before("a/b/c", "/")` returns `a`, and `Str.AfterLast("a/b/c", "/")` returns `c`. Use `After` or `BeforeLast` for the other side of the first or last match. An empty or absent delimiter returns the whole input. Integer delimiters use their decimal spelling.
 
