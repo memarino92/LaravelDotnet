@@ -68,6 +68,10 @@ app.MapLaravelGet("/posts/{post:slug}", (RouteModel<Post> post) => post.Value);
 
 A missing model returns HTTP 404 before the handler runs. Set a route-specific response with `.WhenModelMissing(context => Results.Redirect("/posts"))`. For an optional segment, a nullable wrapper lets the handler distinguish an omitted segment from a lookup that failed.
 
+## Pipelines
+
+Use `LaravelDotnet.Pipeline.Pipeline.Send(value)` to pass a value through synchronous middleware. `Through` replaces the stages and `Pipe` appends them. Each stage can change the input to the next stage, wrap its result, or return early. `ThenReturn()` uses the final input as the result. `Finally` receives the original input after success, a short circuit, or an exception. To resolve a registered `IPipe<T>` from DI when its turn arrives, pass the provider to `Send` and call `Pipe<TStage>()`. [Laravel pipeline tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Pipeline/PipelineTest.php)
+
 ## Events
 
 Use `LaravelDotnet.Events.EventDispatcher` to register an action or a result-returning listener with `Listen`. `Dispatch("user.created", user)` runs exact listeners first, then matching wildcard listeners. Each receives the event name and ordered payload. Returning false stops propagation. `Until` returns the first non-null result. `Push` records a payload for later delivery through `Flush`, and `ForgetPushed` clears buffered registrations. [Laravel dispatcher tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Events/EventsDispatcherTest.php)
