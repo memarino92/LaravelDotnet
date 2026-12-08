@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Reject(predicate)` returns entries for which the predicate is false, preserving their keys. `Reject()` removes truthy values, and `RejectValue(value)` removes entries equal to the supplied value under Laravel's loose comparison rules.
+
 `Sole()` returns the only item in a collection. Supply a predicate or a field and expected value to select the sole matching row. Zero matches throw `KeyNotFoundException`. Multiple matches throw `MultipleItemsFoundException`, whose `Count` gives the number of matches.
 
 `Unique("user.id")` keeps the first row for each ID. `Duplicates("user.id")` returns the repeated IDs under their later source keys. Omit the path to compare whole values or pass a selector to compute a comparison value. Use `strict: true` to distinguish values such as the number 2 and the string `"2"`.

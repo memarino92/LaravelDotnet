@@ -69,6 +69,14 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Filter() => Filter(Arr.Truthy);
 
+    public Collection Reject(Func<object?, string, bool> predicate) => Filter((value, key) => !predicate(value, key));
+
+    public Collection Reject(Func<object?, bool> predicate) => Filter(value => !predicate(value));
+
+    public Collection RejectValue(object? expected) => Filter(value => !Arr.ValuesEqual(value, expected, strict: false));
+
+    public Collection Reject() => Reject(Arr.Truthy);
+
     public (Collection Matching, Collection Remaining) Partition(Func<object?, string, bool> predicate)
     {
         var matching = new Collection();

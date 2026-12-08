@@ -6,6 +6,28 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void RejectRemovesMatchingValuesOrEntriesPassingThePredicate()
+    {
+        var rows = new Collection(new[] { "foo", "bar" });
+        Assert.Equal("foo", Assert.Single(rows.RejectValue("bar")).Value);
+        Assert.Equal("foo", Assert.Single(rows.Reject(value => Equals(value, "bar"))).Value);
+        Assert.Equal(rows.All(), rows.RejectValue("baz").All());
+        Assert.Equal(rows.All(), rows.Reject(value => Equals(value, "baz")).All());
+        Assert.Equal("foo", Assert.Single(new Collection(new object?[] { "foo", null }).RejectValue(null)).Value);
+        var named = new Collection(new { id = 1, primary = "foo", secondary = "bar" });
+        Assert.Equal(new[] { "primary", "secondary" }, named.Reject((_, key) => key == "id").All().Keys);
+        Assert.Equal(new[] { "primary", "secondary" }, named.RejectValue("1").All().Keys);
+    }
+
+    [Fact]
+    public void RejectWithoutArgumentsRemovesTruthyEntriesAndPreservesKeys()
+    {
+        var rows = new Collection(new object?[] { false, true, new Collection(), 0 });
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = false, ["3"] = 0 }, rows.Reject().All());
+        Assert.Empty(new Collection(new { a = true, b = true, c = true }).Reject());
+    }
+
+    [Fact]
     public void SoleReturnsTheOnlyMatchingItemIncludingNull()
     {
         var rows = new Collection(new[] { new { name = "foo" }, new { name = "bar" } });
