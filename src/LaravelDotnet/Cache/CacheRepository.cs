@@ -31,6 +31,22 @@ public sealed partial class CacheRepository(ArrayCacheStore store)
 
     public Dictionary<string, object?> Many(IEnumerable<string> keys) => Store.Many(keys);
 
+    public Dictionary<string, object?> GetMultiple(IEnumerable<string> keys, object? fallback = null)
+    {
+        var defaults = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var key in keys) defaults[key] = fallback;
+        return Many(defaults);
+    }
+
+    public bool SetMultiple(IEnumerable<KeyValuePair<string, object?>> values, TimeSpan? ttl = null)
+    {
+        var batch = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var (key, value) in values) batch[key] = value;
+        return PutMany(batch, ttl);
+    }
+
+    public bool DeleteMultiple(IEnumerable<string> keys) => ForgetMany(keys);
+
     public Dictionary<string, object?> Many(IReadOnlyDictionary<string, object?> defaults)
     {
         var result = Many(defaults.Keys);

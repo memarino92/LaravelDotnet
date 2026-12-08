@@ -7,6 +7,33 @@ namespace LaravelDotnet.Tests.Cache;
 public class CacheRepositoryTests
 {
     [Fact]
+    public void BulkReadsApplyOneFallbackToMissingOrNullValues()
+    {
+        var cache = new CacheRepository(new());
+        cache.Put("key1", 1);
+        cache.Put("key2", null);
+        var result = cache.GetMultiple(["key1", "key2", "key3", "key2"], 5);
+        Assert.Equal(new[] { "key1", "key2", "key3" }, result.Keys);
+        Assert.Equal(new object?[] { 1, 5, 5 }, result.Values);
+    }
+
+    [Fact]
+    public void BulkWritesAcceptIteratorsAndDeleteReportsMissingKeys()
+    {
+        var cache = new CacheRepository(new());
+        static IEnumerable<KeyValuePair<string, object?>> Values()
+        {
+            yield return new("foo", "earlier");
+            yield return new("foo", "bar");
+            yield return new("bar", "baz");
+        }
+        Assert.True(cache.SetMultiple(Values(), TimeSpan.FromSeconds(1)));
+        Assert.Equal(new object?[] { "bar", "baz" }, cache.GetMultiple(["foo", "bar"]).Values);
+        Assert.False(cache.DeleteMultiple(["missing", "foo", "bar"]));
+        Assert.Empty(cache.Store.All());
+    }
+
+    [Fact]
     public void IndexerWritesUseTheConfiguredLifetimeAtTheTimeOfAssignment()
     {
         var clock = new ManualClock();
