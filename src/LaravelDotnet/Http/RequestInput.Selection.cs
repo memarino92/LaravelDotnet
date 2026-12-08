@@ -8,6 +8,10 @@ public sealed partial class RequestInput
 {
     private static readonly object Absent = new();
 
+    public Dictionary<string, object?> Array() => AllInput();
+    public Dictionary<string, object?> Array(string key) => Arr.Wrap(Input(key));
+    public Dictionary<string, object?> Array(string[] keys) => Only(keys);
+
     public bool Has(params string[] keys) => keys.All(key => Arr.Has(combined, key));
     public bool HasAny(params string[] keys) => Arr.HasAny(combined, keys);
     public bool Missing(params string[] keys) => !Has(keys);
