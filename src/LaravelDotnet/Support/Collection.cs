@@ -49,6 +49,17 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Sliding(int size = 2, int step = 1)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);
+        ArgumentOutOfRangeException.ThrowIfLessThan(step, 1);
+        if (Count < size) return new Collection();
+        var entries = items.ToArray();
+        var windows = 1 + (entries.Length - size) / step;
+        return new Collection(Enumerable.Range(0, windows).Select(index =>
+            new Collection(new ArraySegment<KeyValuePair<string, object?>>(entries, index * step, size))));
+    }
+
     public Collection Split(int numberOfGroups)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(numberOfGroups, 1);

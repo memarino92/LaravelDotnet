@@ -6,6 +6,46 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Theory]
+    [InlineData(0, 2, 1, "")]
+    [InlineData(1, 2, 1, "")]
+    [InlineData(2, 2, 1, "1,2")]
+    [InlineData(3, 2, 1, "1,2/2,3")]
+    [InlineData(1, 2, 3, "")]
+    [InlineData(2, 2, 3, "1,2")]
+    [InlineData(3, 2, 3, "1,2")]
+    [InlineData(4, 2, 3, "1,2")]
+    [InlineData(5, 2, 3, "1,2/4,5")]
+    [InlineData(2, 3, 1, "")]
+    [InlineData(3, 3, 1, "1,2,3")]
+    [InlineData(4, 3, 1, "1,2,3/2,3,4")]
+    [InlineData(2, 3, 2, "")]
+    [InlineData(3, 3, 2, "1,2,3")]
+    [InlineData(4, 3, 2, "1,2,3")]
+    [InlineData(5, 3, 2, "1,2,3/3,4,5")]
+    [InlineData(6, 3, 2, "1,2,3/3,4,5")]
+    public void SlidingReturnsOnlyCompleteWindows(int count, int size, int step, string expected)
+    {
+        var windows = new Collection(Enumerable.Range(1, count)).Sliding(size, step);
+        Assert.Equal(expected, string.Join("/", windows.Select(entry =>
+            string.Join(",", Assert.IsType<Collection>(entry.Value).All().Values))));
+    }
+
+    [Fact]
+    public void SlidingPreservesTheKeysOfEachWindowAndRequiresPositiveArguments()
+    {
+        var rows = new Collection(new { a = 1, b = 2, c = 3 });
+        var windows = rows.Sliding();
+        Assert.Equal(new[] { "a", "b" }, Assert.IsType<Collection>(windows.First()).All().Keys);
+        Assert.Equal(new[] { "b", "c" }, Assert.IsType<Collection>(windows.Last()).All().Keys);
+        Assert.Single(rows.Sliding(2, int.MaxValue));
+        foreach (var invalid in new[] { 0, -1 })
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => rows.Sliding(invalid));
+            Assert.Throws<ArgumentOutOfRangeException>(() => rows.Sliding(2, invalid));
+        }
+    }
+
+    [Theory]
     [InlineData(4, 2, "2,2")]
     [InlineData(10, 2, "5,5")]
     [InlineData(3, 2, "2,1")]
