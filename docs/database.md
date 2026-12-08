@@ -74,6 +74,8 @@ Pass a sequence of row dictionaries to `Insert` to insert a batch in one SQLite 
 
 `query.Where("email", email).Delete(connection)` deletes matching rows and returns the affected count. Pass an ID as the second argument to add an `id` equality filter. Without an ID or filters, the delete applies to every row. Ordered limits, offsets with a limit, and the optional transaction work as for `Update`.
 
+`Increment(connection, "votes")` adds one in the database. `Decrement` subtracts one. Supply a decimal amount to change the step, or use `IncrementEach` and `DecrementEach` with a dictionary of column amounts. Extra column assignments run in the same update and take precedence when a column appears in both dictionaries.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
