@@ -30,6 +30,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereNullSafeEquals("nickname", nickname)` compares a bound value with a column and treats two nulls as equal. Use `OrWhereNullSafeEquals` for an alternative condition. `Where("nickname", "<=>", nickname)` also supports Laravel’s null-safe equality operator.
 
+`WhereNot("status", "draft")` negates an equality comparison. Use `WhereNot("score", "<", 50)` to negate an explicit comparison or `OrWhereNot` to append a negated alternative. Each call negates only its own condition.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
