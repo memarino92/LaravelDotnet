@@ -78,6 +78,25 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Flip()
+    {
+        var flipped = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var (key, value) in items)
+            if (value is string || Arr.Integral(value)) flipped[Arr.RowKey(value)] = key;
+        return new Collection(flipped);
+    }
+
+    public Collection Combine(object values)
+    {
+        var source = values as Collection ?? new Collection(values);
+        if (source.Count != Count)
+            throw new ArgumentException("The collections must contain the same number of items.", nameof(values));
+        var combined = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var (key, value) in items.Values.Zip(source.items.Values))
+            combined[DataString.Read(key, strict: false) ?? ""] = value;
+        return new Collection(combined);
+    }
+
     public Collection Only(params string[]? keys) => keys is null ? new(items) : new(Arr.Only(items, keys));
 
     public Collection Except(params string[]? keys) => keys is null ? new(items) : new(Arr.Except(items, keys));
