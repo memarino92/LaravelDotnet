@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+`Skip(count)` skips leading entries. A negative count consumes the entire lazy source. `Slice(offset, length)` preserves keys and streams forward for nonnegative bounds. Omit the length to read the remainder. Negative offsets count from the end and negative lengths exclude trailing entries, so either requires collecting the source at enumeration time.
+
 `Keys()` and `Values()` stream keys or values under consecutive numeric keys starting at zero. Collection keys are represented as strings. `Flip()` swaps keys with string or integer values and skips other values. Duplicate flipped keys remain visible during iteration.
 
 `LazyCollection.Range(from, to, step)` streams integers toward the inclusive end using the magnitude of a nonzero step. `LazyCollection.Times(count, callback)` streams 1 through count and optionally transforms each requested number. Zero and negative counts give an empty sequence.

@@ -252,6 +252,17 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
         ? Enumerable.TakeLast(this, (int)Math.Min(-(long)count, int.MaxValue))
         : Enumerable.Take(this, count));
 
+    public LazyCollection Skip(int count) => new(() => count < 0
+        ? Enumerable.SkipWhile(this, _ => true)
+        : Enumerable.Skip(this, count));
+
+    public LazyCollection Slice(int offset, int? length = null)
+    {
+        if (offset < 0 || length < 0) return new(() => Collect().Slice(offset, length));
+        var remaining = Skip(offset);
+        return length.HasValue ? remaining.Take(length.Value) : remaining;
+    }
+
     public LazyCollection TapEach(Action<object?, string> callback) => new(() => this.Select(pair =>
     {
         callback(Arr.Copy(pair.Value), pair.Key);
