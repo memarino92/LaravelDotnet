@@ -55,6 +55,12 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection CountBy(string? path = null) => CountBy(Collection.FieldSelector(path));
+
+    public LazyCollection CountBy(Func<object?, object?> selector) => CountBy((value, _) => selector(value));
+
+    public LazyCollection CountBy(Func<object?, string, object?> selector) => new(() => Collection.CountGroups(this, selector));
+
     public LazyCollection Pluck(string? valuePath, string? keyPath = null)
     {
         var keySegments = keyPath?.Split('.');

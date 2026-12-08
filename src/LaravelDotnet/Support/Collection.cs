@@ -1037,10 +1037,12 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
         return CountBy((row, _) => Arr.ReadRowPath(row, segments, 0));
     }
 
-    public Collection CountBy(Func<object?, string, object?> selector)
+    public Collection CountBy(Func<object?, string, object?> selector) => CountGroups(this, selector);
+
+    internal static Collection CountGroups(IEnumerable<KeyValuePair<string, object?>> entries, Func<object?, string, object?> selector)
     {
         var counts = new Dictionary<string, int>(StringComparer.Ordinal);
-        foreach (var (key, value) in this)
+        foreach (var (key, value) in entries)
         {
             var selected = selector(value, key);
             var group = selected is Enum member ? EnumNames.Key(member) : Arr.RowKey(selected);
