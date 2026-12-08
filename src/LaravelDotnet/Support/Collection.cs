@@ -49,6 +49,24 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Slice(int offset, int? length = null)
+    {
+        var start = offset < 0 ? Math.Max(Count + offset, 0) : Math.Min(offset, Count);
+        var count = length ?? (Count - start);
+        if (count < 0) count = Math.Max(0, Count - start + count);
+        return new Collection(items.Skip(start).Take(count));
+    }
+
+    public Collection Skip(int count) => Slice(count);
+
+    public Collection Take(int count) => count < 0 ? Slice(count) : Slice(0, count);
+
+    public Collection ForPage(int page, int perPage)
+    {
+        var offset = Math.Clamp(((long)page - 1) * perPage, 0, Count);
+        return Slice((int)offset, perPage);
+    }
+
     public Collection Sliding(int size = 2, int step = 1)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(size, 1);

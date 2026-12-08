@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Slice(offset, length)`, `Take(count)`, `Skip(count)`, and `ForPage(page, perPage)` preserve entry keys. A negative slice offset starts from the end, and a negative length leaves that many trailing entries out. `Take(-2)` returns the last two entries. Page numbering starts at one.
+
 `Sliding()` returns overlapping pairs with their original keys. Set `size` and `step` to change the window length and the distance between starting positions. Only complete windows are returned, and both arguments must be positive.
 
 `Split(3)` distributes items as evenly as possible among up to three groups, giving the first groups any extra items. Numeric keys restart at zero in each group. `SplitIn(3)` preserves keys and fills each group to the same capacity before starting the next. For ten items the group sizes are 4/3/3 and 4/4/2 respectively.
