@@ -7,6 +7,38 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void ChunkWhileGroupsEqualNeighborsAndPreservesTheirKeys()
+    {
+        var rows = LazyCollection.Make(new Dictionary<string, object?> {
+            ["a"] = "A", ["b"] = "A", ["c"] = "B", ["d"] = "B", ["e"] = "C", ["f"] = "C", ["g"] = "C"
+        });
+        var chunks = rows.ChunkWhile((value, _, group) => Equals(group.Last(), value)).All();
+        Assert.Equal(3, chunks.Count);
+        Assert.Equal(rows.Take(2).All(), Assert.IsType<LazyCollection>(chunks["0"]).All());
+        Assert.Equal(rows.Slice(2, 2).All(), Assert.IsType<LazyCollection>(chunks["1"]).All());
+        Assert.Equal(rows.Skip(4).All(), Assert.IsType<LazyCollection>(chunks["2"]).All());
+    }
+
+    [Fact]
+    public void ChunkWhileGroupsConsecutiveIntegersAndReadsOnlyToTheBoundary()
+    {
+        var visited = new List<object?>();
+        var rows = LazyCollection.Make(new[] { 1, 4, 9, 10, 11, 12, 15, 16, 19, 20, 21 }).TapEach(visited.Add);
+        var chunks = rows.ChunkWhile((value, _, group) => (int)value! == (int)group.Last()! + 1);
+        Assert.Empty(visited);
+        var first = Assert.IsType<LazyCollection>(chunks.Take(1).All()["0"]);
+        Assert.Equal(1, first.All()["0"]);
+        Assert.Equal(new object?[] { 1, 4 }, visited);
+        var groups = chunks.Select(pair => Assert.IsType<LazyCollection>(pair.Value).All()).ToArray();
+        Assert.Equal(5, groups.Length);
+        Assert.Equal(new object?[] { 1 }, groups[0].Values);
+        Assert.Equal(new object?[] { 4 }, groups[1].Values);
+        Assert.Equal(new object?[] { 9, 10, 11, 12 }, groups[2].Values);
+        Assert.Equal(new object?[] { 15, 16 }, groups[3].Values);
+        Assert.Equal(new object?[] { 19, 20, 21 }, groups[4].Values);
+    }
+
+    [Fact]
     public void ChunkYieldsLazyGroupsWithOriginalKeysAndAPartialFinalGroup()
     {
         var rows = LazyCollection.Range(1, 10);
