@@ -6,6 +6,27 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Swap(IReadOnlyDictionary<string, string> replacements, string subject)
+    {
+        var candidates = replacements.Where(pair => pair.Key.Length > 0)
+            .OrderByDescending(pair => pair.Key.Length).ToLookup(pair => pair.Key[0]);
+        var result = new StringBuilder(subject.Length);
+        for (var i = 0; i < subject.Length;)
+        {
+            var matched = false;
+            foreach (var pair in candidates[subject[i]])
+            {
+                if (!subject.AsSpan(i).StartsWith(pair.Key, StringComparison.Ordinal)) continue;
+                result.Append(pair.Value);
+                i += pair.Key.Length;
+                matched = true;
+                break;
+            }
+            if (!matched) result.Append(subject[i++]);
+        }
+        return result.ToString();
+    }
+
     public static string ReplaceArray(string search, IEnumerable replacements, string subject)
     {
         ArgumentException.ThrowIfNullOrEmpty(search);
