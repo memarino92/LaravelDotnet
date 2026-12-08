@@ -100,6 +100,41 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Unique(string? path = null, bool strict = false) =>
+        Unique(FieldSelector(path), strict);
+
+    public Collection Unique(Func<object?, string, object?> selector, bool strict = false) =>
+        SelectOccurrences(selector, strict, duplicates: false);
+
+    public Collection Duplicates(string? path = null, bool strict = false) =>
+        Duplicates(FieldSelector(path), strict);
+
+    public Collection Duplicates(Func<object?, string, object?> selector, bool strict = false) =>
+        SelectOccurrences(selector, strict, duplicates: true);
+
+    private static Func<object?, string, object?> FieldSelector(string? path)
+    {
+        if (path is null) return (value, _) => value;
+        var segments = path.Split('.');
+        return (value, _) => Arr.ReadRowPath(value, segments, 0);
+    }
+
+    private Collection SelectOccurrences(Func<object?, string, object?> selector, bool strict, bool duplicates)
+    {
+        var seen = new List<object?>();
+        var result = new Collection();
+        foreach (var (key, value) in this)
+        {
+            var selected = selector(Arr.Copy(value), key);
+            var repeated = seen.Any(previous => previous is Collection a && selected is Collection b
+                ? strict ? ReferenceEquals(a, b) : Arr.ValuesEqual(a.items, b.items, false)
+                : Arr.ValuesEqual(previous, selected, strict));
+            if (!repeated) seen.Add(selected);
+            if (repeated == duplicates) result.items.Add(key, duplicates ? selected : value);
+        }
+        return result;
+    }
+
     public Collection Zip(IEnumerable other, params List<IEnumerable> additional)
     {
         var columns = additional.Prepend(other).Select(source => Arr.IterableEntries(source).Select(pair => pair.Value).ToArray())
