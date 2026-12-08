@@ -69,6 +69,11 @@ public sealed class SqliteQueryBuilder(string table)
 
     private SqliteQueryBuilder AddValueComparison(string conjunction, string column, string comparison, object? value)
     {
+        if (comparison == "<=>")
+        {
+            if (value is null or DBNull) return AddNullChecks(conjunction, "is null", [column]);
+            return AddNullSafeEquality(conjunction, column, value);
+        }
         ValidateComparison(comparison);
         var identifier = Wrap(column);
         if (value is null or DBNull)
@@ -85,6 +90,18 @@ public sealed class SqliteQueryBuilder(string table)
         {
             AddPredicate(conjunction, $"{identifier} {comparison} {Bind(value)}");
         }
+        return this;
+    }
+
+    public SqliteQueryBuilder WhereNullSafeEquals(string column, object? value) =>
+        AddNullSafeEquality("and", column, value);
+
+    public SqliteQueryBuilder OrWhereNullSafeEquals(string column, object? value) =>
+        AddNullSafeEquality("or", column, value);
+
+    private SqliteQueryBuilder AddNullSafeEquality(string conjunction, string column, object? value)
+    {
+        AddPredicate(conjunction, $"{Wrap(column)} is {Bind(value)}");
         return this;
     }
 

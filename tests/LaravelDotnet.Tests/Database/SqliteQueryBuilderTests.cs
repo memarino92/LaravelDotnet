@@ -320,6 +320,34 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CompilesNullSafeEqualityThroughBothEntryPoints()
+    {
+        var query = new SqliteQueryBuilder("users").WhereNullSafeEquals("foo", "bar")
+            .OrWhere("baz", "<=>", "qux").Where("deleted_at", "<=>", null);
+        using var db = new SqliteConnection("Data Source=:memory:");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"foo\" is @p0 or \"baz\" is @p1 and \"deleted_at\" is null", command.CommandText);
+        Assert.Equal(new[] { "bar", "qux" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+    }
+
+    [Fact]
+    public void MatchesANullParameterAgainstANullColumn()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, name); insert into users values (1, 'Jane'), (2, null)";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").Select("id").Where("id", 3).OrWhereNullSafeEquals("name", null);
+        using var command = query.CreateCommand(db);
+        Assert.Equal(DBNull.Value, command.Parameters["@p1"].Value);
+        using var rows = command.ExecuteReader();
+        Assert.True(rows.Read());
+        Assert.Equal(2, rows.GetInt32(0));
+        Assert.False(rows.Read());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
