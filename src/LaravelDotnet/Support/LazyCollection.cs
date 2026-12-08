@@ -55,6 +55,26 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection ChunkWhile(Func<object?, string, Collection, bool> continues)
+    {
+        return new LazyCollection(() => Reindex(Groups()));
+
+        IEnumerable<LazyCollection> Groups()
+        {
+            var group = new Collection();
+            foreach (var (key, value) in this)
+            {
+                if (group.IsNotEmpty && !continues(Arr.Copy(value), key, group))
+                {
+                    yield return Make(group);
+                    group = new Collection();
+                }
+                group.Put(key, value);
+            }
+            if (group.IsNotEmpty) yield return Make(group);
+        }
+    }
+
     public LazyCollection Chunk(int size, bool preserveKeys = true)
     {
         if (size <= 0) return Make();
