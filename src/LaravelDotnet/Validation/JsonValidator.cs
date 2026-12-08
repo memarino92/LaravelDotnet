@@ -16,11 +16,11 @@ public sealed partial class JsonValidator
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
-        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid
+        RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
-        string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null);
+        string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null);
     private sealed record Field(Segment[] Path, Check[] Rules)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -34,11 +34,13 @@ public sealed partial class JsonValidator
     public JsonValidator(IReadOnlyDictionary<string, string> rules)
     {
         fields = rules.Select(pair => new Field(
-            Regex.Split(pair.Key, @"(?<!\\)\.").Select(key =>
-                new Segment(key.Replace(@"\.", ".").Replace(@"\*", "*"), key == "*")).ToArray(),
+            ParsePath(pair.Key),
             pair.Value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Select(ParseRule).ToArray())).ToArray();
     }
+
+    private static Segment[] ParsePath(string path) => Regex.Split(path, @"(?<!\\)\.").Select(key =>
+        new Segment(key.Replace(@"\.", ".").Replace(@"\*", "*"), key == "*")).ToArray();
 
     public MessageBag Validate(JsonElement input)
     {
@@ -46,7 +48,7 @@ public sealed partial class JsonValidator
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var errors = new MessageBag();
         foreach (var field in fields)
-            Visit(field, 0, null, input, errors);
+            Visit(field, 0, new string[field.Path.Length], input, input, errors);
         return errors;
     }
 
@@ -54,6 +56,12 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name is "same" or "different")
+        {
+            if (colon < 0) throw new ArgumentException($"Validation rule {name} requires a field name.");
+            return new Check(name == "same" ? Rule.Same : Rule.Different,
+                Others: ParseChoices(token[(colon + 1)..]).Select(ParsePath).ToArray());
+        }
         if (name == "uuid" && colon >= 0)
         {
             var versions = ParseChoices(token[(colon + 1)..]);
@@ -107,30 +115,34 @@ public sealed partial class JsonValidator
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
-    private static void Visit(Field field, int depth, string? prefix, JsonElement value, MessageBag errors)
+    private static void Visit(Field field, int depth, string[] path, JsonElement value, JsonElement root, MessageBag errors)
     {
         if (depth == field.Path.Length)
         {
-            ValidateField(field, prefix!, value, errors);
+            ValidateField(field, path, value, root, errors);
             return;
         }
 
         var segment = field.Path[depth];
-        string Path(string key) => prefix is null ? key : prefix + "." + key;
+        void VisitChild(string key, JsonElement child)
+        {
+            path[depth] = key;
+            Visit(field, depth + 1, path, child, root, errors);
+        }
         if (!segment.Wildcard)
         {
-            Visit(field, depth + 1, Path(segment.Name), Child(value, segment.Name), errors);
+            VisitChild(segment.Name, Child(value, segment.Name));
         }
         else if (value.ValueKind == JsonValueKind.Array)
         {
             var index = 0;
             foreach (var item in value.EnumerateArray())
-                Visit(field, depth + 1, Path((index++).ToString(CultureInfo.InvariantCulture)), item, errors);
+                VisitChild((index++).ToString(CultureInfo.InvariantCulture), item);
         }
         else if (value.ValueKind == JsonValueKind.Object)
         {
             foreach (var property in value.EnumerateObject())
-                Visit(field, depth + 1, Path(property.Name), property.Value, errors);
+                VisitChild(property.Name, property.Value);
         }
     }
 
@@ -144,8 +156,9 @@ public sealed partial class JsonValidator
         return default;
     }
 
-    private static void ValidateField(Field field, string key, JsonElement value, MessageBag errors)
+    private static void ValidateField(Field field, string[] path, JsonElement value, JsonElement root, MessageBag errors)
     {
+        var key = string.Join('.', path);
         var kind = value.ValueKind;
         var missing = kind == JsonValueKind.Undefined;
         if (missing && field.Sometimes)
@@ -202,6 +215,7 @@ public sealed partial class JsonValidator
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
                 Rule.Numeric or Rule.NumericStrict when !IsNumeric(value, rule == Rule.NumericStrict) => "must be a number.",
                 Rule.SizeCheck => check.Size!.ErrorFor(field, value),
+                Rule.Same or Rule.Different => CompareFields(check, field, path, value, root),
                 Rule.Decimal => check.Places!.ErrorFor(value),
                 Rule.Affix => check.Affix!.ErrorFor(value),
                 _ => null
