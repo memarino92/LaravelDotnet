@@ -75,6 +75,34 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void GroupsByOneOrMoreColumns()
+    {
+        var users = new SqliteQueryBuilder("users");
+        Assert.Equal("select * from \"users\" group by \"email\"", users.GroupBy("email").ToSql());
+        var expected = "select * from \"users\" group by \"id\", \"email\"";
+        Assert.Equal(expected, new SqliteQueryBuilder("users").GroupBy("id", "email").ToSql());
+        Assert.Equal(expected, new SqliteQueryBuilder("users").GroupBy(new[] { "id", "email" }).ToSql());
+    }
+
+    [Fact]
+    public void AppliesGroupingBeforeOrderingAndPagination()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(team, role); insert into users values ('a','x'), ('a','x'), ('a','y'), ('b','x')";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users").Select("team", "role").OrderBy("team").OrderBy("role")
+            .ForPage(2, 1).GroupBy("team").GroupBy("role");
+        using var command = users.CreateCommand(db);
+        using var reader = command.ExecuteReader();
+        Assert.True(reader.Read());
+        Assert.Equal("a", reader.GetString(0));
+        Assert.Equal("y", reader.GetString(1));
+        Assert.False(reader.Read());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
