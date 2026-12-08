@@ -5,12 +5,7 @@ public static partial class Arr
     public static Dictionary<string, object?> KeyBy(object items, string path)
     {
         var segments = path.Split('.');
-        return KeyBy(items, (row, _) =>
-        {
-            foreach (var segment in segments)
-                row = Accessible(row) ? GetField(row, segment) : ObjectField(row, segment);
-            return row;
-        });
+        return KeyBy(items, (row, _) => ReadRowPath(row, segments, 0));
     }
 
     private static object? GetField(object? row, string field) => TryKey(row, field, out var value) ? value : null;
