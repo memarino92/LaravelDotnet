@@ -113,6 +113,24 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder WhereBetweenColumns(string column, string lower, string upper) =>
+        AddColumnRange("and", column, "between", lower, upper);
+
+    public SqliteQueryBuilder WhereNotBetweenColumns(string column, string lower, string upper) =>
+        AddColumnRange("and", column, "not between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereBetweenColumns(string column, string lower, string upper) =>
+        AddColumnRange("or", column, "between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereNotBetweenColumns(string column, string lower, string upper) =>
+        AddColumnRange("or", column, "not between", lower, upper);
+
+    private SqliteQueryBuilder AddColumnRange(string conjunction, string column, string comparison, string lower, string upper)
+    {
+        AddPredicate(conjunction, $"{Wrap(column)} {comparison} {Wrap(lower)} and {Wrap(upper)}");
+        return this;
+    }
+
     public SqliteQueryBuilder WhereColumn(string first, string comparison, string second) =>
         AddColumnComparison("and", first, comparison, second);
 
