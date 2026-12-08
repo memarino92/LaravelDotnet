@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+`Get(key, fallback)` stops at the first loosely matching key and returns its value, including null. `GetOrElse(key, factory)` computes a fallback only when the key is missing. A null key returns null immediately without opening the source.
+
 `Chunk(size)` yields lazy collections containing up to `size` distinct keys. A repeated key updates its value within the current group. With `preserveKeys: false`, each group keeps every value and starts its keys at zero. Nonpositive sizes produce no groups.
 
 `Sliding(size: 2, step: 1)` yields complete windows as lazy collections with the original keys. The default produces adjacent pairs. Smaller steps than the window size allow overlap, and larger steps leave gaps. Both arguments must be positive.
