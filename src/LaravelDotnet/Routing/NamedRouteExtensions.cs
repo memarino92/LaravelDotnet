@@ -11,6 +11,17 @@ public static class NamedRouteExtensions
 {
     private sealed class RequestDefaults : RouteValueDictionary { }
 
+    /// <summary>Checks that every supplied name belongs to a registered route.</summary>
+    public static bool HasNamedRoute(this HttpContext context, params string[] names)
+    {
+        ArgumentNullException.ThrowIfNull(context);
+        var scheme = context.RequestServices.GetRequiredService<IEndpointAddressScheme<string>>();
+        return names.All(name => FindNamedRoute(scheme, name) is not null);
+    }
+
+    private static RouteEndpoint? FindNamedRoute(IEndpointAddressScheme<string> scheme, string name) =>
+        scheme.FindEndpoints(name).OfType<RouteEndpoint>().FirstOrDefault();
+
     /// <summary>Merges named URL defaults for links generated during this request.</summary>
     public static void SetRouteUrlDefaults(this HttpContext context, object defaults)
     {
@@ -44,7 +55,7 @@ public static class NamedRouteExtensions
         ArgumentException.ThrowIfNullOrEmpty(name);
 
         var names = context.RequestServices.GetRequiredService<IEndpointAddressScheme<string>>();
-        var endpoint = names.FindEndpoints(name).OfType<RouteEndpoint>().FirstOrDefault()
+        var endpoint = FindNamedRoute(names, name)
             ?? throw new KeyNotFoundException($"Route [{name}] not defined.");
         var pattern = endpoint.RoutePattern;
         var values = new RouteValueDictionary(named);
