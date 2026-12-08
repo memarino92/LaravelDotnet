@@ -16,6 +16,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `GroupBy(path)` collects the source on enumeration and returns an eager `Collection` for each group within the lazy result. Use `GroupByValue` for callback keys or `GroupByMany` for nested groups. Pass `preserveKeys: true` to retain source keys inside groups. An array-valued grouping field places a row in each listed group.
 
+`MapToDictionary` and `MapToGroups` accept a callback returning a group key and a value for each row. Both collect the source on enumeration. `MapToDictionary` returns an array of values per group, while `MapToGroups` wraps each group in a lazy collection.
+
 `Duplicates()` returns repeated values under their later source keys. Supply a path or callback to compare and return selected values, and `strict: true` to distinguish types. Enumeration first collects the source, so repeated source keys resolve to their last value before the comparison.
 
 `MapWithKeys` takes a selector that returns zero or more key/value pairs per row and streams them in order. `FlatMap` takes a selector that returns groups of values and streams one level of their contents under consecutive numeric keys. Both selectors can also receive the original key.

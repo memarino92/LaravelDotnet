@@ -55,6 +55,12 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection MapToDictionary(Func<object?, string, (string Key, object? Value)> selector) =>
+        new(() => Collect().MapToDictionary(selector));
+
+    public LazyCollection MapToGroups(Func<object?, string, (string Key, object? Value)> selector) =>
+        MapToDictionary(selector).Map(Make);
+
     public LazyCollection GroupBy(string path, bool preserveKeys = false) =>
         GroupByValue(Collection.FieldSelector(path), preserveKeys);
 
