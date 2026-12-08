@@ -6,6 +6,25 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void NestedLookupAndScopeReadScalarsListsAndFallbacks()
+    {
+        var fluent = new Fluent(new Dictionary<string, object?>
+        {
+            ["user"] = new Dictionary<string, object?> { ["name"] = "taylor", ["age"] = null },
+            ["user.name"] = "literal",
+            ["authors"] = new Dictionary<string, object?> { ["taylor"] = new { products = new[] { "forge", "vapour", "spark" } } }
+        });
+        Assert.Equal("literal", fluent["user.name"]);
+        Assert.Equal("taylor", fluent.Get("user.name"));
+        Assert.Null(fluent.Get("user.age", "fallback"));
+        Assert.Equal("taylor", fluent.Scope("user.name")["0"]);
+        Assert.Equal("dayle", fluent.Scope("user.missing", "dayle")["0"]);
+        Assert.Equal(new[] { "forge", "vapour", "spark" }, fluent.Scope("authors.taylor.products").ToDictionary().Values);
+        Assert.Equal(new[] { "foo", "bar" }, fluent.Scope("missing", new[] { "foo", "bar" }).ToDictionary().Values);
+        Assert.True(fluent.Scope("missing").IsEmpty);
+    }
+
+    [Fact]
     public void ConstructorFillAndIterationRetainLiteralAttributes()
     {
         static IEnumerable<KeyValuePair<string, object?>> Initial()

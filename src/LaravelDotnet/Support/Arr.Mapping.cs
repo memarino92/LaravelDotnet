@@ -10,8 +10,6 @@ public static partial class Arr
         return KeyBy(items, (row, _) => ReadRowPath(row, segments, 0));
     }
 
-    private static object? GetField(object? row, string field) => TryKey(row, field, out var value) ? value : null;
-
     private static object? ObjectField(object? item, string field)
     {
         if (item is null || item is string || item.GetType().IsValueType) return null;
