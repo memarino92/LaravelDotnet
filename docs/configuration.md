@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Sliding()` returns overlapping pairs with their original keys. Set `size` and `step` to change the window length and the distance between starting positions. Only complete windows are returned, and both arguments must be positive.
+
 `Split(3)` distributes items as evenly as possible among up to three groups, giving the first groups any extra items. Numeric keys restart at zero in each group. `SplitIn(3)` preserves keys and fills each group to the same capacity before starting the next. For ten items the group sizes are 4/3/3 and 4/4/2 respectively.
 
 `Chunk(3)` returns collections of up to three items with their original keys. Use `preserveKeys: false` to number each chunk from zero. `ChunkWhile` keeps consecutive entries together while its callback returns true. The callback receives the next value, its original key, and the current chunk.
