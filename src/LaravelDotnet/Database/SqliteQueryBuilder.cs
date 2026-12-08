@@ -67,28 +67,35 @@ public sealed class SqliteQueryBuilder(string table)
     public SqliteQueryBuilder OrWhere(string column, string comparison, object? value) =>
         AddValueComparison("or", column, comparison, value);
 
-    private SqliteQueryBuilder AddValueComparison(string conjunction, string column, string comparison, object? value)
+    public SqliteQueryBuilder WhereNot(string column, object? value) => WhereNot(column, "=", value);
+
+    public SqliteQueryBuilder WhereNot(string column, string comparison, object? value) =>
+        AddValueComparison("and", column, comparison, value, negate: true);
+
+    public SqliteQueryBuilder OrWhereNot(string column, object? value) => OrWhereNot(column, "=", value);
+
+    public SqliteQueryBuilder OrWhereNot(string column, string comparison, object? value) =>
+        AddValueComparison("or", column, comparison, value, negate: true);
+
+    private SqliteQueryBuilder AddValueComparison(string conjunction, string column, string comparison, object? value, bool negate = false)
     {
-        if (comparison == "<=>")
-        {
-            if (value is null or DBNull) return AddNullChecks(conjunction, "is null", [column]);
-            return AddNullSafeEquality(conjunction, column, value);
-        }
-        ValidateComparison(comparison);
+        if (comparison != "<=>") ValidateComparison(comparison);
         var identifier = Wrap(column);
+        var prefix = negate ? "not " : "";
         if (value is null or DBNull)
         {
             var condition = comparison switch
             {
-                "=" or "==" => "is null",
+                "=" or "==" or "<=>" => "is null",
                 "!=" or "<>" => "is not null",
                 _ => throw new ArgumentException("A null value requires an equality or inequality comparison.", nameof(comparison))
             };
-            AddPredicate(conjunction, $"{identifier} {condition}");
+            AddPredicate(conjunction, $"{prefix}{identifier} {condition}");
         }
         else
         {
-            AddPredicate(conjunction, $"{identifier} {comparison} {Bind(value)}");
+            var sqlOperator = comparison == "<=>" ? "is" : comparison;
+            AddPredicate(conjunction, $"{prefix}{identifier} {sqlOperator} {Bind(value)}");
         }
         return this;
     }

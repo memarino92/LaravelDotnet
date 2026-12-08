@@ -348,6 +348,23 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void NegatesEachComparisonAndKeepsBindingOrder()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereNot("name", "foo").WhereNot("name", "<>", "bar");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where not \"name\" = @p0 and not \"name\" <> @p1", command.CommandText);
+        Assert.Equal(new[] { "foo", "bar" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+    }
+
+    [Fact]
+    public void KeepsNegationOnFirstAndSubsequentOrConditions()
+    {
+        var query = new SqliteQueryBuilder("users").OrWhereNot("deleted_at", null).OrWhereNot("id", "<", 5);
+        Assert.Equal("select * from \"users\" where not \"deleted_at\" is null or not \"id\" < @p0", query.ToSql());
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
