@@ -8,6 +8,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `First()` and `Last()` return values and accept an optional predicate and fallback. `First` stops at the first match. `Last` tests entries in source order and retains the latest match. Use `FirstOrElse` or `LastOrElse` when the fallback should be computed only on a miss.
 
+`WhereField("age", ">=", 18)` streams matching rows with their original keys. `FirstWhere("material", "paper")` stops at the first matching row and returns null on a miss. Both support dotted paths and the same comparisons as the eager collection. Passing only the path checks the field's truthiness.
+
 `FirstOrFail` returns the first match or throws `KeyNotFoundException`. `Sole` collects up to two matches and requires exactly one resulting key. It throws `KeyNotFoundException` for no matches and `MultipleItemsFoundException` for two distinct keys. Both accept predicates or field comparisons such as `Sole("name", "foo")`.
 
 `Chunk(size)` yields lazy collections containing up to `size` distinct keys. A repeated key updates its value within the current group. With `preserveKeys: false`, each group keeps every value and starts its keys at zero. Nonpositive sizes produce no groups.
