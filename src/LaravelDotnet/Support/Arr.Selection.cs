@@ -19,12 +19,14 @@ public static partial class Arr
         var nextIndex = 0;
         foreach (var (key, value) in slice)
         {
-            var numeric = long.TryParse(key, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var index)
-                && key == index.ToString(CultureInfo.InvariantCulture);
-            result.Add(numeric ? (nextIndex++).ToString(CultureInfo.InvariantCulture) : key, Copy(value));
+            result.Add(ReindexNumericKey(key, ref nextIndex), Copy(value));
         }
         return result;
     }
+
+    private static string ReindexNumericKey(string key, ref int nextIndex) =>
+        long.TryParse(key, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var index) &&
+        key == index.ToString(CultureInfo.InvariantCulture) ? (nextIndex++).ToString(CultureInfo.InvariantCulture) : key;
 
     public static Dictionary<string, object?> Where(object items, Func<object?, string, bool> predicate)
     {
