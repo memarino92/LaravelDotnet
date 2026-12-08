@@ -3,6 +3,12 @@
   "release": "v13.45.0",
   "commit": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
   "fixtures": {
+    "content-negotiation": {
+      "exporter": "export-content-negotiation.php",
+      "files": {
+        "tests/Http/HttpRequestTest.php": "997afc63d0a30a557783cb03215951151bd2ac20d4c29d3aad6f15df791e7629"
+      }
+    },
     "redirect-routes": {
       "exporter": "export-redirect-fixtures.php",
       "files": {

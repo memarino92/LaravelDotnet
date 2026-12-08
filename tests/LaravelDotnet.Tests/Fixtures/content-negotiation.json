@@ -1,0 +1,127 @@
+[
+    [
+        "application/json",
+        [
+            "json"
+        ],
+        "json"
+    ],
+    [
+        "application/json",
+        [
+            "html",
+            "json"
+        ],
+        "json"
+    ],
+    [
+        "application/foo+json",
+        "application/foo+json",
+        "application/foo+json"
+    ],
+    [
+        "application/foo+json",
+        "json",
+        "json"
+    ],
+    [
+        "application/json;q=0.5, text/html;q=1.0",
+        [
+            "json",
+            "html"
+        ],
+        "html"
+    ],
+    [
+        "application/json;q=0.5, text/plain;q=1.0, text/html;q=1.0",
+        [
+            "json",
+            "txt",
+            "html"
+        ],
+        "txt"
+    ],
+    [
+        "application/*",
+        "json",
+        "json"
+    ],
+    [
+        "application/json; charset=utf-8",
+        "json",
+        "json"
+    ],
+    [
+        "application/xml; charset=utf-8",
+        [
+            "html",
+            "json"
+        ],
+        null
+    ],
+    [
+        "application/json, text/html",
+        [
+            "html",
+            "json"
+        ],
+        "json"
+    ],
+    [
+        "application/json;q=0.4, text/html;q=0.6",
+        [
+            "html",
+            "json"
+        ],
+        "html"
+    ],
+    [
+        "application/json; charset=utf-8",
+        "application/json",
+        "application/json"
+    ],
+    [
+        "application/json, text/html",
+        [
+            "text/html",
+            "application/json"
+        ],
+        "application/json"
+    ],
+    [
+        "application/json;q=0.4, text/html;q=0.6",
+        [
+            "text/html",
+            "application/json"
+        ],
+        "text/html"
+    ],
+    [
+        "application/json;q=0.4, text/html;q=0.6",
+        [
+            "application/json",
+            "text/html"
+        ],
+        "text/html"
+    ],
+    [
+        "*/*; charset=utf-8",
+        "json",
+        "json"
+    ],
+    [
+        "application/*",
+        "application/json",
+        "application/json"
+    ],
+    [
+        "application/*",
+        "application/xml",
+        "application/xml"
+    ],
+    [
+        "application/*",
+        "text/html",
+        null
+    ]
+]
