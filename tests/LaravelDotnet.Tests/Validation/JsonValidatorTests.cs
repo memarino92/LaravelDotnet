@@ -240,6 +240,49 @@ public class JsonValidatorTests
         Assert.Equal(dash, Validate(json, "alpha_dash").Count == 0);
     }
 
+    [Theory]
+    [InlineData("hello world", "hello", true, false)]
+    [InlineData("hello world", "world", false, true)]
+    [InlineData("hello world", "world,hello", true, true)]
+    [InlineData("world hello", "hello", false, true)]
+    [InlineData("HTTP", "http", false, false)]
+    [InlineData("hello world", ",", false, false)]
+    [InlineData("hi,there", "\"hi,there\"", true, true)]
+    public void ChecksAffixAlternatives(string text, string choices, bool starts, bool ends)
+    {
+        var json = JsonSerializer.Serialize(new { foo = text });
+        Assert.Equal(starts, Validate(json, "starts_with:" + choices).Count == 0);
+        Assert.Equal(ends, Validate(json, "ends_with:" + choices).Count == 0);
+        Assert.Equal(!starts, Validate(json, "doesnt_start_with:" + choices).Count == 0);
+        Assert.Equal(!ends, Validate(json, "doesnt_end_with:" + choices).Count == 0);
+    }
+
+    [Theory]
+    [InlineData("starts_with:1", true)]
+    [InlineData("starts_with:2", false)]
+    [InlineData("ends_with:3", true)]
+    [InlineData("ends_with:2", false)]
+    [InlineData("doesnt_start_with:0", true)]
+    [InlineData("doesnt_start_with:1", false)]
+    [InlineData("doesnt_end_with:0", true)]
+    [InlineData("doesnt_end_with:3", false)]
+    public void ChecksNumericAffixesAndRejectsArrays(string rule, bool passes)
+    {
+        Assert.Equal(passes, Validate("""{"foo":123}""", rule).Count == 0);
+        Assert.Equal(1, Validate("""{"foo":["array","value"]}""", rule).Count);
+    }
+
+    [Theory]
+    [InlineData("starts_with:http", "start", "http")]
+    [InlineData("starts_with:http,https", "start", "http, https")]
+    [InlineData("ends_with:http", "end", "http")]
+    [InlineData("ends_with:http,https", "end", "http, https")]
+    public void ListsAllowedAffixesInErrors(string rule, string verb, string alternatives)
+    {
+        var errors = Validate("""{"url":"laravel.com"}""", rule, "url");
+        Assert.Equal($"The url field must {verb} with one of the following: {alternatives}.", errors.First("url"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]

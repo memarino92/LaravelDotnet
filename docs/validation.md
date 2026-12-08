@@ -1,5 +1,7 @@
 # JSON validation
 
+`starts_with:pre,alt` and `ends_with:.jpg,.png` accept any listed prefix or suffix. `doesnt_start_with` and `doesnt_end_with` reject a match. Comparisons are case-sensitive and apply to strings and numbers. Double-quote an alternative containing a comma.
+
 `alpha_num` accepts Unicode letters, combining marks, and numbers. `alpha_dash` also allows the ASCII hyphen and underscore. Append `:ascii` to restrict either rule to ASCII. JSON numbers are checked using their PHP string representation.
 
 Use `alpha` for strings made of Unicode letters and combining marks, including accented letters and scripts such as Devanagari. `alpha:ascii` restricts letters to A–Z and a–z.
