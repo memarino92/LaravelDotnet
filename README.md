@@ -95,7 +95,7 @@ app.MapLaravelPost("/orders", (JsonElement input) => Results.Ok(input.GetPropert
     .WithJsonValidation(new Dictionary<string, string> { ["name"] = "required|string" });
 ```
 
-The current rules are `required`, `present`, `filled`, `string`, `array`, `boolean` (also `bool`), `boolean:strict`, `integer` (also `int`), and `numeric`. Both numeric rules accept a `:strict` modifier. Use `sometimes`, `nullable`, and `bail` to control when rules run. Rule declarations are checked when the validator is constructed. [Laravel validation tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationValidatorTest.php)
+The current rules are `required`, `present`, `filled`, `string`, `array`, `boolean` (also `bool`), `boolean:strict`, `integer` (also `int`), and `numeric`. Both numeric rules accept a `:strict` modifier. With `min`, `max`, `size`, and inclusive `between`, a numeric rule compares the value, a list or map is measured by item count, and text is measured in Unicode code points. Use `sometimes`, `nullable`, and `bail` to control when rules run. Rule declarations are checked when the validator is constructed. [Laravel validation tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationValidatorTest.php)
 
 `LaravelDotnet.Support.MessageBag` groups messages by field. `errors.Add("users.0.email", "Enter an email address.")` records a message. `errors.First("users.*.email")` returns the first match and `errors.Match("users.*.email")` retains the matching field names. Pass a format such as `":key: :message"` for display. `ToDictionary()` and `ToJson()` return the raw grouped messages.
 
