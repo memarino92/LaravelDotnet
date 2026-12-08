@@ -6,6 +6,33 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void SpliceRemovesTheRequestedRangeAndReturnsItsEntries()
+    {
+        var rows = new Collection(new[] { "foo", "baz" });
+        Assert.Equal("baz", Assert.Single(rows.Splice(1)).Value);
+        Assert.Equal("foo", Assert.Single(rows).Value);
+        foreach (var replacement in new object[] { "bar", new[] { "bar" }, new Collection(new[] { "bar" }) })
+        {
+            rows = new Collection(new[] { "foo", "baz" });
+            Assert.Empty(rows.Splice(1, 0, replacement));
+            Assert.Equal(new[] { "foo", "bar", "baz" }, rows.All().Values);
+            Assert.Equal("baz", Assert.Single(rows.Splice(2, 1, "end")).Value);
+            Assert.Equal(new[] { "foo", "bar", "end" }, rows.All().Values);
+        }
+    }
+
+    [Fact]
+    public void SpliceHandlesNegativeBoundsAndReindexesNumericKeysOnBothSides()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["5"] = "a", ["name"] = "b", ["9"] = "c", ["12"] = "d" });
+        var removed = rows.Splice(-3, -1, new Dictionary<string, object?> { ["ignored"] = "replacement" });
+        Assert.Equal(new[] { "name", "0" }, removed.All().Keys);
+        Assert.Equal(new[] { "b", "c" }, removed.All().Values);
+        Assert.Equal(new[] { "0", "1", "2" }, rows.All().Keys);
+        Assert.Equal(new[] { "a", "replacement", "d" }, rows.All().Values);
+    }
+
+    [Fact]
     public void PopRemovesFromTheEndAndReturnsMultipleValuesInRemovalOrder()
     {
         var rows = new Collection(new[] { "foo", "bar", "baz" });

@@ -608,6 +608,28 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
         return new Collection(items.Skip(start).Take(count));
     }
 
+    public Collection Splice(int offset, int? length = null, object? replacement = null)
+    {
+        var start = offset < 0 ? Math.Max(Count + offset, 0) : Math.Min(offset, Count);
+        var remaining = Count - start;
+        var count = length is < 0 ? Math.Max(remaining + length.Value, 0) : Math.Min(length ?? remaining, remaining);
+        var inserted = (replacement as Collection ?? new Collection(replacement)).Values();
+        var removed = new Collection();
+        var retained = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var nextIndex = 0;
+        var removedIndex = 0;
+        foreach (var (key, value) in items.Take(start))
+            retained.Add(Arr.ReindexNumericKey(key, ref nextIndex), value);
+        foreach (var (key, value) in inserted)
+            retained.Add(Arr.ReindexNumericKey(key, ref nextIndex), value);
+        foreach (var (key, value) in items.Skip(start).Take(count))
+            removed.items.Add(Arr.ReindexNumericKey(key, ref removedIndex), value);
+        foreach (var (key, value) in items.Skip(start + count))
+            retained.Add(Arr.ReindexNumericKey(key, ref nextIndex), value);
+        items = retained;
+        return removed;
+    }
+
     public Collection Skip(int count) => Slice(count);
 
     public Collection SkipWhile(Func<object?, string, bool> predicate) =>
