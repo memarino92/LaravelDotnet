@@ -124,7 +124,7 @@ public static partial class Arr
 
         if (node is Collection collection)
         {
-            if (path.Length == 1) collection.Items.Remove(path[0]);
+            if (path.Length == 1) collection.Forget(path[0]);
             else collection.Items[path[0]] = child;
             return true;
         }
