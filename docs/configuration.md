@@ -14,6 +14,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `CountBy()` counts occurrences of each value. Supply a field path or callback to choose the group. Each enumeration reads the full source, including entries with repeated source keys, and returns counts in the order the groups first appeared.
 
+`Duplicates()` returns repeated values under their later source keys. Supply a path or callback to compare and return selected values, and `strict: true` to distinguish types. Enumeration first collects the source, so repeated source keys resolve to their last value before the comparison.
+
 `MapWithKeys` takes a selector that returns zero or more key/value pairs per row and streams them in order. `FlatMap` takes a selector that returns groups of values and streams one level of their contents under consecutive numeric keys. Both selectors can also receive the original key.
 
 `Pluck("profile.email")` streams field values with consecutive keys. Supply a second path to select the key from each row, or use `PluckBy` for callback selectors. Enumerating the result preserves duplicate selected keys, and materializing with `All()` keeps the last value for each key.

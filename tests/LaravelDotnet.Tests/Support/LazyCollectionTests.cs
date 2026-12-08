@@ -7,6 +7,35 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void DuplicatesRetainLaterKeysAndRespectStrictComparison()
+    {
+        var rows = LazyCollection.Make(new object?[] { 1, 2, 1, "laravel", null, "laravel", "php", null });
+        var expected = new Dictionary<string, object?> { ["2"] = 1, ["5"] = "laravel", ["7"] = null };
+        Assert.Equal(expected, rows.Duplicates().All());
+        Assert.Equal(expected, rows.Duplicates(strict: true).All());
+        var mixed = LazyCollection.Make(new object?[] { 2, "2", Array.Empty<int>(), null });
+        Assert.Equal(new Dictionary<string, object?> { ["1"] = "2", ["3"] = null }, mixed.Duplicates().All());
+        Assert.Empty(mixed.Duplicates(strict: true));
+        var same = LazyCollection.Make(new[] { "laravel" });
+        var objects = LazyCollection.Make(new object?[] { LazyCollection.Make(new[] { "laravel" }), same, same, "2", "2" });
+        Assert.Equal(new Dictionary<string, object?> { ["2"] = same, ["4"] = "2" }, objects.Duplicates(strict: true).All());
+    }
+
+    [Fact]
+    public void DuplicatesCollectsTheSourceBeforeReturningRepeatedSelectedValues()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Make(new[] { "vue", "laravel", "laravel", "php" })
+            .TapEach(visits.Add).Map(value => new { framework = value });
+        var duplicates = rows.Duplicates("framework");
+        Assert.Empty(visits);
+        Assert.Equal(new Dictionary<string, object?> { ["2"] = "laravel" }, duplicates.Take(1).All());
+        Assert.Equal(4, visits.Count);
+        Assert.Equal(duplicates.All(), rows.Duplicates(row => new Fluent(row!).Get("framework")).All());
+        Assert.Empty(rows.KeyBy(_ => "same").Duplicates("framework"));
+    }
+
+    [Fact]
     public void CountByCountsValuesAndFieldsInOrderOfFirstAppearance()
     {
         var words = LazyCollection.Make(new[] { "foo", "foo", "foo", "bar", "bar", "foobar" });
