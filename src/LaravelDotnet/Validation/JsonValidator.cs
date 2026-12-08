@@ -14,11 +14,11 @@ public sealed partial class JsonValidator
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
-        RequiredArrayKeys
+        RequiredArrayKeys, ArrayKeys
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
-        string[]? Keys = null);
+        string[]? Keys = null, HashSet<string>? Allowed = null);
     private sealed record Field(Segment[] Path, Check[] Rules)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -52,6 +52,13 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name is "array_keys" or "arraykeys" || name == "array" && colon >= 0)
+        {
+            if (colon < 0) throw new ArgumentException("Validation rule array_keys requires at least one key.");
+            var keys = ParseChoices(token[(colon + 1)..]);
+            return new Check(name == "array" ? Rule.Array : Rule.ArrayKeys,
+                Keys: keys, Allowed: keys.ToHashSet(StringComparer.Ordinal));
+        }
         if (name is "required_array_keys" or "requiredarraykeys")
             return new Check(Rule.RequiredArrayKeys, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
         if (name == "decimal")
@@ -157,6 +164,9 @@ public sealed partial class JsonValidator
                 Rule.MacAddress when kind != JsonValueKind.String || !MacAddressPattern().IsMatch(value.GetString()!) =>
                     "must be a valid MAC address.",
                 Rule.Array when kind is not (JsonValueKind.Array or JsonValueKind.Object) => "must be an array.",
+                Rule.Array when check.Allowed is not null && !HasOnlyKeys(value, check.Allowed) => "must be an array.",
+                Rule.ArrayKeys when !HasOnlyKeys(value, check.Allowed!) =>
+                    $"must only contain the following keys: {string.Join(", ", check.Keys!)}.",
                 Rule.RequiredArrayKeys when kind is not (JsonValueKind.Array or JsonValueKind.Object)
                     || check.Keys!.Any(k => Child(value, k).ValueKind == JsonValueKind.Undefined) =>
                     $"must contain entries for: {string.Join(", ", check.Keys!)}.",
@@ -201,6 +211,14 @@ public sealed partial class JsonValidator
         }
         return true;
     }
+
+    private static bool HasOnlyKeys(JsonElement value, HashSet<string> allowed) => value.ValueKind switch
+    {
+        JsonValueKind.Object => value.EnumerateObject().All(property => allowed.Contains(property.Name)),
+        JsonValueKind.Array => Enumerable.Range(0, value.GetArrayLength())
+            .All(index => allowed.Contains(index.ToString(CultureInfo.InvariantCulture))),
+        _ => false
+    };
 
     private static bool IsList(JsonElement value)
     {
