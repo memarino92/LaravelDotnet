@@ -17,7 +17,7 @@ public sealed partial class JsonValidator
         Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
         RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
-        RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll
+        RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -57,15 +57,22 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
-        if (name is "required_with" or "required_with_all" or "required_without" or "required_without_all")
+        if (name is "required_with" or "required_with_all" or "required_without" or "required_without_all"
+            or "present_with" or "present_with_all" or "missing_with" or "missing_with_all")
         {
             var kind = name switch
             {
                 "required_with" => Rule.RequiredWith,
                 "required_with_all" => Rule.RequiredWithAll,
                 "required_without" => Rule.RequiredWithout,
-                _ => Rule.RequiredWithoutAll
+                "required_without_all" => Rule.RequiredWithoutAll,
+                "present_with" => Rule.PresentWith,
+                "present_with_all" => Rule.PresentWithAll,
+                "missing_with" => Rule.MissingWith,
+                _ => Rule.MissingWithAll
             };
+            if (colon < 0 && kind is (Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll))
+                throw new ArgumentException($"Validation rule {name} requires a field name.");
             return new Check(kind, Others: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]).Select(ParsePath).ToArray());
         }
         if (name == "confirmed")
@@ -183,7 +190,8 @@ public sealed partial class JsonValidator
         {
             var rule = check.Kind;
             var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing
-                or Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll;
+                or Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
+                or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
             var error = rule switch
@@ -195,7 +203,9 @@ public sealed partial class JsonValidator
                 Rule.Declined when Acceptance(value) != false => "must be declined.",
                 Rule.Required when IsEmpty(value, blank) => "is required.",
                 Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
-                    when IsEmpty(value, blank) => ConditionalRequiredError(check, field, path, root),
+                    when IsEmpty(value, blank) => ConditionalFieldError(check, field, path, root),
+                Rule.PresentWith or Rule.PresentWithAll when missing => ConditionalFieldError(check, field, path, root),
+                Rule.MissingWith or Rule.MissingWithAll when !missing => ConditionalFieldError(check, field, path, root),
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
                 Rule.Ulid when kind != JsonValueKind.String || !Str.IsUlid(value.GetString()) => "must be a valid ULID.",

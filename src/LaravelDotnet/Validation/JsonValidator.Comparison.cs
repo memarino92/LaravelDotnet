@@ -46,24 +46,29 @@ public sealed partial class JsonValidator
         return (candidate, string.Join('.', resolved).Replace('_', ' '));
     }
 
-    private static string? ConditionalRequiredError(Check check, Field field, string[] path, JsonElement root)
+    private static string? ConditionalFieldError(Check check, Field field, string[] path, JsonElement root)
     {
         var others = check.Others!;
         var present = 0;
+        var keysOnly = check.Kind is Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll;
         var names = new string[others.Length];
         for (var i = 0; i < others.Length; i++)
         {
             var (value, name) = ResolveOther(others[i], field, path, root);
             names[i] = name;
-            if (!IsEmpty(value, IsBlank(value))) present++;
+            if (keysOnly ? value.ValueKind != JsonValueKind.Undefined : !IsEmpty(value, IsBlank(value))) present++;
         }
-        var list = string.Join(", ", names);
+        var list = string.Join(" / ", names);
         return check.Kind switch
         {
             Rule.RequiredWith when present > 0 => $"is required when {list} is present.",
             Rule.RequiredWithAll when present == others.Length => $"is required when {list} are present.",
             Rule.RequiredWithout when present < others.Length => $"is required when {list} is not present.",
             Rule.RequiredWithoutAll when present == 0 => $"is required when none of {list} are present.",
+            Rule.PresentWith when present > 0 => $"must be present when {list} is present.",
+            Rule.PresentWithAll when present == others.Length => $"must be present when {list} are present.",
+            Rule.MissingWith when present > 0 => $"must be missing when {list} is present.",
+            Rule.MissingWithAll when present == others.Length => $"must be missing when {list} are present.",
             _ => null
         };
     }

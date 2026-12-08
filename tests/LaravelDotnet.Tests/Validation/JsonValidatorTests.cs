@@ -540,6 +540,36 @@ public class JsonValidatorTests
         Assert.Equal("The rows.0.b field is required when rows.0.a is present.", errors.First("rows.0.b"));
     }
 
+    [Theory]
+    [InlineData("""{"bar":2,"baz":1}""", false, false, true, true)]
+    [InlineData("""{"bar":null}""", false, true, true, true)]
+    [InlineData("""{"foo":1,"bar":2,"baz":1}""", true, true, false, false)]
+    [InlineData("""{"foo":null,"bar":2,"baz":1}""", true, true, false, false)]
+    [InlineData("""{"foo":"","bar":2,"baz":1}""", true, true, false, false)]
+    [InlineData("""{"foo":" ","bar":2,"baz":1}""", true, true, false, false)]
+    [InlineData("""{"foo":[],"bar":2,"baz":1}""", true, true, false, false)]
+    [InlineData("""{"foo":[],"bar":2,"qux":2}""", true, true, false, true)]
+    [InlineData("""{"foo":1}""", true, true, true, true)]
+    public void ConditionsPresenceOnRelatedKeys(string json, bool present, bool presentAll, bool missing, bool missingAll)
+    {
+        Assert.Equal(present, Validate(json, "present_with:baz,bar").Count == 0);
+        Assert.Equal(presentAll, Validate(json, "present_with_all:baz,bar").Count == 0);
+        Assert.Equal(missing, Validate(json, "missing_with:baz,bar").Count == 0);
+        Assert.Equal(missingAll, Validate(json, "missing_with_all:baz,bar").Count == 0);
+    }
+
+    [Fact]
+    public void ReportsExpandedConditionalPresenceFields()
+    {
+        var errors = Validate("""{"foo":[{"bar":1,"fred":2,"baz":null}]}""",
+            "missing_with_all:foo.*.bar,foo.*.fred", "foo.*.baz");
+        Assert.Equal("The foo.0.baz field must be missing when foo.0.bar / foo.0.fred are present.",
+            errors.First("foo.0.baz"));
+        errors = Validate("""{"foo":[{"name":"a"},{"id":""},{"id":null}],"bar":2}""", "present_with:bar", "foo.*.id");
+        Assert.Equal(1, errors.Count);
+        Assert.Equal("The foo.0.id field must be present when bar is present.", errors.First("foo.0.id"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
