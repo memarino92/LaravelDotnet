@@ -1,5 +1,7 @@
 # JSON validation
 
+Use `json` for a field containing encoded JSON, such as the string `"[1,2,3]"`. The rule also accepts JSON numbers and `true` through Laravel's scalar conversion. `Str.IsJson(value)` checks JSON text directly and requires a string.
+
 `prohibits:email_address,emails` on `email` requires both other fields to be absent or empty whenever `email` is nonempty. It works with dotted references and corresponding wildcard rows.
 
 `required_if_accepted:consent` requires the field when `consent` passes Laravel's `accepted` rule. `required_if_declined` uses the `declined` rule. The corresponding `prohibited_if_accepted` and `prohibited_if_declined` rules require the field to be absent or empty when their condition matches.
