@@ -1,9 +1,33 @@
 using System.Globalization;
+using System.Text;
 
 namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Repeat(string value, int times)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(times);
+        if (times == 0 || value.Length == 0) return "";
+        if (times == 1) return value;
+        return string.Create(checked(value.Length * times), value, static (destination, text) =>
+        {
+            for (var offset = 0; offset < destination.Length; offset += text.Length)
+                text.AsSpan().CopyTo(destination[offset..]);
+        });
+    }
+
+    public static string Reverse(string value) =>
+        string.Create(value.Length, value, static (destination, text) =>
+        {
+            var offset = destination.Length;
+            foreach (var rune in text.EnumerateRunes())
+            {
+                offset -= rune.Utf16SequenceLength;
+                rune.EncodeToUtf16(destination[offset..]);
+            }
+        });
+
     public static string Start(string value, string prefix)
     {
         if (prefix.Length == 0) return value;
