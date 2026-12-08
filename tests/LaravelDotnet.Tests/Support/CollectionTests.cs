@@ -5,6 +5,37 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    private sealed class JsonProjection : Collection
+    {
+        public int Calls { get; private set; }
+        public override object JsonSerialize()
+        {
+            Calls++;
+            return new Dictionary<string, object?> { ["foo"] = "bar", ["baz"] = "qux" };
+        }
+    }
+
+    [Fact]
+    public void CollectionJsonUsesTheProjectionForCompactPrettyAndStringOutput()
+    {
+        var rows = new JsonProjection();
+        const string compact = """{"foo":"bar","baz":"qux"}""";
+        Assert.Equal(compact, rows.ToJson());
+        Assert.Equal(compact, rows.ToString());
+        Assert.Equal("{\n    \"foo\": \"bar\",\n    \"baz\": \"qux\"\n}", rows.ToPrettyJson().ReplaceLineEndings("\n"));
+        Assert.Equal(3, rows.Calls);
+    }
+
+    [Fact]
+    public void CollectionJsonPreservesNestedListsAndKeyedObjects()
+    {
+        var rows = new Collection(new object[] { new Collection(new[] { "foo" }),
+            new Fluent(new { name = "Taylor" }), new JsonProjection() });
+        Assert.Equal("""[["foo"],{"name":"Taylor"},{"foo":"bar","baz":"qux"}]""", rows.ToJson());
+        Assert.Equal("[]", new Collection().ToJson());
+        Assert.Equal("""{"1":"bar"}""", new Collection(new[] { "foo", "bar" }).Skip(1).ToJson());
+    }
+
     [Fact]
     public void RandomReturnsASingleValueOrASampleOfTheRequestedSize()
     {

@@ -201,19 +201,28 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
     public bool Remove(string key) => attributes.Remove(key);
     public Dictionary<string, object?> ToDictionary() => Arr.CopyMap(attributes);
 
-    public string ToJson(JsonSerializerOptions? options = null) =>
-        JsonSerializer.Serialize(JsonValue(attributes, 0, options is { MaxDepth: > 0 } ? options.MaxDepth : 64), options);
+    public string ToJson(JsonSerializerOptions? options = null) => SerializeValue(attributes, options);
 
-    public string ToPrettyJson(JsonSerializerOptions? options = null)
+    internal static string SerializeValue(object? value, JsonSerializerOptions? options) =>
+        JsonSerializer.Serialize(JsonValue(value, 0, options is { MaxDepth: > 0 } ? options.MaxDepth : 64), options);
+
+    public string ToPrettyJson(JsonSerializerOptions? options = null) => ToJson(PrettyOptions(options));
+
+    internal static JsonSerializerOptions PrettyOptions(JsonSerializerOptions? options)
     {
         var pretty = options is null ? new JsonSerializerOptions() : new JsonSerializerOptions(options);
         pretty.WriteIndented = true;
         pretty.IndentSize = 4;
-        return ToJson(pretty);
+        return pretty;
     }
 
     private static object? JsonValue(object? value, int depth, int maxDepth)
     {
+        if (value is Collection collection)
+        {
+            if (depth >= maxDepth) throw new JsonException("Collection exceeds the allowed JSON depth.");
+            value = collection.JsonSerialize();
+        }
         if (value is Fluent fluent) value = fluent.attributes;
         if (!Arr.Accessible(value)) return value;
         if (depth >= maxDepth) throw new JsonException("Fluent attributes exceed the allowed JSON depth.");
