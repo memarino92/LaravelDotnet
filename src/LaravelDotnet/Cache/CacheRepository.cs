@@ -95,16 +95,22 @@ public sealed partial class CacheRepository(ArrayCacheStore store)
         return removedAll;
     }
 
-    public (object? Value, bool WasCached) RememberWithWarmth(string key, TimeSpan? ttl, Func<object?> factory)
+    public (object? Value, bool WasCached) RememberWithWarmth(string key, TimeSpan? ttl, Func<object?> factory) =>
+        RememberWithWarmth(key, factory, _ => ttl);
+
+    public (object? Value, bool WasCached) RememberWithWarmth(string key, Func<object?> factory, Func<object?, TimeSpan?> lifetime)
     {
         if (Store.Get(key) is { } cached) return (cached, true);
         var value = factory();
-        Put(key, value, ttl);
+        Put(key, value, lifetime(value));
         return (value, false);
     }
 
     public object? Remember(string key, TimeSpan ttl, Func<object?> factory) =>
         RememberWithWarmth(key, ttl, factory).Value;
+
+    public object? Remember(string key, Func<object?> factory, Func<object?, TimeSpan?> lifetime) =>
+        RememberWithWarmth(key, factory, lifetime).Value;
 
     public object? RememberForever(string key, Func<object?> factory) =>
         RememberWithWarmth(key, null, factory).Value;
