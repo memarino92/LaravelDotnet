@@ -1,3 +1,5 @@
+using LaravelDotnet.Support;
+
 namespace LaravelDotnet.Cache;
 
 public sealed class MemoizedTaggedCache
@@ -16,6 +18,16 @@ public sealed class MemoizedTaggedCache
         ArgumentNullException.ThrowIfNull(key);
         return memo.WithTagPrefix(tags, prefix => memo.GetTagged(prefix + key, fallback));
     }
+
+    public object? Get<T>(T key, object? fallback = null) where T : struct, Enum => Get(EnumNames<T>.Key(key), fallback);
+    public bool Put<T>(T key, object? value, TimeSpan? ttl = null) where T : struct, Enum => Put(EnumNames<T>.Key(key), value, ttl);
+    public bool Add<T>(T key, object? value, TimeSpan? ttl = null) where T : struct, Enum => Add(EnumNames<T>.Key(key), value, ttl);
+    public bool Touch<T>(T key, TimeSpan ttl) where T : struct, Enum => Touch(EnumNames<T>.Key(key), ttl);
+    public bool Forget<T>(T key) where T : struct, Enum => Forget(EnumNames<T>.Key(key));
+    public long Increment<T>(T key, long amount = 1) where T : struct, Enum => Increment(EnumNames<T>.Key(key), amount);
+    public long Decrement<T>(T key, long amount = 1) where T : struct, Enum => Decrement(EnumNames<T>.Key(key), amount);
+    public Dictionary<string, object?> GetMultiple<T>(IEnumerable<T> keys, object? fallback = null) where T : struct, Enum =>
+        GetMultiple(keys.Select(EnumNames<T>.Key), fallback);
 
     public bool Put(string key, object? value, TimeSpan? ttl = null) =>
         WithKey(key, physical => memo.Put(physical, value, ttl));

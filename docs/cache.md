@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+Memoized tagged reads and single-key mutations accept the same enum keys as live tagged caches. `memo.Tags("foo").Get(Entry.Name)` shares the memoized entry for that member's backing key.
+
 On a memoized tag view, `Flush()` invalidates the selected tags and refreshes all tagged reads on the next lookup. Untagged memoized reads retain their values. `Clear()` clears the entire underlying store and its memoized tagged and untagged reads.
 
 Use `Put`, `PutMany`, `Add`, `Touch`, `Forget`, `Increment`, and `Decrement` on a memoized tag view to update the underlying tagged entry. Each operation discards the affected memoized value, including a conditional add that finds an existing entry.
