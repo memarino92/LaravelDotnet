@@ -8,6 +8,30 @@ namespace LaravelDotnet.Tests.Http;
 
 public class TypedRequestInputTests
 {
+    [Theory]
+    [InlineData("?name=Taylor&age=", false, "name,age")]
+    [InlineData("", true, "foo")]
+    [InlineData("?name=Taylor", true, "name,foo")]
+    [InlineData("?foo=input", true, "foo,foo")]
+    public async Task ListsInputKeysThenFileKeys(string query, bool hasFiles, string expected)
+    {
+        var request = new DefaultHttpContext().Request;
+        request.Method = "GET";
+        request.QueryString = new(query);
+        if (hasFiles)
+        {
+            request.ContentType = "multipart/form-data; boundary=form";
+            var files = new FormFileCollection
+            {
+                new FormFile(Stream.Null, 0, 0, "foo[0]", "one.jpg"),
+                new FormFile(Stream.Null, 0, 0, "foo[1]", "two.jpg")
+            };
+            request.Form = new FormCollection(new(), files);
+        }
+        var input = await request.ReadLaravelInputAsync();
+        Assert.Equal(expected.Split(','), input.Keys());
+    }
+
     [Fact]
     public async Task ReadsArraysAndSelectsNamedInputs()
     {
