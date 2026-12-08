@@ -6,6 +6,39 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static string Squish(string value)
+    {
+        var text = value.AsSpan();
+        while (!text.IsEmpty)
+        {
+            Rune.DecodeFromUtf16(text, out var rune, out var size);
+            if (!IsTrimCharacter(rune)) break;
+            text = text[size..];
+        }
+        while (!text.IsEmpty)
+        {
+            Rune.DecodeLastFromUtf16(text, out var rune, out var size);
+            if (!IsTrimCharacter(rune)) break;
+            text = text[..^size];
+        }
+
+        var result = new StringBuilder(text.Length);
+        var inWhitespace = false;
+        foreach (var character in text)
+        {
+            var whitespace = char.IsWhiteSpace(character) || character is '\u3164' or '\u1160';
+            if (!whitespace || !inWhitespace) result.Append(whitespace ? ' ' : character);
+            inWhitespace = whitespace;
+        }
+        return result.ToString();
+    }
+
+    // Laravel trims additional invisible characters only at the edges.
+    private static bool IsTrimCharacter(Rune rune) => Rune.IsWhiteSpace(rune) || rune.Value is
+        0 or 0x00AD or 0x034F or 0x061C or 0x115F or 0x1160 or 0x17B4 or 0x17B5 or 0x180E or
+        (>= 0x200B and <= 0x200F) or (>= 0x2060 and <= 0x2065) or (>= 0x206A and <= 0x206F) or
+        0x2800 or 0x3164 or 0xFEFF or 0xFFA0 or 0x1D159 or (>= 0x1D173 and <= 0x1D17A) or 0xE0020;
+
     public static string Words(string value, int words = 100, string end = "...")
     {
         if (words <= 0) return value;
