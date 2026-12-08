@@ -499,6 +499,26 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
 
     public object? Sole(Func<object?, string, bool>? predicate = null) => Arr.Sole(this, predicate);
 
+    public bool HasSole() => Count == 1;
+
+    public bool HasMany() => Count > 1;
+
+    public bool HasSole(Func<object?, string, bool> predicate) => this.Count(pair => predicate(pair.Value, pair.Key)) == 1;
+
+    public bool HasMany(Func<object?, string, bool> predicate) => this.Count(pair => predicate(pair.Value, pair.Key)) > 1;
+
+    public bool HasSole(Func<object?, bool> predicate) => HasSole((value, _) => predicate(value));
+
+    public bool HasMany(Func<object?, bool> predicate) => HasMany((value, _) => predicate(value));
+
+    public bool HasSole(string path, object? expected) => HasSole(path, "=", expected);
+
+    public bool HasMany(string path, object? expected) => HasMany(path, "=", expected);
+
+    public bool HasSole(string path, string comparison, object? expected) => HasSole(FieldPredicate(path, comparison, expected));
+
+    public bool HasMany(string path, string comparison, object? expected) => HasMany(FieldPredicate(path, comparison, expected));
+
     public object? Sole(Func<object?, bool> predicate) => Sole((value, _) => predicate(value));
 
     public object? Sole(string path, object? expected)
