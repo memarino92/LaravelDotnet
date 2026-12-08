@@ -519,6 +519,29 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
         return result;
     }
 
+    public Collection ReplaceRecursive(object? source)
+    {
+        var result = new Collection(items);
+        var replacements = source as Collection ?? new Collection(source);
+        ReplaceEntries(result.items, replacements);
+        return result;
+    }
+
+    private static void ReplaceEntries(Dictionary<string, object?> target, IEnumerable<KeyValuePair<string, object?>> replacements)
+    {
+        foreach (var (key, value) in replacements)
+        {
+            if (!target.TryGetValue(key, out var current) || !Arr.Accessible(current) || !Arr.Accessible(value))
+            {
+                target[key] = Arr.Copy(value);
+                continue;
+            }
+            var nested = current as Dictionary<string, object?> ?? Arr.CopyMap(Arr.Entries(current!));
+            ReplaceEntries(nested, Arr.Entries(value!));
+            target[key] = current is IList && Arr.IsList(nested) ? nested.Values.ToArray() : nested;
+        }
+    }
+
     public Collection IntersectByKeys(object? source)
     {
         var other = source as Collection ?? new Collection(source);

@@ -5,6 +5,37 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void RecursiveReplacementOverwritesNestedIndicesAndKeepsUnspecifiedEntries(bool useCollection)
+    {
+        var rows = new Collection(new object[] { "a", "b", new[] { "c", "d" } });
+        var replacements = new Dictionary<string, object?> { ["0"] = "z",
+            ["2"] = new Dictionary<string, object?> { ["1"] = "e" }, ["3"] = "f" };
+        var result = rows.ReplaceRecursive(useCollection ? new Collection(replacements) : replacements);
+        Assert.Equal(new[] { "0", "1", "2", "3" }, result.All().Keys);
+        Assert.Equal("z", result.Get("0"));
+        Assert.Equal("b", result.Get("1"));
+        Assert.Equal(new object?[] { "c", "e" }, Assert.IsType<object?[]>(result.Get("2")));
+        Assert.Equal("f", result.Get("3"));
+        Assert.Equal(new object?[] { "c", "d" }, Assert.IsType<object?[]>(rows.Get("2")));
+        var copy = rows.ReplaceRecursive(null);
+        Assert.Equal(rows.All().Keys, copy.All().Keys);
+        Assert.Equal(new object?[] { "c", "d" }, Assert.IsType<object?[]>(copy.Get("2")));
+    }
+
+    [Fact]
+    public void RecursiveReplacementRetainsSparseAndNamedKeys()
+    {
+        var rows = new Collection(new object[] { new[] { "a" } });
+        var extra = new Dictionary<string, object?> { ["4"] = "b", ["name"] = null };
+        var result = rows.ReplaceRecursive(new object[] { extra });
+        var nested = Assert.IsType<Dictionary<string, object?>>(result.Get("0"));
+        Assert.Equal(new[] { "0", "4", "name" }, nested.Keys);
+        Assert.Null(nested["name"]);
+    }
+
     [Fact]
     public void AssociativeSetOperationsRequireBothAKeyAndAValueMatch()
     {
