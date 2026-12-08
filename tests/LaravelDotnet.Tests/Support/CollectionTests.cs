@@ -5,6 +5,27 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    private sealed record CollectionHolder(Collection Value);
+
+    [Fact]
+    public void PipeReturnsTheCallbackResultAndPipeIntoPassesTheOriginalCollection()
+    {
+        var rows = new Collection(new[] { 1, 2, 3 });
+        Assert.Equal(6, rows.Pipe(data => data.Reduce((sum, value, _) => sum + (int)value!, 0)));
+        Assert.Same(rows, rows.PipeInto<CollectionHolder>().Value);
+    }
+
+    [Fact]
+    public void PipeThroughFeedsEachResultToTheNextStage()
+    {
+        var rows = new Collection(new[] { 1, 2, 3 });
+        Assert.Same(rows, rows.PipeThrough());
+        Assert.Equal(15, rows.PipeThrough(
+            data => ((Collection)data!).Merge(new[] { 4, 5 }),
+            data => ((Collection)data!).Reduce((sum, value, _) => sum + (int)value!, 0)));
+        Assert.True((bool)rows.PipeThrough(_ => null, data => data is null)!);
+    }
+
     [Fact]
     public void FlatMapCombinesTheMappedRowsIntoOneCollection()
     {

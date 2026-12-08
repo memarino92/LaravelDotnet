@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Pipe(callback)` passes the collection to a callback and returns its result. `PipeInto<T>()` constructs a class using a public constructor that accepts the collection. `PipeThrough(stage1, stage2)` sends each result to the next stage, starting with the original collection.
+
 `FlatMap(row => ...)` maps each row and collapses the results by one level. Use the two-argument callback to read the source key. For example, mapping people to their hobby lists produces one collection of hobbies in source order.
 
 `Each((value, key) => ...)` visits entries in insertion order. A callback returning false stops iteration after that entry. `Tap(collection => ...)` calls the callback once with the collection itself. Both methods return the original collection for chaining.
