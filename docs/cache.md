@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+`cache.Remember("menu", LoadMenu, value => LifetimeFor(value))` computes the expiration from the newly loaded value. On a hit, both callbacks are skipped. The same overload on `RememberWithWarmth` also returns whether the value was cached.
+
 `cache.AddUntil(key, value, deadline)` writes a missing entry with an absolute expiration. `PutManyUntil(values, deadline)` applies one deadline to a batch. At or past the deadline, conditional adds return false and bulk writes remove the supplied keys.
 
 `cache.GetMultiple(keys, fallback)` reads a batch and supplies the same fallback for each miss. `SetMultiple(entries, ttl)` accepts a sequence of key/value pairs and applies one lifetime to the batch. `DeleteMultiple(keys)` attempts every removal and returns true if all keys were removed.

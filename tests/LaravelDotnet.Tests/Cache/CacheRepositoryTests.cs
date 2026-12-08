@@ -7,6 +7,25 @@ namespace LaravelDotnet.Tests.Cache;
 public class CacheRepositoryTests
 {
     [Fact]
+    public void CalculatesLifetimeFromNewlyLoadedValueOnlyOnAMiss()
+    {
+        var clock = new ManualClock();
+        var cache = new CacheRepository(new(clock));
+        var result = cache.RememberWithWarmth("foo", () => "bar", value =>
+        {
+            Assert.Equal("bar", value);
+            return TimeSpan.FromSeconds(10);
+        });
+        Assert.Equal(((object?)"bar", false), result);
+        Assert.Equal(((object?)"bar", true), cache.RememberWithWarmth("foo",
+            () => throw new InvalidOperationException(), _ => throw new InvalidOperationException()));
+        clock.Advance(TimeSpan.FromSeconds(10));
+        Assert.True(cache.Missing("foo"));
+        Assert.Throws<FormatException>(() => cache.Remember("foo", () => "new", _ => throw new FormatException()));
+        Assert.True(cache.Missing("foo"));
+    }
+
+    [Fact]
     public void AbsoluteDeadlinesApplyToConditionalAndBulkWrites()
     {
         var clock = new ManualClock();
