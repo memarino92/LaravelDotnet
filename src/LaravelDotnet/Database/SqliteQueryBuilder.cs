@@ -9,7 +9,7 @@ public sealed class SqliteQueryBuilder(string table)
     private readonly List<string> groups = [];
     private readonly List<string> predicates = [];
     private readonly List<(string Name, object Value)> bindings = [];
-    private readonly List<string> orders = [];
+    private readonly List<(string Column, string Sql)> orders = [];
     private bool distinct;
     private long? limit;
     private long? offset;
@@ -44,7 +44,7 @@ public sealed class SqliteQueryBuilder(string table)
     public string ToSql()
     {
         var projection = columns is null ? "*" : string.Join(", ", columns.Select(Wrap));
-        var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders);
+        var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders.Select(order => order.Sql));
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
         var filter = predicates.Count == 0 ? "" : " where " + string.Join(" ", predicates);
         var sql = $"select {(distinct ? "distinct " : "")}{projection} from {from}{filter}{grouping}{ordering}";
@@ -389,6 +389,20 @@ public sealed class SqliteQueryBuilder(string table)
     public SqliteQueryBuilder ForPage(int page, int perPage = 15) =>
         Offset(((long)page - 1) * perPage).Limit(perPage);
 
+    public SqliteQueryBuilder ForPageBeforeId(int perPage = 15, long? lastId = 0, string column = "id") =>
+        PageById(perPage, lastId, column, before: true);
+
+    public SqliteQueryBuilder ForPageAfterId(int perPage = 15, long? lastId = 0, string column = "id") =>
+        PageById(perPage, lastId, column, before: false);
+
+    private SqliteQueryBuilder PageById(int perPage, long? lastId, string column, bool before)
+    {
+        if (lastId.HasValue) Where(column, before ? "<" : ">", lastId.Value);
+        else WhereNotNull(column);
+        orders.RemoveAll(order => order.Column == column);
+        return OrderBy(column, before ? "desc" : "asc").Limit(perPage);
+    }
+
     public SqliteQueryBuilder OrderBy(string column, string direction = "asc")
     {
         orders.Add(CompileOrder(column, direction));
@@ -415,12 +429,12 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
-    private static string CompileOrder(string column, string direction)
+    private static (string Column, string Sql) CompileOrder(string column, string direction)
     {
         var normalized = direction?.ToLowerInvariant();
         if (normalized is not ("asc" or "desc"))
             throw new ArgumentException("Order direction must be asc or desc.", nameof(direction));
-        return $"{Wrap(column)} {normalized}";
+        return (column, $"{Wrap(column)} {normalized}");
     }
 
     public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null)
