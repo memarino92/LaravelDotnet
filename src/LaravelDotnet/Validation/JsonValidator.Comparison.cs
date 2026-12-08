@@ -46,6 +46,15 @@ public sealed partial class JsonValidator
         return (candidate, string.Join('.', resolved).Replace('_', ' '));
     }
 
+    private static string? ConsentError(Check check, Field field, string[] path, JsonElement root)
+    {
+        var (value, name) = ResolveOther(check.Others![0], field, path, root);
+        var accepted = check.Kind is Rule.RequiredIfAccepted or Rule.ProhibitedIfAccepted;
+        if (Acceptance(value) != accepted) return null;
+        var restriction = check.Kind is Rule.RequiredIfAccepted or Rule.RequiredIfDeclined ? "required" : "prohibited";
+        return $"is {restriction} when {name} is {(accepted ? "accepted" : "declined")}.";
+    }
+
     private static string? ConditionalFieldError(Check check, Field field, string[] path, JsonElement root)
     {
         var others = check.Others!;

@@ -570,6 +570,32 @@ public class JsonValidatorTests
         Assert.Equal("The foo.0.id field must be present when bar is present.", errors.First("foo.0.id"));
     }
 
+    [Theory]
+    [InlineData("""{"consent":"yes","foo":"baz"}""", true, true, false, true)]
+    [InlineData("""{"consent":"no","foo":"baz"}""", true, true, true, false)]
+    [InlineData("""{"consent":"yes","foo":""}""", false, true, true, true)]
+    [InlineData("""{"consent":"no","foo":""}""", true, false, true, true)]
+    [InlineData("""{"consent":true}""", false, true, true, true)]
+    [InlineData("""{"consent":0,"foo":null}""", true, false, true, true)]
+    [InlineData("""{"consent":"maybe"}""", true, true, true, true)]
+    [InlineData("{}", true, true, true, true)]
+    public void ConditionsFieldsOnConsent(string json, bool requireYes, bool requireNo, bool prohibitYes, bool prohibitNo)
+    {
+        Assert.Equal(requireYes, Validate(json, "nullable|required_if_accepted:consent").Count == 0);
+        Assert.Equal(requireNo, Validate(json, "nullable|required_if_declined:consent").Count == 0);
+        Assert.Equal(prohibitYes, Validate(json, "prohibited_if_accepted:consent").Count == 0);
+        Assert.Equal(prohibitNo, Validate(json, "prohibited_if_declined:consent").Count == 0);
+    }
+
+    [Fact]
+    public void NamesConsentFieldInRowErrors()
+    {
+        var errors = Validate("""{"rows":[{"consent":"off","foo":"x"},{"consent":"on","foo":"y"}]}""",
+            "prohibited_if_declined:rows.*.consent", "rows.*.foo");
+        Assert.Equal(1, errors.Count);
+        Assert.Equal("The rows.0.foo field is prohibited when rows.0.consent is declined.", errors.First("rows.0.foo"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
