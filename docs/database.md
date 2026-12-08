@@ -98,6 +98,8 @@ Group join conditions with a nested callback, for example `j.On("users.id", "con
 
 `GroupBy("team").Having("team", ">", 1)` filters grouped rows before ordering. Use `OrHaving` for alternatives. Both methods accept a selected alias and default to equality when the operator is omitted. `Count(connection)` counts the groups that pass the filter.
 
+`HavingBetween("team_id", 1, 3)` keeps groups within an inclusive range. When given an array of bounds, it uses the first two values after flattening nested arrays.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

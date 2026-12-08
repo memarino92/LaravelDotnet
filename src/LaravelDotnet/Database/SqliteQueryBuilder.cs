@@ -490,9 +490,39 @@ public sealed class SqliteQueryBuilder(string table)
     private SqliteQueryBuilder AddHaving(string conjunction, string column, string comparison, object? value)
     {
         ValidateComparison(comparison);
-        var condition = FormattableString.Invariant($"{Wrap(column)} {comparison} @h{havingValues.Count}");
-        havings.Add(havings.Count == 0 ? condition : $"{conjunction} {condition}");
+        return AddHavingCondition(conjunction, $"{Wrap(column)} {comparison} {BindHaving(value)}");
+    }
+
+    public SqliteQueryBuilder HavingBetween(string column, params object?[] bounds)
+    {
+        var values = FlattenBounds(bounds).Take(2).ToArray();
+        if (values.Length < 2)
+            throw new ArgumentException("A range requires two bounds.", nameof(bounds));
+        return AddHavingCondition("and", $"{Wrap(column)} between {BindHaving(values[0])} and {BindHaving(values[1])}");
+    }
+
+    private static IEnumerable<object?> FlattenBounds(Array bounds)
+    {
+        foreach (var value in bounds)
+        {
+            if (value is Array nested && value is not byte[])
+            {
+                foreach (var item in FlattenBounds(nested)) yield return item;
+            }
+            else yield return value;
+        }
+    }
+
+    private string BindHaving(object? value)
+    {
+        var name = FormattableString.Invariant($"@h{havingValues.Count}");
         havingValues.Add(value);
+        return name;
+    }
+
+    private SqliteQueryBuilder AddHavingCondition(string conjunction, string condition)
+    {
+        havings.Add(havings.Count == 0 ? condition : $"{conjunction} {condition}");
         return this;
     }
 
