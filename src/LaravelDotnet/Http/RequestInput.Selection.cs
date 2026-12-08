@@ -57,6 +57,10 @@ public sealed partial class RequestInput
 
     public Dictionary<string, object?> Array() => Arr.CopyMap(combined);
 
+    public Collection Collect() => new(combined);
+    public Collection Collect(string path) => new(Input(path));
+    public Collection Collect(string[] paths) => new(Only(paths));
+
     public Fluent Fluent() => new(combined);
 
     public Fluent Fluent(string key, IReadOnlyDictionary<string, object?>? fallback = null)

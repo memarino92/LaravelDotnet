@@ -6,6 +6,8 @@ Use `Collection.Make(source)` or `new Collection(source)` to collect a scalar, s
 
 ## Fluent attributes
 
+`fluent.Collect()` copies the attributes into a collection. Use `Collect("authors.taylor.products")` to collect a nested value, or `Collect(["users", "email"])` to retain the selected field names.
+
 `fluent.Only("name", "developer.city")` returns a copied map containing the selected paths, retaining present null values and skipping missing paths. `Except` returns a copied map with the specified paths removed.
 
 `fluent.Integer("page.size")` and `fluent.Float("item.price")` accept numbers and numeric prefixes in strings. Pass `strict: true` to require a complete numeric value in the requested format. Both accept a nullable fallback. `IntegerOrElse` and `FloatOrElse` evaluate a fallback factory on demand.

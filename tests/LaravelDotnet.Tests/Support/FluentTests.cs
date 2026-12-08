@@ -5,6 +5,24 @@ namespace LaravelDotnet.Tests.Support;
 
 public class FluentTests
 {
+    [Fact]
+    public void CollectReadsAllAttributesNestedValuesOrSelectedPaths()
+    {
+        var data = new Fluent().Set("users", new[] { "1", "2", "3" }).Set("roles", new[] { "4", "5", "6" })
+            .Set("email", "test@example.com");
+        Assert.Equal(new[] { "users", "roles", "email" }, data.Collect().All().Keys);
+        Assert.Equal(new object?[] { "1", "2", "3" }, data.Collect("users").All().Values);
+        Assert.Equal("test@example.com", Assert.Single(data.Collect("email")).Value);
+        Assert.True(data.Collect("missing").IsEmpty);
+        Assert.True(data.Collect(["missing"]).IsEmpty);
+        Assert.Equal(new[] { "4", "5", "6" }, Assert.IsType<object?[]>(Assert.Single(data.Collect(["roles"])).Value));
+        Assert.Equal(new[] { "users", "email" }, data.Collect(["users", "email"]).All().Keys);
+        Assert.True(new Fluent().Collect().IsEmpty);
+        var products = new[] { "forge", "vapor", "spark" };
+        Assert.Equal(products, new Fluent(products).Collect().All().Values);
+        Assert.Equal(products, data.Set("authors.taylor.products", products).Collect("authors.taylor.products").All().Values);
+    }
+
     [Theory]
     [InlineData("123", 123, 123L)]
     [InlineData(456, 456, 456L)]

@@ -52,6 +52,10 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Dictionary<string, object?> Array() => ToDictionary();
 
+    public Collection Collect() => new(attributes);
+    public Collection Collect(string path) => new(Get(path));
+    public Collection Collect(string[] paths) => new(Only(paths));
+
     public Dictionary<string, object?> Array(string path) =>
         Get(path) switch { Fluent nested => nested.ToDictionary(), var value => Arr.Wrap(value) };
 
