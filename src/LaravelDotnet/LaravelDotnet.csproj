@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Cache/rate-limiter-keys.json" LogicalName="LaravelDotnet.Cache.RateLimiterKeys" />
     <None Include="../../LICENSE;../../LICENSE.laravel.md;../../README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 </Project>

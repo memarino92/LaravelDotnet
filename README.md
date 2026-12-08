@@ -84,6 +84,8 @@ Use `handle.TryRun(action)` to run work immediately if the lease is available. U
 
 Wrap the store in `new CacheRepository(store)` for Laravel's application-level cache behavior. With `Put`, omitting the lifetime stores the value indefinitely and passing zero removes it. `Add` writes a missing key, `Pull` reads and removes it, and `Remember("menu", lifetime, LoadMenu)` computes the value on a miss. `RememberWithWarmth` also reports whether the value was already cached. A cached null counts as a miss. [Laravel cache repository tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheRepositoryTest.php)
 
+Use `new RateLimiter(cache)` to track attempts across callers sharing the same store. `Hit(key, decaySeconds)` starts a fixed window on the first hit. `TooManyAttempts`, `Remaining`, and `AvailableIn` report its state. `Attempt(key, maxAttempts, callback)` checks the budget before running the callback and counts the attempt when the callback returns. CI regenerates the key translation table with Laravel's PHP implementation. [Laravel rate limiter tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheRateLimiterTest.php)
+
 ## Validation
 
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.

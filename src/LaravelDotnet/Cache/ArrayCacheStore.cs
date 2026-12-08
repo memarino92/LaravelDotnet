@@ -13,6 +13,9 @@ public sealed partial class ArrayCacheStore(TimeProvider? timeProvider = null)
     private readonly Lock gate = new();
     private readonly Dictionary<string, CacheEntry> entries = new(StringComparer.Ordinal);
 
+    internal Lock SyncRoot => gate;
+    internal DateTimeOffset UtcNow => clock.GetUtcNow();
+
     public object? Get(string key)
     {
         lock (gate)
