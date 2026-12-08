@@ -33,6 +33,24 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection Eager() => Make(All());
 
+    public LazyCollection Map(Func<object?, string, object?> selector) =>
+        new(() => this.Select(pair => KeyValuePair.Create(pair.Key, selector(pair.Value, pair.Key))));
+
+    public LazyCollection Map(Func<object?, object?> selector) => Map((value, _) => selector(value));
+
+    public LazyCollection Filter(Func<object?, string, bool> predicate) =>
+        new(() => this.Where(pair => predicate(Arr.Copy(pair.Value), pair.Key)));
+
+    public LazyCollection Filter(Func<object?, bool> predicate) => Filter((value, _) => predicate(value));
+
+    public LazyCollection Filter() => Filter(Arr.Truthy);
+
+    public LazyCollection Reject(Func<object?, string, bool> predicate) => Filter((value, key) => !predicate(value, key));
+
+    public LazyCollection Reject(Func<object?, bool> predicate) => Reject((value, _) => predicate(value));
+
+    public LazyCollection Reject() => Reject(Arr.Truthy);
+
     public LazyCollection Take(int count) => new(() => count < 0
         ? Enumerable.TakeLast(this, (int)Math.Min(-(long)count, int.MaxValue))
         : Enumerable.Take(this, count));
