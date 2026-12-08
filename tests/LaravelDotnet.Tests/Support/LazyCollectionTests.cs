@@ -5,6 +5,36 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Theory]
+    [InlineData(0, false, false)]
+    [InlineData(1, true, false)]
+    [InlineData(2, false, true)]
+    [InlineData(3, false, true)]
+    public void CardinalityCountsEntriesIncludingNull(int count, bool one, bool many)
+    {
+        var rows = LazyCollection.Make(new object?[count]);
+        Assert.Equal(one, rows.HasSole());
+        Assert.Equal(many, rows.HasMany());
+        Assert.Equal(one, rows.ContainsOneItem());
+        Assert.Equal(many, rows.ContainsManyItems());
+    }
+
+    [Fact]
+    public void CardinalityStopsAtTheSecondMatchingEntry()
+    {
+        var visited = new List<string>();
+        var rows = LazyCollection.Make(new[] { 0, 1, 2, 3, 4 }).TapEach((_, key) => visited.Add(key));
+        Assert.True(rows.HasMany(value => (int)value! % 2 == 1));
+        Assert.Equal(new[] { "0", "1", "2", "3" }, visited);
+        visited.Clear();
+        Assert.False(rows.HasSole((_, key) => key != "1"));
+        Assert.Equal(new[] { "0", "1", "2" }, visited);
+        Assert.True(rows.ContainsOneItem((_, key) => key == "3"));
+        var users = rows.Map(value => new { age = value });
+        Assert.True(users.HasSole("age", 2));
+        Assert.True(users.HasMany("age", ">", 1));
+    }
+
     [Fact]
     public void LazyKeyMembershipRequiresEveryDistinctRequestedKey()
     {
