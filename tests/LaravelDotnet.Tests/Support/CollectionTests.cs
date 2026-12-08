@@ -6,6 +6,34 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void HasSoleAndHasManyCountEntriesIncludingNullValues()
+    {
+        var rows = new Collection(new object?[] { null, false });
+        Assert.True(rows.HasMany());
+        Assert.False(rows.HasSole());
+        Assert.True(rows.Take(1).HasSole());
+        Assert.False(rows.Take(1).HasMany());
+        Assert.False(new Collection().HasSole());
+        Assert.False(new Collection().HasMany());
+    }
+
+    [Fact]
+    public void HasSoleAndHasManyCountOnlyMatches()
+    {
+        var rows = new Collection(new[] { new { age = 2, verified = true }, new { age = 3, verified = true } });
+        Assert.True(rows.HasSole("age", 2));
+        Assert.False(rows.HasMany("age", 2));
+        Assert.False(rows.HasSole("age", ">", 1));
+        Assert.True(rows.HasMany("age", ">", 1));
+        Assert.False(rows.HasSole("age", "<", 1));
+        Assert.False(rows.HasMany("age", "<", 1));
+        Assert.True(rows.HasSole((_, key) => key == "1"));
+        Assert.False(rows.HasMany((_, key) => key == "1"));
+        Assert.True(rows.HasMany(row => Equals(new Fluent(row!).Get("verified"), true)));
+        Assert.False(rows.HasSole(_ => true));
+    }
+
+    [Fact]
     public void FirstWhereReturnsTheFirstMatchingRowOrNull()
     {
         var book = new { material = "paper", type = "book" };
