@@ -5,6 +5,37 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Theory]
+    [InlineData(4, 0, "ae")]
+    [InlineData(4, 1, "bf")]
+    [InlineData(4, 2, "c")]
+    [InlineData(4, 3, "d")]
+    [InlineData(2, 2, "ce")]
+    [InlineData(1, 2, "cdef")]
+    [InlineData(1, -2, "ef")]
+    [InlineData(2, -4, "ce")]
+    [InlineData(4, -2, "e")]
+    [InlineData(2, -2, "e")]
+    public void NthSamplesByPositionAndReindexesTheResult(int step, int offset, string expected)
+    {
+        var data = new Collection(new Dictionary<string, object?> { ["6"] = "a", ["4"] = "b", ["7"] = "c",
+            ["1"] = "d", ["5"] = "e", ["3"] = "f" });
+        var selected = data.Nth(step, offset);
+        Assert.Equal(expected, string.Concat(selected.All().Values));
+        Assert.Equal("0", selected.All().Keys.First());
+    }
+
+    [Fact]
+    public void ReversePreservesKeysAndNthRequiresAPositiveStep()
+    {
+        var data = new Collection(new[] { "zaeed", "alan" });
+        Assert.Equal(new[] { "1", "0" }, data.Reverse().All().Keys);
+        Assert.Equal(new[] { "alan", "zaeed" }, data.Reverse().All().Values);
+        Assert.Equal(new[] { "framework", "name" }, new Collection(new { name = "taylor", framework = "laravel" }).Reverse().All().Keys);
+        Assert.Throws<ArgumentOutOfRangeException>(() => data.Nth(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => data.Nth(-1));
+    }
+
     [Fact]
     public void PartitionEvaluatesEachEntryOnceAndPreservesKeysInBothGroups()
     {

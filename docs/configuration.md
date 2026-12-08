@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Nth(3, offset: 1)` takes every third item starting at position one and reindexes the result. A negative offset starts from the end. `Reverse()` reverses the iteration order and preserves the original keys.
+
 `var (free, paid) = courses.Partition("free");` splits entries by the truthiness of a field. Supply a second argument to compare a field with a value, or a predicate for comparisons such as age limits. Both groups preserve their original keys and order.
 
 `CountBy()` counts occurrences of each scalar value. Pass a dotted field path or a selector receiving the row and its key to count by a category. The resulting keys follow the order in which each category first appears.
