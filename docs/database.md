@@ -22,6 +22,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereBetweenColumns("weight", "min_weight", "max_weight")` uses each row’s own minimum and maximum as inclusive bounds. Use `WhereNotBetweenColumns` for values outside the bounds, or `OrWhereBetweenColumns` and `OrWhereNotBetweenColumns` to append an alternative. All three column names may be table-qualified.
 
+`WhereValueBetween(timestamp, "starts_at", "ends_at")` finds rows whose interval includes the supplied timestamp. `WhereValueNotBetween` finds rows whose interval excludes it. The corresponding `OrWhereValueBetween` and `OrWhereValueNotBetween` methods append an alternative condition.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

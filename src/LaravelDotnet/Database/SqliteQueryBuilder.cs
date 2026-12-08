@@ -131,6 +131,25 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder WhereValueBetween(object? value, string lower, string upper) =>
+        AddValueRange("and", value, "between", lower, upper);
+
+    public SqliteQueryBuilder WhereValueNotBetween(object? value, string lower, string upper) =>
+        AddValueRange("and", value, "not between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereValueBetween(object? value, string lower, string upper) =>
+        AddValueRange("or", value, "between", lower, upper);
+
+    public SqliteQueryBuilder OrWhereValueNotBetween(object? value, string lower, string upper) =>
+        AddValueRange("or", value, "not between", lower, upper);
+
+    private SqliteQueryBuilder AddValueRange(string conjunction, object? value, string comparison, string lower, string upper)
+    {
+        var bounds = $"{Wrap(lower)} and {Wrap(upper)}";
+        AddPredicate(conjunction, $"{Bind(value)} {comparison} {bounds}");
+        return this;
+    }
+
     public SqliteQueryBuilder WhereColumn(string first, string comparison, string second) =>
         AddColumnComparison("and", first, comparison, second);
 

@@ -232,6 +232,35 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ChecksABoundTimestampAgainstTwoColumns()
+    {
+        const string timestamp = "2020-01-01 19:30:00";
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereValueBetween(timestamp, "created_at", "updated_at");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where @p0 between \"created_at\" and \"updated_at\"", command.CommandText);
+        Assert.Equal(timestamp, command.Parameters["@p0"].Value);
+        var outside = new SqliteQueryBuilder("users").WhereValueNotBetween(timestamp, "created_at", "updated_at");
+        Assert.Equal("select * from \"users\" where @p0 not between \"created_at\" and \"updated_at\"", outside.ToSql());
+    }
+
+    [Theory]
+    [InlineData(false, "between")]
+    [InlineData(true, "not between")]
+    public void AppendsAlternativeValueRangesAfterExistingBindings(bool negate, string comparison)
+    {
+        const string timestamp = "2020-01-01 19:30:00";
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").Where("id", 2);
+        if (negate) query.OrWhereValueNotBetween(timestamp, "created_at", "updated_at");
+        else query.OrWhereValueBetween(timestamp, "created_at", "updated_at");
+        using var command = query.CreateCommand(db);
+        Assert.Equal($"select * from \"users\" where \"id\" = @p0 or @p1 {comparison} \"created_at\" and \"updated_at\"", command.CommandText);
+        Assert.Equal(2, command.Parameters["@p0"].Value);
+        Assert.Equal(timestamp, command.Parameters["@p1"].Value);
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
