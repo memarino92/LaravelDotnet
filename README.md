@@ -60,6 +60,8 @@ Import `LaravelDotnet.Http` for request path helpers. `request.LaravelPath()` st
 
 `request.LaravelUrl()` returns the absolute URL without the query. Use `FullUrl()` for its normalized query, `FullUrlIs(patterns)` for matching, and `FullUrlWithQuery` or `FullUrlWithoutQuery` to generate a modified URL. `Arr.Query` encodes dictionary and list values using bracket notation and RFC 3986 escaping.
 
+Use `request.IsJson()` to check the incoming content type. For response negotiation, `request.Prefers("html", "json")` returns the best offered format, `Accepts` tests media types and wildcards, and `ExpectsJson` also accounts for AJAX and PJAX. CI imports Laravel's content preference data provider directly.
+
 ## Resolve a model from a route
 
 Register an `IRouteModelResolver<Post>` in dependency injection and declare a `RouteModel<Post>` handler parameter. The resolver receives the URL value, the optional binding field, and the request cancellation token. Return a model on success or null when the record is missing.
