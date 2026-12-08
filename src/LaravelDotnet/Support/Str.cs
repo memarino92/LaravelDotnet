@@ -6,6 +6,13 @@ namespace LaravelDotnet.Support;
 
 public static class Str
 {
+    public static int SubstrCount(string value, string needle, int offset = 0, int? length = null)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(needle);
+        var segment = offset == 0 && length is null ? value : Substr(value, offset, length);
+        return segment.AsSpan().Count(needle.AsSpan());
+    }
+
     public static (string Target, string? Method) ParseCallback(string callback, string? defaultMethod = null)
     {
         var first = callback.IndexOf('@');
