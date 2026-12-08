@@ -1,5 +1,7 @@
 # JSON validation
 
+`in_array_keys:email,phone` requires at least one of the listed keys on the object being validated. A key with a null value counts. Apply the rule to a dotted field path to check a nested object.
+
 `array:name,username` and `array_keys:name,username` allow any subset of those keys and reject additional keys. Use `required_array_keys` alongside either rule to require specific entries. JSON array positions use their zero-based indexes.
 
 `required_array_keys:name,email` checks that the input object contains both keys. Additional keys are allowed, and a key whose value is null counts as present. For arrays, use zero-based indexes as keys.
