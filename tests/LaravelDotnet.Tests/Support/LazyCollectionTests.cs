@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Fact]
+    public void KeysAndValuesReindexTheRequestedEntries()
+    {
+        var rows = LazyCollection.Make(new Dictionary<string, object?> { ["name"] = "taylor", ["framework"] = "laravel" });
+        Assert.Equal(new object?[] { "name", "framework" }, rows.Keys().All().Values);
+        Assert.Equal(new object?[] { "0", "1" }, rows.Values().Keys().All().Values);
+        var visited = new List<object?>();
+        var filtered = rows.TapEach(visited.Add).Filter(value => Equals(value, "laravel")).Values();
+        Assert.Empty(visited);
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = "laravel" }, filtered.All());
+        visited.Clear();
+        Assert.Equal("name", rows.TapEach(visited.Add).Keys().Take(1).All()["0"]);
+        Assert.Single(visited);
+    }
+
+    [Fact]
+    public void FlipStreamsEveryValidKeyIncludingDuplicates()
+    {
+        Assert.Empty(LazyCollection.Make().Flip());
+        var rows = LazyCollection.Make(new Dictionary<string, object?> { ["name"] = "taylor", ["framework"] = "laravel" });
+        Assert.Equal(new Dictionary<string, object?> { ["taylor"] = "name", ["laravel"] = "framework" }, rows.Flip().All());
+        var flipped = LazyCollection.Make(new object?[] { "x", true, "x", 2, null }).Flip();
+        Assert.Equal(new[] { "x", "x", "2" }, flipped.Select(pair => pair.Key));
+        Assert.Equal(new object?[] { "0", "2", "3" }, flipped.Values().All().Values);
+    }
+
     [Theory]
     [InlineData(1, 5, 1, new[] { 1, 2, 3, 4, 5 })]
     [InlineData(-2, 2, 1, new[] { -2, -1, 0, 1, 2 })]
