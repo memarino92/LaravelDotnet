@@ -5,6 +5,32 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    private sealed record MappedValue(string Value);
+    private sealed record MappedEntry(string Value, string Key);
+    private enum NumericMember { A = 1, B = 2 }
+
+    [Fact]
+    public void MapIntoConstructsAnObjectForEachEntryAndPreservesItsKey()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["a"] = "first", ["b"] = "second" });
+        var values = rows.MapInto<MappedValue>();
+        Assert.Equal(new MappedValue("first"), values["a"]);
+        Assert.Equal(new MappedValue("second"), values["b"]);
+        var keyed = rows.MapInto<MappedEntry>();
+        Assert.Equal(new MappedEntry("second", "b"), keyed["b"]);
+        Assert.Equal("second", rows["b"]);
+    }
+
+    [Fact]
+    public void MapIntoEnumResolvesNumericAndStringBackedMembers()
+    {
+        Assert.Equal(new object?[] { NumericMember.A, NumericMember.B },
+            new Collection(new[] { 1, 2 }).MapIntoEnum<NumericMember>().All().Values);
+        Assert.Equal(new object?[] { Status.A, Status.B },
+            new Collection(new[] { "a", "B" }).MapIntoEnum<Status>().All().Values);
+        Assert.Throws<ArgumentException>(() => new Collection(new[] { 9 }).MapIntoEnum<NumericMember>());
+    }
+
     [Fact]
     public void IndexersReadReplaceAppendAndRemoveLiteralKeys()
     {
