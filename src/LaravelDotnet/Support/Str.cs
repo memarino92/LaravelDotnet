@@ -299,6 +299,9 @@ public static class Str
         return offset;
     }
 
+    public static string Take(string value, int limit) =>
+        limit < 0 ? Substr(value, limit) : Substr(value, 0, limit);
+
     public static string Substr(string value, int start, int? length = null)
     {
         var count = Length(value);
