@@ -4,6 +4,8 @@
 
 Lazy collections support key membership with `Has` and `HasAny`, and value membership with `Contains` and `DoesntContain`. Use `ContainsBy` for predicates or `ContainsWhere` for field comparisons. A positive membership check stops as soon as it has found the requested matches.
 
+`Remember()` caches entries as readers request them. Each reader starts at the first entry and shares one traversal of the source. Repeated keys retain their positions. The cache grows with the number of entries read and retains the source iterator until exhaustion or failure.
+
 `TakeUntilTimeout(deadline, onTimeout, timeProvider)` checks an absolute deadline in whole Unix seconds before opening the source and after each yielded entry. The optional callback receives the last value and key, or two nulls if enumeration starts at or after the deadline. The optional clock defaults to `TimeProvider.System`.
 
 `WithHeartbeat(interval, callback)` starts a fresh interval on each enumeration. When an entry arrives after at least one interval has elapsed, the callback runs once before that entry is yielded, and the interval starts again. Supply seconds or a `TimeSpan` in whole seconds, and optionally a `TimeProvider` for deterministic timing.

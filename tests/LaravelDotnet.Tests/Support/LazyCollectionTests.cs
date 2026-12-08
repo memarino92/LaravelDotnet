@@ -7,6 +7,50 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void RememberReplaysEntriesAfterTheSourceChanges()
+    {
+        var source = new[] { 1, 2, 3, 4 };
+        var rows = LazyCollection.FromFactory(() => source).Remember();
+        Assert.Equal(source.Cast<object?>(), rows.All().Values);
+        source = [];
+        Assert.Equal(new object?[] { 1, 2, 3, 4 }, rows.All().Values);
+    }
+
+    [Fact]
+    public void RememberSharesOneTraversalAcrossIndependentReadersIncludingDuplicateKeys()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.FromFactory(() => Enumerable.Range(1, 4)
+            .Select(value => KeyValuePair.Create<string, object?>("key", value))).TapEach(visits.Add).Remember();
+        using var a = rows.GetEnumerator();
+        using var b = rows.GetEnumerator();
+        Assert.Empty(visits);
+        foreach (var (reader, expected) in new[] { (a, 1), (b, 1), (b, 2), (b, 3), (a, 2), (a, 3), (a, 4), (b, 4) })
+        {
+            Assert.True(reader.MoveNext());
+            Assert.Equal(KeyValuePair.Create<string, object?>("key", expected), reader.Current);
+        }
+        Assert.False(b.MoveNext());
+        Assert.False(a.MoveNext());
+        Assert.Equal(new object?[] { 1, 2, 3, 4 }, visits);
+    }
+
+    [Fact]
+    public void RememberReplaysTheCachedPrefixAndSourceFailure()
+    {
+        var reads = 0;
+        var rows = LazyCollection.Make(new[] { 1, 2 }).TapEach(value =>
+        {
+            reads++;
+            if (Equals(value, 2)) throw new InvalidOperationException();
+        }).Remember();
+        Assert.Throws<InvalidOperationException>(() => rows.All());
+        Assert.Equal(1, rows.Take(1).All()["0"]);
+        Assert.Throws<InvalidOperationException>(() => rows.All());
+        Assert.Equal(2, reads);
+    }
+
+    [Fact]
     public void HeartbeatFiresBeforeTheCurrentValueAtEachElapsedInterval()
     {
         var clock = new ManualClock();

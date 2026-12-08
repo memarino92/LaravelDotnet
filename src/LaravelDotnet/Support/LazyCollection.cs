@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Globalization;
+using System.Runtime.ExceptionServices;
 
 namespace LaravelDotnet.Support;
 
@@ -31,6 +32,50 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
     }
 
     public Collection Collect() => new(All());
+
+    public LazyCollection Remember()
+    {
+        var cache = new List<KeyValuePair<string, object?>>();
+        var gate = new object();
+        IEnumerator<KeyValuePair<string, object?>>? source = GetEnumerator();
+        ExceptionDispatchInfo? failure = null;
+        return new LazyCollection(Replay);
+
+        IEnumerable<KeyValuePair<string, object?>> Replay()
+        {
+            for (var index = 0; ; index++)
+            {
+                KeyValuePair<string, object?> pair;
+                lock (gate)
+                {
+                    if (index == cache.Count)
+                    {
+                        failure?.Throw();
+                        if (source is null) yield break;
+                        try
+                        {
+                            if (!source.MoveNext())
+                            {
+                                source.Dispose();
+                                source = null;
+                                yield break;
+                            }
+                            cache.Add(source.Current);
+                        }
+                        catch (Exception exception)
+                        {
+                            failure = ExceptionDispatchInfo.Capture(exception);
+                            source?.Dispose();
+                            source = null;
+                            throw;
+                        }
+                    }
+                    pair = cache[index];
+                }
+                yield return pair;
+            }
+        }
+    }
 
     public LazyCollection Shuffle() => new(() => Collect().Shuffle());
 
