@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.First` and `Arr.Last` return the first or last value matching an optional value/key predicate. A matching null is returned as null. Use `FirstOrElse` or `LastOrElse` to compute a fallback only when no match exists.
+
 `Arr.Where(items, (value, key) => value is string)` selects entries and preserves their keys and order. `Arr.WhereNotNull(items)` removes null entries while retaining zero, false, empty strings, and empty lists.
 
 `var (keys, values) = Arr.Divide(items);` returns parallel arrays in source order. Each string key corresponds to the value at the same index.
