@@ -5,6 +5,32 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void MapWithKeysCanEmitSeveralEntriesAndReplaceAnEarlierKey()
+    {
+        var rows = new Collection(new[] { new { id = "1", name = "A" }, new { id = "2", name = "B" },
+            new { id = "1", name = "C" } });
+        var mapped = rows.MapWithKeys(row =>
+        {
+            var data = new Fluent(row!);
+            var id = data.String("id");
+            var name = data.String("name");
+            return new Dictionary<string, string> { [id] = name, [name] = id };
+        });
+        Assert.Equal(new[] { "1", "A", "2", "B", "C" }, mapped.All().Keys);
+        Assert.Equal(new[] { "C", "1", "B", "2", "1" }, mapped.All().Values);
+        Assert.Equal(3, rows.Count);
+    }
+
+    [Fact]
+    public void MapWithKeysSuppliesOriginalKeysAndKeepsNumericKeyOrder()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["3"] = 1, ["5"] = 3, ["4"] = 2 });
+        var mapped = rows.MapWithKeys((row, key) => new Dictionary<string, int> { [key] = (int)row! });
+        Assert.Equal(new[] { "3", "5", "4" }, mapped.All().Keys);
+        Assert.Equal(new object?[] { 1, 3, 2 }, mapped.All().Values);
+    }
+
     private enum Status { [System.Text.Json.Serialization.JsonStringEnumMemberName("a")] A, B }
 
     [Fact]
