@@ -55,6 +55,15 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Duplicates(string? path = null, bool strict = false) =>
+        Duplicates(Collection.FieldSelector(path), strict);
+
+    public LazyCollection Duplicates(Func<object?, object?> selector, bool strict = false) =>
+        Duplicates((value, _) => selector(value), strict);
+
+    public LazyCollection Duplicates(Func<object?, string, object?> selector, bool strict = false) =>
+        new(() => Collect().Duplicates(selector, strict));
+
     public LazyCollection CountBy(string? path = null) => CountBy(Collection.FieldSelector(path));
 
     public LazyCollection CountBy(Func<object?, object?> selector) => CountBy((value, _) => selector(value));
