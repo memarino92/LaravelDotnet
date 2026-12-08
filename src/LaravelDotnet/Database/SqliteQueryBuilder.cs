@@ -548,19 +548,41 @@ public sealed class SqliteQueryBuilder(string table)
     public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null) =>
         CreateCommand(connection, transaction, ToSql());
 
+    public bool Insert(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null)
+    {
+        if (values.Count == 0) return true;
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        var fields = new List<string>(values.Count);
+        var placeholders = new List<string>(values.Count);
+        foreach (var (column, value) in values)
+        {
+            fields.Add(Wrap(column));
+            var name = FormattableString.Invariant($"@p{placeholders.Count}");
+            placeholders.Add(name);
+            AddParameter(command, name, value);
+        }
+        command.CommandText = $"insert into {from} ({string.Join(", ", fields)}) values ({string.Join(", ", placeholders)})";
+        command.ExecuteNonQuery();
+        return true;
+    }
+
     private DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction, string sql)
     {
         var command = connection.CreateCommand();
         command.CommandText = sql;
         command.Transaction = transaction;
         foreach (var (name, value) in bindings)
-        {
-            var parameter = command.CreateParameter();
-            parameter.ParameterName = name;
-            parameter.Value = value;
-            command.Parameters.Add(parameter);
-        }
+            AddParameter(command, name, value);
         return command;
+    }
+
+    private static void AddParameter(DbCommand command, string name, object? value)
+    {
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = name;
+        parameter.Value = value ?? DBNull.Value;
+        command.Parameters.Add(parameter);
     }
 
     private static string Wrap(string identifier)

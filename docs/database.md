@@ -60,6 +60,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `Value(connection, "name")` returns the first matching row’s name, or null if no row matches. `SoleValue(connection, "name")` requires exactly one matching row and uses the same exceptions as `Sole`. Either method returns null for a SQL null. An earlier `Select` takes precedence, in which case the first selected field supplies the value.
 
+`new SqliteQueryBuilder("users").Insert(connection, new Dictionary<string, object?> { ["email"] = email })` inserts one row. Each value is bound separately. An empty dictionary succeeds without inserting a row. Supply an optional transaction to include the insert in a larger operation.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

@@ -687,6 +687,27 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void InsertsBoundValuesWithoutUsingSelectBindings()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id integer primary key, email, nickname)";
+        setup.ExecuteNonQuery();
+        var users = new SqliteQueryBuilder("users").Where("id", 1);
+        Assert.True(users.Insert(db, new Dictionary<string, object?> { ["email"] = "O'Neil", ["nickname"] = null }));
+        Assert.True(users.Insert(db, new Dictionary<string, object?>()));
+        var row = users.Sole(db);
+        Assert.Equal("O'Neil", row["email"]);
+        Assert.Null(row["nickname"]);
+        using var tx = db.BeginTransaction();
+        Assert.True(users.Insert(db, new Dictionary<string, object?> { ["email"] = "second" }, tx));
+        Assert.Equal(2L, new SqliteQueryBuilder("users").Count(db, transaction: tx));
+        tx.Rollback();
+        Assert.Equal(1L, new SqliteQueryBuilder("users").Count(db));
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
