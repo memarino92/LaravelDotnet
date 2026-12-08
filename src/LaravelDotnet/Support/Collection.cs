@@ -280,6 +280,24 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection WhereIn(string? path, object? values, bool strict = false) =>
         FilterByMembership(path, values, strict, include: true);
 
+    public Collection WhereBetween(string? path, object? bounds) => FilterByRange(path, bounds, include: true);
+
+    public Collection WhereNotBetween(string? path, object? bounds) => FilterByRange(path, bounds, include: false);
+
+    private Collection FilterByRange(string? path, object? bounds, bool include)
+    {
+        var range = bounds as Collection ?? new Collection(bounds);
+        var lower = range.IsEmpty ? false : range.First();
+        var upper = range.IsEmpty ? false : range.Last();
+        var select = FieldSelector(path);
+        return Filter((row, key) =>
+        {
+            var value = select(row, key);
+            var inside = Arr.CompareValues(value, lower) >= 0 && Arr.CompareValues(value, upper) <= 0;
+            return inside == include;
+        });
+    }
+
     public Collection WhereNotIn(string? path, object? values, bool strict = false) =>
         FilterByMembership(path, values, strict, include: false);
 
