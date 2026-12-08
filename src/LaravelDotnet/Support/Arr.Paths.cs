@@ -5,6 +5,19 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static Dictionary<string, object?> Collapse(IEnumerable items)
+    {
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var nextIndex = 0;
+        foreach (var row in IterableEntries(items))
+        {
+            if (row.Value is not IEnumerable nested || row.Value is string) continue;
+            foreach (var (key, value) in IterableEntries(nested))
+                result[ReindexNumericKey(key, ref nextIndex)] = Copy(value);
+        }
+        return result;
+    }
+
     public static object?[][] CrossJoin(IEnumerable<IEnumerable> dimensions)
     {
         List<object?[]> products = [[]];
