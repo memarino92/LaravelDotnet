@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void DotAndUndotConvertBetweenNestedAndDottedCollectionKeys()
+    {
+        var dotted = new Dictionary<string, object?> { ["name"] = "Taylor", ["meta.foo"] = "bar",
+            ["meta.baz"] = "boom", ["meta.bam.boom"] = "bip" };
+        var nested = new Collection(dotted).Undot();
+        var meta = Assert.IsType<Dictionary<string, object?>>(nested.Get("meta"));
+        Assert.Equal("Taylor", nested.Get("name"));
+        Assert.Equal("bar", meta["foo"]);
+        Assert.Equal("boom", meta["baz"]);
+        Assert.Equal("bip", Assert.IsType<Dictionary<string, object?>>(meta["bam"])["boom"]);
+        Assert.Equal(dotted, nested.Dot().All());
+        var shallow = nested.Dot(1);
+        Assert.Equal("bip", Assert.IsType<Dictionary<string, object?>>(shallow.Get("meta.bam"))["boom"]);
+        Assert.False(shallow.Has("meta.bam.boom"));
+    }
+
+    [Fact]
+    public void UndotRetainsNumericAndNamedSiblings()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["foo.0"] = "bar", ["foo.1"] = "baz", ["foo.baz"] = "boom" });
+        var nested = Assert.IsType<Dictionary<string, object?>>(rows.Undot().Get("foo"));
+        Assert.Equal(new[] { "0", "1", "baz" }, nested.Keys);
+        Assert.Equal(rows.All(), rows.Undot().Dot().All());
+    }
+
+    [Fact]
     public void JoinUsesTheFinalSeparatorOnlyBetweenTheLastTwoItems()
     {
         var rows = new Collection(new[] { "a", "b", "c" });

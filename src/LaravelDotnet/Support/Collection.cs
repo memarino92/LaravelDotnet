@@ -100,6 +100,10 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Dot(int depth = int.MaxValue) => new(Arr.Dot(items, depth: depth));
+
+    public Collection Undot() => new(Arr.Undot(items));
+
     public string Join(string separator, string finalSeparator = "") =>
         Arr.Join(items.Values.Select(Str.StringValue), separator, finalSeparator);
 
