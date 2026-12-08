@@ -18,6 +18,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `MapToDictionary` and `MapToGroups` accept a callback returning a group key and a value for each row. Both collect the source on enumeration. `MapToDictionary` returns an array of values per group, while `MapToGroups` wraps each group in a lazy collection.
 
+`Partition(predicate)` reads the lazy source once when called and returns a pair of lazy collections named `Matching` and `Remaining`. Both preserve source keys. You can also partition by a truthy field or a comparison such as `Partition("age", ">=", 18)`.
+
 `Duplicates()` returns repeated values under their later source keys. Supply a path or callback to compare and return selected values, and `strict: true` to distinguish types. Enumeration first collects the source, so repeated source keys resolve to their last value before the comparison.
 
 `MapWithKeys` takes a selector that returns zero or more key/value pairs per row and streams them in order. `FlatMap` takes a selector that returns groups of values and streams one level of their contents under consecutive numeric keys. Both selectors can also receive the original key.
