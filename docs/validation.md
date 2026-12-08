@@ -1,5 +1,7 @@
 # JSON validation
 
+Use `mac_address` for six hexadecimal octets separated consistently by colons or hyphens, or three groups of four hexadecimal digits separated by dots. `01:23:45:67:89:ab` and `0123.4567.89ab` both pass.
+
 The `hex_color` rule accepts CSS hexadecimal color strings with a leading `#` and three, four, six, or eight hexadecimal digits. For example, `#abc` and `#FF000080` both pass. Combine it with `required` to require a value.
 
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.

@@ -61,6 +61,27 @@ public class JsonValidatorTests
         Assert.Equal(1, Validate("""{"foo":["array"]}""", "hex_color").Count);
     }
 
+    // testValidateMacAddress
+    [Theory]
+    [InlineData("foo", false)]
+    [InlineData("01-23-45-67-89-ab", true)]
+    [InlineData("01-23-45-67-89-AB", true)]
+    [InlineData("01-23-45-67-89-aB", true)]
+    [InlineData("01:23:45:67:89:ab", true)]
+    [InlineData("01:23:45:67:89:AB", true)]
+    [InlineData("01:23:45:67:89:aB", true)]
+    [InlineData("01:23:45-67:89:aB", false)]
+    [InlineData("xx:23:45:67:89:aB", false)]
+    [InlineData("0123.4567.89ab", true)]
+    [InlineData("0123456789ab", false)]
+    [InlineData("01:23:45:67:89:AB\n", false)]
+    public void ValidatesMacAddresses(string mac, bool passes)
+    {
+        var errors = Validate(JsonSerializer.Serialize(new { mac }), "mac_address", "mac");
+        Assert.Equal(passes, errors.Count == 0);
+        if (!passes) Assert.Equal("The mac field must be a valid MAC address.", errors.First("mac"));
+    }
+
     // testValidateBoolean and testValidateBooleanStrict
     [Theory]
     [InlineData("true", true, true)]
