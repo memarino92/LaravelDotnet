@@ -26,6 +26,8 @@ Pass a third argument to index plucked values by another field. For example, `Ar
 
 `Arr.HasAll(items, "name", "user.city")` checks that every supplied path exists. Present null and empty values count. Calling it without any keys returns false.
 
+`Arr.ToCssClasses(items)` joins class names in input order. Numeric keys contribute their values, while named keys contribute the class name when their condition is truthy. `Arr.ToCssStyles(items)` applies the same selection to CSS declarations and ends each declaration with a semicolon.
+
 `Arr.String`, `Arr.Boolean`, `Arr.Integer`, and `Arr.Float` read typed scalar values by path. Pass a typed fallback for missing keys. A missing key without a fallback, a present null, or a mismatched type throws `ArgumentException`. Integer and floating-point results use `long` and `double`.
 
 `Arr.Array(items, "settings.roles")` reads a list or dictionary as a copied map with string keys. Indexed entries use keys such as `"0"`. Supply a list or dictionary fallback for missing paths. A present scalar or null throws `ArgumentException`.

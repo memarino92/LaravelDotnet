@@ -506,7 +506,7 @@ public static class Str
         return patterns.Any(pattern => Matches(pattern ?? "", text, comparison));
     }
 
-    private static string StringValue(object? value) => value switch
+    internal static string StringValue(object? value) => value switch
     {
         true => "1", false or null => "",
         _ => Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""
