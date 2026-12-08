@@ -12,6 +12,8 @@ Use `LaravelDotnet.Pipeline.Pipeline.Send(value)` to pass a value through synchr
 
 ## Events
 
+To dispatch to a specific method of a registered service, use `events.Listen<AuditLog>("order.created", (log, context) => log.Record(context))` or `events.Listen<OrderCreated, AuditLog>((log, order) => log.Record(order))`. Each registration resolves its service when reached and supplies the method's return value to the dispatcher.
+
 `events.GetListeners("order.created")` returns a snapshot of callbacks in dispatch order. Use `GetListeners<OrderCreated>()` to include typed and interface registrations. `HasWildcardListeners(name)` checks whether a registered wildcard matches the event name.
 
 Use `LaravelDotnet.Events.EventDispatcher` to register an action or a result-returning listener with `Listen`. `Dispatch("user.created", user)` runs exact listeners first, then matching wildcard listeners. Each receives the event name and ordered payload. Returning false stops propagation. `Until` returns the first non-null result. `Push` records a payload for later delivery through `Flush`, and `ForgetPushed` clears buffered registrations. [Laravel dispatcher tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Events/EventsDispatcherTest.php)
