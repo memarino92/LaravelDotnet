@@ -2,6 +2,8 @@ using System.Collections;
 
 namespace LaravelDotnet.Support;
 
+public delegate void CollectionAccumulator<T>(ref T result, object? value, string key);
+
 public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 {
     private readonly Dictionary<string, object?> items;
@@ -48,6 +50,25 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public Collection Values() => new(items.Values);
 
     public Collection Keys() => new(items.Keys);
+
+    public T Reduce<T>(Func<T, object?, string, T> reducer, T initial)
+    {
+        var result = initial;
+        foreach (var (key, value) in this) result = reducer(result, value, key);
+        return result;
+    }
+
+    public object? Reduce(Func<object?, object?, string, object?> reducer) => Reduce(reducer, null);
+
+    public T ReduceInto<T>(T initial, CollectionAccumulator<T> accumulator)
+    {
+        foreach (var (key, value) in this) accumulator(ref initial, value, key);
+        return initial;
+    }
+
+    public object?[] ReduceSpread(Func<object?[], object?, string, object?[]> reducer, params object?[] initial) =>
+        Reduce((carry, value, key) => reducer(carry, value, key) ??
+            throw new InvalidOperationException("The reducer must return an array of accumulators."), initial);
 
     public Collection Slice(int offset, int? length = null)
     {
