@@ -8,6 +8,8 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 {
     private Dictionary<string, object?> items;
 
+    internal Dictionary<string, object?> Items => items;
+
     public Collection(object? items = null)
     {
         this.items = items switch
@@ -48,6 +50,8 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public object? GetOrElse(string? key, Func<object?> fallback) =>
         items.TryGetValue(key ?? "", out var value) ? Arr.Copy(value) : fallback();
+
+    public object? Pull(string path, object? fallback = null) => Arr.Pull(items, path, fallback);
 
     public object? Value(string path, object? fallback = null)
     {
