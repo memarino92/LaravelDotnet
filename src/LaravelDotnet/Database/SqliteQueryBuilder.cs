@@ -69,9 +69,28 @@ public sealed class SqliteQueryBuilder(string table)
         if (comparison is not ("=" or "==" or "!=" or "<>" or "<" or "<=" or ">" or ">="))
             throw new ArgumentException("Expected a comparison operator.", nameof(comparison));
 
-        var prefix = predicates.Count == 0 ? "" : conjunction + " ";
-        predicates.Add($"{prefix}{Wrap(first)} {comparison} {Wrap(second)}");
+        AddPredicate(conjunction, $"{Wrap(first)} {comparison} {Wrap(second)}");
         return this;
+    }
+
+    public SqliteQueryBuilder WhereNull(params string[] columns) => AddNullChecks("and", "is null", columns);
+
+    public SqliteQueryBuilder WhereNotNull(params string[] columns) => AddNullChecks("and", "is not null", columns);
+
+    public SqliteQueryBuilder OrWhereNull(params string[] columns) => AddNullChecks("or", "is null", columns);
+
+    public SqliteQueryBuilder OrWhereNotNull(params string[] columns) => AddNullChecks("or", "is not null", columns);
+
+    private SqliteQueryBuilder AddNullChecks(string conjunction, string comparison, string[] columns)
+    {
+        foreach (var column in Array.ConvertAll(columns, Wrap))
+            AddPredicate(conjunction, $"{column} {comparison}");
+        return this;
+    }
+
+    private void AddPredicate(string conjunction, string predicate)
+    {
+        predicates.Add(predicates.Count == 0 ? predicate : $"{conjunction} {predicate}");
     }
 
     public SqliteQueryBuilder GroupBy(params string[] columns)
