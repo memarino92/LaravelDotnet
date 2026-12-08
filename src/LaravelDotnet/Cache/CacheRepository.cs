@@ -5,6 +5,21 @@ public sealed partial class CacheRepository(ArrayCacheStore store)
 {
     public ArrayCacheStore Store { get; } = store ?? throw new ArgumentNullException(nameof(store));
 
+    private readonly Lock settingsLock = new();
+    private TimeSpan? defaultCacheTime = TimeSpan.FromHours(1);
+
+    public TimeSpan? DefaultCacheTime
+    {
+        get { lock (settingsLock) return defaultCacheTime; }
+        set { lock (settingsLock) defaultCacheTime = value; }
+    }
+
+    public object? this[string key]
+    {
+        get => Get(key);
+        set => Put(key, value, DefaultCacheTime);
+    }
+
     public Task<T> WithoutOverlappingAsync<T>(string key, Func<CancellationToken, Task<T>> callback,
         TimeSpan lockFor = default, TimeSpan? waitFor = null, string? owner = null, CancellationToken cancellationToken = default) =>
         Store.Lock(key, lockFor, owner).BlockAsync(waitFor ?? TimeSpan.FromSeconds(10), callback, cancellationToken);

@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+Read and write entries with `cache["menu"]`. Indexer writes use `DefaultCacheTime`, initially one hour. Set it to a `TimeSpan` to change the lifetime of subsequent indexer writes, or to null for indefinite storage. A zero lifetime removes the entry.
+
 `cache.Clear()` removes all cached entries. `cache.FlushLocks()` releases every lease held in the store. The array-backed repository reports `SupportsFlushingLocks` because it tracks leases independently of cached values.
 
 `cache.Integer("count")` and `cache.Float("ratio")` read numeric values and accept numeric strings validated for the requested type. Both support a fallback on cache misses. A fractional string such as `"1.5"` is valid for `Float` and throws `ArgumentException` for `Integer`.

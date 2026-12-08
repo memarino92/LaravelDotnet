@@ -7,6 +7,30 @@ namespace LaravelDotnet.Tests.Cache;
 public class CacheRepositoryTests
 {
     [Fact]
+    public void IndexerWritesUseTheConfiguredLifetimeAtTheTimeOfAssignment()
+    {
+        var clock = new ManualClock();
+        var cache = new CacheRepository(new(clock));
+        Assert.Equal(TimeSpan.FromHours(1), cache.DefaultCacheTime);
+        cache["hour"] = "long";
+        cache.DefaultCacheTime = TimeSpan.FromSeconds(10);
+        Assert.Equal(TimeSpan.FromSeconds(10), cache.DefaultCacheTime);
+        cache["seconds"] = "short";
+        Assert.Equal("short", cache["seconds"]);
+        clock.Advance(TimeSpan.FromSeconds(10));
+        Assert.Null(cache["seconds"]);
+        Assert.Equal("long", cache["hour"]);
+        cache.DefaultCacheTime = null;
+        cache["forever"] = 1;
+        clock.Advance(TimeSpan.FromDays(2));
+        Assert.Null(cache["hour"]);
+        Assert.Equal(1, cache["forever"]);
+        cache.DefaultCacheTime = TimeSpan.Zero;
+        cache["forever"] = 2;
+        Assert.True(cache.Missing("forever"));
+    }
+
+    [Fact]
     public void ClearingTheStoreAndFlushingLocksActOnIndependentState()
     {
         var cache = new CacheRepository(new());
