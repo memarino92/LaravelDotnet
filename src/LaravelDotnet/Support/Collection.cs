@@ -519,6 +519,25 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
         return result;
     }
 
+    public Collection IntersectByKeys(object? source)
+    {
+        var other = source as Collection ?? new Collection(source);
+        return Filter((_, key) => other.items.ContainsKey(key));
+    }
+
+    public Collection DiffKeys(object? source)
+    {
+        var other = source as Collection ?? new Collection(source);
+        return Filter((_, key) => !other.items.ContainsKey(key));
+    }
+
+    public Collection DiffKeysUsing(object? source, Comparison<string> compare)
+    {
+        var other = source as Collection ?? new Collection(source);
+        var keys = new SortedSet<string>(other.items.Keys, Comparer<string>.Create(compare));
+        return Filter((_, key) => !keys.Contains(key));
+    }
+
     public Collection Concat(IEnumerable source)
     {
         var result = new Collection(items);
