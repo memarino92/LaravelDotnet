@@ -38,6 +38,9 @@ public sealed class MemoizedCacheStore
     public bool Put(string key, object? value, TimeSpan? ttl = null) =>
         Invalidate(key, () => repository.Put(key, value, ttl));
 
+    public bool Add(string key, object? value, TimeSpan? ttl = null) =>
+        Invalidate(key, () => repository.Add(key, value, ttl));
+
     public bool PutMany(IReadOnlyDictionary<string, object?> entries, TimeSpan? ttl = null)
     {
         lock (gate)
