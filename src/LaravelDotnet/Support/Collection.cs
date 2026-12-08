@@ -108,6 +108,24 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection WhereInstanceOf<T>() => WhereInstanceOf(typeof(T));
+
+    public Collection WhereInstanceOf(params Type[] types) =>
+        Filter(value => types.Any(type => type.IsInstanceOfType(value)));
+
+    public Collection Ensure<T>() => Ensure(typeof(T));
+
+    public Collection Ensure(params Type[] types)
+    {
+        foreach (var (key, value) in items)
+        {
+            if (types.Any(type => type.IsInstanceOfType(value))) continue;
+            var expected = string.Join(", ", types.Select(type => type.Name));
+            throw new InvalidOperationException($"Collection expected [{expected}] but found {value?.GetType().Name ?? "null"} at key '{key}'.");
+        }
+        return this;
+    }
+
     public bool Every(Func<object?, string, bool> predicate) => Arr.Every(this, predicate);
 
     public bool Every(Func<object?, bool> predicate) => Every((value, _) => predicate(value));

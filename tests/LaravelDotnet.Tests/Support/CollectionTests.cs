@@ -6,6 +6,30 @@ namespace LaravelDotnet.Tests.Support;
 public class CollectionTests
 {
     [Fact]
+    public void WhereInstanceOfMatchesAnySuppliedTypeAndKeepsKeys()
+    {
+        var rows = new Collection(new object?[] { "one", "two", new Collection(), "three", 4, null });
+        Assert.Equal(new[] { "0", "1", "3" }, rows.WhereInstanceOf<string>().All().Keys);
+        Assert.Equal(4, rows.WhereInstanceOf(typeof(string), typeof(int)).Count);
+    }
+
+    [Fact]
+    public void EnsureAcceptsScalarsDerivedClassesAndAlternativeTypes()
+    {
+        var numbers = new Collection(new[] { 1, 2, 3 });
+        Assert.Same(numbers, numbers.Ensure<int>());
+        var errors = new Collection(new[] { new ArgumentException(), new InvalidOperationException() as Exception });
+        Assert.Same(errors, errors.Ensure<Exception>());
+        var mixed = new Collection(new object?[] { new InvalidOperationException(), 123 });
+        Assert.Same(mixed, mixed.Ensure(typeof(Exception), typeof(int)));
+        var error = Assert.Throws<InvalidOperationException>(() => numbers.Concat(new[] { "foo" }).Ensure<int>());
+        Assert.Contains("Int32", error.Message);
+        Assert.Contains("String", error.Message);
+        Assert.Contains("'3'", error.Message);
+        Assert.Throws<InvalidOperationException>(() => new Collection(new object?[] { null }).Ensure<string>());
+    }
+
+    [Fact]
     public void EveryChecksAllRowsByFieldOrPredicateAndAcceptsAnEmptyCollection()
     {
         var empty = new Collection();
