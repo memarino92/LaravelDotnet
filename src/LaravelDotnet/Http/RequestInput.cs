@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http;
 namespace LaravelDotnet.Http;
 
 /// <summary>A snapshot of Laravel request input. Body keys take precedence over query keys at the root.</summary>
-public sealed class RequestInput
+public sealed partial class RequestInput
 {
     private readonly Dictionary<string, object?> query;
     private readonly Dictionary<string, object?> body;
