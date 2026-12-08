@@ -20,7 +20,7 @@ public sealed partial class JsonValidator
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
-        string[]? Keys = null, HashSet<string>? Allowed = null);
+        string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null);
     private sealed record Field(Segment[] Path, Check[] Rules)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -54,6 +54,15 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name == "uuid" && colon >= 0)
+        {
+            var versions = ParseChoices(token[(colon + 1)..]);
+            if (versions.Length != 1) return new Check(Rule.Uuid);
+            if (versions[0] == "max") return new Check(Rule.Uuid, UuidVersion: "max");
+            var prefix = PhpNumber.NumericPrefix().Match(versions[0]).Value;
+            double.TryParse(prefix, NumberStyles.Float, CultureInfo.InvariantCulture, out var number);
+            return new Check(Rule.Uuid, UuidVersion: (int)number);
+        }
         if (name is "array_keys" or "arraykeys" || name == "array" && colon >= 0)
         {
             if (colon < 0) throw new ArgumentException("Validation rule array_keys requires at least one key.");
@@ -160,7 +169,8 @@ public sealed partial class JsonValidator
                 Rule.Filled when !missing && IsEmpty(value, blank) => "must have a value.",
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
                 Rule.Ulid when kind != JsonValueKind.String || !Str.IsUlid(value.GetString()) => "must be a valid ULID.",
-                Rule.Uuid when kind != JsonValueKind.String || !Str.IsUuid(value.GetString()) => "must be a valid UUID.",
+                Rule.Uuid when kind != JsonValueKind.String || !Str.IsUuid(value.GetString(), check.UuidVersion) =>
+                    "must be a valid UUID.",
                 Rule.Ip or Rule.Ipv4 or Rule.Ipv6 when !IsIpAddress(value, rule) =>
                     rule == Rule.Ip ? "must be a valid IP address." :
                     rule == Rule.Ipv4 ? "must be a valid IPv4 address." : "must be a valid IPv6 address.",
