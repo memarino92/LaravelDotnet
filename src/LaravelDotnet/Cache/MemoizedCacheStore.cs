@@ -8,6 +8,14 @@ public sealed class MemoizedCacheStore
 
     internal MemoizedCacheStore(CacheRepository repository) => this.repository = repository;
 
+    public ArrayCacheStore.CacheLock Lock(string name, TimeSpan duration = default, string? owner = null) =>
+        repository.Store.Lock(name, duration, owner);
+
+    public ArrayCacheStore.CacheLock RestoreLock(string name, string owner) => repository.Store.RestoreLock(name, owner);
+
+    public bool SupportsFlushingLocks => repository.SupportsFlushingLocks;
+    public bool FlushLocks() => repository.FlushLocks();
+
     public bool Put(string key, object? value, TimeSpan? ttl = null) =>
         Invalidate(key, () => repository.Put(key, value, ttl));
 

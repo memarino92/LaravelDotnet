@@ -6,6 +6,28 @@ namespace LaravelDotnet.Tests.Cache;
 public class MemoizedCacheTests
 {
     [Fact]
+    public void MemoizedStoresShareAndRestoreUnderlyingLeases()
+    {
+        var live = new CacheRepository(new());
+        var memo = live.CreateMemoizedStore();
+        var lease = live.Store.Lock("foo", TimeSpan.FromSeconds(10));
+        Assert.True(lease.Acquire());
+        Assert.False(memo.Lock("foo").Acquire());
+        var restored = memo.RestoreLock("foo", lease.Owner);
+        Assert.Equal(lease.Owner, restored.Owner);
+        Assert.True(restored.Release());
+        Assert.True(memo.Lock("foo", owner: "new-owner").Acquire());
+        memo.Put("foo", "cached");
+        Assert.Equal("cached", memo.Get("foo"));
+        live.Put("foo", "updated");
+        Assert.True(memo.SupportsFlushingLocks);
+        Assert.True(memo.FlushLocks());
+        Assert.False(lease.IsLocked());
+        Assert.Equal("cached", memo.Get("foo"));
+        Assert.Equal("updated", live.Get("foo"));
+    }
+
+    [Fact]
     public void WritesInvalidateAffectedKeysWhileClearingInvalidatesAllKeys()
     {
         var live = new CacheRepository(new());
