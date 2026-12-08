@@ -1,5 +1,7 @@
 # JSON validation
 
+Use `missing` when a field must be absent, including fields explicitly set to null. Use `prohibited` when the field may also contain null, a blank string, or an empty array or object. A field containing `false` or `0` fails both rules.
+
 Use `accepted` for consent fields. It accepts `true`, `1`, and the strings `"true"`, `"1"`, `"yes"`, and `"on"`. The `declined` rule accepts `false`, `0`, and the strings `"false"`, `"0"`, `"no"`, and `"off"`. Both rules require a value, and string comparisons are case-sensitive.
 
 `list` accepts JSON arrays. It also accepts objects whose keys, in insertion order, are consecutive decimal integers starting at zero, matching Laravel's associative JSON decoding. An empty array or object passes `list` on its own.

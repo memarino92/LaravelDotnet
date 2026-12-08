@@ -11,7 +11,8 @@ public sealed partial class JsonValidator
     private enum Rule
     {
         Required, Present, Filled, String, Boolean, BooleanStrict, Array, Sometimes, Nullable, Bail,
-        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined
+        Integer, IntegerStrict, Numeric, NumericStrict, SizeCheck, HexColor, MacAddress, List, Accepted, Declined,
+        Missing, Prohibited
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null);
@@ -65,6 +66,7 @@ public sealed partial class JsonValidator
         "mac_address" => Rule.MacAddress,
         "list" => Rule.List,
         "accepted" => Rule.Accepted, "declined" => Rule.Declined,
+        "missing" => Rule.Missing, "prohibited" => Rule.Prohibited,
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
@@ -116,12 +118,14 @@ public sealed partial class JsonValidator
         foreach (var check in field.Rules)
         {
             var rule = check.Kind;
-            var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined;
+            var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
             var error = rule switch
             {
                 Rule.Present when missing => "must be present.",
+                Rule.Missing when !missing => "must be missing.",
+                Rule.Prohibited when !IsEmpty(value, blank) => "is prohibited.",
                 Rule.Accepted when Acceptance(value) != true => "must be accepted.",
                 Rule.Declined when Acceptance(value) != false => "must be declined.",
                 Rule.Required when IsEmpty(value, blank) => "is required.",
