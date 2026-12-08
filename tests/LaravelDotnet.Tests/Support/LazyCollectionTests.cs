@@ -6,6 +6,34 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Theory]
+    [InlineData(2, 0, 2)]
+    [InlineData(3, 1, 2)]
+    [InlineData(3, 4, 0)]
+    public void ThrottleSleepsOnlyForTimeRemainingAfterEachValue(int interval, int work, int secondDelay)
+    {
+        var clock = new ManualClock();
+        var waits = new List<TimeSpan>();
+        var rows = LazyCollection.Make(new[] { 1, 2, 3 }).Throttle(interval, clock, waits.Add)
+            .TapEach((_, key) =>
+            {
+                if (key == "1") clock.Advance(TimeSpan.FromSeconds(work));
+            });
+        Assert.Equal(new object?[] { 1, 2, 3 }, rows.All().Values);
+        var expected = new[] { interval, secondDelay, interval }.Where(s => s > 0).Select(s => TimeSpan.FromSeconds(s));
+        Assert.Equal(expected, waits);
+    }
+
+    [Fact]
+    public void ThrottleDoesNotSleepWhenTheConsumerStopsAtTheFirstValue()
+    {
+        var waits = new List<TimeSpan>();
+        var rows = LazyCollection.Make(new Dictionary<string, object?> { ["first"] = 1, ["last"] = 2 })
+            .Throttle(TimeSpan.FromMilliseconds(500), new ManualClock(), waits.Add);
+        Assert.Equal(new[] { "first" }, rows.Take(1).All().Keys);
+        Assert.Empty(waits);
+    }
+
     [Fact]
     public void RememberReplaysEntriesAfterTheSourceChanges()
     {
