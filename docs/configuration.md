@@ -50,6 +50,8 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 ## String helpers
 
+`Str.Repeat("ab", 3)` returns `ababab`. The count must be nonnegative. `Str.Reverse("A🚀B")` returns `B🚀A` by reversing Unicode code points.
+
 `Str.Start("assets", "/")` returns `/assets`, and `Str.Finish("assets///", "/")` returns `assets/`. Each helper keeps exactly one copy of the supplied prefix or suffix at that end.
 
 `Str.Wrap("name", "[", "]")` returns `[name]`. `Str.Unwrap` removes each matching side once, including when only one side is present. Omit the third argument to use the same text on both sides.
