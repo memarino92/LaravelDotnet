@@ -2,6 +2,8 @@
 
 ## Collections
 
+`SelectFields("first", "email")` projects each row into a dictionary with the requested fields, skips missing fields and preserves the outer keys. Pass null to copy all rows or use `SelectFieldsFrom(fields)` with a collection of field names.
+
 `Prepend(value)` inserts a value at the front and renumbers numeric keys. `Prepend(value, key)` places the given key first, replacing any old value for that key. `Unshift(first, second)` inserts multiple values at the front in argument order. All three calls mutate the collection.
 
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
