@@ -1,4 +1,10 @@
-# Database migrations
+# Database
+
+## SQLite select queries
+
+`new SqliteQueryBuilder("users").Select("users.name as display_name").Distinct()` builds a distinct projection. The default projection is `*`. Call `ToSql()` to inspect the SQL or `CreateCommand(connection, transaction)` to execute it through ADO.NET. The transaction is optional. Dispose the returned command after use.
+
+## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
 
