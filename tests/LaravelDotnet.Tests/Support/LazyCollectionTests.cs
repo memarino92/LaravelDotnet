@@ -7,6 +7,35 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void CountByCountsValuesAndFieldsInOrderOfFirstAppearance()
+    {
+        var words = LazyCollection.Make(new[] { "foo", "foo", "foo", "bar", "bar", "foobar" });
+        Assert.Equal(new Dictionary<string, object?> { ["foo"] = 3, ["bar"] = 2, ["foobar"] = 1 }, words.CountBy().All());
+        Assert.Equal(new Dictionary<string, object?> { ["1"] = 2, ["0"] = 3 },
+            LazyCollection.Make(new[] { true, true, false, false, false }).CountBy().All());
+        Assert.Equal(new Dictionary<string, object?> { ["1"] = 3, ["5"] = 3 },
+            LazyCollection.Make(new[] { 1, 5, 1, 5, 5, 1 }).CountBy().All());
+        var rows = LazyCollection.Make(new[] { "a", "a", "a", "a", "b", "b", "b" }).Map(value => new { key = value });
+        Assert.Equal(new Dictionary<string, object?> { ["a"] = 4, ["b"] = 3 }, rows.CountBy("key").All());
+        var staff = LazyCollection.Make(new[] { Staff.Taylor, Staff.Joe, Staff.Joe });
+        Assert.Equal(new Dictionary<string, object?> { ["0"] = 1, ["1"] = 2 }, staff.CountBy().All());
+        Assert.Equal(staff.CountBy().All(), staff.Map(value => new { status = value }).CountBy("status").All());
+    }
+
+    [Fact]
+    public void CountByIncludesRepeatedSourceKeysAndRecountsOnEnumeration()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 3).KeyBy(_ => "same").TapEach(visits.Add);
+        var counts = rows.CountBy((_, key) => key);
+        Assert.Empty(visits);
+        Assert.Equal(3, counts.First());
+        Assert.Equal(new object?[] { 1, 2, 3 }, visits);
+        Assert.Equal(3, counts.Get("same"));
+        Assert.Equal(6, visits.Count);
+    }
+
+    [Fact]
     public void MapWithKeysAcceptsMultipleEntriesAndPassesTheOriginalKey()
     {
         var rows = LazyCollection.Make(new Dictionary<string, object?> { ["3"] = "A", ["5"] = "B", ["4"] = "C" });
