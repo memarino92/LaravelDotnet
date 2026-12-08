@@ -1,5 +1,7 @@
 # Configuration and array helpers
 
+`Arr.Every(items, predicate)` and `Arr.Some(items, predicate)` pass the value and key to the predicate and stop as soon as the result is known. On empty input, `Every` returns true and `Some` returns false.
+
 `Arr.Select(rows, "name", "age")` projects each row onto the requested literal keys and keeps its outer key. Missing fields are skipped. Present null dictionary entries are retained, while null object properties are omitted.
 
 `Arr.Take(items, 3)` returns the first three entries. A negative limit takes entries from the end in source order. Integer keys are renumbered from zero, and named keys are preserved.
