@@ -1,0 +1,54 @@
+using System.Collections;
+
+namespace LaravelDotnet.Support;
+
+public static partial class Arr
+{
+    public static Dictionary<string, object?> Only(object items, params string[] keys)
+    {
+        var selected = keys.ToHashSet(StringComparer.Ordinal);
+        return CopyMap(Entries(items).Where(pair => selected.Contains(pair.Key)));
+    }
+
+    public static Dictionary<string, object?> Except(object items, params string[] keys)
+    {
+        var result = CopyMap(Entries(items));
+        Forget(result, keys);
+        return result;
+    }
+
+    public static void Forget(IDictionary<string, object?> items, params string[] keys)
+    {
+        foreach (var key in keys)
+        {
+            if (items.Remove(key)) continue;
+            var segments = key.Split('.');
+            if (segments.Length > 1 && items.TryGetValue(segments[0], out var child)
+                && RemovePath(child, segments.AsSpan(1), out var updated))
+                items[segments[0]] = updated;
+        }
+    }
+
+    public static object? Pull(IDictionary<string, object?> items, string key, object? fallback = null)
+    {
+        var value = Get(items, key, fallback);
+        Forget(items, key);
+        return value;
+    }
+
+    private static bool RemovePath(object? node, ReadOnlySpan<string> path, out object? updated)
+    {
+        updated = node;
+        if (!TryKey(node, path[0], out var child)) return false;
+        if (path.Length > 1 && !RemovePath(child, path[1..], out child)) return false;
+
+        var copy = Entries(node!).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+        if (path.Length == 1) copy.Remove(path[0]);
+        else copy[path[0]] = child;
+        // Removing an interior list item leaves a numeric gap in a PHP array.
+        var wasList = node is IList or IReadOnlyList<object?>;
+        updated = wasList && (path.Length > 1 || TryIndex(path[0], out var index) && index == copy.Count)
+            ? copy.Values.ToArray() : copy;
+        return true;
+    }
+}
