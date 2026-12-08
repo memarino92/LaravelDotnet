@@ -108,6 +108,10 @@ Write a dotted path with `config["app.debug"] = true` or update several paths to
 
 [Laravel configuration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Config/RepositoryTest.php)
 
+## Number helpers
+
+`Number.Pairs(20, 10)` returns the inclusive ranges `(0, 9)`, `(10, 19)`, and `(20, 20)`. Use `start` to set the first lower bound and `offset: 0` for adjacent ranges that share endpoints. Fractional steps are supported.
+
 ## String helpers
 
 `Str.Take("A🚀B", 2)` returns `A🚀`. A negative limit takes Unicode code points from the end, so `Str.Take("A🚀B", -2)` returns `🚀B`.
