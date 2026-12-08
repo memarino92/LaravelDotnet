@@ -53,14 +53,15 @@ public sealed class SqliteQueryBuilder(string table)
     {
         var ordering = includeOrdering && orders.Count > 0 ? " order by " + string.Join(", ", orders.Select(order => order.Sql)) : "";
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
-        var filter = predicates.Count == 0 ? "" : " where " + string.Join(" ", predicates);
-        var sql = $"select {projection} from {from}{filter}{grouping}{ordering}";
+        var sql = $"select {projection} from {from}{CompileFilter()}{grouping}{ordering}";
         if (limit.HasValue || offset.HasValue)
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
         if (offset.HasValue)
             sql += FormattableString.Invariant($" offset {offset.Value}");
         return sql;
     }
+
+    private string CompileFilter() => predicates.Count == 0 ? "" : " where " + string.Join(" ", predicates);
 
     public SqliteQueryBuilder WhereColumn(string first, string second) => WhereColumn(first, "=", second);
 
@@ -547,6 +548,24 @@ public sealed class SqliteQueryBuilder(string table)
 
     public DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction = null) =>
         CreateCommand(connection, transaction, ToSql());
+
+    public int Update(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null)
+    {
+        if (values.Count == 0) throw new ArgumentException("An update requires at least one column.", nameof(values));
+        var filter = limit.HasValue
+            ? $" where rowid in ({CompileSelect("rowid", includeOrdering: true)})"
+            : CompileFilter();
+        using var command = CreateCommand(connection, transaction, "");
+        var assignments = new List<string>(values.Count);
+        foreach (var (column, value) in values)
+        {
+            var name = FormattableString.Invariant($"@set{assignments.Count}");
+            assignments.Add($"{Wrap(column)} = {name}");
+            AddParameter(command, name, value);
+        }
+        command.CommandText = $"update {from} set {string.Join(", ", assignments)}{filter}";
+        return command.ExecuteNonQuery();
+    }
 
     public bool Insert(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null)
         => values.Count == 0 || Insert(connection, new[] { values }, transaction);
