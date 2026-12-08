@@ -27,6 +27,12 @@ public sealed partial class RequestInput
         return Guid.ParseExact(digits, "N");
     }
 
+    public Ulid? Ulid(string key)
+    {
+        if (EmptyInput(key)) return null;
+        return Input(key) is string text ? new Ulid(text) : throw new FormatException($"The input field '{key}' is not a ULID.");
+    }
+
     public bool? Boolean(string key, bool? fallback = false, bool strict = false)
     {
         if (strict && EmptyInput(key)) return fallback;
