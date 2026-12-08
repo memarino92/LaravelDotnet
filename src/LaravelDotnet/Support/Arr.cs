@@ -53,6 +53,8 @@ public static partial class Arr
     public static bool Has(object? items, params string[] keys) =>
         keys is { Length: > 0 } && keys.All(key => key is not null && TryGet(items, key, out _));
 
+    public static bool HasAll(object? items, params string[] keys) => Has(items, keys);
+
     public static bool HasAny(object? items, params string[] keys) =>
         keys is not null && keys.Any(key => key is not null && TryGet(items, key, out _));
 
