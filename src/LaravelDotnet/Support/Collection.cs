@@ -560,6 +560,13 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Reverse() => new(items.Reverse());
 
+    public Collection SortKeys() => SortKeysUsing(Arr.CompareKeys);
+
+    public Collection SortKeysDesc() => SortKeysUsing((left, right) => Arr.CompareKeys(right, left));
+
+    public Collection SortKeysUsing(Comparison<string> compare) =>
+        new(items.OrderBy(pair => pair.Key, Comparer<string>.Create(compare)));
+
     public Collection Nth(int step, int offset = 0)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(step, 1);
