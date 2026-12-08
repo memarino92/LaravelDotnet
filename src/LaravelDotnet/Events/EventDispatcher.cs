@@ -5,7 +5,7 @@ namespace LaravelDotnet.Events;
 public sealed record EventContext(string Name, IReadOnlyList<object?> Payload);
 
 /// <summary>Synchronous, in-process event listeners with Laravel propagation semantics.</summary>
-public sealed class EventDispatcher
+public sealed partial class EventDispatcher
 {
     private readonly Lock gate = new();
     private readonly Dictionary<string, List<Func<EventContext, object?>>> exact = new(StringComparer.Ordinal);
@@ -116,6 +116,8 @@ public sealed class EventDispatcher
 
     private object? Invoke(string name, IReadOnlyList<object?> payload, List<object?>? responses, Type? eventType = null)
     {
+        if (activeScope.Value?.TryEnqueue(name, payload, eventType, halt: responses is null) == true)
+            return null;
         List<Func<EventContext, object?>> listeners;
         lock (gate)
         {
