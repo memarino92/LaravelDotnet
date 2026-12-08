@@ -6,6 +6,30 @@ namespace LaravelDotnet.Tests.Support;
 
 public class LazyCollectionTests
 {
+    [Fact]
+    public void ReverseRetainsNumericAndNamedKeys()
+    {
+        var names = LazyCollection.Make(new[] { "zaeed", "alan" }).Reverse().All();
+        Assert.Equal(new[] { "1", "0" }, names.Keys);
+        Assert.Equal(new object?[] { "alan", "zaeed" }, names.Values);
+        var profile = LazyCollection.Make(new Dictionary<string, object?> { ["name"] = "taylor", ["framework"] = "laravel" });
+        var reversed = profile.Reverse().All();
+        Assert.Equal(new[] { "framework", "name" }, reversed.Keys);
+        Assert.Equal(new object?[] { "laravel", "taylor" }, reversed.Values);
+    }
+
+    [Fact]
+    public void ReverseCollectsOnEachEnumerationAndUsesTheLastValuePerKey()
+    {
+        var visits = new List<object?>();
+        var rows = LazyCollection.Range(1, 3).KeyBy(value => (int)value! % 2).TapEach(visits.Add).Reverse();
+        Assert.Empty(visits);
+        Assert.Equal(2, rows.First());
+        Assert.Equal(new object?[] { 1, 2, 3 }, visits);
+        Assert.Equal(new object?[] { 2, 3 }, rows.All().Values);
+        Assert.Equal(6, visits.Count);
+    }
+
     [Theory]
     [InlineData(false)]
     [InlineData(true)]

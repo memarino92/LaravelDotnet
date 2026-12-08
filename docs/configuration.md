@@ -14,6 +14,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `Concat(source)` streams the values of both sequences under consecutive keys starting at zero. It opens the second sequence only after the first is exhausted.
 
+`Reverse()` reads the full source on each enumeration and returns entries in reverse order with their original keys. When a source key repeats, its last value is retained.
+
 `WhereIn(path, values)` and `WhereNotIn(path, values)` capture the candidate values when called and stream matching rows with their original keys. Pass `strict: true` to distinguish numeric strings from numbers, or a null path to compare the row itself.
 
 `WhereBetween(path, bounds)` includes both endpoints. `WhereNotBetween(path, bounds)` returns entries outside that range. Both lazy filters use the first and last supplied bounds and preserve the keys of matching entries.
