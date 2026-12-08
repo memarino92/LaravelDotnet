@@ -78,6 +78,15 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Collection Keys() => new(items.Keys);
 
+    public Collection Reverse() => new(items.Reverse());
+
+    public Collection Nth(int step, int offset = 0)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(step, 1);
+        var start = offset < 0 ? Math.Max(Count + offset, 0) : offset;
+        return new Collection(items.Values.Skip(start).Where((_, index) => index % step == 0));
+    }
+
     public Collection CountBy() => CountBy((value, _) => value);
 
     public Collection CountBy(string path)
