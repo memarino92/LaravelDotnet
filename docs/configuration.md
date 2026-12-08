@@ -2,6 +2,8 @@
 
 ## Collections
 
+`lazy.Map(selector)`, `Filter(predicate)` and `Reject(predicate)` transform entries as they are read and preserve the source keys. Without a predicate, `Filter()` keeps truthy values and `Reject()` keeps falsy values under Laravel's rules.
+
 `lazy.TapEach((value, key) => ...).Take(5)` runs the callback only as entries are consumed and stops after the fifth entry. A negative count returns the final entries in source order and requires traversing the source to its end.
 
 `rows.Lazy()` snapshots the current entries of a collection. Use `LazyCollection.FromFactory(() => source)` to defer reading a source and start it again on each enumeration. `All()` materializes a dictionary, `Collect()` returns an ordinary collection and `Eager()` freezes the current entries in another lazy collection.

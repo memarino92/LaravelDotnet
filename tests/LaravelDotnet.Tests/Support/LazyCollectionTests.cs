@@ -6,6 +6,31 @@ namespace LaravelDotnet.Tests.Support;
 public class LazyCollectionTests
 {
     [Fact]
+    public void LazyMapAndFilterPreserveKeysAndOnlyVisitNeededEntries()
+    {
+        var visited = new List<string>();
+        var source = LazyCollection.Make(new Dictionary<string, object?> {
+            ["id"] = 1, ["first"] = "taylor", ["last"] = "otwell"
+        });
+        var names = source.TapEach((_, key) => visited.Add(key)).Filter((_, key) => key != "id")
+            .Map((value, key) => key + "-" + new string(((string)value!).Reverse().ToArray()));
+        Assert.Empty(visited);
+        Assert.Equal(KeyValuePair.Create<string, object?>("first", "first-rolyat"), Assert.Single(names.Take(1)));
+        Assert.Equal(new[] { "id", "first" }, visited);
+        Assert.Equal(new[] { "first-rolyat", "last-llewto" }, names.All().Values);
+        Assert.Equal("taylor", source.All()["first"]);
+    }
+
+    [Fact]
+    public void LazyFilterAndRejectApplyLaravelTruthiness()
+    {
+        var rows = LazyCollection.Make(new object?[] { 1, 2, 3, null, false, "", 0, Array.Empty<int>() });
+        Assert.Equal(new object?[] { 1, 2, 3 }, rows.Filter().All().Values);
+        Assert.Equal(new[] { "3", "4", "5", "6", "7" }, rows.Reject().All().Keys);
+        Assert.Equal(new object?[] { 2, 6 }, rows.Filter().Reject(value => Equals(value, 2)).Map(value => (int)value! * 2).All().Values);
+    }
+
+    [Fact]
     public void TapEachRunsOnlyForConsumedEntriesAndTakeStopsAtTheLimit()
     {
         var tapped = new Dictionary<string, object?>();
