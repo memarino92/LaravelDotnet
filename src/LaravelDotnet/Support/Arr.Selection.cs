@@ -4,6 +4,15 @@ namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static Dictionary<string, object?> Where(object items, Func<object?, string, bool> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(predicate);
+        return CopyMap(Entries(items).Where(pair => predicate(pair.Value, pair.Key)));
+    }
+
+    public static Dictionary<string, object?> WhereNotNull(object items) =>
+        Where(items, static (value, _) => value is not null);
+
     public static (string[] Keys, object?[] Values) Divide(object items)
     {
         var keys = new List<string>();
