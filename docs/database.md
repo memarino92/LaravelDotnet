@@ -38,6 +38,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereDay("created_at", 1).WhereMonth("created_at", 5)` matches May 1 in any year. Add `WhereYear("created_at", 2014)` to select a specific year. Each method accepts an optional comparison operator before the value and has an `OrWhere` counterpart. Pass an integer, a numeric string, or a date whose corresponding part should be used.
 
+`Latest().Limit(1)` selects the newest row by `created_at`. Use `Oldest()` for ascending order or pass another column, as in `Latest("updated_at")`. Both append to any existing ordering.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

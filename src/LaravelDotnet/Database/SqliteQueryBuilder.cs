@@ -397,6 +397,10 @@ public sealed class SqliteQueryBuilder(string table)
 
     public SqliteQueryBuilder OrderByDesc(string column) => OrderBy(column, "desc");
 
+    public SqliteQueryBuilder Latest(string column = "created_at") => OrderByDesc(column);
+
+    public SqliteQueryBuilder Oldest(string column = "created_at") => OrderBy(column);
+
     public SqliteQueryBuilder Reorder()
     {
         orders.Clear();
