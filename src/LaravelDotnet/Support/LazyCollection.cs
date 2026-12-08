@@ -57,6 +57,18 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public LazyCollection Reverse() => new(() => Collect().Reverse());
 
+    public LazyCollection Sort(CollectionSortMode mode = CollectionSortMode.Regular) => new(() => Collect().Sort(mode));
+
+    public LazyCollection Sort(Comparison<object?> comparison) => new(() => Collect().Sort(comparison));
+
+    public LazyCollection SortDesc(CollectionSortMode mode = CollectionSortMode.Regular) => new(() => Collect().SortDesc(mode));
+
+    public LazyCollection SortKeys() => new(() => Collect().SortKeys());
+
+    public LazyCollection SortKeysDesc() => new(() => Collect().SortKeysDesc());
+
+    public LazyCollection SortKeysUsing(Comparison<string> comparison) => new(() => Collect().SortKeysUsing(comparison));
+
     public LazyCollection Concat(IEnumerable source)
     {
         return new(() => Reindex(ValuesInOrder()));
