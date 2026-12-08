@@ -8,6 +8,8 @@ public delegate void CollectionAccumulator<T>(ref T result, object? value, strin
 public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable, IJsonSerializable, IJsonable
 {
     private Dictionary<string, object?> items;
+    private long? removedNumericFloor;
+    private bool hasRemovedEntries;
 
     internal Dictionary<string, object?> Items => items;
 
@@ -196,13 +198,58 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public object? GetOrElse(string? key, Func<object?> fallback) =>
         items.TryGetValue(key ?? "", out var value) ? Arr.Copy(value) : fallback();
 
-    public object? Pull(string path, object? fallback = null) => Arr.Pull(items, path, fallback);
+    public object? Pull(string path, object? fallback = null)
+    {
+        if (!items.TryGetValue(path, out var value)) return Arr.Pull(items, path, fallback);
+        Forget(path);
+        return value;
+    }
+
+    public Collection Put(string? key, object? value)
+    {
+        if (key is null) return Push([value]);
+        if (!items.ContainsKey(key)) PrepareInsertion();
+        items[key] = Arr.Copy(value);
+        return this;
+    }
+
+    public Collection Push(params object?[]? values)
+    {
+        values ??= [null];
+        if (values.Length == 0) return this;
+        var highest = HighestNumericKey(items.Keys);
+        if (removedNumericFloor is long floor && (highest is null || floor > highest)) highest = floor;
+        var last = checked((highest ?? -1) + values.Length);
+        var added = values.Select(Arr.Copy).ToArray();
+        PrepareInsertion();
+        for (var i = 0; i < added.Length; i++)
+        {
+            var key = (last - (added.Length - 1 - i)).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            items.Add(key, added[i]);
+        }
+        return this;
+    }
+
+    private void PrepareInsertion()
+    {
+        if (!hasRemovedEntries) return;
+        items = new Dictionary<string, object?>(items, StringComparer.Ordinal);
+        hasRemovedEntries = false;
+    }
 
     public object? Pop(int count = 1)
     {
         if (count < 1) return new Collection();
         var removed = items.TakeLast(Math.Min(count, Count)).Reverse().ToArray();
-        foreach (var pair in removed) items.Remove(pair.Key);
+        var highest = HighestNumericKey(items.Keys);
+        if (removedNumericFloor is long floor && (highest is null || floor > highest)) highest = floor;
+        foreach (var pair in removed)
+        {
+            items.Remove(pair.Key);
+            hasRemovedEntries = true;
+            if (Arr.TryNumericKey(pair.Key, out var index) && index == highest && index != long.MinValue)
+                removedNumericFloor = highest = index - 1;
+        }
         return count == 1 ? removed.FirstOrDefault().Value : new Collection(removed.Select(pair => pair.Value));
     }
 
@@ -214,12 +261,20 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
         var nextIndex = 0;
         items = items.Skip(removed.Length).ToDictionary(
             pair => Arr.ReindexNumericKey(pair.Key, ref nextIndex), pair => pair.Value, StringComparer.Ordinal);
+        removedNumericFloor = null;
+        hasRemovedEntries = false;
         return count == 1 ? removed.FirstOrDefault() : new Collection(removed);
     }
 
     public Collection Forget(params string[] keys)
     {
-        foreach (var key in keys) items.Remove(key);
+        foreach (var key in keys)
+        {
+            if (!items.Remove(key)) continue;
+            hasRemovedEntries = true;
+            if (Arr.TryNumericKey(key, out var index) && (removedNumericFloor is null || index > removedNumericFloor))
+                removedNumericFloor = index;
+        }
         return this;
     }
 
@@ -246,6 +301,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection Transform(Func<object?, string, object?> transform)
     {
         items = Map(transform).items;
+        removedNumericFloor = null;
         return this;
     }
 
@@ -636,18 +692,21 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
     public Collection Prepend(object? value)
     {
         items = Arr.Prepend(items, value);
+        removedNumericFloor = null;
         return this;
     }
 
     public Collection Prepend(object? value, string? key)
     {
         items = Arr.Prepend(items, value, key);
+        removedNumericFloor = null;
         return this;
     }
 
     public Collection Unshift(params object?[] values)
     {
         items = new Collection(values).Merge(this).items;
+        removedNumericFloor = null;
         return this;
     }
 
@@ -983,6 +1042,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IA
         foreach (var (key, value) in items.Skip(start + count))
             retained.Add(Arr.ReindexNumericKey(key, ref nextIndex), value);
         items = retained;
+        removedNumericFloor = null;
         return removed;
     }
 

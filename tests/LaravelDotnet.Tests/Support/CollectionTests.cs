@@ -5,6 +5,32 @@ namespace LaravelDotnet.Tests.Support;
 
 public class CollectionTests
 {
+    [Fact]
+    public void PutWritesLiteralKeysAndPushAppendsInArgumentOrder()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["name"] = "taylor", ["email"] = "foo" });
+        Assert.Same(rows, rows.Put("name", "dayle").Put("a.b", 1));
+        Assert.Equal("dayle", rows.Get("name"));
+        Assert.Equal(1, rows.Get("a.b"));
+        rows.Put(null, "first").Push("second", "third").Push().Push((object)new[] { "a", "b" });
+        Assert.Equal(new[] { "name", "email", "a.b", "0", "1", "2", "3" }, rows.All().Keys);
+        Assert.Equal(new object?[] { "a", "b" }, Assert.IsType<object?[]>(rows.Get("3")));
+    }
+
+    [Fact]
+    public void PushKeepsInsertionOrderAndDistinguishesForgettingFromPopping()
+    {
+        var rows = new Collection(new Dictionary<string, object?> { ["8"] = "a", ["name"] = "b" });
+        rows.Forget("8").Push("c");
+        Assert.Equal(new[] { "name", "9" }, rows.All().Keys);
+        rows.Pop();
+        rows.Push("d");
+        Assert.Equal("d", rows.Get("9"));
+        rows.Shift();
+        rows.Push("e");
+        Assert.Equal(new[] { "0", "1" }, rows.All().Keys);
+    }
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
