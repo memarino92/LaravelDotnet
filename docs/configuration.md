@@ -2,6 +2,8 @@
 
 ## Collections
 
+`Concat(source)` appends the values of a sequence, map, or collection in iteration order. The result keeps the original collection's keys and assigns successive integer keys to appended entries.
+
 `Flip()` swaps string and integer values with their original keys, skipping other values. `keys.Combine(values)` pairs the two collections by position, using the first collection's values as keys. The inputs must have equal lengths. For repeated keys, the last value wins.
 
 `Only("name", "email")` selects literal keys in source order. `Except("user.email")` removes a key or dotted path from a copy. Passing null to either method copies all entries. `OnlyFrom` and `ExceptFrom` take another collection whose values supply the keys.
