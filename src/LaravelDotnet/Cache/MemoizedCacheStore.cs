@@ -8,6 +8,44 @@ public sealed class MemoizedCacheStore
 
     internal MemoizedCacheStore(CacheRepository repository) => this.repository = repository;
 
+    public bool Put(string key, object? value, TimeSpan? ttl = null) =>
+        Invalidate(key, () => repository.Put(key, value, ttl));
+
+    public bool PutMany(IReadOnlyDictionary<string, object?> entries, TimeSpan? ttl = null)
+    {
+        lock (gate)
+        {
+            foreach (var key in entries.Keys) values.Remove(key);
+            return repository.PutMany(entries, ttl);
+        }
+    }
+
+    public bool Forget(string key) => Invalidate(key, () => repository.Forget(key));
+
+    public bool Touch(string key, TimeSpan ttl) => Invalidate(key, () => repository.Touch(key, ttl));
+
+    public long Increment(string key, long amount = 1) => Invalidate(key, () => repository.Store.Increment(key, amount));
+
+    public long Decrement(string key, long amount = 1) => Invalidate(key, () => repository.Store.Decrement(key, amount));
+
+    private T Invalidate<T>(string key, Func<T> write)
+    {
+        lock (gate)
+        {
+            values.Remove(key);
+            return write();
+        }
+    }
+
+    public bool Clear()
+    {
+        lock (gate)
+        {
+            values.Clear();
+            return repository.Clear();
+        }
+    }
+
     public object? Get(string key, object? fallback = null)
     {
         lock (gate)

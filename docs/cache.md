@@ -2,6 +2,8 @@
 
 ## Storage and locks
 
+Writes through a memoized store invalidate the affected local entries before updating the repository. This applies to `Put`, `PutMany`, `Touch`, `Increment`, `Decrement`, and `Forget`. Calling `Clear()` clears both the instance's memoized values and the underlying cache.
+
 Create a memoized cache for one request or operation with `var memo = cache.CreateMemoizedStore()`. Its `Get` and `GetMultiple` methods share previously read values, including misses. Each instance has independent state. Later writes to the underlying repository become visible to a fresh instance.
 
 `cache.Remember("menu", LoadMenu, value => LifetimeFor(value))` computes the expiration from the newly loaded value. On a hit, both callbacks are skipped. The same overload on `RememberWithWarmth` also returns whether the value was cached.
