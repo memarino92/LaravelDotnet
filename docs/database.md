@@ -100,6 +100,8 @@ Group join conditions with a nested callback, for example `j.On("users.id", "con
 
 `HavingBetween("team_id", 1, 3)` keeps groups within an inclusive range. When given an array of bounds, it uses the first two values after flattening nested arrays.
 
+`HavingNull("email")` keeps groups whose email is null. Use `HavingNotNull` for groups with a value. Both accept selected aliases. Chain checks with `OrHavingNull` or `OrHavingNotNull` when either condition may match.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
