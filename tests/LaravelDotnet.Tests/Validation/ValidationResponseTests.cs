@@ -1,0 +1,58 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json;
+using LaravelDotnet.Routing;
+using LaravelDotnet.Support;
+using LaravelDotnet.Validation;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Xunit;
+
+namespace LaravelDotnet.Tests.Validation;
+
+public class ValidationResponseTests
+{
+    // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
+    [Theory]
+    [InlineData(0, "The given data was invalid.")]
+    [InlineData(1, "first")]
+    [InlineData(2, "first (and 1 more error)")]
+    [InlineData(3, "first (and 2 more errors)")]
+    public void SummarizesMessagesAcrossFields(int count, string expected)
+    {
+        var bag = new MessageBag().AddIf(count > 0, "foo", "first")
+            .AddIf(count > 1, "foo", "second").AddIf(count > 2, "bar", "third");
+        Assert.Equal(expected, ValidationErrorResponse.FromMessages(bag).Message);
+    }
+
+    [Fact]
+    public async Task InvalidJsonFieldsReturn422AndOnlyValidRequestsReachTheHandler()
+    {
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build();
+        int calls = 0;
+        app.MapLaravelPost("/orders", (JsonElement body) =>
+        {
+            Interlocked.Increment(ref calls);
+            return body.GetProperty("name").GetString();
+        }).WithJsonValidation(new Dictionary<string, string> { ["name"] = "required|string", ["notify"] = "boolean" });
+        await app.StartAsync();
+        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+
+        using var invalid = await client.PostAsJsonAsync("/orders", new { notify = "no" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        Assert.Equal("application/json", invalid.Content.Headers.ContentType?.MediaType);
+        var response = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal("The name field is required. (and 1 more error)", response!.Message);
+        Assert.Equal(["The name field is required."], response.Errors["name"]);
+        Assert.Equal(["The notify field must be true or false."], response.Errors["notify"]);
+        using var scalar = await client.PostAsJsonAsync("/orders", "text");
+        Assert.Equal(HttpStatusCode.BadRequest, scalar.StatusCode);
+
+        using var valid = await client.PostAsJsonAsync("/orders", new { name = "order", notify = false });
+        Assert.Equal(HttpStatusCode.OK, valid.StatusCode);
+        Assert.Equal("order", await valid.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+    }
+}

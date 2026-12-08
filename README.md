@@ -88,6 +88,13 @@ var validator = new JsonValidator(new Dictionary<string, string>
 var errors = validator.Validate(input);
 ```
 
+For a JSON endpoint, attach the rules with `WithJsonValidation`. The handler receives the already-bound JSON after validation succeeds. Invalid fields produce HTTP 422 with a summary in `message` and per-field messages in `errors`.
+
+```csharp
+app.MapLaravelPost("/orders", (JsonElement input) => Results.Ok(input.GetProperty("name")))
+    .WithJsonValidation(new Dictionary<string, string> { ["name"] = "required|string" });
+```
+
 The current rules are `required`, `present`, `filled`, `string`, `array`, `boolean` (also `bool`), and `boolean:strict`. Use `sometimes`, `nullable`, and `bail` to control when rules run. Rule declarations are checked when the validator is constructed. [Laravel validation tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationValidatorTest.php)
 
 `LaravelDotnet.Support.MessageBag` groups messages by field. `errors.Add("users.0.email", "Enter an email address.")` records a message. `errors.First("users.*.email")` returns the first match and `errors.Match("users.*.email")` retains the matching field names. Pass a format such as `":key: :message"` for display. `ToDictionary()` and `ToJson()` return the raw grouped messages.
