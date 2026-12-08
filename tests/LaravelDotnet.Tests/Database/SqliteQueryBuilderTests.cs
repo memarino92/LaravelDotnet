@@ -420,6 +420,37 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ComparesDayMonthAndYearAsFormattedBySqlite()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(created_at); insert into users values ('2014-05-01 23:59:59'), ('2014-05-02'), ('2014-06-01'), ('2015-05-01')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").WhereDay("created_at", "=", 1)
+            .WhereMonth("created_at", "=", 5).WhereYear("created_at", "=", 2014);
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where strftime('%d', \"created_at\") = cast(@p0 as text) and strftime('%m', \"created_at\") = cast(@p1 as text) and strftime('%Y', \"created_at\") = cast(@p2 as text)", command.CommandText);
+        Assert.Equal(new object[] { "01", "05", 2014 }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+        using var rows = command.ExecuteReader();
+        Assert.True(rows.Read());
+        Assert.Equal("2014-05-01 23:59:59", rows.GetString(0));
+        Assert.False(rows.Read());
+    }
+
+    [Fact]
+    public void ExtractsCalendarPartsFromTypedDatesForAlternativeConditions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var date = new DateOnly(2025, 2, 3);
+        var query = new SqliteQueryBuilder("users").OrWhereDay("d", date).OrWhereMonth("d", date).OrWhereYear("d", date);
+        using var command = query.CreateCommand(db);
+        Assert.Equal(new[] { "03", "02", "2025" }, command.Parameters.Cast<SqliteParameter>().Select(p => p.Value));
+        Assert.Contains(" or strftime('%m'", command.CommandText);
+        Assert.Contains(" or strftime('%Y'", command.CommandText);
+    }
+
+    [Fact]
     public void SelectsDistinctRowsOnTheSuppliedConnection()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

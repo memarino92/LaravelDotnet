@@ -36,6 +36,8 @@ Use `WhereNull("deleted_at")` or `WhereNotNull("verified_at")` to test for SQL n
 
 `WhereTime("created_at", new TimeOnly(22, 0))` matches 22:00:00 on any calendar day. Use `OrWhereTime` for an alternative or supply a comparison such as `">="` before the value. Typed times and timestamps bind their clock time to whole seconds. Strings bind verbatim, so use `HH:mm:ss` for exact equality.
 
+`WhereDay("created_at", 1).WhereMonth("created_at", 5)` matches May 1 in any year. Add `WhereYear("created_at", 2014)` to select a specific year. Each method accepts an optional comparison operator before the value and has an `OrWhere` counterpart. Pass an integer, a numeric string, or a date whose corresponding part should be used.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
