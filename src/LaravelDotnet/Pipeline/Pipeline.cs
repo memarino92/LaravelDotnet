@@ -1,0 +1,65 @@
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LaravelDotnet.Pipeline;
+
+public delegate T Pipe<T>(T value, Func<T, T> next);
+
+public interface IPipe<T>
+{
+    T Handle(T value, Func<T, T> next);
+}
+
+public static class Pipeline
+{
+    public static Pipeline<T> Send<T>(T value, IServiceProvider? services = null) => new(value, services);
+}
+
+/// <summary>A synchronous pipeline for one input. Pipes can transform or bypass the remaining chain.</summary>
+public sealed class Pipeline<T>(T value, IServiceProvider? services = null)
+{
+    private readonly List<Pipe<T>> pipes = [];
+    private Action<T>? onFinally;
+
+    public Pipeline<T> Through(params Pipe<T>[] stages)
+    {
+        ArgumentNullException.ThrowIfNull(stages);
+        pipes.Clear();
+        pipes.AddRange(stages);
+        return this;
+    }
+
+    public Pipeline<T> Pipe(params Pipe<T>[] stages)
+    {
+        pipes.AddRange(stages);
+        return this;
+    }
+
+    public Pipeline<T> Pipe<TPipe>() where TPipe : class, IPipe<T> => Pipe((input, next) =>
+    {
+        if (services is null) throw new InvalidOperationException("Resolving a pipeline stage requires a service provider.");
+        return services.GetRequiredService<TPipe>().Handle(input, next);
+    });
+
+    public Pipeline<T> Finally(Action<T> callback)
+    {
+        ArgumentNullException.ThrowIfNull(callback);
+        onFinally = callback;
+        return this;
+    }
+
+    public T Then(Func<T, T> destination)
+    {
+        ArgumentNullException.ThrowIfNull(destination);
+        var chain = destination;
+        for (var i = pipes.Count - 1; i >= 0; i--)
+        {
+            var stage = pipes[i];
+            var next = chain;
+            chain = input => stage(input, next);
+        }
+        try { return chain(value); }
+        finally { onFinally?.Invoke(value); }
+    }
+
+    public T ThenReturn() => Then(input => input);
+}
