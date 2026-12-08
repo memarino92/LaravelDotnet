@@ -1,9 +1,25 @@
 using System.Collections;
+using System.Globalization;
 
 namespace LaravelDotnet.Support;
 
 public static partial class Arr
 {
+    public static Dictionary<string, object?> Take(object items, int limit)
+    {
+        var entries = Entries(items);
+        var slice = limit >= 0 ? entries.Take(limit) : entries.TakeLast((int)Math.Min(-(long)limit, int.MaxValue));
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var nextIndex = 0;
+        foreach (var (key, value) in slice)
+        {
+            var numeric = long.TryParse(key, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var index)
+                && key == index.ToString(CultureInfo.InvariantCulture);
+            result.Add(numeric ? (nextIndex++).ToString(CultureInfo.InvariantCulture) : key, Copy(value));
+        }
+        return result;
+    }
+
     public static Dictionary<string, object?> Where(object items, Func<object?, string, bool> predicate)
     {
         ArgumentNullException.ThrowIfNull(predicate);
