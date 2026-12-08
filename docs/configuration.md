@@ -12,6 +12,8 @@ Lazy collections support key membership with `Has` and `HasAny`, and value membe
 
 `Pad(size, value)` streams existing entries and appends the value until the collection reaches the requested size. A negative size pads the beginning after collecting the source. Padding never shortens the collection.
 
+`Concat(source)` streams the values of both sequences under consecutive keys starting at zero. It opens the second sequence only after the first is exhausted.
+
 `WhereIn(path, values)` and `WhereNotIn(path, values)` capture the candidate values when called and stream matching rows with their original keys. Pass `strict: true` to distinguish numeric strings from numbers, or a null path to compare the row itself.
 
 `WhereBetween(path, bounds)` includes both endpoints. `WhereNotBetween(path, bounds)` returns entries outside that range. Both lazy filters use the first and last supplied bounds and preserve the keys of matching entries.

@@ -55,6 +55,17 @@ public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 
     public Collection Collect() => new(All());
 
+    public LazyCollection Concat(IEnumerable source)
+    {
+        return new(() => Reindex(ValuesInOrder()));
+
+        IEnumerable<object?> ValuesInOrder()
+        {
+            foreach (var pair in this) yield return pair.Value;
+            foreach (var pair in Arr.IterableEntries(source)) yield return pair.Value;
+        }
+    }
+
     public LazyCollection Pad(int size, object? value)
     {
         var padding = Arr.Copy(value);
