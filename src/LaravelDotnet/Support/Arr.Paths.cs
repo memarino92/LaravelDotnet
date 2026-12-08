@@ -1,0 +1,115 @@
+using System.Collections;
+using System.Globalization;
+
+namespace LaravelDotnet.Support;
+
+public static partial class Arr
+{
+    public static Dictionary<string, object?> Dot(object items, string prefix = "", int depth = int.MaxValue)
+    {
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        var ancestors = new HashSet<object>(ReferenceEqualityComparer.Instance);
+        Flatten(items, prefix, depth);
+        return result;
+
+        void Flatten(object current, string path, int remaining)
+        {
+            if (!ancestors.Add(current)) throw new ArgumentException("Cannot flatten a cyclic collection.", nameof(items));
+            foreach (var (key, value) in Entries(current))
+            {
+                var name = path + key;
+                if (remaining > 0 && EntryCount(value) > 0) Flatten(value!, name + ".", remaining - 1);
+                else result[name] = value;
+            }
+            ancestors.Remove(current);
+        }
+    }
+
+    public static Dictionary<string, object?> Undot(object items)
+    {
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var (key, value) in Entries(items)) SetPath(result, key, Copy(value));
+        return result;
+    }
+
+    private static int EntryCount(object? value) => value switch
+    {
+        IReadOnlyDictionary<string, object?> map => map.Count,
+        IDictionary map => map.Count,
+        IList list => list.Count,
+        IReadOnlyList<object?> list => list.Count,
+        _ => 0
+    };
+
+    private static IEnumerable<KeyValuePair<string, object?>> Entries(object items)
+    {
+        if (items is IReadOnlyDictionary<string, object?> map) return map;
+        if (items is IDictionary dictionary) return MapEntries(dictionary);
+        if (items is IList list) return Indexed(list.Cast<object?>());
+        if (items is IReadOnlyList<object?> readOnly) return Indexed(readOnly);
+        throw new ArgumentException("Expected a dictionary or an indexed list.", nameof(items));
+
+        static IEnumerable<KeyValuePair<string, object?>> MapEntries(IDictionary source)
+        {
+            foreach (DictionaryEntry entry in source)
+                yield return KeyValuePair.Create(Convert.ToString(entry.Key, CultureInfo.InvariantCulture)!, entry.Value);
+        }
+        static IEnumerable<KeyValuePair<string, object?>> Indexed(IEnumerable<object?> source) =>
+            source.Select((item, index) => KeyValuePair.Create(index.ToString(CultureInfo.InvariantCulture), item));
+    }
+
+    internal static Dictionary<string, object?> CopyMap(IEnumerable<KeyValuePair<string, object?>> map)
+        => map.ToDictionary(pair => pair.Key, pair => Copy(pair.Value), StringComparer.Ordinal);
+
+    internal static object? Copy(object? value)
+    {
+        if (value is IReadOnlyDictionary<string, object?> map)
+            return CopyMap(map);
+        if (value is IDictionary dictionary)
+        {
+            var copy = new Dictionary<string, object?>(StringComparer.Ordinal);
+            foreach (DictionaryEntry entry in dictionary)
+                copy.Add(Convert.ToString(entry.Key, CultureInfo.InvariantCulture)!, Copy(entry.Value));
+            return copy;
+        }
+        if (value is IList list) return list.Cast<object?>().Select(Copy).ToArray();
+        return value is IReadOnlyList<object?> readOnly ? readOnly.Select(Copy).ToArray() : value;
+    }
+
+    internal static void SetPath(Dictionary<string, object?> root, string key, object? value)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+        var segments = key.Split('.');
+        root.TryGetValue(segments[0], out var child);
+        root[segments[0]] = Replace(child, segments.AsSpan(1), value);
+    }
+
+    // Copy only the path being edited. Readers retain a stable snapshot of the previous root.
+    private static object? Replace(object? node, ReadOnlySpan<string> path, object? value)
+    {
+        if (path.IsEmpty)
+            return value;
+        var key = path[0];
+        if (node is Dictionary<string, object?> map)
+        {
+            map.TryGetValue(key, out var child);
+            return new Dictionary<string, object?>(map, StringComparer.Ordinal) { [key] = Replace(child, path[1..], value) };
+        }
+
+        var list = node as object?[] ?? [];
+        if (TryIndex(key, out var index) && index <= list.Length)
+        {
+            var updated = new object?[Math.Max(index + 1, list.Length)];
+            list.CopyTo(updated, 0);
+            updated[index] = Replace(updated[index], path[1..], value);
+            return updated;
+        }
+
+        // A sparse index or a named entry turns a list into a PHP-style associative array.
+        var expanded = new Dictionary<string, object?>(StringComparer.Ordinal);
+        for (var i = 0; i < list.Length; i++)
+            expanded.Add(i.ToString(CultureInfo.InvariantCulture), list[i]);
+        expanded[key] = Replace(null, path[1..], value);
+        return expanded;
+    }
+}
