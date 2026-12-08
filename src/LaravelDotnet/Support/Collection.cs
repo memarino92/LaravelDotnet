@@ -505,6 +505,36 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public Collection Merge(object? source) =>
         new(Arr.Collapse(new[] { this, source as Collection ?? new Collection(source) }));
 
+    public Collection MergeRecursive(object? source)
+    {
+        var result = Merge(null);
+        MergeEntries(result.items, source as Collection ?? new Collection(source));
+        return result;
+    }
+
+    private static Collection MergeOperand(object? value) =>
+        value is null ? new Collection(new object?[] { null }) : new Collection(value);
+
+    private static void MergeEntries(Dictionary<string, object?> target, IEnumerable<KeyValuePair<string, object?>> source)
+    {
+        var highest = HighestNumericKey(target.Keys);
+        foreach (var (key, value) in source)
+        {
+            if (Arr.TryNumericKey(key, out _))
+            {
+                highest = checked((highest ?? -1) + 1);
+                target.Add(highest.Value.ToString(System.Globalization.CultureInfo.InvariantCulture), Arr.Copy(value));
+            }
+            else if (target.TryGetValue(key, out var existing))
+            {
+                var nested = MergeOperand(existing).items;
+                MergeEntries(nested, MergeOperand(value));
+                target[key] = Arr.IsList(nested) ? nested.Values.ToArray() : nested;
+            }
+            else target.Add(key, Arr.Copy(value));
+        }
+    }
+
     public Collection Replace(object? source)
     {
         var result = new Collection(items);
@@ -606,10 +636,7 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
     public Collection Concat(IEnumerable source)
     {
         var result = new Collection(items);
-        long? highest = null;
-        foreach (var key in items.Keys)
-            if (Arr.TryNumericKey(key, out var index) && (highest is null || index > highest))
-                highest = index;
+        var highest = HighestNumericKey(items.Keys);
 
         foreach (var (_, value) in Arr.IterableEntries(source))
         {
@@ -617,6 +644,15 @@ public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>
             result.items.Add(highest.Value.ToString(System.Globalization.CultureInfo.InvariantCulture), Arr.Copy(value));
         }
         return result;
+    }
+
+    private static long? HighestNumericKey(IEnumerable<string> keys)
+    {
+        long? highest = null;
+        foreach (var key in keys)
+            if (Arr.TryNumericKey(key, out var index) && (highest is null || index > highest))
+                highest = index;
+        return highest;
     }
 
     public Collection Flip()

@@ -14,6 +14,8 @@
 
 `Forget("name", "email")` removes literal top-level keys in place and returns the same collection. Use `ForgetFrom(keys)` when another collection contains the keys to remove.
 
+`MergeRecursive(other)` combines entries at matching named keys, collecting scalar values into a list and merging nested dictionaries recursively. Numeric entries append in order.
+
 `ReplaceRecursive(other)` returns a new collection with matching keys replaced at each level of nested dictionaries and lists. Unspecified entries retain their positions, including entries at numeric keys. New keys are appended in input order.
 
 `IntersectAssoc(other)` keeps entries with matching keys and values. `DiffAssoc(other)` keeps the remaining entries. The `IntersectAssocUsing` and `DiffAssocUsing` variants take a custom key comparison and compare values by their string representations.
