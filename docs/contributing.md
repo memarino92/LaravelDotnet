@@ -1,0 +1,28 @@
+# Porting and reference tests
+
+## Porting the next behavior
+
+Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
+
+After pushing the feature branch and opening its pull request, run `./tools/complete-port-pr.ps1 -Number 123` with the GitHub CLI authenticated. The command waits for the PR's verification workflow and all reported checks, rebase merges the tested commit, fast-forwards the checkout, and cleans up the merged branch. Rerunning it after a successful merge resumes cleanup. It preserves branch tips that have advanced since the merge.
+
+## Refresh reference cases
+
+With PHP 8.2+ CLI, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` if PHP is outside your PATH.
+
+```powershell
+./tools/fixtures.ps1 -Check   # Compare against the checked-in JSON
+./tools/fixtures.ps1          # Regenerate it
+```
+
+The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit, and source hashes. Select one dataset with `-Suite <name>`.
+
+| Suite | Reference behavior |
+| --- | --- |
+| `route-uri` | Runs the Laravel URI provider against the upstream parser |
+| `redirect-routes` | Imports the upstream redirect provider for HTTP tests |
+| `numeric-validation` | Runs integer and numeric validation on the same JSON inputs exercised by .NET |
+| `rate-limiter-keys` | Regenerates the PHP key translation table embedded in the framework |
+| `content-negotiation` | Imports the HTTP request content preference provider |
+
+When changing the Laravel pin, update the commit and hashes, regenerate the reference data, and review the diff. The [CI workflow](../.github/workflows/verify.yml) checks all five datasets before running the Release tests. Code and cases adapted from Laravel retain the [upstream license](../LICENSE.laravel.md).

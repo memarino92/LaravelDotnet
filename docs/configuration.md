@@ -1,0 +1,17 @@
+# Configuration and array helpers
+
+`LaravelDotnet.Support.Arr` provides dotted lookups for dictionaries and lists. `Get` prefers literal keys, `Exists` checks a single key without traversal, and `Has` and `HasAny` distinguish missing entries from stored nulls. Use `GetOrElse` for a lazily evaluated default. `Arr.Dot` flattens nested lists and maps with an optional prefix and depth limit. `Arr.Undot` rebuilds a nested structure from dotted keys. `Only` selects literal root keys, while `Except` returns a copy with selected paths removed. `Forget` and `Pull` update a mutable dictionary and preserve sparse numeric keys. [Laravel array helper tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Support/SupportArrTest.php)
+
+`LaravelDotnet.Configuration.ConfigRepository` accepts a dictionary of configuration values. Nested dictionaries and lists support dot notation. Literal top-level keys take precedence, so a stored key named `"app.name"` wins over the nested path. `Has` distinguishes a present null from a missing key. Use `GetValue<T>` for strict type checking, `GetMany` for multiple keys, and `All` for a snapshot.
+
+```csharp
+var config = new ConfigRepository(new Dictionary<string, object?>
+{
+    ["app"] = new Dictionary<string, object?> { ["debug"] = false }
+});
+bool debug = config.GetValue<bool>("app.debug");
+```
+
+Write a dotted path with `config["app.debug"] = true` or update several paths together with `SetMany`. `Push` and `Prepend` create a list when its key is missing. `Unset` assigns null and preserves the key, matching Laravel's configuration repository.
+
+[Laravel configuration tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Config/RepositoryTest.php)
