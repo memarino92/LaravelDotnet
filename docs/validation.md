@@ -1,5 +1,7 @@
 # JSON validation
 
+`uuid:7` and `Str.IsUuid(value, 7)` require a version 7 UUID with the RFC variant. Versions 1 through 8 are supported. Use `uuid:0` for the nil UUID or `uuid:max` for the all-ones UUID. Version checks also accept compact hexadecimal strings and UUID URNs.
+
 `uuid` and `Str.IsUuid(value)` check the hyphenated 8-4-4-4-12 hexadecimal UUID format. They accept upper- and lowercase digits, including the all-zero UUID.
 
 `ulid` validates 26-character ULIDs such as `01ARZ3NDEKTSV4RRFFQ69G5FAV`. It accepts either letter case and enforces the 128-bit limit. Use `Str.IsUlid(value)` for the same check outside a validator.
