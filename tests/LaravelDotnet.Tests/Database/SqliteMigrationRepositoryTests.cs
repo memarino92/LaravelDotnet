@@ -30,6 +30,26 @@ public class SqliteMigrationRepositoryTests
     }
 
     [Fact]
+    public void SelectsRollbackStepsAcrossBatchesOrWithinOneBatch()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var history = new SqliteMigrationRepository(db);
+        history.CreateRepository();
+        history.Log("a", 2);
+        history.Log("z", 1);
+        history.Log("b", 2);
+        history.Log("prior", 0);
+        var newest = new MigrationRecord(3, "b", 2);
+        var previous = new MigrationRecord(1, "a", 2);
+        Assert.Empty(history.GetMigrations(0));
+        Assert.Equal(new[] { newest }, history.GetMigrations(1));
+        Assert.Equal(new[] { newest, previous, new MigrationRecord(2, "z", 1) }, history.GetMigrations(10));
+        Assert.Equal(new[] { newest, previous }, history.GetMigrationsByBatch(2));
+        Assert.Empty(history.GetMigrationsByBatch(9));
+    }
+
+    [Fact]
     public void UsesTheSuppliedTableAndTransaction()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
