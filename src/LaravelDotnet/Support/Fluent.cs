@@ -50,6 +50,13 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>
 
     public Fluent Scope(string? path, object? fallback = null) => new(Arr.Wrap(Get(path, fallback)));
 
+    public Dictionary<string, object?> Array() => ToDictionary();
+
+    public Dictionary<string, object?> Array(string path) =>
+        Get(path) switch { Fluent nested => nested.ToDictionary(), var value => Arr.Wrap(value) };
+
+    public Dictionary<string, object?> Array(string[] paths) => Only(paths);
+
     public Guid? Uuid(string path) => DataIdentifiers.ReadUuid(Get(path), path);
 
     public double Clamp(string path, double min, double max, double fallback = 0) =>

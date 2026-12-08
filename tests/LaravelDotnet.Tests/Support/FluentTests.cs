@@ -6,6 +6,23 @@ namespace LaravelDotnet.Tests.Support;
 public class FluentTests
 {
     [Fact]
+    public void ReadsArraysFromAllAttributesSelectedPathsOrOneField()
+    {
+        var data = new Fluent().Set("users", new[] { "1", "2", "3" }).Set("roles", new[] { "4", "5", "6" })
+            .Set("email", "test@example.com");
+        Assert.Equal(new object?[] { "1", "2", "3" }, data.Array("users").Values);
+        Assert.Equal("test@example.com", Assert.Single(data.Array("email")).Value);
+        Assert.Empty(data.Array("missing"));
+        Assert.Empty(data.Array(["missing"]));
+        Assert.Equal(new[] { "4", "5", "6" }, Assert.IsType<object?[]>(Assert.Single(data.Array(["roles"])).Value));
+        Assert.Equal(new[] { "users", "email" }, data.Array(["users", "email"]).Keys);
+        Assert.Equal(new[] { "users", "roles", "email" }, data.Array().Keys);
+        Assert.Empty(new Fluent().Array());
+        data.Set("nested", new Fluent().Set("0", 1).Set("1", 2));
+        Assert.Equal(new object?[] { 1, 2 }, data.Array("nested").Values);
+    }
+
+    [Fact]
     public void ClampsNumericAttributesAndBoundsTheFallbackForOtherValues()
     {
         var data = new Fluent().Set("page.size", 100).Set("float", 9.24).Set("numeric_string", "50")

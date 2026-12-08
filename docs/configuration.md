@@ -4,6 +4,8 @@
 
 `fluent.Only("name", "developer.city")` returns a copied map containing the selected paths, retaining present null values and skipping missing paths. `Except` returns a copied map with the specified paths removed.
 
+`fluent.Array()` copies all attributes. Pass a list of paths to select fields or one path to read its value as a dictionary. A scalar occupies key `"0"`, a missing field returns an empty dictionary, and a nested `Fluent` supplies its attributes.
+
 `fluent.Clamp("page.size", 1, 100, fallback: 25)` bounds a number or numeric string to the inclusive range. Missing and nonnumeric values use the fallback, which is also clamped.
 
 `fluent.Uuid("user.id")` parses a UUID into a nullable `Guid`. `fluent.Ulid("event.id")` returns a `Ulid` whose string form is uppercase. Both return null for missing or blank fields and throw `FormatException` for invalid identifiers.
