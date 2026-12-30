@@ -17,7 +17,7 @@ public sealed class GateTests
         Assert.True(gate.Allows("missing"));
         Assert.Equal("Keep this", gate.Inspect("denied").Message);
         Assert.Equal(new bool?[] { null, false }, seen);
-        var isolated = gate.ForUser(null);
+        var isolated = gate.ForUser(user);
         isolated.Define("guest", (_, _) => true, allowGuests: true);
         Assert.False(gate.Has("guest"));
         Assert.True(isolated.Check(["missing", "guest"]));
