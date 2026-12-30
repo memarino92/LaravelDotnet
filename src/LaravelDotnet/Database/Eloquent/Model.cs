@@ -240,7 +240,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
         return Query<T>(connection, transaction).Find(id);
     }
 
-    public bool Save(DbConnection connection, DbTransaction? transaction = null)
+    public bool Save(DbConnection connection, DbTransaction? transaction = null, bool touch = true)
     {
         if (!FireEvent("saving")) return false;
         var query = new SqliteQueryBuilder(Table);
@@ -273,14 +273,14 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
                 }
             }
         }
-        FinishSave(connection, transaction);
+        FinishSave(connection, transaction, touch);
         return true;
     }
 
-    private void FinishSave(DbConnection connection, DbTransaction? transaction)
+    private void FinishSave(DbConnection connection, DbTransaction? transaction, bool touch)
     {
         FireEvent("saved", false);
-        if (IsDirty()) TouchOwners(connection, transaction);
+        if (touch && IsDirty()) TouchOwners(connection, transaction);
         SyncOriginal();
     }
 
