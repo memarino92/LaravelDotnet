@@ -4,6 +4,30 @@ namespace LaravelDotnet.Database;
 
 public sealed class SqliteMigrator(DbConnection connection, string repositoryTable = "migrations")
 {
+    public IReadOnlyList<string> Rollback(IEnumerable<Migration> migrations, int steps = 0)
+    {
+        ArgumentNullException.ThrowIfNull(migrations);
+        ArgumentOutOfRangeException.ThrowIfNegative(steps);
+        var available = migrations.ToDictionary(migration => migration.Name, StringComparer.Ordinal);
+        var repository = new SqliteMigrationRepository(connection, repositoryTable);
+        if (!repository.RepositoryExists()) return [];
+        var records = steps == 0 ? repository.GetLast() : repository.GetMigrations(steps);
+        var rolledBack = new List<string>();
+        foreach (var record in records)
+        {
+            if (!available.TryGetValue(record.Migration, out var migration)) continue;
+            ArgumentNullException.ThrowIfNull(migration.Down);
+            using var transaction = connection.BeginTransaction();
+            var history = new SqliteMigrationRepository(connection, repositoryTable, transaction);
+            if (!history.GetRan().Contains(migration.Name, StringComparer.Ordinal)) continue;
+            migration.Down(connection, transaction);
+            history.Delete(migration.Name);
+            transaction.Commit();
+            rolledBack.Add(migration.Name);
+        }
+        return rolledBack;
+    }
+
     public IReadOnlyList<string> Run(IEnumerable<Migration> migrations, bool step = false)
     {
         ArgumentNullException.ThrowIfNull(migrations);

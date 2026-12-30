@@ -7,6 +7,48 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteMigratorTests
 {
     [Fact]
+    public void RollsBackLatestBatchInReverseOrderAndCanRunAgain()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var first = new Migration("001_users", (connection, transaction) =>
+            new SqliteSchemaBuilder(connection, transaction).Create("users", table => table.Id()),
+            (connection, transaction) => new SqliteSchemaBuilder(connection, transaction).Drop("users"));
+        var second = new Migration("002_name", (connection, transaction) =>
+            new SqliteSchemaBuilder(connection, transaction).Table("users", table => table.Text("name").Nullable()),
+            (connection, transaction) => new SqliteSchemaBuilder(connection, transaction).DropColumns("users", "name"));
+        Migration[] migrations = [first, second];
+        var migrator = new SqliteMigrator(db);
+        migrator.Run(migrations);
+        Assert.Equal(new[] { second.Name, first.Name }, migrator.Rollback(migrations));
+        Assert.Empty(new SqliteMigrationRepository(db).GetRan());
+        Assert.False(new SqliteSchemaBuilder(db).HasTable("users"));
+        Assert.Equal(new[] { first.Name, second.Name }, migrator.Run(migrations, step: true));
+        Assert.Equal(new[] { second.Name }, migrator.Rollback(migrations));
+        Assert.Equal(new[] { first.Name }, migrator.Rollback(migrations, steps: 1));
+    }
+
+    [Fact]
+    public void FailedDownPreservesSchemaAndMigrationHistory()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var migration = new Migration("001_users", (connection, transaction) =>
+            new SqliteSchemaBuilder(connection, transaction).Create("users", table => table.Id()),
+            (connection, transaction) =>
+            {
+                new SqliteSchemaBuilder(connection, transaction).Drop("users");
+                throw new InvalidOperationException("failed");
+            });
+        var migrator = new SqliteMigrator(db);
+        migrator.Run([migration]);
+        Assert.Throws<InvalidOperationException>(() => migrator.Rollback([migration]));
+        Assert.True(new SqliteSchemaBuilder(db).HasTable("users"));
+        Assert.Equal(new[] { migration.Name }, new SqliteMigrationRepository(db).GetRan());
+        Assert.Empty(migrator.Rollback([]));
+    }
+
+    [Fact]
     public void RunsPendingMigrationsInNameOrderAndSkipsAppliedOnes()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
