@@ -16,13 +16,14 @@ class DimensionUpload extends SymfonyUpload
 class DimensionCases
 {
     public string $method = '';
-    public array $rows = [], $builders = [], $messages = [];
+    public array $rows = [], $builders = [], $messages = [], $messageAssertions = [];
     public function getIlluminateArrayTranslator() { return new Translator(new ArrayLoader, 'en'); }
     public function assertTrue($actual) { $this->record($actual, true); }
     public function assertFalse($actual) { $this->record($actual, false); }
     public function assertSame($expected, $actual)
     {
         if ($expected !== $actual) throw new \RuntimeException('Pinned assertion failed in '.$this->method);
+        if ($this->method === 'testNestedAttributesAreReplacedInDimensions') { $this->messageAssertions[] = $actual; return; }
         if ($this->method === 'testGeneratesTheCorrectValidationMessages') $this->messages[] = $actual;
         else $this->builders[] = ['source' => $this->method, 'declaration' => $actual];
     }
@@ -49,14 +50,22 @@ class DimensionCases
             'value' => $isFile ? null : $value, 'rule' => $declaration,
             'valid' => RecordingValidator::$operation === 'passes' ? $expected : !$expected,
         ];
+        if ($this->method === 'testNestedAttributesAreReplacedInDimensions') {
+            $this->rows[array_key_last($this->rows)]['messageTemplate'] = $v->getTranslator()->get('validation.dimensions');
+            $this->rows[array_key_last($this->rows)]['message'] = $v->messages()->first('x');
+        }
     }
 }
 $source = file_get_contents($argv[1].'/ValidationValidatorTest.php');
 if (!preg_match('/    public function testValidateImageDimensions\(\)\s*\{.*?(?=\n    (?:#\[|public|protected) function|\n    #\[|\n\})/s', $source, $match)) throw new \RuntimeException('Missing pinned dimensions method.');
-$method = str_replace("__DIR__.'/Fixtures/", var_export($argv[1].'/', true).".'", $match[0]);
+$method = $match[0];
+if (!preg_match('/    public function testNestedAttributesAreReplacedInDimensions\(\)\s*\{.*?(?=\n    (?:public|protected) function|\n\})/s', $source, $match)) throw new \RuntimeException('Missing pinned dimension message method.');
+$method .= $match[0];
+$method = str_replace("__DIR__.'/Fixtures/", var_export($argv[1].'/', true).".'", $method);
 eval('namespace LaravelDotnetReference; use LaravelDotnetReference\DimensionUpload as UploadedFile; use Symfony\Component\HttpFoundation\File\File; use Illuminate\Validation\Rule as ValidationRule; use LaravelDotnetReference\RecordingValidator as Validator; class RasterDimensionCases extends DimensionCases {'.$method.'}');
 $cases = new RasterDimensionCases;
 $cases->method = 'testValidateImageDimensions'; $cases->testValidateImageDimensions();
+$cases->method = 'testNestedAttributesAreReplacedInDimensions'; $cases->testNestedAttributesAreReplacedInDimensions();
 $source = file_get_contents($argv[1].'/ValidationDimensionsRuleTest.php');
 $start = strpos($source, '{', strpos($source, 'class ValidationDimensionsRuleTest'));
 $body = substr($source, $start + 1, strrpos($source, '}') - $start - 1);
@@ -90,16 +99,42 @@ $headers = [
     'webp-lossy' => 'RIFF'.pack('V', 22).'WEBPVP8 '.pack('V', 10)."\x10\0\0\x9d\x01\x2a".pack('vv',31,17),
     'webp-lossless' => 'RIFF'.pack('V', 18).'WEBPVP8L'.pack('V', 5)."\x2f".pack('V',30|(16<<14))."\0",
     'webp-extended' => 'RIFF'.pack('V', 22).'WEBPVP8X'.pack('V', 10).str_repeat("\0",4)."\x1e\0\0\x10\0\0",
+    'psd' => '8BPS'.pack('n',1).str_repeat("\0",6).pack('nNNnn',3,17,31,8,3),
+    'ico' => pack('vvv',0,1,1).pack('CCCCvvVV',31,17,0,0,1,32,100,22),
+    'ico-256' => pack('vvv',0,1,1).pack('CCCCvvVV',0,0,0,0,1,32,100,22),
+    'ico-depth-selection' => pack('vvv',0,1,3).pack('CCCCvvVV',64,64,0,0,1,8,100,54).pack('CCCCvvVV',31,17,0,0,1,32,100,154).pack('CCCCvvVV',128,128,0,0,1,16,100,254),
+    'ico-depth-tie' => pack('vvv',0,1,2).pack('CCCCvvVV',64,64,0,0,1,32,100,38).pack('CCCCvvVV',31,17,0,0,1,32,100,138),
 ];
+foreach ([false,true] as $bigEndian) {
+    foreach ([1,3,4,6,8,9] as $type) {
+        $prefix = $bigEndian ? 'MM'.pack('nN',42,8) : 'II'.pack('vV',42,8);
+        $entries = $bigEndian ? pack('n',2) : pack('v',2);
+        foreach ([256=>31,257=>17] as $tag=>$value) {
+            $entry = $bigEndian ? pack('nnN',$tag,$type,1) : pack('vvV',$tag,$type,1);
+            $encoded = in_array($type,[1,6]) ? chr($value) : (in_array($type,[3,8]) ? pack($bigEndian ? 'n':'v',$value) : pack($bigEndian ? 'N':'V',$value));
+            $entries .= $entry.str_pad($encoded,4,"\0");
+        }
+        $headers['tiff-'.($bigEndian ? 'big':'little').'-type-'.$type] = $prefix.$entries.str_repeat("\0",4);
+    }
+}
+$headers['tiff-offset-padding'] = 'II'.pack('vV',42,128).str_repeat("\0",120).substr($headers['tiff-little-type-4'],8);
+$headers['tiff-exif-tags'] = str_replace(pack('v',256).pack('v',4),pack('v',40962).pack('v',4),str_replace(pack('v',257).pack('v',4),pack('v',40963).pack('v',4),$headers['tiff-little-type-4']));
+$headers['tiff-negative-short'] = 'II'.pack('vVv',42,8,2).pack('vvVv',256,8,1,65535)."\0\0".pack('vvVv',257,8,1,65534).str_repeat("\0",6);
+$headers['invalid-tiff-zero-width'] = 'II'.pack('vVv',42,8,2).pack('vvVV',256,4,1,0).pack('vvVV',257,4,1,17).str_repeat("\0",4);
+$headers['invalid-tiff-empty-directory'] = 'II'.pack('vVvV',42,8,0,0);
+$headers['invalid-tiff-large-offset'] = 'II'.pack('vV',42,4294967295);
+$headers['invalid-tiff-large-count'] = 'II'.pack('vVv',42,8,65535);
+$headers['invalid-ico-no-entries'] = pack('vvv',0,1,0);
+$headers['invalid-ico-too-many-entries'] = pack('vvv',0,1,256);
 $headerRows = [];
 foreach ($headers as $name=>$content) {
     if (str_starts_with($name, 'webp')) $content = str_pad($content, 32, "\0");
     $sizes = @getimagesizefromstring($content);
-    if (!$sizes) throw new \RuntimeException('Invalid owned header sample '.$name);
-    $headerRows[] = ['name'=>$name,'content'=>base64_encode($content),'width'=>$sizes[0],'height'=>$sizes[1]];
+    if (!$sizes && !str_starts_with($name,'invalid-')) throw new \RuntimeException('Invalid owned header sample '.$name);
+    $headerRows[] = ['name'=>$name,'content'=>base64_encode($content),'width'=>$sizes ? $sizes[0] : null,'height'=>$sizes ? $sizes[1] : null];
     for ($length=0;$length<strlen($content);$length++) {
         $prefix = substr($content,0,$length); $sizes = @getimagesizefromstring($prefix);
         $headerRows[] = ['name'=>$name.'-prefix-'.$length,'content'=>base64_encode($prefix),'width'=>$sizes ? $sizes[0] : null,'height'=>$sizes ? $sizes[1] : null];
     }
 }
-file_put_contents($argv[2], json_encode(['builders'=>$builder->builders,'builderMessages'=>$builder->messages,'cases'=>$cases->rows,'headers'=>$headerRows], JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2], json_encode(['builders'=>$builder->builders,'builderMessages'=>$builder->messages,'messageAssertions'=>$cases->messageAssertions,'cases'=>$cases->rows,'headers'=>$headerRows], JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR)."\n");
