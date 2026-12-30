@@ -87,8 +87,26 @@ public class ModelQuery<T> where T : Model, new()
         Action<ModelQuery<TRelated>>? configure = null, ModelDefault<TRelated>? defaultModel = null) where TRelated : Model, new()
         => WithHasOneOrMany(name, foreignKey, localKey, configure, true, defaultModel);
 
+    public ModelQuery<T> WithMorphMany<TRelated>(string name, string morphName, string? typeColumn = null,
+        string? idColumn = null, string? localKey = null, Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(morphName);
+        return WithHasOneOrMany(name, idColumn ?? morphName + "_id", localKey, configure, false, null,
+            typeColumn ?? morphName + "_type");
+    }
+
+    public ModelQuery<T> WithMorphOne<TRelated>(string name, string morphName, string? typeColumn = null,
+        string? idColumn = null, string? localKey = null, Action<ModelQuery<TRelated>>? configure = null,
+        ModelDefault<TRelated>? defaultModel = null) where TRelated : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(morphName);
+        return WithHasOneOrMany(name, idColumn ?? morphName + "_id", localKey, configure, true, defaultModel,
+            typeColumn ?? morphName + "_type");
+    }
+
     private ModelQuery<T> WithHasOneOrMany<TRelated>(string name, string? foreignKey, string? localKey,
-        Action<ModelQuery<TRelated>>? configure, bool one, ModelDefault<TRelated>? defaultModel) where TRelated : Model, new()
+        Action<ModelQuery<TRelated>>? configure, bool one, ModelDefault<TRelated>? defaultModel,
+        string? morphTypeColumn = null) where TRelated : Model, new()
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
         var parent = new T();
@@ -98,11 +116,15 @@ public class ModelQuery<T> where T : Model, new()
         {
             if (one)
                 foreach (var model in models)
-                    model.SetRelation(name, defaultModel?.Create(model, EventDispatcher,
-                        child => child.SetAttribute(foreignKey, model.GetAttribute(localKey))));
+                    model.SetRelation(name, defaultModel?.Create(model, EventDispatcher, child =>
+                    {
+                        child.SetAttribute(foreignKey, model.GetAttribute(localKey));
+                        if (morphTypeColumn is not null) child.SetAttribute(morphTypeColumn, model.MorphClass);
+                    }));
             var keys = models.Select(model => model.GetAttribute(localKey)).Where(value => value is not null).Distinct().ToArray();
             var related = new ModelQuery<TRelated>(connection, transaction) { EventDispatcher = EventDispatcher };
             related.QueryBuilder.WhereIn(foreignKey, keys);
+            if (morphTypeColumn is not null) related.QueryBuilder.Where(morphTypeColumn, parent.MorphClass);
             related.ForEagerGroup(foreignKey);
             if (one) related.Limit(1);
             configure?.Invoke(related);
