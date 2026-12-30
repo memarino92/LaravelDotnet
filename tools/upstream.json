@@ -21,6 +21,12 @@
         "url": "https://www.unicode.org/license.txt",
         "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
       }
+    },
+    "timelib": {
+      "repository": "derickr/timelib",
+      "release": "2026.03",
+      "commit": "2032b729ae230a968f183328e2150724c7ff25dc",
+      "timezoneVersion": "2026.6"
     }
   },
   "fixtures": {
@@ -111,6 +117,23 @@
       "destination": "../src/LaravelDotnet/Support/unicode-case-exceptions.json",
       "files": {
         "SpecialCasing.txt": "8d5de354eef79f2395a54c9c7dcebbaf3d30fc962d0f85611ea97aa973a0c451"
+      }
+    },
+    "timezone-identifiers": {
+      "exporter": "export-timezone-fixtures.py",
+      "runtime": "python",
+      "dependency": "timelib",
+      "destination": "../src/LaravelDotnet/Validation/timezone-identifiers.json",
+      "files": {
+        "timezonedb.h": "359205fe97884c7645746c2c4fc4530b5e9e8a7e05c6a8afccc0a84f6224487c",
+        "LICENSE.rst": "2120d029e7c67b9d08c1f665f1c3ed581206f00970b664cccdebe1419bf566e9"
+      }
+    },
+    "timezone-validation": {
+      "exporter": "export-timezone-fixtures.py",
+      "runtime": "python",
+      "files": {
+        "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196"
       }
     }
   }
