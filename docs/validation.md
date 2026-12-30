@@ -232,6 +232,8 @@ Use `json` for a field containing encoded JSON, such as the string `"[1,2,3]"`. 
 
 `required_array_keys:name,email` checks that the input object contains both keys. Additional keys are allowed, and a key whose value is null counts as present. For arrays, use zero-based indexes as keys.
 
+Laravel protects literal `.` and `*` input keys before these key rules run, so listing either key does not match it. `array_keys` messages also support `:unexpected`, `:Unexpected` and `:UNEXPECTED`. The .NET diagnostic displays readable keys rather than Laravel's private random placeholders; the reference fixture documents this normalization.
+
 Use `decimal:2` for exactly two fractional digits, or `decimal:2,4` for an inclusive range. Send a JSON string such as `"1.20"` to preserve trailing zeros. The rule accepts signed decimal notation and enables numeric comparisons with `min`, `max`, `between`, and `size`.
 
 `digits:4` requires exactly four ASCII digits. `min_digits:4`, `max_digits:8`, and `digits_between:4,8` set inclusive bounds. Leading zeros count in strings, so `"0012"` passes `digits:4`.

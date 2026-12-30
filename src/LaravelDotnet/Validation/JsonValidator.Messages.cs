@@ -181,6 +181,14 @@ public sealed partial class JsonValidator
                 case Rule.Extensions or Rule.Mimes or Rule.Mimetypes or Rule.Affix or Rule.Membership or Rule.DoesntContain or Rule.ArrayKeys or Rule.RequiredArrayKeys or Rule.InArrayKeys:
                     var choices = parameters.Select(parameter => Value(path, parameter)).ToArray();
                     message = Variants(message, "values", string.Join(", ", choices), string.Join(", ", choices.Select(UpperFirst)));
+                    if (check.Kind == Rule.ArrayKeys)
+                    {
+                        var messagePath = string.Join('.', path).Split('.');
+                        var current = run.NativeRoot is null ? JsonData.ConvertJson(ReadPath(run.Root, messagePath)) : FilePolicy.NativePlain(ReadNativeValue(run.NativeRoot, messagePath));
+                        var unexpected = Arr.Accessible(current) ? Arr.Entries(current!).Where(entry => !VisibleArrayKey(entry.Key) || !parameters.Contains(entry.Key, StringComparer.Ordinal))
+                            .Select(entry => VisibleArrayKey(entry.Key) ? Value(path, entry.Key) : entry.Key).ToArray() : [];
+                        message = Variants(message, "unexpected", string.Join(", ", unexpected));
+                    }
                     break;
             }
             if (check.Condition is { } condition)

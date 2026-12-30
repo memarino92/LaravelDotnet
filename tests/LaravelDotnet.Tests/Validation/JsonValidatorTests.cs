@@ -320,7 +320,7 @@ public class JsonValidatorTests
     [InlineData("""{"foo":"bar","fee":"faa","laa":"lee"}""", "foo,fee", true)]
     [InlineData("""{"foo":"bar","fee":"faa","laa":"lee"}""", "foo,fee,boo,bar", false)]
     [InlineData("\"not an array\"", "foo,fee,boo,bar", false)]
-    [InlineData("""{"a.b":null}""", "a.b", true)]
+    [InlineData("""{"a.b":null}""", "a.b", false)]
     [InlineData("""{"a":{"b":true}}""", "a.b", false)]
     [InlineData("[null,0]", "0,1", true)]
     [InlineData("[null,0]", "01", false)]

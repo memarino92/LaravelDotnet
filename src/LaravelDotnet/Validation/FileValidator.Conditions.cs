@@ -14,6 +14,7 @@ internal sealed partial class FilePolicy
     {
         "bool" => "boolean", "int" => "integer",
         "multipleof" => "multiple_of",
+        "arraykeys" => "array_keys", "requiredarraykeys" => "required_array_keys", "inarraykeys" => "in_array_keys",
         "digitsbetween" => "digits_between", "mindigits" => "min_digits", "maxdigits" => "max_digits",
         "acceptedif" => "accepted_if", "declinedif" => "declined_if",
         "requiredifaccepted" => "required_if_accepted", "requiredifdeclined" => "required_if_declined",
@@ -51,7 +52,7 @@ internal sealed partial class FilePolicy
     {
         value = NativePlain(value);
         if (!Arr.Accessible(value)) return false;
-        return parameters.Length == 0 || Arr.Entries(value!).All(entry => parameters.Contains(entry.Key, StringComparer.Ordinal));
+        return parameters.Length == 0 || Arr.Entries(value!).All(entry => JsonValidator.VisibleArrayKey(entry.Key) && parameters.Contains(entry.Key, StringComparer.Ordinal));
     }
     private static string? ValuePresenceError(string name, string[] parameters, JsonFieldValidationContext context, bool missing, object? value)
     {
