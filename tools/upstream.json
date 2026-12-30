@@ -397,6 +397,24 @@
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
         "src/Illuminate/Validation/Concerns/ReplacesAttributes.php": "4422e01caa6fd003514cd68484c108ca17f5464d87329e2c66fe2a7e2500b26a"
       }
+    },
+    "dimensions-validation": {
+      "exporter": "export-dimensions-validation.php",
+      "reference": true,
+      "files": {
+        "src/Illuminate/Validation/Rules/Dimensions.php": "b87b5395fe76f3c784618bdc4bb6600b954d02bbcb4f5077fc77ebe07670fd77",
+        "tests/Validation/ValidationDimensionsRuleTest.php": "ed43d355f7fa2e20a5a52a07eecb8c8e6f6dfbca02807e403af6c40d3ff150cb",
+        "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "tests/Validation/Fixtures/image.png": "b5cce85f7f16e348716cff8c076a3bb45f1e5529235ee645da1f8b607b92371a",
+        "tests/Validation/Fixtures/image2.png": "63714755b0270a81fa68b54cdc78128d0b4936d0634e1cb7ef77fe1d7cbc8045",
+        "tests/Validation/Fixtures/image3.png": "6a43469dba6ab0af47c63d51dfb3b39f7e2895fb28987d299eb1f96c8c849fc6",
+        "tests/Validation/Fixtures/image4.png": "ede9b23a2e2d9b169b612ddf07964b809caab8f5a9d1282d124a6990333f10b3",
+        "tests/Validation/Fixtures/image5.png": "9bf015b66c9c1b6c094cb53c4e34c4402d829934ee64da4f325b34c92996c45b",
+        "tests/Validation/Fixtures/empty.png": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/Validation/Fixtures/image.svg": "404406d82a921e9e43fdc11163bc4b4fcf91874b0c7369daaaca01996a5e9b06",
+        "tests/Validation/Fixtures/image2.svg": "b4ba4d1ed6fcfabd12f6596352a4a98992ad54e24f293a25c3d22ed84081757a"
+      }
     }
   }
 }

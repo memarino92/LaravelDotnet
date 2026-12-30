@@ -43,6 +43,9 @@ public sealed class FileValidationRule
     public FileValidationRule Sometimes(bool value = true) { sometimes = value; return this; }
     /// <summary>Requires an image content type. SVG is allowed only when allowSvg is true.</summary>
     public FileValidationRule Image(bool allowSvg = false) { image = true; this.allowSvg = allowSvg; return this; }
+    /// <summary>Snapshots raster constraints, evaluated after the image rule when configured.</summary>
+    public FileValidationRule Dimensions(DimensionsValidationRule rule)
+    { ArgumentNullException.ThrowIfNull(rule); return Rules(rule.ToString()); }
     /// <summary>Requires the file content to be valid in the named encoding. Null, empty and "0" clear the constraint.</summary>
     public FileValidationRule Encoding(string? value) { encoding = value; return this; }
     public FileValidationRule Types(params string[] values)

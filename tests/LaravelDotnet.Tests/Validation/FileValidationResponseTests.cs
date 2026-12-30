@@ -13,6 +13,36 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task DimensionFailuresRejectBeforeHandlersAndAcceptedImagesKeepTheirBytes()
+    {
+        using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "dimensions-validation.json")));
+        var bytes = Convert.FromBase64String(fixture.RootElement.GetProperty("headers")[0].GetProperty("content").GetString()!);
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/dimensions", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("image"));
+            using var output = new MemoryStream(); await file.CopyToAsync(output, context.RequestAborted);
+            return Results.Bytes(output.ToArray());
+        }).WithFileValidation(new Dictionary<string, FileValidationRule>
+        { ["image"] = new FileValidationRule().Required().Image().Dimensions(new DimensionsValidationRule().Width(3).Height(2)) });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        var wrongSize = (byte[])bytes.Clone(); wrongSize[19] = 4;
+        using var invalid = new MultipartFormDataContent(); invalid.Add(new ByteArrayContent(wrongSize), "image", "image.png");
+        using var rejected = await client.PostAsync("/dimensions", invalid);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The image field has invalid image dimensions." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["image"]);
+        Assert.Equal(0, calls);
+        using var valid = new MultipartFormDataContent(); valid.Add(new ByteArrayContent(bytes), "image", "image.png");
+        using var accepted = await client.PostAsync("/dimensions", valid);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal(bytes, await accepted.Content.ReadAsByteArrayAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task ApplicationFileRulesRejectBeforeHandlersWithWildcardMessages()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
