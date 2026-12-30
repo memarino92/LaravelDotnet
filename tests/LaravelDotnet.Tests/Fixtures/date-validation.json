@@ -3533,6 +3533,4857 @@
             },
             "nativeDates": false,
             "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "0"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "-1"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "+1"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "01"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1704157445"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:u"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:v"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "253402300799"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "-62135596800"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1704157445.123456"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "-1.100000"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1704157445.123"
+            },
+            "rules": {
+                "x": "date_format:U.v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1704157445 +02:00"
+            },
+            "rules": {
+                "x": "date_format:U P"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "+02:00 1704157445"
+            },
+            "rules": {
+                "x": "date_format:P U"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1704157445 UTC"
+            },
+            "rules": {
+                "x": "date_format:U e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1704157445 2025"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1704157445 2024"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2000-01-01 Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d p"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2000-01-01 +00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d p"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2000-01-01 -00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d p"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2000-01-01 +00:30"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d p"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2000-01-01 +0030"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d p"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2024-59"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2023-59"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2024-365"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2024-366"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2024-059"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "59-2024"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "1-2024"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "+2024-01-01"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2024-01-01"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2024-01-01"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "+2024-01-01"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "+0001-01-01"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2024-01-01st"
+            },
+            "rules": {
+                "x": "date_format:Y-m-dS"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "2024-01-01nd"
+            },
+            "rules": {
+                "x": "date_format:Y-m-dS"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "st"
+            },
+            "rules": {
+                "x": "date_format:S"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "ST"
+            },
+            "rules": {
+                "x": "date_format:S"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "pm 01"
+            },
+            "rules": {
+                "x": "date_format:a h"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "13 PM"
+            },
+            "rules": {
+                "x": "date_format:H A"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "extendedDateFormatRegressions",
+            "input": {
+                "x": "00 PM"
+            },
+            "rules": {
+                "x": "date_format:h A"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "19700101"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "19700101000000"
+            },
+            "rules": {
+                "x": "date_format:YmdHis"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "70-01-01"
+            },
+            "rules": {
+                "x": "date_format:y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+1970-01-01"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970-01-01"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970 70"
+            },
+            "rules": {
+                "x": "date_format:Y y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "70 1970"
+            },
+            "rules": {
+                "x": "date_format:y Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "01"
+            },
+            "rules": {
+                "x": "date_format:m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "01"
+            },
+            "rules": {
+                "x": "date_format:d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00"
+            },
+            "rules": {
+                "x": "date_format:H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12"
+            },
+            "rules": {
+                "x": "date_format:h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00"
+            },
+            "rules": {
+                "x": "date_format:i"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00"
+            },
+            "rules": {
+                "x": "date_format:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "000000"
+            },
+            "rules": {
+                "x": "date_format:u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "000"
+            },
+            "rules": {
+                "x": "date_format:v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970"
+            },
+            "rules": {
+                "x": "date_format:Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "70"
+            },
+            "rules": {
+                "x": "date_format:y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+1970"
+            },
+            "rules": {
+                "x": "date_format:X"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970"
+            },
+            "rules": {
+                "x": "date_format:x"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0"
+            },
+            "rules": {
+                "x": "date_format:z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970-0"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0-1970"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "19700"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970 January 1st"
+            },
+            "rules": {
+                "x": "date_format:Y F jS"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Thu, 01 Jan 1970"
+            },
+            "rules": {
+                "x": "date_format:\"D, d M Y\""
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Thursday 1st January 1970"
+            },
+            "rules": {
+                "x": "date_format:l jS F Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00:00:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12:00 am"
+            },
+            "rules": {
+                "x": "date_format:g:i a"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12:00 AM"
+            },
+            "rules": {
+                "x": "date_format:h:i A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "am 00"
+            },
+            "rules": {
+                "x": "date_format:a H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00 AM"
+            },
+            "rules": {
+                "x": "date_format:H A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "am 12"
+            },
+            "rules": {
+                "x": "date_format:a h"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.uP"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970-01-01T00:00:00.000Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.vp"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970-01-01 00:00:00 +00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970-01-01 00:00:00 GMT+0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s T"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0.000000"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0.000"
+            },
+            "rules": {
+                "x": "date_format:U.v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U P"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+00:00 0"
+            },
+            "rules": {
+                "x": "date_format:P U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0 1970"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1970 0"
+            },
+            "rules": {
+                "x": "date_format:Y U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0 1970-01-01 00:00:00 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969-12-31"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "19691231"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "19691231235959"
+            },
+            "rules": {
+                "x": "date_format:YmdHis"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "69-12-31"
+            },
+            "rules": {
+                "x": "date_format:y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+1969-12-31"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969-12-31"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969 69"
+            },
+            "rules": {
+                "x": "date_format:Y y"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "69 1969"
+            },
+            "rules": {
+                "x": "date_format:y Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12"
+            },
+            "rules": {
+                "x": "date_format:m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "31"
+            },
+            "rules": {
+                "x": "date_format:d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23"
+            },
+            "rules": {
+                "x": "date_format:H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59"
+            },
+            "rules": {
+                "x": "date_format:i"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59"
+            },
+            "rules": {
+                "x": "date_format:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "123456"
+            },
+            "rules": {
+                "x": "date_format:u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "123"
+            },
+            "rules": {
+                "x": "date_format:v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969"
+            },
+            "rules": {
+                "x": "date_format:Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "69"
+            },
+            "rules": {
+                "x": "date_format:y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+1969"
+            },
+            "rules": {
+                "x": "date_format:X"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969"
+            },
+            "rules": {
+                "x": "date_format:x"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "364"
+            },
+            "rules": {
+                "x": "date_format:z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969-364"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "364-1969"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969364"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969 December 31st"
+            },
+            "rules": {
+                "x": "date_format:Y F jS"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Wed, 31 Dec 1969"
+            },
+            "rules": {
+                "x": "date_format:\"D, d M Y\""
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Wednesday 31st December 1969"
+            },
+            "rules": {
+                "x": "date_format:l jS F Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23:59:59"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11:59 pm"
+            },
+            "rules": {
+                "x": "date_format:g:i a"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11:59 PM"
+            },
+            "rules": {
+                "x": "date_format:h:i A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "pm 23"
+            },
+            "rules": {
+                "x": "date_format:a H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23 PM"
+            },
+            "rules": {
+                "x": "date_format:H A"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "pm 11"
+            },
+            "rules": {
+                "x": "date_format:a h"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969-12-31T23:59:59.123456+00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.uP"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969-12-31T23:59:59.123Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.vp"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969-12-31 23:59:59 +00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969-12-31 23:59:59 GMT+0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s T"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-1"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-1.123456"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-1.123"
+            },
+            "rules": {
+                "x": "date_format:U.v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-1 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U P"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+00:00 -1"
+            },
+            "rules": {
+                "x": "date_format:P U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-1 1969"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1969 -1"
+            },
+            "rules": {
+                "x": "date_format:Y U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-1 1969-12-31 23:59:59 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000-02-29"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "20000229"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "20000229123456"
+            },
+            "rules": {
+                "x": "date_format:YmdHis"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00-02-29"
+            },
+            "rules": {
+                "x": "date_format:y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+2000-02-29"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000-02-29"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000 00"
+            },
+            "rules": {
+                "x": "date_format:Y y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00 2000"
+            },
+            "rules": {
+                "x": "date_format:y Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "02"
+            },
+            "rules": {
+                "x": "date_format:m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "29"
+            },
+            "rules": {
+                "x": "date_format:d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12"
+            },
+            "rules": {
+                "x": "date_format:H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12"
+            },
+            "rules": {
+                "x": "date_format:h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "34"
+            },
+            "rules": {
+                "x": "date_format:i"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "56"
+            },
+            "rules": {
+                "x": "date_format:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "123456"
+            },
+            "rules": {
+                "x": "date_format:u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "123"
+            },
+            "rules": {
+                "x": "date_format:v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000"
+            },
+            "rules": {
+                "x": "date_format:Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00"
+            },
+            "rules": {
+                "x": "date_format:y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+2000"
+            },
+            "rules": {
+                "x": "date_format:X"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000"
+            },
+            "rules": {
+                "x": "date_format:x"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59"
+            },
+            "rules": {
+                "x": "date_format:z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000-59"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59-2000"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "200059"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000 February 29th"
+            },
+            "rules": {
+                "x": "date_format:Y F jS"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Tue, 29 Feb 2000"
+            },
+            "rules": {
+                "x": "date_format:\"D, d M Y\""
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Tuesday 29th February 2000"
+            },
+            "rules": {
+                "x": "date_format:l jS F Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12:34:56"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12:34 pm"
+            },
+            "rules": {
+                "x": "date_format:g:i a"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12:34 PM"
+            },
+            "rules": {
+                "x": "date_format:h:i A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "pm 12"
+            },
+            "rules": {
+                "x": "date_format:a H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12 PM"
+            },
+            "rules": {
+                "x": "date_format:H A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "pm 12"
+            },
+            "rules": {
+                "x": "date_format:a h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000-02-29T12:34:56.123456+00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.uP"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000-02-29T12:34:56.123Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.vp"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000-02-29 12:34:56 +00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000-02-29 12:34:56 GMT+0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s T"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "951827696"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "951827696.123456"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "951827696.123"
+            },
+            "rules": {
+                "x": "date_format:U.v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "951827696 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U P"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+00:00 951827696"
+            },
+            "rules": {
+                "x": "date_format:P U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "951827696 2000"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2000 951827696"
+            },
+            "rules": {
+                "x": "date_format:Y U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "951827696 2000-02-29 12:34:56 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-02-29"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "20240229"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "20240229235959"
+            },
+            "rules": {
+                "x": "date_format:YmdHis"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "24-02-29"
+            },
+            "rules": {
+                "x": "date_format:y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+2024-02-29"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-02-29"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024 24"
+            },
+            "rules": {
+                "x": "date_format:Y y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "24 2024"
+            },
+            "rules": {
+                "x": "date_format:y Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "02"
+            },
+            "rules": {
+                "x": "date_format:m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "29"
+            },
+            "rules": {
+                "x": "date_format:d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23"
+            },
+            "rules": {
+                "x": "date_format:H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59"
+            },
+            "rules": {
+                "x": "date_format:i"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59"
+            },
+            "rules": {
+                "x": "date_format:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "999999"
+            },
+            "rules": {
+                "x": "date_format:u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "999"
+            },
+            "rules": {
+                "x": "date_format:v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024"
+            },
+            "rules": {
+                "x": "date_format:Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "24"
+            },
+            "rules": {
+                "x": "date_format:y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+2024"
+            },
+            "rules": {
+                "x": "date_format:X"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024"
+            },
+            "rules": {
+                "x": "date_format:x"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59"
+            },
+            "rules": {
+                "x": "date_format:z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-59"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59-2024"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "202459"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024 February 29th"
+            },
+            "rules": {
+                "x": "date_format:Y F jS"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Thu, 29 Feb 2024"
+            },
+            "rules": {
+                "x": "date_format:\"D, d M Y\""
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Thursday 29th February 2024"
+            },
+            "rules": {
+                "x": "date_format:l jS F Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23:59:59"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11:59 pm"
+            },
+            "rules": {
+                "x": "date_format:g:i a"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11:59 PM"
+            },
+            "rules": {
+                "x": "date_format:h:i A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "pm 23"
+            },
+            "rules": {
+                "x": "date_format:a H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23 PM"
+            },
+            "rules": {
+                "x": "date_format:H A"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "pm 11"
+            },
+            "rules": {
+                "x": "date_format:a h"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-02-29T23:59:59.999999+00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.uP"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-02-29T23:59:59.999Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.vp"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-02-29 23:59:59 +00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-02-29 23:59:59 GMT+0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s T"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1709251199"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1709251199.999999"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1709251199.999"
+            },
+            "rules": {
+                "x": "date_format:U.v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1709251199 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U P"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+00:00 1709251199"
+            },
+            "rules": {
+                "x": "date_format:P U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1709251199 2024"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024 1709251199"
+            },
+            "rules": {
+                "x": "date_format:Y U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1709251199 2024-02-29 23:59:59 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-01-02"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "20240102"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "20240102030405"
+            },
+            "rules": {
+                "x": "date_format:YmdHis"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "24-01-02"
+            },
+            "rules": {
+                "x": "date_format:y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+2024-01-02"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-01-02"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024 24"
+            },
+            "rules": {
+                "x": "date_format:Y y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "24 2024"
+            },
+            "rules": {
+                "x": "date_format:y Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "01"
+            },
+            "rules": {
+                "x": "date_format:m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "02"
+            },
+            "rules": {
+                "x": "date_format:d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "03"
+            },
+            "rules": {
+                "x": "date_format:H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "03"
+            },
+            "rules": {
+                "x": "date_format:h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "04"
+            },
+            "rules": {
+                "x": "date_format:i"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "05"
+            },
+            "rules": {
+                "x": "date_format:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "123456"
+            },
+            "rules": {
+                "x": "date_format:u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "123"
+            },
+            "rules": {
+                "x": "date_format:v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024"
+            },
+            "rules": {
+                "x": "date_format:Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "24"
+            },
+            "rules": {
+                "x": "date_format:y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+2024"
+            },
+            "rules": {
+                "x": "date_format:X"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024"
+            },
+            "rules": {
+                "x": "date_format:x"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-1"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1-2024"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024 January 2nd"
+            },
+            "rules": {
+                "x": "date_format:Y F jS"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Tue, 02 Jan 2024"
+            },
+            "rules": {
+                "x": "date_format:\"D, d M Y\""
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Tuesday 2nd January 2024"
+            },
+            "rules": {
+                "x": "date_format:l jS F Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "03:04:05"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "3:04 am"
+            },
+            "rules": {
+                "x": "date_format:g:i a"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "03:04 AM"
+            },
+            "rules": {
+                "x": "date_format:h:i A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "am 03"
+            },
+            "rules": {
+                "x": "date_format:a H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "03 AM"
+            },
+            "rules": {
+                "x": "date_format:H A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "am 03"
+            },
+            "rules": {
+                "x": "date_format:a h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-01-02T03:04:05.123456+02:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.uP"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-01-02T03:04:05.123+02:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.vp"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-01-02 03:04:05 +02:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024-01-02 03:04:05 GMT+0200"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s T"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1704157445"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1704157445.123456"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1704157445.123"
+            },
+            "rules": {
+                "x": "date_format:U.v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1704157445 +02:00"
+            },
+            "rules": {
+                "x": "date_format:U P"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+02:00 1704157445"
+            },
+            "rules": {
+                "x": "date_format:P U"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1704157445 2024"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "2024 1704157445"
+            },
+            "rules": {
+                "x": "date_format:Y U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "1704157445 2024-01-02 03:04:05 +02:00"
+            },
+            "rules": {
+                "x": "date_format:U Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00010101"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00010101000000"
+            },
+            "rules": {
+                "x": "date_format:YmdHis"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "01-01-01"
+            },
+            "rules": {
+                "x": "date_format:y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+0001-01-01"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001-01-01"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001 01"
+            },
+            "rules": {
+                "x": "date_format:Y y"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "01 0001"
+            },
+            "rules": {
+                "x": "date_format:y Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "01"
+            },
+            "rules": {
+                "x": "date_format:m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "01"
+            },
+            "rules": {
+                "x": "date_format:d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00"
+            },
+            "rules": {
+                "x": "date_format:H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12"
+            },
+            "rules": {
+                "x": "date_format:h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00"
+            },
+            "rules": {
+                "x": "date_format:i"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00"
+            },
+            "rules": {
+                "x": "date_format:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "000000"
+            },
+            "rules": {
+                "x": "date_format:u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "000"
+            },
+            "rules": {
+                "x": "date_format:v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001"
+            },
+            "rules": {
+                "x": "date_format:Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "01"
+            },
+            "rules": {
+                "x": "date_format:y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+0001"
+            },
+            "rules": {
+                "x": "date_format:X"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001"
+            },
+            "rules": {
+                "x": "date_format:x"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0"
+            },
+            "rules": {
+                "x": "date_format:z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001-0"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0-0001"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00010"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001 January 1st"
+            },
+            "rules": {
+                "x": "date_format:Y F jS"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Mon, 01 Jan 0001"
+            },
+            "rules": {
+                "x": "date_format:\"D, d M Y\""
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Monday 1st January 0001"
+            },
+            "rules": {
+                "x": "date_format:l jS F Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00:00:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12:00 am"
+            },
+            "rules": {
+                "x": "date_format:g:i a"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12:00 AM"
+            },
+            "rules": {
+                "x": "date_format:h:i A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "am 00"
+            },
+            "rules": {
+                "x": "date_format:a H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "00 AM"
+            },
+            "rules": {
+                "x": "date_format:H A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "am 12"
+            },
+            "rules": {
+                "x": "date_format:a h"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.uP"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001-01-01T00:00:00.000Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.vp"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001-01-01 00:00:00 +00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001-01-01 00:00:00 GMT+0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s T"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-62135596800"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-62135596800.000000"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-62135596800.000"
+            },
+            "rules": {
+                "x": "date_format:U.v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-62135596800 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U P"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+00:00 -62135596800"
+            },
+            "rules": {
+                "x": "date_format:P U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-62135596800 0001"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "0001 -62135596800"
+            },
+            "rules": {
+                "x": "date_format:Y U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "-62135596800 0001-01-01 00:00:00 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999-12-31"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "99991231"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "99991231235959"
+            },
+            "rules": {
+                "x": "date_format:YmdHis"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "99-12-31"
+            },
+            "rules": {
+                "x": "date_format:y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+9999-12-31"
+            },
+            "rules": {
+                "x": "date_format:X-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999-12-31"
+            },
+            "rules": {
+                "x": "date_format:x-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999 99"
+            },
+            "rules": {
+                "x": "date_format:Y y"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "99 9999"
+            },
+            "rules": {
+                "x": "date_format:y Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "12"
+            },
+            "rules": {
+                "x": "date_format:m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "31"
+            },
+            "rules": {
+                "x": "date_format:d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23"
+            },
+            "rules": {
+                "x": "date_format:H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:h"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59"
+            },
+            "rules": {
+                "x": "date_format:i"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "59"
+            },
+            "rules": {
+                "x": "date_format:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "999999"
+            },
+            "rules": {
+                "x": "date_format:u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "999"
+            },
+            "rules": {
+                "x": "date_format:v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999"
+            },
+            "rules": {
+                "x": "date_format:Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "99"
+            },
+            "rules": {
+                "x": "date_format:y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+9999"
+            },
+            "rules": {
+                "x": "date_format:X"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999"
+            },
+            "rules": {
+                "x": "date_format:x"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "364"
+            },
+            "rules": {
+                "x": "date_format:z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999-364"
+            },
+            "rules": {
+                "x": "date_format:Y-z"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "364-9999"
+            },
+            "rules": {
+                "x": "date_format:z-Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999364"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999 December 31st"
+            },
+            "rules": {
+                "x": "date_format:Y F jS"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Fri, 31 Dec 9999"
+            },
+            "rules": {
+                "x": "date_format:\"D, d M Y\""
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "Friday 31st December 9999"
+            },
+            "rules": {
+                "x": "date_format:l jS F Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23:59:59"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11:59 pm"
+            },
+            "rules": {
+                "x": "date_format:g:i a"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "11:59 PM"
+            },
+            "rules": {
+                "x": "date_format:h:i A"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "pm 23"
+            },
+            "rules": {
+                "x": "date_format:a H"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "23 PM"
+            },
+            "rules": {
+                "x": "date_format:H A"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "pm 11"
+            },
+            "rules": {
+                "x": "date_format:a h"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999-12-31T23:59:59.999999+00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.uP"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999-12-31T23:59:59.999Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:s.vp"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999-12-31 23:59:59 +00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999-12-31 23:59:59 GMT+0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s T"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "253402300799"
+            },
+            "rules": {
+                "x": "date_format:U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "253402300799.999999"
+            },
+            "rules": {
+                "x": "date_format:U.u"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "253402300799.999"
+            },
+            "rules": {
+                "x": "date_format:U.v"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "253402300799 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U P"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "+00:00 253402300799"
+            },
+            "rules": {
+                "x": "date_format:P U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "253402300799 9999"
+            },
+            "rules": {
+                "x": "date_format:U Y"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "9999 253402300799"
+            },
+            "rules": {
+                "x": "date_format:Y U"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "dateFormatTokenMatrix",
+            "input": {
+                "x": "253402300799 9999-12-31 23:59:59 +00:00"
+            },
+            "rules": {
+                "x": "date_format:U Y-m-d H:i:s e"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "111"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1111"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11111"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "000101"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "0101"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20240101"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "00010001"
+            },
+            "rules": {
+                "x": "date_format:Yj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "111"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1111"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11111"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "000101"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "0101"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20240101"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "00010001"
+            },
+            "rules": {
+                "x": "date_format:Ym"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "111"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1111"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11111"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "000101"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "0101"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20240101"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "00010001"
+            },
+            "rules": {
+                "x": "date_format:Ymd"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "111"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1111"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11111"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "000101"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "0101"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20240101"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "00010001"
+            },
+            "rules": {
+                "x": "date_format:Yz"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "111"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1111"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11111"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "000101"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "0101"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20240101"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "00010001"
+            },
+            "rules": {
+                "x": "date_format:Hi"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "111"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1111"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11111"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "000101"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "0101"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20240101"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "00010001"
+            },
+            "rules": {
+                "x": "date_format:Yy"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "111"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1111"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11111"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "000101"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "0101"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20240101"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "00010001"
+            },
+            "rules": {
+                "x": "date_format:Xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "111"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "1111"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "11111"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "000101"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "0101"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20241"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "20240101"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "adjacentNumericDateFormatRegressions",
+            "input": {
+                "x": "00010001"
+            },
+            "rules": {
+                "x": "date_format:xj"
+            },
+            "nativeDates": false,
+            "valid": false
         }
     ]
 }
