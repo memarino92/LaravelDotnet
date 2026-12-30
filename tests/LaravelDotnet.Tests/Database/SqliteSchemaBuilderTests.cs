@@ -166,6 +166,27 @@ public sealed class SqliteSchemaBuilderTests
     }
 
     [Fact]
+    public void InfersForeignIdTablesUsingExistingPluralization()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:;Foreign Keys=True");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("people", table => table.Id());
+        schema.Create("users", table => table.Id());
+        schema.Create("posts", table =>
+        {
+            table.Id();
+            table.ForeignId("person_id").Constrained().CascadeOnDelete();
+            table.ForeignId("author_id").Nullable().Constrained("users").NullOnDelete();
+        });
+        var keys = schema.GetForeignKeys("posts");
+        Assert.Contains(keys, key => key.ForeignTable == "people" && key.Columns.SequenceEqual(new[] { "person_id" }));
+        Assert.Contains(keys, key => key.ForeignTable == "users" && key.OnDelete == "set null");
+        Assert.Equal("integer", schema.GetColumnType("posts", "person_id"));
+        Assert.True(schema.GetColumns("posts").Single(column => column.Name == "author_id").Nullable);
+    }
+
+    [Fact]
     public void CreatesAndEnforcesForeignKeyBlueprints()
     {
         using var db = new SqliteConnection("Data Source=:memory:;Foreign Keys=True");

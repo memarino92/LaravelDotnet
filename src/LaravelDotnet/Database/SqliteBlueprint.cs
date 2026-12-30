@@ -54,6 +54,9 @@ public sealed class SqliteBlueprint
     }
 
     public SqliteColumnDefinition Id(string name = "id") => Integer(name).AutoIncrement();
+    public SqliteColumnDefinition ForeignId(string name) => Integer(name);
+    public SqliteColumnDefinition ForeignUuid(string name) => Uuid(name);
+    public SqliteColumnDefinition ForeignUlid(string name) => Ulid(name);
     public SqliteColumnDefinition Integer(string name) => Add(name, "integer");
     public SqliteColumnDefinition BigInteger(string name) => Integer(name);
     public SqliteColumnDefinition TinyInteger(string name) => Integer(name);
@@ -98,7 +101,7 @@ public sealed class SqliteBlueprint
 
     private SqliteColumnDefinition Add(string name, string type)
     {
-        var column = new SqliteColumnDefinition(name, type);
+        var column = new SqliteColumnDefinition(name, type, this);
         columns.Add(column);
         return column;
     }

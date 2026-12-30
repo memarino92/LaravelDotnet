@@ -6,6 +6,7 @@ public sealed class SqliteColumnDefinition
 {
     private readonly string name;
     private readonly string type;
+    private readonly SqliteBlueprint blueprint;
     private bool nullable;
     private bool primary;
     private bool unique;
@@ -16,11 +17,19 @@ public sealed class SqliteColumnDefinition
     private bool stored;
     private string? collation;
 
-    internal SqliteColumnDefinition(string name, string type)
+    internal SqliteColumnDefinition(string name, string type, SqliteBlueprint blueprint)
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
         this.name = name;
         this.type = type;
+        this.blueprint = blueprint;
+    }
+
+    public SqliteForeignKeyDefinition Constrained(string? table = null, string column = "id")
+    {
+        ArgumentException.ThrowIfNullOrEmpty(column);
+        table ??= LaravelDotnet.Support.Str.Plural(LaravelDotnet.Support.Str.BeforeLast(name, "_" + column));
+        return blueprint.Foreign(name).References(column).On(table);
     }
 
     public SqliteColumnDefinition Nullable(bool value = true) { nullable = value; return this; }
