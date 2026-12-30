@@ -228,6 +228,8 @@ Date casts `date`/`immutable_date` return midnight UTC `DateTimeOffset` values. 
 
 `Model.Query<User>(connection).WithHasMany<Post>("posts").Get()` loads children for all returned parents with one related query and caches arrays in each model’s relation map. Override foreign/local keys or supply a related-query callback to constrain children. Missing matches produce empty arrays. `First` also applies configured eager loads.
 
+`WithBelongsTo<User>("user")` loads owners in one related query and caches matching model instances or null. Its default foreign key is the relation name plus the owner key, such as `user_id`. Supply foreign/owner keys and an optional related-query callback to customize matching. Multiple children of the same owner share the hydrated owner instance.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

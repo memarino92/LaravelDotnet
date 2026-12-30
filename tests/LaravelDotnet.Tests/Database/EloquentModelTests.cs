@@ -8,6 +8,28 @@ public sealed class EloquentModelTests
     private sealed class User : Model { public override bool Timestamps => false; }
 
     [Fact]
+    public void EagerLoadsSharedOwnersAndCachesMissingRelations()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new LaravelDotnet.Database.SqliteSchemaBuilder(db);
+        schema.Create("users", table => { table.Id(); table.String("name"); });
+        schema.Create("posts", table => { table.Id(); table.Integer("user_id").Nullable(); table.String("title"); });
+        using var command = db.CreateCommand();
+        command.CommandText = "insert into users values (1,'Taylor'); insert into posts values (1,1,'A'), (2,1,'B'), (3,null,'C'), (4,99,'D')";
+        command.ExecuteNonQuery();
+        var posts = Model.Query<Post>(db).OrderBy("id").WithBelongsTo<User>("user").Get();
+        Assert.All(posts, post => Assert.True(post.RelationLoaded("user")));
+        Assert.Equal("Taylor", Assert.IsType<User>(posts[0]["user"])["name"]);
+        Assert.Same(posts[0]["user"], posts[1]["user"]);
+        Assert.Null(posts[2]["user"]);
+        Assert.Null(posts[3]["user"]);
+        var constrained = Model.Query<Post>(db).WithBelongsTo<User>("author", "user_id",
+            configure: query => query.Where("name", "missing")).Get();
+        Assert.All(constrained, post => Assert.Null(post["author"]));
+    }
+
+    [Fact]
     public void EagerLoadsChildrenAcrossMultipleParents()
     {
         using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
