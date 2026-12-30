@@ -11,5 +11,6 @@
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
     <None Update="Fixtures/*.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../src/LaravelDotnet/Validation/mime-extensions.json" Link="Fixtures/mime-extensions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../src/LaravelDotnet/Validation/encoding-byte-validity.json" Link="Fixtures/encoding-byte-validity.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -13,6 +13,13 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           global-json-file: global.json
+      - name: Set up pinned PHP reference runtime
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0, Node 24
+        with:
+          php-version: '8.4.29'
+          extensions: mbstring, intl, fileinfo
+          tools: composer
+          coverage: none
       - name: Install pinned Laravel reference dependencies
         run: composer install --working-dir=tools/reference-validation --no-interaction --no-progress --prefer-dist --no-scripts
       - name: Verify Laravel fixtures

@@ -15,6 +15,8 @@
     <EmbeddedResource Include="Validation/unicode-scripts.json" LogicalName="LaravelDotnet.Validation.UnicodeScripts" />
     <EmbeddedResource Include="Validation/timezone-identifiers.json" LogicalName="LaravelDotnet.Validation.TimezoneIdentifiers" />
     <EmbeddedResource Include="Validation/mime-extensions.json" LogicalName="LaravelDotnet.Validation.MimeExtensions" />
+    <EmbeddedResource Include="Validation/encoding-byte-validity.json" LogicalName="LaravelDotnet.Validation.EncodingByteValidity" />
+    <InternalsVisibleTo Include="LaravelDotnet.Tests" />
     <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../README.md" Pack="true" PackagePath="" />
     <None Include="../../third-party/libgnurx-source.zip" Pack="true" PackagePath="third-party/" />
   </ItemGroup>
