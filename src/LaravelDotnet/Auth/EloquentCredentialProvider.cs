@@ -6,10 +6,33 @@ using Microsoft.AspNetCore.Identity;
 namespace LaravelDotnet.Auth;
 
 public sealed class EloquentCredentialProvider<T>(DbConnection connection, IPasswordHasher<T> passwordHasher,
-    Func<T, ClaimsPrincipal> principalFactory, string passwordColumn = "password", DbTransaction? transaction = null) : ICredentialProvider
+    Func<T, ClaimsPrincipal> principalFactory, string passwordColumn = "password", DbTransaction? transaction = null,
+    string? identifierColumn = null) : ICredentialProvider, IUserIdentifierProvider
     where T : Model, new()
 {
     public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get; set; }
+    public Action<ModelQuery<T>>? QueryCallback { get; set; }
+
+    public Task<ClaimsPrincipal?> RetrieveByIdAsync(object identifier, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(identifier);
+        cancellationToken.ThrowIfCancellationRequested();
+        var query = NewQuery();
+        cancellationToken.ThrowIfCancellationRequested();
+        var model = query.Where(identifierColumn ?? new T().KeyName, identifier).First();
+        cancellationToken.ThrowIfCancellationRequested();
+        var principal = model is null ? null : principalFactory(model);
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(principal);
+    }
+
+    private ModelQuery<T> NewQuery()
+    {
+        var query = Model.Query<T>(connection, transaction);
+        query.EventDispatcher = EventDispatcher;
+        QueryCallback?.Invoke(query);
+        return query;
+    }
 
     public async Task<ClaimsPrincipal?> AuthenticateAsync(IReadOnlyDictionary<string, object?> credentials,
         CancellationToken cancellationToken = default) => (await ValidateCredentialsAsync(credentials, cancellationToken))?.Principal;
@@ -23,8 +46,8 @@ public sealed class EloquentCredentialProvider<T>(DbConnection connection, IPass
             return Task.FromResult<CredentialValidationResult?>(null);
         var lookup = credentials.Where(pair => !pair.Key.Contains("password", StringComparison.Ordinal)).ToArray();
         if (lookup.Length == 0) return Task.FromResult<CredentialValidationResult?>(null);
-        var query = Model.Query<T>(connection, transaction);
-        query.EventDispatcher = EventDispatcher;
+        var query = NewQuery();
+        cancellationToken.ThrowIfCancellationRequested();
         foreach (var (key, value) in lookup) query.Where(key, value);
         var model = query.First();
         cancellationToken.ThrowIfCancellationRequested();
