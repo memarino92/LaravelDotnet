@@ -246,6 +246,8 @@ Standard `JsonSerializer.Serialize(model)` uses model attribute/relation seriali
 
 Override `UsesSoftDeletes` to enable timestamp-based deletion. Model queries exclude deleted rows by default, with `WithTrashed`, `OnlyTrashed`, and `WithoutTrashed` controlling filtering. `Restore` restores a row and `ForceDelete` removes it permanently. The default column is `deleted_at`. Queries apply these scopes through model query terminal methods.
 
+Override `CustomCasts` with `IAttributeCast` instances for application value types. Get/Set methods receive the model, key, value, and raw attribute snapshot. Set may return a single stored value or a dictionary of raw columns. Original reads supply the original snapshot. Custom-cast object caching and custom serialization hooks remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
