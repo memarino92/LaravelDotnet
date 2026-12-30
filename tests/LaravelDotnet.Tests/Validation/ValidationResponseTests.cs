@@ -243,6 +243,29 @@ public class ValidationResponseTests
         Assert.Equal(HttpStatusCode.NoContent, link.StatusCode); Assert.Equal(2, calls);
     }
 
+    private enum WorkflowStatus
+    {
+        [System.Text.Json.Serialization.JsonStringEnumMemberName("pending")] Pending,
+        [System.Text.Json.Serialization.JsonStringEnumMemberName("done")] Done
+    }
+
+    [Fact]
+    public async Task EnumRulesEnforceAllowedCasesBeforeCallingTheHandler()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/workflows", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["status"] = "required|workflow_status" }, options =>
+                options.CustomRules.Add("workflow_status", JsonValidationRule.Enum<WorkflowStatus>(only: [WorkflowStatus.Pending])));
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/workflows", new { status = "done" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "The selected status is invalid." }, errors!.Errors["status"]);
+        using var valid = await client.PostAsJsonAsync("/workflows", new { status = "pending" });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
