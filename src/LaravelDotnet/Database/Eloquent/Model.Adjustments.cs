@@ -160,7 +160,7 @@ public abstract partial class Model
         return copy;
     }
 
-    private TResult WithoutModelEvents<TResult>(Func<TResult> action)
+    internal TResult WithoutModelEvents<TResult>(Func<TResult> action)
     {
         quietEventDepth++;
         try { return action(); }

@@ -69,6 +69,7 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
     {
         base.CopyCloneState();
         pivotConstraints = new(pivotConstraints);
+        quietWriteDepth = 0;
     }
 
     public BelongsToManyRelation<T> WithPivot(params string[] columns)
@@ -183,7 +184,7 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
     public T Create(IReadOnlyDictionary<string, object?> attributes, IReadOnlyDictionary<string, object?>? pivotAttributes, bool touch = true)
     {
         var model = NewModelInstance(attributes, prepare: true);
-        model.Save(connection, transaction, touch: false);
+        SaveRelatedModel(model);
         if (model.Exists) Attach(model, pivotAttributes, touch);
         return model;
     }
@@ -192,7 +193,7 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
     {
         ArgumentNullException.ThrowIfNull(model);
         model.EventDispatcher ??= EventDispatcher;
-        if (!model.Save(connection, transaction, touch: false)) return null;
+        if (!SaveRelatedModel(model)) return null;
         Attach(model, pivotAttributes, touch);
         return model;
     }
