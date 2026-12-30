@@ -42,6 +42,7 @@ internal static partial class PhpNumber
 
     internal static string FloatText(double value)
     {
+        if (!double.IsFinite(value)) return double.IsNaN(value) ? "NAN" : value > 0 ? "INF" : "-INF";
         var text = value.ToString("G14", CultureInfo.InvariantCulture);
         var e = text.IndexOf('E');
         if (e < 0) return text;

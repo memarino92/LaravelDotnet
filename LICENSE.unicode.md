@@ -1,4 +1,5 @@
-Unicode SpecialCasing, Scripts and ScriptExtensions 16.0.0 data
+Unicode text property observations from pinned PHP mbstring/PCRE,
+and Unicode Scripts and ScriptExtensions 16.0.0 data
 
 Copyright © 2024 Unicode, Inc.
 

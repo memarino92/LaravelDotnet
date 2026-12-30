@@ -574,18 +574,21 @@ public sealed partial class JsonValidator
     private static bool IsAlphabetic(JsonElement value, Rule rule)
     {
         var allowNumbers = rule is not (Rule.Alpha or Rule.AlphaAscii);
+        var text = allowNumbers || value.ValueKind == JsonValueKind.String ? TextOrNumber(value) : null;
+        return text is not null && IsAlphabeticText(text, rule);
+    }
+    private static bool IsAlphabeticText(string text, Rule rule)
+    {
+        var allowNumbers = rule is not (Rule.Alpha or Rule.AlphaAscii);
         var allowDashes = rule is Rule.AlphaDash or Rule.AlphaDashAscii;
         var ascii = rule is Rule.AlphaAscii or Rule.AlphaNumAscii or Rule.AlphaDashAscii;
-        var text = allowNumbers || value.ValueKind == JsonValueKind.String ? TextOrNumber(value) : null;
-        if (text is null) return false;
         foreach (var rune in text.EnumerateRunes())
         {
             if (ascii && !rune.IsAscii) return false;
-            if (allowNumbers && Rune.IsNumber(rune)) continue;
+            var flags = UnicodeTextProperties.Flags(rune.Value);
+            if (allowNumbers && (flags & 2) != 0) continue;
             if (allowDashes && rune.Value is '-' or '_') continue;
-            if (!Rune.IsLetter(rune) && Rune.GetUnicodeCategory(rune) is not
-                (UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark or UnicodeCategory.EnclosingMark))
-                return false;
+            if ((flags & 1) == 0) return false;
         }
         return true;
     }
