@@ -243,6 +243,156 @@ public sealed class PivotTouchPropagationTests
         Assert.Equal(After, Model.Find<Post>(db, 1)!["updated_at"]);
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void CreateManyPairsPivotAttributesAndTouchesOnceAfterTheBatch(bool quiet)
+    {
+        using var db = OpenDatabase();
+        var post = Model.Find<Post>(db, 1)!;
+        var events = new EventDispatcher();
+        var parentSaves = 0;
+        var relatedSaves = 0;
+        post.EventDispatcher = events;
+        events.Listen("eloquent.saved: " + typeof(Post).FullName, _ => { parentSaves++; });
+        events.Listen("eloquent.saved: " + typeof(TouchingTag).FullName, _ => { relatedSaves++; });
+        var relation = post.BelongsToMany<TouchingTag>(db, "post_tag", "post_id", "tag_id");
+        IReadOnlyDictionary<string, object?>[] records =
+        [new Dictionary<string, object?> { ["name"] = "New first" }, new Dictionary<string, object?> { ["name"] = "New second" }];
+        IReadOnlyDictionary<string, object?>[] joinings = [new Dictionary<string, object?> { ["active"] = 0 }];
+        var models = quiet ? relation.CreateManyQuietly(records, joinings) : relation.CreateMany(records, joinings);
+        Assert.Equal(2, models.Count);
+        Assert.All(models, model => Assert.True(model.Exists));
+        Assert.Equal(quiet ? 0 : 1, parentSaves);
+        Assert.Equal(quiet ? 0 : 2, relatedSaves);
+        Assert.Equal(After, Model.Find<Post>(db, 1)!["updated_at"]);
+        var pivots = new SqliteQueryBuilder("post_tag").OrderBy("tag_id").Get(db);
+        Assert.Equal(new object?[] { 0L, 1L }, pivots.Select(row => row["active"]));
+        Assert.Equal(new[] { "New first", "New second" }, models.Select(model => (string)model["name"]!));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SaveManyReturnsTheSuppliedModelsAndHandlesExistingAndNewRows(bool quiet)
+    {
+        using var db = OpenDatabase();
+        var post = Model.Find<Post>(db, 1)!;
+        var relation = post.BelongsToMany<TouchingTag>(db, "post_tag", "post_id", "tag_id");
+        var existing = Model.Find<TouchingTag>(db, 1)!;
+        existing["name"] = "Changed";
+        var added = new TouchingTag();
+        added["name"] = "New";
+        var input = new[] { existing, added };
+        var output = quiet ? relation.SaveManyQuietly(input) : relation.SaveMany(input);
+        Assert.Same(existing, output[0]);
+        Assert.Same(added, output[1]);
+        Assert.True(added.Exists);
+        Assert.Equal("Changed", Model.Find<Tag>(db, 1)!["name"]);
+        Assert.Equal(2, new SqliteQueryBuilder("post_tag").Count(db));
+        Assert.Equal(After, Model.Find<Post>(db, 1)!["updated_at"]);
+    }
+
+    [Theory]
+    [InlineData("save")]
+    [InlineData("create")]
+    public void QuietSinglePersistenceSuppressesRelatedAndParentEventsAndRestoresThem(string operation)
+    {
+        using var db = OpenDatabase();
+        var post = Model.Find<Post>(db, 1)!;
+        var events = new EventDispatcher();
+        var eventCount = 0;
+        post.EventDispatcher = events;
+        events.Listen("eloquent.saving: " + typeof(Post).FullName, _ => { eventCount++; return false; });
+        events.Listen("eloquent.saving: " + typeof(TouchingTag).FullName, _ => { eventCount++; return false; });
+        var relation = post.BelongsToMany<TouchingTag>(db, "post_tag", "post_id", "tag_id");
+        TouchingTag tag;
+        if (operation == "create") tag = relation.CreateQuietly(new Dictionary<string, object?> { ["name"] = "Created" });
+        else
+        {
+            tag = new TouchingTag();
+            tag["name"] = "Saved";
+            Assert.Same(tag, relation.SaveQuietly(tag));
+        }
+        Assert.True(tag.Exists);
+        Assert.Equal(0, eventCount);
+        Assert.Equal(1, new SqliteQueryBuilder("post_tag").Count(db));
+        Assert.Equal(After, Model.Find<Post>(db, 1)!["updated_at"]);
+        Assert.False(tag.Save(db));
+        Assert.False(post.Save(db));
+        Assert.Equal(2, eventCount);
+    }
+
+    [Theory]
+    [InlineData("save")]
+    [InlineData("create")]
+    public void BatchCancellationRetainsCancelledModelsAndContinuesLaterRecords(string operation)
+    {
+        using var db = OpenDatabase();
+        var post = Model.Find<Post>(db, 1)!;
+        var events = new EventDispatcher();
+        post.EventDispatcher = events;
+        events.Listen("eloquent.creating: " + typeof(TouchingTag).FullName,
+            context => Equals(((Model)context.Payload[0]!)["name"], "Cancelled") ? false : null);
+        var relation = post.BelongsToMany<TouchingTag>(db, "post_tag", "post_id", "tag_id");
+        IReadOnlyList<TouchingTag> result;
+        if (operation == "create") result = relation.CreateMany([
+            new Dictionary<string, object?> { ["name"] = "Cancelled" }, new Dictionary<string, object?> { ["name"] = "Created" }]);
+        else
+        {
+            var first = new TouchingTag(); first["name"] = "Cancelled";
+            var second = new TouchingTag(); second["name"] = "Created";
+            result = relation.SaveMany([first, second]);
+        }
+        Assert.False(result[0].Exists);
+        Assert.True(result[1].Exists);
+        Assert.Equal(1, new SqliteQueryBuilder("post_tag").Count(db));
+        Assert.Equal(After, Model.Find<Post>(db, 1)!["updated_at"]);
+    }
+
+    [Fact]
+    public void QuietBatchFailureRestoresEventScopesAndLeavesEarlierWritesWithoutImplicitRollback()
+    {
+        using var db = OpenDatabase();
+        var post = Model.Find<Post>(db, 1)!;
+        var events = new EventDispatcher();
+        var observed = 0;
+        post.EventDispatcher = events;
+        events.Listen("eloquent.saving: " + typeof(Post).FullName, _ => { observed++; return false; });
+        events.Listen("eloquent.saving: " + typeof(TouchingTag).FullName, _ => { observed++; return false; });
+        var relation = post.BelongsToMany<TouchingTag>(db, "post_tag", "post_id", "tag_id");
+        var first = Model.Find<TouchingTag>(db, 1)!;
+        Assert.Throws<SqliteException>(() => relation.SaveManyQuietly([first, first]));
+        Assert.Equal(0, observed);
+        Assert.Equal(1, new SqliteQueryBuilder("post_tag").Count(db));
+        Assert.Null(relation.Save(Model.Find<TouchingTag>(db, 2)!));
+        Assert.False(post.Save(db));
+        Assert.Equal(2, observed);
+        Assert.Equal(1, new SqliteQueryBuilder("post_tag").Count(db));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void BatchCreationAndTouchingShareTheCallerTransaction(bool quiet)
+    {
+        using var db = OpenDatabase();
+        var post = Model.Find<Post>(db, 1)!;
+        using (var transaction = db.BeginTransaction())
+        {
+            var relation = post.BelongsToMany<TouchingTag>(db, "post_tag", "post_id", "tag_id", transaction: transaction);
+            IReadOnlyDictionary<string, object?>[] records = [new Dictionary<string, object?> { ["name"] = "Transactional" }];
+            var models = quiet ? relation.CreateManyQuietly(records) : relation.CreateMany(records);
+            Assert.True(Assert.Single(models).Exists);
+            Assert.Equal(4, Model.Query<Tag>(db, transaction).Count());
+            Assert.Equal(After, Model.Find<Post>(db, 1, transaction)!["updated_at"]);
+            transaction.Rollback();
+        }
+        Assert.Equal(3, Model.Query<Tag>(db).Count());
+        Assert.Equal(0, new SqliteQueryBuilder("post_tag").Count(db));
+        Assert.Equal(Before, Model.Find<Post>(db, 1)!["updated_at"]);
+    }
+
     private static SqliteConnection OpenDatabase()
     {
         var db = new SqliteConnection("Data Source=:memory:");
