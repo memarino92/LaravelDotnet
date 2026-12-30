@@ -266,6 +266,10 @@ Configure nested relations with typed callbacks, for example `WithHasMany<Post>(
 
 `WithThroughCount<Post, User>("posts")`, `WithThroughExists`, and `WithThroughAggregate<Post, User>("posts", "score", "sum")` project aggregates through an intermediate model. Supply the four optional key overrides, aliases, or a `SqlExpression`. Callbacks support intermediate `WithTrashedParents` and related soft-delete options independently, nested filters, and other query constraints. Correlated self-through aliases, parent selections, pagination bindings, and caller-owned transactions are preserved.
 
+`user.LoadAggregates(connection, query => query.WithCount<Post>("posts").WithExists<Post>("posts"))` refreshes configured aggregates on an existing model. For a batch, call `Model.Query<User>(connection).WithCount<Post>("posts").LoadAggregates(users)`. All configured child, pivot, and through projections share one key-based query, including duplicate keys and soft-deleted parent models. Related scopes still apply. Parent query filters, limits, and eager loads are ignored.
+
+Only aggregate attributes are assigned and synchronized as original values; other pending changes and cached relations remain intact. Boolean/query-time casts merge onto the existing models. Empty inputs and models without keys do not query. Missing keyed rows throw `ModelNotFoundException` before aggregate values are applied. Pass a caller-owned transaction when needed. [Laravel aggregate loading tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentCollectionLoadCountTest.php)
+
 ### Relationship existence filters
 
 `Model.Query<User>(connection).WhereHasMany<Post>(posts => posts.Where("published", true)).Get()` filters parents using a correlated subquery. `WhereDoesntHaveMany` excludes matching parents. `WhereHasOne`/`WhereDoesntHaveOne` use the same foreign/local-key rules. Supply custom `foreignKey` and `localKey` values when required.

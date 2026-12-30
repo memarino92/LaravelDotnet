@@ -520,10 +520,12 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
 
     public Model SyncOriginal() { MergeCachedAccessors(); original = new(attributes, StringComparer.Ordinal); return this; }
 
-    public Model SyncOriginalAttribute(string key)
+    public Model SyncOriginalAttribute(string key) => SyncOriginalAttributes(key);
+
+    public Model SyncOriginalAttributes(params string[] keys)
     {
         MergeCachedAccessors();
-        original[key] = attributes.GetValueOrDefault(key);
+        foreach (var key in keys) original[key] = attributes.GetValueOrDefault(key);
         return this;
     }
 

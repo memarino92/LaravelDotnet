@@ -5,6 +5,7 @@ namespace LaravelDotnet.Database.Eloquent;
 public partial class ModelQuery<T> where T : Model, new()
 {
     private readonly Dictionary<string, string> queryCasts = new(StringComparer.Ordinal);
+    private readonly HashSet<string> aggregateAliases = new(StringComparer.Ordinal);
 
     public ModelQuery<T> WithCasts(IReadOnlyDictionary<string, string> casts)
     {
@@ -52,6 +53,7 @@ public partial class ModelQuery<T> where T : Model, new()
         related.QueryBuilder.WhereColumn(related.Qualify(foreignKey ?? new T().GetForeignKey()), Qualify(localKey ?? new T().KeyName));
         related.ApplyScopes();
         QueryBuilder.AddRelatedAggregate(related.QueryBuilder, alias, function, column == "*" ? "*" : related.Qualify(column));
+        aggregateAliases.Add(alias);
         if (function == "exists") queryCasts[alias] = "bool";
         return this;
     }

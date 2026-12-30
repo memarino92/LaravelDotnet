@@ -104,6 +104,19 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    internal SqliteQueryBuilder AggregateLoadingQuery(string key, IReadOnlyCollection<string> aliases)
+    {
+        var query = new SqliteQueryBuilder(table).Select(key);
+        foreach (var alias in aliases)
+        {
+            var suffix = " as " + Quote(alias);
+            var projection = columns?.LastOrDefault(column => column.EndsWith(suffix, StringComparison.Ordinal))
+                ?? throw new InvalidOperationException($"Aggregate projection [{alias}] was removed. Add aggregates after selecting parent columns.");
+            query.AddSubqueryProjection(this, alias, projection[..^suffix.Length]);
+        }
+        return query;
+    }
+
     public string ToSql() => CompileProjection(columns);
 
     private string CompileProjection(IEnumerable<string>? selected)

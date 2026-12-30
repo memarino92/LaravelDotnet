@@ -47,6 +47,7 @@ public partial class ModelQuery<T> where T : Model, new()
         relation.ApplyScopes();
         var argument = column is string key ? key == "*" ? "*" : relation.Qualify(key) : column;
         QueryBuilder.AddRelatedAggregate(relation.QueryBuilder, alias, function, argument);
+        aggregateAliases.Add(alias);
         if (function == "exists") queryCasts[alias] = "bool";
         return this;
     }
