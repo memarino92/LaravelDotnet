@@ -1,5 +1,21 @@
 # JSON validation
 
+`JsonValidator.Validated(input)` validates and returns a detached `Dictionary<string, object?>` containing the fields addressed by the rules. Invalid input throws `ValidationException` with the same field errors as `Validate(input)`. Each call validates its supplied input independently.
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["users"] = "array",
+    ["users.*.name"] = "required|string"
+});
+var values = validator.Validated(input, excludeUnvalidatedArrayKeys: true);
+var firstName = Arr.Get(values, "users.0.name");
+```
+
+With `excludeUnvalidatedArrayKeys: true`, an `array` or `list` parent with expanded child rules contributes only those children. Without that option, the parent contributes its complete validated value, matching Laravel's direct validator default. A parent without child rules retains its whole value, and an explicit null parent remains null. An `array:name,email` allowlist also retains its permitted values. Missing fields are omitted; present blank strings and nullable nulls are retained.
+
+Nested paths use dictionaries with string keys, including numeric indexes, when assembled from child rules. Sparse indexes retain their original keys. Whole values keep their JSON arrays as .NET arrays. Use `Arr.Get` for either shape. Escaped dots and asterisks in rule names remain literal keys. Returned values own their data and survive disposal of the input `JsonDocument`.
+
 Use `json` for a field containing encoded JSON, such as the string `"[1,2,3]"`. The rule also accepts JSON numbers and `true` through Laravel's scalar conversion. `Str.IsJson(value)` checks JSON text directly and requires a string.
 
 `prohibits:email_address,emails` on `email` requires both other fields to be absent or empty whenever `email` is nonempty. It works with dotted references and corresponding wildcard rows.
