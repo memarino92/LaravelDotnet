@@ -161,6 +161,15 @@
         "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
+    },
+    "email-dns-validation": {
+      "dependency": "email-validator",
+      "exporter": "export-email-dns-validation.php",
+      "reference": true,
+      "files": {
+        "src/Validation/DNSCheckValidation.php": "89fa0252f04975eeef4a7f847a7d97d8212db883c2486cee6c3c42a5bf99f3e9",
+        "tests/EmailValidator/Validation/DNSCheckValidationTest.php": "c731438c34b750aa85b86dd78fdab0358aad2b7a6af556de4903110fb1de78ca"
+      }
     }
   }
 }

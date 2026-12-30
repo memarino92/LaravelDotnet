@@ -3,6 +3,13 @@ namespace LaravelDotnet.Validation;
 /// <summary>Composes the supported Laravel email syntax validation modes.</summary>
 public sealed class EmailValidationRule
 {
+    private Func<string, EmailDnsQuery, EmailDnsResponse>? dnsResolver;
+    public EmailValidationRule ValidateMxRecord(Func<string, EmailDnsQuery, EmailDnsResponse> resolver)
+    {
+        ArgumentNullException.ThrowIfNull(resolver);
+        dnsResolver = resolver;
+        return this;
+    }
     private bool rfc, strict, filter, unicodeFilter;
     public EmailValidationRule RfcCompliant(bool strict = false)
     {
@@ -22,15 +29,16 @@ public sealed class EmailValidationRule
         return this;
     }
     public EmailValidationRule Unless(bool condition, Action<EmailValidationRule> callback, Action<EmailValidationRule>? fallback = null) => When(!condition, callback, fallback);
-    private string[] Modes() => new[] { rfc ? "rfc" : null, strict ? "strict" : null, filter ? "filter" : null, unicodeFilter ? "filter_unicode" : null }
+    private string[] Modes() => new[] { rfc ? "rfc" : null, strict ? "strict" : null, dnsResolver is not null ? "dns" : null, filter ? "filter" : null, unicodeFilter ? "filter_unicode" : null }
         .OfType<string>().ToArray();
-    public bool Passes(string value) { ArgumentNullException.ThrowIfNull(value); return EmailSyntax.Check(value, Modes()); }
+    public bool Passes(string value) { ArgumentNullException.ThrowIfNull(value); return EmailSyntax.Check(value, Modes(), dnsResolver: dnsResolver); }
     public JsonValidationRule ToJsonRule()
     {
         var modes = Modes();
+        var resolver = dnsResolver;
         return new JsonValidationRule(context =>
         {
-            if (context.Value.ValueKind != System.Text.Json.JsonValueKind.String || !EmailSyntax.Check(context.Value.GetString()!, modes))
+            if (context.Value.ValueKind != System.Text.Json.JsonValueKind.String || !EmailSyntax.Check(context.Value.GetString()!, modes, dnsResolver: resolver))
                 context.Fail("The :attribute field must be a valid email address.");
         }) { MessageName = "email" };
     }

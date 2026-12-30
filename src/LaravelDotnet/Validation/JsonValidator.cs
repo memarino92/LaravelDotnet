@@ -93,7 +93,7 @@ public sealed partial class JsonValidator
             throw new ArgumentException("Custom validation rules require a name and implementation.", nameof(configure));
         Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
             declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(token => ParseRule(token, customRules, databaseRules, emailValidators)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal));
+                .Select(token => ParseRule(token, customRules, databaseRules, emailValidators, options.EmailDnsResolver)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal));
         fields = rules.Select(pair => CompileField(pair.Key, pair.Value)).ToArray();
         conditions = options.Conditions.Select(condition => new ConditionalRegistration(
             condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
@@ -158,10 +158,10 @@ public sealed partial class JsonValidator
     private static string NormalizeRuleName(string name) => name.Replace("_", "").ToLowerInvariant();
 
     private static Check ParseRule(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules,
-        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules, IReadOnlyDictionary<string, Func<string, bool>> emailValidators)
+        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver)
     {
         var colon = token.IndexOf(':');
-        var parsed = ParseRuleCore(token, customRules, databaseRules, emailValidators);
+        var parsed = ParseRuleCore(token, customRules, databaseRules, emailValidators, emailDnsResolver);
         var rawName = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
         var name = parsed.Kind switch
         {
@@ -178,11 +178,11 @@ public sealed partial class JsonValidator
     }
 
     private static Check ParseRuleCore(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules,
-        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules, IReadOnlyDictionary<string, Func<string, bool>> emailValidators)
+        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver)
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
-        if (name == "email") return new Check(Rule.Email, Email: new EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators));
+        if (name == "email") return new Check(Rule.Email, Email: new EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
         if (name == "timezone") return new Check(Rule.Timezone, Timezone: TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]));
         if (name == "date_format") return new Check(Rule.DateFormat, DateFormat: new DateFormatRule(colon < 0 ? null : token[(colon + 1)..]));
         Rule? dateComparison = name.Replace("_", "") switch
