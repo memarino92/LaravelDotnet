@@ -107,6 +107,38 @@ public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? 
     public bool HasTable(string table) => HasObject(table, "table");
     public bool HasView(string view) => HasObject(view, "view");
 
+    public IReadOnlyList<SqliteSchemaObject> GetTables(string? schema = null)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "select name, \"schema\" from pragma_table_list where type in ('table', 'virtual') and substr(name, 1, 7) <> 'sqlite_'";
+        if (schema is not null)
+        {
+            command.CommandText += " and \"schema\" = @schema";
+            AddParameter(command, "@schema", schema);
+        }
+        command.CommandText += " order by \"schema\", name";
+        using var reader = command.ExecuteReader();
+        var tables = new List<SqliteSchemaObject>();
+        while (reader.Read()) tables.Add(new(reader.GetString(0), reader.GetString(1)));
+        return tables;
+    }
+
+    public IReadOnlyList<string> GetTableListing(string? schema = null, bool schemaQualified = true) =>
+        GetTables(schema).Select(table => schemaQualified ? table.Schema + "." + table.Name : table.Name).ToArray();
+
+    public IReadOnlyList<SqliteSchemaObject> GetViews(string schema = "main")
+    {
+        ArgumentException.ThrowIfNullOrEmpty(schema);
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "select name, sql from " + Quote(schema) + ".sqlite_schema where type = 'view' order by name";
+        using var reader = command.ExecuteReader();
+        var views = new List<SqliteSchemaObject>();
+        while (reader.Read()) views.Add(new(reader.GetString(0), schema, reader.IsDBNull(1) ? null : reader.GetString(1)));
+        return views;
+    }
+
     private bool HasObject(string name, string type)
     {
         var (schema, table) = Parse(name);

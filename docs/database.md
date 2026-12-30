@@ -182,6 +182,8 @@ Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define gen
 
 `RenameColumn(table, from, to)` renames a column and lets SQLite update dependent indexes. `DropColumns(table, columns)` removes a batch atomically. `DropIndex(name)` removes an index and accepts schema-qualified names. SQLite rejects operations that violate dependent constraints.
 
+`GetTables()` lists user tables across attached schemas, including temporary tables. Pass a schema to filter. `GetTableListing()` returns qualified names by default, with `schemaQualified: false` for bare names. `GetViews(schema)` returns view names and SQL definitions. Table-size metadata remains pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
