@@ -1,4 +1,5 @@
 using System.Net;
+using AuthenticationManager = LaravelDotnet.Auth.AuthenticationManager;
 using System.Security.Claims;
 using LaravelDotnet.Auth;
 using Microsoft.AspNetCore.Authentication.Cookies;
