@@ -29,6 +29,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> AffixCases() => ReadCases("native-affixes.json");
     public static IEnumerable<object[]> TimezoneCases() => ReadCases("native-timezones.json");
     public static IEnumerable<object[]> DateCases() => ReadCases("native-dates.json");
+    public static IEnumerable<object[]> DateComparisonCases() => ReadCases("native-date-comparisons.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -101,6 +102,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(DateCases))]
     public void NativeDatesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(DateComparisonCases))]
+    public void NativeDateComparisonsMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -110,6 +114,7 @@ public sealed class FilePresenceValidationTests
         var defaultMessages = row.TryGetProperty("useDefaultMessages", out var defaults) && defaults.GetBoolean();
         var validator = new FileValidator(rules, options =>
         {
+            if (row.TryGetProperty("now", out var now)) options.Clock = new FixtureClock(DateTimeOffset.Parse(now.GetString()!, System.Globalization.CultureInfo.InvariantCulture));
             if (!defaultMessages && row.TryGetProperty("templates", out var templates)) ApplyMessages(options.Messages, templates);
             if (!defaultMessages && row.TryGetProperty("customMessages", out var messages)) ApplyMessages(options.Messages, messages);
             if (row.TryGetProperty("attributes", out var attributes) && attributes.ValueKind == JsonValueKind.Object) foreach (var attribute in attributes.EnumerateObject()) options.Attributes[attribute.Name] = attribute.Value.GetString()!;
@@ -477,6 +482,7 @@ public sealed class FilePresenceValidationTests
         JsonValueKind.String => value.GetString(), JsonValueKind.Number => value.TryGetInt64(out var integer) ? (object)integer : value.GetDouble(),
         JsonValueKind.True => true, JsonValueKind.False => false, _ => null
     };
+    private sealed class FixtureClock(DateTimeOffset now) : TimeProvider { public override DateTimeOffset GetUtcNow() => now; }
     private sealed class StringableValue(string text)
     {
         public override string ToString() => text;

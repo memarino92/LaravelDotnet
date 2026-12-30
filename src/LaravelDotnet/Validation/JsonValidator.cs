@@ -31,7 +31,7 @@ public sealed partial class JsonValidator
         ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null, Segment[]? DistinctPath = null,
         string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null, DateFormatRule? DateFormat = null, EmailRule? Email = null,
         Segment[]? NativeBindingPath = null);
-    private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean, bool NativeNumeric = false, bool NativeArray = false)
+    private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean, bool NativeNumeric = false, bool NativeArray = false, DateFormatRule? NativeDateFormat = null)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
         public bool Nullable { get; } = Rules.Any(r => r.Kind == Rule.Nullable);
@@ -104,7 +104,7 @@ public sealed partial class JsonValidator
         Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
             declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Select(token => ParseRule(token, customRules, databaseRules, emailValidators, options.EmailDnsResolver)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal) || options.NativeBooleanAttributes.Contains(attribute),
-                options.NativeNumericAttributes.Contains(attribute), options.NativeArrayAttributes.Contains(attribute));
+                options.NativeNumericAttributes.Contains(attribute), options.NativeArrayAttributes.Contains(attribute), options.NativeDateFormats.TryGetValue(attribute, out var nativeFormat) ? new DateFormatRule(nativeFormat) : null);
         fields = rules.Select(pair => CompileField(pair.Key, pair.Value)).ToArray();
         conditions = options.Conditions.Select(condition => new ConditionalRegistration(
             condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
@@ -131,7 +131,7 @@ public sealed partial class JsonValidator
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
-            fields.Single().NativeNumeric, fields.Single().NativeArray)];
+            fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat)];
         var run = new ValidationRun(input, runFields, parent is null ? messages : parent.Messages.WithOverrides(messages))
         {
             NativeRoot = nativeInput ?? parent?.NativeRoot,
@@ -223,7 +223,7 @@ public sealed partial class JsonValidator
         {
             if (colon < 0) throw new ArgumentException($"Date comparison [{name}] requires a parameter.");
             var parameters = ParseChoiceFields(token[(colon + 1)..]);
-            return new Check(dateKind, Others: [ParsePath(parameters[0] ?? "")]);
+            return new Check(dateKind, Others: parameters.Select(parameter => DateComparisonPath(dateKind, parameter ?? "")).ToArray());
         }
         if (name is "exists" or "unique")
         {
@@ -471,7 +471,8 @@ public sealed partial class JsonValidator
                     (arguments, dependent) => dependent ? arguments.Select(argument => (string?)string.Join('.', ResolveOtherPath(ParsePath(argument ?? ""), nativeBinding, path)
                         .Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : arguments,
                     attribute => HasBooleanRule(ParsePath(attribute).Select(segment => segment.Name).ToArray(), run),
-                    string.Join('.', path.Select(part => part.Replace(".", @"\.").Replace("*", @"\*"))));
+                    string.Join('.', path.Select(part => part.Replace(".", @"\.").Replace("*", @"\*"))),
+                    (name, arguments) => DateComparisonError(new Check(DateComparisonKind(name), Others: [DateComparisonPath(DateComparisonKind(name), arguments[0] ?? "")], MessageParameters: arguments), field, path, value, run) is null);
                 var count = errors.Count;
                 custom.Apply(context);
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;

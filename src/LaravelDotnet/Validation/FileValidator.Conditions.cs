@@ -13,7 +13,8 @@ internal sealed partial class FilePolicy
     private static string NativeRuleName(string name) => JsonValidator.NormalizeRuleName(name) switch
     {
         "bool" => "boolean", "int" => "integer",
-        "dateformat" => "date_format",
+        "dateformat" => "date_format", "dateequals" => "date_equals",
+        "beforeorequal" => "before_or_equal", "afterorequal" => "after_or_equal",
         "startswith" => "starts_with", "endswith" => "ends_with",
         "doesntstartwith" => "doesnt_start_with", "doesntendwith" => "doesnt_end_with",
         "doesntcontain" => "doesnt_contain",
@@ -36,6 +37,7 @@ internal sealed partial class FilePolicy
         "missingwith" => "missing_with", "missingwithall" => "missing_with_all", _ => name
     };
     internal static object? NativePlain(object? value) => value is JsonElement json ? JsonData.ConvertJson(json) : value;
+    private static bool IsDateComparison(string name) => name is "date_equals" or "before" or "before_or_equal" or "after" or "after_or_equal";
     private static bool IsSizeComparison(string name) => name is "gt" or "gte" or "lt" or "lte";
     private static bool IsDigitRule(string name) => name is "digits" or "digits_between" or "min_digits" or "max_digits";
     private static bool IsTextRule(string name) => name is "ascii" or "alpha" or "alpha_num" or "alpha_dash" or "lowercase" or "uppercase" or "base64";

@@ -13,7 +13,7 @@ public sealed class DateValidationTests
         foreach (var row in document.RootElement.GetProperty("cases").EnumerateArray())
         {
             index++;
-            // Native DateTime objects are retained in the fixture for a future typed-value validation API.
+            // Native DateTime cases are replayed by the native date-comparison suite.
             if (row.GetProperty("nativeDates").GetBoolean()) continue;
             yield return [index, row.GetProperty("source").GetString()!, row.GetProperty("input").GetRawText(),
                 row.GetProperty("rules").GetRawText(), row.GetProperty("valid").GetBoolean()];

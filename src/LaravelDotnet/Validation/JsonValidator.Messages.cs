@@ -132,7 +132,7 @@ public sealed partial class JsonValidator
                 if (template is not null) break;
             }
             var label = Display(path);
-            if (!expandFallback && template is null && check.Custom is null && replacer is null && (HasPresenceReferences(check.Kind) || check.Condition is not null || check.Reference is not null || check.Kind is Rule.Same or Rule.Different))
+            if (!expandFallback && template is null && check.Custom is null && replacer is null && (HasPresenceReferences(check.Kind) || check.Condition is not null || check.Reference is not null || check.Kind is Rule.Same or Rule.Different or Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate))
             {
                 fallback = DefaultTemplate(check, field, run) ?? fallback;
                 expandFallback = true;
@@ -220,6 +220,14 @@ public sealed partial class JsonValidator
                 message = Variants(message, "other", ReferenceDisplay(ResolveOtherPath(consentReferences[0], field, path), run));
             else if (check.Others is { Length: > 0 } equalityReferences && check.Kind is Rule.Same or Rule.Different)
                 message = Variants(message, "other", ReferenceDisplay(ResolveOtherPath(equalityReferences[0], field, path), run));
+            else if (check.Others is { Length: > 0 } dateReferences && check.Kind is Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate)
+            {
+                var keys = ResolveOtherPath(dateReferences[0], field, path);
+                var parameter = string.Join('.', keys);
+                var parsed = check.Kind == Rule.DateEquals && check.MessageParameters is { Length: > 0 } arguments && arguments[0] is null ? null : ParseDateText(parameter, run);
+                var display = parsed is { UnixSeconds: not 0 } ? Value(path, parameter) : ReferenceDisplay(keys, run);
+                message = message.Replace(":date", display, StringComparison.Ordinal);
+            }
             else if (check.Others is { Length: > 0 } references)
             {
                 var paths = references.Select(reference => ResolveOtherPath(reference, field, path)).ToArray();
@@ -227,8 +235,6 @@ public sealed partial class JsonValidator
                 if (check.Kind is not (Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte))
                 {
                     message = Variants(message, "other", labels[0]);
-                    if (check.Kind is Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate)
-                        message = message.Replace(":date", labels[0], StringComparison.Ordinal);
                     message = Variants(message, "values", string.Join(", ", labels), string.Join(", ", labels.Select(UpperFirst)));
                 }
                 if (check.Kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte)
@@ -251,6 +257,7 @@ public sealed partial class JsonValidator
 
         private static string?[] MessageParameters(Check check, Field field, string[] path)
         {
+            if (check.Kind == Rule.DateEquals && check.MessageParameters is { } dateParameters) return (string?[])dateParameters.Clone();
             if (check.Database is { } database) return (string?[])database.Parameters.Clone();
             static string Reference(string[] keys) => string.Join('.', keys.Select(key => key.Replace(".", @"\.").Replace("*", @"\*")));
             if (check.Custom is not null) return (string?[])check.Parameters!.Clone();
