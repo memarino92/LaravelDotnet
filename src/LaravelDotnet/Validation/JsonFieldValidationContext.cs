@@ -9,7 +9,7 @@ public sealed class JsonFieldValidationContext
     private readonly Func<string, string> format;
     private readonly Func<JsonValidator, MessageBag> validateNested;
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
-        Func<string, string> format, Func<JsonValidator, MessageBag> validateNested)
+        Func<string, string> format, Func<JsonValidator, MessageBag> validateNested, bool nullable)
     {
         Attribute = attribute;
         Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
@@ -18,6 +18,7 @@ public sealed class JsonFieldValidationContext
         Errors = errors;
         this.format = format;
         this.validateNested = validateNested;
+        IsNullable = nullable;
     }
 
     public string Attribute { get; }
@@ -25,6 +26,7 @@ public sealed class JsonFieldValidationContext
     public JsonElement Input { get; }
     public IReadOnlyList<string?> Parameters { get; }
     public MessageBag Errors { get; }
+    internal bool IsNullable { get; }
     internal bool HasFailed { get; private set; }
 
     internal MessageBag ValidateUsing(JsonValidator validator) => validateNested(validator);

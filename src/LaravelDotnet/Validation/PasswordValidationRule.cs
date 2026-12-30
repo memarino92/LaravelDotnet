@@ -29,14 +29,28 @@ public sealed class PasswordValidationRule(int minimum = 8)
     }
     /// <summary>Restores the unconfigured eight-character default.</summary>
     public static void ResetDefaults() => Volatile.Write(ref defaultPolicy, null);
-    public static PasswordValidationRule Required() { var policy = Default(); policy.required = true; return policy; }
-    public static PasswordValidationRule Sometimes() { var policy = Default(); policy.sometimes = true; return policy; }
+    public static PasswordValidationRule Required() => Required(Default());
+    public static PasswordValidationRule Required(PasswordValidationRule policy)
+    { ArgumentNullException.ThrowIfNull(policy); policy.required = true; return policy; }
+    public static PasswordValidationRule Sometimes() => Sometimes(Default());
+    public static PasswordValidationRule Sometimes(PasswordValidationRule policy)
+    { ArgumentNullException.ThrowIfNull(policy); policy.sometimes = true; return policy; }
 
     private readonly int minimum = Math.Max(1, minimum);
     private int? maximum;
     private Func<string, int, bool>? compromiseVerifier;
     private int compromiseThreshold;
     private bool mixedCase, letters, numbers, symbols;
+    private object[] additionalRules = [];
+    /// <summary>Replaces additional constraints with declarations or JsonValidationRule callbacks.</summary>
+    public PasswordValidationRule Rules(params object[] rules)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        if (rules.Any(rule => rule is not (string or JsonValidationRule)))
+            throw new ArgumentException("Password constraints must be declarations or JSON validation rules.", nameof(rules));
+        additionalRules = (object[])rules.Clone();
+        return this;
+    }
 
     public static PasswordValidationRule Min(int minimum) => new(minimum);
     /// <summary>Checks an application verifier after local validation succeeds. True means uncompromised.</summary>
@@ -107,24 +121,27 @@ public sealed class PasswordValidationRule(int minimum = 8)
         if (symbols) checks.Add(("symbols", HasSymbol, "must contain at least one symbol."));
         if (numbers) checks.Add(("numbers", text => text.EnumerateRunes().Any(Rune.IsNumber), "must contain at least one number."));
         var isRequired = required;
+        var isSometimes = sometimes;
         var declaration = (required ? "required|" : "") + (sometimes ? "sometimes|" : "") + "string|min:" + minimum.ToString(System.Globalization.CultureInfo.InvariantCulture);
         if (maximum is not null and not 0) declaration += "|max:" + maximum.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        foreach (var check in checks) declaration += "|password_" + check.Name;
+        var extra = additionalRules.Select((rule, index) => (Name: rule as string ?? "password_additional_" + index.ToString(CultureInfo.InvariantCulture), Rule: rule as JsonValidationRule)).ToArray();
+        foreach (var rule in extra) declaration += "|" + rule.Name;
+        var characterRules = checks.Select(check => new JsonValidationRule(context =>
+        {
+            if (context.Value.ValueKind != JsonValueKind.String || check.Passes(context.Value.GetString()!)) return;
+            context.Fail("The :attribute field " + check.Message);
+        }, implicitRule: true) { MessageName = "password." + check.Name }).ToArray();
         var verifier = compromiseVerifier;
         var threshold = compromiseThreshold;
         JsonValidator? breach = null;
         var child = new JsonValidator(new Dictionary<string, string> { ["password"] = declaration }, options =>
         {
-            options.Attributes["password"] = ":attribute";
-            foreach (var check in checks)
+            foreach (var rule in extra)
+                if (rule.Rule is not null) options.CustomRules[rule.Name] = rule.Rule;
+            if (characterRules.Length > 0) options.After.Add(context =>
             {
-                options.CustomRules["password_" + check.Name] = new JsonValidationRule(context =>
-                {
-                    if (context.Value.ValueKind != JsonValueKind.String) return;
-                    if (check.Passes(context.Value.GetString()!)) return;
-                    context.Fail("The :attribute field " + check.Message);
-                }) { MessageName = "password." + check.Name };
-            }
+                foreach (var rule in characterRules) context.ApplyToField(rule);
+            });
             configure?.Invoke(options);
             if (verifier is not null)
             {
@@ -144,10 +161,11 @@ public sealed class PasswordValidationRule(int minimum = 8)
         });
         return new JsonValidationRule(context =>
         {
-            using var input = JsonDocument.Parse(context.Value.ValueKind == JsonValueKind.Undefined ? "{}" : "{\"password\":" + context.Value.GetRawText() + "}");
-            var errors = child.Validate(input.RootElement);
-            if (errors.Count == 0 && breach is not null) errors = breach.Validate(input.RootElement);
-            foreach (var message in errors.All()) context.Fail(message);
-        }, implicitRule: isRequired) { MessageName = "password" };
+            if (!isRequired && !isSometimes && context.Value.ValueKind == JsonValueKind.Undefined) return;
+            if (!isRequired && context.IsNullable && JsonValidator.IsBlankValue(context.Value)) return;
+            var errors = context.ValidateUsing(child);
+            if (errors.Count == 0 && breach is not null) errors = context.ValidateUsing(breach);
+            context.Forward(errors);
+        }, implicitRule: true) { MessageName = "password" };
     }
 }

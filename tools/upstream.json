@@ -221,6 +221,15 @@
         "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
+    },
+    "password-validation": {
+      "exporter": "export-password-validation.php",
+      "reference": true,
+      "files": {
+        "tests/Validation/ValidationPasswordRuleTest.php": "af9d130e6cd9b1232d4ad13bafa0dd4d0dc61bebd0db9f8695b9cf666ceada1d",
+        "src/Illuminate/Validation/Rules/Password.php": "f872c86200fcfc1525eda157250ea1dc89f80e921c7704f535e1668ac6af1083",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
     }
   }
 }
