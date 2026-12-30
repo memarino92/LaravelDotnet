@@ -2,7 +2,7 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class HasOneThroughRelation<T, TThrough> : HasOneOrManyThroughRelation<T, TThrough>
+public sealed partial class HasOneThroughRelation<T, TThrough> : HasOneOrManyThroughRelation<T, TThrough>
     where T : Model, new() where TThrough : Model, new()
 {
     public override HasOneThroughRelation<T, TThrough> Clone() => (HasOneThroughRelation<T, TThrough>)base.Clone();

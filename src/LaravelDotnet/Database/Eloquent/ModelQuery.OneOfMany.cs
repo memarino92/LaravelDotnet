@@ -11,6 +11,10 @@ public partial class ModelQuery<T> where T : Model, new()
     protected virtual IReadOnlyList<string> GetOneOfManyGroups() => queryState.OneOfManyGroups
         ?? throw new InvalidOperationException("One-of-many selection requires a child relationship or a configured child-query callback.");
 
+    protected virtual ModelQuery<T> NewOneOfManyCandidate() => new(connection, transaction);
+
+    protected virtual string QualifyOneOfManyGroup(ModelQuery<T> query, string group) => query.Qualify(group);
+
     public virtual ModelQuery<T> OfMany(string? column = null, string aggregate = "max",
         Action<ModelQuery<T>>? configure = null, string? relation = null)
     {
@@ -38,13 +42,14 @@ public partial class ModelQuery<T> where T : Model, new()
         var priorColumns = new List<string>();
         foreach (var (column, aggregate) in aggregates)
         {
-            var candidate = new ModelQuery<T>(connection, transaction);
+            var candidate = NewOneOfManyCandidate();
+            candidate.QueryBuilder.Select();
             if (softDeleteScopeRemoved) candidate.WithTrashed();
             candidate.QueryBuilder.SelectRaw($"{aggregate.ToLowerInvariant()}({SqliteQueryBuilder.Wrap(candidate.Qualify(column))}) as {SqliteQueryBuilder.Wrap(AggregateAlias(column))}");
             foreach (var prior in priorColumns)
                 candidate.QueryBuilder.SelectRaw($"min({SqliteQueryBuilder.Wrap(candidate.Qualify(prior))}) as {SqliteQueryBuilder.Wrap(AggregateAlias(prior))}");
             foreach (var group in groups)
-                candidate.QueryBuilder.AddSelect(candidate.Qualify(group)).GroupBy(candidate.Qualify(group));
+                candidate.QueryBuilder.AddSelect(QualifyOneOfManyGroup(candidate, group)).GroupBy(QualifyOneOfManyGroup(candidate, group));
             if (previous is not null) JoinAggregates(candidate, previous, priorColumns);
             configure?.Invoke(candidate);
             candidate.ApplySubqueryScopes();
@@ -64,7 +69,7 @@ public partial class ModelQuery<T> where T : Model, new()
                 foreach (var selectedColumn in selected)
                     join.On(alias + "." + AggregateAlias(selectedColumn), target.Qualify(selectedColumn));
                 foreach (var group in groups)
-                    join.On(alias + "." + LastSegment(group), target.Qualify(group));
+                    join.On(alias + "." + LastSegment(group), QualifyOneOfManyGroup(target, group));
             });
         }
     }

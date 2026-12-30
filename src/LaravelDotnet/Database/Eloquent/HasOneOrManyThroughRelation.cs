@@ -2,7 +2,7 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public abstract class HasOneOrManyThroughRelation<T, TThrough> : ModelRelationQuery<T>
+public abstract partial class HasOneOrManyThroughRelation<T, TThrough> : ModelRelationQuery<T>
     where T : Model, new() where TThrough : Model, new()
 {
     private readonly string relatedTable;
@@ -72,7 +72,11 @@ public abstract class HasOneOrManyThroughRelation<T, TThrough> : ModelRelationQu
     public virtual HasOneOrManyThroughRelation<T, TThrough> One() => this;
 
     internal void EnsureThroughKey() => QueryBuilder.AddSelect(QualifiedFirstKey + " as laravel_through_key");
-    protected override void PrepareForRead() => EnsureThroughKey();
+    protected override void PrepareForRead()
+    {
+        base.PrepareForRead();
+        EnsureThroughKey();
+    }
 
     public HasOneOrManyThroughRelation<T, TThrough> WithTrashedParents(bool include = true)
     { includeTrashedParents = include; return this; }
