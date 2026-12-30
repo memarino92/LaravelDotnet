@@ -66,7 +66,7 @@ public sealed partial class JsonValidator
     {
         var options = new JsonValidationOptions();
         configure?.Invoke(options);
-        messages = new ValidationMessages(options.Messages, options.Attributes);
+        messages = new ValidationMessages(options.Messages, options.Attributes, options.Values, options.Replacers);
         stopOnFirstFailure = options.StopOnFirstFailure;
         after = options.After.ToArray();
         if (after.Any(callback => callback is null)) throw new ArgumentException("After callbacks must not be null.", nameof(configure));
@@ -415,7 +415,7 @@ public sealed partial class JsonValidator
                     "must only contain letters, numbers, dashes, and underscores.",
                 Rule.Ascii when kind != JsonValueKind.String || !Str.IsAscii(value.GetString()) =>
                     "must only contain single-byte alphanumeric characters and symbols.",
-                Rule.Contains or Rule.DoesntContain when !check.Content!.Passes(value) => check.Content.Error,
+                Rule.Contains or Rule.DoesntContain when !check.Content!.Passes(value) => check.Content.ErrorFor(candidate => run.Messages.Value(path, candidate)),
                 Rule.MultipleOf when !IsMultipleOf(value, check.Keys![0]) => $"must be a multiple of {check.Keys![0]}.",
                 Rule.Lowercase when kind != JsonValueKind.String || !UnicodeCase.IsUnchanged(value.GetString()!, upper: false) => "must be lowercase.",
                 Rule.Uppercase when kind != JsonValueKind.String || !UnicodeCase.IsUnchanged(value.GetString()!, upper: true) => "must be uppercase.",
@@ -426,12 +426,12 @@ public sealed partial class JsonValidator
                 Rule.Array when kind is not (JsonValueKind.Array or JsonValueKind.Object) => "must be an array.",
                 Rule.Array when check.Allowed is not null && !HasOnlyKeys(value, check.Allowed) => "must be an array.",
                 Rule.ArrayKeys when !HasOnlyKeys(value, check.Allowed!) =>
-                    $"must only contain the following keys: {string.Join(", ", check.Keys!)}.",
+                    $"must only contain the following keys: {string.Join(", ", check.Keys!.Select(candidate => run.Messages.Value(path, candidate)))}.",
                 Rule.InArrayKeys when !check.Keys!.Any(k => Child(value, k).ValueKind != JsonValueKind.Undefined) =>
-                    $"must contain at least one of the following keys: {string.Join(", ", check.Keys!)}.",
+                    $"must contain at least one of the following keys: {string.Join(", ", check.Keys!.Select(candidate => run.Messages.Value(path, candidate)))}.",
                 Rule.RequiredArrayKeys when kind is not (JsonValueKind.Array or JsonValueKind.Object)
                     || check.Keys!.Any(k => Child(value, k).ValueKind == JsonValueKind.Undefined) =>
-                    $"must contain entries for: {string.Join(", ", check.Keys!)}.",
+                    $"must contain entries for: {string.Join(", ", check.Keys!.Select(candidate => run.Messages.Value(path, candidate)))}.",
                 Rule.List when !IsList(value) => "must be a list.",
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
@@ -440,7 +440,7 @@ public sealed partial class JsonValidator
                 Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte => CompareSizes(check, field, path, value, run),
                 Rule.Same or Rule.Different or Rule.Confirmed => CompareFields(check, field, path, value, root, run.Messages),
                 Rule.Decimal => check.Places!.ErrorFor(value),
-                Rule.Affix => check.Affix!.ErrorFor(value),
+                Rule.Affix => check.Affix!.ErrorFor(value, candidate => run.Messages.Value(path, candidate)),
                 _ => null
             };
             if (error is null)

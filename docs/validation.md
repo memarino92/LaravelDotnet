@@ -19,6 +19,27 @@ Templates support `:attribute`, `:Attribute`, and `:ATTRIBUTE`, plus `:input` fo
 
 Rule placeholders include `:min`, `:max`, `:size`, `:digits`, `:decimal`, membership/affix `:values`, and `:other` or `:value` for dependent rules and comparisons. Referenced fields use their configured labels; comparison `:value` uses the referenced value's size. Conditional unless rules use their choice list where Laravel expects `:values`. Custom rule `Fail(...)` messages pass through this formatter and can be overridden by `attribute.custom_rule`; typed enum rules use the `enum` message name. After-callback messages added directly to a message bag are application text. Messages can be supplied by your application's localization services when configuring a validator.
 
+`options.Values` maps scalar values to display names for a concrete attribute. For example, pair `in:5,300` with:
+
+```csharp
+options.Values["type"] = new Dictionary<string, string>
+{
+    ["5"] = "Short",
+    ["300"] = "Long"
+};
+options.Messages["in"] = "Choose :values.";
+```
+
+The message becomes `Choose Short, Long.` while validation still accepts the original values. Aliases apply to `:input`, membership/affix choices, and dependent condition values, including default messages where those values appear. Alias maps address concrete paths, such as `rows.0.kind`; they do not expand wildcard patterns. Escape literal dots or asterisks as with other attribute configuration. Alias keys follow scalar PHP array-key conversion: true/false use `"1"`/`"0"`, null uses `""`, and native fractional numbers use their truncated integer key; string values retain their spelling. Nested alias dictionaries are copied at construction.
+
+`options.Replacers["rule_name"]` registers a synchronous `Func<JsonValidationMessageContext, string>`. It receives the message after attribute/input/position placeholders and takes over the rule-specific replacement step. Its return value is final; built-in rule replacements do not run afterward. Default messages also expose unexpanded rule parameters to a registered replacer. The context supplies the rule name, concrete attribute, bound parameters, owned input/value snapshots, `GetValue`, `GetDisplayableAttribute`, and `GetDisplayableValue`. For example:
+
+```csharp
+options.Replacers["min"] = context => context.Message.Replace(":min", context.Parameters[0]);
+```
+
+Replacers run only for failed rules and can be instance-method delegates from application services. Registrations are copied at construction; callback exceptions propagate, and null results are rejected. Application callback state must support the validator's intended concurrent use.
+
 Configure execution through the second `JsonValidator` constructor argument, or the third `WithJsonValidation` argument:
 
 ```csharp

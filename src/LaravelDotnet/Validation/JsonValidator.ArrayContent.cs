@@ -7,7 +7,7 @@ public sealed partial class JsonValidator
 {
     private sealed record ArrayContentRule(bool Exclude, string?[] Parameters)
     {
-        public string Error => Exclude ? $"must not contain any of the following: {string.Join(", ", Parameters)}." :
+        public string ErrorFor(Func<object?, string> display) => Exclude ? $"must not contain any of the following: {string.Join(", ", Parameters.Select(display))}." :
             "is missing a required value.";
 
         public bool Passes(JsonElement value)
