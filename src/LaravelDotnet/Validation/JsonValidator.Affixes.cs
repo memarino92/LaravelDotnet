@@ -23,18 +23,22 @@ public sealed partial class JsonValidator
         }
     }
 
-    private static string[] ParseChoices(string parameters)
+    private static string[] ParseChoices(string parameters) => ParseChoiceFields(parameters).Select(value => value ?? "").ToArray();
+
+    private static string?[] ParseChoiceFields(string parameters)
     {
-        if (!parameters.Contains('"')) return parameters.Split(',');
-        var choices = new List<string>();
+        if (!parameters.Contains('"')) return parameters.Split(',').Select(value => value.Length == 0 ? null : value).ToArray();
+        var choices = new List<string?>();
         var start = 0;
         while (start <= parameters.Length)
         {
             var index = start;
             while (index < parameters.Length && parameters[index] is ' ' or '\t') index++;
             var field = new StringBuilder();
+            var quoted = false;
             if (index < parameters.Length && parameters[index] == '"')
             {
+                quoted = true;
                 index++;
                 while (index < parameters.Length)
                 {
@@ -56,7 +60,7 @@ public sealed partial class JsonValidator
             var end = parameters.IndexOf(',', index);
             if (end < 0) end = parameters.Length;
             field.Append(parameters, index, end - index);
-            choices.Add(field.ToString());
+            choices.Add(!quoted && field.Length == 0 ? null : field.ToString());
             start = end + 1;
         }
         return choices.ToArray();

@@ -13,6 +13,22 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task ArrayMembershipRulesRejectUnlistedValuesWithLaravelMessage()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/roles", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["roles"] = "required|array|in:reader,editor" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/roles", new { roles = new[] { "reader", "admin" } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var response = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal("The selected roles is invalid.", response!.Message);
+        using var valid = await client.PostAsJsonAsync("/roles", new { roles = new[] { "reader", "editor" } });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
+    [Fact]
     public async Task UrlProtocolRulesReturnFieldErrorsBeforeCallingHandler()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
