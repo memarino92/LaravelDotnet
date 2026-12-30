@@ -159,6 +159,37 @@ public sealed class PasswordValidationRuleTests
         Assert.Throws<InvalidOperationException>(() => Passes(throwing, "password"));
     }
 
+    // ValidationPasswordRuleTest::testToPasswordRulesString.
+    [Fact]
+    public void BrowserGenerationHintsMatchPinnedLaravelStrings()
+    {
+        Assert.Equal("minlength: 8;", PasswordValidationRule.Min(8).ToPasswordRulesString());
+        Assert.Equal("minlength: 8; maxlength: 64;", PasswordValidationRule.Min(8).Max(64).ToPasswordRulesString());
+        Assert.Equal("minlength: 8; required: lower; required: upper;", PasswordValidationRule.Min(8).MixedCase().ToPasswordRulesString());
+        Assert.Equal("minlength: 8; required: lower;", PasswordValidationRule.Min(8).Letters().ToPasswordRulesString());
+        Assert.Equal("minlength: 8; required: digit;", PasswordValidationRule.Min(8).Numbers().ToPasswordRulesString());
+        Assert.Equal("minlength: 8; required: special;", PasswordValidationRule.Min(8).Symbols().ToPasswordRulesString());
+        Assert.Equal("minlength: 12; maxlength: 64; required: lower; required: upper; required: digit; required: special;",
+            PasswordValidationRule.Min(12).Max(64).MixedCase().Numbers().Symbols().ToPasswordRulesString());
+    }
+
+    [Fact]
+    public void GenerationHintsUseCurrentPolicyInvariantNumbersAndDoNotQueryVerifier()
+    {
+        var original = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("ar-SA");
+            var policy = PasswordValidationRule.Min(0).Max(0).MixedCase().Letters().Uncompromised((_, _) => throw new InvalidOperationException());
+            var hints = policy.ToPasswordRulesString();
+            Assert.Equal("minlength: 1; required: lower; required: upper;", hints);
+            policy.Max(24).Symbols().Numbers();
+            Assert.Equal("minlength: 1; maxlength: 24; required: lower; required: upper; required: digit; required: special;", policy.ToPasswordRulesString());
+            Assert.Equal("minlength: 1; required: lower; required: upper;", hints);
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = original; }
+    }
+
     private static bool Passes(PasswordValidationRule policy, object value) => Validate(policy.ToJsonRule(), value).Count == 0;
     private static LaravelDotnet.Support.MessageBag Validate(JsonValidationRule rule, object value)
     {

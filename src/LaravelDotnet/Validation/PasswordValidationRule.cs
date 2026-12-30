@@ -36,6 +36,22 @@ public sealed class PasswordValidationRule(int minimum = 8)
     public PasswordValidationRule Unless(bool condition, Action<PasswordValidationRule> callback, Action<PasswordValidationRule>? fallback = null) =>
         When(!condition, callback, fallback);
 
+    /// <summary>Renders Laravel's passwordrules hint string for browser password generation.</summary>
+    public string ToPasswordRulesString()
+    {
+        var hints = new List<string> { "minlength: " + minimum.ToString(CultureInfo.InvariantCulture) };
+        if (maximum is not null and not 0) hints.Add("maxlength: " + maximum.Value.ToString(CultureInfo.InvariantCulture));
+        if (mixedCase)
+        {
+            hints.Add("required: lower");
+            hints.Add("required: upper");
+        }
+        else if (letters) hints.Add("required: lower");
+        if (numbers) hints.Add("required: digit");
+        if (symbols) hints.Add("required: special");
+        return string.Join("; ", hints) + ";";
+    }
+
     private static bool HasMixedCase(string text)
     {
         var lower = false;
