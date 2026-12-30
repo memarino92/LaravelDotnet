@@ -11,10 +11,13 @@ public sealed class FileValidationRule
     private string[] extensions = [];
     private string[] types = [];
     private bool required, nullable, bail, sometimes;
+    private bool image, allowSvg;
     public FileValidationRule Required(bool value = true) { required = value; return this; }
     public FileValidationRule Nullable(bool value = true) { nullable = value; return this; }
     public FileValidationRule Bail(bool value = true) { bail = value; return this; }
     public FileValidationRule Sometimes(bool value = true) { sometimes = value; return this; }
+    /// <summary>Requires an image content type. SVG is allowed only when allowSvg is true.</summary>
+    public FileValidationRule Image(bool allowSvg = false) { image = true; this.allowSvg = allowSvg; return this; }
     public FileValidationRule Types(params string[] values)
     {
         ArgumentNullException.ThrowIfNull(values);
@@ -56,6 +59,7 @@ public sealed class FileValidationRule
         if (minimum is not null && maximum is not null) rules.Add(minimum == maximum ? "size:" + Text(minimum) : "between:" + Text(minimum) + "," + Text(maximum));
         else if (minimum is not null) rules.Add("min:" + Text(minimum));
         else if (maximum is not null) rules.Add("max:" + Text(maximum));
+        if (image) rules.Add(allowSvg ? "image:allow_svg" : "image");
         return string.Join('|', rules);
     }
     public bool Passes(object? value) => new FileValidator(new Dictionary<string, string> { ["file"] = ToString() }).Validate(new Dictionary<string, object?> { ["file"] = value }).Count == 0;

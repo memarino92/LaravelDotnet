@@ -41,7 +41,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `unicode-case-exceptions` | Exports Unicode 16.0.0 full-case exceptions for casing validation |
 | `timezone-identifiers` | Exports identifier/current/country metadata from the pinned timelib database |
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
-| `file-validation` | Replays 49 assertions from fifteen file test methods plus 1,384 metadata/content/builder cases and three rejected size suffixes using temporary Symfony uploads |
+| `file-validation` | Replays 55 assertions from seventeen file test methods plus 2,385 metadata/content/image/builder cases and three rejected size suffixes using temporary Symfony uploads |
 | `mime-extensions` | Imports all 1,848 preferred extensions from pinned Symfony Mime v8.2.3 |
 | `libgnurx-source` | Packages hash-pinned corresponding source, licenses and Windows build instructions with deterministic ZIP metadata |
 | `password-validation` | Replays 130 assertions from 18 password test methods plus 96 presence/bail cases with an offline compromise verifier |

@@ -253,6 +253,7 @@
       "exporter": "export-file-validation.php",
       "reference": true,
       "files": {
+        "src/Illuminate/Validation/Rules/ImageFile.php": "2659d99d3bd352ae62321ed5823b8f9f78ef10ae9c2f6455b02b5078450e8d36",
         "tests/Validation/ValidationFileRuleTest.php": "6cac96325fb1eb1788641be885d00d84240a2140454707bb2d0df0120de759a4",
         "src/Illuminate/Validation/Rules/File.php": "ba20bf7cfe1dfb0e0ab7fe915b009b03c2dcfda129f19b97623894a3720e0f84",
         "tests/Validation/Fixtures/image.png": "b5cce85f7f16e348716cff8c076a3bb45f1e5529235ee645da1f8b607b92371a",

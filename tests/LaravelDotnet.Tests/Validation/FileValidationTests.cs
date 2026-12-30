@@ -26,13 +26,14 @@ public sealed class FileValidationTests
         var validator = new FileValidator(new Dictionary<string, string> { ["my_file"] = declaration }, options =>
         {
             if (row.TryGetProperty("reportedMimeType", out var mimeType)) options.MimeTypeGuesser = new ReportedMimeType(mimeType.GetString());
-            foreach (var name in new[] { "file", "required", "extensions", "mimes", "mimetypes", "min.file", "max.file", "size.file", "between.file", "min.string", "max.string", "size.string", "between.string" }) options.Messages[name] = "validation." + name;
+            foreach (var name in new[] { "file", "required", "extensions", "mimes", "mimetypes", "image", "min.file", "max.file", "size.file", "between.file", "min.string", "max.string", "size.string", "between.string" }) options.Messages[name] = "validation." + name;
         });
         var errors = validator.Validate(input);
         Assert.True(row.GetProperty("valid").GetBoolean() == (errors.Count == 0), $"File reference case {number} ({row.GetProperty("source")}): {row.GetProperty("value")} / {declaration}");
         Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(value => value.GetString()), errors.All());
         if (row.TryGetProperty("builderSize", out var size)) Assert.Equal(declaration, new FileValidationRule().Size(size.GetString()!).ToString());
         if (row.TryGetProperty("builderTypes", out var types)) Assert.Equal(declaration, new FileValidationRule().Types(types.EnumerateArray().Select(value => value.GetString()!).ToArray()).Extensions("PNG").Max(10).ToString());
+        if (row.TryGetProperty("builderImage", out var image)) Assert.Equal(declaration, new FileValidationRule().Image(image.GetBoolean()).Extensions("PNG").Max(10).ToString());
     }
 
     [Fact]
