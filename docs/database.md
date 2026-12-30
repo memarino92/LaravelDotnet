@@ -192,6 +192,8 @@ Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define gen
 
 `Reset(migrations)` runs all available applied Down callbacks in reverse applied order across batches. Missing definitions keep their history. Reset uses the same per-migration transactions as rollback and leaves the history table available for later runs.
 
+`ForeignId("person_id").Constrained()` infers the `people` table and `id` column using the existing pluralizer. Supply a table and referenced column explicitly when needed. Apply `Nullable()` before `Constrained()`, then configure actions on the returned foreign-key definition. `ForeignUuid` and `ForeignUlid` provide character identifier columns.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
