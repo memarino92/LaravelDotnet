@@ -6,7 +6,6 @@ public class ModelQuery<T> where T : Model, new()
 {
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;
-    private readonly Dictionary<string, object?> creationAttributes = [];
     private readonly List<Action<IReadOnlyList<T>>> eagerLoads = [];
     private int trashedMode;
     public ModelQuery<T> WithTrashed() { trashedMode = 1; return this; }
@@ -69,11 +68,6 @@ public class ModelQuery<T> where T : Model, new()
         return this;
     }
 
-    internal ModelQuery<T> WithCreationAttribute(string key, object? value)
-    {
-        creationAttributes[key] = value;
-        return this;
-    }
     public SqliteQueryBuilder QueryBuilder { get; }
     public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get; set; }
 
@@ -118,10 +112,12 @@ public class ModelQuery<T> where T : Model, new()
     {
         var model = new T { EventDispatcher = EventDispatcher };
         model.Fill(attributes);
-        model.ForceFill(creationAttributes);
+        PrepareForCreate(model);
         model.Save(connection, transaction);
         return model;
     }
+
+    protected virtual void PrepareForCreate(T model) { }
 
     private T Hydrate(IReadOnlyDictionary<string, object?> row) => Model.Hydrate<T>(row, EventDispatcher);
 }
