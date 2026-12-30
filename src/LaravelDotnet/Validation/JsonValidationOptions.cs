@@ -24,6 +24,9 @@ public sealed class JsonValidationOptions
     /// <summary>Fluent database rules usable by name in declarations. Builders are snapshotted at construction.</summary>
     public IDictionary<string, DatabaseValidationRule> DatabaseRules { get; } = new Dictionary<string, DatabaseValidationRule>(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>A/AAAA lookup adapter for active_url, receiving the parsed host with an appended dot.</summary>
+    public Func<string, bool>? ActiveUrlResolver { get; set; }
+
     /// <summary>Application DNS resolver used by email:dns. No network lookups occur without this adapter.</summary>
     public Func<string, EmailDnsQuery, EmailDnsResponse>? EmailDnsResolver { get; set; }
 
