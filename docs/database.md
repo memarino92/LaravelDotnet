@@ -256,6 +256,8 @@ For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(valu
 
 `WithMorphPivotCount<Product>("products", "taggable")`, `WithMorphPivotExists`, and `WithMorphPivotAggregate` add the polymorphic discriminator. Pass `inverse: true` for MorphedByMany aggregation. These projections stay scoped to the selected parent type, including inside callback OR groups, and return boolean existence attributes without loading pivot models.
 
+`WithThroughCount<Post, User>("posts")`, `WithThroughExists`, and `WithThroughAggregate<Post, User>("posts", "score", "sum")` project aggregates through an intermediate model. Supply the four optional key overrides, aliases, or a `SqlExpression`. Callbacks support intermediate `WithTrashedParents` and related soft-delete options independently, nested filters, and other query constraints. Correlated self-through aliases, parent selections, pagination bindings, and caller-owned transactions are preserved.
+
 ### Relationship existence filters
 
 `Model.Query<User>(connection).WhereHasMany<Post>(posts => posts.Where("published", true)).Get()` filters parents using a correlated subquery. `WhereDoesntHaveMany` excludes matching parents. `WhereHasOne`/`WhereDoesntHaveOne` use the same foreign/local-key rules. Supply custom `foreignKey` and `localKey` values when required.
