@@ -36,7 +36,7 @@ public sealed partial class JsonValidator
         public bool Nullable { get; } = Rules.Any(r => r.Kind == Rule.Nullable);
         public bool Bail { get; } = Rules.Any(r => r.Kind == Rule.Bail);
         public bool Numeric { get; } = Rules.Any(r => r.Kind is Rule.Integer or Rule.Numeric or Rule.IntegerStrict or Rule.NumericStrict or Rule.Decimal);
-        public bool Array { get; } = Rules.Any(r => r.Kind == Rule.Array);
+        public bool Array { get; } = Rules.Any(r => r.Kind is Rule.Array or Rule.List);
     }
     private readonly Func<string, bool>? activeUrlResolver;
     private readonly Field[] fields;
@@ -154,7 +154,13 @@ public sealed partial class JsonValidator
         if (run.Exclusions.Count > 0) run.Root = RemoveJsonPaths(run.Root, run.Exclusions);
         if (after.Length > 0)
         {
-            var context = new JsonValidationContext(run.Root, run.Errors);
+            var context = new JsonValidationContext(run.Root, run.Errors, rule =>
+            {
+                var target = runFields.Single();
+                var path = target.Path.Select(segment => segment.Name).ToArray();
+                var check = new Check(Rule.Custom, Custom: rule, Parameters: [], Name: rule.MessageName ?? "custom", MessageParameters: []);
+                ValidateField(new Field(target.Path, [check], false), path, ReadPath(input, path), run);
+            });
             foreach (var callback in after) callback(context);
         }
         return run;
@@ -454,7 +460,7 @@ public sealed partial class JsonValidator
                         ResolveOtherPath(ParsePath(parameter ?? ""), field, path).Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray();
                 var context = new JsonFieldValidationContext(key, value, root, parameters, errors,
                     message => run.Messages.Format(check, field, path, value, run, message),
-                    child => child.RunValidation(root, nestedPath: path, parent: run).Errors);
+                    child => child.RunValidation(root, nestedPath: path, parent: run).Errors, field.Nullable);
                 var count = errors.Count;
                 custom.Apply(context);
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;
@@ -621,6 +627,8 @@ public sealed partial class JsonValidator
         }
         return true;
     }
+
+    internal static bool IsBlankValue(JsonElement value) => IsEmpty(value, IsBlank(value));
 
     private static bool IsBlank(JsonElement value) => value.ValueKind == JsonValueKind.String
         && value.GetString()!.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;

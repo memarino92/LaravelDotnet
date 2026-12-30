@@ -6,11 +6,15 @@ namespace LaravelDotnet.Validation;
 /// <summary>A single validation run's input and mutable error bag, supplied to after callbacks.</summary>
 public sealed class JsonValidationContext
 {
-    internal JsonValidationContext(JsonElement input, MessageBag errors)
+    private readonly Action<JsonValidationRule> applyFieldRule;
+    internal JsonValidationContext(JsonElement input, MessageBag errors, Action<JsonValidationRule> applyFieldRule)
     {
         Input = input.Clone();
         Errors = errors;
+        this.applyFieldRule = applyFieldRule;
     }
+
+    internal void ApplyToField(JsonValidationRule rule) => applyFieldRule(rule);
 
     /// <summary>A detached snapshot of the input after exclusion processing.</summary>
     public JsonElement Input { get; }

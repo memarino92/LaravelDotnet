@@ -41,6 +41,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `unicode-case-exceptions` | Exports Unicode 16.0.0 full-case exceptions for casing validation |
 | `timezone-identifiers` | Exports identifier/current/country metadata from the pinned timelib database |
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
+| `password-validation` | Replays 130 assertions from 18 password test methods plus 96 presence/bail cases with an offline compromise verifier |
 | `email-validation` | Replays pinned Laravel email syntax assertions and edge matrices |
 | `fluent-email-validation` | Replays 330 cases from 25 fluent email methods, including added constraints; records one source/runtime disagreement explicitly |
 | `email-dns-validation` | Runs pinned Egulias providers and offline DNS response matrices |
