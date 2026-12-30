@@ -33,6 +33,10 @@ public sealed class CookieAuthenticationTests
         builder.Services.AddLaravelAuthorization((_, gate) => gate.Define("view", (_, _) => true));
         await using var app = builder.Build();
         app.UseAuthentication();
+        app.MapGet("/basic", async (AuthenticationManager manager) =>
+            await manager.Guard("web").BasicAsync(new RequestCredentials()) ?? Results.Text("basic"));
+        app.MapGet("/once-basic", async (AuthenticationManager manager) =>
+            await manager.Guard("web").OnceBasicAsync(new RequestCredentials()) ?? Results.Text("once-basic"));
         app.MapPost("/once", async (AuthenticationManager manager, HttpContext context) =>
         {
             var guard = manager.Guard("web");
@@ -58,6 +62,20 @@ public sealed class CookieAuthenticationTests
         using var handler = new HttpClientHandler { CookieContainer = new CookieContainer() };
         using var client = new HttpClient(handler) { BaseAddress = new Uri(app.Urls.Single()) };
         Assert.Equal("guest", await client.GetStringAsync("/user"));
+        using (var challenge = await client.GetAsync("/basic"))
+        {
+            Assert.Equal(HttpStatusCode.Unauthorized, challenge.StatusCode);
+            Assert.Equal("Basic", Assert.Single(challenge.Headers.WwwAuthenticate).Scheme);
+            Assert.False(challenge.Headers.Contains("Set-Cookie"));
+        }
+        using (var request = new HttpRequestMessage(HttpMethod.Get, "/once-basic"))
+        {
+            request.Headers.Authorization = new("Basic", Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("user:secret")));
+            using var response = await client.SendAsync(request);
+            Assert.Equal("once-basic", await response.Content.ReadAsStringAsync());
+            Assert.False(response.Headers.Contains("Set-Cookie"));
+        }
+        Assert.Equal("guest", await client.GetStringAsync("/user"));
         using (var once = await client.PostAsync("/once", null))
         {
             Assert.Equal("42:42", await once.Content.ReadAsStringAsync());
@@ -82,5 +100,11 @@ public sealed class CookieAuthenticationTests
         Assert.Equal("guest", await client.GetStringAsync("/user"));
         using var deniedAgain = await client.GetAsync("/protected");
         Assert.Equal(HttpStatusCode.Forbidden, deniedAgain.StatusCode);
+        using var basicRequest = new HttpRequestMessage(HttpMethod.Get, "/basic");
+        basicRequest.Headers.Authorization = new("Basic", Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes("user:secret")));
+        using var basicLogin = await client.SendAsync(basicRequest);
+        Assert.Equal("basic", await basicLogin.Content.ReadAsStringAsync());
+        Assert.True(basicLogin.Headers.Contains("Set-Cookie"));
+        Assert.Equal("42", await client.GetStringAsync("/user"));
     }
 }
