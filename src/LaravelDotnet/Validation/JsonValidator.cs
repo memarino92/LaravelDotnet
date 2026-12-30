@@ -18,12 +18,12 @@ public sealed partial class JsonValidator
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
         RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
-        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct
+        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
-        MembershipRule? Membership = null);
+        MembershipRule? Membership = null, ReferenceMembership? Reference = null);
     private sealed record Field(Segment[] Path, Check[] Rules)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -129,6 +129,11 @@ public sealed partial class JsonValidator
             return new Check(Rule.Url, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
         if (name == "distinct")
             return new Check(Rule.Distinct, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
+        if (name is "in_array" or "inarray")
+        {
+            if (colon < 0) throw new ArgumentException("Validation rule in_array requires a reference field.");
+            return new Check(Rule.InArray, Reference: ReferenceMembership.Parse(ParseChoices(token[(colon + 1)..])[0]));
+        }
         if (name is "in" or "not_in" or "notin")
             return new Check(Rule.Membership, Membership: new MembershipRule(name != "in", colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..])));
         if (name == "decimal")
@@ -248,6 +253,7 @@ public sealed partial class JsonValidator
                 Rule.Url when kind != JsonValueKind.String || !Str.IsUrl(value.GetString(), check.Keys!) => "must be a valid URL.",
                 Rule.Membership when !check.Membership!.Passes(value, field.Array) => "is invalid.",
                 Rule.Distinct when !DistinctPasses(field, key, value, root, check.Keys!, distinctValues) => "has a duplicate value.",
+                Rule.InArray when !check.Reference!.Passes(value, root) => $"must exist in {check.Reference.Display}.",
                 Rule.Ulid when kind != JsonValueKind.String || !Str.IsUlid(value.GetString()) => "must be a valid ULID.",
                 Rule.Uuid when kind != JsonValueKind.String || !Str.IsUuid(value.GetString(), check.UuidVersion) =>
                     "must be a valid UUID.",

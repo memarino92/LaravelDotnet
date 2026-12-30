@@ -14,6 +14,22 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task ReferenceMembershipReturnsSelectedFieldErrors()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/selection", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["selected"] = "required|array", ["selected.*"] = "in_array:allowed.*.id" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/selection", new { selected = new[] { 2 }, allowed = new[] { new { id = 1 } } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var response = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "The selected.0 field must exist in allowed.*.id." }, response!.Errors["selected.0"]);
+        using var valid = await client.PostAsJsonAsync("/selection", new { selected = new[] { 1 }, allowed = new[] { new { id = 1 } } });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
+    [Fact]
     public async Task DistinctWildcardErrorsPreventHandlerAndKeepStrictTypesSeparate()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
