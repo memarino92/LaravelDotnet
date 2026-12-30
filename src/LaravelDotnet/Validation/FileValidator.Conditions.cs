@@ -34,7 +34,7 @@ internal sealed partial class FilePolicy
     private static bool IsSizeComparison(string name) => name is "gt" or "gte" or "lt" or "lte";
     private static bool IsDigitRule(string name) => name is "digits" or "digits_between" or "min_digits" or "max_digits";
     private static bool IsTextRule(string name) => name is "ascii" or "alpha" or "alpha_num" or "alpha_dash" or "lowercase" or "uppercase" or "base64";
-    private static bool IsIdentifierRule(string name) => name is "ip" or "ipv4" or "ipv6" or "mac_address" or "hex_color" or "uuid" or "ulid";
+    private static bool IsIdentifierRule(string name) => name is "ip" or "ipv4" or "ipv6" or "mac_address" or "hex_color" or "uuid" or "ulid" or "url";
     private static bool NativeAcceptance(object? value, bool accepted)
     {
         value = NativePlain(value);

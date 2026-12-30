@@ -4,8 +4,10 @@ namespace LaravelDotnet.Support;
 
 internal static class UnicodeTextProperties
 {
-    // Bits: PCRE letter/mark, PCRE number, mbstring lower changes, mbstring upper changes.
+    // Bits: PCRE letter/mark, PCRE number, mbstring lower/upper changes, PCRE letter, mark, symbol.
     private static readonly int[][] Ranges = Load();
+    private static readonly Dictionary<int, int> AsciiEquivalents = LoadAsciiEquivalents();
+    internal static int AsciiCaseEquivalent(int code) => AsciiEquivalents.GetValueOrDefault(code);
     internal static int Flags(int code)
     {
         var low = 0; var high = Ranges.Length - 1;
@@ -24,5 +26,12 @@ internal static class UnicodeTextProperties
         using var source = typeof(UnicodeTextProperties).Assembly.GetManifestResourceStream("LaravelDotnet.Support.UnicodeTextProperties")!;
         using var document = JsonDocument.Parse(source);
         return document.RootElement.GetProperty("ranges").Deserialize<int[][]>()!;
+    }
+    private static Dictionary<int, int> LoadAsciiEquivalents()
+    {
+        using var source = typeof(UnicodeTextProperties).Assembly.GetManifestResourceStream("LaravelDotnet.Support.UnicodeTextProperties")!;
+        using var document = JsonDocument.Parse(source);
+        return document.RootElement.GetProperty("asciiCaseEquivalents").EnumerateObject()
+            .ToDictionary(entry => int.Parse(entry.Name, System.Globalization.CultureInfo.InvariantCulture), entry => entry.Value.GetInt32());
     }
 }

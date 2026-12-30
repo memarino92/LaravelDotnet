@@ -20,6 +20,7 @@ public sealed partial class JsonValidator
         {
             "ip" => IsIpText(text, Rule.Ip), "ipv4" => IsIpText(text, Rule.Ipv4), "ipv6" => IsIpText(text, Rule.Ipv6),
             "mac_address" => MacAddressPattern().IsMatch(text), "hex_color" => HexColorPattern().IsMatch(text),
+            "url" => Str.IsUrl(text, parameters),
             "uuid" => Str.IsUuid(text, NativeUuidVersion(parameters)), _ => Str.IsUlid(text)
         });
         if (valid) return null;
@@ -31,6 +32,7 @@ public sealed partial class JsonValidator
             "mac_address" => "The :attribute field must be a valid MAC address.",
             "hex_color" => "The :attribute field must be a valid hexadecimal color.",
             "uuid" => "The :attribute field must be a valid UUID.",
+            "url" => "The :attribute field must be a valid URL.",
             _ => "The :attribute field must be a valid ULID."
         };
     }
