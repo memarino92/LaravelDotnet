@@ -345,6 +345,67 @@ public sealed class ModelRelationshipTouchTests
         Assert.Throws<InvalidOperationException>(() => post.Relationship("missing", db));
     }
 
+    [Theory]
+    [InlineData("save")]
+    [InlineData("save-quietly")]
+    [InlineData("save-or-fail")]
+    [InlineData("update")]
+    [InlineData("update-quietly")]
+    [InlineData("update-or-fail")]
+    [InlineData("save-or-ignore")]
+    [InlineData("save-or-ignore-target")]
+    public void PerSaveTouchOptionSkipsOwnersAndDoesNotPersistIntoFutureOperations(string operation)
+    {
+        using var db = OpenDatabase();
+        var post = operation.StartsWith("save-or-ignore", StringComparison.Ordinal) ? new Post() : Model.Find<Post>(db, 1)!;
+        if (!post.Exists) post["user_id"] = 1;
+        post["name"] = "Changed";
+        var values = new Dictionary<string, object?> { ["name"] = "Changed" };
+        var saved = operation switch
+        {
+            "save" => post.Save(db, touch: false),
+            "save-quietly" => post.SaveQuietly(db, touch: false),
+            "save-or-fail" => post.SaveOrFail(db, touch: false),
+            "update" => post.Update(db, values, touch: false),
+            "update-quietly" => post.UpdateQuietly(db, values, touch: false),
+            "update-or-fail" => post.UpdateOrFail(db, values, touch: false),
+            "save-or-ignore" => post.SaveOrIgnore(db, touch: false),
+            "save-or-ignore-target" => post.SaveOrIgnore(db, "id", touch: false),
+            _ => throw new InvalidOperationException()
+        };
+        Assert.True(saved);
+        Assert.False(post.IsDirty());
+        Assert.False(post.RelationLoaded("user"));
+        Assert.Equal("Changed", Model.Find<Post>(db, post.GetKey()!)!["name"]);
+        Assert.Equal(After, Model.Find<Post>(db, post.GetKey()!)!["updated_at"]);
+        Assert.Equal(Before, Model.Find<User>(db, 1)!["updated_at"]);
+        post["name"] = "Next operation";
+        Assert.True(post.Save(db));
+        Assert.Equal(After, Model.Find<User>(db, 1)!["updated_at"]);
+    }
+
+    [Fact]
+    public void TouchFalseRetainsOwnEventsAndIsForwardedInsideCallerTransactions()
+    {
+        using var db = OpenDatabase();
+        var post = Model.Find<Post>(db, 1)!;
+        var events = new EventDispatcher();
+        var observed = new List<string>();
+        post.EventDispatcher = events;
+        foreach (var name in new[] { "saving", "updating", "updated", "saved" })
+            events.Listen("eloquent." + name + ": " + typeof(Post).FullName, _ => { observed.Add(name); });
+        using (var transaction = db.BeginTransaction())
+        {
+            Assert.True(post.UpdateOrFail(db, new Dictionary<string, object?> { ["name"] = "Transactional" }, transaction, touch: false));
+            Assert.Equal(new[] { "saving", "updating", "updated", "saved" }, observed);
+            Assert.Equal(Before, Model.Find<User>(db, 1, transaction)!["updated_at"]);
+            Assert.Equal("Transactional", Model.Find<Post>(db, 1, transaction)!["name"]);
+            transaction.Rollback();
+        }
+        Assert.Equal("Post", Model.Find<Post>(db, 1)!["name"]);
+        Assert.Equal(Before, Model.Find<User>(db, 1)!["updated_at"]);
+    }
+
     private static SqliteConnection OpenDatabase()
     {
         var db = new SqliteConnection("Data Source=:memory:");

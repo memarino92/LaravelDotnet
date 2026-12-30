@@ -4,10 +4,10 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public abstract partial class Model
 {
-    public bool SaveOrIgnore(DbConnection connection, string uniqueBy, DbTransaction? transaction = null) =>
-        SaveOrIgnore(connection, transaction, [uniqueBy]);
+    public bool SaveOrIgnore(DbConnection connection, string uniqueBy, DbTransaction? transaction = null, bool touch = true) =>
+        SaveOrIgnore(connection, transaction, [uniqueBy], touch);
 
-    public bool SaveOrIgnore(DbConnection connection, DbTransaction? transaction = null, IEnumerable<string>? uniqueBy = null)
+    public bool SaveOrIgnore(DbConnection connection, DbTransaction? transaction = null, IEnumerable<string>? uniqueBy = null, bool touch = true)
     {
         if (Exists) throw new InvalidOperationException("Cannot use SaveOrIgnore on an existing model.");
         MergeCachedAccessors();
@@ -27,7 +27,7 @@ public abstract partial class Model
             RefreshSavedAttributes(connection, transaction);
             FireEvent("created", false);
         }
-        FinishSave(connection, transaction);
+        FinishSave(connection, transaction, touch);
         return true;
     }
 }
