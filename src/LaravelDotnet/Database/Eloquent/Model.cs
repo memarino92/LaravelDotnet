@@ -59,6 +59,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     public Model Replicate(IEnumerable<string>? except = null)
     {
         var excluded = new HashSet<string>(except ?? [], StringComparer.Ordinal) { KeyName };
+        excluded.UnionWith(UniqueIds);
         if (CreatedAtColumn is { } created) excluded.Add(created);
         if (UpdatedAtColumn is { } updated) excluded.Add(updated);
         var copy = (Model)(Activator.CreateInstance(GetType()) ??
@@ -73,6 +74,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     public virtual string Table => LaravelDotnet.Support.Str.Plural(
         Regex.Replace(Regex.Replace(GetType().Name, "([A-Z]+)([A-Z][a-z])", "$1_$2"), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant());
     public virtual string KeyName => "id";
+    public virtual string KeyType => "int";
     public virtual string MorphClass => GetType().FullName ?? GetType().Name;
     public virtual bool Incrementing => true;
     public virtual bool UsesSoftDeletes => false;
@@ -336,7 +338,13 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
         accessorCache.Clear();
         return this;
     }
-    private bool TryCast(string key, out string cast) => runtimeCasts.TryGetValue(key, out cast!) || Casts.TryGetValue(key, out cast!);
+    private bool TryCast(string key, out string cast)
+    {
+        if (runtimeCasts.TryGetValue(key, out cast!) || Casts.TryGetValue(key, out cast!)) return true;
+        if (Incrementing && key == KeyName) { cast = KeyType; return true; }
+        cast = "";
+        return false;
+    }
     protected virtual IReadOnlyDictionary<string, IAttributeCast> CustomCasts => new Dictionary<string, IAttributeCast>();
     protected virtual IReadOnlyDictionary<string, ModelAttribute> AttributeAccessors => new Dictionary<string, ModelAttribute>();
     protected virtual IReadOnlyCollection<string> Appends => [];
