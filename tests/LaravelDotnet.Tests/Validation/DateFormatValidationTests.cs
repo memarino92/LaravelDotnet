@@ -97,5 +97,46 @@ public sealed class DateFormatValidationTests
             .Validate(nullable.RootElement).Count);
     }
 
+    [Fact]
+    public void UnixFormatsUseUtcAndDoNotReadRelativeClock()
+    {
+        using var input = JsonDocument.Parse("{\"x\":0}");
+        var validator = new JsonValidator(new Dictionary<string, string> { ["x"] = "date_format:U|date_equals:0" }, options =>
+        {
+            options.TimeZone = TimeZoneInfo.CreateCustomTimeZone("test/+02", TimeSpan.FromHours(2), "test", "test");
+            options.Clock = new UnavailableClock();
+        });
+        Assert.Equal(0, validator.Validate(input.RootElement).Count);
+    }
+
+    [Fact]
+    public void FractionalUnixBoundsAndOrdinalDatesComposeWithBuildersAndComparisons()
+    {
+        var instant = new DateTimeOffset(2024, 1, 2, 3, 4, 5, TimeSpan.FromHours(2)).AddTicks(1234560);
+        var rule = new DateValidationRule().Format("U.u").EqualTo(instant);
+        Assert.Equal("date_format:U.u|date_equals:1704157445.123456", rule.ToString());
+        using var unix = JsonDocument.Parse("{\"x\":\"1704157445.123456\"}");
+        Assert.Equal(0, new JsonValidator(new Dictionary<string, string> { ["x"] = rule.ToString() }).Validate(unix.RootElement).Count);
+        using var ordinal = JsonDocument.Parse("{\"x\":\"2024-59\"}");
+        Assert.Equal(0, new JsonValidator(new Dictionary<string, string> { ["x"] = "date_format:Y-z|before:2024-60|date_equals:2024-02-29" })
+            .Validate(ordinal.RootElement).Count);
+    }
+
+    [Fact]
+    public void ZuluOffsetBoundsAndSignedYearsRoundTrip()
+    {
+        var bound = new DateTime(2000, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        var rule = new DateValidationRule().Format(@"Y-m-d\TH:i:sp").EqualTo(bound);
+        using var input = JsonDocument.Parse("{\"x\":\"2000-01-01T00:00:00Z\"}");
+        Assert.Equal(0, new JsonValidator(new Dictionary<string, string> { ["x"] = rule.ToString() }).Validate(input.RootElement).Count);
+        using var year = JsonDocument.Parse("{\"x\":\"+0001\"}");
+        Assert.Equal(0, new JsonValidator(new Dictionary<string, string> { ["x"] = "date_format:X|date_equals:0001" }).Validate(year.RootElement).Count);
+    }
+
+    private sealed class UnavailableClock : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => throw new InvalidOperationException("Absolute dates do not need a clock.");
+    }
+
     private static JsonValidator Validator(string format) => new(new Dictionary<string, string> { ["x"] = "date_format:" + format });
 }

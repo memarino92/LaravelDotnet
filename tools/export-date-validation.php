@@ -161,6 +161,56 @@ try {
             $cases->captureCurrent();
         }
     }
+    $cases->method = 'extendedDateFormatRegressions';
+    foreach ([
+        ['0', 'U'], ['-1', 'U'], ['+1', 'U'], ['01', 'U'], ['1704157445', 'U'],
+        ['1', 'Y'], ['1', 'H'], ['1', 'm'], ['1', 'd'], ['1', 'y'], ['1', 'u'], ['1', 'v'],
+        ['253402300799', 'U'], ['-62135596800', 'U'],
+        ['1704157445.123456', 'U.u'], ['-1.100000', 'U.u'], ['1704157445.123', 'U.v'],
+        ['1704157445 +02:00', 'U P'], ['+02:00 1704157445', 'P U'],
+        ['1704157445 UTC', 'U e'], ['1704157445 2025', 'U Y'], ['1704157445 2024', 'U Y'],
+        ['2000-01-01 Z', 'Y-m-d p'], ['2000-01-01 +00:00', 'Y-m-d p'],
+        ['2000-01-01 -00:00', 'Y-m-d p'], ['2000-01-01 +00:30', 'Y-m-d p'],
+        ['2000-01-01 +0030', 'Y-m-d p'],
+        ['2024-59', 'Y-z'], ['2023-59', 'Y-z'], ['2024-365', 'Y-z'],
+        ['2024-366', 'Y-z'], ['2024-059', 'Y-z'], ['59-2024', 'z-Y'], ['1-2024', 'z-Y'],
+        ['+2024-01-01', 'X-m-d'], ['2024-01-01', 'X-m-d'],
+        ['2024-01-01', 'x-m-d'], ['+2024-01-01', 'x-m-d'], ['+0001-01-01', 'X-m-d'],
+        ['2024-01-01st', 'Y-m-dS'], ['2024-01-01nd', 'Y-m-dS'], ['st', 'S'], ['ST', 'S'],
+        ['pm 01', 'a h'], ['13 PM', 'H A'], ['00 PM', 'h A'],
+    ] as [$value, $format]) {
+        new RecordingValidator($translator, ['x' => $value], ['x' => 'date_format:'.$format]);
+        $cases->captureCurrent();
+    }
+    $cases->method = 'dateFormatTokenMatrix';
+    $formats = [
+        'Y-m-d', 'Ymd', 'YmdHis', 'y-m-d', 'X-m-d', 'x-m-d', 'Y y', 'y Y',
+        'm', 'd', 'H', 'h', 'i', 's', 'u', 'v', 'Y', 'y', 'X', 'x',
+        'z', 'Y-z', 'z-Y', 'Yz', 'Y F jS', 'D, d M Y', 'l jS F Y',
+        'H:i:s', 'g:i a', 'h:i A', 'a H', 'H A', 'a h',
+        'Y-m-d\TH:i:s.uP', 'Y-m-d\TH:i:s.vp', 'Y-m-d H:i:s e', 'Y-m-d H:i:s T',
+        'U', 'U.u', 'U.v', 'U P', 'P U', 'U Y', 'Y U', 'U Y-m-d H:i:s e',
+    ];
+    foreach ([
+        '1970-01-01 00:00:00.000000+00:00', '1969-12-31 23:59:59.123456+00:00',
+        '2000-02-29 12:34:56.123456+00:00', '2024-02-29 23:59:59.999999+00:00',
+        '2024-01-02 03:04:05.123456+02:00', '0001-01-01 00:00:00.000000+00:00',
+        '9999-12-31 23:59:59.999999+00:00',
+    ] as $stamp) {
+        $date = new DateTimeImmutable($stamp);
+        foreach ($formats as $format) {
+            $declaration = str_contains($format, ',') ? '"'.str_replace('"', '""', $format).'"' : $format;
+            new RecordingValidator($translator, ['x' => $date->format($format)], ['x' => 'date_format:'.$declaration]);
+            $cases->captureCurrent();
+        }
+    }
+    $cases->method = 'adjacentNumericDateFormatRegressions';
+    foreach (['Yj', 'Ym', 'Ymd', 'Yz', 'Hi', 'Yy', 'Xj', 'xj'] as $format) {
+        foreach (['1', '11', '111', '1111', '11111', '000101', '0101', '20241', '20240101', '00010001'] as $value) {
+            new RecordingValidator($translator, ['x' => $value], ['x' => 'date_format:'.$format]);
+            $cases->captureCurrent();
+        }
+    }
 } finally {
     Carbon::setTestNow();
 }
