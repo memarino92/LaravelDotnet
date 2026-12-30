@@ -44,7 +44,7 @@ public partial class ModelQuery<T> where T : Model, new()
         return Update(new Dictionary<string, object?> { [new T().DeletedAtColumn] = null });
     }
 
-    public int? Touch()
+    public virtual int? Touch()
     {
         var model = new T();
         return model.UsesTimestamps() && model.UpdatedAtColumn is { } column ? TouchColumns([column], model) : null;
@@ -62,6 +62,18 @@ public partial class ModelQuery<T> where T : Model, new()
         var names = columns.ToArray();
         Array.ForEach(names, name => ArgumentException.ThrowIfNullOrEmpty(name));
         return names.Length == 0 ? Touch() : TouchColumns(names, new T());
+    }
+
+    internal int? TouchRelated()
+    {
+        var model = new T();
+        if (Model.IsIgnoringTouch(model)) return null;
+        var query = QueryBuilder.Clone();
+        query.ClearModelScopes();
+        return query.Update(connection, new Dictionary<string, object?>
+        {
+            [model.UpdatedAtColumn!] = model.FreshTimestampString()
+        }, transaction);
     }
 
     private int TouchColumns(IEnumerable<string> columns, T model)

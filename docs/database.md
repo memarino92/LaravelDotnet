@@ -275,7 +275,32 @@ Derive from `UuidModel` for UUIDv7 generation using .NET's `Guid.CreateVersion7(
 `Clone()` on `SqliteQueryBuilder` and `ModelQuery<T>` copies the current query for independent changes. Model query clones retain their connection, transaction, relationship parent, scopes, casts, aggregates and eager-loading configuration. Related model types keep their relationship APIs after cloning. `OnClone(query => ...)` registers callbacks invoked with each new clone; callback changes affect the clone. Connections, parent models and application-supplied configuration callbacks remain shared references. Derived query classes can detach their own mutable state through `CopyCloneState()`. [Laravel query clone tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentBuilderTest.php#L2655)
 
 
-`parent.HasMany<Post>(connection)` returns a related model query, inferring a foreign key such as `user_id`. Supply foreign/local keys explicitly when needed. Creating through that query assigns the parent key after guarded filling. `child.BelongsTo<User>(connection).First()` resolves an owner, with optional foreign/owner keys. Lazy loading and additional relationship types remain pending.
+`parent.HasMany<Post>(connection)` returns a related model query, inferring a foreign key such as `user_id`. Supply foreign/local keys explicitly when needed. Creating through that query assigns the parent key after guarded filling. `child.BelongsTo<User>(connection).First()` resolves an owner, with optional foreign/owner keys. Call `GetResults()` to resolve a relationship; named lazy loading is available through `BuildRelationship` and `GetRelated`, as shown below.
+
+Models can declare named relationship factories and the names whose owners should be touched:
+
+```csharp
+class Post : Model
+{
+    protected override IReadOnlyCollection<string> TouchedRelations => ["user"];
+
+    protected override IModelRelation BuildRelationship(
+        string name, DbConnection connection, DbTransaction? transaction) => name switch
+    {
+        "user" => BelongsTo<User>(connection, "user_id",
+            transaction: transaction, relationName: name),
+        _ => base.BuildRelationship(name, connection, transaction)
+    };
+}
+```
+
+`post.Relationship("user", connection, transaction)` builds an `IModelRelation`; `post.GetRelated("user", connection, transaction)` resolves and caches its results, including null. Singular relationships return a model or their configured default; plural relationships return a model list. Factories receive the connection and transaction used by the current operation. Forward them to the relationship constructor. `Touches(name)`, `GetTouchedRelations()` and `SetTouchedRelations(names)` inspect or replace the touch list on an instance. Query eager-loading configuration remains explicit.
+
+A dirty successful save touches configured owners after the child's saved event and before syncing its originals. Deletion touches owners after its cancellable deleting event and before removing the child. `TouchOwners(connection, transaction)` also runs the chain explicitly. Each relation writes its related updated-at timestamp directly, then follows the resolved owners' touch lists. Singular owners emit `saved`; collection owners only continue the chain. Parents' other dirty attributes are never saved, and cached parent attributes are not refreshed. Missing owners end that branch. Both cached inverse relationships and cycles that reload the same database row are protected against recursion. [Laravel parent touch tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentIntegrationTest.php#L3093), [recursive owner traversal](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/src/Illuminate/Database/Eloquent/Concerns/HasRelationships.php#L1003)
+
+Use `using (Model.WithoutTouching<User>()) { ... }` or `WithoutTouchingOn(typeof(User), typeof(Post))` to suppress related timestamp writes for selected model classes and their subclasses. Scopes nest, follow the execution context and unwind on exceptions. They do not disable the child's own timestamps or prevent traversal through a suppressed parent to its ancestors. Models with timestamps disabled or no updated-at column are always ignored for related touches; `IsIgnoringTouch<User>()` reports this state. Quiet child writes still touch parents but suppress parent events during the traversal. All updates and lazy reads use the operation's transaction. `SaveOrFail` rolls the child and owner updates back together on failure. [Laravel no-touch tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentIntegrationTest.php#L3182)
+
+Calling parameterless `Touch()` on a relationship uses these owner-touch rules, which differ from plain model queries: ordinary relationships bypass automatic soft-delete scopes while retaining explicit constraints, and many-to-many relationships select their targets from the constrained pivot membership and retain the related model's default soft-delete scope. Explicit-column touch overloads remain bulk query operations. [Laravel relation touch](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/src/Illuminate/Database/Eloquent/Relations/Relation.php#L293), [many-to-many touch](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/src/Illuminate/Database/Eloquent/Relations/BelongsToMany.php#L1452)
 
 `parent.HasMany<Post>(connection).Save(post)` assigns the parent's current key and persists a new or existing child. It returns the child on success or null when a model event cancels saving. `SaveMany(models)` attempts each save in order and returns the supplied model instances, including any whose saves were cancelled. `CreateMany(records)` creates children through guarded filling and forces the parent's key. These operations use the supplied transaction and do not automatically refresh an already loaded parent collection.
 

@@ -274,6 +274,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
             }
         }
         FireEvent("saved", false);
+        if (IsDirty()) TouchOwners(connection, transaction);
         SyncOriginal();
         return true;
     }
@@ -304,6 +305,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     {
         if (!Exists) return false;
         if (!FireEvent("deleting")) return false;
+        TouchOwners(connection, transaction);
         var query = SetKeysForSaveQuery(new SqliteQueryBuilder(Table));
         if (UsesSoftDeletes && !forceDeleting)
         {

@@ -18,6 +18,6 @@ public sealed class MorphOneRelation<T> : MorphOneOrManyRelation<T> where T : Mo
     public MorphOneRelation<T> WithDefault(IReadOnlyDictionary<string, object?> attributes) =>
         WithDefault(ModelDefault<T>.WithAttributes(attributes));
     public MorphOneRelation<T> WithDefault(Action<T, Model> configure) => WithDefault(ModelDefault<T>.Configure(configure));
-    public T? GetResults() => (Parent.GetAttribute(LocalKeyName) is null ? null : First())
+    public override T? GetResults() => (Parent.GetAttribute(LocalKeyName) is null ? null : First())
         ?? defaultModel?.Create(Parent, EventDispatcher, PrepareForCreate);
 }

@@ -2,7 +2,7 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class BelongsToRelation<T> : ModelQuery<T> where T : Model, new()
+public sealed class BelongsToRelation<T> : ModelRelationQuery<T> where T : Model, new()
 {
     public override BelongsToRelation<T> Clone() => (BelongsToRelation<T>)base.Clone();
 
@@ -15,7 +15,7 @@ public sealed class BelongsToRelation<T> : ModelQuery<T> where T : Model, new()
         WithDefault(ModelDefault<T>.WithAttributes(attributes));
     public BelongsToRelation<T> WithDefault(Action<T, Model> configure) => WithDefault(ModelDefault<T>.Configure(configure));
 
-    public T? GetResults() => (Child.GetAttribute(ForeignKeyName) is null ? null : First())
+    public override T? GetResults() => (Child.GetAttribute(ForeignKeyName) is null ? null : First())
         ?? defaultModel?.Create(Child, EventDispatcher);
 
     public Model Child { get; }

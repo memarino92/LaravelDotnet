@@ -22,6 +22,6 @@ public sealed class HasOneThroughRelation<T, TThrough> : HasOneOrManyThroughRela
     public HasOneThroughRelation<T, TThrough> WithDefault(IReadOnlyDictionary<string, object?> attributes) =>
         WithDefault(ModelDefault<T>.WithAttributes(attributes));
     public HasOneThroughRelation<T, TThrough> WithDefault(Action<T, Model> configure) => WithDefault(ModelDefault<T>.Configure(configure));
-    public T? GetResults() => (Parent.GetAttribute(LocalKey) is null ? null : First())
+    public override T? GetResults() => (Parent.GetAttribute(LocalKey) is null ? null : First())
         ?? defaultModel?.Create(Parent, EventDispatcher);
 }

@@ -2,7 +2,7 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public abstract class HasOneOrManyThroughRelation<T, TThrough> : ModelQuery<T>
+public abstract class HasOneOrManyThroughRelation<T, TThrough> : ModelRelationQuery<T>
     where T : Model, new() where TThrough : Model, new()
 {
     private readonly string relatedTable;
