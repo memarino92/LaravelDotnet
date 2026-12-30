@@ -36,7 +36,7 @@ Register `AddLaravelCsrf()` and apply `WithCsrfProtection()` to endpoints that r
 
 `input.AllInput()` combines input and uploaded files recursively. Populated input values win a collision, while nulls, blank strings, and empty arrays yield to files. `AllInput("profile.name", "profile.avatar")` keeps the requested structure and includes missing keys with null values. `Only` omits missing keys. Use `Input` or `Array()` to read fields alone.
 
-`input.File("avatar")` returns the uploaded `IFormFile` for a single field. Use `input.File("photos.0")` for a member of a bracketed file group, `input.HasFile("photos")` to check the group, and `input.AllFiles()` for the complete file map. File streams belong to the active ASP.NET Core request.
+`input.File("avatar")` returns the uploaded `IFormFile` for a single field. Use `input.File("photos.0")` for a member of a bracketed file group, `input.HasFile("photos")` to check the group, and `input.AllFiles()` for the complete file map. File streams belong to the active ASP.NET Core request. Apply [uploaded-file validation](file-validation.md) to check presence, client extensions and size before an endpoint handler runs.
 
 `input["id"]` reads an input field, then falls back to a route parameter captured with the snapshot. An explicitly null input value takes precedence. `ContainsKey` checks existence, including null values. Indexer assignment and `Remove(key)` update a literal top-level key on the active input source.
 

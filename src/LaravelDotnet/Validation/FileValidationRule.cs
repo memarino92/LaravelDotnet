@@ -1,0 +1,63 @@
+using System.Globalization;
+using LaravelDotnet.Support;
+
+namespace LaravelDotnet.Validation;
+
+/// <summary>Composes metadata checks for ASP.NET Core uploaded files.</summary>
+public sealed class FileValidationRule
+{
+    private sealed record Bound(decimal Value, bool Text);
+    private Bound? minimum, maximum;
+    private string[] extensions = [];
+    private bool required, nullable, bail, sometimes;
+    public FileValidationRule Required(bool value = true) { required = value; return this; }
+    public FileValidationRule Nullable(bool value = true) { nullable = value; return this; }
+    public FileValidationRule Bail(bool value = true) { bail = value; return this; }
+    public FileValidationRule Sometimes(bool value = true) { sometimes = value; return this; }
+    public FileValidationRule Extensions(params string[] values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        if (values.Any(value => value is null)) throw new ArgumentException("Extensions must not be null.", nameof(values));
+        extensions = values.Select(FilePolicy.AsciiLower).ToArray();
+        return this;
+    }
+    public FileValidationRule Min(decimal kilobytes) { minimum = new(kilobytes, false); return this; }
+    public FileValidationRule Min(string size) { minimum = ConvertSize(size); return this; }
+    public FileValidationRule Max(decimal kilobytes) { maximum = new(kilobytes, false); return this; }
+    public FileValidationRule Max(string size) { maximum = ConvertSize(size); return this; }
+    public FileValidationRule Size(decimal kilobytes) { minimum = maximum = new(kilobytes, false); return this; }
+    public FileValidationRule Size(string size) { minimum = maximum = ConvertSize(size); return this; }
+    public FileValidationRule Between(decimal min, decimal max) { minimum = new(min, false); maximum = new(max, false); return this; }
+    public FileValidationRule Between(string min, string max) { minimum = ConvertSize(min); maximum = ConvertSize(max); return this; }
+    public FileValidationRule When(bool condition, Action<FileValidationRule> callback, Action<FileValidationRule>? fallback = null)
+    { ArgumentNullException.ThrowIfNull(callback); if (condition) callback(this); else fallback?.Invoke(this); return this; }
+    public FileValidationRule Unless(bool condition, Action<FileValidationRule> callback, Action<FileValidationRule>? fallback = null) => When(!condition, callback, fallback);
+    public override string ToString()
+    {
+        var rules = new List<string>();
+        if (required) rules.Add("required");
+        if (nullable) rules.Add("nullable");
+        if (bail) rules.Add("bail");
+        if (sometimes) rules.Add("sometimes");
+        rules.Add("file");
+        if (extensions.Length > 0) rules.Add("extensions:" + string.Join(',', extensions));
+        if (minimum is not null && maximum is not null) rules.Add(minimum == maximum ? "size:" + Text(minimum) : "between:" + Text(minimum) + "," + Text(maximum));
+        else if (minimum is not null) rules.Add("min:" + Text(minimum));
+        else if (maximum is not null) rules.Add("max:" + Text(maximum));
+        return string.Join('|', rules);
+    }
+    public bool Passes(object? value) => new FileValidator(new Dictionary<string, string> { ["file"] = ToString() }).Validate(new Dictionary<string, object?> { ["file"] = value }).Count == 0;
+    private static string Text(Bound bound) => bound.Value.ToString("G29", CultureInfo.InvariantCulture);
+    private static Bound ConvertSize(string size)
+    {
+        ArgumentNullException.ThrowIfNull(size);
+        var text = size.Trim().ToLowerInvariant();
+        var multiplier = text.EndsWith("kb", StringComparison.Ordinal) ? 1m : text.EndsWith("mb", StringComparison.Ordinal) ? 1_000m :
+            text.EndsWith("gb", StringComparison.Ordinal) ? 1_000_000m : text.EndsWith("tb", StringComparison.Ordinal) ? 1_000_000_000m : throw new ArgumentException("Invalid file size suffix.", nameof(size));
+        var prefix = PhpNumber.NumericPrefix().Match(text).Value;
+        if (prefix.Length == 0) return new(0, true);
+        if (!decimal.TryParse(prefix, NumberStyles.Float, CultureInfo.InvariantCulture, out var number)) throw new ArgumentException("File size must be finite and representable.", nameof(size));
+        try { return new(decimal.Round(number * multiplier, 0, MidpointRounding.AwayFromZero), true); }
+        catch (OverflowException exception) { throw new ArgumentException("File size is too large.", nameof(size), exception); }
+    }
+}

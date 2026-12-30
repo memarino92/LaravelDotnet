@@ -1,0 +1,131 @@
+using System.Globalization;
+using System.Text.Json;
+using LaravelDotnet.Support;
+using Microsoft.AspNetCore.Http;
+
+namespace LaravelDotnet.Validation;
+
+/// <summary>Configures uploaded-file error messages and labels.</summary>
+public sealed class FileValidationOptions
+{
+    public bool StopOnFirstFailure { get; set; }
+    public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
+    public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
+}
+
+/// <summary>Validates typed request values, preserving IFormFile instances and nested file groups.</summary>
+public sealed class FileValidator
+{
+    private readonly JsonValidator validator;
+    public FileValidator(IReadOnlyDictionary<string, FileValidationRule> rules, Action<FileValidationOptions>? configure = null)
+        : this(Declarations(rules), configure) { }
+    public FileValidator(IReadOnlyDictionary<string, string> rules, Action<FileValidationOptions>? configure = null)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        var options = new FileValidationOptions();
+        configure?.Invoke(options);
+        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value))).ToArray();
+        validator = new JsonValidator(policies.ToDictionary(policy => policy.Key, policy => policy.Name), target =>
+        {
+            target.StopOnFirstFailure = options.StopOnFirstFailure;
+            foreach (var pair in options.Messages) target.Messages[pair.Key] = pair.Value;
+            foreach (var pair in options.Attributes) target.Attributes[pair.Key] = pair.Value;
+            foreach (var policy in policies) target.CustomRules[policy.Name] = new JsonValidationRule(policy.Policy.Validate, implicitRule: true);
+        });
+    }
+    private static Dictionary<string, string> Declarations(IReadOnlyDictionary<string, FileValidationRule> rules)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        if (rules.Values.Any(rule => rule is null)) throw new ArgumentException("File policies must not be null.", nameof(rules));
+        return rules.ToDictionary(pair => pair.Key, pair => pair.Value.ToString(), StringComparer.Ordinal);
+    }
+    public MessageBag Validate(IReadOnlyDictionary<string, object?> input)
+    { ArgumentNullException.ThrowIfNull(input); return validator.ValidateFiles(input); }
+    public void ValidateOrThrow(IReadOnlyDictionary<string, object?> input)
+    { var errors = Validate(input); if (errors.Count > 0) throw new ValidationException(errors); }
+}
+
+internal sealed class FilePolicy
+{
+    private sealed record Constraint(string Name, string[] Parameters, decimal[] Bounds);
+    private readonly Constraint[] constraints;
+    private readonly bool nullable, bail, sometimes;
+    public FilePolicy(string declaration)
+    {
+        ArgumentNullException.ThrowIfNull(declaration);
+        constraints = declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(token =>
+        {
+            var colon = token.IndexOf(':');
+            var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+            var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
+            if (name is not ("file" or "extensions" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
+                throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declaration));
+            var bounds = Array.Empty<decimal>();
+            if (name is "min" or "max" or "size" or "between")
+            {
+                if (parameters.Length != (name == "between" ? 2 : 1)) throw new ArgumentException($"Invalid bounds for [{token}].", nameof(declaration));
+                bounds = parameters.Select(value => decimal.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ? number : throw new ArgumentException($"Invalid bound [{value}].", nameof(declaration))).ToArray();
+            }
+            return new Constraint(name, parameters, bounds);
+        }).ToArray();
+        nullable = constraints.Any(rule => rule.Name == "nullable");
+        bail = constraints.Any(rule => rule.Name == "bail");
+        sometimes = constraints.Any(rule => rule.Name == "sometimes");
+    }
+    public void Validate(JsonFieldValidationContext context)
+    {
+        var value = context.NativeValue;
+        var missing = context.Value.ValueKind == JsonValueKind.Undefined;
+        if (missing && sometimes) return;
+        var blank = value is string text && text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
+        var file = value as IFormFile;
+        foreach (var rule in constraints)
+        {
+            if (rule.Name is "bail" or "nullable" or "sometimes") continue;
+            if (rule.Name != "required" && (missing || blank || nullable && value is null)) continue;
+            string? error = null;
+            switch (rule.Name)
+            {
+                case "required":
+                    if (missing || value is null || blank || Arr.Accessible(value) && !Arr.Entries(value!).Any()) error = "The :attribute field is required.";
+                    break;
+                case "file": if (file is null) error = "The :attribute field must be a file."; break;
+                case "extensions":
+                    var extension = file is null ? "" : Extension(file.FileName);
+                    if (file is null || !rule.Parameters.Contains("php", StringComparer.Ordinal) && BlockedPhp.Contains(extension.Trim()) || !rule.Parameters.Contains(extension, StringComparer.Ordinal))
+                        error = "The :attribute field must have one of the following extensions: :values.";
+                    break;
+                default:
+                    var size = file is null ? JsonValidator.NativeFileMeasure(context.Value) : file.Length / 1024m;
+                    var valid = rule.Name switch
+                    {
+                        "min" => size >= rule.Bounds[0], "max" => size <= rule.Bounds[0], "size" => size == rule.Bounds[0],
+                        _ => size >= rule.Bounds[0] && size <= rule.Bounds[1]
+                    };
+                    if (!valid)
+                    {
+                        var unit = file is null ? "characters" : "kilobytes";
+                        error = rule.Name switch
+                        {
+                            "min" => "The :attribute field must be at least :min " + unit + ".",
+                            "max" => "The :attribute field must not be greater than :max " + unit + ".",
+                            "size" => "The :attribute field must be :size " + unit + ".",
+                            _ => "The :attribute field must be between :min and :max " + unit + "."
+                        };
+                    }
+                    break;
+            }
+            if (error is null) continue;
+            context.FailNative(rule.Name, error, rule.Parameters);
+            if (rule.Name == "required" || bail) break;
+        }
+    }
+    private static readonly HashSet<string> BlockedPhp = new(StringComparer.Ordinal) { "php", "php3", "php4", "php5", "php7", "php8", "phtml", "phar" };
+    private static string Extension(string name)
+    {
+        var start = Math.Max(name.LastIndexOf('/'), name.LastIndexOf('\\')) + 1;
+        var dot = name.LastIndexOf('.');
+        return dot < start ? "" : AsciiLower(name[(dot + 1)..]);
+    }
+    internal static string AsciiLower(string value) => string.Concat(value.Select(character => character is >= 'A' and <= 'Z' ? (char)(character + ('a' - 'A')) : character));
+}

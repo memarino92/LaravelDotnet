@@ -22,7 +22,7 @@ public sealed partial class JsonValidator
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
         Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
         Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique, Timezone, DateFormat,
-        Date, DateEquals, Email, ActiveUrl, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
+        Date, DateEquals, Email, ActiveUrl, File, Extensions, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -36,6 +36,7 @@ public sealed partial class JsonValidator
         public bool Nullable { get; } = Rules.Any(r => r.Kind == Rule.Nullable);
         public bool Bail { get; } = Rules.Any(r => r.Kind == Rule.Bail);
         public bool Numeric { get; } = Rules.Any(r => r.Kind is Rule.Integer or Rule.Numeric or Rule.IntegerStrict or Rule.NumericStrict or Rule.Decimal);
+        public bool File { get; } = Rules.Any(r => r.Kind == Rule.File);
         public bool Array { get; } = Rules.Any(r => r.Kind is Rule.Array or Rule.List);
     }
     private readonly Func<string, bool>? activeUrlResolver;
@@ -58,6 +59,7 @@ public sealed partial class JsonValidator
         public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
         public Func<DateTimeOffset>? ResolveNow { get; init; }
         public DateTimeOffset Now => now ??= ResolveNow?.Invoke() ?? Clock.GetUtcNow();
+        public object? NativeRoot { get; init; }
         public JsonElement Root { get; set; } = root;
         public Field[] Fields { get; set; } = fields;
         public ValidationMessages Messages { get; } = messages;
@@ -122,13 +124,14 @@ public sealed partial class JsonValidator
         RunValidation(input, resolvePresence: resolvePresence).Errors;
 
     private ValidationRun RunValidation(JsonElement input, IPresenceVerifier? verifier = null, Func<IPresenceVerifier?>? resolvePresence = null,
-        string[]? nestedPath = null, ValidationRun? parent = null)
+        string[]? nestedPath = null, ValidationRun? parent = null, object? nativeInput = null)
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean)];
         var run = new ValidationRun(input, runFields, parent is null ? messages : parent.Messages.WithOverrides(messages))
         {
+            NativeRoot = nativeInput ?? parent?.NativeRoot,
             PresenceVerifier = verifier ?? presenceVerifier ?? parent?.PresenceVerifier,
             ResolvePresence = resolvePresence ?? (parent is null ? null : () => parent.PresenceVerifier ??= parent.ResolvePresence?.Invoke()),
             Clock = parent is null || clockConfigured ? clock : parent.Clock,
@@ -458,9 +461,11 @@ public sealed partial class JsonValidator
                 if (custom.IsDependent)
                     parameters = parameters.Select(parameter => (string?)string.Join('.',
                         ResolveOtherPath(ParsePath(parameter ?? ""), field, path).Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray();
+                var nativeValue = ReadNativeValue(run.NativeRoot, path);
                 var context = new JsonFieldValidationContext(key, value, root, parameters, errors,
                     message => run.Messages.Format(check, field, path, value, run, message),
-                    child => child.RunValidation(root, nestedPath: path, parent: run).Errors, field.Nullable);
+                    child => child.RunValidation(root, nestedPath: path, parent: run).Errors, field.Nullable, nativeValue,
+                    (name, message, arguments) => FormatNativeFailure(name, message, arguments, nativeValue, field, path, value, run));
                 var count = errors.Count;
                 custom.Apply(context);
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;

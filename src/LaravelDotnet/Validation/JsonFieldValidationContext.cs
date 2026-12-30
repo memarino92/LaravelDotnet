@@ -8,8 +8,9 @@ public sealed class JsonFieldValidationContext
 {
     private readonly Func<string, string> format;
     private readonly Func<JsonValidator, MessageBag> validateNested;
+    private readonly Func<string, string, string?[], string> formatNative;
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
-        Func<string, string> format, Func<JsonValidator, MessageBag> validateNested, bool nullable)
+        Func<string, string> format, Func<JsonValidator, MessageBag> validateNested, bool nullable, object? nativeValue, Func<string, string, string?[], string> formatNative)
     {
         Attribute = attribute;
         Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
@@ -19,6 +20,8 @@ public sealed class JsonFieldValidationContext
         this.format = format;
         this.validateNested = validateNested;
         IsNullable = nullable;
+        NativeValue = nativeValue;
+        this.formatNative = formatNative;
     }
 
     public string Attribute { get; }
@@ -26,6 +29,12 @@ public sealed class JsonFieldValidationContext
     public JsonElement Input { get; }
     public IReadOnlyList<string?> Parameters { get; }
     public MessageBag Errors { get; }
+    internal object? NativeValue { get; }
+    internal void FailNative(string name, string message, params string?[] parameters)
+    {
+        HasFailed = true;
+        Errors.Add(Attribute, formatNative(name, message, parameters));
+    }
     internal bool IsNullable { get; }
     internal bool HasFailed { get; private set; }
 
