@@ -6,9 +6,12 @@ namespace LaravelDotnet.Auth;
 public sealed class AuthenticationManager(IHttpContextAccessor accessor, LaravelDotnet.Events.EventDispatcher? events = null)
 {
     private readonly Dictionary<string, AuthenticationGuard> guards = new(StringComparer.Ordinal);
+    private string? defaultScheme;
+    public void ShouldUse(string? scheme) => defaultScheme = scheme;
 
     public AuthenticationGuard Guard(string? scheme = null)
     {
+        scheme ??= defaultScheme;
         var key = scheme ?? "";
         if (guards.TryGetValue(key, out var guard)) return guard;
         var context = accessor.HttpContext ?? throw new InvalidOperationException("Authentication guards require an active HTTP request.");

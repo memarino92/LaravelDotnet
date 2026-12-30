@@ -18,7 +18,11 @@ public sealed class CookieAuthenticationTests
     {
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseUrls("http://127.0.0.1:0");
-        builder.Services.AddAuthentication("web").AddCookie("web", options => options.Cookie.Name = "laraveldotnet_test");
+        builder.Services.AddAuthentication("web").AddCookie("web", options =>
+        {
+            options.Cookie.Name = "laraveldotnet_test";
+            options.Events.OnRedirectToLogin = context => { context.Response.StatusCode = 401; return Task.CompletedTask; };
+        });
         builder.Services.AddLaravelAuthentication();
         builder.Services.AddLaravelAuthorization((_, gate) => gate.Define("view", (_, _) => true));
         await using var app = builder.Build();
@@ -31,6 +35,8 @@ public sealed class CookieAuthenticationTests
         });
         app.MapGet("/user", async (AuthenticationManager manager) => await manager.Guard("web").IdAsync() ?? "guest");
         app.MapGet("/protected", () => "allowed").WithAbility("view");
+        app.MapGet("/authenticated", async (AuthenticationManager manager) => await manager.Guard().IdAsync())
+            .WithAuthentication("web");
         app.MapPost("/logout", async (AuthenticationManager manager) =>
         {
             await manager.Guard("web").LogoutAsync();
@@ -40,6 +46,8 @@ public sealed class CookieAuthenticationTests
         using var handler = new HttpClientHandler { CookieContainer = new CookieContainer() };
         using var client = new HttpClient(handler) { BaseAddress = new Uri(app.Urls.Single()) };
         Assert.Equal("guest", await client.GetStringAsync("/user"));
+        using (var unauthenticated = await client.GetAsync("/authenticated"))
+            Assert.Equal(HttpStatusCode.Unauthorized, unauthenticated.StatusCode);
         using (var denied = await client.GetAsync("/protected"))
             Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
         using (var login = await client.PostAsync("/login", null))
@@ -49,6 +57,7 @@ public sealed class CookieAuthenticationTests
                 cookie.Contains("laraveldotnet_test=", StringComparison.Ordinal) && cookie.Contains("expires=", StringComparison.OrdinalIgnoreCase));
         }
         Assert.Equal("42", await client.GetStringAsync("/user"));
+        Assert.Equal("42", await client.GetStringAsync("/authenticated"));
         Assert.Equal("allowed", await client.GetStringAsync("/protected"));
         using var logout = await client.PostAsync("/logout", null);
         Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
