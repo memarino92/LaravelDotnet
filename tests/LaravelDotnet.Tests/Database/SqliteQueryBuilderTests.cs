@@ -132,6 +132,28 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void NegatesNestedWhereGroups()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereNot(group => group.Where("email", "foo"));
+        Assert.Equal("select * from \"users\" where not (\"email\" = @p0)", query.ToSql());
+        query = new SqliteQueryBuilder("users").Where("name", "bar").WhereNot(group => group.Where("email", "foo"));
+        Assert.Equal("select * from \"users\" where \"name\" = @p0 and not (\"email\" = @p1)", query.ToSql());
+        query = new SqliteQueryBuilder("users").Where("name", "bar").OrWhereNot(group => group.Where("email", "foo"));
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"name\" = @p0 or not (\"email\" = @p1)", command.CommandText);
+        Assert.Equal("bar", command.Parameters["@p0"].Value);
+        Assert.Equal("foo", command.Parameters["@p1"].Value);
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(name, email); insert into users values ('bar','foo'), ('baz','foo'), ('baz','other')";
+        setup.ExecuteNonQuery();
+        Assert.Equal(2L, query.Count(db));
+        Assert.Equal(1L, new SqliteQueryBuilder("users")
+            .WhereNot(group => group.Where("name", "bar").OrWhere("email", "foo")).Count(db));
+    }
+
+    [Fact]
     public void GroupsNestedWhereConditionsWithBindings()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

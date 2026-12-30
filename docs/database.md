@@ -118,6 +118,8 @@ Supply raw expression values as additional arguments, for example `HavingRaw("co
 
 Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. For example, `Where(group => group.Where("name", "a").OrWhere("name", "b"))` matches either name as one condition. Groups can nest and retain their bound values.
 
+`WhereNot(group => group.Where("name", "a").OrWhere("name", "b"))` negates the entire group. `OrWhereNot` combines a negated group with preceding conditions using OR.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
