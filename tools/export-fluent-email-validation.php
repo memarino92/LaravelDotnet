@@ -47,6 +47,7 @@ class FluentEmailCases
             }
             $this->rows[] = ['source' => $this->method, 'input' => [self::ATTRIBUTE => $value], 'rules' => [self::ATTRIBUTE => implode('|', $declarations)],
                 'policy' => $rule instanceof Email ? get_object_vars($rule) : null, 'valid' => $actual, 'upstreamExpected' => $expected];
+            if (count($declarations) > 1) $this->rows[array_key_last($this->rows)]['additionalRules'] = array_slice($declarations, 1);
             if ($customValidationMessage !== null) {
                 $this->rows[array_key_last($this->rows)]['customMessage'] = $customValidationMessage;
                 $this->rows[array_key_last($this->rows)]['messages'] = $expectedMessages;
@@ -56,7 +57,7 @@ class FluentEmailCases
 }
 $source = file_get_contents($argv[1].'/ValidationEmailRuleTest.php');
 preg_match_all('/    public function (test\w+)\(([^)]*)\)/', $source, $matches, PREG_SET_ORDER);
-$excluded = ['testValidateMxRecord', 'testCombiningRules', 'testMacro'];
+$excluded = ['testValidateMxRecord', 'testCombiningRules'];
 $methods = []; $declarations = '';
 foreach ($matches as $signature) {
     $method = $signature[1];

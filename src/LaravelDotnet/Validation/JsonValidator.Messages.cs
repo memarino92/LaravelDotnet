@@ -36,6 +36,17 @@ public sealed partial class JsonValidator
                 pair => pair.Value ?? throw new ArgumentException("Message replacers must not be null."), StringComparer.Ordinal);
         }
 
+        private ValidationMessages(ValidationMessages inherited, ValidationMessages local)
+        {
+            templates = [.. local.templates, .. inherited.templates];
+            attributes = [.. local.attributes, .. inherited.attributes];
+            values = new(inherited.values, StringComparer.Ordinal);
+            foreach (var pair in local.values) values[pair.Key] = pair.Value;
+            replacers = new(inherited.replacers, StringComparer.Ordinal);
+            foreach (var pair in local.replacers) replacers[pair.Key] = pair.Value;
+        }
+        public ValidationMessages WithOverrides(ValidationMessages local) => new(this, local);
+
         private static string EncodeKey(string text) => text.Replace("%", "%25").Replace(".", "%2E").Replace("*", "%2A").Replace("\\", "%5C");
         private static string Identity(IEnumerable<string> path) => string.Join('.', path.Select(EncodeKey));
 
