@@ -132,6 +132,24 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void GroupsConditionCollectionsAndNegatesTheWholeGroup()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var conditions = new ValueComparison[] { new("foo", 1), new("bar", "<", 2) };
+        var query = new SqliteQueryBuilder("users").WhereNot(conditions);
+        Assert.Equal("select * from \"users\" where not (\"foo\" = @p0 and \"bar\" < @p1)", query.ToSql());
+        using var command = query.CreateCommand(db);
+        Assert.Equal(1, command.Parameters["@p0"].Value);
+        Assert.Equal(2, command.Parameters["@p1"].Value);
+        var dictionary = new Dictionary<string, object?> { ["foo"] = 1, ["bar"] = 2 };
+        Assert.Equal("select * from \"users\" where not (\"foo\" = @p0 and \"bar\" = @p1)",
+            new SqliteQueryBuilder("users").WhereNot(dictionary).ToSql());
+        Assert.Equal("select * from \"users\" where (\"foo\" = @p0 or \"bar\" < @p1)",
+            new SqliteQueryBuilder("users").OrWhere(conditions).ToSql());
+        Assert.Equal("select * from \"users\"", new SqliteQueryBuilder("users").Where(Array.Empty<ValueComparison>()).ToSql());
+    }
+
+    [Fact]
     public void NegatesNestedWhereGroups()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
