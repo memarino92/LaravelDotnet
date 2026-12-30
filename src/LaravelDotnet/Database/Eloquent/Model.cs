@@ -139,16 +139,15 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         return query;
     }
 
-    public ModelQuery<T> BelongsTo<T>(DbConnection connection, string? foreignKey = null, string? ownerKey = null,
-        DbTransaction? transaction = null) where T : Model, new()
+    public BelongsToRelation<T> BelongsTo<T>(DbConnection connection, string? foreignKey = null, string? ownerKey = null,
+        DbTransaction? transaction = null, string? relationName = null) where T : Model, new()
     {
         var related = new T();
+        relationName ??= SnakeName(typeof(T).Name);
         ownerKey ??= related.KeyName;
-        foreignKey ??= SnakeName(typeof(T).Name) + "_" + ownerKey;
-        var query = new ModelQuery<T>(connection, transaction) { EventDispatcher = EventDispatcher };
-        query.Where(ownerKey, GetAttribute(foreignKey));
-        query.QueryBuilder.WhereNotNull(ownerKey);
-        return query;
+        foreignKey ??= relationName + "_" + ownerKey;
+        return new(this, connection, foreignKey, ownerKey, relationName, transaction)
+            { EventDispatcher = EventDispatcher };
     }
 
     private static string SnakeName(string name) =>

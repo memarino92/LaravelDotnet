@@ -2,7 +2,7 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class ModelQuery<T> where T : Model, new()
+public class ModelQuery<T> where T : Model, new()
 {
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;
