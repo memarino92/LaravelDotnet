@@ -8,6 +8,7 @@ namespace LaravelDotnet.Tests.Auth;
 
 public sealed class AuthorizationHttpTests
 {
+    private enum Ability { [System.Runtime.Serialization.EnumMember(Value = "hidden")] Hidden }
     [Fact]
     public async Task DefaultAndThrownDenialsReachEndpointResponses()
     {
@@ -47,7 +48,7 @@ public sealed class AuthorizationHttpTests
         var calls = 0;
         app.MapGet("/posts/{id:int}", (int id) => { calls++; return id; })
             .WithAbility("view", invocation => [invocation.GetArgument<int>(0)]);
-        app.MapGet("/hidden", () => "secret").WithAbility("hidden");
+        app.MapGet("/hidden", () => "secret").WithAbility(Ability.Hidden);
         await app.StartAsync();
         using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
         using var allowed = await client.GetAsync("/posts/1");
