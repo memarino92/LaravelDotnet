@@ -10,7 +10,14 @@ public sealed class EloquentRouteModelResolver<T>(DbConnection connection) : IRo
     {
         cancellationToken.ThrowIfCancellationRequested();
         var model = new T();
-        var result = Model.Query<T>(connection).Where(bindingField ?? model.RouteKeyName, key).First();
-        return ValueTask.FromResult(result);
+        try
+        {
+            var query = model.ResolveRouteBindingQuery(Model.Query<T>(connection), key, bindingField);
+            return ValueTask.FromResult(query.First());
+        }
+        catch (ModelNotFoundException)
+        {
+            return ValueTask.FromResult<T?>(null);
+        }
     }
 }
