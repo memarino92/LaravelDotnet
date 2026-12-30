@@ -164,6 +164,8 @@ Cursor ordering can reference selected aliases, including `SelectRaw("id + ? as 
 
 `GetForeignKeys(table)` returns ordered local/referenced columns, referenced tables, and normalized update/delete actions. `HasForeignKey(table, columns)` checks an exact local-column sequence. SQLite metadata supplies no constraint names or foreign schemas, so those properties are null. Omitted referenced columns are represented by null entries.
 
+`Rename(from, to)`, `Drop(table)`, and `DropIfExists(table)` execute SQLite table operations with quoted identifiers. Rename keeps the table in its current schema. Operations participate in the constructor transaction, allowing rollback.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
