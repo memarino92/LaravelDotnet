@@ -240,6 +240,8 @@ Cached accessor values with setters are merged back into raw attributes before d
 
 Models implement `IUrlRoutable`. Override `RouteKeyName` for slug URLs, or use explicit binding fields. Register `EloquentRouteModelResolver<User>` as the scoped `IRouteModelResolver<User>` service with an open scoped `DbConnection` to resolve incoming `RouteModel<User>` parameters through Eloquent queries. Scoped child bindings and soft-delete route options remain pending.
 
+Standard `JsonSerializer.Serialize(model)` uses model attribute/relation serialization, including hidden fields, through a model converter. This also applies to models inside paginator JSON. JSON deserialization into models is intentionally explicit through attribute assignment/hydration APIs so mass-assignment rules can be chosen by the caller.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

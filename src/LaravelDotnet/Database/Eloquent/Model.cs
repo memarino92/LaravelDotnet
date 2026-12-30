@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Database.Eloquent;
 
+[System.Text.Json.Serialization.JsonConverter(typeof(ModelJsonConverterFactory))]
 public abstract class Model : LaravelDotnet.Routing.IUrlRoutable
 {
     public virtual string RouteKeyName => KeyName;

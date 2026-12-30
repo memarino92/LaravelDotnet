@@ -6,6 +6,27 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+
+    [Fact]
+    public void UsesModelVisibilityInStandardJsonSerializationAndPages()
+    {
+        var user = new User();
+        user["name"] = "Taylor";
+        user["password"] = "secret";
+        user.MakeHidden("password");
+        user.SetRelation("posts", new[] { new Post() });
+        using (var json = System.Text.Json.JsonDocument.Parse(System.Text.Json.JsonSerializer.Serialize(user)))
+        {
+            Assert.Equal("Taylor", json.RootElement.GetProperty("name").GetString());
+            Assert.False(json.RootElement.TryGetProperty("password", out _));
+            Assert.False(json.RootElement.TryGetProperty("Exists", out _));
+            Assert.Equal(1, json.RootElement.GetProperty("posts").GetArrayLength());
+        }
+        var page = new LaravelDotnet.Pagination.LengthAwarePaginator<User>([user], 1, 15);
+        using var paged = System.Text.Json.JsonDocument.Parse(page.ToJson());
+        Assert.Equal("Taylor", paged.RootElement.GetProperty("data")[0].GetProperty("name").GetString());
+        Assert.False(paged.RootElement.GetProperty("data")[0].TryGetProperty("password", out _));
+    }
     private sealed class RoutablePost : Model
     {
         public override string Table => "posts";
