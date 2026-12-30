@@ -184,6 +184,10 @@ Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define gen
 
 `GetTables()` lists user tables across attached schemas, including temporary tables. Pass a schema to filter. `GetTableListing()` returns qualified names by default, with `schemaQualified: false` for bare names. `GetViews(schema)` returns view names and SQL definitions. Table-size metadata remains pending.
 
+## Running migrations
+
+`Migration` pairs a unique name with Up/Down callbacks receiving a connection and transaction. `new SqliteMigrator(connection).Run(migrations)` sorts by name, skips applied migrations, and records each successful Up callback in the same transaction. A failed migration rolls back its schema/data and history. Previously completed migrations remain applied. Pass `step: true` for one batch per migration. Rollback orchestration remains pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
