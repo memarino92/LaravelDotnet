@@ -71,6 +71,7 @@ public sealed partial class JsonValidator
             "string" => Rule.String, "integer" => Rule.Integer, "numeric" => Rule.Numeric, "decimal" => Rule.Decimal,
             "gt" => Rule.Gt, "gte" => Rule.Gte, "lt" => Rule.Lt, "lte" => Rule.Lte, _ => kind
         };
+        if (name == "multiple_of") kind = Rule.MultipleOf;
         var references = HasPresenceReferences(kind)
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
         var comparison = kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte;

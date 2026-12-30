@@ -173,7 +173,7 @@ public sealed partial class JsonValidator
                     };
                     break;
                 case Rule.Decimal: message = message.Replace(":decimal", check.Places!.Display); break;
-                case Rule.MultipleOf: message = Variants(message, "value", Parameter(0)); break;
+                case Rule.MultipleOf: message = message.Replace(":value", Parameter(0), StringComparison.Ordinal); break;
                 case Rule.Encoding: message = message.Replace(":encoding", Parameter(0)); break;
                 case Rule.Dimensions:
                     foreach (var pair in ImageDimensionsConstraint.Named(parameters)) message = message.Replace(":" + pair.Key, pair.Value ?? "", StringComparison.Ordinal);
