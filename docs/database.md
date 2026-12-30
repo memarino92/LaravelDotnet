@@ -226,6 +226,8 @@ Date casts `date`/`immutable_date` return midnight UTC `DateTimeOffset` values. 
 
 `Replicate(except)` creates an unsaved model copy, excluding its primary key, created/updated timestamps, and optional additional attributes. Loaded relation values are copied into an independent relation map, and a replicating event is emitted. Use `SetRelation`, `GetRelation`, `RelationLoaded`, and `UnsetRelation` to manage loaded state. Relation serialization and batch eager loading remain pending.
 
+`Model.Query<User>(connection).WithHasMany<Post>("posts").Get()` loads children for all returned parents with one related query and caches arrays in each model’s relation map. Override foreign/local keys or supply a related-query callback to constrain children. Missing matches produce empty arrays. `First` also applies configured eager loads.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

@@ -7,6 +7,33 @@ public sealed class ModelQuery<T> where T : Model, new()
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;
     private readonly Dictionary<string, object?> creationAttributes = [];
+    private readonly List<Action<IReadOnlyList<T>>> eagerLoads = [];
+
+    public ModelQuery<T> WithHasMany<TRelated>(string name, string? foreignKey = null, string? localKey = null,
+        Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        var parent = new T();
+        foreignKey ??= parent.GetForeignKey();
+        localKey ??= parent.KeyName;
+        eagerLoads.Add(models =>
+        {
+            var keys = models.Select(model => model.GetAttribute(localKey)).Where(value => value is not null).Distinct().ToArray();
+            var related = new ModelQuery<TRelated>(connection, transaction) { EventDispatcher = EventDispatcher };
+            related.QueryBuilder.WhereIn(foreignKey, keys);
+            configure?.Invoke(related);
+            var children = keys.Length == 0 ? [] : related.Get();
+            static string? MatchKey(object? value) => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
+            var lookup = children.Where(child => child.GetAttribute(foreignKey) is not null)
+                .ToLookup(child => MatchKey(child.GetAttribute(foreignKey)), StringComparer.Ordinal);
+            foreach (var model in models)
+            {
+                var key = model.GetAttribute(localKey);
+                model.SetRelation(name, key is null ? Array.Empty<TRelated>() : lookup[MatchKey(key)].ToArray());
+            }
+        });
+        return this;
+    }
 
     internal ModelQuery<T> WithCreationAttribute(string key, object? value)
     {
@@ -28,8 +55,13 @@ public sealed class ModelQuery<T> where T : Model, new()
     public ModelQuery<T> Where(string column, string comparison, object? value) { QueryBuilder.Where(column, comparison, value); return this; }
     public ModelQuery<T> OrderBy(string column, string direction = "asc") { QueryBuilder.OrderBy(column, direction); return this; }
     public ModelQuery<T> Limit(long count) { QueryBuilder.Limit(count); return this; }
-    public IReadOnlyList<T> Get() => QueryBuilder.Get(connection, transaction: transaction).Select(Hydrate).ToArray();
-    public T? First() => QueryBuilder.First(connection, transaction: transaction) is { } row ? Hydrate(row) : null;
+    public IReadOnlyList<T> Get()
+    {
+        var models = QueryBuilder.Get(connection, transaction: transaction).Select(Hydrate).ToArray();
+        foreach (var load in eagerLoads) load(models);
+        return models;
+    }
+    public T? First() => Limit(1).Get().FirstOrDefault();
     public T? Find(object id) => Where(new T().KeyName, id).First();
     public T FirstOrFail() => First() ?? throw new ModelNotFoundException(typeof(T));
     public T FindOrFail(object id) => Find(id) ?? throw new ModelNotFoundException(typeof(T), [id]);

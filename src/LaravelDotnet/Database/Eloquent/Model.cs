@@ -65,6 +65,7 @@ public abstract class Model
         return true;
     }
     public object? GetKey() => GetAttribute(KeyName);
+    public string GetForeignKey() => SnakeName(GetType().Name) + "_" + KeyName;
 
     public ModelQuery<T> HasMany<T>(DbConnection connection, string? foreignKey = null, string? localKey = null,
         DbTransaction? transaction = null) where T : Model, new()

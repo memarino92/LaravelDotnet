@@ -8,6 +8,31 @@ public sealed class EloquentModelTests
     private sealed class User : Model { public override bool Timestamps => false; }
 
     [Fact]
+    public void EagerLoadsChildrenAcrossMultipleParents()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new LaravelDotnet.Database.SqliteSchemaBuilder(db);
+        schema.Create("users", table => { table.Id(); table.String("name"); });
+        schema.Create("posts", table => { table.Id(); table.Integer("user_id"); table.String("title"); });
+        foreach (var name in new[] { "A", "B", "C" })
+        {
+            var user = new User();
+            user["name"] = name;
+            user.Save(db);
+            if (name != "C")
+                user.HasMany<Post>(db).Create(new Dictionary<string, object?> { ["title"] = name });
+        }
+        var users = Model.Query<User>(db).OrderBy("id").WithHasMany<Post>("posts").Get();
+        Assert.All(users, user => Assert.True(user.RelationLoaded("posts")));
+        Assert.Equal("A", Assert.Single(Assert.IsType<Post[]>(users[0]["posts"]))["title"]);
+        Assert.Equal("B", Assert.Single(Assert.IsType<Post[]>(users[1]["posts"]))["title"]);
+        Assert.Empty(Assert.IsType<Post[]>(users[2]["posts"]));
+        var filtered = Model.Query<User>(db).WithHasMany<Post>("posts", configure: query => query.Where("title", "B")).First()!;
+        Assert.Empty(Assert.IsType<Post[]>(filtered["posts"]));
+    }
+
+    [Fact]
     public void ReplicatesAttributesAndLoadedRelationsWithoutPersistedIdentity()
     {
         var user = Model.Hydrate<User>(new Dictionary<string, object?>
