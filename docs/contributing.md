@@ -44,6 +44,8 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `file-validation` | Replays 55 assertions from seventeen file test methods plus 2,385 metadata/content/image/builder cases and three rejected size suffixes using temporary Symfony uploads |
 | `mime-extensions` | Imports all 1,848 preferred extensions from pinned Symfony Mime v8.2.3 |
 | `libgnurx-source` | Packages hash-pinned corresponding source, licenses and Windows build instructions with deterministic ZIP metadata |
+| `encoding-byte-validity` | Records byte-language membership for the 79 canonical encodings in the PHP 8.4.29 mbstring reference, including exhaustive one/two-byte, CJK multibyte and shifted UTF-7/HZ units |
+| `encoding-validation` | Evaluates 607 byte samples through Laravel's file-content encoding rule for all 79 names, plus invalid-name exceptions |
 | `password-validation` | Replays 130 assertions from 18 password test methods plus 96 presence/bail cases with an offline compromise verifier |
 | `email-validation` | Replays pinned Laravel email syntax assertions and edge matrices |
 | `fluent-email-validation` | Replays 330 cases from 25 fluent email methods, including added constraints; records one source/runtime disagreement explicitly |
@@ -61,9 +63,11 @@ Timezone validation embeds identifier metadata from [timelib 2026.03](https://gi
 
 ## Run the pinned validation reference
 
-The reference tooling in `tools/reference-validation` uses Composer's lock file to pin the PHP dependency graph. All Illuminate components are fixed to Laravel 13.45.0. Install it with PHP 8.3+ and Composer using `composer install --working-dir=tools/reference-validation --no-interaction --prefer-dist --no-scripts`. Vendor files stay ignored and are not part of the .NET package. PHP needs the extensions required by that lock file, including mbstring; file-content cases also require fileinfo.
+The reference tooling in `tools/reference-validation` uses Composer's lock file to pin the PHP dependency graph. All Illuminate components are fixed to Laravel 13.45.0. Use PHP 8.4.29, the pinned mbstring byte-validation reference, and install dependencies with `composer install --working-dir=tools/reference-validation --no-interaction --prefer-dist --no-scripts`. Vendor files stay ignored and are not part of the .NET package. PHP needs the extensions required by that lock file, including mbstring; file-content cases also require fileinfo. The manual workflow sets up PHP 8.4.29 with a SHA-pinned Node 24 action.
 
 Then run `./tools/fixtures.ps1 -Suite date-validation -Check` (omit `-Check` to regenerate). `-Php` selects a PHP executable, and `-ReferenceAutoload` can select an existing reference installation's `vendor/autoload.php`. The manual verification workflow installs the locked reference before checking fixtures; automatic CI stays paused.
+
+Encoding reference names and source provenance are pinned under `dependencies.mbstring`. Byte-validity data consists of observed membership facts; it does not embed PHP source or require PHP in the .NET application. The Laravel fixture adapter supplies `File` instances with in-memory content so NUL/whitespace bytes are inspected rather than skipped as blank string fields. The exporters capture only the known deprecated transfer-encoding calls and the empty-name `mb_strtolower(null)` case, verifying their counts. Other warnings and exceptions remain visible. The public file-encoding API is still in progress until the remaining stateful families and stream integration are complete.
 
 The exporter verifies the installed validation trait against the hash-checked pinned source, extracts seven named test methods, and runs their original assertions against Laravel. It freezes Carbon and built-in date/no-argument DateTime construction at 2018-01-01 UTC for repeatability. Its checked-in fixture records the 161 original assertions (141 JSON-representable cases and 20 native PHP DateTime cases), plus 593 additional date regressions evaluated by the same locked runtime. These include a deterministic 45-format/seven-instant matrix and adjacent numeric-field cases; the fixture contains 734 JSON cases in total. Native cases are marked explicitly for future typed-value APIs; serializing a DateTime object to a JSON string does not preserve its original validation behavior.
 
