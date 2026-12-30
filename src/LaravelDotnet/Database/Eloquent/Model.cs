@@ -86,6 +86,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     public virtual string DeletedAtColumn => "deleted_at";
     private bool forceDeleting;
     public bool Trashed() => GetAttribute(DeletedAtColumn) is not null;
+    public bool IsForceDeleting() => forceDeleting;
 
     public bool Restore(DbConnection connection, DbTransaction? transaction = null)
     {
@@ -101,13 +102,14 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     {
         if (!FireEvent("forceDeleting")) return false;
         forceDeleting = true;
+        bool deleted;
         try
         {
-            var deleted = Delete(connection, transaction);
-            if (deleted) FireEvent("forceDeleted", false);
-            return deleted;
+            deleted = Delete(connection, transaction);
         }
         finally { forceDeleting = false; }
+        if (deleted) FireEvent("forceDeleted", false);
+        return deleted;
     }
     public virtual bool Timestamps => true;
     public virtual string? CreatedAtColumn => "created_at";
