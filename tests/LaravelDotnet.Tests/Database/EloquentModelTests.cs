@@ -6,6 +6,36 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { }
+    private sealed class CastUser : Model
+    {
+        protected override IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>
+        {
+            ["count"] = "integer", ["active"] = "boolean", ["ratio"] = "float",
+            ["name"] = "string", ["amount"] = "decimal:2"
+        };
+    }
+
+    [Fact]
+    public void CastsPrimitiveAttributesAndComparesOriginalValues()
+    {
+        var user = new CastUser();
+        user.SetRawAttributes(new Dictionary<string, object?>
+        {
+            ["count"] = "12", ["active"] = "0", ["ratio"] = "1.5", ["name"] = true, ["amount"] = "1.235"
+        }, sync: true);
+        Assert.Equal(12L, user["count"]);
+        Assert.Equal(false, user["active"]);
+        Assert.Equal(1.5, user["ratio"]);
+        Assert.Equal("1", user["name"]);
+        Assert.Equal("1.24", user["amount"]);
+        user["count"] = 12;
+        user["active"] = false;
+        Assert.True(user.IsClean());
+        Assert.Equal(12L, user.GetOriginal("count"));
+        user["count"] = null;
+        Assert.True(user.IsDirty("count"));
+        Assert.Null(user["count"]);
+    }
     private sealed class FillableUser : Model
     {
         protected override IReadOnlyCollection<string> Fillable => ["name", "options->enabled"];
