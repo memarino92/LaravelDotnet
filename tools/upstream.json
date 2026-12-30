@@ -235,15 +235,6 @@
         "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196"
       }
     },
-    "unicode-case-exceptions": {
-      "dependency": "unicode",
-      "runtime": "python",
-      "exporter": "export-unicode-case-exceptions.py",
-      "destination": "../src/LaravelDotnet/Support/unicode-case-exceptions.json",
-      "files": {
-        "SpecialCasing.txt": "8d5de354eef79f2395a54c9c7dcebbaf3d30fc962d0f85611ea97aa973a0c451"
-      }
-    },
     "timezone-identifiers": {
       "exporter": "export-timezone-fixtures.py",
       "runtime": "python",
@@ -541,6 +532,24 @@
         "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
         "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26"
       }
+    },
+    "native-text": {
+      "exporter": "export-native-text.php",
+      "reference": true,
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
+        "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26"
+      }
+    },
+    "unicode-text-properties": {
+      "files": {
+        "ext/mbstring/unicode_data.h": "428c3c8c73d78d133f13fd5c96b27b22ee3fd1b9884547ec92172a55f323fee9",
+        "ext/pcre/pcre2lib/pcre2_ucd.c": "79882e556830b90daa48297d2136f22ae6be271b6c05579005a6c9d6c04e735b"
+      },
+      "exporter": "export-unicode-text-properties.php",
+      "destination": "../src/LaravelDotnet/Support/unicode-text-properties.json",
+      "dependency": "mbstring"
     }
   }
 }

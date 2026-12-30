@@ -14,6 +14,7 @@ internal sealed partial class FilePolicy
     {
         "bool" => "boolean", "int" => "integer",
         "multipleof" => "multiple_of",
+        "alphanum" => "alpha_num", "alphadash" => "alpha_dash",
         "arraykeys" => "array_keys", "requiredarraykeys" => "required_array_keys", "inarraykeys" => "in_array_keys",
         "digitsbetween" => "digits_between", "mindigits" => "min_digits", "maxdigits" => "max_digits",
         "acceptedif" => "accepted_if", "declinedif" => "declined_if",
@@ -31,6 +32,7 @@ internal sealed partial class FilePolicy
     internal static object? NativePlain(object? value) => value is JsonElement json ? JsonData.ConvertJson(json) : value;
     private static bool IsSizeComparison(string name) => name is "gt" or "gte" or "lt" or "lte";
     private static bool IsDigitRule(string name) => name is "digits" or "digits_between" or "min_digits" or "max_digits";
+    private static bool IsTextRule(string name) => name is "ascii" or "alpha" or "alpha_num" or "alpha_dash" or "lowercase" or "uppercase" or "base64";
     private static bool NativeAcceptance(object? value, bool accepted)
     {
         value = NativePlain(value);

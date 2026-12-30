@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `json`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `json`, `ascii`, `alpha`, `alpha_num`, `alpha_dash`, `lowercase`, `uppercase`, `base64`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Presence policies
 
@@ -216,6 +216,26 @@ Missing/blank strings skip this ordinary rule, `nullable` skips actual null, and
 
 The native path projection represents stringable reference leaves as null without calling `ToString()`, and nonfinite numbers as named JSON strings so path discovery does not throw. Custom callbacks still receive original values through `NativeValue`, `NativeInput` and `GetNativeValue`; their JSON `Value`/`Input` views contain that projection. NaN and infinities fail `json` while retaining the pinned runtime's native numeric-rule behavior. JSON-only validation keeps its existing input contract.
 
+## Text policies
+
+`ascii` accepts strings containing only ASCII code points, including controls. `alpha` permits Unicode letters and combining marks; `alpha_num` also permits Unicode numbers; `alpha_dash` additionally permits ASCII dashes and underscores. The exact first parameter `ascii` restricts these three rules to ASCII. They reject spaces and trailing newlines when evaluated. `alpha` requires a string, while the number/dash forms also accept native numeric values through PHP-style string conversion.
+
+`lowercase` and `uppercase` require strings unchanged by the corresponding full case conversion. They validate rather than transform. `base64` requires a canonical Base64 string, including padding and zero unused bits; it does not decode or validate uploaded file contents. Booleans, collections, stringable objects and uploads fail these string-only checks.
+
+```csharp
+var text = new FileValidator(new Dictionary<string, string>
+{
+    ["slug"] = "required|alpha_dash:ascii|lowercase",
+    ["label"] = "required|alpha",
+    ["encoded"] = "required|base64",
+    ["document"] = "required|file"
+});
+```
+
+These rules use ordinary missing/blank/nullable guards and continue after failure unless `bail` applies. They leave accepted values unchanged and never open file streams. Error labels, wildcard positions and application replacers follow the shared contracts.
+
+Alphabetic and casing predicates come from exhaustive observations of the pinned PHP mbstring and PCRE runtimes, which use different Unicode versions. The managed lookup covers every Unicode scalar without relying on host casing/category tables. This preserves cases such as U+1C89 changing under lowercase while failing the reference PCRE alphabetic check. The data generator validates runtime versions, source hashes and an exhaustive fingerprint; applications need no PHP dependency.
+
 ## Fluent policies and sizes
 
 `new FileValidationRule()` starts with `file`. Configure it with `Required`, `Nullable`, `Sometimes`, `Bail`, `Types`, `Image`, `Encoding`, `Extensions`, `Min`, `Max`, `Size`, `Between`, `When` and `Unless`. `ToString()` returns normalized Laravel declarations, and `Passes(value)` checks a single supplied value. Later bound/type/extension calls update the builder; already constructed validators retain their snapshots.
@@ -359,5 +379,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `native-arrays` contains 257 cases, including 13 original validation assertions and two explicit messages from seven methods. It checks list order, key constraints, native uploads, guards, parameters, protected keys, size classification and message aliases. Shared JSON checks cover protected keys and unexpected-key messages; multipart tests reject extra keys and sparse groups before handlers while retaining accepted content. Reproduce it with `tools/fixtures.ps1 -Suite native-arrays -Check`.
 
 `native-json` contains 180 cases, including all six original assertions from `testValidateJson`. It covers native scalars, stringable values, nonfinite numbers, syntax/depth limits, guards and wildcard messages. Additional .NET checks verify deferred conversion, property isolation, native callback values and multipart metadata/content preservation. Reproduce it with `tools/fixtures.ps1 -Suite native-json -Check`.
+
+`native-text` contains 546 cases, including 63 original assertions from thirteen methods. It covers Unicode/ASCII alphabetic modes, casing, canonical Base64, native types, guards, parameters and wildcard messages. The companion `unicode-text-properties` dataset records all 1,112,064 scalars in 2,092 ranges, and .NET verifies the full fingerprint through the text rules. Additional tests check PHP nonfinite-number spelling and multipart text/content preservation. Regenerate both suites with the pinned PHP runtime.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

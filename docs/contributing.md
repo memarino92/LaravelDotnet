@@ -38,7 +38,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `url-validation` | Imports Laravel's literal valid/invalid URL providers |
 | `unicode-scripts` | Exports pinned Unicode 16 Scripts and Script_Extensions ranges |
 | `email-spoof-validation` | Replays ICU script restriction results for all script/extension sets and combinations |
-| `unicode-case-exceptions` | Exports Unicode 16.0.0 full-case exceptions for casing validation |
+| `unicode-text-properties` | Exports pinned PHP mbstring/PCRE text predicates for all 1,112,064 Unicode scalars, with an exhaustive fingerprint |
 | `timezone-identifiers` | Exports identifier/current/country metadata from the pinned timelib database |
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
 | `file-validation` | Replays 70 assertions/exception expectations from all 23 file test methods plus 2,494 metadata/content/image/encoding/builder/application-rule cases, an image-builder exception and three rejected size suffixes using temporary Symfony files |
@@ -53,6 +53,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `native-multiple-of` | 356 native multiple cases, including all 60 original provider rows and 60 message assertions |
 | `native-arrays` | 257 collection-shape cases, including 13 original validation assertions and two messages from seven methods |
 | `native-json` | 180 JSON metadata cases, including all six original assertions from testValidateJson |
+| `native-text` | 546 text-rule cases, including 63 original assertions from thirteen methods |
 | `dimensions-validation` | Replays six dimension-builder methods, 52 original raster/SVG assertions and the original dimension-message method, plus 312 constraint/presence cases and 5,573 PHP image-header observations |
 | `avif-dimensions` | Records 11,960 prefix observations and 1,184 Laravel dimension/image checks across 80 owned AVIF samples and 512 deterministic mutations |
 | `avifinfo-notices` | Reproduces libavifinfo BSD and AOM patent notices from the hash-pinned PHP 8.4.29 sources |

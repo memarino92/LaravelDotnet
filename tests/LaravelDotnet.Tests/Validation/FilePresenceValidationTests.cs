@@ -18,6 +18,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> MultipleCases() => ReadCases("native-multiple-of.json");
     public static IEnumerable<object[]> ArrayCases() => ReadCases("native-arrays.json");
     public static IEnumerable<object[]> JsonCases() => ReadCases("native-json.json");
+    public static IEnumerable<object[]> TextCases() => ReadCases("native-text.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -57,6 +58,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(JsonCases))]
     public void NativeJsonMatchesPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(TextCases))]
+    public void NativeTextMatchesPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -362,6 +366,38 @@ public sealed class FilePresenceValidationTests
         public int Calls { get; private set; }
         public string UnsafeProperty => throw new InvalidOperationException("Stringable properties must not be serialized.");
         public override string ToString() { Calls++; return text; }
+    }
+    [Fact]
+    public void TextPredicatesMatchThePinnedFingerprintForEveryUnicodeScalar()
+    {
+        using var source = typeof(FileValidator).Assembly.GetManifestResourceStream("LaravelDotnet.Support.UnicodeTextProperties")!;
+        using var metadata = JsonDocument.Parse(source);
+        using var digest = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
+        Span<byte> flag = stackalloc byte[1];
+        var count = 0;
+        for (var code = 0; code <= 0x10ffff; code++)
+        {
+            if (code is >= 0xd800 and <= 0xdfff) continue;
+            var text = char.ConvertFromUtf32(code);
+            var alpha = JsonValidator.NativeTextError("alpha", text, []) is null;
+            flag[0] = (byte)((alpha ? 1 : JsonValidator.NativeTextError("alpha_num", text, []) is null ? 2 : 0)
+                | (JsonValidator.NativeTextError("lowercase", text, []) is null ? 0 : 4)
+                | (JsonValidator.NativeTextError("uppercase", text, []) is null ? 0 : 8));
+            digest.AppendData(flag);
+            count++;
+        }
+        Assert.Equal(metadata.RootElement.GetProperty("scalarCount").GetInt32(), count);
+        Assert.Equal(metadata.RootElement.GetProperty("sha256").GetString(), Convert.ToHexStringLower(digest.GetHashAndReset()));
+    }
+    [Fact]
+    public void NativeNonfiniteTextUsesPinnedPhpSpelling()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "native-text.json")));
+        foreach (var row in fixture.RootElement.GetProperty("nonfiniteText").EnumerateArray())
+        {
+            var value = Native(row.GetProperty("value"));
+            Assert.Equal(row.GetProperty("text").GetString(), JsonValidator.NativeNumberText(value));
+        }
     }
     private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;
     private static object? Native(JsonElement value) => value.ValueKind switch

@@ -47,6 +47,8 @@ var digits = new FileValidator(new Dictionary<string, string> { ["code"] = "digi
 var multiples = new FileValidator(new Dictionary<string, string> { ["quantity"] = "multiple_of:0.3", ["copy"] = "file" });
 var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "list|min:1", ["files.*"] = "array_keys:copy|required_array_keys:copy", ["files.*.copy"] = "file" });
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
+var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
+if (unicode.Validate(new Dictionary<string, object?> { ["lower"] = "\u1c89", ["letters"] = "\u1c89" }).Count != 2) throw new Exception("Packaged Unicode text predicates do not match the pinned runtime.");
 if (json.Validate(new Dictionary<string, object?> { ["metadata"] = "[]", ["copy"] = file }).Count != 0 || json.Validate(new Dictionary<string, object?> { ["metadata"] = double.NaN, ["copy"] = file }).Count != 1) throw new Exception("Packaged native JSON validation failed.");
 if (arrays.Validate(new Dictionary<string, object?> { ["files"] = new[] { new Dictionary<string, object?> { ["copy"] = file } } }).Count != 0 || arrays.Validate(new Dictionary<string, object?> { ["files"] = new[] { new Dictionary<string, object?> { ["copy"] = file, ["admin"] = true } } }).Count != 1) throw new Exception("Packaged native array validation failed.");
 if (multiples.Validate(new Dictionary<string, object?> { ["quantity"] = "0.9", ["copy"] = file }).Count != 0 || multiples.Validate(new Dictionary<string, object?> { ["quantity"] = "1", ["copy"] = file }).Count != 1) throw new Exception("Packaged native multiple validation failed.");
