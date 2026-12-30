@@ -216,6 +216,8 @@ Set a model’s `EventDispatcher` to observe `eloquent.saving: Full.Type.Name` a
 
 `Model.Query<User>(connection).Where("active", true).OrderBy("name").Get()` returns typed hydrated models. Queries also support `First`, `Find`, `Count`, `Exists`, `Limit`, and guarded `Create`. Access `QueryBuilder` for the complete SQL builder API. Set the query’s `EventDispatcher` to propagate events to created/hydrated models, including retrieved events.
 
+`parent.HasMany<Post>(connection)` returns a related model query, inferring a foreign key such as `user_id`. Supply foreign/local keys explicitly when needed. Creating through that query assigns the parent key after guarded filling. `child.BelongsTo<User>(connection).First()` resolves an owner, with optional foreign/owner keys. Lazy loading, eager loading, association helpers, and additional relationship types remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

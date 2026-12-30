@@ -6,6 +6,13 @@ public sealed class ModelQuery<T> where T : Model, new()
 {
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;
+    private readonly Dictionary<string, object?> creationAttributes = [];
+
+    internal ModelQuery<T> WithCreationAttribute(string key, object? value)
+    {
+        creationAttributes[key] = value;
+        return this;
+    }
     public SqliteQueryBuilder QueryBuilder { get; }
     public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get; set; }
 
@@ -31,6 +38,7 @@ public sealed class ModelQuery<T> where T : Model, new()
     {
         var model = new T { EventDispatcher = EventDispatcher };
         model.Fill(attributes);
+        model.ForceFill(creationAttributes);
         model.Save(connection, transaction);
         return model;
     }

@@ -37,6 +37,33 @@ public abstract class Model
     }
     public object? GetKey() => GetAttribute(KeyName);
 
+    public ModelQuery<T> HasMany<T>(DbConnection connection, string? foreignKey = null, string? localKey = null,
+        DbTransaction? transaction = null) where T : Model, new()
+    {
+        localKey ??= KeyName;
+        foreignKey ??= SnakeName(GetType().Name) + "_" + KeyName;
+        var value = GetAttribute(localKey);
+        var query = new ModelQuery<T>(connection, transaction) { EventDispatcher = EventDispatcher };
+        query.Where(foreignKey, value).WithCreationAttribute(foreignKey, value);
+        query.QueryBuilder.WhereNotNull(foreignKey);
+        return query;
+    }
+
+    public ModelQuery<T> BelongsTo<T>(DbConnection connection, string? foreignKey = null, string? ownerKey = null,
+        DbTransaction? transaction = null) where T : Model, new()
+    {
+        var related = new T();
+        ownerKey ??= related.KeyName;
+        foreignKey ??= SnakeName(typeof(T).Name) + "_" + ownerKey;
+        var query = new ModelQuery<T>(connection, transaction) { EventDispatcher = EventDispatcher };
+        query.Where(ownerKey, GetAttribute(foreignKey));
+        query.QueryBuilder.WhereNotNull(ownerKey);
+        return query;
+    }
+
+    private static string SnakeName(string name) =>
+        Regex.Replace(Regex.Replace(name, "([A-Z]+)([A-Z][a-z])", "$1_$2"), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant();
+
     public static ModelQuery<T> Query<T>(DbConnection connection, DbTransaction? transaction = null) where T : Model, new() =>
         new(connection, transaction);
 
