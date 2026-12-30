@@ -19,6 +19,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> ArrayCases() => ReadCases("native-arrays.json");
     public static IEnumerable<object[]> JsonCases() => ReadCases("native-json.json");
     public static IEnumerable<object[]> TextCases() => ReadCases("native-text.json");
+    public static IEnumerable<object[]> IdentifierCases() => ReadCases("native-identifiers.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -61,6 +62,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(TextCases))]
     public void NativeTextMatchesPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(IdentifierCases))]
+    public void NativeIdentifiersMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -398,6 +402,28 @@ public sealed class FilePresenceValidationTests
             var value = Native(row.GetProperty("value"));
             Assert.Equal(row.GetProperty("text").GetString(), JsonValidator.NativeNumberText(value));
         }
+    }
+    [Fact]
+    public void JsonUuidParametersMatchTheSamePinnedCases()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "native-identifiers.json")));
+        var rows = fixture.RootElement.GetProperty("cases").EnumerateArray().Where(row => row.GetProperty("source").GetString() == "nativeUuidParameters").ToArray();
+        Assert.Equal(60, rows.Length);
+        foreach (var row in rows)
+        {
+            var validator = new JsonValidator(new Dictionary<string, string> { ["upload"] = row.GetProperty("rules").GetProperty("upload").GetString()! },
+                options => ApplyMessages(options.Messages, row.GetProperty("templates")));
+            var errors = validator.Validate(row.GetProperty("input"));
+            Assert.Equal(row.GetProperty("valid").GetBoolean(), errors.Count == 0);
+            Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), errors.All());
+        }
+    }
+    [Fact]
+    public void TypedIpAddressesWorkWithoutInspectingTheirProperties()
+    {
+        var validator = new FileValidator(new Dictionary<string, string> { ["address"] = "ip|ipv4" });
+        Assert.Empty(validator.Validate(new Dictionary<string, object?> { ["address"] = System.Net.IPAddress.Loopback }).All());
+        Assert.Equal(new[] { "The address field must be a valid IPv4 address." }, validator.Validate(new Dictionary<string, object?> { ["address"] = System.Net.IPAddress.IPv6Loopback }).All());
     }
     private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;
     private static object? Native(JsonElement value) => value.ValueKind switch

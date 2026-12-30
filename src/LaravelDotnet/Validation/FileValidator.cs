@@ -89,7 +89,7 @@ internal sealed partial class FilePolicy
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -174,6 +174,7 @@ internal sealed partial class FilePolicy
                 case "list" or "array_keys" or "required_array_keys" or "in_array_keys": error = ArrayShapeError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "string" or "integer" or "numeric" or "decimal": error = JsonValidator.NativeScalarError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "ascii" or "alpha" or "alpha_num" or "alpha_dash" or "lowercase" or "uppercase" or "base64": error = JsonValidator.NativeTextError(rule.Name, NativePlain(value), rule.Parameters); break;
+                case "ip" or "ipv4" or "ipv6" or "mac_address" or "hex_color" or "uuid" or "ulid": error = JsonValidator.NativeIdentifierError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "digits" or "digits_between" or "min_digits" or "max_digits": error = JsonValidator.NativeDigitsError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "multiple_of": error = JsonValidator.NativeMultipleOfError(NativePlain(value), rule.Parameters); break;
                 case "gt" or "gte" or "lt" or "lte":

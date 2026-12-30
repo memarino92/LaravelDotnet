@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `json`, `ascii`, `alpha`, `alpha_num`, `alpha_dash`, `lowercase`, `uppercase`, `base64`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `ip`, `ipv4`, `ipv6`, `mac_address`, `hex_color`, `uuid`, `ulid`, `json`, `ascii`, `alpha`, `alpha_num`, `alpha_dash`, `lowercase`, `uppercase`, `base64`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Presence policies
 
@@ -218,7 +218,7 @@ The native path projection represents stringable reference leaves as null withou
 
 ## Text policies
 
-`ascii` accepts strings containing only ASCII code points, including controls. `alpha` permits Unicode letters and combining marks; `alpha_num` also permits Unicode numbers; `alpha_dash` additionally permits ASCII dashes and underscores. The exact first parameter `ascii` restricts these three rules to ASCII. They reject spaces and trailing newlines when evaluated. `alpha` requires a string, while the number/dash forms also accept native numeric values through PHP-style string conversion.
+`ascii` uses Laravel's portable-ASCII set: printable ASCII, tab, newline, carriage return, U+0010 and U+0013. `alpha` permits Unicode letters and combining marks; `alpha_num` also permits Unicode numbers; `alpha_dash` additionally permits ASCII dashes and underscores. The exact first parameter `ascii` restricts these three rules to ASCII. They reject spaces and trailing newlines when evaluated. `alpha` requires a string, while the number/dash forms also accept native numeric values through PHP-style string conversion.
 
 `lowercase` and `uppercase` require strings unchanged by the corresponding full case conversion. They validate rather than transform. `base64` requires a canonical Base64 string, including padding and zero unused bits; it does not decode or validate uploaded file contents. Booleans, collections, stringable objects and uploads fail these string-only checks.
 
@@ -235,6 +235,27 @@ var text = new FileValidator(new Dictionary<string, string>
 These rules use ordinary missing/blank/nullable guards and continue after failure unless `bail` applies. They leave accepted values unchanged and never open file streams. Error labels, wildcard positions and application replacers follow the shared contracts.
 
 Alphabetic and casing predicates come from exhaustive observations of the pinned PHP mbstring and PCRE runtimes, which use different Unicode versions. The managed lookup covers every Unicode scalar without relying on host casing/category tables. This preserves cases such as U+1C89 changing under lowercase while failing the reference PCRE alphabetic check. The data generator validates runtime versions, source hashes and an exhaustive fingerprint; applications need no PHP dependency.
+
+## Identifiers, addresses and colors
+
+`ip`, `ipv4` and `ipv6` validate address syntax without network access. IPv4 requires the complete dotted form without leading zeroes; abbreviated addresses and bracketed/scoped IPv6 literals fail. IP and MAC rules accept scalar/stringable conversion, so a typed .NET `IPAddress` can be supplied directly. Uploaded files are not converted to client filenames or inspected as addresses.
+
+`mac_address` accepts consistent colon-separated or dash-separated byte pairs, or the dotted four-hex-digit form. Mixed separators and bare twelve-digit strings fail. `hex_color` requires a string starting with `#` followed by 3, 4, 6 or 8 hex digits. Its pinned Laravel expression also accepts a final line-feed. Values are validated without normalizing their spelling or case.
+
+`uuid` and `ulid` require strings. Unconstrained UUIDs use the canonical hyphenated hex form, including nil/max UUIDs. One version parameter, such as `uuid:4`, uses Laravel's version-aware parser and its accepted alternate representations. Literal `max` selects the max UUID; other version parameters follow PHP integer conversion, and multiple parameters disable the version constraint. ULIDs use the 26-character case-insensitive alphabet and reject an overflowing first character.
+
+```csharp
+var identifiers = new FileValidator(new Dictionary<string, string>
+{
+    ["address"] = "required|ipv4",
+    ["id"] = "required|uuid:4",
+    ["event"] = "ulid",
+    ["color"] = "hex_color",
+    ["document"] = "required|file"
+});
+```
+
+These rules use ordinary missing/blank/nullable guards, respect `bail`, retain shared message/wildcard behavior and never open file streams. Version parsing is shared with JSON validation. The PHP reference environment locks Symfony UID and Ramsey UUID and verifies their installed source commits; applications do not acquire those PHP dependencies.
 
 ## Fluent policies and sizes
 
@@ -381,5 +402,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `native-json` contains 180 cases, including all six original assertions from `testValidateJson`. It covers native scalars, stringable values, nonfinite numbers, syntax/depth limits, guards and wildcard messages. Additional .NET checks verify deferred conversion, property isolation, native callback values and multipart metadata/content preservation. Reproduce it with `tools/fixtures.ps1 -Suite native-json -Check`.
 
 `native-text` contains 546 cases, including 63 original assertions from thirteen methods. It covers Unicode/ASCII alphabetic modes, casing, canonical Base64, native types, guards, parameters and wildcard messages. The companion `unicode-text-properties` dataset records all 1,112,064 scalars in 2,092 ranges, and .NET verifies the full fingerprint through the text rules. Additional tests check PHP nonfinite-number spelling and multipart text/content preservation. Regenerate both suites with the pinned PHP runtime.
+
+`native-identifiers` contains 548 cases, including 96 original assertions from nine methods and all three UUID providers. It covers types, stringables, guards, syntax edges, UUID parameters and wildcard messages. Shared JSON checks replay the UUID parameter cases, typed .NET IP values are checked, and multipart tests preserve accepted identifier spelling and uploaded content. Reproduce it with `tools/fixtures.ps1 -Suite native-identifiers -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

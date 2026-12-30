@@ -54,6 +54,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `native-arrays` | 257 collection-shape cases, including 13 original validation assertions and two messages from seven methods |
 | `native-json` | 180 JSON metadata cases, including all six original assertions from testValidateJson |
 | `native-text` | 546 text-rule cases, including 63 original assertions from thirteen methods |
+| `native-identifiers` | 548 identifier/address/color cases, including 96 original assertions from nine methods and all three UUID providers |
 | `dimensions-validation` | Replays six dimension-builder methods, 52 original raster/SVG assertions and the original dimension-message method, plus 312 constraint/presence cases and 5,573 PHP image-header observations |
 | `avif-dimensions` | Records 11,960 prefix observations and 1,184 Laravel dimension/image checks across 80 owned AVIF samples and 512 deterministic mutations |
 | `avifinfo-notices` | Reproduces libavifinfo BSD and AOM patent notices from the hash-pinned PHP 8.4.29 sources |
@@ -80,7 +81,7 @@ Timezone validation embeds identifier metadata from [timelib 2026.03](https://gi
 
 ## Run the pinned validation reference
 
-The reference tooling in `tools/reference-validation` uses Composer's lock file to pin the PHP dependency graph. All Illuminate components are fixed to Laravel 13.45.0. Use PHP 8.4.29, the pinned mbstring byte-validation reference, and install dependencies with `composer install --working-dir=tools/reference-validation --no-interaction --prefer-dist --no-scripts`. Vendor files stay ignored and are not part of the .NET package. PHP needs the extensions required by that lock file, including mbstring; file-content cases also require fileinfo. The manual workflow sets up PHP 8.4.29 with a SHA-pinned Node 24 action.
+The reference tooling in `tools/reference-validation` uses Composer's lock file to pin the PHP dependency graph. All Illuminate components are fixed to Laravel 13.45.0. Identifier references also lock Symfony UID 8.0.0 and Ramsey UUID 4.10.0; their source commits are pinned in the upstream manifest and checked by the exporter. Use PHP 8.4.29, the pinned mbstring byte-validation reference, and install dependencies with `composer install --working-dir=tools/reference-validation --no-interaction --prefer-dist --no-scripts`. Vendor files stay ignored and are not part of the .NET package. PHP needs the extensions required by that lock file, including mbstring; file-content cases also require fileinfo. The manual workflow sets up PHP 8.4.29 with a SHA-pinned Node 24 action.
 
 Then run `./tools/fixtures.ps1 -Suite date-validation -Check` (omit `-Check` to regenerate). `-Php` selects a PHP executable, and `-ReferenceAutoload` can select an existing reference installation's `vendor/autoload.php`. The manual verification workflow installs the locked reference before checking fixtures; automatic CI stays paused.
 

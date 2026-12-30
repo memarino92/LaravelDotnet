@@ -93,6 +93,11 @@ public sealed partial class JsonValidator
             "ascii" => Rule.Ascii, "alpha" => Rule.Alpha, "alpha_num" => Rule.AlphaNum, "alpha_dash" => Rule.AlphaDash,
             "lowercase" => Rule.Lowercase, "uppercase" => Rule.Uppercase, "base64" => Rule.Base64, _ => kind
         };
+        kind = name switch
+        {
+            "ip" => Rule.Ip, "ipv4" => Rule.Ipv4, "ipv6" => Rule.Ipv6, "mac_address" => Rule.MacAddress,
+            "hex_color" => Rule.HexColor, "uuid" => Rule.Uuid, "ulid" => Rule.Ulid, _ => kind
+        };
         var references = HasPresenceReferences(kind)
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
         var comparison = kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte;
