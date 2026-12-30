@@ -93,6 +93,16 @@ public sealed class ModelQuery<T> where T : Model, new()
     public long Count() => QueryBuilder.Count(connection, transaction: transaction);
     public bool Exists() => QueryBuilder.Exists(connection, transaction);
 
+    public LaravelDotnet.Pagination.LengthAwarePaginator<T> Paginate(int perPage = 15, int page = 1)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(perPage);
+        page = Math.Max(1, page);
+        var total = QueryBuilder.GetCountForPagination(connection, transaction: transaction);
+        QueryBuilder.ForPage(page, perPage);
+        var items = total == 0 ? Array.Empty<T>() : Get();
+        return new(items, total, perPage, page);
+    }
+
     public T Create(IReadOnlyDictionary<string, object?> attributes)
     {
         var model = new T { EventDispatcher = EventDispatcher };

@@ -242,6 +242,8 @@ Models implement `IUrlRoutable`. Override `RouteKeyName` for slug URLs, or use e
 
 Standard `JsonSerializer.Serialize(model)` uses model attribute/relation serialization, including hidden fields, through its read-only dictionary contract. This also applies to models inside paginator JSON. JSON deserialization into models is intentionally explicit through attribute assignment/hydration APIs so mass-assignment rules can be chosen by the caller.
 
+`Model.Query<User>(connection).WithHasMany<Post>("posts").Paginate(15, 2)` returns typed model items with length-aware totals and page metadata. Eager loads apply to page items, and paginator JSON uses model serialization rules. Empty results return an empty page with a zero total.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

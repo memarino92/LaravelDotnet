@@ -8,6 +8,31 @@ public sealed class EloquentModelTests
     private sealed class User : Model { public override bool Timestamps => false; }
 
     [Fact]
+    public void PaginatesTypedModelsWithEagerLoadedRelations()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new LaravelDotnet.Database.SqliteSchemaBuilder(db);
+        schema.Create("users", table => { table.Id(); table.String("name"); });
+        schema.Create("posts", table => { table.Id(); table.Integer("user_id"); table.String("title"); });
+        using var command = db.CreateCommand();
+        command.CommandText = "insert into users values (1,'A'), (2,'B'), (3,'C'); insert into posts values (1,3,'Third')";
+        command.ExecuteNonQuery();
+        var page = Model.Query<User>(db).OrderBy("id").WithHasMany<Post>("posts").Paginate(2, 2);
+        Assert.Equal(3, page.Total);
+        Assert.Equal(2, page.LastPage);
+        var user = Assert.Single(page.Items);
+        Assert.True(user.Exists);
+        Assert.Equal("C", user["name"]);
+        Assert.Equal("Third", Assert.Single(Assert.IsType<Post[]>(user["posts"]))["title"]);
+        using var json = System.Text.Json.JsonDocument.Parse(page.ToJson());
+        Assert.Equal("C", json.RootElement.GetProperty("data")[0].GetProperty("name").GetString());
+        var empty = Model.Query<User>(db).Where("name", "missing").Paginate();
+        Assert.Empty(empty.Items);
+        Assert.Equal(0, empty.Total);
+    }
+
+    [Fact]
     public void UsesModelVisibilityInStandardJsonSerializationAndPages()
     {
         var user = new User();
