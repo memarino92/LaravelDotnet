@@ -244,6 +244,14 @@ Call `WithDefault()` before `GetResults()` on a `HasOne` or `BelongsTo` relation
 
 For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(values)` or `ModelDefault<Profile>.Configure((profile, parent) => ...)` to `WithHasOne`; the same option applies to `WithBelongsTo`. `ModelDefault<T>.Empty` creates empty defaults, and `Factory` may return a replacement model or null to retain the initialized instance. Each parent gets its own default, initialized before matching; a fetched model replaces it when found. Default initialization never saves a row. [Laravel default-model tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentBelongsToTest.php)
 
+### Loading relations on existing models
+
+`user.Load(connection, query => query.WithHasMany<Post>("posts"))` loads configured relations onto the same model without refetching its attributes. `LoadMissing` preserves loaded relations, including nulls and empty collections. An explicit `Load` refreshes the requested relations. Parent query filters and limits do not filter the supplied instances.
+
+For a batch, call `Model.Query<User>(connection).WithHasMany<Post>("posts").Load(users)` or `LoadMissing(users)`. Related queries are batched as with eager loading. Attributes, original values, pending changes, and unrelated cached relations remain intact. Repeated registration of a relation name uses the latest definition.
+
+Configure nested relations with typed callbacks, for example `WithHasMany<Post>("posts", configure: posts => posts.WithHasMany<Comment>("comments"))`. LoadMissing traverses cached posts, fetches only missing comments, and batches cached and newly fetched parents together. It also supports nested belongs-to, pivot, through, and registered MorphTo relationships while preserving cached model/pivot instances. Pass a caller-owned transaction to the model extension or query constructor when required. [Laravel collection LoadMissing tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentCollectionLoadMissingTest.php)
+
 ### Relationship aggregates
 
 `Model.Query<User>(connection).WithCount<Post>("posts").WithExists<Post>("posts").Get()` projects `posts_count` and boolean `posts_exists` attributes in the parent SQL query without loading posts. These typed methods use HasMany/HasOne foreign/local-key rules. Callbacks constrain the related query; override keys or pass `alias` for custom columns. Related soft-delete scopes and self-relation aliases apply.
