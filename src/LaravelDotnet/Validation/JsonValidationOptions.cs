@@ -24,6 +24,9 @@ public sealed class JsonValidationOptions
     /// <summary>Fluent database rules usable by name in declarations. Builders are snapshotted at construction.</summary>
     public IDictionary<string, DatabaseValidationRule> DatabaseRules { get; } = new Dictionary<string, DatabaseValidationRule>(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Named email validation strategies, used in email:strategy declarations after the common guards.</summary>
+    public IDictionary<string, Func<string, bool>> EmailValidators { get; } = new Dictionary<string, Func<string, bool>>(StringComparer.Ordinal);
+
     /// <summary>Inline messages keyed by attribute.rule, rule, or attribute. Size variants use a .string/.numeric/.array suffix.</summary>
     public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
 

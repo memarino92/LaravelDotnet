@@ -22,14 +22,14 @@ public sealed partial class JsonValidator
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
         Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
         Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique, Timezone, DateFormat,
-        Date, DateEquals, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
+        Date, DateEquals, Email, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
         MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null,
         ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null, Segment[]? DistinctPath = null,
-        string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null, DateFormatRule? DateFormat = null);
+        string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null, DateFormatRule? DateFormat = null, EmailRule? Email = null);
     private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -84,13 +84,16 @@ public sealed partial class JsonValidator
         stopOnFirstFailure = options.StopOnFirstFailure;
         after = options.After.ToArray();
         if (after.Any(callback => callback is null)) throw new ArgumentException("After callbacks must not be null.", nameof(configure));
+        var emailValidators = options.EmailValidators.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+        if (emailValidators.Any(pair => pair.Key.Length == 0 || pair.Value is null))
+            throw new ArgumentException("Email validators require a name and implementation.", nameof(configure));
         var customRules = options.CustomRules.ToDictionary(pair => NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
         var databaseRules = options.DatabaseRules.ToDictionary(pair => NormalizeRuleName(pair.Key), pair => pair.Value.Snapshot(), StringComparer.Ordinal);
         if (customRules.Any(pair => pair.Key.Length == 0 || pair.Value is null))
             throw new ArgumentException("Custom validation rules require a name and implementation.", nameof(configure));
         Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
             declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(token => ParseRule(token, customRules, databaseRules)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal));
+                .Select(token => ParseRule(token, customRules, databaseRules, emailValidators)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal));
         fields = rules.Select(pair => CompileField(pair.Key, pair.Value)).ToArray();
         conditions = options.Conditions.Select(condition => new ConditionalRegistration(
             condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
@@ -155,10 +158,10 @@ public sealed partial class JsonValidator
     private static string NormalizeRuleName(string name) => name.Replace("_", "").ToLowerInvariant();
 
     private static Check ParseRule(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules,
-        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules)
+        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules, IReadOnlyDictionary<string, Func<string, bool>> emailValidators)
     {
         var colon = token.IndexOf(':');
-        var parsed = ParseRuleCore(token, customRules, databaseRules);
+        var parsed = ParseRuleCore(token, customRules, databaseRules, emailValidators);
         var rawName = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
         var name = parsed.Kind switch
         {
@@ -175,10 +178,11 @@ public sealed partial class JsonValidator
     }
 
     private static Check ParseRuleCore(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules,
-        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules)
+        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules, IReadOnlyDictionary<string, Func<string, bool>> emailValidators)
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name == "email") return new Check(Rule.Email, Email: new EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators));
         if (name == "timezone") return new Check(Rule.Timezone, Timezone: TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]));
         if (name == "date_format") return new Check(Rule.DateFormat, DateFormat: new DateFormatRule(colon < 0 ? null : token[(colon + 1)..]));
         Rule? dateComparison = name.Replace("_", "") switch
@@ -443,6 +447,7 @@ public sealed partial class JsonValidator
                 Rule.Exists or Rule.Unique when !check.Database!.Passes(path, value, run) => "database presence failed.",
                 Rule.Timezone when !check.Timezone!.Passes(value) => "must be a valid timezone.",
                 Rule.DateFormat when !check.DateFormat!.Passes(value) => "must match the format " + string.Join(", ", check.DateFormat.Formats) + ".",
+                Rule.Email when kind != JsonValueKind.String || !check.Email!.Passes(value.GetString()!) => "must be a valid email address.",
                 Rule.Date when !IsCalendarDate(value) => "must be a valid date.",
                 Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate => DateComparisonError(check, field, path, value, run),
                 Rule.Missing when !missing => "must be missing.",

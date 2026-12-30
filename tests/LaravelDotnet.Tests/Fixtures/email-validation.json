@@ -1,0 +1,7379 @@
+{
+    "cases": [
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": [
+                    "not a string"
+                ]
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "nativeStringable": true
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": "foo@gmail.com"
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "nativeStringable": true
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": "foo@gmail.com"
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": "\"foo\r\nBcc: victim@example.com\"@example.com"
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmailWithInternationalCharacters",
+            "input": {
+                "x": "foo@gmäil.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateEmailWithStrictCheck",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmailWithFilterCheck",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmailWithFilterCheck",
+            "input": {
+                "x": "example@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateEmailWithFilterCheck",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmailWithFilterCheck",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmailWithFilterUnicodeCheck",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmailWithFilterUnicodeCheck",
+            "input": {
+                "x": "example@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateEmailWithFilterUnicodeCheck",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateEmailWithFilterUnicodeCheck",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateEmailWithCustomClassCheck",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email:Egulias\\EmailValidator\\Validation\\NoRFCWarningsValidation"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": null
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": null
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": null
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": null
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": null
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": null
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": false
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": false
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": false
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": false
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": false
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": false
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": true
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": true
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": true
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": true
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": true
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": true
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": 123
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": 123
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": 123
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": 123
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": 123
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": 123
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": [
+                    "foo@example.com"
+                ]
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": [
+                    "foo@example.com"
+                ]
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": [
+                    "foo@example.com"
+                ]
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": [
+                    "foo@example.com"
+                ]
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": [
+                    "foo@example.com"
+                ]
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": [
+                    "foo@example.com"
+                ]
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ""
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ""
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ""
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ""
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ""
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ""
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " "
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " "
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " "
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " "
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " "
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " "
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@localhost"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@localhost"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@localhost"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@localhost"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@localhost"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@localhost"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " foo@bar.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " foo@bar.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " foo@bar.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " foo@bar.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " foo@bar.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": " foo@bar.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar.com "
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar.com "
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar.com "
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar.com "
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar.com "
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@bar.com "
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@gmäil.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@gmäil.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@gmäil.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@gmäil.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@gmäil.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@gmäil.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "δοκιμή@παράδειγμα.δοκιμή"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "δοκιμή@παράδειγμα.δοκιμή"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "δοκιμή@παράδειγμα.δοκιμή"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "δοκιμή@παράδειγμα.δοκιμή"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "δοκιμή@παράδειγμα.δοκιμή"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "δοκιμή@παράδειγμα.δοκιμή"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "😀@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "😀@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "😀@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "😀@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "😀@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "😀@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@😀.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@😀.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@😀.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@😀.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@😀.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@😀.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo+tag@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo+tag@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo+tag@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo+tag@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo+tag@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo+tag@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo..bar@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo..bar@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo..bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo..bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo..bar@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo..bar@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ".foo@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ".foo@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ".foo@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ".foo@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ".foo@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": ".foo@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@.example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@.example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@.example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@.example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@.example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@.example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com."
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com."
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com."
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com."
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com."
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com."
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example..com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example..com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example..com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example..com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example..com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example..com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@-example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@-example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@-example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@-example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@-example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@-example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example-.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example-.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example-.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example-.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example-.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example-.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@foo_bar.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@foo_bar.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@foo_bar.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@foo_bar.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@foo_bar.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@foo_bar.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@123.456"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@123.456"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@123.456"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@123.456"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@123.456"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@123.456"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.0.0.1]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.0.0.1]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.0.0.1]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.0.0.1]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.0.0.1]"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.0.0.1]"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.1]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.1]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.1]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.1]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.1]"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[127.1]"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:2001:db8::1]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:2001:db8::1]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:2001:db8::1]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:2001:db8::1]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:2001:db8::1]"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:2001:db8::1]"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[abc]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[abc]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[abc]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[abc]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[abc]"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@[abc]"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo bar\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\"@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\"@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"\"@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"\"@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\\bar\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\\bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\\bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\\bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\\bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\\bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo(comment)@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo(comment)@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo(comment)@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo(comment)@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo(comment)@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo(comment)@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "(comment)foo@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "(comment)foo@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "(comment)foo@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "(comment)foo@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "(comment)foo@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "(comment)foo@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@(comment)example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@(comment)example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@(comment)example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@(comment)example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@(comment)example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@(comment)example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com(comment)"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com(comment)"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com(comment)"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com(comment)"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com(comment)"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com(comment)"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo @example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo @example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo @example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo @example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo @example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo @example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@ example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@ example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@ example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@ example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@ example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@ example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.bar@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.bar@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.bar@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.bar@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.\"bar\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.\"bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.\"bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.\"bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.\"bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo.\"bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "Foo <foo@example.com>"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "Foo <foo@example.com>"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "Foo <foo@example.com>"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "Foo <foo@example.com>"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "Foo <foo@example.com>"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "Foo <foo@example.com>"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "<foo@example.com>"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "<foo@example.com>"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "<foo@example.com>"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "<foo@example.com>"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "<foo@example.com>"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "<foo@example.com>"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com,bar@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com,bar@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com,bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com,bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com,bar@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@example.com,bar@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\r\n@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\r\n@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\r\n@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\r\n@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\r\n@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\r\n@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\r\nBcc: victim@example.com\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\r\nBcc: victim@example.com\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\r\nBcc: victim@example.com\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\r\nBcc: victim@example.com\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\r\nBcc: victim@example.com\"@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\r\nBcc: victim@example.com\"@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\t@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\t@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\t@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\t@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\t@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\t@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\tbar\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\tbar\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\tbar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\tbar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\tbar\"@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\tbar\"@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\u0000@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\u0000@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\u0000@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\u0000@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\u0000@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo\u0000@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\u0000bar\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\u0000bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\u0000bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\u0000bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\u0000bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "\"foo\u0000bar\"@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "éééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "éééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "éééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "éééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "éééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "éééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "ééééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "ééééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "ééééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "ééééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "ééééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "ééééééééééééééééééééééééééééééééé@example.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "foo@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:rfc,filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxMatrix",
+            "input": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+            },
+            "rules": {
+                "x": "email:unknown"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a..b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a..b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a..b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a..b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "foo\\bar@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "foo\\bar@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "foo\\bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "foo\\bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "foo\\+bar@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "foo\\+bar@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "foo\\+bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "foo\\+bar@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\"b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\"b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\"b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\"b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\".b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\".b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\".b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\".b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\".\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\".\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\".\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\".\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.\"b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a b\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a b\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\\ b\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\\ b\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\\ b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\\ b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\tb\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\tb\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\tb\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\tb\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"\ta\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"\ta\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"\ta\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"\ta\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\t\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\t\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\t\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\t\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\u0000b\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\u0000b\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\u0000b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"a\u0000b\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"\\\u0000\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"\\\u0000\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"\\\u0000\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"\\\u0000\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(b)c@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(b)c@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(b)c@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(b)c@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "(x)a@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "(x)a@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "(x)a@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "(x)a@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(x)@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(x)@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(x)@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(x)@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(x).b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(x).b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(x).b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a(x).b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.(x)b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.(x)b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.(x)b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a.(x)b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "(x)@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "(x)@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "(x)@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "(x)@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": " a@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": " a@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": " a@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": " a@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a @example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a @example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a @example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a @example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a .b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a .b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a .b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a .b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a. b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a. b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a. b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a. b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a (x) b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a (x) b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a (x) b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a (x) b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "á@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "á@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "á@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "á@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"😀\"@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"😀\"@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"😀\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\"😀\"@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\u0000a@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\u0000a@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\u0000a@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "\u0000a@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a\u0000b@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a\u0000b@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a\u0000b@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a\u0000b@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "!#$%&'*+-/=?^_`{|}~@example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "!#$%&'*+-/=?^_`{|}~@example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "!#$%&'*+-/=?^_`{|}~@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "!#$%&'*+-/=?^_`{|}~@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.y"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.y"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.y"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.y"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.a1"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.a1"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.a1"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.a1"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.1a"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.1a"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.1a"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.1a"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.1"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.1"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.1"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.1"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.123"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.123"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.123"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@x.123"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@xn--abc.example"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@xn--abc.example"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@xn--abc.example"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@xn--abc.example"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.xn--p1ai"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.xn--p1ai"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.xn--p1ai"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.xn--p1ai"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@xn--.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@xn--.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@xn--.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@xn--.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@foo--bar.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@foo--bar.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@foo--bar.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@foo--bar.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a.b"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a.b"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a.b"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a.b"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a..b"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a..b"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a..b"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a..b"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a-.b"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a-.b"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a-.b"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@a-.b"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@(x)example.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@(x)example.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@(x)example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@(x)example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@exa(x)mple.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@exa(x)mple.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@exa(x)mple.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@exa(x)mple.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.(x)com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.(x)com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.(x)com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.(x)com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.com(x)"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.com(x)"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.com(x)"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@example.com(x)"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[abc]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[abc]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[abc]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[abc]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[ ]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[ ]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[ ]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[ ]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[\\x]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[\\x]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[\\x]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[\\x]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[::1]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[::1]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[::1]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[::1]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[IPv6:::1]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[IPv6:127.0.0.1]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[IPv6:127.0.0.1]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[IPv6:127.0.0.1]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[IPv6:127.0.0.1]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[127.0.0.01]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[127.0.0.01]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[127.0.0.01]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[127.0.0.01]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@😀.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@😀.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@😀.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@😀.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@é.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@é.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@é.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@é.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@́.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@́.com"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@́.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@́.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[a@b]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[a@b]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[a@b]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[a@b]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[a(b]"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[a(b]"
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[a(b]"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "emailSyntaxEdgeMatrix",
+            "input": {
+                "x": "a@[a(b]"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "nativeDates": false,
+            "valid": false
+        }
+    ]
+}
