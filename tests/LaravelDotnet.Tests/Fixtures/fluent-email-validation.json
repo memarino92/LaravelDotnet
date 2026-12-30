@@ -6029,6 +6029,94 @@
             "upstreamExpected": false
         },
         {
+            "source": "testMacro",
+            "input": {
+                "my_email": "taylor@example.com"
+            },
+            "rules": {
+                "my_email": "email|ends_with:@laravel.com"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": false,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": false,
+            "upstreamExpected": false,
+            "additionalRules": [
+                "ends_with:@laravel.com"
+            ]
+        },
+        {
+            "source": "testMacro",
+            "input": {
+                "my_email": "taylor@example.com"
+            },
+            "rules": {
+                "my_email": "email|ends_with:@laravel.com"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": false,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": false,
+            "upstreamExpected": false,
+            "additionalRules": [
+                "ends_with:@laravel.com"
+            ]
+        },
+        {
+            "source": "testMacro",
+            "input": {
+                "my_email": "taylor@laravel.com"
+            },
+            "rules": {
+                "my_email": "email|ends_with:@laravel.com"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": false,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": true,
+            "upstreamExpected": true,
+            "additionalRules": [
+                "ends_with:@laravel.com"
+            ]
+        },
+        {
+            "source": "testMacro",
+            "input": {
+                "my_email": "taylor@laravel.com"
+            },
+            "rules": {
+                "my_email": "email|ends_with:@laravel.com"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": false,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": true,
+            "upstreamExpected": true,
+            "additionalRules": [
+                "ends_with:@laravel.com"
+            ]
+        },
+        {
             "source": "testItCanSetDefaultUsing",
             "input": {
                 "my_email": "admin@examрle.com"

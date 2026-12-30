@@ -7,8 +7,9 @@ namespace LaravelDotnet.Validation;
 public sealed class JsonFieldValidationContext
 {
     private readonly Func<string, string> format;
+    private readonly Func<JsonValidator, MessageBag> validateNested;
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
-        Func<string, string> format)
+        Func<string, string> format, Func<JsonValidator, MessageBag> validateNested)
     {
         Attribute = attribute;
         Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
@@ -16,6 +17,7 @@ public sealed class JsonFieldValidationContext
         Parameters = Array.AsReadOnly(parameters);
         Errors = errors;
         this.format = format;
+        this.validateNested = validateNested;
     }
 
     public string Attribute { get; }
@@ -24,6 +26,16 @@ public sealed class JsonFieldValidationContext
     public IReadOnlyList<string?> Parameters { get; }
     public MessageBag Errors { get; }
     internal bool HasFailed { get; private set; }
+
+    internal MessageBag ValidateUsing(JsonValidator validator) => validateNested(validator);
+    internal void Forward(MessageBag messages)
+    {
+        foreach (var message in messages.All())
+        {
+            HasFailed = true;
+            Errors.Add(Attribute, message);
+        }
+    }
 
     /// <summary>Returns a dotted or escaped literal field reference, or Undefined when missing.</summary>
     public JsonElement GetValue(string attribute) => JsonValidator.ReadAttribute(Input, attribute);

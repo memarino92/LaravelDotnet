@@ -23,6 +23,16 @@ public sealed class EmailValidationRule
     }
     public static void ResetDefaults() => Volatile.Write(ref defaultPolicy, null);
 
+    private readonly List<string> additionalRules = [];
+    /// <summary>Appends ordinary declarations or registered application rule names.</summary>
+    public EmailValidationRule Rules(params string[] rules)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        if (rules.Any(rule => rule is null)) throw new ArgumentException("Additional email rules must not be null.", nameof(rules));
+        additionalRules.AddRange(rules);
+        return this;
+    }
+
     private Func<string, EmailDnsQuery, EmailDnsResponse>? dnsResolver;
     public EmailValidationRule ValidateMxRecord(Func<string, EmailDnsQuery, EmailDnsResponse> resolver)
     {
@@ -52,16 +62,31 @@ public sealed class EmailValidationRule
     public EmailValidationRule Unless(bool condition, Action<EmailValidationRule> callback, Action<EmailValidationRule>? fallback = null) => When(!condition, callback, fallback);
     private string[] Modes() => new[] { rfc ? "rfc" : null, strict ? "strict" : null, dnsResolver is not null ? "dns" : null, spoof ? "spoof" : null, filter ? "filter" : null, unicodeFilter ? "filter_unicode" : null }
         .OfType<string>().ToArray();
-    public bool Passes(string value) { ArgumentNullException.ThrowIfNull(value); return EmailSyntax.Check(value, Modes(), dnsResolver: dnsResolver); }
-    public JsonValidationRule ToJsonRule()
+    public bool Passes(string value)
     {
-        var modes = Modes();
-        var resolver = dnsResolver;
-        return new JsonValidationRule(context =>
-        {
-            if (context.Value.ValueKind != System.Text.Json.JsonValueKind.String || !EmailSyntax.Check(context.Value.GetString()!, modes, dnsResolver: resolver))
-                context.Fail("The :attribute field must be a valid email address.");
-        }) { MessageName = "email" };
+        ArgumentNullException.ThrowIfNull(value);
+        if (additionalRules.Count == 0) return EmailSyntax.Check(value, Modes(), dnsResolver: dnsResolver);
+        if (value.AsSpan().Trim(" \t\n\r\0\v").IsEmpty && !EmailSyntax.Check(value, Modes(), dnsResolver: dnsResolver)) return false;
+        using var input = System.Text.Json.JsonDocument.Parse(System.Text.Json.JsonSerializer.Serialize(new { email = value }));
+        return Compile().Validate(input.RootElement).Count == 0;
     }
-    public override string ToString() => Modes() is { Length: > 0 } modes ? "email:" + string.Join(',', modes) : "email";
+    private JsonValidator Compile(Action<JsonValidationOptions>? configure = null)
+    {
+        var resolver = dnsResolver;
+        return new JsonValidator(new Dictionary<string, string> { ["email"] = ToString() }, options =>
+        {
+            options.EmailDnsResolver = resolver;
+            configure?.Invoke(options);
+        });
+    }
+    public JsonValidationRule ToJsonRule(Action<JsonValidationOptions>? configure = null)
+    {
+        var child = Compile(configure);
+        return new JsonValidationRule(context => context.Forward(context.ValidateUsing(child))) { MessageName = "email" };
+    }
+    public override string ToString()
+    {
+        var declaration = Modes() is { Length: > 0 } modes ? "email:" + string.Join(',', modes) : "email";
+        return string.Join('|', new[] { declaration }.Concat(additionalRules));
+    }
 }

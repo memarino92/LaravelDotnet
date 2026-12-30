@@ -41,6 +41,7 @@ public sealed partial class JsonValidator
     private readonly Func<string, bool>? activeUrlResolver;
     private readonly Field[] fields;
     private readonly bool stopOnFirstFailure;
+    private readonly bool clockConfigured, timeZoneConfigured;
     private readonly TimeProvider clock;
     private readonly TimeZoneInfo timeZone;
     private readonly IPresenceVerifier? presenceVerifier;
@@ -55,7 +56,8 @@ public sealed partial class JsonValidator
         public Func<string, bool>? ActiveUrlResolver { get; init; }
         public TimeProvider Clock { get; init; } = TimeProvider.System;
         public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
-        public DateTimeOffset Now => now ??= Clock.GetUtcNow();
+        public Func<DateTimeOffset>? ResolveNow { get; init; }
+        public DateTimeOffset Now => now ??= ResolveNow?.Invoke() ?? Clock.GetUtcNow();
         public JsonElement Root { get; set; } = root;
         public Field[] Fields { get; set; } = fields;
         public ValidationMessages Messages { get; } = messages;
@@ -80,6 +82,8 @@ public sealed partial class JsonValidator
         var options = new JsonValidationOptions();
         configure?.Invoke(options);
         presenceVerifier = options.PresenceVerifier;
+        clockConfigured = options.ClockConfigured;
+        timeZoneConfigured = options.TimeZoneConfigured;
         clock = options.Clock ?? throw new ArgumentException("A validation clock is required.", nameof(configure));
         timeZone = options.TimeZone ?? throw new ArgumentException("A validation timezone is required.", nameof(configure));
         messages = new ValidationMessages(options.Messages, options.Attributes, options.Values, options.Replacers);
@@ -117,13 +121,23 @@ public sealed partial class JsonValidator
     internal MessageBag Validate(JsonElement input, Func<IPresenceVerifier?> resolvePresence) =>
         RunValidation(input, resolvePresence: resolvePresence).Errors;
 
-    private ValidationRun RunValidation(JsonElement input, IPresenceVerifier? verifier = null, Func<IPresenceVerifier?>? resolvePresence = null)
+    private ValidationRun RunValidation(JsonElement input, IPresenceVerifier? verifier = null, Func<IPresenceVerifier?>? resolvePresence = null,
+        string[]? nestedPath = null, ValidationRun? parent = null)
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
-        var run = new ValidationRun(input, fields, messages) { PresenceVerifier = verifier ?? presenceVerifier, ResolvePresence = resolvePresence, Clock = clock, TimeZone = timeZone, ActiveUrlResolver = activeUrlResolver };
+        var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean)];
+        var run = new ValidationRun(input, runFields, parent is null ? messages : parent.Messages.WithOverrides(messages))
+        {
+            PresenceVerifier = verifier ?? presenceVerifier ?? parent?.PresenceVerifier,
+            ResolvePresence = resolvePresence ?? (parent is null ? null : () => parent.PresenceVerifier ??= parent.ResolvePresence?.Invoke()),
+            Clock = parent is null || clockConfigured ? clock : parent.Clock,
+            ResolveNow = parent is not null && !clockConfigured ? () => parent.Now : null,
+            TimeZone = parent is null || timeZoneConfigured ? timeZone : parent.TimeZone,
+            ActiveUrlResolver = activeUrlResolver ?? parent?.ActiveUrlResolver
+        };
         // Laravel appends wildcard expansions after explicit rules, preserving each group's order.
-        foreach (var field in fields.OrderBy(field => field.Path.Any(segment => segment.Wildcard)))
+        foreach (var field in runFields.OrderBy(field => field.Path.Any(segment => segment.Wildcard)))
             Visit(field, 0, new string[field.Path.Length], input, run);
         PrepareConditionalRules(run);
         foreach (var resolved in run.Resolved)
@@ -439,7 +453,8 @@ public sealed partial class JsonValidator
                     parameters = parameters.Select(parameter => (string?)string.Join('.',
                         ResolveOtherPath(ParsePath(parameter ?? ""), field, path).Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray();
                 var context = new JsonFieldValidationContext(key, value, root, parameters, errors,
-                    message => run.Messages.Format(check, field, path, value, run, message));
+                    message => run.Messages.Format(check, field, path, value, run, message),
+                    child => child.RunValidation(root, nestedPath: path, parent: run).Errors);
                 var count = errors.Count;
                 custom.Apply(context);
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;

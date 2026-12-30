@@ -38,6 +38,7 @@ public sealed class FluentEmailReferenceTests
         if (flags.GetProperty("strictRfcCompliant").GetBoolean()) policy.Strict();
         if (flags.GetProperty("nativeValidation").GetBoolean()) policy.WithNativeValidation();
         if (flags.GetProperty("nativeValidationWithUnicodeAllowed").GetBoolean()) policy.WithNativeValidation(true);
+        if (row.TryGetProperty("additionalRules", out var additional)) policy.Rules(additional.EnumerateArray().Select(rule => rule.GetString()!).ToArray());
         Assert.Equal(rules["my_email"], policy.ToString());
         var validator = new JsonValidator(new Dictionary<string, string> { ["my_email"] = "policy" }, options => { Configure(options); options.CustomRules["policy"] = policy.ToJsonRule(); });
         var fluentErrors = validator.Validate(input);
