@@ -2,7 +2,7 @@ using System.Security.Claims;
 
 namespace LaravelDotnet.Auth;
 
-public sealed partial class Gate(Func<ClaimsPrincipal?> user)
+public sealed partial class Gate(Func<ClaimsPrincipal?> user, LaravelDotnet.Events.EventDispatcher? events = null)
 {
     private readonly Dictionary<string, (Func<ClaimsPrincipal?, IReadOnlyList<object?>, object?> Callback, bool Guests)> abilities = new(StringComparer.Ordinal);
     private readonly List<Func<ClaimsPrincipal?, string, IReadOnlyList<object?>, bool?>> before = [];
@@ -39,7 +39,7 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user)
 
     public Gate ForUser(ClaimsPrincipal? principal)
     {
-        var gate = new Gate(() => principal);
+        var gate = new Gate(() => principal, events);
         foreach (var ability in abilities) gate.abilities.Add(ability.Key, ability.Value);
         gate.before.AddRange(before);
         gate.after.AddRange(after);
@@ -86,7 +86,7 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user)
     {
         ArgumentException.ThrowIfNullOrEmpty(ability);
         var principal = user();
-        var values = Array.AsReadOnly(arguments);
+        var values = Array.AsReadOnly((object?[])arguments.Clone());
         object? response = null;
         foreach (var callback in before)
         {
@@ -115,6 +115,7 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user)
             if (response is null && result.HasValue)
                 response = result.Value;
         }
+        events?.DispatchEvent(new GateEvaluated(principal, ability, response, values));
         return response;
     }
 

@@ -35,7 +35,8 @@ public static class AuthorizationExtensions
         services.AddScoped(provider =>
         {
             var accessor = provider.GetRequiredService<IHttpContextAccessor>();
-            var gate = new Gate(() => accessor.HttpContext?.User is { } user && user.Identity?.IsAuthenticated == true ? user : null);
+            var gate = new Gate(() => accessor.HttpContext?.User is { } user && user.Identity?.IsAuthenticated == true ? user : null,
+                provider.GetService<LaravelDotnet.Events.EventDispatcher>());
             configure(provider, gate);
             return gate;
         });
