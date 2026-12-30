@@ -58,7 +58,12 @@ public sealed partial class AuthenticationGuard(HttpContext context, string? sch
         ArgumentNullException.ThrowIfNull(provider);
         ArgumentNullException.ThrowIfNull(credentials);
         cancellationToken.ThrowIfCancellationRequested();
-        return await provider.ValidateCredentialsAsync(credentials, cancellationToken) is not null;
+        var validation = await provider.ValidateCredentialsAsync(credentials, cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (validation is null) return false;
+        events?.DispatchEvent(new AuthenticationValidated(scheme, validation.Principal));
+        cancellationToken.ThrowIfCancellationRequested();
+        return true;
     }
 
     public async Task<ClaimsPrincipal?> UserAsync()
