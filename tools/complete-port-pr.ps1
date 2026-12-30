@@ -24,6 +24,7 @@ try {
         if ($pr.isDraft -or $checkout -cne $branch -or (git rev-parse HEAD) -ne $tip) {
             throw "The open PR must be ready for review and checked out at its published head."
         }
+        python ./tools/generate-conditional-rule-builders.py --check
         dotnet restore --locked-mode
         dotnet test --no-restore -c Release
         ./tools/verify-package.ps1
