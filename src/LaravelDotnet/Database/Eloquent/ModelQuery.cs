@@ -8,6 +8,8 @@ public class ModelQuery<T> where T : Model, new()
     private readonly DbTransaction? transaction;
     private readonly List<Action<IReadOnlyList<T>>> eagerLoads = [];
     private int trashedMode;
+    private string? eagerGroupColumn;
+    internal ModelQuery<T> ForEagerGroup(string column) { eagerGroupColumn = column; return this; }
     public ModelQuery<T> WithTrashed() { trashedMode = 1; return this; }
     public ModelQuery<T> OnlyTrashed() { trashedMode = 2; return this; }
     public ModelQuery<T> WithoutTrashed() { trashedMode = 0; return this; }
@@ -61,6 +63,7 @@ public class ModelQuery<T> where T : Model, new()
                 .Where(key => key is not null).Distinct().ToArray();
             if (keys.Length == 0) return;
             relation.QueryBuilder.WhereIn(relation.PivotTable + "." + relation.ForeignPivotKey, keys);
+            relation.ForEagerGroup(relation.PivotTable + "." + relation.ForeignPivotKey);
             configure?.Invoke(relation);
             // The parent pivot key is required to match each joined row back to its parent.
             relation.WithPivot(relation.ForeignPivotKey, relation.RelatedPivotKey);
@@ -100,6 +103,8 @@ public class ModelQuery<T> where T : Model, new()
             var keys = models.Select(model => model.GetAttribute(localKey)).Where(value => value is not null).Distinct().ToArray();
             var related = new ModelQuery<TRelated>(connection, transaction) { EventDispatcher = EventDispatcher };
             related.QueryBuilder.WhereIn(foreignKey, keys);
+            related.ForEagerGroup(foreignKey);
+            if (one) related.Limit(1);
             configure?.Invoke(related);
             var children = keys.Length == 0 ? [] : related.Get();
             var lookup = children.Where(child => child.GetAttribute(foreignKey) is not null)
@@ -129,7 +134,13 @@ public class ModelQuery<T> where T : Model, new()
     public ModelQuery<T> Where(string column, object? value) { QueryBuilder.Where(column, value); return this; }
     public ModelQuery<T> Where(string column, string comparison, object? value) { QueryBuilder.Where(column, comparison, value); return this; }
     public ModelQuery<T> OrderBy(string column, string direction = "asc") { QueryBuilder.OrderBy(column, direction); return this; }
-    public ModelQuery<T> Limit(long count) { QueryBuilder.Limit(count); return this; }
+    public ModelQuery<T> Limit(long count)
+    {
+        if (eagerGroupColumn is not null) QueryBuilder.GroupLimit(count, eagerGroupColumn);
+        else QueryBuilder.Limit(count);
+        return this;
+    }
+    public ModelQuery<T> Offset(long count) { QueryBuilder.Offset(count); return this; }
     public IReadOnlyList<T> Get()
     {
         ApplyScopes();
