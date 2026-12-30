@@ -124,6 +124,8 @@ Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. Fo
 
 `OrderByRaw("case when email = ? then 0 else 1 end", "priority@example.com")` appends ordering by a SQL expression with bound values. `Reorder()` and `Reorder("email")` clear raw ordering parameters along with the replaced expressions.
 
+`WhereAny(columns, "like", "%term%")` matches one or more columns. `WhereAll` requires every column to match, and `WhereNone` negates the OR group. Each defaults to equality when the operator is omitted and also accepts a sequence of condition callbacks.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
