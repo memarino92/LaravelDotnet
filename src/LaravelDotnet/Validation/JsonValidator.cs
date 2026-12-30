@@ -37,6 +37,8 @@ public sealed partial class JsonValidator
         public bool Array { get; } = Rules.Any(r => r.Kind == Rule.Array);
     }
     private readonly Field[] fields;
+    private readonly bool stopOnFirstFailure;
+    private readonly Action<JsonValidationContext>[] after;
     private sealed record ResolvedField(Field Field, string[] Path);
     private sealed class ValidationRun(JsonElement root, Field[] fields)
     {
@@ -53,8 +55,15 @@ public sealed partial class JsonValidator
         public bool IsNumeric(Field field) => field.Numeric || field.Rules.Any(check => NumericComparisons.Contains(check.Kind));
     }
 
-    public JsonValidator(IReadOnlyDictionary<string, string> rules)
+    public JsonValidator(IReadOnlyDictionary<string, string> rules) : this(rules, null) { }
+
+    public JsonValidator(IReadOnlyDictionary<string, string> rules, Action<JsonValidationOptions>? configure)
     {
+        var options = new JsonValidationOptions();
+        configure?.Invoke(options);
+        stopOnFirstFailure = options.StopOnFirstFailure;
+        after = options.After.ToArray();
+        if (after.Any(callback => callback is null)) throw new ArgumentException("After callbacks must not be null.", nameof(configure));
         fields = rules.Select(pair => new Field(
             ParsePath(pair.Key),
             pair.Value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
@@ -82,9 +91,15 @@ public sealed partial class JsonValidator
                 run.RemovedRules.Add(JsonSerializer.Serialize(resolved.Path));
                 continue;
             }
+            if (stopOnFirstFailure && run.Errors.Count > 0) break;
             ValidateField(resolved.Field, resolved.Path, ReadPath(run.Root, resolved.Path), run);
         }
         if (run.Exclusions.Count > 0) run.Root = RemoveJsonPaths(run.Root, run.Exclusions);
+        if (after.Length > 0)
+        {
+            var context = new JsonValidationContext(run.Root, run.Errors);
+            foreach (var callback in after) callback(context);
+        }
         return run;
     }
 

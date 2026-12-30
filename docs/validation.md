@@ -1,5 +1,23 @@
 # JSON validation
 
+Configure execution through the second `JsonValidator` constructor argument, or the third `WithJsonValidation` argument:
+
+```csharp
+var validator = new JsonValidator(rules, options =>
+{
+    options.StopOnFirstFailure = true;
+    options.After.Add(context =>
+    {
+        if (context.Input.TryGetProperty("status", out var status) && status.GetString() == "blocked")
+            context.Errors.Add("status", "This status is blocked.");
+    });
+});
+```
+
+`StopOnFirstFailure` stops before the next field after a field fails; all applicable rules on the current field still run unless `bail` or an implicit rule failure stops them. After callbacks always run in registration order after field validation and exclusion removal, including when validation stops early or already has errors. They receive the run's mutable `MessageBag` and a detached JSON input snapshot. Callbacks can add or remove errors; the final bag determines success, thrown validation exceptions, and endpoint 422 responses. Callback exceptions propagate.
+
+Options and callback registrations are snapshotted when constructing the validator. Each validation invocation has its own context and errors, and runs its callbacks once. Keep callbacks synchronous; use application services before validation for asynchronous work.
+
 `JsonValidator.Validated(input)` validates and returns a detached `Dictionary<string, object?>` containing the fields addressed by the rules. Invalid input throws `ValidationException` with the same field errors as `Validate(input)`. Each call validates its supplied input independently.
 
 ```csharp
