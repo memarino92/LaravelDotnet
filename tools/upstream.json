@@ -380,14 +380,16 @@
       "dependency": "mbstring",
       "destination": "../src/LaravelDotnet/Validation/encoding-byte-validity.json",
       "files": {
-        "ext/mbstring/libmbfl/mbfl/mbfl_encoding.c": "1caf9b1f028f43c4db3495b83614c98d65e238b99385b15937b8d961bd9f0105"
+        "ext/mbstring/libmbfl/mbfl/mbfl_encoding.c": "1caf9b1f028f43c4db3495b83614c98d65e238b99385b15937b8d961bd9f0105",
+        "ext/mbstring/libmbfl/filters/mbfilter_cjk.c": "1be97ce7f9fbc69ca7a792070c586f07b3328942194b6e8a508f4ccafe0a4451"
       }
     },
     "encoding-validation": {
       "exporter": "export-encoding-validation.php",
       "reference": true,
       "files": {
-        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Validation/Concerns/ReplacesAttributes.php": "4422e01caa6fd003514cd68484c108ca17f5464d87329e2c66fe2a7e2500b26a"
       }
     }
   }

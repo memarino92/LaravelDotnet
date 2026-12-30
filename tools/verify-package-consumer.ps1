@@ -36,9 +36,16 @@ using var stream = new MemoryStream("Hello World!"u8.ToArray());
 var file = new FormFile(stream, 0, stream.Length, "x", "misleading.png") { Headers = new HeaderDictionary(), ContentType = "image/png" };
 if (!new FileValidationRule().Types("txt", "text/plain").Passes(file)) throw new Exception("Packaged content detection failed.");
 if (new FileValidationRule().Types("png").Passes(file)) throw new Exception("Packaged content detection trusted the filename or header.");
+if (!new FileValidationRule().Encoding("UTF-8").Passes(file)) throw new Exception("Packaged encoding validation rejected UTF-8 text.");
+using var invalidText = new MemoryStream(new byte[] { 0xf0, 0x28, 0x8c, 0x28 });
+var invalidFile = new FormFile(invalidText, 0, invalidText.Length, "x", "invalid.txt");
+if (new FileValidationRule().Encoding("UTF-8").Passes(invalidFile)) throw new Exception("Packaged encoding validation accepted invalid UTF-8.");
+if (!new FileValidationRule().Encoding("ISO-8859-1").Passes(invalidFile)) throw new Exception("Packaged encoding tables are unavailable.");
+using var jis = new MemoryStream(new byte[] { 0x1b, 0x24, 0x42, 0x24, 0x22, 0x1b, 0x28, 0x42 });
+if (!new FileValidationRule().Encoding("ISO-2022-JP").Passes(new FormFile(jis, 0, jis.Length, "x", "jis.txt"))) throw new Exception("Packaged stateful encoding validation failed.");
 using var reader = new StreamReader(file.OpenReadStream());
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
-Console.WriteLine("Verified content detection, native/database assets and stream ownership through the NuGet package.");
+Console.WriteLine("Verified content detection, encoding tables, native/database assets and stream ownership through the NuGet package.");
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')
 dotnet restore $project --configfile (Join-Path $projectDirectory 'NuGet.config') --packages (Join-Path $PackageDirectory 'packages')
 dotnet run --project $project --configuration Release --no-restore

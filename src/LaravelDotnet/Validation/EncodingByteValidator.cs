@@ -6,17 +6,24 @@ using System.Text.Json;
 namespace LaravelDotnet.Validation;
 
 // Byte-language tables are factual membership results from the pinned mbstring reference.
-// The public file rule will use this engine once the remaining stateful families are implemented.
 internal sealed partial class EncodingByteValidator
 {
-    private sealed record Table(string Kind, byte[] Single, byte[]? Pairs, byte[]? Triples, byte[]? Quads, int[][]? QuadRanges, byte[]? ShiftedSingle, byte[]? ShiftedPairs);
+    private sealed record Mode(bool End, byte[] Single, byte[] Pairs, int[] Transitions);
+    private sealed record Table(string Kind, byte[] Single, byte[]? Pairs, byte[]? Triples, byte[]? Quads, int[][]? QuadRanges,
+        byte[]? ShiftedSingle, byte[]? ShiftedPairs, byte[][]? Commands, Mode[]? Modes);
     private static readonly Lazy<Dictionary<string, EncodingByteValidator>> Validators = new(Load);
     private readonly string name;
     private readonly Table table;
     private EncodingByteValidator(string name, Table table) { this.name = name; this.table = table; }
-    internal static IEnumerable<string> ImplementedNames => Validators.Value.Values.Where(value => value.table.Kind != "stateful").Select(value => value.name);
-    internal static EncodingByteValidator Create(string name) => Validators.Value.TryGetValue(FilePolicy.AsciiLower(name), out var validator)
-        ? validator : throw new ArgumentException($"Validation rule encoding parameter [{name}] is not a valid encoding.");
+    internal static IEnumerable<string> ImplementedNames => Validators.Value.Values.Select(value => value.name);
+    internal static EncodingByteValidator Create(string name)
+    {
+        if (Validators.Value.TryGetValue(FilePolicy.AsciiLower(name), out var validator)) return validator;
+        // Laravel's Unicode name check can succeed before mbstring rejects a non-ASCII spelling.
+        if (Validators.Value.ContainsKey(name.ToLowerInvariant()))
+            throw new ArgumentException($"mb_check_encoding(): Argument #2 ($encoding) must be a valid encoding, \"{name}\" given");
+        throw new ArgumentException($"Validation rule encoding parameter [{name}] is not a valid encoding.");
+    }
 
     internal bool Check(ReadOnlySpan<byte> bytes)
     {
@@ -38,7 +45,7 @@ internal sealed partial class EncodingByteValidator
             case "utf32": return CheckUtf32(bytes);
             case "utf7" or "utf7imap": return CheckUtf7(bytes);
             case "hz": return CheckHz(bytes);
-            case "stateful": throw new NotSupportedException($"Stateful encoding implementation is in progress: {name}.");
+            case "modes": return CheckModes(bytes);
         }
         var offset = 0;
         while (offset < bytes.Length)
@@ -117,7 +124,11 @@ internal sealed partial class EncodingByteValidator
             var row = property.Value;
             byte[]? Optional(string key) => row.TryGetProperty(key, out var value) && value.ValueKind != JsonValueKind.Null ? value.GetBytesFromBase64() : null;
             var ranges = row.TryGetProperty("quadRanges", out var value) ? value.Deserialize<int[][]>() : null;
-            var table = new Table(row.GetProperty("kind").GetString()!, row.GetProperty("single").GetBytesFromBase64(), Optional("pairs"), Optional("triples"), Optional("quads"), ranges, Optional("shiftedSingle"), Optional("shiftedPairs"));
+            var commands = row.TryGetProperty("commands", out value) ? value.EnumerateArray().Select(item => item.GetBytesFromBase64()).ToArray() : null;
+            var modes = row.TryGetProperty("modes", out value) ? value.EnumerateArray().Select(item => new Mode(item.GetProperty("end").GetBoolean(),
+                item.GetProperty("single").GetBytesFromBase64(), item.GetProperty("pairs").GetBytesFromBase64(), item.GetProperty("transitions").Deserialize<int[]>()!)).ToArray() : null;
+            var table = new Table(row.GetProperty("kind").GetString()!, row.GetProperty("single").GetBytesFromBase64(), Optional("pairs"), Optional("triples"), Optional("quads"), ranges,
+                Optional("shiftedSingle"), Optional("shiftedPairs"), commands, modes);
             result.Add(FilePolicy.AsciiLower(property.Name), new EncodingByteValidator(property.Name, table));
         }
         return result;

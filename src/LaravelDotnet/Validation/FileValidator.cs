@@ -62,7 +62,7 @@ internal sealed class FilePolicy
             var colon = token.IndexOf(':');
             var name = AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString());
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "encoding" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
                 throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declaration));
             var bounds = Array.Empty<decimal>();
             if (name is "min" or "max" or "size" or "between")
@@ -79,6 +79,11 @@ internal sealed class FilePolicy
     public void Validate(JsonFieldValidationContext context)
     {
         var value = context.NativeValue;
+        if (value is JsonElement nativeJson)
+        {
+            if (nativeJson.ValueKind == JsonValueKind.String) value = nativeJson.GetString();
+            else if (nativeJson.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined) value = null;
+        }
         var missing = context.Value.ValueKind == JsonValueKind.Undefined;
         if (missing && sometimes) return;
         var blank = value is string text && text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
@@ -88,16 +93,9 @@ internal sealed class FilePolicy
         string? Detect()
         {
             if (detected) return mimeType;
-            using var stream = file!.OpenReadStream();
-            var position = stream.CanSeek ? stream.Position : (long?)null;
-            try
-            {
-                if (position is not null) stream.Position = 0;
-                mimeType = mimeTypeGuesser.GuessMimeType(stream);
-                detected = true;
-                return mimeType;
-            }
-            finally { if (position is not null) stream.Position = position.Value; }
+            mimeType = UploadedFileStreams.Read(file!, mimeTypeGuesser.GuessMimeType);
+            detected = true;
+            return mimeType;
         }
         foreach (var rule in constraints)
         {
@@ -107,7 +105,8 @@ internal sealed class FilePolicy
             switch (rule.Name)
             {
                 case "required":
-                    if (missing || value is null || blank || Arr.Accessible(value) && !Arr.Entries(value!).Any()) error = "The :attribute field is required.";
+                    var emptyJson = value is JsonElement json && (json.ValueKind == JsonValueKind.Array && json.GetArrayLength() == 0 || json.ValueKind == JsonValueKind.Object && !json.EnumerateObject().Any());
+                    if (missing || value is null || blank || emptyJson || Arr.Accessible(value) && !Arr.Entries(value!).Any()) error = "The :attribute field is required.";
                     break;
                 case "file": if (file is null) error = "The :attribute field must be a file."; break;
                 case "extensions":
@@ -122,6 +121,12 @@ internal sealed class FilePolicy
                 case "image":
                     var imageTypes = rule.Parameters.Contains("allow_svg", StringComparer.Ordinal) ? ImageMimes.Append("svg").ToArray() : ImageMimes;
                     if (!MatchesMimes(file, imageTypes, Detect)) error = "The :attribute field must be an image.";
+                    break;
+                case "encoding":
+                    if (rule.Parameters.Length == 0) throw new ArgumentException("Validation rule encoding requires at least 1 parameters.");
+                    var encoding = EncodingByteValidator.Create(rule.Parameters[0]);
+                    if (!(file is null ? encoding.CheckValue(value) : UploadedFileStreams.Read(file, encoding.Check)))
+                        error = "The :attribute field must be encoded in :encoding.";
                     break;
                 case "mimetypes":
                     if (file is null || BlocksPhp(file, rule.Parameters)) { error = "The :attribute field must be a file of type: :values."; break; }

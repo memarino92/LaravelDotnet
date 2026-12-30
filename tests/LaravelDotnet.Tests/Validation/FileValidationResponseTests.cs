@@ -13,6 +13,35 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task EncodingFailuresRejectBeforeHandlersAndValidUploadsRetainTheirBytes()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/encoding", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var content = new MemoryStream();
+            await file.CopyToAsync(content, context.RequestAborted);
+            return Results.Bytes(content.ToArray());
+        }).WithFileValidation(new Dictionary<string, FileValidationRule> { ["document"] = new FileValidationRule().Required().Encoding("UTF-8") });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = new MultipartFormDataContent(); invalid.Add(new ByteArrayContent([0xf0, 0x28, 0x8c, 0x28]), "document", "text.txt");
+        using var rejected = await client.PostAsync("/encoding", invalid);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The document field must be encoded in UTF-8." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["document"]);
+        Assert.Equal(0, calls);
+        var bytes = System.Text.Encoding.UTF8.GetBytes("✌️ original content 👍");
+        using var valid = new MultipartFormDataContent(); valid.Add(new ByteArrayContent(bytes), "document", "text.txt");
+        using var accepted = await client.PostAsync("/encoding", valid);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal(bytes, await accepted.Content.ReadAsByteArrayAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task ImageEndpointsRejectSvgByDefaultAndPreserveExplicitlyAcceptedContent()
     {
         const string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"><script>alert('test')</script></svg>";

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using LaravelDotnet.Validation;
+using Microsoft.AspNetCore.Http;
 using Xunit;
 
 namespace LaravelDotnet.Tests.Validation;
@@ -15,11 +16,27 @@ public sealed class EncodingByteValidationTests
         var row = fixture.RootElement.GetProperty("encodings").EnumerateArray().Single(value => value.GetProperty("name").GetString() == name);
         var expected = row.GetProperty("valid").GetBytesFromBase64();
         var validator = EncodingByteValidator.Create(name);
+        var files = new FileValidator(new Dictionary<string, string> { ["value"] = "file|encoding:" + name }, options => options.Messages["encoding"] = "validation.encoding");
         var index = 0;
         foreach (var value in fixture.RootElement.GetProperty("samples").EnumerateArray())
         {
             var bytes = value.GetBytesFromBase64();
             Assert.True(Bit(expected, index) == validator.Check(bytes), $"{name}, vector {index}, bytes {Convert.ToHexString(bytes)}");
+            using var content = new MemoryStream(bytes);
+            var file = new FormFile(content, 0, bytes.Length, "value", "file.bin");
+            var errors = files.Validate(new Dictionary<string, object?> { ["value"] = file });
+            Assert.True(Bit(expected, index) == (errors.Count == 0), $"File {name}, vector {index}");
+            if (errors.Count > 0) Assert.Equal("validation.encoding", errors.First());
+            index++;
+        }
+        var modeRow = fixture.RootElement.GetProperty("modeEncodings").EnumerateArray().FirstOrDefault(value => value.GetProperty("name").GetString() == name);
+        if (modeRow.ValueKind == JsonValueKind.Undefined) return;
+        var modeExpected = modeRow.GetProperty("valid").GetBytesFromBase64();
+        index = 0;
+        foreach (var value in fixture.RootElement.GetProperty("modeSamples").EnumerateArray())
+        {
+            var bytes = value.GetBytesFromBase64();
+            if (Bit(modeExpected, index) != validator.Check(bytes)) Assert.Fail($"{name}, mode combination {index}, bytes {Convert.ToHexString(bytes)}");
             index++;
         }
     }
@@ -47,6 +64,46 @@ public sealed class EncodingByteValidationTests
         }
     }
     private static bool Bit(byte[] bits, int index) => (bits[index >> 3] & (1 << (index & 7))) != 0;
+
+    [Theory]
+    [InlineData("SJIS-Mobile#SOFTBANK")]
+    [InlineData("JIS")]
+    [InlineData("ISO-2022-JP")]
+    [InlineData("ISO-2022-JP-MS")]
+    [InlineData("ISO-2022-KR")]
+    [InlineData("ISO-2022-JP-2004")]
+    [InlineData("ISO-2022-JP-MOBILE#KDDI")]
+    [InlineData("CP50220")]
+    [InlineData("CP50221")]
+    [InlineData("CP50222")]
+    public void EveryModeAndOneAndTwoByteUnitMatchesThePinnedOracle(string name)
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "encoding-byte-validity.json")));
+        var validator = EncodingByteValidator.Create(name);
+        foreach (var mode in fixture.RootElement.GetProperty(name).GetProperty("modes").EnumerateArray())
+        {
+            var prefix = mode.GetProperty("prefix").GetBytesFromBase64();
+            var exit = mode.GetProperty("exit").GetBytesFromBase64();
+            var singles = mode.GetProperty("single").GetBytesFromBase64();
+            var pairs = mode.GetProperty("pairs").GetBytesFromBase64();
+            Assert.Equal(mode.GetProperty("end").GetBoolean(), validator.Check(prefix));
+            var singleInput = new byte[prefix.Length + 1 + exit.Length];
+            var pairInput = new byte[prefix.Length + 2 + exit.Length];
+            prefix.CopyTo(singleInput, 0); prefix.CopyTo(pairInput, 0);
+            exit.CopyTo(singleInput, prefix.Length + 1); exit.CopyTo(pairInput, prefix.Length + 2);
+            for (var first = 0; first < 256; first++)
+            {
+                singleInput[prefix.Length] = (byte)first;
+                if (Bit(singles, first) != validator.Check(singleInput)) Assert.Fail($"{name}, mode {Convert.ToHexString(prefix)}, single {first:x2}");
+                pairInput[prefix.Length] = (byte)first;
+                for (var second = 0; second < 256; second++)
+                {
+                    pairInput[prefix.Length + 1] = (byte)second;
+                    if (Bit(pairs, first * 256 + second) != validator.Check(pairInput)) Assert.Fail($"{name}, mode {Convert.ToHexString(prefix)}, pair {first:x2}{second:x2}");
+                }
+            }
+        }
+    }
 
     [Fact]
     public void EveryHzShiftedOneAndTwoByteInputMatchesThePinnedOracle()
