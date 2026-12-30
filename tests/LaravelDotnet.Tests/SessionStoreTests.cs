@@ -11,6 +11,43 @@ namespace LaravelDotnet.Tests;
 public sealed class SessionStoreTests
 {
     [Fact]
+    public async Task AgesFlashDataAndKeepsValuesForAnotherRequest()
+    {
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Services.AddDistributedMemoryCache();
+        builder.Services.AddSession();
+        await using var app = builder.Build();
+        app.UseLaravelSession();
+        app.MapPost("/flash", (HttpContext context) =>
+        {
+            var session = context.LaravelSession();
+            session.Flash("message", "Saved");
+            session.Now("temporary", "Current request");
+            return session.Get<string>("temporary");
+        });
+        app.MapGet("/keep", (HttpContext context) =>
+        {
+            context.LaravelSession().Keep("message");
+            return "kept";
+        });
+        app.MapGet("/read", (HttpContext context) =>
+        {
+            var session = context.LaravelSession();
+            Assert.False(session.Exists("temporary"));
+            return session.Get("message", "missing");
+        });
+        await app.StartAsync();
+        using var handler = new HttpClientHandler { CookieContainer = new CookieContainer() };
+        using var client = new HttpClient(handler) { BaseAddress = new Uri(app.Urls.Single()) };
+        using var response = await client.PostAsync("/flash", null);
+        Assert.Equal("Current request", await response.Content.ReadAsStringAsync());
+        Assert.Equal("kept", await client.GetStringAsync("/keep"));
+        Assert.Equal("Saved", await client.GetStringAsync("/read"));
+        Assert.Equal("missing", await client.GetStringAsync("/read"));
+    }
+
+    [Fact]
     public async Task StoresTypedValuesAcrossRequestsAndDistinguishesNull()
     {
         var builder = WebApplication.CreateBuilder();
