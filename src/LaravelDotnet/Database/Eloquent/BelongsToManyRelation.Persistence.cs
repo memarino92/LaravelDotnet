@@ -11,6 +11,8 @@ public partial class BelongsToManyRelation<T> where T : Model, new()
     public T? SaveQuietly(T model, IReadOnlyDictionary<string, object?>? pivotAttributes = null, bool touch = true) =>
         WithoutRelationEvents(() => Save(model, pivotAttributes, touch));
 
+    public override T CreateQuietly(IReadOnlyDictionary<string, object?> attributes) => CreateQuietly(attributes, null);
+
     public T CreateQuietly(IReadOnlyDictionary<string, object?> attributes,
         IReadOnlyDictionary<string, object?>? pivotAttributes = null, bool touch = true) =>
         WithoutRelationEvents(() => Create(attributes, pivotAttributes, touch));

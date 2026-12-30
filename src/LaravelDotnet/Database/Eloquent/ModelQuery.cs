@@ -327,7 +327,7 @@ public partial class ModelQuery<T> where T : Model, new()
     public virtual T Create(IReadOnlyDictionary<string, object?> attributes)
     {
         var model = NewModelInstance(attributes, prepare: true);
-        model.Save(connection, transaction);
+        SaveCreatedModel(model);
         return model;
     }
 
