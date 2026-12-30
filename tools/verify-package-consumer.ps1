@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var timezones = new FileValidator(new Dictionary<string, string> { ["zone"] = "timezone:per_country,ua", ["copy"] = "file" });
+if (timezones.Validate(new Dictionary<string, object?> { ["zone"] = "Europe/Kyiv", ["copy"] = file }).Count != 0 || timezones.Validate(new Dictionary<string, object?> { ["zone"] = "Europe/London", ["copy"] = file }).Count != 1) throw new Exception("Packaged native timezone validation failed.");
 var affixes = new FileValidator(new Dictionary<string, string> { ["label"] = "starts_with:INV-|ends_with:.txt|doesnt_start_with:TMP-|doesnt_end_with:.exe", ["copy"] = "file" });
 if (affixes.Validate(new Dictionary<string, object?> { ["label"] = "INV-2026.txt", ["copy"] = file }).Count != 0 || affixes.Validate(new Dictionary<string, object?> { ["label"] = "TMP-2026.exe", ["copy"] = file }).Count != 4) throw new Exception("Packaged native prefix/suffix validation failed.");
 var content = new FileValidator(new Dictionary<string, string> { ["roles"] = "contains:reader|doesnt_contain:admin", ["copy"] = "file" });

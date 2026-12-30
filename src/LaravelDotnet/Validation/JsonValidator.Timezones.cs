@@ -6,7 +6,7 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
-    private sealed record TimezoneRule(string Group, string? Country)
+    internal sealed record TimezoneRule(string Group, string? Country)
     {
         private sealed record Zone(bool Current, string Country);
         private static readonly FrozenDictionary<string, Zone> Zones = LoadZones();
@@ -27,13 +27,14 @@ public sealed partial class JsonValidator
             return new(group, country);
         }
 
-        public bool Passes(JsonElement value)
+        public bool Passes(JsonElement value) => value.ValueKind == JsonValueKind.String && PassesIdentifier(value.GetString()!);
+        internal bool PassesNative(object? value) => FilePolicy.NativePlain(value) is string identifier && PassesIdentifier(identifier);
+        private bool PassesIdentifier(string id)
         {
-            if (value.ValueKind != JsonValueKind.String || !Zones.TryGetValue(value.GetString()!, out var zone)) return false;
+            if (!Zones.TryGetValue(id, out var zone)) return false;
             if (Group == "ALL_WITH_BC") return true;
             if (Group == "PER_COUNTRY") return zone.Country == Country;
             if (!zone.Current) return false;
-            var id = value.GetString()!;
             var slash = id.IndexOf('/');
             var region = (slash < 0 ? id : id[..slash]).ToUpperInvariant();
             return Group == "ALL" ? Regions.Contains(region) : region == Group;
