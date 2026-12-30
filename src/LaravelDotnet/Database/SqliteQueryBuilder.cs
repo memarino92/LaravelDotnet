@@ -78,13 +78,15 @@ public sealed class SqliteQueryBuilder(string table)
         return AddSubqueryProjection(query, alias, "(" + query.ToSql() + ")");
     }
 
-    internal void AddRelatedAggregate(SqliteQueryBuilder query, string alias, string function, string column)
+    internal void AddRelatedAggregate(SqliteQueryBuilder query, string alias, string function, object column)
     {
         if (function is not ("count" or "exists" or "sum" or "avg" or "min" or "max"))
             throw new ArgumentException("Unsupported relationship aggregate.", nameof(function));
         columns ??= [tableQualifier + ".*"];
+        var argument = column is SqlExpression expression ? expression.Sql : column is string name
+            ? name == "*" ? "*" : Wrap(name) : throw new ArgumentException("Expected a column or SQL expression.", nameof(column));
         var sql = function == "exists" ? "exists (" + query.CompileSelect("1", false) + ")"
-            : "(" + query.CompileSelect(function + "(" + (column == "*" ? "*" : Wrap(column)) + ")", false) + ")";
+            : "(" + query.CompileSelect(function + "(" + argument + ")", false) + ")";
         AddSubqueryProjection(query, alias, sql);
     }
 
