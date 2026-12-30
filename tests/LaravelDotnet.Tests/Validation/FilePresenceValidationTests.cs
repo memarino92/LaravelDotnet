@@ -7,29 +7,113 @@ namespace LaravelDotnet.Tests.Validation;
 
 public sealed class FilePresenceValidationTests
 {
-    public static IEnumerable<object[]> LaravelCases()
+    public static IEnumerable<object[]> LaravelCases() => ReadCases("file-presence-validation.json");
+    public static IEnumerable<object[]> DependentCases() => ReadCases("dependent-file-presence.json");
+    private static IEnumerable<object[]> ReadCases(string name)
     {
-        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "file-presence-validation.json")));
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
         var number = 0;
         foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [++number, row.GetRawText()];
     }
     [Theory]
     [MemberData(nameof(LaravelCases))]
-    public void NativePresenceRulesMatchPinnedLaravel(int number, string json)
+    public void NativePresenceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(DependentCases))]
+    public void NativeDependentPresenceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
         var row = fixture.RootElement;
         var input = row.GetProperty("input").ValueKind == JsonValueKind.Array ? new Dictionary<string, object?>() : (Dictionary<string, object?>)Native(row.GetProperty("input"))!;
         var rules = row.GetProperty("rules").EnumerateObject().ToDictionary(property => property.Name, property => property.Value.GetString()!);
+        var defaultMessages = row.TryGetProperty("useDefaultMessages", out var defaults) && defaults.GetBoolean();
         var validator = new FileValidator(rules, options =>
         {
-            foreach (var template in row.GetProperty("templates").EnumerateObject()) options.Messages[template.Name] = template.Value.GetString()!;
-            if (row.TryGetProperty("customMessages", out var messages)) foreach (var message in messages.EnumerateObject()) options.Messages[message.Name] = message.Value.GetString()!;
-            if (row.TryGetProperty("attributes", out var attributes)) foreach (var attribute in attributes.EnumerateObject()) options.Attributes[attribute.Name] = attribute.Value.GetString()!;
+            if (!defaultMessages && row.TryGetProperty("templates", out var templates)) foreach (var template in templates.EnumerateObject()) options.Messages[template.Name] = template.Value.GetString()!;
+            if (!defaultMessages && row.TryGetProperty("customMessages", out var messages)) foreach (var message in messages.EnumerateObject()) options.Messages[message.Name] = message.Value.GetString()!;
+            if (row.TryGetProperty("attributes", out var attributes) && attributes.ValueKind == JsonValueKind.Object) foreach (var attribute in attributes.EnumerateObject()) options.Attributes[attribute.Name] = attribute.Value.GetString()!;
         });
+        if (row.TryGetProperty("exception", out var exception))
+        {
+            Assert.Equal(exception.GetProperty("message").GetString(), Assert.Throws<ArgumentException>(() => validator.Validate(input)).Message);
+            return;
+        }
         var errors = validator.Validate(input);
         Assert.True(row.GetProperty("valid").GetBoolean() == (errors.Count == 0), $"File presence case {number} ({row.GetProperty("source")}): {row.GetProperty("rules")}");
         Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), errors.All());
+        if (row.TryGetProperty("errorMap", out var errorMap))
+        {
+            if (errorMap.ValueKind == JsonValueKind.Array) Assert.Empty(errors.ToDictionary());
+            else
+            {
+                Assert.Equal(errorMap.EnumerateObject().Select(property => property.Name), errors.ToDictionary().Keys);
+                foreach (var property in errorMap.EnumerateObject()) Assert.Equal(property.Value.EnumerateArray().Select(message => message.GetString()), errors.ToDictionary()[property.Name]);
+            }
+        }
+    }
+    [Fact]
+    public void SharedJsonReferenceMessagesMatchTheSamePinnedScenarios()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "dependent-file-presence.json")));
+        var rows = fixture.RootElement.GetProperty("cases").EnumerateArray().Where(row => row.GetProperty("source").GetString()!.StartsWith("json", StringComparison.Ordinal)).ToArray();
+        Assert.Equal(12, rows.Length);
+        foreach (var row in rows)
+        {
+            var rules = row.GetProperty("rules").EnumerateObject().ToDictionary(property => property.Name, property => property.Value.GetString()!);
+            var validator = new JsonValidator(rules, options =>
+            {
+                if (!row.TryGetProperty("useDefaultMessages", out var defaults) || !defaults.GetBoolean())
+                    foreach (var message in row.GetProperty("customMessages").EnumerateObject()) options.Messages[message.Name] = message.Value.GetString()!;
+                var attributes = row.GetProperty("attributes");
+                if (attributes.ValueKind == JsonValueKind.Object) foreach (var attribute in attributes.EnumerateObject()) options.Attributes[attribute.Name] = attribute.Value.GetString()!;
+            });
+            Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), validator.Validate(row.GetProperty("input")).All());
+        }
+    }
+    [Fact]
+    public void NativeKeyPresenceDistinguishesNullMissingAndStrictArrayIndexes()
+    {
+        using var nested = JsonDocument.Parse("{\"values\":[null,5]}");
+        var file = new MetadataFile("x", 0);
+        var calls = 0;
+        var callback = new JsonValidationRule(context =>
+        {
+            calls++;
+            Assert.True(context.HasNativeValue("nil")); Assert.Null(context.GetNativeValue("nil"));
+            Assert.False(context.HasNativeValue("missing")); Assert.False(context.HasNativeValue("nil.child"));
+            Assert.True(context.HasNativeValue("nested.values.0")); Assert.False(context.HasNativeValue("nested.values.00"));
+            Assert.True(context.HasNativeValue(@"profile\.photo")); Assert.Same(file, context.GetNativeValue(@"profile\.photo"));
+            Assert.Throws<ArgumentNullException>(() => context.HasNativeValue(null!));
+        });
+        var validator = new FileValidator(new Dictionary<string, FileValidationRule> { ["x"] = new FileValidationRule().Rules(callback) });
+        Assert.Equal(0, validator.Validate(new Dictionary<string, object?> { ["x"] = file, ["nil"] = null, ["nested"] = nested.RootElement, ["profile.photo"] = file }).Count);
+        Assert.Equal(1, calls);
+        var jsonOnly = new JsonValidator(new Dictionary<string, string> { ["x"] = "probe" }, options =>
+            options.CustomRules["probe"] = new JsonValidationRule(context => Assert.False(context.HasNativeValue("x"))));
+        using var jsonInput = JsonDocument.Parse("{\"x\":1}");
+        Assert.Equal(0, jsonOnly.Validate(jsonInput.RootElement).Count);
+    }
+    [Fact]
+    public void FailedDependentPresenceStopsCallbacksWhileProhibitsCanContinue()
+    {
+        var calls = 0;
+        var callback = new JsonValidationRule(_ => calls++);
+        foreach (var name in new[] { "required_with", "required_with_all", "required_without", "required_without_all", "present_with", "present_with_all", "missing_with", "missing_with_all" })
+        {
+            var input = new Dictionary<string, object?>();
+            if (!name.StartsWith("present", StringComparison.Ordinal)) input["x"] = null;
+            if (!name.StartsWith("required_without", StringComparison.Ordinal)) input["other"] = new MetadataFile("other", 0);
+            var validator = new FileValidator(new Dictionary<string, FileValidationRule> { ["x"] = new FileValidationRule().Nullable().Rules(name + ":other", callback) });
+            Assert.True(validator.Validate(input).Count > 0);
+            Assert.Equal(0, calls);
+        }
+        var subject = new MetadataFile("x", 0);
+        var values = new Dictionary<string, object?> { ["x"] = subject, ["other"] = subject };
+        var normal = new FileValidator(new Dictionary<string, FileValidationRule> { ["x"] = new FileValidationRule().Rules("prohibits:other", callback) });
+        Assert.Equal(1, normal.Validate(values).Count); Assert.Equal(1, calls);
+        var bail = new FileValidator(new Dictionary<string, FileValidationRule> { ["x"] = new FileValidationRule().Bail().Rules("prohibits:other", callback) });
+        Assert.Equal(1, bail.Validate(values).Count); Assert.Equal(1, calls);
     }
     [Fact]
     public void FailedImplicitPresenceStopsCallbacksWhileProhibitionNeedsBail()

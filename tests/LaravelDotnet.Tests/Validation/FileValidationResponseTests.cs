@@ -13,6 +13,43 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task DependentUploadsBindToTheirOwnRowAndPreserveAcceptedContent()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/paired", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var receipt = Assert.IsAssignableFrom<IFormFile>(input.File("rows.0.receipt"));
+            using var bytes = new MemoryStream(); await receipt.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string> { ["rows.*.receipt"] = "required_with:rows.*.photo|file" }, options =>
+        {
+            options.Attributes["rows.*.receipt"] = "Receipt :position";
+            options.Attributes["rows.*.photo"] = "Photo";
+            options.Messages["required_with"] = ":attribute requires :values.";
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var wrongRow = new MultipartFormDataContent();
+        wrongRow.Add(new ByteArrayContent([]), "rows[0][photo]", "empty.txt");
+        wrongRow.Add(new StringContent("other row"), "rows[1][receipt]", "receipt.txt");
+        using var rejected = await client.PostAsync("/paired", wrongRow);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.Equal(new[] { "rows.0.receipt" }, errors.Keys);
+        Assert.Equal(new[] { "Receipt 1 requires Photo." }, errors["rows.0.receipt"]);
+        Assert.Equal(0, calls);
+        using var matched = new MultipartFormDataContent();
+        matched.Add(new ByteArrayContent([]), "rows[0][photo]", "empty.txt");
+        matched.Add(new StringContent("original receipt"), "rows[0][receipt]", "receipt.txt");
+        using var accepted = await client.PostAsync("/paired", matched);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original receipt", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task PresencePoliciesRejectBeforeHandlersAndAcceptSelectedEmptyUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

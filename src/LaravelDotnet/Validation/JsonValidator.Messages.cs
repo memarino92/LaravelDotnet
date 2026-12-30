@@ -66,10 +66,36 @@ public sealed partial class JsonValidator
 
         public string Display(string[] path)
         {
-            var identity = Identity(path);
+            return Positions(Label(Identity(path), string.Join('.', path)), path);
+        }
+        private string ReferenceDisplay(string[] path, ValidationRun run)
+        {
+            var name = string.Join('.', path);
+            // PHP restores literal dots in parameters before looking up reference labels.
+            // Reference labels are inserted after positional placeholders have already been expanded.
+            var fallback = run.WildcardAttributes.Contains(JsonSerializer.Serialize(path)) ? name : ReferenceFallback(name);
+            return Label(EncodePattern(name), fallback, normalize: false);
+        }
+        private static string ReferenceFallback(string name)
+        {
+            var result = new StringBuilder();
+            var start = true;
+            foreach (var rune in name.EnumerateRunes())
+            {
+                if (rune.Value is ' ' or '\t' or '\n' or '\r' or '\f' or '\v') { start = true; continue; }
+                if (Rune.IsWhiteSpace(rune)) continue;
+                var value = start && rune.Value is >= 'a' and <= 'z' ? Rune.ToUpperInvariant(rune) : rune;
+                start = false;
+                if (result.Length > 0 && value.Value is >= 'A' and <= 'Z') result.Append('_');
+                result.Append(value.ToString());
+            }
+            return result.ToString().ToLowerInvariant().Replace('_', ' ');
+        }
+        private string Label(string identity, string fallback, bool normalize = true)
+        {
             var selected = attributes.FirstOrDefault(entry => entry.Pattern == identity) ?? attributes.FirstOrDefault(entry => entry.Matches(identity));
             var label = selected?.Text;
-            return Positions(string.IsNullOrEmpty(label) || label == "0" ? string.Join('.', path).Replace('_', ' ') : label, path);
+            return string.IsNullOrEmpty(label) || label == "0" ? normalize ? fallback.Replace('_', ' ') : fallback : label;
         }
 
         public string Value(string[] path, object? value)
@@ -106,6 +132,11 @@ public sealed partial class JsonValidator
                 if (template is not null) break;
             }
             var label = Display(path);
+            if (!expandFallback && template is null && check.Custom is null && replacer is null && HasPresenceReferences(check.Kind))
+            {
+                fallback = DefaultTemplate(check, field, run) ?? fallback;
+                expandFallback = true;
+            }
             if (!expandFallback && template is null && check.Custom is null && replacer is null)
             {
                 // The default suffix already contains values; don't reinterpret placeholders inside input data.
@@ -164,6 +195,11 @@ public sealed partial class JsonValidator
                 else
                     message = Variants(message, "value", check.Kind is Rule.PresentUnless or Rule.MissingUnless
                         ? Value(keys, condition.Values[0]) : Value(keys, JsonData.ConvertJson(ReadPath(run.Root, keys))));
+            }
+            else if (check.Others is { } presenceReferences && HasPresenceReferences(check.Kind))
+            {
+                var labels = presenceReferences.Select(reference => ReferenceDisplay(ResolveOtherPath(reference, field, path), run)).ToArray();
+                message = Variants(message, check.Kind == Rule.Prohibits ? "other" : "values", string.Join(" / ", labels), string.Join(" / ", labels.Select(UpperFirst)));
             }
             else if (check.Others is { Length: > 0 } references)
             {
