@@ -7,8 +7,9 @@ public sealed class HasOneThroughRelation<T, TThrough> : HasOneOrManyThroughRela
 {
     private ModelDefault<T>? defaultModel;
     internal HasOneThroughRelation(Model parent, DbConnection connection, string? firstKey, string? secondKey,
-        string? localKey, string? secondLocalKey, DbTransaction? transaction, bool constrainParent = true)
-        : base(parent, connection, firstKey, secondKey, localKey, secondLocalKey, transaction, constrainParent) { }
+        string? localKey, string? secondLocalKey, DbTransaction? transaction, bool constrainParent = true,
+        string? queryAlias = null, string scopePath = "r", string? outerQualifier = null)
+        : base(parent, connection, firstKey, secondKey, localKey, secondLocalKey, transaction, constrainParent, queryAlias, scopePath, outerQualifier) { }
 
     public new HasOneThroughRelation<T, TThrough> WithTrashedParents(bool include = true)
     { base.WithTrashedParents(include); return this; }
