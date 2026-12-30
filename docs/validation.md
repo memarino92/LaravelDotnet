@@ -1,5 +1,24 @@
 # JSON validation
 
+Configure inline messages and display labels with `JsonValidationOptions.Messages` and `Attributes`. Both are copied at construction and work with `JsonValidator` and `WithJsonValidation`:
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["people.*.name"] = "required|string"
+}, options =>
+{
+    options.Attributes["people.*.name"] = "name";
+    options.Messages["people.*.name.required"] = ":Attribute :position is required.";
+});
+```
+
+Message lookup checks `attribute.rule`, then the rule name, then the attribute alone. For `size`, `min`, `max`, `between` and the four size comparisons, use a `.numeric`, `.array` or `.string` suffix for type-specific text, such as `name.size.string` or `min.numeric`. Matching patterns within a lookup use registration order. Attribute labels prefer an exact name over wildcard labels. Wildcards stay within a dot-separated segment; escape literal dots and asterisks with a backslash. Error dictionary keys retain the concrete technical path.
+
+Templates support `:attribute`, `:Attribute`, and `:ATTRIBUTE`, plus `:input` for scalar input values. Numeric path segments provide zero-based `:index`, one-based `:position`, and English `:ordinal-position`. Use `:second-index`, `:second-position`, and the corresponding first-through-tenth forms for deeper numeric segments. Labels may include position placeholders. Case variants use invariant .NET casing.
+
+Rule placeholders include `:min`, `:max`, `:size`, `:digits`, `:decimal`, membership/affix `:values`, and `:other` or `:value` for dependent rules and comparisons. Referenced fields use their configured labels; comparison `:value` uses the referenced value's size. Conditional unless rules use their choice list where Laravel expects `:values`. Custom rule `Fail(...)` messages pass through this formatter and can be overridden by `attribute.custom_rule`; typed enum rules use the `enum` message name. After-callback messages added directly to a message bag are application text. Messages can be supplied by your application's localization services when configuring a validator.
+
 Configure execution through the second `JsonValidator` constructor argument, or the third `WithJsonValidation` argument:
 
 ```csharp

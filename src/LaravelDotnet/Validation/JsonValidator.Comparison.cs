@@ -5,7 +5,7 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
-    private static string? CompareFields(Check check, Field field, string[] path, JsonElement value, JsonElement root)
+    private static string? CompareFields(Check check, Field field, string[] path, JsonElement value, JsonElement root, ValidationMessages messages)
     {
         const string mismatch = "confirmation does not match.";
         if (check.Kind == Rule.Confirmed && check.Others is null)
@@ -17,7 +17,7 @@ public sealed partial class JsonValidator
         string? firstName = null;
         foreach (var other in check.Others!)
         {
-            var (candidate, name) = ResolveOther(other, field, path, root);
+            var (candidate, name) = ResolveOther(other, field, path, root, messages);
             firstName ??= name;
             var equal = StrictlyEqual(value, candidate);
             if (check.Kind == Rule.Confirmed) return equal ? null : mismatch;
@@ -27,12 +27,12 @@ public sealed partial class JsonValidator
         return null;
     }
 
-    private static (JsonElement Value, string Name) ResolveOther(Segment[] other, Field field, string[] path, JsonElement root)
+    private static (JsonElement Value, string Name) ResolveOther(Segment[] other, Field field, string[] path, JsonElement root, ValidationMessages messages)
     {
         var resolved = ResolveOtherPath(other, field, path);
         var candidate = root;
         foreach (var key in resolved) candidate = Child(candidate, key);
-        return (candidate, string.Join('.', resolved).Replace('_', ' '));
+        return (candidate, messages.Display(resolved));
     }
 
     private static string[] ResolveOtherPath(Segment[] other, Field field, string[] path)
@@ -52,16 +52,16 @@ public sealed partial class JsonValidator
         return resolved;
     }
 
-    private static string? ConsentError(Check check, Field field, string[] path, JsonElement root)
+    private static string? ConsentError(Check check, Field field, string[] path, JsonElement root, ValidationMessages messages)
     {
-        var (value, name) = ResolveOther(check.Others![0], field, path, root);
+        var (value, name) = ResolveOther(check.Others![0], field, path, root, messages);
         var accepted = check.Kind is Rule.RequiredIfAccepted or Rule.ProhibitedIfAccepted;
         if (Acceptance(value) != accepted) return null;
         var restriction = check.Kind is Rule.RequiredIfAccepted or Rule.RequiredIfDeclined ? "required" : "prohibited";
         return $"is {restriction} when {name} is {(accepted ? "accepted" : "declined")}.";
     }
 
-    private static string? ConditionalFieldError(Check check, Field field, string[] path, JsonElement root)
+    private static string? ConditionalFieldError(Check check, Field field, string[] path, JsonElement root, ValidationMessages messages)
     {
         var others = check.Others!;
         var present = 0;
@@ -69,7 +69,7 @@ public sealed partial class JsonValidator
         var names = new string[others.Length];
         for (var i = 0; i < others.Length; i++)
         {
-            var (value, name) = ResolveOther(others[i], field, path, root);
+            var (value, name) = ResolveOther(others[i], field, path, root, messages);
             names[i] = name;
             if (keysOnly ? value.ValueKind != JsonValueKind.Undefined : !IsEmpty(value, IsBlank(value))) present++;
         }

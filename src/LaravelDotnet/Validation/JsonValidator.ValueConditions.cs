@@ -29,7 +29,7 @@ public sealed partial class JsonValidator
             _ => false
         };
         if (!invalid) return null;
-        var name = string.Join('.', keys).Replace('_', ' ');
+        var name = run.Messages.Display(keys);
         var plain = JsonData.ConvertJson(other);
         var display = unless ? DisplayConditionValue(condition.Values[0]) : DisplayConditionValue(plain);
         var verb = check.Kind switch

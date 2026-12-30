@@ -12,6 +12,12 @@ public sealed class JsonValidationOptions
     /// <summary>Application rules usable by name in pipe-delimited declarations.</summary>
     public IDictionary<string, JsonValidationRule> CustomRules { get; } = new Dictionary<string, JsonValidationRule>(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Inline messages keyed by attribute.rule, rule, or attribute. Size variants use a .string/.numeric/.array suffix.</summary>
+    public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
+
+    /// <summary>Display labels keyed by concrete or wildcard attribute paths.</summary>
+    public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
+
     internal sealed record ConditionalRegistration(string[] Attributes, string Rules, Func<JsonConditionalValidationContext, bool> Predicate);
     internal List<ConditionalRegistration> Conditions { get; } = [];
 

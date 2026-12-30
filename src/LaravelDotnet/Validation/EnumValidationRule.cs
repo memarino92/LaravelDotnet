@@ -53,7 +53,7 @@ public sealed class EnumValidationRule<T> where T : struct, Enum
         return new JsonValidationRule(context =>
         {
             if (!snapshot.Passes(context.Value)) context.Fail(message);
-        });
+        }) { MessageName = "enum" };
     }
 
     /// <summary>Returns Laravel's quoted in-rule representation of the allowed backing values.</summary>
