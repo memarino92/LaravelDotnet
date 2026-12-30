@@ -115,7 +115,7 @@ public sealed class DimensionsValidationTests
     public void AdditionalRasterHeadersValidateWithoutExpandingLaravelsImageAllowlist()
     {
         using var fixture = Fixture();
-        foreach (var name in new[] { "psd", "ico", "tiff-little-type-4", "tiff-big-type-3", "jpc", "jp2", "iff", "wbmp", "xbm" })
+        foreach (var name in new[] { "psd", "ico", "tiff-little-type-4", "tiff-big-type-3", "jpc", "jp2", "iff", "wbmp", "xbm", "swf", "swc", "swc-fixed-huffman", "swc-dynamic-huffman" })
         {
             var row = fixture.RootElement.GetProperty("headers").EnumerateArray().Single(r => r.GetProperty("name").GetString() == name);
             var file = Upload(Convert.FromBase64String(row.GetProperty("content").GetString()!));
