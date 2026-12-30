@@ -59,9 +59,49 @@ public sealed class SessionStore(ISession session)
         Arr.SetPath(values, key, value);
         session.SetString(rootKey, JsonSerializer.Serialize(values[rootKey]));
     }
-    public bool Exists(string key) => TryRead(key, out _);
-    public bool Has(string key) => TryRead(key, out var node) && node is not null;
-    public bool Missing(string key) => !Exists(key);
+    public bool Exists(params string[] keys) => keys.All(key => TryRead(key, out _));
+    public bool Has(params string[] keys) => keys.All(key => TryRead(key, out var node) && node is not null);
+    public bool HasAny(params string[] keys) => keys.Any(key => Has(key));
+    public bool Missing(params string[] keys) => !Exists(keys);
+
+    public void Put(IReadOnlyDictionary<string, object?> values)
+    {
+        foreach (var (key, value) in values) Put(key, value);
+    }
+
+    public void Replace(IReadOnlyDictionary<string, object?> values) => Put(values);
+
+    public T? Remember<T>(string key, Func<T> factory)
+    {
+        ArgumentNullException.ThrowIfNull(factory);
+        if (Has(key)) return Get<T>(key);
+        var value = factory();
+        Put(key, value);
+        return value;
+    }
+
+    public long Increment(string key, long amount = 1)
+    {
+        var value = checked(Get<long>(key) + amount);
+        Put(key, value);
+        return value;
+    }
+
+    public long Decrement(string key, long amount = 1) => Increment(key, checked(-amount));
+
+    public IReadOnlyDictionary<string, JsonElement> Only(params string[] keys)
+    {
+        var selected = keys.ToHashSet(StringComparer.Ordinal);
+        return All().Where(entry => selected.Contains(entry.Key)).ToDictionary();
+    }
+
+    public IReadOnlyDictionary<string, JsonElement> Except(params string[] keys)
+    {
+        var values = session.Keys.ToDictionary(key => key,
+            key => JsonData.Decode(session.GetString(key)!));
+        Arr.Forget(values, keys);
+        return values.ToDictionary(entry => entry.Key, entry => JsonSerializer.SerializeToElement(entry.Value));
+    }
     public void Forget(params string[] keys)
     {
         foreach (var key in keys)
@@ -95,6 +135,8 @@ public sealed class SessionStore(ISession session)
         Forget(key);
         return value;
     }
+
+    public T? Remove<T>(string key) => Pull<T>(key);
 
     public void Push<T>(string key, T value)
     {
