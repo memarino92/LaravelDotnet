@@ -65,14 +65,41 @@ public class ModelQuery<T> where T : Model, new()
     public ModelQuery<T> WithBelongsToMany<TRelated>(string name, string? table = null,
         string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
         string? relatedKey = null, Action<BelongsToManyRelation<TRelated>>? configure = null) where TRelated : Model, new()
+        => WithPivotRelation<TRelated, BelongsToManyRelation<TRelated>>(name,
+            () => BelongsToManyRelation<TRelated>.CreateRelation(new T(), connection, table, foreignPivotKey,
+                relatedPivotKey, parentKey, relatedKey, transaction, constrainParent: false), configure);
+
+    public ModelQuery<T> WithMorphToMany<TRelated>(string name, string morphName, string? table = null,
+        string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
+        string? relatedKey = null, string? typeColumn = null,
+        Action<MorphToManyRelation<TRelated>>? configure = null) where TRelated : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(morphName);
+        return WithPivotRelation<TRelated, MorphToManyRelation<TRelated>>(name,
+            () => MorphToManyRelation<TRelated>.CreateMorphRelation(new T(), connection, morphName, table,
+                foreignPivotKey, relatedPivotKey, parentKey, relatedKey, typeColumn, false, transaction, false), configure);
+    }
+
+    public ModelQuery<T> WithMorphedByMany<TRelated>(string name, string morphName, string? table = null,
+        string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
+        string? relatedKey = null, string? typeColumn = null,
+        Action<MorphToManyRelation<TRelated>>? configure = null) where TRelated : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(morphName);
+        return WithPivotRelation<TRelated, MorphToManyRelation<TRelated>>(name,
+            () => MorphToManyRelation<TRelated>.CreateMorphRelation(new T(), connection, morphName, table,
+                foreignPivotKey, relatedPivotKey, parentKey, relatedKey, typeColumn, true, transaction, false), configure);
+    }
+
+    private ModelQuery<T> WithPivotRelation<TRelated, TRelation>(string name, Func<TRelation> factory,
+        Action<TRelation>? configure) where TRelated : Model, new() where TRelation : BelongsToManyRelation<TRelated>
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
         eagerLoads.Add(models =>
         {
             foreach (var model in models) model.SetRelation(name, Array.Empty<TRelated>());
             if (models.Count == 0) return;
-            var relation = BelongsToManyRelation<TRelated>.CreateRelation(new T(), connection, table,
-                foreignPivotKey, relatedPivotKey, parentKey, relatedKey, transaction, constrainParent: false);
+            var relation = factory();
             relation.EventDispatcher = EventDispatcher;
             var keys = models.Select(model => model.GetAttribute(relation.ParentKey))
                 .Where(key => key is not null).Distinct().ToArray();

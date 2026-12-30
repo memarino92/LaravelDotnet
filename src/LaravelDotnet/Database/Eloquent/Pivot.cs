@@ -8,6 +8,11 @@ public sealed class Pivot : Model
     private TimeProvider clock = TimeProvider.System;
     public string ForeignKeyName { get; private set; } = "";
     public string RelatedKeyName { get; private set; } = "";
+    public string? MorphType { get; private set; }
+    public string? MorphDiscriminator { get; private set; }
+
+    internal Pivot SetMorphScope(string type, string discriminator)
+    { MorphType = type; MorphDiscriminator = discriminator; return this; }
     public override string Table => table ?? base.Table;
     public override bool Incrementing => false;
     public override bool Timestamps => createdAt is not null;
@@ -31,15 +36,24 @@ public sealed class Pivot : Model
 
     protected override SqliteQueryBuilder SetKeysForSaveQuery(SqliteQueryBuilder query)
     {
-        if (GetAttributes().ContainsKey(KeyName)) return base.SetKeysForSaveQuery(query);
-        var foreign = GetOriginal(ForeignKeyName, GetAttribute(ForeignKeyName));
-        var related = GetOriginal(RelatedKeyName, GetAttribute(RelatedKeyName));
-        if (foreign is null || related is null) throw new InvalidOperationException("Persisting a pivot requires both keys.");
-        return query.Where(ForeignKeyName, foreign).Where(RelatedKeyName, related);
+        if (GetAttributes().ContainsKey(KeyName)) query = base.SetKeysForSaveQuery(query);
+        else
+        {
+            var foreign = GetOriginal(ForeignKeyName, GetAttribute(ForeignKeyName));
+            var related = GetOriginal(RelatedKeyName, GetAttribute(RelatedKeyName));
+            if (foreign is null || related is null) throw new InvalidOperationException("Persisting a pivot requires both keys.");
+            query.Where(ForeignKeyName, foreign).Where(RelatedKeyName, related);
+        }
+        if (MorphType is not null) query.Where(MorphType, MorphDiscriminator);
+        return query;
     }
 
-    protected override Model NewInstanceForHydration() => FromRow(Table, ForeignKeyName, RelatedKeyName,
-        new Dictionary<string, object?>(), createdAt, updatedAt, clock);
+    protected override Model NewInstanceForHydration()
+    {
+        var pivot = FromRow(Table, ForeignKeyName, RelatedKeyName, new Dictionary<string, object?>(), createdAt, updatedAt, clock);
+        if (MorphType is not null) pivot.SetMorphScope(MorphType, MorphDiscriminator!);
+        return pivot;
+    }
 
     protected override DateTimeOffset FreshTimestamp() => clock.GetUtcNow();
 }
