@@ -132,6 +132,29 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void EmbedsExplicitSqlExpressionsWithoutBindingThem()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("orders")
+            .WhereRowValues(["last_update", "order_number"], "<", [1, new SqlExpression("2")]);
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"orders\" where (\"last_update\", \"order_number\") < (@p0, 2)", command.CommandText);
+        Assert.Single(command.Parameters.Cast<System.Data.Common.DbParameter>());
+        Assert.Equal(1, command.Parameters["@p0"].Value);
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table orders(last_update, order_number); insert into orders values (1,1), (1,2), (2,1)";
+        setup.ExecuteNonQuery();
+        Assert.Equal(1L, query.Count(db));
+        Assert.Equal(1L, new SqliteQueryBuilder("orders").Where("order_number", new SqlExpression("last_update + 1")).Count(db));
+        var grouped = new SqliteQueryBuilder("orders").GroupBy("last_update")
+            .Having("last_update", "<", new SqlExpression("2"));
+        Assert.Equal(1L, grouped.Count(db));
+        using var groupedCommand = grouped.CreateCommand(db);
+        Assert.Empty(groupedCommand.Parameters.Cast<System.Data.Common.DbParameter>());
+    }
+
+    [Fact]
     public void ComparesRowValuesAndValidatesBeforeBinding()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
