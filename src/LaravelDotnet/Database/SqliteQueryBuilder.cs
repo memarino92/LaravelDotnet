@@ -385,12 +385,16 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
-    internal void GroupWhereClauses()
+    internal int WhereClauseCount => predicates.Count;
+    internal void GroupWhereClauses(int from = 0)
     {
-        if (predicates.Count == 0) return;
-        var predicate = "(" + string.Join(" ", predicates) + ")";
-        predicates.Clear();
-        predicates.Add(predicate);
+        if (predicates.Count <= from) return;
+        var clauses = predicates.Skip(from).ToArray();
+        var conjunction = clauses[0].StartsWith("or ", StringComparison.Ordinal) ? "or" : "and";
+        if (clauses[0].StartsWith("or ", StringComparison.Ordinal)) clauses[0] = clauses[0][3..];
+        else if (clauses[0].StartsWith("and ", StringComparison.Ordinal)) clauses[0] = clauses[0][4..];
+        predicates.RemoveRange(from, predicates.Count - from);
+        AddPredicate(conjunction, "(" + string.Join(" ", clauses) + ")");
     }
 
     internal SqliteQueryBuilder WhereRelatedCount(SqliteQueryBuilder query, string comparison, long count, bool or)

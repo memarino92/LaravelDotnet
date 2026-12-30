@@ -256,6 +256,10 @@ The SQL builder exposes `WhereExists`, `WhereNotExists`, `OrWhereExists`, and `O
 
 Callback limits and offsets remain part of count subqueries as in Laravel. They apply to the aggregate result: `Limit(0)` or an offset that skips that result makes the count predicate fail. A positive limit does not cap the number of rows counted by `count(*)`.
 
+`WhereHasBelongsToMany<Tag>(tags => tags.WherePivot("active", true))` and `WhereDoesntHaveBelongsToMany<Tag>` filter pivot-backed relationships. Supply the same table and key overrides as `BelongsToMany`; count comparisons and `OrWhereHasBelongsToMany` are supported. Callbacks receive a relationship query, so pivot filters and related-model soft-delete options apply to the correlated join.
+
+`WhereHasMorphMany<Comment>("commentable")`, `WhereDoesntHaveMorphMany`, and `WhereHasMorphOne` constrain child IDs and the parent's `MorphClass`. `WhereHasMorphToMany<Tag>("taggable")` and `WhereHasMorphedByMany<Post>("taggable")` use type-scoped pivot joins in either direction, with corresponding `WhereDoesntHave` variants. These filters support callbacks, custom columns/keys, count comparisons, nested relationships, and self-relation aliases without loading related models. Built-in type and pivot constraints remain outside callback OR groups.
+
 ### Relationships through an intermediate model
 
 `country.HasManyThrough<Post, User>(connection).Get()` joins posts through users. Defaults use `users.country_id`, `posts.user_id`, the country's primary key, and the user's primary key. Override `firstKey`, `secondKey`, `localKey`, and `secondLocalKey` for custom schemas and string keys. `HasOneThrough<Post, User>(connection).GetResults()` returns one match or null and supports `WithDefault` without assigning an intermediate foreign key.
