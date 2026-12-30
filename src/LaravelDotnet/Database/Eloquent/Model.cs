@@ -8,6 +8,35 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public abstract class Model
 {
+    private readonly Dictionary<string, object?> relations = new(StringComparer.Ordinal);
+
+    public Model SetRelation(string name, object? value)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        relations[name] = value;
+        return this;
+    }
+
+    public bool RelationLoaded(string name) => relations.ContainsKey(name);
+    public object? GetRelation(string name) => relations.TryGetValue(name, out var value)
+        ? value : throw new KeyNotFoundException($"Relation [{name}] is not loaded.");
+    public Model UnsetRelation(string name) { relations.Remove(name); return this; }
+    public IReadOnlyDictionary<string, object?> GetRelations() => Snapshot(relations);
+
+    public Model Replicate(IEnumerable<string>? except = null)
+    {
+        var excluded = new HashSet<string>(except ?? [], StringComparer.Ordinal) { KeyName };
+        if (CreatedAtColumn is { } created) excluded.Add(created);
+        if (UpdatedAtColumn is { } updated) excluded.Add(updated);
+        var copy = (Model)(Activator.CreateInstance(GetType()) ??
+            throw new InvalidOperationException("Models require a parameterless constructor."));
+        copy.SetRawAttributes(attributes.Where(pair => !excluded.Contains(pair.Key))
+            .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal));
+        foreach (var relation in relations) copy.SetRelation(relation.Key, relation.Value);
+        copy.EventDispatcher = EventDispatcher;
+        copy.FireEvent("replicating", false);
+        return copy;
+    }
     public virtual string Table => LaravelDotnet.Support.Str.Plural(
         Regex.Replace(Regex.Replace(GetType().Name, "([A-Z]+)([A-Z][a-z])", "$1_$2"), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant());
     public virtual string KeyName => "id";
@@ -236,7 +265,8 @@ public abstract class Model
         set => SetAttribute(key, value);
     }
 
-    public object? GetAttribute(string key) => CastAttribute(key, attributes.GetValueOrDefault(key));
+    public object? GetAttribute(string key) => attributes.TryGetValue(key, out var value)
+        ? CastAttribute(key, value) : relations.GetValueOrDefault(key);
     public object? GetOriginal(string key, object? defaultValue = null) =>
         original.TryGetValue(key, out var value) ? CastAttribute(key, value) : defaultValue;
     public IReadOnlyDictionary<string, object?> GetAttributes() => Snapshot(attributes);
