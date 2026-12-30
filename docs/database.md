@@ -170,6 +170,8 @@ Cursor ordering can reference selected aliases, including `SelectRaw("id + ? as 
 
 Use `table.Primary("user_id", "team_id")` and `table.Unique("team_id", "user_id")` for composite constraints. A column’s `Unique()` modifier adds a single-column constraint. SQLite assigns names to indexes backing these inline constraints. Explicit index naming is still pending.
 
+`table.Foreign("parent_id").References("id").On("parents").CascadeOnDelete()` creates a foreign key. Both column lists may contain multiple entries. Actions include `CascadeOnUpdate`, `RestrictOnDelete`, `NullOnDelete`, and validated `OnDelete`/`OnUpdate` strings. Enable SQLite foreign-key enforcement on the connection when required.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

@@ -4,6 +4,14 @@ public sealed class SqliteBlueprint
 {
     private readonly List<SqliteColumnDefinition> columns = [];
     private readonly List<string> constraints = [];
+    private readonly List<SqliteForeignKeyDefinition> foreignKeys = [];
+
+    public SqliteForeignKeyDefinition Foreign(params string[] columns)
+    {
+        var key = new SqliteForeignKeyDefinition(columns);
+        foreignKeys.Add(key);
+        return key;
+    }
 
     public void Primary(params string[] columns) => AddConstraint("primary key", columns);
     public void Unique(params string[] columns) => AddConstraint("unique", columns);
@@ -43,6 +51,7 @@ public sealed class SqliteBlueprint
     internal string Compile()
     {
         if (columns.Count == 0) throw new InvalidOperationException("A table requires at least one column.");
-        return string.Join(", ", columns.Select(column => column.Compile()).Concat(constraints));
+        return string.Join(", ", columns.Select(column => column.Compile()).Concat(constraints)
+            .Concat(foreignKeys.Select(key => key.Compile())));
     }
 }
