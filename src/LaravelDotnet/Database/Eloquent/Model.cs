@@ -222,12 +222,31 @@ public abstract class Model
         return this;
     }
 
-    public IReadOnlyDictionary<string, object?> ToDictionary()
+    public IReadOnlyDictionary<string, object?> ToDictionary() =>
+        SerializeModel(new HashSet<Model>(ReferenceEqualityComparer.Instance));
+
+    private IReadOnlyDictionary<string, object?> SerializeModel(HashSet<Model> path)
     {
         var excluded = hidden ?? new HashSet<string>(Hidden, StringComparer.Ordinal);
         var included = visible ?? new HashSet<string>(Visible, StringComparer.Ordinal);
-        return attributes.Keys.Where(key => !excluded.Contains(key) && (included.Count == 0 || included.Contains(key)))
+        bool IsVisible(string key) => !excluded.Contains(key) && (included.Count == 0 || included.Contains(key));
+        var result = attributes.Keys.Where(IsVisible)
             .ToDictionary(key => key, GetAttribute, StringComparer.Ordinal);
+        if (!path.Add(this)) return result;
+        try
+        {
+            foreach (var (name, value) in relations.Where(pair => IsVisible(pair.Key)))
+            {
+                result[SnakeName(name)] = value switch
+                {
+                    Model model => model.SerializeModel(path),
+                    IEnumerable<Model> models => models.Select(model => model.SerializeModel(path)).ToArray(),
+                    _ => value
+                };
+            }
+            return result;
+        }
+        finally { path.Remove(this); }
     }
 
     public string ToJson() => JsonSerializer.Serialize(ToDictionary());

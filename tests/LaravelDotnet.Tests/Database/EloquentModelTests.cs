@@ -8,6 +8,31 @@ public sealed class EloquentModelTests
     private sealed class User : Model { public override bool Timestamps => false; }
 
     [Fact]
+    public void SerializesVisibleLoadedRelationsAndStopsCircularGraphs()
+    {
+        var user = new User();
+        user["name"] = "Taylor";
+        var post = new Post();
+        post["title"] = "First";
+        user.SetRelation("recentPosts", new[] { post });
+        post.SetRelation("author", user);
+        using (var json = System.Text.Json.JsonDocument.Parse(user.ToJson()))
+        {
+            var child = json.RootElement.GetProperty("recent_posts")[0];
+            Assert.Equal("First", child.GetProperty("title").GetString());
+            var parent = child.GetProperty("author");
+            Assert.Equal("Taylor", parent.GetProperty("name").GetString());
+            Assert.False(parent.TryGetProperty("recent_posts", out _));
+        }
+        user.MakeHidden("recentPosts");
+        Assert.False(user.ToDictionary().ContainsKey("recent_posts"));
+        user.MakeVisible("recentPosts");
+        Assert.True(user.ToDictionary().ContainsKey("recent_posts"));
+        user.SetRelation("missing", null);
+        Assert.Null(user.ToDictionary()["missing"]);
+    }
+
+    [Fact]
     public void EagerLoadsSharedOwnersAndCachesMissingRelations()
     {
         using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
