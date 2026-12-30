@@ -2,7 +2,7 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public abstract class HasOneOrManyRelation<T> : ModelRelationQuery<T> where T : Model, new()
+public abstract partial class HasOneOrManyRelation<T> : ModelRelationQuery<T> where T : Model, new()
 {
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;

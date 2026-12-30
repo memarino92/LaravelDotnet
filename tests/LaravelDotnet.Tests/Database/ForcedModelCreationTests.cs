@@ -204,6 +204,129 @@ public sealed class ForcedModelCreationTests
         Assert.Equal("2020-01-01 00:00:00", Model.Find<Owner>(db, 1)!["updated_at"]);
     }
 
+    [Theory]
+    [InlineData(false, false)]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public void ForcedChildBatchesOverrideRelationshipKeysAndRetainGuardedAttributes(bool morph, bool quiet)
+    {
+        using var db = OpenDatabase();
+        var owner = Model.Find<Owner>(db, 1)!;
+        var events = new EventDispatcher();
+        owner.EventDispatcher = events;
+        var observed = Observe<Child>(events);
+        HasOneOrManyRelation<Child> relation = morph ? owner.MorphMany<Child>(db, "subject") : owner.HasMany<Child>(db, "owner_id");
+        relation.Inverse("owner");
+        IReadOnlyDictionary<string, object?>[] records =
+        [Data(("name", "first"), ("secret", "one"), ("owner_id", 99), ("subject_id", 99), ("subject_type", "wrong")),
+            Data(("name", "second"), ("secret", "two"))];
+        var models = quiet ? relation.ForceCreateManyQuietly(records) : relation.ForceCreateMany(records);
+        Assert.Equal(new[] { "FIRST", "SECOND" }, models.Select(model => (string)model["name"]!));
+        Assert.Equal(new[] { "one", "two" }, models.Select(model => (string)model["secret"]!));
+        Assert.All(models, model =>
+        {
+            Assert.True(model.Exists);
+            Assert.Same(owner, model.GetRelation("owner"));
+            Assert.Equal(1L, model[morph ? "subject_id" : "owner_id"]);
+            if (morph) Assert.Equal(owner.MorphClass, model["subject_type"]);
+        });
+        Assert.Equal(quiet ? 0 : 8, observed.Count);
+        Assert.Equal(2, Model.Query<Child>(db).Count());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void QuietSaveManyAssignsForeignKeysAndPreservesInputModels(bool morph)
+    {
+        using var db = OpenDatabase();
+        var owner = Model.Find<Owner>(db, 1)!;
+        var events = new EventDispatcher();
+        owner.EventDispatcher = events;
+        var observed = Observe<Child>(events);
+        var parentObserved = Observe<Owner>(events);
+        HasOneOrManyRelation<Child> relation = morph ? owner.MorphOne<Child>(db, "subject") : owner.HasOne<Child>(db, "owner_id");
+        relation.Inverse("owner");
+        var first = new Child(); first.ForceFill(Data(("name", "first"), ("owner_id", 99)));
+        var second = new Child(); second.ForceFill(Data(("name", "second"), ("owner_id", 99)));
+        var output = relation.SaveManyQuietly([first, second]);
+        Assert.Same(first, output[0]);
+        Assert.Same(second, output[1]);
+        Assert.Equal(1L, first[morph ? "subject_id" : "owner_id"]);
+        Assert.Equal(1L, second[morph ? "subject_id" : "owner_id"]);
+        Assert.True(first.Exists);
+        Assert.True(second.Exists);
+        Assert.Empty(observed);
+        Assert.Empty(parentObserved);
+        Assert.True(first.Save(db));
+        Assert.Equal(new[] { "saving", "saved" }, observed);
+    }
+
+    [Fact]
+    public void GuardedQuietBatchesKeepNormalFillableRulesAndCancellationDoesNotStopForcedBatches()
+    {
+        using var db = OpenDatabase();
+        var owner = Model.Find<Owner>(db, 1)!;
+        var events = new EventDispatcher();
+        owner.EventDispatcher = events;
+        events.Listen("eloquent.creating: " + typeof(Child).FullName,
+            context => Equals(((Model)context.Payload[0]!)["name"], "CANCELLED") ? false : null);
+        var relation = owner.HasMany<Child>(db, "owner_id");
+        var guarded = Assert.Single(relation.CreateManyQuietly([Data(("name", "normal"), ("secret", "blocked"))]));
+        Assert.Null(guarded["secret"]);
+        var forced = relation.ForceCreateMany([Data(("name", "cancelled")), Data(("name", "allowed"), ("secret", "yes"))]);
+        Assert.False(forced[0].Exists);
+        Assert.True(forced[1].Exists);
+        Assert.Equal("yes", forced[1]["secret"]);
+        Assert.Equal(2, Model.Query<Child>(db).Count());
+    }
+
+    [Fact]
+    public void QuietBatchFailureRetainsEarlierWritesAndRestoresEventBehavior()
+    {
+        using var db = OpenDatabase();
+        var owner = Model.Find<Owner>(db, 1)!;
+        var events = new EventDispatcher();
+        owner.EventDispatcher = events;
+        var calls = 0;
+        events.Listen("eloquent.creating: " + typeof(Child).FullName, _ => { calls++; return false; });
+        var relation = owner.HasMany<Child>(db, "owner_id");
+        Assert.Throws<SqliteException>(() => relation.ForceCreateManyQuietly([Data(("name", "first")), Data(("secret", "missing name"))]));
+        Assert.Equal(1, Model.Query<Child>(db).Count());
+        Assert.Equal(0, calls);
+        Assert.False(relation.ForceCreate(Data(("name", "cancelled"))).Exists);
+        Assert.Equal(1, calls);
+    }
+
+    [Fact]
+    public void QuietForcedBatchAndOwnerUpdatesRollBackInTheCallerTransaction()
+    {
+        using var db = OpenDatabase();
+        var owner = Model.Find<Owner>(db, 1)!;
+        using (var transaction = db.BeginTransaction())
+        {
+            var relation = owner.HasMany<Child>(db, "owner_id", transaction: transaction);
+            Assert.True(Assert.Single(relation.ForceCreateManyQuietly([Data(("name", "transactional"))])).Exists);
+            Assert.Equal("2026-03-26 00:00:00", Model.Find<Owner>(db, 1, transaction)!["updated_at"]);
+            transaction.Rollback();
+        }
+        Assert.Equal(0, Model.Query<Child>(db).Count());
+        Assert.Equal("2020-01-01 00:00:00", Model.Find<Owner>(db, 1)!["updated_at"]);
+    }
+
+    [Fact]
+    public void EmptyChildBatchesDoNotQueryOrTouchOwners()
+    {
+        using var db = new SqliteConnection();
+        var owner = new Owner(); owner["id"] = 1;
+        var relation = owner.HasMany<Child>(db, "owner_id");
+        Assert.Empty(relation.CreateManyQuietly([]));
+        Assert.Empty(relation.ForceCreateMany([]));
+        Assert.Empty(relation.ForceCreateManyQuietly([]));
+        Assert.Empty(relation.SaveManyQuietly([]));
+    }
+
     private static List<string> Observe<T>(EventDispatcher events) where T : Model
     {
         var observed = new List<string>();
