@@ -9,6 +9,7 @@ public sealed class AuthenticationGuard(HttpContext context, string? scheme = nu
 {
     private bool resolved;
     private ClaimsPrincipal? user;
+    public bool RehashOnLogin { get; set; } = true;
 
     public async Task<bool> AttemptAsync(ICredentialProvider provider, IReadOnlyDictionary<string, object?> credentials,
         bool remember = false, CancellationToken cancellationToken = default)
@@ -18,14 +19,17 @@ public sealed class AuthenticationGuard(HttpContext context, string? scheme = nu
         cancellationToken.ThrowIfCancellationRequested();
         var snapshot = new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new Dictionary<string, object?>(credentials));
         events?.DispatchEvent(new AuthenticationAttempting(scheme, snapshot, remember));
-        var principal = await provider.AuthenticateAsync(credentials, cancellationToken);
-        if (principal is null)
+        var validation = await provider.ValidateCredentialsAsync(credentials, cancellationToken);
+        if (validation is null)
         {
             events?.DispatchEvent(new AuthenticationFailed(scheme, snapshot));
             return false;
         }
-        events?.DispatchEvent(new AuthenticationValidated(scheme, principal));
-        await LoginAsync(principal, remember);
+        events?.DispatchEvent(new AuthenticationValidated(scheme, validation.Principal));
+        cancellationToken.ThrowIfCancellationRequested();
+        if (RehashOnLogin) await validation.RehashPasswordIfRequiredAsync(cancellationToken: cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        await LoginAsync(validation.Principal, remember);
         return true;
     }
 
@@ -35,7 +39,7 @@ public sealed class AuthenticationGuard(HttpContext context, string? scheme = nu
         ArgumentNullException.ThrowIfNull(provider);
         ArgumentNullException.ThrowIfNull(credentials);
         cancellationToken.ThrowIfCancellationRequested();
-        return await provider.AuthenticateAsync(credentials, cancellationToken) is not null;
+        return await provider.ValidateCredentialsAsync(credentials, cancellationToken) is not null;
     }
 
     public async Task<ClaimsPrincipal?> UserAsync()
