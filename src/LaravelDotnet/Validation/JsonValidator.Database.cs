@@ -9,8 +9,9 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
-    private sealed record DatabaseRule(bool Unique, string?[] Parameters)
+    private sealed record DatabaseRule(bool Unique, string?[] Parameters, DatabaseRuleSnapshot? Builder = null)
     {
+        public static DatabaseRule FromBuilder(DatabaseRuleSnapshot definition) => new(definition.Unique, (string?[])definition.Parameters.Clone(), definition);
         public static DatabaseRule Parse(bool unique, string? arguments)
         {
             var parameters = arguments is null ? [] : ParseChoiceFields(arguments);
@@ -51,8 +52,8 @@ public sealed partial class JsonValidator
             if (verifier is null) throw new InvalidOperationException("Database validation requires an IPresenceVerifier.");
             var target = Parameters[0]!;
             var dot = target.IndexOf('.');
-            var connection = dot < 0 ? null : target[..dot];
-            var table = dot < 0 ? target : target[(dot + 1)..];
+            var connection = Builder?.QualifiedTable is not null ? Builder.Connection : Builder?.Connection ?? (dot < 0 ? null : target[..dot]);
+            var table = Builder?.QualifiedTable ?? (dot < 0 ? target : target[(dot + 1)..]);
             var wildcard = run.WildcardAttributes.Contains(JsonSerializer.Serialize(path));
             var column = Parameters.Length > 1 && Parameters[1] is { } supplied && supplied != "NULL" ? supplied :
                 wildcard && !NumericString().IsMatch(path[^1]) ? path[^1] : string.Join('.', path);
@@ -80,6 +81,7 @@ public sealed partial class JsonValidator
 
         private Dictionary<string, object?> ExtraConditions()
         {
+            if (Builder is not null) return new(Builder.Conditions, StringComparer.Ordinal);
             var extra = new Dictionary<string, object?>(StringComparer.Ordinal);
             for (var index = Unique ? 4 : 2; index + 1 < Parameters.Length; index += 2)
             {

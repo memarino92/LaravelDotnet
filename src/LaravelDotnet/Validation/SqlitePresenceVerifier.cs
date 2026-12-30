@@ -91,6 +91,9 @@ public sealed class SqlitePresenceVerifier : IPresenceVerifier
         }
     }
 
+    internal static void AddComparison(SqliteQueryBuilder query, string column, string comparison, object? value) =>
+        Equal(query, Column(column, castJson: false), value, comparison);
+
     private static string Column(string column, bool castJson)
     {
         ArgumentException.ThrowIfNullOrEmpty(column);

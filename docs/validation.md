@@ -34,6 +34,29 @@ Omit the column or use the exact `NULL` column marker to infer it. A wildcard fi
 
 `Validate`, `ValidateOrThrow`, `Validated`, and `Safe` also accept a per-call `IPresenceVerifier` that overrides constructor configuration. `WithJsonValidation` uses an explicitly configured verifier first; otherwise it lazily resolves `IPresenceVerifier` from the current request's services only when needed and reuses it for that validation run. Register the verifier with a suitable connection-owning service scope; no database services are resolved for skipped presence checks.
 
+Register fluent `ExistsRule` and `UniqueRule` builders in `options.DatabaseRules`, then use their registered names alongside other rules:
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["user_id"] = "required|integer|eligible_user",
+    ["email"] = "required|string|available_email"
+}, options =>
+{
+    options.PresenceVerifier = new SqlitePresenceVerifier(connection, transaction);
+    options.DatabaseRules["eligible_user"] = new ExistsRule("users", "id")
+        .WhereIn("type", new[] { "member", "admin" }).WithoutTrashed();
+    options.DatabaseRules["available_email"] = UniqueRule.ForModel<User>("email")
+        .IgnoreModel(currentUser).Where("tenant_id", tenantId);
+});
+```
+
+Builders support `Where`, `WhereNot`, `WhereNull`, `WhereNotNull`, `WhereIn`, `WhereNotIn`, grouped `Using`/`Where` callbacks, `WithoutTrashed` and `OnlyTrashed`. Array/`IArrayable` values passed to `Where` become membership constraints. Enum values use their backing values. Scalar booleans become `"1"`/`"0"`. Repeated constraints on a column are all applied. `Where("type", "NULL")` compares literal text, while `WhereNull("type")` tests SQL null; the same distinction applies to `NOT_NULL` and leading exclamation marks. `When` and `Unless` configure a builder conditionally.
+
+`ForModel<T>` uses a parameterless model's table and preserves qualified tables such as `main.users`. Pass a connection name explicitly or use `OnConnection`; port models otherwise use caller-supplied connections. `UniqueRule.Ignore(model)` and `IgnoreModel(model)` read the model's primary-key attribute, with an optional column override. Builder ignore values follow Laravel's falsey-ID serialization behavior: zero and `"0"` become a null exclusion. Use trusted model instances or server-side IDs.
+
+Builders, membership values and condition registrations are snapshotted when constructing the validator. Later builder/model changes do not alter that validator. `QueryCallbacks` and `QueryConditions` expose copies of the configured query contributions. `ToString()` provides Laravel's quoted scalar-condition form; callbacks and membership filters are not encoded, and qualified model-table metadata is carried by builder registration. Register builders directly to retain their complete semantics. Named builder declarations take no inline parameters and use the canonical `exists`/`unique` names for custom messages and replacers.
+
 Configure inline messages and display labels with `JsonValidationOptions.Messages` and `Attributes`. Both are copied at construction and work with `JsonValidator` and `WithJsonValidation`:
 
 ```csharp

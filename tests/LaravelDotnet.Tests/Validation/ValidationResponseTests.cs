@@ -339,6 +339,35 @@ public class ValidationResponseTests
         Assert.Equal(HttpStatusCode.NoContent, configured.StatusCode); Assert.Equal(2, resolutions); Assert.Equal(2, calls);
     }
 
+    [Fact]
+    public async Task FluentDatabaseRulesKeepMembershipCallbacksAndSoftDeleteConditions()
+    {
+        using var connection = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); connection.Open();
+        using (var command = connection.CreateCommand())
+        {
+            command.CommandText = "create table users(id integer primary key,type text,deleted_at text); insert into users values (1,'foo',null),(2,'bar','2024-01-01'),(3,'baz',null)";
+            command.ExecuteNonQuery();
+        }
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/eligible-members", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["id"] = "required|integer|eligible_id" }, options =>
+            {
+                options.PresenceVerifier = new SqlitePresenceVerifier(connection);
+                options.DatabaseRules.Add("eligible_id", new ExistsRule("users", "id").WhereIn("type", new[] { "foo", "bar" }).WithoutTrashed());
+            });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        foreach (var id in new[] { 2, 3 })
+        {
+            using var invalid = await client.PostAsJsonAsync("/eligible-members", new { id });
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+            var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+            Assert.Equal(new[] { "The selected id is invalid." }, errors!.Errors["id"]);
+        }
+        using var valid = await client.PostAsJsonAsync("/eligible-members", new { id = 1 });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
