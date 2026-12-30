@@ -204,6 +204,56 @@ public sealed class SqliteQueryBuilder(string table)
         bindings.RemoveAll(binding => binding.Name.StartsWith("@j", StringComparison.Ordinal));
     }
 
+    public SqliteQueryBuilder JoinSub(SqliteQueryBuilder query, string alias, string first, string second) =>
+        JoinSub(query, alias, first, "=", second);
+
+    public SqliteQueryBuilder JoinSub(SqliteQueryBuilder query, string alias, string first, string comparison, string second) =>
+        JoinSub(query, alias, join => join.On(first, comparison, second));
+
+    public SqliteQueryBuilder JoinSub(SqliteQueryBuilder query, string alias, Action<SqliteJoinClause> configure) =>
+        AddSubqueryJoin("inner", query, alias, configure);
+
+    public SqliteQueryBuilder LeftJoinSub(SqliteQueryBuilder query, string alias, string first, string second) =>
+        LeftJoinSub(query, alias, first, "=", second);
+
+    public SqliteQueryBuilder LeftJoinSub(SqliteQueryBuilder query, string alias, string first, string comparison, string second) =>
+        LeftJoinSub(query, alias, join => join.On(first, comparison, second));
+
+    public SqliteQueryBuilder LeftJoinSub(SqliteQueryBuilder query, string alias, Action<SqliteJoinClause> configure) =>
+        AddSubqueryJoin("left", query, alias, configure);
+
+    public SqliteQueryBuilder RightJoinSub(SqliteQueryBuilder query, string alias, string first, string second) =>
+        RightJoinSub(query, alias, first, "=", second);
+
+    public SqliteQueryBuilder RightJoinSub(SqliteQueryBuilder query, string alias, string first, string comparison, string second) =>
+        RightJoinSub(query, alias, join => join.On(first, comparison, second));
+
+    public SqliteQueryBuilder RightJoinSub(SqliteQueryBuilder query, string alias, Action<SqliteJoinClause> configure) =>
+        AddSubqueryJoin("right", query, alias, configure);
+
+    public SqliteQueryBuilder CrossJoinSub(SqliteQueryBuilder query, string alias) =>
+        AddSubqueryJoin("cross", query, alias, null);
+
+    private SqliteQueryBuilder AddSubqueryJoin(string kind, SqliteQueryBuilder query, string alias, Action<SqliteJoinClause>? configure)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        ArgumentException.ThrowIfNullOrEmpty(alias);
+        if (kind != "cross") ArgumentNullException.ThrowIfNull(configure);
+        var scope = nextJoinScope++;
+        var clause = new SqliteJoinClause(scope);
+        configure?.Invoke(clause);
+        var imported = 0;
+        var sql = ImportSubquery(query, query.ToSql(), value =>
+        {
+            var name = FormattableString.Invariant($"@j{scope}_sub{imported++}");
+            bindings.Add((name, value ?? DBNull.Value));
+            return name;
+        });
+        joins.Add($"{kind} join ({sql}) as {Wrap(alias)}{clause.Compile()}");
+        bindings.AddRange(clause.Bindings);
+        return this;
+    }
+
     public SqliteQueryBuilder Join(string table, string first, string second) => Join(table, first, "=", second);
 
     public SqliteQueryBuilder Join(string table, string first, string comparison, string second) =>
