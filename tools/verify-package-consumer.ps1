@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var references = new FileValidator(new Dictionary<string, string> { ["selection"] = "in_array:allowed.*", ["copy"] = "file" });
+if (references.Validate(new Dictionary<string, object?> { ["selection"] = "open", ["allowed"] = new[] { "open", "pending" }, ["copy"] = file }).Count != 0 || references.Validate(new Dictionary<string, object?> { ["selection"] = "blocked", ["allowed"] = new[] { "open" }, ["copy"] = file }).Count != 1) throw new Exception("Packaged native reference membership failed.");
 var equality = new FileValidator(new Dictionary<string, string> { ["value"] = "confirmed|same:copyValue|different:previous", ["copy"] = "file" });
 if (equality.Validate(new Dictionary<string, object?> { ["value"] = "new", ["value_confirmation"] = "new", ["copyValue"] = "new", ["previous"] = "old", ["copy"] = file }).Count != 0 || equality.Validate(new Dictionary<string, object?> { ["value"] = "new", ["value_confirmation"] = "wrong", ["copyValue"] = "new", ["copy"] = file }).Count != 1) throw new Exception("Packaged native field equality failed.");
 var choices = new FileValidator(new Dictionary<string, string> { ["status"] = "in:open,pending|not_in:blocked", ["copy"] = "file" });

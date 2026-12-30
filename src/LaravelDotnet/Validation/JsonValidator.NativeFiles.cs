@@ -96,7 +96,7 @@ public sealed partial class JsonValidator
         kind = name switch
         {
             "ip" => Rule.Ip, "ipv4" => Rule.Ipv4, "ipv6" => Rule.Ipv6, "mac_address" => Rule.MacAddress,
-            "hex_color" => Rule.HexColor, "uuid" => Rule.Uuid, "ulid" => Rule.Ulid, "url" => Rule.Url, "active_url" => Rule.ActiveUrl, "email" => Rule.Email, "in" or "not_in" => Rule.Membership, "same" => Rule.Same, "different" => Rule.Different, "confirmed" => Rule.Confirmed, _ => kind
+            "hex_color" => Rule.HexColor, "uuid" => Rule.Uuid, "ulid" => Rule.Ulid, "url" => Rule.Url, "active_url" => Rule.ActiveUrl, "email" => Rule.Email, "in" or "not_in" => Rule.Membership, "same" => Rule.Same, "different" => Rule.Different, "confirmed" => Rule.Confirmed, "in_array" => Rule.InArray, _ => kind
         };
         var references = HasPresenceReferences(kind)
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
@@ -115,6 +115,7 @@ public sealed partial class JsonValidator
         if (limit is not null && !digits) limit = limit with { LowerText = parameters[0]!, UpperText = parameters[^1]! };
         var places = kind == Rule.Decimal ? new DecimalPlaces(0, 0, string.Join('-', parameters.Take(2))) : null;
         var check = new Check(kind, Size: limit, Others: references, Condition: condition, Places: places,
+            Reference: kind == Rule.InArray ? ReferenceMembership.Parse(parameters[0] ?? "") : null,
             Name: name, MessageParameters: parameters);
         var numeric = source.Numeric || comparison && NativeNumeric(FilePolicy.NativePlain(nativeValue));
         var field = new Field(source.Path, nativeValue is IFormFile ? [new Check(Rule.File)] : source.Rules, false, numeric, source.Array);

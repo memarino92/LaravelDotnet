@@ -478,3 +478,6 @@ The `password-validation` fixture replays 130 original assertions from 18 pinned
 
 
 Typed multipart `FileValidator` supports the same email declarations, `EmailDnsResolver` and `EmailValidators` options. See [native email validation](file-validation.md) for stringable inputs and upload preservation.
+
+
+Typed multipart `FileValidator` also supports `in_array` with native strict equality and upload identity. For both APIs, Laravel leaves this rule's reference parameters unescaped: `allowed\.values.*` does not select a literal dotted key. Reference labels are inserted after positional placeholders expand.

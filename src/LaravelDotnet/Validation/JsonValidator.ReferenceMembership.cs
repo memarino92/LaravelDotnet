@@ -6,25 +6,16 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
+    internal static bool NativeReferenceMembership(object? value, object? root, string reference) => ReferenceMembership.Parse(reference).PassesNative(value, root);
     private sealed record ReferenceMembership(Segment[] Prefix, string Pattern, Segment[] Path)
     {
         public static ReferenceMembership Parse(string reference)
         {
-            var wildcard = reference.Length;
-            for (var index = 0; index < reference.Length; index++)
-            {
-                if (reference[index] == '\\' && index + 1 < reference.Length) { index++; continue; }
-                if (reference[index] == '*') { wildcard = index; break; }
-            }
-            var leading = reference[..wildcard];
-            while (leading.EndsWith('.'))
-            {
-                var slashes = 0;
-                for (var index = leading.Length - 2; index >= 0 && leading[index] == '\\'; index--) slashes++;
-                if (slashes % 2 != 0) break;
-                leading = leading[..^1];
-            }
-            return new(leading.Length == 0 ? [] : ParsePath(leading), EncodePattern(reference), ParsePath(reference));
+            // Unlike dependent field rules, Laravel does not unescape in_array parameters.
+            var wildcard = reference.IndexOf('*');
+            var leading = (wildcard < 0 ? reference : reference[..wildcard]).TrimEnd('.');
+            static Segment[] Segments(string path) => path.Split('.').Select(part => new Segment(part, part == "*")).ToArray();
+            return new(leading.Length == 0 ? [] : Segments(leading), EncodePattern(reference), Segments(reference));
         }
 
         public bool Passes(JsonElement value, JsonElement root)
@@ -35,6 +26,29 @@ public sealed partial class JsonValidator
             var prefix = string.Join('.', Prefix.Select(segment => EncodeKey(segment.Name)));
             return Leaves(source, prefix, Prefix.Length > 0).Any(candidate => Str.Is(Pattern, candidate.Key)
                 && StrictlyEqual(value, candidate.Value));
+        }
+
+        public bool PassesNative(object? value, object? root)
+        {
+            if (!TryReadNativeValue(root, Prefix.Select(segment => segment.Name).ToArray(), out var source)) return false;
+            var prefix = string.Join('.', Prefix.Select(segment => EncodeKey(segment.Name)));
+            return NativeLeaves(source, prefix, Prefix.Length > 0).Any(candidate => Str.Is(Pattern, candidate.Key) && FilePolicy.StrictNativeEqual(value, candidate.Value));
+        }
+
+        private static IEnumerable<KeyValuePair<string, object?>> NativeLeaves(object? value, string key, bool hasPrefix)
+        {
+            value = FilePolicy.NativePlain(value);
+            if (Arr.Accessible(value))
+            {
+                var children = Arr.Entries(value!).ToArray();
+                if (children.Length > 0)
+                {
+                    foreach (var (name, child) in children)
+                        foreach (var leaf in NativeLeaves(child, hasPrefix ? key + "." + EncodeKey(name) : EncodeKey(name), true)) yield return leaf;
+                    yield break;
+                }
+            }
+            yield return KeyValuePair.Create(key, value);
         }
 
         private static IEnumerable<KeyValuePair<string, JsonElement>> Leaves(JsonElement value, string key, bool hasPrefix)
@@ -61,9 +75,7 @@ public sealed partial class JsonValidator
             for (var index = 0; index < pattern.Length; index++)
             {
                 var symbol = pattern[index];
-                if (symbol == '\\' && index + 1 < pattern.Length && pattern[index + 1] is '.' or '*' or '\\')
-                    result.Append(EncodeKey(pattern[++index].ToString()));
-                else if (symbol is '.' or '*') result.Append(symbol);
+                if (symbol is '.' or '*') result.Append(symbol);
                 else result.Append(EncodeKey(symbol.ToString()));
             }
             return result.ToString();
