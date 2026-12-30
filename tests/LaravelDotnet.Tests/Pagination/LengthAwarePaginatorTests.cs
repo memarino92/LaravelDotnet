@@ -1,3 +1,4 @@
+using Xunit;
 using LaravelDotnet.Pagination;
 
 namespace LaravelDotnet.Tests.Pagination;
