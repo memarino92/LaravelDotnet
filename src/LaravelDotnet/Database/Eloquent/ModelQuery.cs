@@ -11,17 +11,26 @@ public partial class ModelQuery<T> where T : Model, new()
     private readonly string scopePath;
     private int nextRelationshipScope;
     private Dictionary<string, EagerLoad> eagerLoads = new(StringComparer.Ordinal);
-    private int trashedMode;
     private bool softDeleteScopeRemoved;
     private string? eagerGroupColumn;
     internal ModelQuery<T> ForEagerGroup(string column) { eagerGroupColumn = column; return this; }
-    public ModelQuery<T> WithTrashed() { trashedMode = 1; softDeleteScopeRemoved = true; return this; }
-    public ModelQuery<T> OnlyTrashed() { trashedMode = 2; softDeleteScopeRemoved = true; return this; }
-    public ModelQuery<T> WithoutTrashed() { trashedMode = 0; softDeleteScopeRemoved = true; return this; }
+    public ModelQuery<T> WithTrashed() { softDeleteScopeRemoved = true; return this; }
+    public ModelQuery<T> OnlyTrashed()
+    {
+        WithTrashed();
+        if (new T() is { UsesSoftDeletes: true } model) QueryBuilder.WhereNotNull(QualifyColumn(model.DeletedAtColumn));
+        return this;
+    }
+    public ModelQuery<T> WithoutTrashed()
+    {
+        WithTrashed();
+        if (new T() is { UsesSoftDeletes: true } model) QueryBuilder.WhereNull(QualifyColumn(model.DeletedAtColumn));
+        return this;
+    }
     protected virtual void ApplyScopes()
     {
         var model = new T();
-        QueryBuilder.SetModelNullScope(model.UsesSoftDeletes && trashedMode != 1 ? QualifyColumn(model.DeletedAtColumn) : null, trashedMode == 2);
+        QueryBuilder.SetModelNullScope(model.UsesSoftDeletes && !softDeleteScopeRemoved ? QualifyColumn(model.DeletedAtColumn) : null);
     }
     internal void ApplySubqueryScopes() => ApplyScopes();
 

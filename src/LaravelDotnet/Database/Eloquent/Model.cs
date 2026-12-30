@@ -106,6 +106,8 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     public virtual string? CreatedAtColumn => "created_at";
     public virtual string? UpdatedAtColumn => "updated_at";
     protected virtual DateTimeOffset FreshTimestamp() => DateTimeOffset.UtcNow;
+    internal string FreshTimestampString() => FreshTimestamp().ToString(DateFormat, CultureInfo.InvariantCulture);
+    internal string TouchTimestampString() => FreshTimestamp().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
 
     public Model UpdateTimestamps()
     {

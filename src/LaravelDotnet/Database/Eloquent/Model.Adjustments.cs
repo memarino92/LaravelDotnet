@@ -109,12 +109,12 @@ public abstract partial class Model
         IReadOnlyDictionary<string, decimal> amounts, IReadOnlyDictionary<string, object?>? extra,
         bool decrement, DbTransaction? transaction, string? qualifier = null)
     {
-        var values = AddAtomicUpdatedAt(extra, qualifier ?? Table);
+        var values = AddUpdatedAtValues(extra, qualifier ?? Table);
         return decrement ? query.DecrementEach(connection, amounts, values, transaction)
             : query.IncrementEach(connection, amounts, values, transaction);
     }
 
-    private IReadOnlyDictionary<string, object?> AddAtomicUpdatedAt(IReadOnlyDictionary<string, object?>? extra, string qualifier)
+    internal IReadOnlyDictionary<string, object?> AddUpdatedAtValues(IReadOnlyDictionary<string, object?>? extra, string qualifier)
     {
         var values = extra is null ? new Dictionary<string, object?>() : new Dictionary<string, object?>(extra);
         if (!Timestamps || UpdatedAtColumn is not { } column) return values;

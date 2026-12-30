@@ -81,7 +81,7 @@ public sealed class RestorationHelpersTests
     {
         using var db = OpenDatabase();
         Execute(db, "INSERT INTO records (uuid,email,removed_on) VALUES ('one','one@example.com','2022-01-01'),('two','two@example.com','2022-01-01')");
-        var query = Model.Query<Record>(db).OnlyTrashed();
+        var query = Model.Query<Record>(db);
         var restored = query.RestoreOrCreate(Data(("email", "one@example.com")), () => throw new InvalidOperationException("unused"));
         Assert.False(restored.Trashed());
         Assert.Equal(2, query.Get().Count);

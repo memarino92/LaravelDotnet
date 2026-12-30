@@ -179,6 +179,8 @@ public sealed class SqliteQueryBuilder(string table)
     }
 
     private readonly Dictionary<string, string> modelScopes = new(StringComparer.Ordinal);
+    internal void ClearModelScopes() => modelScopes.Clear();
+
     internal void SetModelNullScope(string? column, bool notNull = false, string scopeName = "model")
     {
         if (column is null) modelScopes.Remove(scopeName);
