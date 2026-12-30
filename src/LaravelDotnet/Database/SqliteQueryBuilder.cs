@@ -15,6 +15,7 @@ public sealed class SqliteQueryBuilder(string table)
     private readonly List<string> havings = [];
     private readonly List<object?> havingValues = [];
     private readonly int havingBindingOffset;
+    private int whereBindingOffset;
 
     private SqliteQueryBuilder(string table, int havingBindingOffset) : this(table)
     {
@@ -204,6 +205,24 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder Where(Action<SqliteQueryBuilder> configure) => AddNestedWhere("and", configure);
+
+    public SqliteQueryBuilder OrWhere(Action<SqliteQueryBuilder> configure) => AddNestedWhere("or", configure);
+
+    private SqliteQueryBuilder AddNestedWhere(string conjunction, Action<SqliteQueryBuilder> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        var nested = new SqliteQueryBuilder(table)
+        {
+            whereBindingOffset = whereBindingOffset + bindings.Count
+        };
+        configure(nested);
+        if (nested.predicates.Count == 0) return this;
+        bindings.AddRange(nested.bindings);
+        AddPredicate(conjunction, $"({string.Join(" ", nested.predicates)})");
+        return this;
+    }
+
     public SqliteQueryBuilder WhereRaw(string sql, params object?[] values)
     {
         AddPredicate("and", BindRaw(sql, values, Bind));
@@ -218,7 +237,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     private string Bind(object? value)
     {
-        var name = FormattableString.Invariant($"@p{bindings.Count}");
+        var name = FormattableString.Invariant($"@p{whereBindingOffset + bindings.Count}");
         bindings.Add((name, value ?? DBNull.Value));
         return name;
     }
