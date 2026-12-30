@@ -114,7 +114,7 @@ public abstract class Model
         var definition = cast.Split(':', 2);
         return definition[0] switch
         {
-            "array" or "json" or "object" => JsonNode.Parse(Convert.ToString(value, CultureInfo.InvariantCulture)!),
+            "array" or "json" or "object" => (object?)JsonNode.Parse(Convert.ToString(value, CultureInfo.InvariantCulture)!),
             "int" or "integer" => checked((long)decimal.Truncate(Convert.ToDecimal(value, CultureInfo.InvariantCulture))),
             "real" or "float" or "double" => Convert.ToDouble(value, CultureInfo.InvariantCulture),
             "bool" or "boolean" => value switch
