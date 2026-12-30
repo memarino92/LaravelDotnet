@@ -13,6 +13,47 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task MultipartGroupsEnforceListOrderAndAllowedKeysBeforeHandlers()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/groups", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("groups.0.receipt"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string>
+        {
+            ["groups"] = "required|list|min:1", ["groups.*"] = "array_keys:receipt,title|required_array_keys:receipt,title",
+            ["groups.*.receipt"] = "required|file", ["groups.*.title"] = "required|string"
+        }, options =>
+        {
+            options.Attributes["groups.*"] = "Group :position";
+            options.Messages["array_keys"] = ":attribute has unexpected keys: :unexpected.";
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var extra = new MultipartFormDataContent(); extra.Add(new StringContent("Receipt"), "groups[0][title]");
+        extra.Add(new StringContent("true"), "groups[0][admin]"); extra.Add(new StringContent("receipt bytes"), "groups[0][receipt]", "receipt.txt");
+        using var denied = await client.PostAsync("/groups", extra);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, denied.StatusCode);
+        Assert.Equal(new[] { "Group 1 has unexpected keys: admin." }, (await denied.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["groups.0"]);
+        using var sparse = new MultipartFormDataContent(); sparse.Add(new StringContent("Receipt"), "groups[1][title]");
+        sparse.Add(new StringContent("receipt bytes"), "groups[1][receipt]", "receipt.txt");
+        using var unordered = await client.PostAsync("/groups", sparse);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, unordered.StatusCode);
+        Assert.Equal(new[] { "The groups field must be a list." }, (await unordered.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["groups"]);
+        Assert.Equal(0, calls);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("Receipt"), "groups[0][title]");
+        good.Add(new StringContent("receipt bytes"), "groups[0][receipt]", "receipt.txt");
+        using var accepted = await client.PostAsync("/groups", good);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("receipt bytes", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task DecimalQuantityStepsValidateWithUploadedContent()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

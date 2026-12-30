@@ -540,10 +540,10 @@ public sealed partial class JsonValidator
                 Rule.Array when check.Allowed is not null && !HasOnlyKeys(value, check.Allowed) => "must be an array.",
                 Rule.ArrayKeys when !HasOnlyKeys(value, check.Allowed!) =>
                     $"must only contain the following keys: {string.Join(", ", check.Keys!.Select(candidate => run.Messages.Value(path, candidate)))}.",
-                Rule.InArrayKeys when !check.Keys!.Any(k => Child(value, k).ValueKind != JsonValueKind.Undefined) =>
+                Rule.InArrayKeys when !check.Keys!.Any(k => VisibleArrayKey(k) && Child(value, k).ValueKind != JsonValueKind.Undefined) =>
                     $"must contain at least one of the following keys: {string.Join(", ", check.Keys!.Select(candidate => run.Messages.Value(path, candidate)))}.",
                 Rule.RequiredArrayKeys when kind is not (JsonValueKind.Array or JsonValueKind.Object)
-                    || check.Keys!.Any(k => Child(value, k).ValueKind == JsonValueKind.Undefined) =>
+                    || check.Keys!.Any(k => !VisibleArrayKey(k) || Child(value, k).ValueKind == JsonValueKind.Undefined) =>
                     $"must contain entries for: {string.Join(", ", check.Keys!.Select(candidate => run.Messages.Value(path, candidate)))}.",
                 Rule.List when !IsList(value) => "must be a list.",
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
@@ -590,9 +590,11 @@ public sealed partial class JsonValidator
         return true;
     }
 
+    // Laravel protects these input keys before applying the non-dependent array-key rules.
+    internal static bool VisibleArrayKey(string key) => key.IndexOfAny(['.', '*']) < 0;
     private static bool HasOnlyKeys(JsonElement value, HashSet<string> allowed) => value.ValueKind switch
     {
-        JsonValueKind.Object => value.EnumerateObject().All(property => allowed.Contains(property.Name)),
+        JsonValueKind.Object => value.EnumerateObject().All(property => VisibleArrayKey(property.Name) && allowed.Contains(property.Name)),
         JsonValueKind.Array => Enumerable.Range(0, value.GetArrayLength())
             .All(index => allowed.Contains(index.ToString(CultureInfo.InvariantCulture))),
         _ => false

@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Presence policies
 
@@ -175,6 +175,28 @@ var quantities = new FileValidator(new Dictionary<string, string>
     ["document"] = "required|file"
 });
 ```
+
+## Collection shape
+
+`list` requires an array/map whose keys appear in order as 0 through count minus one. Empty collections pass. A sparse, reordered or named-key map fails. A `list` declaration also selects collection size messages, like `array`.
+
+`array_keys:name,photo` allows any subset of those immediate keys, matching `array:name,photo`. `required_array_keys:name,photo` requires all listed keys while allowing extras; `in_array_keys:name,photo` requires any one. A key whose value is null counts, and uploaded-file values remain present. Numeric key spelling is strict: index 1 does not satisfy `01`. These checks use original collections without opening file streams.
+
+```csharp
+var groups = new FileValidator(new Dictionary<string, string>
+{
+    ["groups"] = "required|list|min:1",
+    ["groups.*"] = "array_keys:receipt,title|required_array_keys:receipt,title",
+    ["groups.*.receipt"] = "required|file",
+    ["groups.*.title"] = "required|string"
+});
+```
+
+All four rules use ordinary missing/blank/nullable guards and continue after failure unless `bail` applies. `array_keys` requires a parameter when evaluated. Parameterless `required_array_keys` accepts collections, while parameterless `in_array_keys` fails on present values. `array_keys`, `required_array_keys` and `in_array_keys` alone do not select collection size messages; add `array` or `list` when that declaration is intended.
+
+Messages replace `:values`, `:Values` and `:VALUES` using key aliases. `array_keys` additionally replaces `:unexpected`, `:Unexpected` and `:UNEXPECTED` with the unexpected keys in input order. The capitalized form uppercases the first character of the complete list. A message lookup on an escaped literal dotted field uses Laravel's late unescaped path lookup, which can leave the unexpected-key list empty.
+
+Laravel protects literal `.` and `*` input keys before these non-dependent rules run, so listing either key does not match it. This also applies to the allowed-key form of `array`. Unexpected-key diagnostics restore those private random placeholders to the readable original keys in .NET; the reference adapter normalizes that implementation detail explicitly. Aliases for protected keys remain unused.
 
 ## Fluent policies and sizes
 
@@ -315,5 +337,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `native-digits` contains 358 cases, including all 17 original assertions from `testValidateDigits`. Native matrices cover types, guards, bounds, parameter failures, size classification and wildcard messages. HTTP checks preserve leading zeroes and accepted upload content; application replacers retain unused parameters and obey `bail`. Reproduce it with `tools/fixtures.ps1 -Suite native-digits -Check`.
 
 `native-multiple-of` contains 356 cases, including all 60 original provider rows and 60 explicit message assertions from `testValidateMultipleOf`. It checks native types, decimal precision, zeroes, signs, exponents, guards, parameter behavior, size classification and wildcard messages. A shared JSON check verifies placeholder casing; HTTP tests accept an exact decimal quantity and preserve uploaded content. Reproduce it with `tools/fixtures.ps1 -Suite native-multiple-of -Check`.
+
+`native-arrays` contains 257 cases, including 13 original validation assertions and two explicit messages from seven methods. It checks list order, key constraints, native uploads, guards, parameters, protected keys, size classification and message aliases. Shared JSON checks cover protected keys and unexpected-key messages; multipart tests reject extra keys and sparse groups before handlers while retaining accepted content. Reproduce it with `tools/fixtures.ps1 -Suite native-arrays -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)
