@@ -155,6 +155,8 @@ public sealed partial class JsonValidator
                 var paths = references.Select(reference => ResolveOtherPath(reference, field, path)).ToArray();
                 var labels = paths.Select(Display).ToArray();
                 message = Variants(message, "other", labels[0]);
+                if (check.Kind is Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate)
+                    message = message.Replace(":date", labels[0], StringComparison.Ordinal);
                 message = Variants(message, "values", string.Join(", ", labels), string.Join(", ", labels.Select(UpperFirst)));
                 if (check.Kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte)
                 {

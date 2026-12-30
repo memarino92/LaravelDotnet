@@ -21,7 +21,8 @@ public sealed partial class JsonValidator
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
         Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
-        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique, Timezone, DateFormat
+        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique, Timezone, DateFormat,
+        Date, DateEquals, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -39,6 +40,8 @@ public sealed partial class JsonValidator
     }
     private readonly Field[] fields;
     private readonly bool stopOnFirstFailure;
+    private readonly TimeProvider clock;
+    private readonly TimeZoneInfo timeZone;
     private readonly IPresenceVerifier? presenceVerifier;
     private readonly Action<JsonValidationContext>[] after;
     private readonly ValidationMessages messages;
@@ -47,6 +50,10 @@ public sealed partial class JsonValidator
     private sealed record ResolvedField(Field Field, string[] Path);
     private sealed class ValidationRun(JsonElement root, Field[] fields, ValidationMessages messages)
     {
+        private DateTimeOffset? now;
+        public TimeProvider Clock { get; init; } = TimeProvider.System;
+        public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
+        public DateTimeOffset Now => now ??= Clock.GetUtcNow();
         public JsonElement Root { get; set; } = root;
         public Field[] Fields { get; set; } = fields;
         public ValidationMessages Messages { get; } = messages;
@@ -71,6 +78,8 @@ public sealed partial class JsonValidator
         var options = new JsonValidationOptions();
         configure?.Invoke(options);
         presenceVerifier = options.PresenceVerifier;
+        clock = options.Clock ?? throw new ArgumentException("A validation clock is required.", nameof(configure));
+        timeZone = options.TimeZone ?? throw new ArgumentException("A validation timezone is required.", nameof(configure));
         messages = new ValidationMessages(options.Messages, options.Attributes, options.Values, options.Replacers);
         stopOnFirstFailure = options.StopOnFirstFailure;
         after = options.After.ToArray();
@@ -106,7 +115,7 @@ public sealed partial class JsonValidator
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
-        var run = new ValidationRun(input, fields, messages) { PresenceVerifier = verifier ?? presenceVerifier, ResolvePresence = resolvePresence };
+        var run = new ValidationRun(input, fields, messages) { PresenceVerifier = verifier ?? presenceVerifier, ResolvePresence = resolvePresence, Clock = clock, TimeZone = timeZone };
         // Laravel appends wildcard expansions after explicit rules, preserving each group's order.
         foreach (var field in fields.OrderBy(field => field.Path.Any(segment => segment.Wildcard)))
             Visit(field, 0, new string[field.Path.Length], input, run);
@@ -156,6 +165,8 @@ public sealed partial class JsonValidator
             Rule.SizeCheck => parsed.Size!.Name,
             Rule.Affix or Rule.Custom => rawName,
             Rule.Membership => parsed.Membership!.Exclude ? "not_in" : "in",
+            Rule.BeforeDate => "before", Rule.BeforeOrEqualDate => "before_or_equal",
+            Rule.AfterDate => "after", Rule.AfterOrEqualDate => "after_or_equal", Rule.DateEquals => "date_equals",
             Rule.BooleanStrict => "boolean", Rule.IntegerStrict => "integer", Rule.NumericStrict => "numeric",
             Rule.AlphaAscii => "alpha", Rule.AlphaNumAscii => "alpha_num", Rule.AlphaDashAscii => "alpha_dash",
             _ => Regex.Replace(parsed.Kind.ToString(), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant()
@@ -170,6 +181,17 @@ public sealed partial class JsonValidator
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
         if (name == "timezone") return new Check(Rule.Timezone, Timezone: TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]));
         if (name == "date_format") return new Check(Rule.DateFormat, DateFormat: new DateFormatRule(colon < 0 ? null : token[(colon + 1)..]));
+        Rule? dateComparison = name.Replace("_", "") switch
+        {
+            "dateequals" => Rule.DateEquals, "before" => Rule.BeforeDate, "beforeorequal" => Rule.BeforeOrEqualDate,
+            "after" => Rule.AfterDate, "afterorequal" => Rule.AfterOrEqualDate, _ => null
+        };
+        if (dateComparison is { } dateKind)
+        {
+            if (colon < 0) throw new ArgumentException($"Date comparison [{name}] requires a parameter.");
+            var parameters = ParseChoiceFields(token[(colon + 1)..]);
+            return new Check(dateKind, Others: [ParsePath(parameters[0] ?? "")]);
+        }
         if (name is "exists" or "unique")
         {
             if (colon < 0 && databaseRules.TryGetValue(NormalizeRuleName(name), out var named))
@@ -309,6 +331,7 @@ public sealed partial class JsonValidator
         "int" or "integer" => Rule.Integer, "int:strict" or "integer:strict" => Rule.IntegerStrict,
         "numeric" => Rule.Numeric, "numeric:strict" => Rule.NumericStrict,
         "hex_color" => Rule.HexColor,
+        "date" => Rule.Date,
         "mac_address" => Rule.MacAddress,
         "list" => Rule.List,
         "accepted" => Rule.Accepted, "declined" => Rule.Declined,
@@ -420,6 +443,8 @@ public sealed partial class JsonValidator
                 Rule.Exists or Rule.Unique when !check.Database!.Passes(path, value, run) => "database presence failed.",
                 Rule.Timezone when !check.Timezone!.Passes(value) => "must be a valid timezone.",
                 Rule.DateFormat when !check.DateFormat!.Passes(value) => "must match the format " + string.Join(", ", check.DateFormat.Formats) + ".",
+                Rule.Date when !IsCalendarDate(value) => "must be a valid date.",
+                Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate => DateComparisonError(check, field, path, value, run),
                 Rule.Missing when !missing => "must be missing.",
                 Rule.Prohibited when !IsEmpty(value, blank) => "is prohibited.",
                 Rule.Prohibits when !IsEmpty(value, blank) => ConditionalFieldError(check, field, path, root, run.Messages),

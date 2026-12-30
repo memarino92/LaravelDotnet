@@ -61,6 +61,11 @@ class Cases
 
     public function assertTrue($actual) { $this->record($actual, true); }
     public function assertFalse($actual) { $this->record($actual, false); }
+    public function captureCurrent(): void
+    {
+        $actual = RecordingValidator::$last->passes();
+        $this->record($actual, $actual);
+    }
 
     private function record(bool $actual, bool $expected): void
     {
@@ -112,6 +117,49 @@ try {
         $cases->method = $method;
         $cases->$method();
         \Illuminate\Validation\Validator::flushState();
+    }
+    Carbon::setTestNow(new Carbon('2018-01-01 00:00:00', 'UTC'));
+    $cases->method = 'additionalDateRegressions';
+    $translator = $cases->getIlluminateArrayTranslator();
+    foreach ([
+        ['2018', '2018-01-01 20:18:00'],
+        ['1325376000', '6000-01-01 13:25:37'],
+        ['2024-02-30', '2024-03-01'],
+        ['01-02-2024', '2024-02-01'],
+        ['1.2.2024', '2024-02-01'],
+        ['2000-01-01 24:30:00', '2000-01-02 00:30:00'],
+        ['2024-00-01', '2023-12-01'],
+        ['2000-01-01 00:00:60', '2000-01-01 00:01:00'],
+        ['February 30, 2024', '2024-03-01'],
+        ['today', '2018-01-01'],
+        ['tomorrow', '2018-01-02'],
+        ['+1 day', '2018-01-02'],
+        ['1 day ago', '2017-12-31'],
+        ['next monday', '2018-01-08'],
+        ['last sunday', '2017-12-31'],
+        [0, '@0'], [2018, '@2018'], [1.5, '@1.5'],
+        ['1970-01-01 00:00:00', 'absent'],
+        ['1969-12-31 23:59:59', 'absent'],
+        ['invalid', 'also_invalid'],
+        ['2000-01-01 00:00:00.100000', '2000-01-01 00:00:00.100001'],
+    ] as [$value, $reference]) {
+        foreach (['date_equals', 'before', 'before_or_equal', 'after', 'after_or_equal'] as $rule) {
+            new RecordingValidator($translator, ['x' => $value], ['x' => $rule.':'.$reference]);
+            $cases->captureCurrent();
+        }
+        new RecordingValidator($translator, ['x' => $value], ['x' => 'date']);
+        $cases->captureCurrent();
+    }
+    foreach ([
+        ['2024-02-29', 'Y-m-d', '2024-02-30'],
+        ['01/03/2024', 'd/m/Y', '31/02/2024'],
+        ['2000-01-01 01:00+0100', 'Y-m-d H:iO', '2000-01-01 00:00+0000'],
+        ['2000-01-01 00:00:00.100000', 'Y-m-d H:i:s.u', '2000-01-01 00:00:00.100001'],
+    ] as [$value, $format, $reference]) {
+        foreach (['date_equals', 'before', 'before_or_equal', 'after', 'after_or_equal'] as $rule) {
+            new RecordingValidator($translator, ['x' => $value], ['x' => 'date_format:'.$format.'|'.$rule.':'.$reference]);
+            $cases->captureCurrent();
+        }
     }
 } finally {
     Carbon::setTestNow();
