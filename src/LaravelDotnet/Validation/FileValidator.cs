@@ -53,10 +53,10 @@ internal sealed class FilePolicy
     public FilePolicy(string declaration)
     {
         ArgumentNullException.ThrowIfNull(declaration);
-        constraints = declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(token =>
+        constraints = declaration.Split('|', StringSplitOptions.RemoveEmptyEntries).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
         {
             var colon = token.IndexOf(':');
-            var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+            var name = AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString());
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
             if (name is not ("file" or "extensions" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
                 throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declaration));
@@ -92,7 +92,7 @@ internal sealed class FilePolicy
                 case "file": if (file is null) error = "The :attribute field must be a file."; break;
                 case "extensions":
                     var extension = file is null ? "" : Extension(file.FileName);
-                    if (file is null || !rule.Parameters.Contains("php", StringComparer.Ordinal) && BlockedPhp.Contains(extension.Trim()) || !rule.Parameters.Contains(extension, StringComparer.Ordinal))
+                    if (file is null || !rule.Parameters.Contains("php", StringComparer.Ordinal) && BlockedPhp.Contains(extension.AsSpan().Trim(" \t\n\r\0\v").ToString()) || !rule.Parameters.Any(parameter => Arr.ValuesEqual(extension, parameter, strict: false)))
                         error = "The :attribute field must have one of the following extensions: :values.";
                     break;
                 default:

@@ -1019,6 +1019,90 @@
             "source": "fileExtensionMatrix",
             "file": true,
             "value": {
+                "name": "foo",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
                 "name": "foo.",
                 "bytes": 1
             },
@@ -1101,6 +1185,90 @@
             "source": "fileExtensionMatrix",
             "file": true,
             "value": {
+                "name": "foo.",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
                 "name": "foo.PNG",
                 "bytes": 1
             },
@@ -1172,6 +1340,90 @@
             },
             "missing": false,
             "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.PNG",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.PNG",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.PNG",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.PNG",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.PNG",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.PNG",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
             "valid": false,
             "messages": [
                 "validation.extensions"
@@ -1265,6 +1517,90 @@
             "source": "fileExtensionMatrix",
             "file": true,
             "value": {
+                "name": ".hidden",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": ".hidden",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": ".hidden",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": ".hidden",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": ".hidden",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": ".hidden",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
                 "name": "name.tar.gz",
                 "bytes": 1
             },
@@ -1340,6 +1676,90 @@
             },
             "missing": false,
             "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.tar.gz",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.tar.gz",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.tar.gz",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.tar.gz",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.tar.gz",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.tar.gz",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
             "valid": false,
             "messages": [
                 "validation.extensions"
@@ -1431,6 +1851,90 @@
             "source": "fileExtensionMatrix",
             "file": true,
             "value": {
+                "name": "file.jpg",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "file.jpg",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "file.jpg",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "file.jpg",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "file.jpg",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "file.jpg",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
                 "name": "name",
                 "bytes": 1
             },
@@ -1513,6 +2017,90 @@
             "source": "fileExtensionMatrix",
             "file": true,
             "value": {
+                "name": "name",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
                 "name": "name.É",
                 "bytes": 1
             },
@@ -1588,6 +2176,90 @@
             },
             "missing": false,
             "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.É",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.É",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.É",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.É",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.É",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "name.É",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
             "valid": false,
             "messages": [
                 "validation.extensions"
@@ -1679,6 +2351,88 @@
             "source": "fileExtensionMatrix",
             "file": true,
             "value": {
+                "name": "a.PHP",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.PHP",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.PHP",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.PHP",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.PHP",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.PHP",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
                 "name": "a.php3",
                 "bytes": 1
             },
@@ -1761,6 +2515,90 @@
             "source": "fileExtensionMatrix",
             "file": true,
             "value": {
+                "name": "a.php3",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php3",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php3",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php3",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php3",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php3",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
                 "name": "a.php ",
                 "bytes": 1
             },
@@ -1845,6 +2683,88 @@
             "source": "fileExtensionMatrix",
             "file": true,
             "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
                 "name": "a.phtml",
                 "bytes": 1
             },
@@ -1924,6 +2844,1252 @@
             "messages": [
                 "validation.extensions"
             ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.phtml",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.phtml",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.phtml",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.phtml",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.phtml",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.phtml",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:PNG",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:jpg,png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.00",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:PNG",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:jpg,png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.01",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:PNG",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:jpg,png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.1e1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:PNG",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:jpg,png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.+1",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:PNG",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:jpg,png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.0",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:PNG",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:jpg,png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.php ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:PNG",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php3",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:jpg,png",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:0",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:1",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:10",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:php,php ",
+            "valid": false,
+            "messages": [
+                "validation.extensions"
+            ]
+        },
+        {
+            "source": "fileExtensionMatrix",
+            "file": true,
+            "value": {
+                "name": "a.txt ",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|extensions:txt ",
+            "valid": true,
+            "messages": []
         },
         {
             "source": "fileHumanSizeMatrix",
@@ -2002,6 +4168,34 @@
             "valid": true,
             "messages": [],
             "builderSize": "abcmb"
+        },
+        {
+            "source": "fileHumanSizeMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|size:-0",
+            "valid": true,
+            "messages": [],
+            "builderSize": "-0.4kb"
+        },
+        {
+            "source": "fileHumanSizeMatrix",
+            "file": true,
+            "value": {
+                "name": "foo.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|size:-1",
+            "valid": false,
+            "messages": [
+                "validation.size.file"
+            ],
+            "builderSize": "-0.5kb"
         },
         {
             "source": "filePresenceMatrix",
@@ -2422,5 +4616,10 @@
             "valid": true,
             "messages": []
         }
+    ],
+    "invalidSizes": [
+        "10xyz",
+        "1kb ",
+        "1KB"
     ]
 }

@@ -47,17 +47,22 @@ public sealed class FileValidationRule
         return string.Join('|', rules);
     }
     public bool Passes(object? value) => new FileValidator(new Dictionary<string, string> { ["file"] = ToString() }).Validate(new Dictionary<string, object?> { ["file"] = value }).Count == 0;
-    private static string Text(Bound bound) => bound.Value.ToString("G29", CultureInfo.InvariantCulture);
+    private static string Text(Bound bound) => bound.Value == 0 && decimal.GetBits(bound.Value)[3] < 0 ? "-0" : bound.Value.ToString("G29", CultureInfo.InvariantCulture);
     private static Bound ConvertSize(string size)
     {
         ArgumentNullException.ThrowIfNull(size);
-        var text = size.Trim().ToLowerInvariant();
+        var text = FilePolicy.AsciiLower(size.AsSpan().Trim(" \t\n\r\0\v").ToString());
         var multiplier = text.EndsWith("kb", StringComparison.Ordinal) ? 1m : text.EndsWith("mb", StringComparison.Ordinal) ? 1_000m :
             text.EndsWith("gb", StringComparison.Ordinal) ? 1_000_000m : text.EndsWith("tb", StringComparison.Ordinal) ? 1_000_000_000m : throw new ArgumentException("Invalid file size suffix.", nameof(size));
         var prefix = PhpNumber.NumericPrefix().Match(text).Value;
         if (prefix.Length == 0) return new(0, true);
         if (!decimal.TryParse(prefix, NumberStyles.Float, CultureInfo.InvariantCulture, out var number)) throw new ArgumentException("File size must be finite and representable.", nameof(size));
-        try { return new(decimal.Round(number * multiplier, 0, MidpointRounding.AwayFromZero), true); }
+        try
+        {
+            var rounded = decimal.Round(number * multiplier, 0, MidpointRounding.AwayFromZero);
+            if (rounded == 0 && prefix.TrimStart().StartsWith('-')) rounded = new decimal(0, 0, 0, true, 0);
+            return new(rounded, true);
+        }
         catch (OverflowException exception) { throw new ArgumentException("File size is too large.", nameof(size), exception); }
     }
 }

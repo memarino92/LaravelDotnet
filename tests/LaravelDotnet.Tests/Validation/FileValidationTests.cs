@@ -74,9 +74,19 @@ public sealed class FileValidationTests
     {
         var validator = new FileValidator(new Dictionary<string, string> { ["x"] = "file|max:1" }, options => options.Messages["max.file"] = ":input :attribute :max");
         Assert.Equal(":input x 1", validator.Validate(new Dictionary<string, object?> { ["x"] = Upload("big.txt", 1025) }).First());
+        var padded = new FileValidator(new Dictionary<string, string> { ["x"] = "file|min: 1 " }, options => options.Messages["min.file"] = "min[:min]");
+        Assert.Equal("min[ 1 ]", padded.Validate(new Dictionary<string, object?> { ["x"] = Upload("empty.txt", 0) }).First());
         var ordinary = new FileValidator(new Dictionary<string, string> { ["x"] = "file|max:1" });
         Assert.Equal("The x field must not be greater than 1 kilobytes.", ordinary.Validate(new Dictionary<string, object?> { ["x"] = Upload("big.txt", 1025) }).First());
     }
+    [Fact]
+    public void InvalidHumanSizeSuffixesMatchThePinnedRuntime()
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "file-validation.json")));
+        foreach (var size in document.RootElement.GetProperty("invalidSizes").EnumerateArray())
+            Assert.Throws<ArgumentException>(() => new FileValidationRule().Max(size.GetString()!));
+    }
+
     private static IFormFile Upload(string name, long bytes) => new MetadataOnlyFile(name, bytes);
     private sealed class MetadataOnlyFile(string name, long bytes) : IFormFile
     {
