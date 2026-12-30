@@ -42,7 +42,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Authentication and authorization](docs/auth.md) | ASP.NET Core guards, credential providers, abilities, policies, and endpoint filters |
 | [Routing and model binding](https://github.com/memarino92/LaravelDotnet/blob/main/docs/routing.md) | HTTP methods, named URLs, model resolution, constraints, redirects, and fallback routes |
 | [HTTP requests](https://github.com/memarino92/LaravelDotnet/blob/main/docs/http.md) | Paths, segments, full URLs, query strings, and content negotiation |
-| [Uploaded-file validation](docs/file-validation.md) | Typed uploads, MIME/image/encoding and extension/size policies, SVG opt-in, nested file groups, and HTTP rejection |
+| [Uploaded-file validation](docs/file-validation.md) | Typed uploads, MIME/image/encoding and extension/size policies, defaults, application callbacks, SVG opt-in, nested file groups, and HTTP rejection |
 | [Validation](https://github.com/memarino92/LaravelDotnet/blob/main/docs/validation.md) | JSON rules, wildcard fields, message bags, and HTTP 422 responses |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |

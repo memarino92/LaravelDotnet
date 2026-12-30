@@ -9,8 +9,10 @@ public sealed class JsonFieldValidationContext
     private readonly Func<string, string> format;
     private readonly Func<JsonValidator, MessageBag> validateNested;
     private readonly Func<string, string, string?[], string> formatNative;
+    private readonly Func<string?[], bool, string?[]> bindNativeParameters;
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
-        Func<string, string> format, Func<JsonValidator, MessageBag> validateNested, bool nullable, object? nativeValue, Func<string, string, string?[], string> formatNative)
+        Func<string, string> format, Func<JsonValidator, MessageBag> validateNested, bool nullable, object? nativeValue, object? nativeInput,
+        Func<string, string, string?[], string> formatNative, Func<string?[], bool, string?[]> bindNativeParameters)
     {
         Attribute = attribute;
         Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
@@ -21,7 +23,9 @@ public sealed class JsonFieldValidationContext
         this.validateNested = validateNested;
         IsNullable = nullable;
         NativeValue = nativeValue;
+        NativeInput = nativeInput as IReadOnlyDictionary<string, object?>;
         this.formatNative = formatNative;
+        this.bindNativeParameters = bindNativeParameters;
     }
 
     public string Attribute { get; }
@@ -29,7 +33,19 @@ public sealed class JsonFieldValidationContext
     public JsonElement Input { get; }
     public IReadOnlyList<string?> Parameters { get; }
     public MessageBag Errors { get; }
-    internal object? NativeValue { get; }
+    /// <summary>Original typed value in file validation. JSON-only validation leaves this null.</summary>
+    public object? NativeValue { get; }
+    /// <summary>Original typed file-validation input, including uploaded files; null for JSON-only validation.</summary>
+    public IReadOnlyDictionary<string, object?>? NativeInput { get; }
+    /// <summary>Reads a dotted or escaped literal path from the original typed input.</summary>
+    public object? GetNativeValue(string attribute)
+    { ArgumentNullException.ThrowIfNull(attribute); return JsonValidator.ReadNativeAttribute(NativeInput, attribute); }
+    internal JsonFieldValidationContext ForNativeRule(JsonValidationRule rule, string name, string?[] parameters, bool nullable)
+    {
+        var bound = bindNativeParameters(parameters, rule.IsDependent);
+        return new JsonFieldValidationContext(Attribute, Value, Input, bound, Errors, message => formatNative(name, message, bound),
+            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters);
+    }
     internal void FailNative(string name, string message, params string?[] parameters)
     {
         HasFailed = true;

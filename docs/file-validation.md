@@ -50,6 +50,24 @@ Numeric size bounds are kilobytes measured as `IFormFile.Length / 1024`, with in
 
 File-size messages use `min.file`, `max.file`, `size.file` and `between.file`, with their ordinary bound placeholders. Generic `min`/`max` templates are also supported. Submitted files retain object semantics for `:input`. Attribute labels and positional placeholders work on concrete/wildcard fields.
 
+## Defaults and application rules
+
+`FileValidationRule.Default()` (also `Defaults()`) returns the configured default, or a fresh unconstrained file policy. Register a fixed policy with `Defaults(policy)` or a factory with `Defaults(() => new FileValidationRule().Max("2mb"))`. A factory returning null falls back to a fresh policy. `ResetDefaults()` clears registration. Configure defaults at startup; fixed policies retain their identity and are mutable, so prefer factories when callers customize them. Constructing `new FileValidationRule()` does not apply global defaults. Named C# factory methods provide the equivalent of Laravel's file-rule macros.
+
+`Rules(params object[])` appends supported file declarations, registered application rule names, or `JsonValidationRule` callbacks after the builder's constraints. Repeated calls append rather than replace. Typed validators and `Passes` preserve callbacks; `ToString()` represents them as `[callback]` and cannot round-trip them. Unsupported declarations still fail at construction.
+
+```csharp
+var policy = FileValidationRule.Default().Rules(new JsonValidationRule(context =>
+{
+    if (context.NativeValue is IFormFile file && !file.FileName.StartsWith("approved-", StringComparison.Ordinal))
+        context.Fail("The :attribute filename must start with approved-.");
+}));
+```
+
+Register named callbacks through `FileValidationOptions.CustomRules`, then reference them with `Rules("approved_name:approved-")` or a literal declaration. Names normalize case and underscores; built-in file rules retain precedence. Ordinary callbacks skip absent, blank and nullable-null values; implicit callbacks run for these values. `Sometimes()` skips absent fields entirely, and `Bail()` stops after the first failure. Validators snapshot declarations and callback registrations, while callback state remains the application's responsibility.
+
+Callback `NativeValue` contains the original typed value; `Value` is the JSON projection, which represents uploaded files as null. `NativeInput` exposes the original input map, and `GetNativeValue("documents.0.file")` reads dotted paths with escaped literal keys. Dependent callbacks receive wildcard references bound to the concrete field. These native properties are null for JSON-only validation. `Messages`, `Attributes`, `Values` and `Replacers` use the shared validation formatting contracts, including wildcard labels and positional placeholders.
+
 ## Client extensions
 
 `Extensions("PNG", "jpg")` normalizes allowed extensions to ASCII lowercase. Checks use the final client filename extension; they do not infer content from the filename or trust the client Content-Type as proof of content. Literal declaration parameters preserve their whitespace; rule names are trimmed independently. In literal declarations, use lowercase extension parameters, matching Laravel's comparison semantics. Numeric extension strings retain PHP loose equality, so an extension `00` matches an allowed `0`. An empty extension list on a builder removes the constraint.
@@ -109,7 +127,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 
 ## Reference coverage
 
-`file-validation` contains 2,507 cases: 61 original assertions/exception expectations from nineteen pinned `ValidationFileRuleTest` methods plus 2,446 size, extension, MIME/image/encoding, human-unit, builder and presence cases evaluated by the locked Laravel runtime. The reference adapter uses real temporary Symfony uploaded-file instances with declared size metadata; temporary files are cleaned up. Its `fake()->image()` assertion reuses the pinned PNG because that assertion checks MIME classification only, avoiding a GD dependency. Content samples include the pinned PNG/SVG, a script-bearing SVG, text, PDF, XML, JSON, empty/binary data, image format headers and valid/invalid UTF-8. Three rejected human-size suffix cases are also verified. The exporter captures and verifies only the known upstream null-MIME and null-content encoding deprecations. Source, image and MIME-table hashes are pinned.
+`file-validation` contains 2,564 cases: 70 original assertions/exception expectations from all 23 pinned `ValidationFileRuleTest` methods plus 2,494 size, extension, MIME/image/encoding, human-unit, builder, application-rule and presence cases evaluated by the locked Laravel runtime. A separate builder exception records the original invalid image-size conversion. The reference adapter uses temporary Symfony files with declared size metadata and the pinned Laravel filename-to-MIME mapping for metadata-only fake uploads; content uploads use real fileinfo detection. Temporary files are cleaned up. Its `fake()->image()` assertion reuses the pinned PNG because that assertion checks MIME classification only, avoiding a GD dependency. Content samples include the pinned PNG/SVG, a script-bearing SVG, text, PDF, XML, JSON, empty/binary data, image format headers and valid/invalid UTF-8. Three rejected human-size suffix cases are also verified. The exporter captures and verifies only the known upstream null-MIME and null-content encoding deprecations. Source, image and MIME-table hashes are pinned.
 
 `encoding-validation` evaluates 639 samples through Laravel's file-content encoding rule for all 79 names (50,481 evaluations), includes invalid-name exception messages, and independently evaluates 37,060 escape/data combinations across ten stateful families. `encoding-byte-validity` records exhaustive one/two-byte membership, CJK three/four-byte units, shifted UTF-7/HZ units and 91 mode profiles with refined transitions. .NET tests compare these facts across approximately fifteen million byte inputs, exercise the public file API for every Laravel sample, and cover stream failures, short reads, late invalid bytes, policy snapshots, messages and multipart byte preservation.
 

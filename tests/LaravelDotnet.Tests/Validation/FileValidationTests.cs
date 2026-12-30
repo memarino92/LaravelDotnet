@@ -25,6 +25,16 @@ public sealed class FileValidationTests
         var declaration = row.GetProperty("declaration").GetString()!;
         var validator = new FileValidator(new Dictionary<string, string> { ["my_file"] = declaration }, options =>
         {
+            if (row.TryGetProperty("applicationRules", out _))
+            {
+                options.CustomRules["name_prefix"] = new JsonValidationRule(context =>
+                {
+                    if (context.NativeValue is not IFormFile file || !file.FileName.StartsWith(context.Parameters[0]!, StringComparison.Ordinal)) context.Fail("Invalid filename.");
+                });
+                options.CustomRules["always_fail"] = new JsonValidationRule(context => context.Fail("Application rule failed."), implicitRule: true);
+                options.Messages["name_prefix"] = "validation.name_prefix";
+                options.Messages["always_fail"] = "validation.always_fail";
+            }
             if (row.TryGetProperty("reportedMimeType", out var mimeType)) options.MimeTypeGuesser = new ReportedMimeType(mimeType.GetString());
             foreach (var name in new[] { "file", "required", "extensions", "mimes", "mimetypes", "image", "encoding", "min.file", "max.file", "size.file", "between.file", "min.string", "max.string", "size.string", "between.string" }) options.Messages[name] = "validation." + name;
         });
@@ -96,6 +106,15 @@ public sealed class FileValidationTests
             Assert.Throws<ArgumentException>(() => new FileValidationRule().Max(size.GetString()!));
     }
 
+    [Fact]
+    public void ImageBuilderRejectsThePinnedUnitConversionException()
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "file-validation.json")));
+        var row = Assert.Single(document.RootElement.GetProperty("builderExceptions").EnumerateArray());
+        Assert.Equal("testFileSizeConversionWithDifferentUnits", row.GetProperty("source").GetString());
+        Assert.Throws<ArgumentException>(() => new FileValidationRule().Image().Size("10xyz"));
+    }
+
     private static IFormFile Upload(string name, long bytes) => new MetadataOnlyFile(name, bytes);
     private sealed class ReportedMimeType(string? type) : IFileMimeTypeGuesser
     {
@@ -112,7 +131,20 @@ public sealed class FileValidationTests
         var name = value.GetProperty("name").GetString()!;
         if (!row.TryGetProperty("content", out var key)) return Upload(name, value.GetProperty("bytes").GetInt64());
         var content = Contents.Value[key.GetString()!];
-        return new FormFile(new MemoryStream(content), 0, content.Length, "file", name) { Headers = new HeaderDictionary(), ContentType = "application/octet-stream" };
+        return new ReferenceContentFile(name, value.GetProperty("bytes").GetInt64(), content);
+    }
+    private sealed class ReferenceContentFile(string name, long bytes, byte[] content) : IFormFile
+    {
+        public string ContentType => "application/octet-stream";
+        public string ContentDisposition => "";
+        public IHeaderDictionary Headers { get; } = new HeaderDictionary();
+        public long Length => bytes;
+        public string Name => "file";
+        public string FileName => name;
+        public Stream OpenReadStream() => new MemoryStream(content, writable: false);
+        public void CopyTo(Stream target) { using var stream = OpenReadStream(); stream.CopyTo(target); }
+        public async Task CopyToAsync(Stream target, CancellationToken cancellationToken = default)
+        { using var stream = OpenReadStream(); await stream.CopyToAsync(target, cancellationToken); }
     }
     private sealed class MetadataOnlyFile(string name, long bytes) : IFormFile
     {

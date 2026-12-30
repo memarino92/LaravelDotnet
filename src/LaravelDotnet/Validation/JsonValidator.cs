@@ -29,7 +29,8 @@ public sealed partial class JsonValidator
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
         MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null,
         ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null, Segment[]? DistinctPath = null,
-        string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null, DateFormatRule? DateFormat = null, EmailRule? Email = null);
+        string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null, DateFormatRule? DateFormat = null, EmailRule? Email = null,
+        Segment[]? NativeBindingPath = null);
     private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -181,7 +182,7 @@ public sealed partial class JsonValidator
         if (errors.Count > 0) throw new ValidationException(errors);
     }
 
-    private static string NormalizeRuleName(string name) => name.Replace("_", "").ToLowerInvariant();
+    internal static string NormalizeRuleName(string name) => name.Replace("_", "").ToLowerInvariant();
 
     private static Check ParseRule(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules,
         IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver)
@@ -462,10 +463,13 @@ public sealed partial class JsonValidator
                     parameters = parameters.Select(parameter => (string?)string.Join('.',
                         ResolveOtherPath(ParsePath(parameter ?? ""), field, path).Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray();
                 var nativeValue = ReadNativeValue(run.NativeRoot, path);
+                var nativeBinding = check.NativeBindingPath is { } originalPath ? field with { Path = originalPath } : field;
                 var context = new JsonFieldValidationContext(key, value, root, parameters, errors,
                     message => run.Messages.Format(check, field, path, value, run, message),
-                    child => child.RunValidation(root, nestedPath: path, parent: run).Errors, field.Nullable, nativeValue,
-                    (name, message, arguments) => FormatNativeFailure(name, message, arguments, nativeValue, field, path, value, run));
+                    child => child.RunValidation(root, nestedPath: path, parent: run).Errors, field.Nullable, nativeValue, run.NativeRoot,
+                    (name, message, arguments) => FormatNativeFailure(name, message, arguments, nativeValue, field, path, value, run),
+                    (arguments, dependent) => dependent ? arguments.Select(argument => (string?)string.Join('.', ResolveOtherPath(ParsePath(argument ?? ""), nativeBinding, path)
+                        .Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : arguments);
                 var count = errors.Count;
                 custom.Apply(context);
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;

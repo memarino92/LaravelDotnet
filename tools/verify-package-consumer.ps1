@@ -44,6 +44,14 @@ if (!new FileValidationRule().Encoding("ISO-8859-1").Passes(invalidFile)) throw 
 using var jis = new MemoryStream(new byte[] { 0x1b, 0x24, 0x42, 0x24, 0x22, 0x1b, 0x28, 0x42 });
 if (!new FileValidationRule().Encoding("ISO-2022-JP").Passes(new FormFile(jis, 0, jis.Length, "x", "jis.txt"))) throw new Exception("Packaged stateful encoding validation failed.");
 using var reader = new StreamReader(file.OpenReadStream());
+var callbackRan = false;
+if (!new FileValidationRule().Rules(new JsonValidationRule(context =>
+{
+    callbackRan = ReferenceEquals(context.NativeValue, file) && context.NativeInput is not null;
+})).Passes(file) || !callbackRan) throw new Exception("Packaged native file callback failed.");
+FileValidationRule.Defaults(() => new FileValidationRule().Max(0));
+try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packaged file defaults failed."); }
+finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified content detection, encoding tables, native/database assets and stream ownership through the NuGet package.");
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')

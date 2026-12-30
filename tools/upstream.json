@@ -344,7 +344,13 @@
         "src/Illuminate/Validation/Rules/File.php": "ba20bf7cfe1dfb0e0ab7fe915b009b03c2dcfda129f19b97623894a3720e0f84",
         "tests/Validation/Fixtures/image.png": "b5cce85f7f16e348716cff8c076a3bb45f1e5529235ee645da1f8b607b92371a",
         "tests/Validation/Fixtures/image.svg": "404406d82a921e9e43fdc11163bc4b4fcf91874b0c7369daaaca01996a5e9b06",
-        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Http/Testing/File.php": "8b12b63a22b974fae08908528ec6cefe0bad04b834d6e17caa2fd800a8e855b9",
+        "src/Illuminate/Http/Testing/FileFactory.php": "0fc6292743ef7f28fe775900248fcd0d4e0429840eeeac96ccc87ed04e0c142a",
+        "src/Illuminate/Http/Testing/MimeType.php": "e984e50da7f49b4a1d2bb49459628c2e20495b331e7ed51162a29c135088e10f"
+      },
+      "sourceNames": {
+        "src/Illuminate/Http/Testing/File.php": "TestingFile.php"
       }
     },
     "libgnurx-source": {

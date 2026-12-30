@@ -13,6 +13,42 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ApplicationFileRulesRejectBeforeHandlersWithWildcardMessages()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/approved", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("documents.0"));
+            using var reader = new StreamReader(file.OpenReadStream());
+            return Results.Text(await reader.ReadToEndAsync(context.RequestAborted));
+        }).WithFileValidation(new Dictionary<string, FileValidationRule>
+        { ["documents.*"] = new FileValidationRule().Rules("approved_name:good") }, options =>
+        {
+            options.CustomRules["approved_name"] = new JsonValidationRule(context =>
+            {
+                if (context.NativeValue is not IFormFile file || !file.FileName.StartsWith(context.Parameters[0]!, StringComparison.Ordinal)) context.Fail("Unapproved filename.");
+            });
+            options.Attributes["documents.*"] = "Document :position";
+            options.Messages["approved_name"] = ":attribute needs an approved filename.";
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var denied = new MultipartFormDataContent(); denied.Add(new StringContent("original"), "documents[0]", "bad.txt");
+        using var rejected = await client.PostAsync("/approved", denied);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "Document 1 needs an approved filename." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["documents.0"]);
+        Assert.Equal(0, calls);
+        using var allowed = new MultipartFormDataContent(); allowed.Add(new StringContent("original"), "documents[0]", "good.txt");
+        using var accepted = await client.PostAsync("/approved", allowed);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task EncodingFailuresRejectBeforeHandlersAndValidUploadsRetainTheirBytes()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
