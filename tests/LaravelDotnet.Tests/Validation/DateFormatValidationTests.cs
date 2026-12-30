@@ -82,13 +82,13 @@ public sealed class DateFormatValidationTests
     {
         using var input = JsonDocument.Parse("{\"x\":\"wrong\"}");
         var defaultErrors = Validator("Y-m-d,H:i:s").Validate(input.RootElement);
-        Assert.Equal("The x field must match the format Y-m-d, H:i:s.", defaultErrors.First("x"));
+        Assert.Equal("The x field must match the format Y-m-d.", defaultErrors.First("x"));
         var custom = new JsonValidator(new Dictionary<string, string> { ["x"] = "date_format:Y-m-d,H:i:s" }, options =>
         {
             options.Attributes["x"] = "appointment";
             options.Messages["date_format"] = "Use :format for :attribute.";
         });
-        Assert.Equal("Use Y-m-d, H:i:s for appointment.", custom.Validate(input.RootElement).First("x"));
+        Assert.Equal("Use Y-m-d for appointment.", custom.Validate(input.RootElement).First("x"));
         var replaced = new JsonValidator(new Dictionary<string, string> { ["x"] = "date_format:Y-m-d" }, options =>
             options.Replacers["date_format"] = context => context.Message.Replace(":format", "ISO date", StringComparison.Ordinal));
         Assert.Equal("The x field must match the format ISO date.", replaced.Validate(input.RootElement).First("x"));

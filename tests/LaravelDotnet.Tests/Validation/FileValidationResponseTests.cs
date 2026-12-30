@@ -13,6 +13,38 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task CalendarAndFormatPoliciesRejectInvalidDatesAndPreserveUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/dates", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            Assert.Equal("2024-02-29", input.Input("day"));
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string>
+        { ["day"] = "required|date|date_format:Y-m-d", ["document"] = "required|file" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("2023-02-29"), "day");
+        bad.Add(new StringContent("original content"), "document", "document.txt");
+        using var rejected = await client.PostAsync("/dates", bad);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.Equal(new[] { "day" }, errors.Keys);
+        Assert.Equal(new[] { "The day field must be a valid date.", "The day field must match the format Y-m-d." }, errors["day"]);
+        Assert.Equal(0, calls);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("2024-02-29"), "day");
+        good.Add(new StringContent("original content"), "document", "document.txt");
+        using var accepted = await client.PostAsync("/dates", good);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task TimezonePoliciesValidateSelectedRegionsAndPreserveUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

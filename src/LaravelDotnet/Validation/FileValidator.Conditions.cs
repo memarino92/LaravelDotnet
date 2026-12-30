@@ -13,6 +13,7 @@ internal sealed partial class FilePolicy
     private static string NativeRuleName(string name) => JsonValidator.NormalizeRuleName(name) switch
     {
         "bool" => "boolean", "int" => "integer",
+        "dateformat" => "date_format",
         "startswith" => "starts_with", "endswith" => "ends_with",
         "doesntstartwith" => "doesnt_start_with", "doesntendwith" => "doesnt_end_with",
         "doesntcontain" => "doesnt_contain",

@@ -8,6 +8,7 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
+    internal static Func<object?, bool> CompileNativeDateFormat(string? arguments) => new DateFormatRule(arguments).PassesNative;
     private sealed class DateFormatRule
     {
         private sealed record Part(char Token, string Text);
@@ -84,12 +85,18 @@ public sealed partial class JsonValidator
                 TimeSpan.FromSeconds(1)));
         }
 
-        public bool Passes(JsonElement value)
+        public bool PassesNative(object? value)
         {
-            if (value.ValueKind is not (JsonValueKind.String or JsonValueKind.Number)) return false;
-            var text = ScalarText(value);
+            value = FilePolicy.NativePlain(value);
+            return (value is string || NativeNumeric(value)) && PassesText(NativeNumberText(value));
+        }
+        public bool Passes(JsonElement value) => value.ValueKind is JsonValueKind.String or JsonValueKind.Number && PassesText(ScalarText(value));
+        private bool PassesText(string text)
+        {
             if (text.Contains('\0')) return false;
-            return formats.Any(format => Matches(format, text, true, out _, out _));
+            return formats.Any(format => format.Parts is [{ Token: 'U' }]
+                ? long.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _)
+                : Matches(format, text, true, out _, out _));
         }
 
         public ParsedDate? ParseFirst(string text, ValidationRun run)
