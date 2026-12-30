@@ -1,5 +1,9 @@
 # Authorization
 
+## Authentication guards
+
+Register `AddLaravelAuthentication()` alongside ASP.NET Core `AddAuthentication` and the desired handlers. Resolve the scoped `AuthenticationManager` and call `Guard("scheme")` for named guards or `Guard()` for defaults. Guards expose `UserAsync`, `CheckAsync`, `GuestAsync`, `IdAsync`, `LoginAsync`, and `LogoutAsync`. Login accepts a principal and an optional persistent-login flag. Cookie/token handling uses the configured ASP.NET Core handlers. Credential providers and password-based attempts remain pending.
+
 Register request-scoped gates with `services.AddLaravelAuthorization((provider, gate) => ...)`. Authenticated `HttpContext.User` identities supply the user. Apply `WithAbility("edit", invocation => [invocation.GetArgument<Post>(0)])` to an endpoint to authorize bound arguments before its handler. Denials produce problem responses using the authorization status and message.
 
 Register `IAuthorizationPolicy<TResource>` implementations with `gate.Policy(policy)`. The first ability argument selects a resource policy, with remaining arguments passed to it. Policy Before may decide early. Returning null from Authorize permits a named-ability fallback. Exact resource registrations take priority over assignable registrations.
