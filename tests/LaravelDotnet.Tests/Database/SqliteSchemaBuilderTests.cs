@@ -7,6 +7,24 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void ListsTablesAcrossSchemasAndViewDefinitions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var command = db.CreateCommand();
+        command.CommandText = "create table users(id integer primary key autoincrement); create view names as select id from users; attach ':memory:' as other; create table other.posts(id); create temp table scratch(id)";
+        command.ExecuteNonQuery();
+        var schema = new SqliteSchemaBuilder(db);
+        Assert.Equal(new[] { "main.users", "other.posts", "temp.scratch" }, schema.GetTableListing());
+        Assert.Equal(new[] { "users" }, schema.GetTableListing("main", false));
+        var view = Assert.Single(schema.GetViews());
+        Assert.Equal("names", view.Name);
+        Assert.Equal("main", view.Schema);
+        Assert.Contains("select id from users", view.Definition);
+        Assert.Empty(schema.GetTables("missing"));
+    }
+
+    [Fact]
     public void RenamesAndDropsColumnsAndIndexes()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
