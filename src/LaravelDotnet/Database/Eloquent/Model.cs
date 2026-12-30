@@ -75,5 +75,5 @@ public abstract class Model
     }
 
     private static IReadOnlyDictionary<string, object?> Snapshot(Dictionary<string, object?> values) =>
-        new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new(values, StringComparer.Ordinal));
+        new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new Dictionary<string, object?>(values, StringComparer.Ordinal));
 }
