@@ -1,0 +1,1866 @@
+{
+    "now": "2018-01-01T00:00:00+00:00",
+    "cases": [
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "01/01/2000"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "1325376000"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "Not a date"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": [
+                    "Not",
+                    "a",
+                    "date"
+                ]
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2018-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2018-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "01/01/2001"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "22000-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "00-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": [
+                    "Not",
+                    "a",
+                    "date"
+                ]
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "Contain null bytes \u0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2013-02"
+            },
+            "rules": {
+                "x": "date_format:Y-m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01T00:00:00Atlantic/Azores"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:se"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01T00:00:00Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:sT"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01T00:00:00+0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:sO"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01T00:00:00+00:30"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:sP"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01 17:43:59"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01 17:43:59"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01 17:43:59"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s,H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "17:43:59"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s,H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "17:43:59"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "17:43:59"
+            },
+            "rules": {
+                "x": "date_format:H:i"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "17:43"
+            },
+            "rules": {
+                "x": "date_format:H:i"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2000-01-01"
+            },
+            "rules": {
+                "x": "date_equals:2000-01-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2000-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_equals:2000-01-01"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2000-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_equals:2001-01-01"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "start": "2000-01-01T00:00:00.000000+00:00",
+                "ends": "2000-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "ends": "date_equals:start"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "date_equals:today"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "date_equals:yesterday"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "date_equals:tomorrow"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|date_equals:today"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|date_equals:yesterday"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|date_equals:tomorrow"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|date_equals:2012-01-01 17:44:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|date_equals:2012-01-01 17:43:59"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|date_equals:2012-01-01 17:44:01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|date_equals:17:44:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|date_equals:17:43:59"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|date_equals:17:44:01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|date_equals:17:44"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|date_equals:17:43"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|date_equals:17:45"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "invalid-date"
+            },
+            "rules": {
+                "x": "date_equals:1970-01-01 00:00:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEquals",
+            "input": {
+                "x": "1970-01-01 00:00:00"
+            },
+            "rules": {
+                "x": "date_equals:invalid-date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01 00:00:00"
+            },
+            "rules": {
+                "x": "date_equals:now"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "date_equals:today"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "date_equals:yesterday"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "date_equals:tomorrow"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|date_equals:today"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|date_equals:yesterday"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|date_equals:tomorrow"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_equals:today"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_equals:yesterday"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_equals:tomorrow"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_equals:today|after:yesterday|before:tomorrow"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_equals:yesterday"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testDateEqualsRespectsCarbonTestNowWhenParameterIsRelative",
+            "input": {
+                "x": "2018-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_equals:tomorrow"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2000-01-01"
+            },
+            "rules": {
+                "x": "Before:2012-01-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": [
+                    "2000-01-01"
+                ]
+            },
+            "rules": {
+                "x": "Before:2012-01-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2000-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "Before:2012-01-01"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": [
+                    "2000-01-01T00:00:00.000000+00:00"
+                ]
+            },
+            "rules": {
+                "x": "Before:2012-01-01"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01"
+            },
+            "rules": {
+                "x": "After:2000-01-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": [
+                    "2012-01-01"
+                ]
+            },
+            "rules": {
+                "x": "After:2000-01-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "After:2000-01-01"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": [
+                    "2012-01-01T00:00:00.000000+00:00"
+                ]
+            },
+            "rules": {
+                "x": "After:2000-01-01"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "start": "2012-01-01",
+                "ends": "2013-01-01"
+            },
+            "rules": {
+                "start": "After:2000-01-01",
+                "ends": "After:start"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "start": "2012-01-01",
+                "ends": "2000-01-01"
+            },
+            "rules": {
+                "start": "After:2000-01-01",
+                "ends": "After:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "start": "2012-01-01",
+                "ends": "2013-01-01"
+            },
+            "rules": {
+                "start": "Before:ends",
+                "ends": "After:start"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "start": "2012-01-01",
+                "ends": "2000-01-01"
+            },
+            "rules": {
+                "start": "Before:ends",
+                "ends": "After:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2000-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "Before:2012-01-01"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "start": "2012-01-01T00:00:00.000000+00:00",
+                "ends": "2013-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "start": "Before:ends",
+                "ends": "After:start"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "start": "2012-01-01",
+                "ends": "2013-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "start": "Before:ends",
+                "ends": "After:start"
+            },
+            "nativeDates": true,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "start": "2012-01-01T00:00:00.000000+00:00",
+                "ends": "2000-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "start": "After:2000-01-01",
+                "ends": "After:start"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "start": "today",
+                "ends": "tomorrow"
+            },
+            "rules": {
+                "start": "Before:ends",
+                "ends": "After:start"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01 17:43:59"
+            },
+            "rules": {
+                "x": "Before:2012-01-01 17:44|After:2012-01-01 17:43:58"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01 17:44:01"
+            },
+            "rules": {
+                "x": "Before:2012-01-01 17:44:02|After:2012-01-01 17:44"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01 17:44"
+            },
+            "rules": {
+                "x": "Before:2012-01-01 17:44:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01 17:44"
+            },
+            "rules": {
+                "x": "After:2012-01-01 17:44:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "17:43:59"
+            },
+            "rules": {
+                "x": "Before:17:44|After:17:43:58"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "17:44:01"
+            },
+            "rules": {
+                "x": "Before:17:44:02|After:17:44"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "Before:17:44:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "After:17:44:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "0001-01-01T00:00"
+            },
+            "rules": {
+                "x": "before:1970-01-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfter",
+            "input": {
+                "x": "0001-01-01T00:00"
+            },
+            "rules": {
+                "x": "after:1970-01-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "31/12/2000"
+            },
+            "rules": {
+                "x": "before:31/02/2012"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": [
+                    "31/12/2000"
+                ]
+            },
+            "rules": {
+                "x": "before:31/02/2012"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "31/12/2000"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before:31/12/2012"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "31/12/2012"
+            },
+            "rules": {
+                "x": "after:31/12/2000"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": [
+                    "31/12/2012"
+                ]
+            },
+            "rules": {
+                "x": "after:31/12/2000"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "31/12/2012"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after:31/12/2000"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": "31/12/2013"
+            },
+            "rules": {
+                "start": "after:01/01/2000",
+                "ends": "after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": "31/12/2013"
+            },
+            "rules": {
+                "start": "date_format:d/m/Y|after:31/12/2000",
+                "ends": "date_format:d/m/Y|after:start"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": "31/12/2000"
+            },
+            "rules": {
+                "start": "after:31/12/2000",
+                "ends": "after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": "31/12/2000"
+            },
+            "rules": {
+                "start": "date_format:d/m/Y|after:31/12/2000",
+                "ends": "date_format:d/m/Y|after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": "31/12/2013"
+            },
+            "rules": {
+                "start": "before:ends",
+                "ends": "after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": "31/12/2013"
+            },
+            "rules": {
+                "start": "date_format:d/m/Y|before:ends",
+                "ends": "date_format:d/m/Y|after:start"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": "31/12/2000"
+            },
+            "rules": {
+                "start": "before:ends",
+                "ends": "after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": "31/12/2000"
+            },
+            "rules": {
+                "start": "date_format:d/m/Y|before:ends",
+                "ends": "date_format:d/m/Y|after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "invalid",
+                "ends": "invalid"
+            },
+            "rules": {
+                "start": "date_format:d/m/Y|before:ends",
+                "ends": "date_format:d/m/Y|after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": null
+            },
+            "rules": {
+                "start": "date_format:d/m/Y|before:ends",
+                "ends": "date_format:d/m/Y|after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": null
+            },
+            "rules": {
+                "start": "date_format:d/m/Y|before:ends",
+                "ends": "nullable|date_format:d/m/Y|after:start"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": null
+            },
+            "rules": {
+                "start": "before:ends"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "start": "31/12/2012",
+                "ends": null
+            },
+            "rules": {
+                "start": "before:ends",
+                "ends": "nullable"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after:yesterday|before:tomorrow"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after:today"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before:today"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "after:yesterday|before:tomorrow"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "after:today"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "2018-01-01"
+            },
+            "rules": {
+                "x": "before:today"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|before:2012-01-01 17:44:01|after:2012-01-01 17:43:59"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|before:2012-01-01 17:44:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|after:2012-01-01 17:44:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|before:17:44:01|after:17:43:59"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|before:17:44:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|after:17:44:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|before:17:45|after:17:43"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|before:17:44"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|after:17:44"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "2038-01-18",
+                "2018-05-12": "2038-01-19"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d|before:2018-05-12"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "x": "1970-01-02",
+                "2018-05-12": "1970-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d|after:2018-05-12"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "from": "2020-08-05",
+                "to": "2020-06-08"
+            },
+            "rules": {
+                "from": "date_format:Y-m-d|before:to",
+                "to": "date_format:Y-d-m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterWithFormat",
+            "input": {
+                "from": "2020-05-08",
+                "to": "2020-08-06"
+            },
+            "rules": {
+                "from": "date_format:Y-m-d",
+                "to": "date_format:Y-d-m|after:from"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testBeforeAndAfterDoNotThrowOnNonDateValues",
+            "input": {
+                "start": [
+                    "2000-01-01"
+                ],
+                "ends": "2013-01-01"
+            },
+            "rules": {
+                "start": "date",
+                "ends": "date|after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterDoNotThrowOnNonDateValues",
+            "input": {
+                "start": [
+                    "2000-01-01"
+                ],
+                "ends": "2013-01-01"
+            },
+            "rules": {
+                "start": "date_format:Y-m-d",
+                "ends": "date_format:Y-m-d|after:start"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testBeforeAndAfterDoNotThrowOnNonDateValues",
+            "input": {
+                "x": "2000-01-01T00:00:00.000000+00:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d|before:2012-01-01"
+            },
+            "nativeDates": true,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-15"
+            },
+            "rules": {
+                "x": "before_or_equal:2012-01-15"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-15"
+            },
+            "rules": {
+                "x": "before_or_equal:2012-01-16"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-15"
+            },
+            "rules": {
+                "x": "before_or_equal:2012-01-14"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "15/01/2012"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before_or_equal:15/01/2012"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "15/01/2012"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before_or_equal:14/01/2012"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before_or_equal:today"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before_or_equal:tomorrow"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before_or_equal:yesterday"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-15"
+            },
+            "rules": {
+                "x": "after_or_equal:2012-01-15"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-15"
+            },
+            "rules": {
+                "x": "after_or_equal:2012-01-14"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-15"
+            },
+            "rules": {
+                "x": "after_or_equal:2012-01-16"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "15/01/2012"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after_or_equal:15/01/2012"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "15/01/2012"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after_or_equal:16/01/2012"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after_or_equal:today"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after_or_equal:yesterday"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "01/01/2018"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after_or_equal:tomorrow"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|before_or_equal:2012-01-01 17:44:00|after_or_equal:2012-01-01 17:44:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|before_or_equal:2012-01-01 17:43:59"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "2012-01-01 17:44:00"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s|after_or_equal:2012-01-01 17:44:01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|before_or_equal:17:44:00|after_or_equal:17:44:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|before_or_equal:17:43:59"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "17:44:00"
+            },
+            "rules": {
+                "x": "date_format:H:i:s|after_or_equal:17:44:01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|before_or_equal:17:44|after_or_equal:17:44"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|before_or_equal:17:43"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "x": "17:44"
+            },
+            "rules": {
+                "x": "date_format:H:i|after_or_equal:17:45"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "foo": "2012-01-14",
+                "bar": "2012-01-15"
+            },
+            "rules": {
+                "foo": "before_or_equal:bar"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "foo": "2012-01-15",
+                "bar": "2012-01-15"
+            },
+            "rules": {
+                "foo": "before_or_equal:bar"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "foo": "2012-01-15 13:00",
+                "bar": "2012-01-15 12:00"
+            },
+            "rules": {
+                "foo": "before_or_equal:bar"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "foo": "2012-01-15 11:00",
+                "bar": null
+            },
+            "rules": {
+                "foo": "date_format:Y-m-d H:i|before_or_equal:bar",
+                "bar": "date_format:Y-m-d H:i"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "foo": "2012-01-15 11:00",
+                "bar": null
+            },
+            "rules": {
+                "foo": "date_format:Y-m-d H:i|before_or_equal:bar",
+                "bar": "date_format:Y-m-d H:i|nullable"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "foo": "2012-01-15 11:00",
+                "bar": null
+            },
+            "rules": {
+                "foo": "before_or_equal:bar"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "foo": "2012-01-15 11:00",
+                "bar": null
+            },
+            "rules": {
+                "foo": "before_or_equal:bar",
+                "bar": "nullable"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "from": "2020-08-05",
+                "to": "2020-05-08"
+            },
+            "rules": {
+                "from": "date_format:Y-m-d|before_or_equal:to",
+                "to": "date_format:Y-d-m"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "testWeakBeforeAndAfter",
+            "input": {
+                "from": "2020-05-08",
+                "to": "2020-08-05"
+            },
+            "rules": {
+                "from": "date_format:Y-m-d",
+                "to": "date_format:Y-d-m|after_or_equal:from"
+            },
+            "nativeDates": false,
+            "valid": true
+        }
+    ]
+}
