@@ -195,11 +195,14 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
                 if (!FireEvent("updating")) return false;
                 if (Timestamps) UpdateTimestamps();
                 var dirty = GetDirty();
-                var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
-                if (key is null) throw new InvalidOperationException("Updating a model requires its primary key.");
-                query.Where(KeyName, key).Update(connection, dirty, transaction);
-                SyncChanges();
-                FireEvent("updated", false);
+                if (dirty.Count > 0)
+                {
+                    var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
+                    if (key is null) throw new InvalidOperationException("Updating a model requires its primary key.");
+                    query.Where(KeyName, key).Update(connection, dirty, transaction);
+                    SyncChanges();
+                    FireEvent("updated", false);
+                }
             }
         }
         FireEvent("saved", false);
@@ -391,6 +394,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     public Model SetAttribute(string key, object? value)
     {
         ArgumentException.ThrowIfNullOrEmpty(key);
+        MergeCachedAccessors();
         accessorCache.Clear();
         if (AttributeAccessors.TryGetValue(key, out var accessor) && accessor.Set is not null)
         {
@@ -441,7 +445,8 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
 
     public Model SyncOriginalAttribute(string key)
     {
-        original[key] = GetAttribute(key);
+        MergeCachedAccessors();
+        original[key] = attributes.GetValueOrDefault(key);
         return this;
     }
 
