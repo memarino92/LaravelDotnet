@@ -158,6 +158,8 @@ Cursor ordering can reference selected aliases, including `SelectRaw("id + ? as 
 
 `new SqliteSchemaBuilder(connection)` inspects an open SQLite connection. `HasTable` and `HasView` distinguish tables from views. `GetColumnListing`, `HasColumn`, and `HasColumns` include generated columns and compare names case-insensitively. Use a schema-qualified name such as `other.posts` for attached databases. An optional constructor transaction keeps inspection in the caller’s transaction.
 
+`GetColumns(table)` returns typed column metadata with normalized SQLite type definitions, nullability, SQL defaults, primary-key positions, and stored/virtual generation kinds. `GetColumnType(table, column)` returns the base type name. Pass `fullDefinition: true` to retain size and precision. Generated expressions and collations are still pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
