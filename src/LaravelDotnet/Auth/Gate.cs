@@ -22,6 +22,11 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user, LaravelDotnet.Even
         ArgumentNullException.ThrowIfNull(policy);
         policies[typeof(TResource)] = ((principal, ability, resource, arguments) =>
         {
+            if (resource is Type resourceType)
+            {
+                var typeResult = policy.BeforeType(principal, ability, resourceType);
+                return typeResult.HasValue ? typeResult.Value : policy.AuthorizeType(principal, ability, resourceType, arguments);
+            }
             var typed = (TResource)resource;
             var result = policy.Before(principal, ability, typed);
             if (result.HasValue) return result.Value;
@@ -99,7 +104,7 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user, LaravelDotnet.Even
         }
         if (response is null && arguments.FirstOrDefault() is { } resource)
         {
-            var type = resource.GetType();
+            var type = resource as Type ?? resource.GetType();
             var registration = policies.TryGetValue(type, out var exact)
                 ? (Found: true, Policy: exact)
                 : policies.Where(pair => pair.Key.IsAssignableFrom(type))
