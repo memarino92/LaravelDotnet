@@ -11,6 +11,7 @@ public sealed class SqliteQueryBuilder(string table)
     private int nextJoinScope;
     private List<string>? columns;
     private readonly List<string> groups = [];
+    private readonly List<object?> groupValues = [];
     private readonly List<string> havings = [];
     private readonly List<object?> havingValues = [];
     private readonly int havingBindingOffset;
@@ -532,7 +533,21 @@ public sealed class SqliteQueryBuilder(string table)
     public SqliteQueryBuilder OrHavingRaw(string sql, params object?[] values) =>
         AddBoundHavingRaw("or", sql, values);
 
-    private SqliteQueryBuilder AddBoundHavingRaw(string conjunction, string sql, object?[] values)
+    private SqliteQueryBuilder AddBoundHavingRaw(string conjunction, string sql, object?[] values) =>
+        AddHavingCondition(conjunction, BindRaw(sql, values, BindHaving));
+
+    public SqliteQueryBuilder GroupByRaw(string sql, params object?[] values)
+    {
+        groups.Add(BindRaw(sql, values, value =>
+        {
+            var name = FormattableString.Invariant($"@g{groupValues.Count}");
+            groupValues.Add(value);
+            return name;
+        }));
+        return this;
+    }
+
+    private static string BindRaw(string sql, object?[] values, Func<object?, string> bind)
     {
         ArgumentException.ThrowIfNullOrEmpty(sql);
         ArgumentNullException.ThrowIfNull(values);
@@ -548,11 +563,11 @@ public sealed class SqliteQueryBuilder(string table)
         {
             var placeholder = placeholders[i];
             result.Append(sql, position, placeholder.Index - position);
-            result.Append(BindHaving(values[i]));
+            result.Append(bind(values[i]));
             position = placeholder.Index + placeholder.Length;
         }
         result.Append(sql, position, sql.Length - position);
-        return AddHavingCondition(conjunction, result.ToString());
+        return result.ToString();
     }
 
     public SqliteQueryBuilder HavingNull(string column) =>
@@ -945,6 +960,8 @@ public sealed class SqliteQueryBuilder(string table)
             AddParameter(command, name, value);
         if (includeHaving)
         {
+            for (int i = 0; i < groupValues.Count; i++)
+                AddParameter(command, FormattableString.Invariant($"@g{i}"), groupValues[i]);
             for (int i = 0; i < havingValues.Count; i++)
                 AddParameter(command, FormattableString.Invariant($"@h{havingBindingOffset + i}"), havingValues[i]);
         }

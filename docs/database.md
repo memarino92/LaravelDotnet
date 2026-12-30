@@ -112,6 +112,8 @@ Pass a callback to group conditions with parentheses, as in `OrHaving(group => g
 
 Supply raw expression values as additional arguments, for example `HavingRaw("count(*) > ?", 1)`. Each unnumbered `?` placeholder receives a bound parameter. Placeholders inside quoted SQL tokens and comments are preserved. The number of values must match the placeholders.
 
+`GroupByRaw("substr(team, 1, ?)", 1)` groups rows by a SQL expression with bound values. Calls append to existing grouping columns. Grouping parameters remain independent of HAVING parameters.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
