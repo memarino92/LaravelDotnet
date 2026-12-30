@@ -288,6 +288,10 @@ Create an explicit model registry with `var types = new MorphMap().Register<Post
 
 Direct and eager `WithDefault` configurations create unsaved defaults for missing matches. A known discriminator creates its registered type; a missing discriminator creates an empty model. Pass `WithDefault(ModelDefault<Post>.Empty)` to choose an explicit default type. Defaults initialize per child before eager matching. [Laravel MorphTo tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentMorphToTest.php)
 
+`WhereHasMorphTo<Post>("commentable", types, post => ...)` filters children with a matching registered Post owner. `WhereDoesntHaveMorphTo<Post>` selects rows whose stored type is Post but whose owner fails the constraints. The nongeneric overloads consider all registered types, or an explicit `discriminators` sequence, with `Constrain<T>` callbacks and soft-delete controls through their options callback. Registered query constraints, custom owner keys/columns, nested relationships, self-owner aliases, count comparisons, and `OrWhere` variants apply without loading owners.
+
+Absence across all registered types also includes null morph types; absence for an explicitly selected type list does not. These alternatives stay grouped with other parent predicates. An empty type selection compares a related count of zero. Unknown requested discriminators throw, and unselected stored types are excluded. [Laravel polymorphic filter tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentWhereHasMorphTest.php)
+
 ### Many-to-many relationships
 
 `user.BelongsToMany<Role>(connection).Get()` joins roles through a pivot table. The default table combines alphabetically sorted singular model names, such as `role_user`, with `user_id` and `role_id` keys. Override the table, pivot keys, and parent/related keys for existing schemas or string identifiers. Related soft-delete scopes apply. Use qualified column names such as `roles.id` when both joined tables contain that name.

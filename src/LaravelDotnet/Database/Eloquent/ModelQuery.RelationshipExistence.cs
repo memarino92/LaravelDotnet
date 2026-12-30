@@ -9,9 +9,12 @@ public partial class ModelQuery<T> where T : Model, new()
     }
 
     private (string? Alias, string Path) NewRelationshipScope<TRelated>() where TRelated : Model, new()
+        => NewRelationshipScope(new TRelated().Table);
+
+    private (string? Alias, string Path) NewRelationshipScope(string relatedTable)
     {
         var path = FormattableString.Invariant($"{scopePath}_{nextRelationshipScope++}");
-        var alias = new TRelated().Table == modelTable ? "laravel_" + path : null;
+        var alias = relatedTable == modelTable ? "laravel_" + path : null;
         return (alias, path);
     }
 
