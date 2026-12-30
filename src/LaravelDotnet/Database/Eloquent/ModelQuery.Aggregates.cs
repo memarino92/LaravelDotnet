@@ -48,6 +48,7 @@ public partial class ModelQuery<T> where T : Model, new()
         function = function.ToLowerInvariant();
         alias ??= AggregateAlias(name, function, column);
         var related = NewRelatedQuery<TRelated>();
+        related.ForOneOfMany([foreignKey ?? new T().GetForeignKey()]);
         configure?.Invoke(related);
         related.QueryBuilder.GroupWhereClauses();
         related.QueryBuilder.WhereColumn(related.Qualify(foreignKey ?? new T().GetForeignKey()), Qualify(localKey ?? new T().KeyName));

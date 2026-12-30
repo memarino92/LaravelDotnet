@@ -25,8 +25,8 @@ public abstract partial class HasOneOrManyRelation<T> : ModelRelationQuery<T> wh
         LocalKeyName = localKey;
         this.connection = connection;
         this.transaction = transaction;
-        Where(foreignKey, parent.GetAttribute(localKey));
-        QueryBuilder.WhereNotNull(foreignKey);
+        Where(Qualify(foreignKey), parent.GetAttribute(localKey));
+        QueryBuilder.WhereNotNull(Qualify(foreignKey));
     }
 
     protected HasOneOrManyRelation(HasOneOrManyRelation<T> source) : base(source)

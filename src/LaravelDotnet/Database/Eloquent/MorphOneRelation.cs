@@ -2,8 +2,10 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class MorphOneRelation<T> : MorphOneOrManyRelation<T> where T : Model, new()
+public sealed partial class MorphOneRelation<T> : MorphOneOrManyRelation<T> where T : Model, new()
 {
+    protected override IReadOnlyList<string> GetOneOfManyGroups() => [ForeignKeyName, MorphType];
+
     public override MorphOneRelation<T> Clone() => (MorphOneRelation<T>)base.Clone();
 
     internal MorphOneRelation(MorphOneOrManyRelation<T> source) : base(source) { }

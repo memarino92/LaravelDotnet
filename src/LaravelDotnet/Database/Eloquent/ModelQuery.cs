@@ -247,9 +247,10 @@ public partial class ModelQuery<T> where T : Model, new()
                     }));
             var keys = models.Select(model => model.GetAttribute(localKey)).Where(value => value is not null).Distinct().ToArray();
             var related = new ModelQuery<TRelated>(connection, transaction) { EventDispatcher = EventDispatcher };
-            related.QueryBuilder.WhereIn(foreignKey, keys);
-            if (morphTypeColumn is not null) related.QueryBuilder.Where(morphTypeColumn, parent.MorphClass);
-            related.ForEagerGroup(foreignKey);
+            related.ForOneOfMany(morphTypeColumn is null ? [foreignKey] : [foreignKey, morphTypeColumn]);
+            related.QueryBuilder.WhereIn(related.Qualify(foreignKey), keys);
+            if (morphTypeColumn is not null) related.QueryBuilder.Where(related.Qualify(morphTypeColumn), parent.MorphClass);
+            related.ForEagerGroup(related.Qualify(foreignKey));
             if (one) related.Limit(1);
             configure?.Invoke(related);
             related.SkipEagerLoads = deferNestedEagerLoads;
@@ -264,7 +265,8 @@ public partial class ModelQuery<T> where T : Model, new()
                 else if (matches.Length > 0) model.SetRelation(name, matches[0]);
             }
         });
-        SetNestedLoader<TRelated, ModelQuery<TRelated>>(name, () => new(connection, transaction), configure);
+        SetNestedLoader<TRelated, ModelQuery<TRelated>>(name,
+            () => new ModelQuery<TRelated>(connection, transaction).ForOneOfMany(morphTypeColumn is null ? [foreignKey] : [foreignKey, morphTypeColumn]), configure);
         eagerRecipes[name] = target => target.WithHasOneOrMany(name, foreignKey, localKey, configure, one, defaultModel, morphTypeColumn);
         return this;
     }
@@ -332,7 +334,10 @@ public partial class ModelQuery<T> where T : Model, new()
     }
 
     protected virtual void PrepareForCreate(T model) { }
-    protected virtual void PrepareForRead() { }
+    protected virtual void PrepareForRead()
+    {
+        if (IsOneOfMany) QueryBuilder.QualifySimpleSelection(tableQualifier);
+    }
 
     protected virtual string QualifyColumn(string column) => tableQualifier == modelTable ? column : Qualify(column);
 
