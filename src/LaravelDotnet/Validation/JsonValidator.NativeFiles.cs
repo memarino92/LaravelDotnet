@@ -33,7 +33,9 @@ public sealed partial class JsonValidator
         Field source, string[] path, JsonElement value, ValidationRun run)
     {
         var kind = name switch { "required" => Rule.Required, "extensions" => Rule.Extensions, "min" or "max" or "size" or "between" => Rule.SizeCheck, _ => Rule.File };
-        var check = new Check(kind, Size: kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null,
+        var limit = kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null;
+        if (limit is not null) limit = limit with { LowerText = parameters[0]!, UpperText = parameters[^1]! };
+        var check = new Check(kind, Size: limit,
             Name: name, MessageParameters: parameters);
         var field = nativeValue is IFormFile ? new Field(source.Path, [new Check(Rule.File)], false) : source;
         return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true);
