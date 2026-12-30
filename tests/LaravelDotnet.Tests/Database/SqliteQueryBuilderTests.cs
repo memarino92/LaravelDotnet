@@ -132,6 +132,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CountsPaginationTotalsWithoutChangingThePageQuery()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(team); insert into users values ('a'), ('a'), ('b'), ('b'), ('c')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").Select("team").SelectRaw("count(*) + ? as total", 1)
+            .GroupBy("team").Having("total", ">", 2).OrderByRaw("team = ? desc", "b").ForPage(2, 1);
+        var before = query.ToSql();
+        Assert.Equal(2L, query.GetCountForPagination(db));
+        Assert.Equal(before, query.ToSql());
+        Assert.Single(query.Get(db));
+        var plain = new SqliteQueryBuilder("users").SelectRaw("?", "ignored").OrderByRaw("?", "ignored").ForPage(3, 1);
+        Assert.Equal(5L, plain.GetCountForPagination(db));
+        Assert.Equal(3L, new SqliteQueryBuilder("users").Distinct().GetCountForPagination(db, "team as label"));
+    }
+
+    [Fact]
     public void SelectsRawAggregatesAndBoundExpressions()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
