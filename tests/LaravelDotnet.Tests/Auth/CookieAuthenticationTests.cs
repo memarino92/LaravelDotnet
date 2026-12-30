@@ -1,0 +1,58 @@
+using System.Net;
+using System.Security.Claims;
+using LaravelDotnet.Auth;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Xunit;
+
+namespace LaravelDotnet.Tests.Auth;
+
+public sealed class CookieAuthenticationTests
+{
+    [Fact]
+    public async Task CookieGuardsAuthenticateSubsequentRequestsAndSignOut()
+    {
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Services.AddAuthentication("web").AddCookie("web", options => options.Cookie.Name = "laraveldotnet_test");
+        builder.Services.AddLaravelAuthentication();
+        builder.Services.AddLaravelAuthorization((_, gate) => gate.Define("view", (_, _) => true));
+        await using var app = builder.Build();
+        app.UseAuthentication();
+        app.MapPost("/login", async (AuthenticationManager manager) =>
+        {
+            var user = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "42")], "web"));
+            await manager.Guard("web").LoginAsync(user, remember: true);
+            return Results.NoContent();
+        });
+        app.MapGet("/user", async (AuthenticationManager manager) => await manager.Guard("web").IdAsync() ?? "guest");
+        app.MapGet("/protected", () => "allowed").WithAbility("view");
+        app.MapPost("/logout", async (AuthenticationManager manager) =>
+        {
+            await manager.Guard("web").LogoutAsync();
+            return Results.NoContent();
+        });
+        await app.StartAsync();
+        using var handler = new HttpClientHandler { CookieContainer = new CookieContainer() };
+        using var client = new HttpClient(handler) { BaseAddress = new Uri(app.Urls.Single()) };
+        Assert.Equal("guest", await client.GetStringAsync("/user"));
+        using (var denied = await client.GetAsync("/protected"))
+            Assert.Equal(HttpStatusCode.Forbidden, denied.StatusCode);
+        using (var login = await client.PostAsync("/login", null))
+        {
+            Assert.Equal(HttpStatusCode.NoContent, login.StatusCode);
+            Assert.Contains(login.Headers.GetValues("Set-Cookie"), cookie =>
+                cookie.Contains("laraveldotnet_test=", StringComparison.Ordinal) && cookie.Contains("expires=", StringComparison.OrdinalIgnoreCase));
+        }
+        Assert.Equal("42", await client.GetStringAsync("/user"));
+        Assert.Equal("allowed", await client.GetStringAsync("/protected"));
+        using var logout = await client.PostAsync("/logout", null);
+        Assert.Equal(HttpStatusCode.NoContent, logout.StatusCode);
+        Assert.Equal("guest", await client.GetStringAsync("/user"));
+        using var deniedAgain = await client.GetAsync("/protected");
+        Assert.Equal(HttpStatusCode.Forbidden, deniedAgain.StatusCode);
+    }
+}
