@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 
 namespace LaravelDotnet.Validation;
 
-/// <summary>Reads PNG, JPEG, GIF, BMP and WebP raster headers without decoding pixels.</summary>
+/// <summary>Reads PNG, JPEG, GIF, BMP, WebP, TIFF, ICO and PSD headers without decoding pixels.</summary>
 public sealed class ImageHeaderDimensionsReader : IImageDimensionsReader
 {
     public static ImageHeaderDimensionsReader Instance { get; } = new();
@@ -12,7 +12,11 @@ public sealed class ImageHeaderDimensionsReader : IImageDimensionsReader
         Span<byte> header = stackalloc byte[32];
         if (!Read(stream, header[..2])) return null;
         if (header[0] == 0xff && header[1] == 0xd8) return Jpeg(stream);
-        var count = 2;
+        if (!Read(stream, header[2..4])) return null;
+        if (header[..4].SequenceEqual("II*\0"u8)) return Tiff(stream, bigEndian: false);
+        if (header[..4].SequenceEqual("MM\0*"u8)) return Tiff(stream, bigEndian: true);
+        if (header[..4].SequenceEqual(new byte[] { 0, 0, 1, 0 })) return Icon(stream);
+        var count = 4;
         while (count < header.Length)
         {
             var read = stream.Read(header[count..]);
@@ -20,6 +24,7 @@ public sealed class ImageHeaderDimensionsReader : IImageDimensionsReader
             count += read;
         }
         var bytes = header[..count];
+        if (count >= 22 && bytes[..4].SequenceEqual("8BPS"u8)) return new(U32(bytes[18..]), U32(bytes[14..]));
         if (count >= 25 && bytes[0] == 0x89 && bytes[1..8].SequenceEqual("PNG\r\n\x1a\n"u8))
             return new(U32(bytes[16..]), U32(bytes[20..]));
         if (count >= 11 && bytes[..3].SequenceEqual("GIF"u8))
@@ -74,12 +79,59 @@ public sealed class ImageHeaderDimensionsReader : IImageDimensionsReader
         var height = Component(stream);
         return new(Component(stream), height);
     }
-    private static bool Skip(Stream stream, int length)
+    private static ImageDimensions? Icon(Stream stream)
+    {
+        Span<byte> entry = stackalloc byte[16];
+        if (!Read(stream, entry[..2])) return null;
+        var count = BinaryPrimitives.ReadUInt16LittleEndian(entry);
+        if (count is 0 or > 255) return null;
+        long width = 0, height = 0;
+        var bestDepth = 0;
+        for (var index = 0; index < count && Read(stream, entry); index++)
+        {
+            var depth = BinaryPrimitives.ReadUInt16LittleEndian(entry[6..]);
+            if (depth < bestDepth) continue;
+            bestDepth = depth; width = entry[0]; height = entry[1];
+        }
+        return new(width == 0 ? 256 : width, height == 0 ? 256 : height);
+    }
+    private static ImageDimensions? Tiff(Stream stream, bool bigEndian)
+    {
+        Span<byte> buffer = stackalloc byte[12];
+        if (!Read(stream, buffer[..4])) return null;
+        var offset = Word32(buffer, bigEndian);
+        if (offset < 8 || !Skip(stream, offset - 8)) return null;
+        if (!Read(stream, buffer[..2])) return null;
+        var count = Word16(buffer, bigEndian);
+        long width = 0, height = 0;
+        for (var index = 0; index < count; index++)
+        {
+            if (!Read(stream, buffer)) return null;
+            var tag = Word16(buffer, bigEndian);
+            var type = Word16(buffer[2..], bigEndian);
+            long? value = type switch
+            {
+                1 or 6 => buffer[8],
+                3 => Word16(buffer[8..], bigEndian),
+                8 => unchecked((uint)(short)Word16(buffer[8..], bigEndian)),
+                4 or 9 => Word32(buffer[8..], bigEndian),
+                _ => null
+            };
+            if (value is null) continue;
+            if (tag is 256 or 40962) width = value.Value;
+            if (tag is 257 or 40963) height = value.Value;
+        }
+        if (!Read(stream, buffer[..4]) || width == 0 || height == 0) return null;
+        return new(width, height);
+    }
+    private static ushort Word16(ReadOnlySpan<byte> value, bool bigEndian) => bigEndian ? BinaryPrimitives.ReadUInt16BigEndian(value) : BinaryPrimitives.ReadUInt16LittleEndian(value);
+    private static uint Word32(ReadOnlySpan<byte> value, bool bigEndian) => bigEndian ? BinaryPrimitives.ReadUInt32BigEndian(value) : BinaryPrimitives.ReadUInt32LittleEndian(value);
+    private static bool Skip(Stream stream, long length)
     {
         Span<byte> buffer = stackalloc byte[512];
         while (length > 0)
         {
-            var count = Math.Min(buffer.Length, length);
+            var count = (int)Math.Min(buffer.Length, length);
             if (!Read(stream, buffer[..count])) return false;
             length -= count;
         }

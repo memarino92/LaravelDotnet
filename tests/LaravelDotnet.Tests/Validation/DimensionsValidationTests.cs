@@ -26,9 +26,14 @@ public sealed class DimensionsValidationTests
         using var document = JsonDocument.Parse(json);
         var row = document.RootElement;
         var input = new Dictionary<string, object?> { ["x"] = row.GetProperty("file").GetBoolean() ? Upload(Convert.FromBase64String(row.GetProperty("content").GetString()!)) : row.GetProperty("value").Clone() };
-        var validator = new FileValidator(new Dictionary<string, string> { ["x"] = row.GetProperty("rule").GetString()! });
+        var validator = new FileValidator(new Dictionary<string, string> { ["x"] = row.GetProperty("rule").GetString()! }, options =>
+        {
+            if (row.TryGetProperty("messageTemplate", out var template)) options.Messages["dimensions"] = template.GetString()!;
+        });
         if (row.TryGetProperty("exception", out _)) { Assert.Throws<ArgumentException>(() => validator.Validate(input)); return; }
-        Assert.True(row.GetProperty("valid").GetBoolean() == (validator.Validate(input).Count == 0), $"Dimension case {number}: {row.GetProperty("rule")}");
+        var errors = validator.Validate(input);
+        Assert.True(row.GetProperty("valid").GetBoolean() == (errors.Count == 0), $"Dimension case {number}: {row.GetProperty("rule")}");
+        if (row.TryGetProperty("message", out var message)) Assert.Equal(message.GetString(), errors.First());
     }
     [Theory]
     [MemberData(nameof(HeaderCases))]
@@ -107,10 +112,23 @@ public sealed class DimensionsValidationTests
         Assert.Throws<ArgumentNullException>(() => new FileValidator(new Dictionary<string, string> { ["x"] = "dimensions:width=3" }, options => options.ImageDimensionsReader = null!));
     }
     [Fact]
+    public void AdditionalRasterHeadersValidateWithoutExpandingLaravelsImageAllowlist()
+    {
+        using var fixture = Fixture();
+        foreach (var name in new[] { "psd", "ico", "tiff-little-type-4", "tiff-big-type-3" })
+        {
+            var row = fixture.RootElement.GetProperty("headers").EnumerateArray().Single(r => r.GetProperty("name").GetString() == name);
+            var file = Upload(Convert.FromBase64String(row.GetProperty("content").GetString()!));
+            var dimensions = new DimensionsValidationRule().Width(31).Height(17);
+            Assert.True(new FileValidationRule().Dimensions(dimensions).Passes(file));
+            Assert.False(new FileValidationRule().Image().Dimensions(dimensions).Passes(file));
+        }
+    }
+    [Fact]
     public void HeadersHandleNonseekableOneByteReadsWithoutClosingStreams()
     {
         using var fixture = Fixture();
-        foreach (var row in fixture.RootElement.GetProperty("headers").EnumerateArray().Where(r => !r.GetProperty("name").GetString()!.Contains("prefix", StringComparison.Ordinal)))
+        foreach (var row in fixture.RootElement.GetProperty("headers").EnumerateArray().Where(r => !r.GetProperty("name").GetString()!.Contains("prefix", StringComparison.Ordinal) && r.GetProperty("width").ValueKind != JsonValueKind.Null))
         {
             using var stream = new ShortStream(Convert.FromBase64String(row.GetProperty("content").GetString()!));
             Assert.Equal(new ImageDimensions(row.GetProperty("width").GetInt64(), row.GetProperty("height").GetInt64()), ImageHeaderDimensionsReader.Instance.ReadDimensions(stream));
