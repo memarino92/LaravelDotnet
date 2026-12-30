@@ -8,6 +8,20 @@ namespace LaravelDotnet.Http;
 
 public sealed class SessionStore(ISession session)
 {
+    public MessageBag GetErrors(string bag = "default")
+    {
+        var groups = Get<Dictionary<string, Dictionary<string, string[]>>>("errors");
+        return groups?.TryGetValue(bag, out var messages) == true ? new MessageBag(messages) : new MessageBag();
+    }
+
+    public void FlashErrors(MessageBag errors, string bag = "default")
+    {
+        ArgumentNullException.ThrowIfNull(errors);
+        var groups = Get<Dictionary<string, Dictionary<string, string[]>>>("errors") ?? new();
+        groups[bag] = errors.ToDictionary();
+        Flash("errors", groups);
+    }
+
     public void PasswordConfirmed(TimeProvider? clock = null) =>
         Put("auth.password_confirmed_at", (clock ?? TimeProvider.System).GetUtcNow().ToUnixTimeSeconds());
 
