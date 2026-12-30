@@ -39,6 +39,7 @@ public abstract partial class HasOneOrManyRelation<T> : ModelRelationQuery<T> wh
     protected override void PrepareForCreate(T model)
     {
         model.SetAttribute(ForeignKeyName, Parent.GetAttribute(LocalKeyName));
+        ApplyPendingAttributes(model);
         if (inverseName is not null) model.SetRelation(inverseName, Parent);
     }
 

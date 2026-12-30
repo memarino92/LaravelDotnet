@@ -75,6 +75,7 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
     {
         base.CopyCloneState();
         pivotConstraints = new(pivotConstraints);
+        pivotValues = new(pivotValues, StringComparer.Ordinal);
         quietWriteDepth = 0;
     }
 
@@ -129,7 +130,9 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
 
     protected virtual Dictionary<string, object?> AttachRecord(object? id, IReadOnlyDictionary<string, object?>? attributes)
     {
-        var record = attributes?.ToDictionary() ?? new Dictionary<string, object?>();
+        var record = new Dictionary<string, object?>(pivotValues, StringComparer.Ordinal);
+        if (attributes is not null)
+            foreach (var (name, value) in attributes) record[name] = value;
         record[ForeignPivotKey] = Parent.GetAttribute(ParentKey);
         record[RelatedPivotKey] = Id(id);
         var now = Timestamp();
