@@ -7,6 +7,27 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteMigratorTests
 {
     [Fact]
+    public void ResetsAllBatchesInReverseAppliedOrder()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var first = new Migration("001_users", (connection, transaction) =>
+            new SqliteSchemaBuilder(connection, transaction).Create("users", table => table.Id()),
+            (connection, transaction) => new SqliteSchemaBuilder(connection, transaction).Drop("users"));
+        var second = new Migration("002_name", (connection, transaction) =>
+            new SqliteSchemaBuilder(connection, transaction).Table("users", table => table.Text("name").Nullable()),
+            (connection, transaction) => new SqliteSchemaBuilder(connection, transaction).DropColumns("users", "name"));
+        var migrator = new SqliteMigrator(db);
+        Assert.Empty(migrator.Reset([first, second]));
+        migrator.Run([first, second], step: true);
+        new SqliteMigrationRepository(db).Log("003_unavailable", 3);
+        Assert.Equal(new[] { second.Name, first.Name }, migrator.Reset([first, second]));
+        Assert.Equal(new[] { "003_unavailable" }, new SqliteMigrationRepository(db).GetRan());
+        Assert.False(new SqliteSchemaBuilder(db).HasTable("users"));
+        Assert.Empty(migrator.Reset([first, second]));
+    }
+
+    [Fact]
     public void RollsBackLatestBatchInReverseOrderAndCanRunAgain()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

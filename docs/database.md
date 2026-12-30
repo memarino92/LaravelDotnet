@@ -190,6 +190,8 @@ Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define gen
 
 `Rollback(migrations)` runs Down callbacks for the latest batch in reverse migration-name order. Pass `steps` to select that many migrations across batches. Each Down callback and history deletion commit together. Missing migration definitions are skipped and retain their history. Failed Down callbacks roll back their own changes.
 
+`Reset(migrations)` runs all available applied Down callbacks in reverse applied order across batches. Missing definitions keep their history. Reset uses the same per-migration transactions as rollback and leaves the history table available for later runs.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

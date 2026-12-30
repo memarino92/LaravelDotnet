@@ -4,6 +4,15 @@ namespace LaravelDotnet.Database;
 
 public sealed class SqliteMigrator(DbConnection connection, string repositoryTable = "migrations")
 {
+    public IReadOnlyList<string> Reset(IEnumerable<Migration> migrations)
+    {
+        ArgumentNullException.ThrowIfNull(migrations);
+        var available = migrations.ToDictionary(migration => migration.Name, StringComparer.Ordinal);
+        var repository = new SqliteMigrationRepository(connection, repositoryTable);
+        if (!repository.RepositoryExists()) return [];
+        return RollbackNames(repository.GetRan().Reverse(), available);
+    }
+
     public IReadOnlyList<string> Rollback(IEnumerable<Migration> migrations, int steps = 0)
     {
         ArgumentNullException.ThrowIfNull(migrations);
@@ -12,10 +21,15 @@ public sealed class SqliteMigrator(DbConnection connection, string repositoryTab
         var repository = new SqliteMigrationRepository(connection, repositoryTable);
         if (!repository.RepositoryExists()) return [];
         var records = steps == 0 ? repository.GetLast() : repository.GetMigrations(steps);
+        return RollbackNames(records.Select(record => record.Migration), available);
+    }
+
+    private IReadOnlyList<string> RollbackNames(IEnumerable<string> names, IReadOnlyDictionary<string, Migration> available)
+    {
         var rolledBack = new List<string>();
-        foreach (var record in records)
+        foreach (var name in names)
         {
-            if (!available.TryGetValue(record.Migration, out var migration)) continue;
+            if (!available.TryGetValue(name, out var migration)) continue;
             ArgumentNullException.ThrowIfNull(migration.Down);
             using var transaction = connection.BeginTransaction();
             var history = new SqliteMigrationRepository(connection, repositoryTable, transaction);
