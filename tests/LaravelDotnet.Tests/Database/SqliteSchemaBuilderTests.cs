@@ -7,6 +7,26 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void ReportsColumnDefinitionsDefaultsAndGeneration()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var command = db.CreateCommand();
+        command.CommandText = "create table products(id integer primary key, name varchar(100) not null default 'untitled', price numeric(10,2), doubled numeric generated always as (price * 2) stored)";
+        command.ExecuteNonQuery();
+        var schema = new SqliteSchemaBuilder(db);
+        var columns = schema.GetColumns("products");
+        Assert.Equal(1, columns[0].PrimaryKeyPosition);
+        Assert.False(columns[1].Nullable);
+        Assert.Equal("'untitled'", columns[1].Default);
+        Assert.True(columns[2].Nullable);
+        Assert.Equal("stored", columns[3].Generation);
+        Assert.Equal("varchar", schema.GetColumnType("products", "NAME"));
+        Assert.Equal("numeric(10,2)", schema.GetColumnType("products", "price", true));
+        Assert.Throws<InvalidOperationException>(() => schema.GetColumnType("products", "missing"));
+    }
+
+    [Fact]
     public void InspectsTablesViewsAndColumnsCaseInsensitively()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

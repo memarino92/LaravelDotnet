@@ -18,18 +18,33 @@ public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? 
         return Convert.ToBoolean(command.ExecuteScalar());
     }
 
-    public IReadOnlyList<string> GetColumnListing(string table)
+    public IReadOnlyList<string> GetColumnListing(string table) =>
+        GetColumns(table).Select(column => column.Name).ToArray();
+
+    public IReadOnlyList<SqliteColumn> GetColumns(string table)
     {
         var (schema, name) = Parse(table);
         using var command = connection.CreateCommand();
         command.Transaction = transaction;
-        command.CommandText = "select name from pragma_table_xinfo(@name, @schema) order by cid";
+        command.CommandText = "select name, type, \"notnull\", dflt_value, pk, hidden from pragma_table_xinfo(@name, @schema) order by cid";
         AddParameter(command, "@name", name);
         AddParameter(command, "@schema", schema);
         using var reader = command.ExecuteReader();
-        var columns = new List<string>();
-        while (reader.Read()) columns.Add(reader.GetString(0));
+        var columns = new List<SqliteColumn>();
+        while (reader.Read())
+        {
+            var generation = reader.GetInt32(5) switch { 2 => "virtual", 3 => "stored", _ => null };
+            columns.Add(new(reader.GetString(0), reader.GetString(1).ToLowerInvariant(), reader.GetInt32(2) == 0,
+                reader.IsDBNull(3) ? null : reader.GetString(3), reader.GetInt32(4), generation));
+        }
         return columns;
+    }
+
+    public string GetColumnType(string table, string column, bool fullDefinition = false)
+    {
+        var metadata = GetColumns(table).FirstOrDefault(item => string.Equals(item.Name, column, StringComparison.OrdinalIgnoreCase))
+            ?? throw new InvalidOperationException($"There is no column with name [{column}] on table [{table}].");
+        return fullDefinition ? metadata.Type : metadata.TypeName;
     }
 
     public bool HasColumn(string table, string column) =>
