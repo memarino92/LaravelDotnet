@@ -132,6 +132,20 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CompilesAndExecutesRandomOrdering()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id); insert into users values (1), (2), (3)";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").InRandomOrder();
+        Assert.Equal("select * from \"users\" order by RANDOM()", query.ToSql());
+        Assert.Equal(new object?[] { 1L, 2L, 3L }, query.Get(db).Select(row => row["id"]).Order());
+        Assert.Equal("select * from \"users\" order by \"id\" asc", query.Reorder("id").ToSql());
+    }
+
+    [Fact]
     public void TraversesCursorPagesUsingSelectedAliasesAndExpressions()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

@@ -831,6 +831,8 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder InRandomOrder() => OrderByRaw("RANDOM()");
+
     public SqliteQueryBuilder OrderByDesc(string column) => OrderBy(column, "desc");
 
     public SqliteQueryBuilder Latest(string column = "created_at") => OrderByDesc(column);

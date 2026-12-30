@@ -144,13 +144,15 @@ Configure paginator links with `SetPath("/users")`, `SetPageName("page")`, `Appe
 
 `ToDictionary()` and `ToJson()` expose Laravel-style pagination metadata, items, and navigation links. `LinkCollection()` returns previous/next links and a sliding page window with ellipses. Configure nearby page counts with `OnEachSide(3)`.
 
-`Cursor` stores ordered pagination parameters and a next/previous direction. `Encode()` creates a URL-safe token and `Cursor.FromEncoded(token)` decodes it, returning null for malformed tokens. `Parameter(name)` requires the named value to exist. Cursor query execution is still pending.
+`Cursor` stores ordered pagination parameters and a next/previous direction. `Encode()` creates a URL-safe token and `Cursor.FromEncoded(token)` decodes it, returning null for malformed tokens. `Parameter(name)` requires the named value to exist.
 
 `CursorPaginator<T>` accepts fetched items including one look-ahead item, a page size, and a function selecting cursor parameters from an item. It trims look-ahead items, reverses backward query results, and exposes `NextCursor` and `PreviousCursor` at the appropriate boundaries.
 
-`OrderBy("team").OrderByDesc("id").CursorPaginate(connection, perPage: 15, cursor: cursor)` traverses rows using bound lexicographic predicates and one look-ahead row. Select all ordering columns and include a unique tie-breaker. The method applies cursor filtering and ordering to the builder. Explicit column orders are required. Raw-order and selected-alias cursor expressions remain pending.
+`OrderBy("team").OrderByDesc("id").CursorPaginate(connection, perPage: 15, cursor: cursor)` traverses rows using bound lexicographic predicates and one look-ahead row. Select all ordering columns and include a unique tie-breaker. The method applies cursor filtering and ordering to the builder. Explicit column orders are required. Raw-order cursor expressions remain pending.
 
 Cursor ordering can reference selected aliases, including `SelectRaw("id + ? as rank", 10).OrderBy("rank")`. Cursor predicates use the original selected expression while cursor tokens retain the alias and selected value.
+
+`InRandomOrder()` appends SQLite’s `RANDOM()` ordering. Combine it with `Limit` to sample rows. `Reorder` clears random ordering.
 
 ## Migration history
 
