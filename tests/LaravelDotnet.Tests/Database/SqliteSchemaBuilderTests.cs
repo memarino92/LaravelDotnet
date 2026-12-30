@@ -7,6 +7,34 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void CreatesAndEnforcesForeignKeyBlueprints()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:;Foreign Keys=True");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("parents", table => { table.Integer("a"); table.Integer("b"); table.Primary("a", "b"); });
+        schema.Create("children", table =>
+        {
+            table.Integer("x");
+            table.Integer("y");
+            table.Foreign("x", "y").References("a", "b").On("parents").CascadeOnDelete().CascadeOnUpdate();
+        });
+        Assert.Equal("cascade", Assert.Single(schema.GetForeignKeys("children")).OnDelete);
+        using var command = db.CreateCommand();
+        command.CommandText = "insert into parents values (1,2); insert into children values (1,2); delete from parents";
+        command.ExecuteNonQuery();
+        Assert.Equal(0L, new SqliteQueryBuilder("children").Count(db));
+        command.CommandText = "insert into children values (9,9)";
+        Assert.Throws<SqliteException>(() => command.ExecuteNonQuery());
+        Assert.Throws<InvalidOperationException>(() => schema.Create("invalid", table =>
+        {
+            table.Integer("x");
+            table.Foreign("x").References("a", "b").On("parents");
+        }));
+        Assert.False(schema.HasTable("invalid"));
+    }
+
+    [Fact]
     public void EnforcesCompositeAndColumnConstraints()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
