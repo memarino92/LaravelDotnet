@@ -128,6 +128,8 @@ Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. Fo
 
 `OrWhereAny`, `OrWhereAll`, and `OrWhereNone` combine the corresponding group with preceding conditions using OR. They accept the same columns, operators, values, and callback sequences as the AND variants.
 
+`WhereRowValues(["last_update", "order_number"], "<", [1, 2])` compares a row tuple to bound values. `OrWhereRowValues` joins with OR. Column and value counts must match and be positive.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

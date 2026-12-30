@@ -311,6 +311,26 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder WhereRowValues(IEnumerable<string> columns, string comparison, IEnumerable<object?> values) =>
+        AddRowValues("and", columns, comparison, values);
+
+    public SqliteQueryBuilder OrWhereRowValues(IEnumerable<string> columns, string comparison, IEnumerable<object?> values) =>
+        AddRowValues("or", columns, comparison, values);
+
+    private SqliteQueryBuilder AddRowValues(string conjunction, IEnumerable<string> columns, string comparison, IEnumerable<object?> values)
+    {
+        ArgumentNullException.ThrowIfNull(columns);
+        ArgumentNullException.ThrowIfNull(values);
+        ValidateComparison(comparison);
+        var identifiers = columns.Select(Wrap).ToArray();
+        var items = values.ToArray();
+        if (identifiers.Length == 0 || identifiers.Length != items.Length)
+            throw new ArgumentException("The number of columns must match the number of values and be positive.", nameof(values));
+        var parameters = items.Select(Bind).ToArray();
+        AddPredicate(conjunction, $"({string.Join(", ", identifiers)}) {comparison} ({string.Join(", ", parameters)})");
+        return this;
+    }
+
     public SqliteQueryBuilder WhereRaw(string sql, params object?[] values)
     {
         AddPredicate("and", BindRaw(sql, values, Bind));

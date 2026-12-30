@@ -132,6 +132,29 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ComparesRowValuesAndValidatesBeforeBinding()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("orders").WhereRowValues(["last_update", "order_number"], "<", [1, 2]);
+        Assert.Equal("select * from \"orders\" where (\"last_update\", \"order_number\") < (@p0, @p1)", query.ToSql());
+        query = new SqliteQueryBuilder("orders").Where("company_id", 1)
+            .OrWhereRowValues(["last_update", "order_number"], "<", [1, 2]);
+        Assert.Equal("select * from \"orders\" where \"company_id\" = @p0 or (\"last_update\", \"order_number\") < (@p1, @p2)", query.ToSql());
+        var before = query.ToSql();
+        Assert.Throws<ArgumentException>(() => query.WhereRowValues(["last_update"], "<", [1, 2]));
+        Assert.Throws<ArgumentException>(() => query.WhereRowValues(["last_update", "order_number"], "< (1, 2) or 1=1", [1, 2]));
+        Assert.Equal(before, query.ToSql());
+        using var command = query.CreateCommand(db);
+        Assert.Equal(3, command.Parameters.Count);
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table orders(last_update, order_number); insert into orders values (1,1), (1,2), (2,1)";
+        setup.ExecuteNonQuery();
+        Assert.Equal(1L, new SqliteQueryBuilder("orders")
+            .WhereRowValues(["last_update", "order_number"], "<", [1, 2]).Count(db));
+    }
+
+    [Fact]
     public void CombinesAlternativeMultiColumnFilters()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
