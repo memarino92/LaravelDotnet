@@ -2,7 +2,7 @@ using System.Security.Claims;
 
 namespace LaravelDotnet.Auth;
 
-public sealed class Gate(Func<ClaimsPrincipal?> user)
+public sealed partial class Gate(Func<ClaimsPrincipal?> user)
 {
     private readonly Dictionary<string, (Func<ClaimsPrincipal?, IReadOnlyList<object?>, AuthorizationResponse> Callback, bool Guests)> abilities = new(StringComparer.Ordinal);
     private readonly List<Func<ClaimsPrincipal?, string, IReadOnlyList<object?>, bool?>> before = [];
