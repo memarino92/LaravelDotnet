@@ -1,4 +1,6 @@
 using System.Globalization;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace LaravelDotnet.Database.Eloquent;
 
@@ -52,6 +54,23 @@ public abstract class Model
     public Model SetAttribute(string key, object? value)
     {
         ArgumentException.ThrowIfNullOrEmpty(key);
+        if (key.Contains("->", StringComparison.Ordinal))
+        {
+            var segments = key.Split("->", StringSplitOptions.None);
+            if (segments.Any(string.IsNullOrEmpty)) throw new ArgumentException("JSON attribute paths require nonempty segments.", nameof(key));
+            var root = attributes.TryGetValue(segments[0], out var stored) && stored is string json
+                ? JsonNode.Parse(json) as JsonObject ?? new JsonObject() : new JsonObject();
+            var node = root;
+            foreach (var segment in segments.Skip(1).SkipLast(1))
+            {
+                if (node[segment] is not JsonObject child) node[segment] = child = new JsonObject();
+                node = child;
+            }
+            node[segments[^1]] = JsonSerializer.SerializeToNode(value);
+            attributes[segments[0]] = root.ToJsonString();
+            return this;
+        }
+        if (value is not null && IsJsonCast(key)) value = JsonSerializer.Serialize(value);
         attributes[key] = value;
         return this;
     }
@@ -95,6 +114,7 @@ public abstract class Model
         var definition = cast.Split(':', 2);
         return definition[0] switch
         {
+            "array" or "json" or "object" => JsonNode.Parse(Convert.ToString(value, CultureInfo.InvariantCulture)!),
             "int" or "integer" => checked((long)decimal.Truncate(Convert.ToDecimal(value, CultureInfo.InvariantCulture))),
             "real" or "float" or "double" => Convert.ToDouble(value, CultureInfo.InvariantCulture),
             "bool" or "boolean" => value switch
@@ -116,6 +136,8 @@ public abstract class Model
 
     private static bool Equivalent(object? current, object? previous)
     {
+        if (current is JsonNode leftNode && previous is JsonNode rightNode)
+            return JsonNode.DeepEquals(leftNode, rightNode);
         if (Equals(current, previous)) return true;
         if (current is null || previous is null) return false;
         var left = Convert.ToString(current, CultureInfo.InvariantCulture);
@@ -128,4 +150,6 @@ public abstract class Model
 
     private static IReadOnlyDictionary<string, object?> Snapshot(Dictionary<string, object?> values) =>
         new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new Dictionary<string, object?>(values, StringComparer.Ordinal));
+
+    private bool IsJsonCast(string key) => Casts.TryGetValue(key, out var cast) && cast is "array" or "json" or "object";
 }

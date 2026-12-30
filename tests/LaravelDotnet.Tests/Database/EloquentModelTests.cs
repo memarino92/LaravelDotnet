@@ -6,6 +6,31 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { }
+    private sealed class JsonUser : Model
+    {
+        protected override IReadOnlyCollection<string> Fillable => ["options->enabled"];
+        protected override IReadOnlyDictionary<string, string> Casts =>
+            new Dictionary<string, string> { ["options"] = "array" };
+    }
+
+    [Fact]
+    public void CastsJsonAndUpdatesFillableObjectPaths()
+    {
+        var user = new JsonUser();
+        user.SetRawAttributes(new Dictionary<string, object?> { ["options"] = "{\"enabled\":false,\"theme\":\"dark\"}" }, sync: true);
+        user.Fill(new Dictionary<string, object?> { ["options->enabled"] = true, ["options->admin"] = true });
+        var options = Assert.IsType<System.Text.Json.Nodes.JsonObject>(user["options"]);
+        Assert.True(options["enabled"]!.GetValue<bool>());
+        Assert.Equal("dark", options["theme"]!.GetValue<string>());
+        Assert.Null(options["admin"]);
+        Assert.True(user.IsDirty("options"));
+        user.SyncOriginal();
+        user["options"] = new Dictionary<string, object?> { ["enabled"] = true, ["theme"] = "dark" };
+        Assert.True(user.IsClean("options"));
+        Assert.IsType<string>(user.GetAttributes()["options"]);
+        user.SetAttribute("options->nested->value", 42);
+        Assert.Equal(42, ((System.Text.Json.Nodes.JsonObject)user["options"]!)["nested"]!["value"]!.GetValue<int>());
+    }
     private sealed class CastUser : Model
     {
         protected override IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>

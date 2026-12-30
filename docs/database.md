@@ -206,6 +206,8 @@ Derive from `Database.Eloquent.Model` to use attribute access, original snapshot
 
 Override `Casts` with attribute-to-cast definitions for `integer`, `boolean`, `float`/`double`, `string`, and `decimal:places`. Reads and original-value access apply casts, and dirty tracking compares cast values. Null remains null. Decimal casts return fixed-precision strings. JSON, dates, and custom casts remain pending.
 
+JSON casts `array`, `json`, and `object` expose decoded `JsonNode` values and store serialized JSON. Reassign modified values to persist them. Object paths such as `options->enabled` update one nested value while preserving siblings and obey exact fillable entries during `Fill`. Numeric array-path assignment remains pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
