@@ -54,6 +54,12 @@ public sealed partial class JsonValidator
         return errors;
     }
 
+    public void ValidateOrThrow(JsonElement input)
+    {
+        var errors = Validate(input);
+        if (errors.Count > 0) throw new ValidationException(errors);
+    }
+
     private static Check ParseRule(string token)
     {
         var colon = token.IndexOf(':');
