@@ -11,6 +11,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> DependentCases() => ReadCases("dependent-file-presence.json");
     public static IEnumerable<object[]> ValueCases() => ReadCases("value-file-presence.json");
     public static IEnumerable<object[]> ConsentCases() => ReadCases("consent-file-presence.json");
+    public static IEnumerable<object[]> AcceptanceCases() => ReadCases("native-acceptance.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -29,6 +30,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(ConsentCases))]
     public void NativeConsentPresenceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(AcceptanceCases))]
+    public void NativeAcceptanceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -197,6 +201,22 @@ public sealed class FilePresenceValidationTests
             var prohibited = new FileValidator(new Dictionary<string, FileValidationRule> { ["upload"] = policy });
             Assert.Equal(1, prohibited.Validate(new Dictionary<string, object?> { ["flag"] = "enabled", ["upload"] = file }).Count);
             Assert.Equal(bail ? 0 : 1, calls);
+        }
+    }
+    [Fact]
+    public void AcceptanceFailuresStopLaterCallbacksEvenWithNullablePolicies()
+    {
+        var calls = 0;
+        var later = new JsonValidationRule(_ => calls++);
+        foreach (var name in new[] { "accepted", "declined", "accepted_if:flag,enabled", "declined_if:flag,enabled" })
+        {
+            var validator = new FileValidator(new Dictionary<string, FileValidationRule>
+            {
+                ["consent"] = new FileValidationRule().Nullable().Rules(name, later)
+            });
+            var errors = validator.Validate(new Dictionary<string, object?> { ["flag"] = "enabled" });
+            Assert.Equal(1, errors.Count);
+            Assert.Equal(0, calls);
         }
     }
     private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;

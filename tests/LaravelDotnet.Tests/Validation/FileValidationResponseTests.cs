@@ -13,6 +13,46 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ConditionalConsentAndUploadsShareValidationAndLeaveAcceptedBytesReadable()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/publish", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string>
+        {
+            ["consent"] = "accepted_if:mode,publish", ["document"] = "required_if_accepted:consent|file"
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        foreach (var consent in new string?[] { null, "no", "YES" })
+        {
+            using var form = new MultipartFormDataContent();
+            form.Add(new StringContent("publish"), "mode");
+            form.Add(new StringContent("original document"), "document", "document.txt");
+            if (consent is not null) form.Add(new StringContent(consent), "consent");
+            using var rejected = await client.PostAsync("/publish", form);
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+            var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+            Assert.Equal(new[] { "consent" }, errors.Keys);
+            Assert.Equal(new[] { "The consent field must be accepted when mode is publish." }, errors["consent"]);
+        }
+        Assert.Equal(0, calls);
+        using var acceptedForm = new MultipartFormDataContent();
+        acceptedForm.Add(new StringContent("publish"), "mode");
+        acceptedForm.Add(new StringContent("yes"), "consent");
+        acceptedForm.Add(new StringContent("original document"), "document", "document.txt");
+        using var accepted = await client.PostAsync("/publish", acceptedForm);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original document", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task ValueConditionedUploadsUseMultipartFlagsAndPreserveContent()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

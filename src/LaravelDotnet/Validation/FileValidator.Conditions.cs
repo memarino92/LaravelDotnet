@@ -8,11 +8,12 @@ namespace LaravelDotnet.Validation;
 internal sealed partial class FilePolicy
 {
     private static bool IsValuePresence(string name) => name is "required_if" or "required_unless" or "present_if" or "present_unless"
-        or "missing_if" or "missing_unless" or "prohibited_if" or "prohibited_unless" || IsConsentPresence(name);
+        or "missing_if" or "missing_unless" or "prohibited_if" or "prohibited_unless" or "accepted_if" or "declined_if" || IsConsentPresence(name);
     private static bool IsConsentPresence(string name) => name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined";
     private static string NativeRuleName(string name) => JsonValidator.NormalizeRuleName(name) switch
     {
         "bool" => "boolean",
+        "acceptedif" => "accepted_if", "declinedif" => "declined_if",
         "requiredifaccepted" => "required_if_accepted", "requiredifdeclined" => "required_if_declined",
         "prohibitedifaccepted" => "prohibited_if_accepted", "prohibitedifdeclined" => "prohibited_if_declined",
         "requiredif" => "required_if", "requiredunless" => "required_unless",
@@ -25,6 +26,16 @@ internal sealed partial class FilePolicy
         "missingwith" => "missing_with", "missingwithall" => "missing_with_all", _ => name
     };
     private static object? NativePlain(object? value) => value is JsonElement json ? JsonData.ConvertJson(json) : value;
+    private static bool NativeAcceptance(object? value, bool accepted)
+    {
+        value = NativePlain(value);
+        return value switch
+        {
+            bool boolean => boolean == accepted,
+            string text => accepted ? text is "yes" or "on" or "1" or "true" : text is "no" or "off" or "0" or "false",
+            _ => Arr.Integral(value) && Convert.ToDecimal(value, CultureInfo.InvariantCulture) == (accepted ? 1 : 0)
+        };
+    }
     private static bool NativeBoolean(object? value, string[] parameters)
     {
         value = NativePlain(value);
@@ -45,12 +56,7 @@ internal sealed partial class FilePolicy
             if (parameters.Length < 1) throw new ArgumentException($"Validation rule {name} requires at least 1 parameters.");
             var flag = NativePlain(context.GetNativeValue(parameters[0]));
             var accepted = name.EndsWith("_accepted", StringComparison.Ordinal);
-            var matchesConsent = flag switch
-            {
-                bool booleanFlag => booleanFlag == accepted,
-                string text => accepted ? text is "yes" or "on" or "1" or "true" : text is "no" or "off" or "0" or "false",
-                _ => Arr.Integral(flag) && Convert.ToDecimal(flag, CultureInfo.InvariantCulture) == (accepted ? 1 : 0)
-            };
+            var matchesConsent = NativeAcceptance(flag, accepted);
             if (!matchesConsent) return null;
             var required = name.StartsWith("required_", StringComparison.Ordinal);
             if (IsEmptyNative(value) != required) return null;
@@ -80,6 +86,8 @@ internal sealed partial class FilePolicy
             "missing_unless" when !missing => "The :attribute field must be missing unless :other is :value.",
             "prohibited_if" when !IsEmptyNative(value) => "The :attribute field is prohibited when :other is :value.",
             "prohibited_unless" when !IsEmptyNative(value) => "The :attribute field is prohibited unless :other is in :values.",
+            "accepted_if" when !NativeAcceptance(value, true) => "The :attribute field must be accepted when :other is :value.",
+            "declined_if" when !NativeAcceptance(value, false) => "The :attribute field must be declined when :other is :value.",
             _ => null
         };
     }
