@@ -7,6 +7,26 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void InspectsNamedUniqueAndPrimaryIndexes()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var command = db.CreateCommand();
+        command.CommandText = "create table users(id integer primary key, email text unique, team text); create index users_team_email on users(team, email); create table memberships(user_id, team_id, primary key(user_id, team_id))";
+        command.ExecuteNonQuery();
+        var schema = new SqliteSchemaBuilder(db);
+        Assert.True(schema.HasIndex("users", "USERS_TEAM_EMAIL"));
+        Assert.True(schema.HasIndex("users", new[] { "email" }, "unique"));
+        Assert.True(schema.HasIndex("users", new[] { "id" }, "primary"));
+        Assert.True(schema.HasIndex("users", new[] { "team", "email" }));
+        Assert.False(schema.HasIndex("users", new[] { "email", "team" }));
+        Assert.False(schema.HasIndex("users", "users_team_email", "unique"));
+        Assert.True(schema.HasIndex("memberships", new[] { "user_id", "team_id" }, "primary"));
+        Assert.Single(schema.GetIndexes("memberships").Where(index => index.Primary));
+        Assert.Empty(schema.GetIndexes("missing"));
+    }
+
+    [Fact]
     public void ReportsColumnDefinitionsDefaultsAndGeneration()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

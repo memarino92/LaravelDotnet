@@ -160,6 +160,8 @@ Cursor ordering can reference selected aliases, including `SelectRaw("id + ? as 
 
 `GetColumns(table)` returns typed column metadata with normalized SQLite type definitions, nullability, SQL defaults, primary-key positions, and stored/virtual generation kinds. `GetColumnType(table, column)` returns the base type name. Pass `fullDefinition: true` to retain size and precision. Generated expressions and collations are still pending.
 
+`GetIndexes(table)` returns index names, ordered columns, and unique/primary flags. `HasIndex(table, name)` checks a name case-insensitively. Pass a sequence of columns to match exact column order, and optionally `"unique"` or `"primary"` to restrict the index kind. Expression SQL and partial-index predicates remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

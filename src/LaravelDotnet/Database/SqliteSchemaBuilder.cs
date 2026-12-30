@@ -57,6 +57,60 @@ public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? 
         return columns.All(available.Contains);
     }
 
+    public IReadOnlyList<SqliteIndex> GetIndexes(string table)
+    {
+        var (schema, name) = Parse(table);
+        var entries = new List<(string Name, bool Unique, bool Primary)>();
+        using (var command = connection.CreateCommand())
+        {
+            command.Transaction = transaction;
+            command.CommandText = "select name, \"unique\", origin from pragma_index_list(@name, @schema) order by name";
+            AddParameter(command, "@name", name);
+            AddParameter(command, "@schema", schema);
+            using var reader = command.ExecuteReader();
+            while (reader.Read()) entries.Add((reader.GetString(0), reader.GetInt32(1) != 0, reader.GetString(2) == "pk"));
+        }
+        var indexes = new List<SqliteIndex>();
+        foreach (var entry in entries)
+        {
+            using var command = connection.CreateCommand();
+            command.Transaction = transaction;
+            command.CommandText = "select name from pragma_index_info(@name, @schema) order by seqno";
+            AddParameter(command, "@name", entry.Name);
+            AddParameter(command, "@schema", schema);
+            using var reader = command.ExecuteReader();
+            var fields = new List<string>();
+            while (reader.Read())
+                if (!reader.IsDBNull(0)) fields.Add(reader.GetString(0));
+            indexes.Add(new(entry.Name.ToLowerInvariant(), fields.AsReadOnly(), entry.Unique, entry.Primary));
+        }
+        if (!entries.Any(entry => entry.Primary))
+        {
+            var primary = GetColumns(table).Where(column => column.PrimaryKeyPosition > 0)
+                .OrderBy(column => column.PrimaryKeyPosition).Select(column => column.Name).ToArray();
+            if (primary.Length > 0) indexes.Add(new("primary", primary, true, true));
+        }
+        return indexes;
+    }
+
+    public bool HasIndex(string table, string name, string? type = null) =>
+        GetIndexes(table).Any(index => string.Equals(index.Name, name, StringComparison.OrdinalIgnoreCase) && MatchesType(index, type));
+
+    public bool HasIndex(string table, IEnumerable<string> columns, string? type = null)
+    {
+        ArgumentNullException.ThrowIfNull(columns);
+        var names = columns.ToArray();
+        return GetIndexes(table).Any(index => index.Columns.SequenceEqual(names) && MatchesType(index, type));
+    }
+
+    private static bool MatchesType(SqliteIndex index, string? type) => type?.ToLowerInvariant() switch
+    {
+        null => true,
+        "primary" => index.Primary,
+        "unique" => index.Unique,
+        _ => false
+    };
+
     private static (string Schema, string Table) Parse(string name)
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
