@@ -7,6 +7,45 @@ namespace LaravelDotnet.Tests.Support;
 
 public sealed class UrlValidationTests
 {
+    [Fact]
+    public void UrlCategoriesMatchPinnedPredicatesForEveryUnicodeScalar()
+    {
+        using var source = typeof(Str).Assembly.GetManifestResourceStream("LaravelDotnet.Support.UnicodeTextProperties")!;
+        using var metadata = JsonDocument.Parse(source);
+        using var digest = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
+        Span<byte> buffer = stackalloc byte[2];
+        for (var code = 0; code <= 0x10ffff; code++)
+        {
+            if (code is >= 0xd800 and <= 0xdfff) continue;
+            var flags = UnicodeTextProperties.Flags(code);
+            buffer[0] = (byte)(((flags & 16) != 0 ? 1 : 0) | ((flags & 32) != 0 ? 2 : 0) | ((flags & 2) != 0 ? 4 : 0) | ((flags & 64) != 0 ? 8 : 0));
+            buffer[1] = (byte)UnicodeTextProperties.AsciiCaseEquivalent(code);
+            digest.AppendData(buffer);
+        }
+        Assert.Equal(metadata.RootElement.GetProperty("urlSha256").GetString(), Convert.ToHexStringLower(digest.GetHashAndReset()));
+    }
+    [Fact]
+    public void SharedHelperAndJsonRulesMatchNativeProtocolAndUnicodeReferences()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "native-urls.json")));
+        var count = 0;
+        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            var origin = row.GetProperty("source").GetString()!;
+            if (!origin.StartsWith("testValidateUrl", StringComparison.Ordinal) && origin is not ("urlProtocolPatterns" or "urlUnicodePositions")) continue;
+            count++;
+            var rule = row.GetProperty("rules").EnumerateObject().Single();
+            var declaration = rule.Value.GetString()!;
+            var colon = declaration.IndexOf(':');
+            var protocols = colon < 0 ? [] : JsonValidator.ParseFileParameters(declaration[(colon + 1)..]);
+            var value = row.GetProperty("input").GetProperty(rule.Name).GetString()!;
+            var expected = row.GetProperty("valid").GetBoolean();
+            Assert.Equal(expected, Str.IsUrl(value, protocols));
+            var errors = new JsonValidator(new Dictionary<string, string> { [rule.Name] = declaration }).Validate(row.GetProperty("input"));
+            Assert.Equal(expected, errors.Count == 0);
+        }
+        Assert.Equal(317, count);
+    }
     public static IEnumerable<object[]> Cases()
     {
         using var source = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "url-validation.json")));
@@ -43,10 +82,10 @@ public sealed class UrlValidationTests
     [InlineData("http://[::𝒂]", false)]
     public void AdditionalAddressAndEncodingCases(string value, bool expected) => Assert.Equal(expected, Str.IsUrl(value));
     [Fact]
-    public void ProtocolOverridesAreLiteralAndCaseInsensitive()
+    public void ProtocolOverridesArePatternsAndCaseInsensitive()
     {
         Assert.True(Str.IsUrl("foo://bar", "https", "foo")); Assert.False(Str.IsUrl("http://laravel.com", "https"));
-        Assert.True(Str.IsUrl("FOO://bar", "foo")); Assert.False(Str.IsUrl("foo://bar", "f.*"));
+        Assert.True(Str.IsUrl("FOO://bar", "foo")); Assert.True(Str.IsUrl("foo://bar", "f.*"));
         var validator = new JsonValidator(new Dictionary<string, string> { ["url"] = "url:https,foo" });
         Assert.Equal(0, validator.Validate(JsonSerializer.SerializeToElement(new { url = "foo://bar" })).Count);
         Assert.NotEmpty(validator.Validate(JsonSerializer.SerializeToElement(new { url = "http://laravel.com" })).All());

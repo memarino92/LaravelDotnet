@@ -174,7 +174,7 @@ internal sealed partial class FilePolicy
                 case "list" or "array_keys" or "required_array_keys" or "in_array_keys": error = ArrayShapeError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "string" or "integer" or "numeric" or "decimal": error = JsonValidator.NativeScalarError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "ascii" or "alpha" or "alpha_num" or "alpha_dash" or "lowercase" or "uppercase" or "base64": error = JsonValidator.NativeTextError(rule.Name, NativePlain(value), rule.Parameters); break;
-                case "ip" or "ipv4" or "ipv6" or "mac_address" or "hex_color" or "uuid" or "ulid": error = JsonValidator.NativeIdentifierError(rule.Name, NativePlain(value), rule.Parameters); break;
+                case "ip" or "ipv4" or "ipv6" or "mac_address" or "hex_color" or "uuid" or "ulid" or "url": error = JsonValidator.NativeIdentifierError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "digits" or "digits_between" or "min_digits" or "max_digits": error = JsonValidator.NativeDigitsError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "multiple_of": error = JsonValidator.NativeMultipleOfError(NativePlain(value), rule.Parameters); break;
                 case "gt" or "gte" or "lt" or "lte":
