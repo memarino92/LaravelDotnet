@@ -7,6 +7,27 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void InspectsCompositeForeignKeysAndReferentialActions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var command = db.CreateCommand();
+        command.CommandText = "create table parents(a, b, primary key(a,b)); create table children(x, y, foreign key(x,y) references parents(a,b) on update cascade on delete set null)";
+        command.ExecuteNonQuery();
+        var schema = new SqliteSchemaBuilder(db);
+        var key = Assert.Single(schema.GetForeignKeys("children"));
+        Assert.Equal(new[] { "x", "y" }, key.Columns);
+        Assert.Equal("parents", key.ForeignTable);
+        Assert.Equal(new[] { "a", "b" }, key.ForeignColumns);
+        Assert.Equal("cascade", key.OnUpdate);
+        Assert.Equal("set null", key.OnDelete);
+        Assert.Null(key.Name);
+        Assert.True(schema.HasForeignKey("children", ["x", "y"]));
+        Assert.False(schema.HasForeignKey("children", ["y", "x"]));
+        Assert.Empty(schema.GetForeignKeys("missing"));
+    }
+
+    [Fact]
     public void InspectsNamedUniqueAndPrimaryIndexes()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

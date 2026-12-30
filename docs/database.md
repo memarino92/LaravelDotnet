@@ -162,6 +162,8 @@ Cursor ordering can reference selected aliases, including `SelectRaw("id + ? as 
 
 `GetIndexes(table)` returns index names, ordered columns, and unique/primary flags. `HasIndex(table, name)` checks a name case-insensitively. Pass a sequence of columns to match exact column order, and optionally `"unique"` or `"primary"` to restrict the index kind. Expression SQL and partial-index predicates remain pending.
 
+`GetForeignKeys(table)` returns ordered local/referenced columns, referenced tables, and normalized update/delete actions. `HasForeignKey(table, columns)` checks an exact local-column sequence. SQLite metadata supplies no constraint names or foreign schemas, so those properties are null. Omitted referenced columns are represented by null entries.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

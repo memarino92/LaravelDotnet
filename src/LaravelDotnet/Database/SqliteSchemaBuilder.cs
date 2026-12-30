@@ -103,6 +103,34 @@ public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? 
         return GetIndexes(table).Any(index => index.Columns.SequenceEqual(names) && MatchesType(index, type));
     }
 
+    public IReadOnlyList<SqliteForeignKey> GetForeignKeys(string table)
+    {
+        var (schema, name) = Parse(table);
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "select id, seq, \"table\", \"from\", \"to\", on_update, on_delete from pragma_foreign_key_list(@name, @schema) order by id, seq";
+        AddParameter(command, "@name", name);
+        AddParameter(command, "@schema", schema);
+        using var reader = command.ExecuteReader();
+        var rows = new List<(int Id, string Table, string Column, string? ForeignColumn, string Update, string Delete)>();
+        while (reader.Read())
+            rows.Add((reader.GetInt32(0), reader.GetString(2), reader.GetString(3),
+                reader.IsDBNull(4) ? null : reader.GetString(4), reader.GetString(5), reader.GetString(6)));
+        return rows.GroupBy(row => row.Id).Select(group =>
+        {
+            var first = group.First();
+            return new SqliteForeignKey(group.Select(row => row.Column).ToArray(), first.Table,
+                group.Select(row => row.ForeignColumn).ToArray(), first.Update.ToLowerInvariant(), first.Delete.ToLowerInvariant());
+        }).ToArray();
+    }
+
+    public bool HasForeignKey(string table, IEnumerable<string> columns)
+    {
+        ArgumentNullException.ThrowIfNull(columns);
+        var names = columns.ToArray();
+        return GetForeignKeys(table).Any(key => key.Columns.SequenceEqual(names));
+    }
+
     private static bool MatchesType(SqliteIndex index, string? type) => type?.ToLowerInvariant() switch
     {
         null => true,
