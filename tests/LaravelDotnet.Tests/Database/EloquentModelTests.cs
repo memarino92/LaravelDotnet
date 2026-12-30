@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class AccessorUser : Model
+    {
+        protected override IReadOnlyCollection<string> Appends => ["display_name"];
+        protected override IReadOnlyDictionary<string, ModelAttribute> AttributeAccessors => new Dictionary<string, ModelAttribute>
+        {
+            ["name"] = new(Get: value => ((string?)value)?.ToUpperInvariant(),
+                Set: value => ((string?)value)?.Trim()),
+            ["display_name"] = new(Get: _ => "User " + GetAttribute("name"))
+        };
+    }
+
+    [Fact]
+    public void AppliesAccessorsMutatorsAndAppendedVisibility()
+    {
+        var user = new AccessorUser();
+        user["name"] = " Taylor ";
+        Assert.Equal("Taylor", user.GetAttributes()["name"]);
+        Assert.Equal("TAYLOR", user["name"]);
+        Assert.Equal("User TAYLOR", user["display_name"]);
+        Assert.Equal("User TAYLOR", user.ToDictionary()["display_name"]);
+        user.MakeHidden("display_name");
+        Assert.False(user.ToDictionary().ContainsKey("display_name"));
+        Assert.False(user.GetAttributes().ContainsKey("display_name"));
+        user.Append("name");
+        Assert.Equal(1, user.ToDictionary().Count);
+    }
 
     [Fact]
     public void SerializesVisibleLoadedRelationsAndStopsCircularGraphs()

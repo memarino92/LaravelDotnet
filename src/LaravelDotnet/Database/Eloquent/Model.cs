@@ -186,6 +186,16 @@ public abstract class Model
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];
     protected virtual IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>();
+    protected virtual IReadOnlyDictionary<string, ModelAttribute> AttributeAccessors => new Dictionary<string, ModelAttribute>();
+    protected virtual IReadOnlyCollection<string> Appends => [];
+    private readonly HashSet<string> appended = new(StringComparer.Ordinal);
+
+    public Model Append(params string[] names)
+    {
+        Array.ForEach(names, name => ArgumentException.ThrowIfNullOrEmpty(name));
+        appended.UnionWith(names);
+        return this;
+    }
     protected virtual string DateFormat => "yyyy-MM-dd HH:mm:ss";
     protected virtual IReadOnlyCollection<string> Hidden => [];
     protected virtual IReadOnlyCollection<string> Visible => [];
@@ -230,7 +240,7 @@ public abstract class Model
         var excluded = hidden ?? new HashSet<string>(Hidden, StringComparer.Ordinal);
         var included = visible ?? new HashSet<string>(Visible, StringComparer.Ordinal);
         bool IsVisible(string key) => !excluded.Contains(key) && (included.Count == 0 || included.Contains(key));
-        var result = attributes.Keys.Where(IsVisible)
+        var result = attributes.Keys.Concat(Appends).Concat(appended).Distinct(StringComparer.Ordinal).Where(IsVisible)
             .ToDictionary(key => key, GetAttribute, StringComparer.Ordinal);
         if (!path.Add(this)) return result;
         try
@@ -285,8 +295,13 @@ public abstract class Model
         set => SetAttribute(key, value);
     }
 
-    public object? GetAttribute(string key) => attributes.TryGetValue(key, out var value)
-        ? CastAttribute(key, value) : relations.GetValueOrDefault(key);
+    public object? GetAttribute(string key)
+    {
+        attributes.TryGetValue(key, out var value);
+        if (AttributeAccessors.TryGetValue(key, out var accessor) && accessor.Get is not null)
+            return accessor.Get(value);
+        return attributes.ContainsKey(key) ? CastAttribute(key, value) : relations.GetValueOrDefault(key);
+    }
     public object? GetOriginal(string key, object? defaultValue = null) =>
         original.TryGetValue(key, out var value) ? CastAttribute(key, value) : defaultValue;
     public IReadOnlyDictionary<string, object?> GetAttributes() => Snapshot(attributes);
@@ -296,6 +311,11 @@ public abstract class Model
     public Model SetAttribute(string key, object? value)
     {
         ArgumentException.ThrowIfNullOrEmpty(key);
+        if (AttributeAccessors.TryGetValue(key, out var accessor) && accessor.Set is not null)
+        {
+            attributes[key] = accessor.Set(value);
+            return this;
+        }
         if (key.Contains("->", StringComparison.Ordinal))
         {
             var segments = key.Split("->", StringSplitOptions.None);
