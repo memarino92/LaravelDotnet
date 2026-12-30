@@ -9,16 +9,30 @@ public sealed partial class JsonValidator
     public ValidatedInput Safe(JsonElement input, bool excludeUnvalidatedArrayKeys = false) =>
         new(Validated(input, excludeUnvalidatedArrayKeys));
 
+    public ValidatedInput Safe(JsonElement input, IPresenceVerifier verifier, bool excludeUnvalidatedArrayKeys = false) =>
+        new(Validated(input, verifier, excludeUnvalidatedArrayKeys));
+
     /// <summary>Validates and selects only the named validated fields.</summary>
     public Dictionary<string, object?> Safe(JsonElement input, string[] keys, bool excludeUnvalidatedArrayKeys = false) =>
         Safe(input, excludeUnvalidatedArrayKeys).Only(keys);
+
+    public Dictionary<string, object?> Safe(JsonElement input, string[] keys, IPresenceVerifier verifier, bool excludeUnvalidatedArrayKeys = false) =>
+        Safe(input, verifier, excludeUnvalidatedArrayKeys).Only(keys);
 
     /// <summary>Validates once, throws on errors, and returns only values addressed by the rules.</summary>
     /// <param name="input">The JSON object or array to validate.</param>
     /// <param name="excludeUnvalidatedArrayKeys">Restrict array/list parents with child rules to those child values.</param>
     public Dictionary<string, object?> Validated(JsonElement input, bool excludeUnvalidatedArrayKeys = false)
+        => ExtractValidated(RunValidation(input), excludeUnvalidatedArrayKeys);
+
+    public Dictionary<string, object?> Validated(JsonElement input, IPresenceVerifier verifier, bool excludeUnvalidatedArrayKeys = false)
     {
-        var run = RunValidation(input);
+        ArgumentNullException.ThrowIfNull(verifier);
+        return ExtractValidated(RunValidation(input, verifier), excludeUnvalidatedArrayKeys);
+    }
+
+    private static Dictionary<string, object?> ExtractValidated(ValidationRun run, bool excludeUnvalidatedArrayKeys)
+    {
         if (run.Errors.Count > 0) throw new ValidationException(run.Errors);
         var parents = new HashSet<string>(StringComparer.Ordinal);
         if (excludeUnvalidatedArrayKeys)

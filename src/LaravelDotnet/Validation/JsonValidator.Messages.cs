@@ -171,6 +171,7 @@ public sealed partial class JsonValidator
 
         private static string?[] MessageParameters(Check check, Field field, string[] path)
         {
+            if (check.Database is { } database) return (string?[])database.Parameters.Clone();
             static string Reference(string[] keys) => string.Join('.', keys.Select(key => key.Replace(".", @"\.").Replace("*", @"\*")));
             if (check.Custom is not null) return (string?[])check.Parameters!.Clone();
             if (check.Condition is { } condition)

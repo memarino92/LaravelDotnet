@@ -14,7 +14,25 @@ var distinctMatches = verifier.GetMultiCount("users", "id", new[] { 1, 2, 2 });
 
 Extra conditions support equality, the exact `"NULL"` / `"NOT_NULL"` markers, and `"!value"` for inequality. An `Action<SqliteQueryBuilder>` value contributes a grouped condition; its dictionary key is ignored. Primary integer and boolean lookup values become strings, following Laravel. SQLite selectors such as `payload->number` or `payload->items[0]->name` extract JSON and cast it to text for primary presence comparisons. Extra JSON conditions retain their native SQL types.
 
-For named connections, construct the verifier with a `Func<string?, DbConnection>` that resolves the application's write connections, and pass `connectionName` on each count call. An optional transaction resolver supplies the transaction for the selected connection. Selection is per call; the verifier has no mutable current-connection setting. It does not open, close or dispose connections or transactions. Database errors propagate. This verifier is the foundation for the subsequent `exists`/`unique` rule integration.
+For named connections, construct the verifier with a `Func<string?, DbConnection>` that resolves the application's write connections, and pass `connectionName` on each count call. An optional transaction resolver supplies the transaction for the selected connection. Selection is per call; the verifier has no mutable current-connection setting. It does not open, close or dispose connections or transactions. Database errors propagate.
+
+Configure `options.PresenceVerifier` to use `exists` and `unique` in rule strings:
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["user_id"] = "required|integer|exists:users,id",
+    ["email"] = "required|string|unique:users,email"
+}, options => options.PresenceVerifier = new SqlitePresenceVerifier(connection, transaction));
+```
+
+`exists:users,id` requires a matching row. Arrays and objects use distinct input values and a distinct multi-count; empty containers pass without a database call. `unique:users,email` requires no matching rows. Both skip missing/blank/nullable fields according to the usual rules, and skip a field that already has an error. Missing verifier configuration throws when a database query is actually needed. Default failures use Laravel's selected-value and already-taken messages and support the custom message formatter.
+
+Omit the column or use the exact `NULL` column marker to infer it. A wildcard field such as `users.*.email` infers `email` when its final segment is nonnumeric. Ordinary dotted fields retain their complete name, so use an explicit column for `profile.email`. A table prefix such as `tenant.users` selects connection `tenant` and table `users`; table strings identify database tables rather than .NET model class names.
+
+`unique:users,email,42,id` ignores record 42. An ignored-ID parameter wrapped in brackets, such as `[users.*.id]`, reads the corresponding input field. Unique-rule parameters bind wildcards to the current row. Ignore values recognize case-insensitive `null`, normalize valid integer spelling, and follow Laravel's slash removal. Use trusted server-side identifiers for uniqueness exclusions. Additional `column,value` pairs start after the column for `exists`, or after the ignored ID and its column for `unique`. They support the verifier's null/inequality markers; repeated columns remain separate AND conditions. Use database constraints to enforce uniqueness when writing data.
+
+`Validate`, `ValidateOrThrow`, `Validated`, and `Safe` also accept a per-call `IPresenceVerifier` that overrides constructor configuration. `WithJsonValidation` uses an explicitly configured verifier first; otherwise it lazily resolves `IPresenceVerifier` from the current request's services only when needed and reuses it for that validation run. Register the verifier with a suitable connection-owning service scope; no database services are resolved for skipped presence checks.
 
 Configure inline messages and display labels with `JsonValidationOptions.Messages` and `Attributes`. Both are copied at construction and work with `JsonValidator` and `WithJsonValidation`:
 

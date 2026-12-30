@@ -6,6 +6,9 @@ public sealed class JsonValidationOptions
     /// <summary>Stops processing further fields after the first field with errors.</summary>
     public bool StopOnFirstFailure { get; set; }
 
+    /// <summary>The database counter used by exists and unique. Endpoints can resolve a scoped verifier when omitted.</summary>
+    public IPresenceVerifier? PresenceVerifier { get; set; }
+
     /// <summary>Callbacks run in registration order after field rules and exclusions, even when rules fail.</summary>
     public IList<Action<JsonValidationContext>> After { get; } = new List<Action<JsonValidationContext>>();
 

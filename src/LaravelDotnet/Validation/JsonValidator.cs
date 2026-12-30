@@ -21,14 +21,14 @@ public sealed partial class JsonValidator
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
         Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
-        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom
+        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
         MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null,
         ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null, Segment[]? DistinctPath = null,
-        string Name = "", string?[]? MessageParameters = null);
+        string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null);
     private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -39,6 +39,7 @@ public sealed partial class JsonValidator
     }
     private readonly Field[] fields;
     private readonly bool stopOnFirstFailure;
+    private readonly IPresenceVerifier? presenceVerifier;
     private readonly Action<JsonValidationContext>[] after;
     private readonly ValidationMessages messages;
     private readonly ConditionalRegistration[] conditions;
@@ -50,6 +51,9 @@ public sealed partial class JsonValidator
         public Field[] Fields { get; set; } = fields;
         public ValidationMessages Messages { get; } = messages;
         public MessageBag Errors { get; } = new();
+        public IPresenceVerifier? PresenceVerifier { get; set; }
+        public Func<IPresenceVerifier?>? ResolvePresence { get; init; }
+        public HashSet<string> WildcardAttributes { get; } = new(StringComparer.Ordinal);
         public List<ResolvedField> Resolved { get; } = [];
         public List<string[]> Exclusions { get; } = [];
         public HashSet<string> RemovedRules { get; } = new(StringComparer.Ordinal);
@@ -66,6 +70,7 @@ public sealed partial class JsonValidator
     {
         var options = new JsonValidationOptions();
         configure?.Invoke(options);
+        presenceVerifier = options.PresenceVerifier;
         messages = new ValidationMessages(options.Messages, options.Attributes, options.Values, options.Replacers);
         stopOnFirstFailure = options.StopOnFirstFailure;
         after = options.After.ToArray();
@@ -86,11 +91,21 @@ public sealed partial class JsonValidator
 
     public MessageBag Validate(JsonElement input) => RunValidation(input).Errors;
 
-    private ValidationRun RunValidation(JsonElement input)
+    /// <summary>Validates using a per-call database verifier, overriding the configured verifier.</summary>
+    public MessageBag Validate(JsonElement input, IPresenceVerifier verifier)
+    {
+        ArgumentNullException.ThrowIfNull(verifier);
+        return RunValidation(input, verifier).Errors;
+    }
+
+    internal MessageBag Validate(JsonElement input, Func<IPresenceVerifier?> resolvePresence) =>
+        RunValidation(input, resolvePresence: resolvePresence).Errors;
+
+    private ValidationRun RunValidation(JsonElement input, IPresenceVerifier? verifier = null, Func<IPresenceVerifier?>? resolvePresence = null)
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
-        var run = new ValidationRun(input, fields, messages);
+        var run = new ValidationRun(input, fields, messages) { PresenceVerifier = verifier ?? presenceVerifier, ResolvePresence = resolvePresence };
         // Laravel appends wildcard expansions after explicit rules, preserving each group's order.
         foreach (var field in fields.OrderBy(field => field.Path.Any(segment => segment.Wildcard)))
             Visit(field, 0, new string[field.Path.Length], input, run);
@@ -121,6 +136,12 @@ public sealed partial class JsonValidator
         if (errors.Count > 0) throw new ValidationException(errors);
     }
 
+    public void ValidateOrThrow(JsonElement input, IPresenceVerifier verifier)
+    {
+        var errors = Validate(input, verifier);
+        if (errors.Count > 0) throw new ValidationException(errors);
+    }
+
     private static string NormalizeRuleName(string name) => name.Replace("_", "").ToLowerInvariant();
 
     private static Check ParseRule(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules)
@@ -144,6 +165,9 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name is "exists" or "unique")
+            return new Check(name == "exists" ? Rule.Exists : Rule.Unique,
+                Database: DatabaseRule.Parse(name == "unique", colon < 0 ? null : token[(colon + 1)..]));
         Rule? conditional = name.Replace("_", "") switch
         {
             "requiredif" => Rule.RequiredIf, "requiredunless" => Rule.RequiredUnless,
@@ -292,6 +316,7 @@ public sealed partial class JsonValidator
     {
         if (depth == field.Path.Length)
         {
+            if (field.Path.Any(segment => segment.Wildcard)) run.WildcardAttributes.Add(JsonSerializer.Serialize(path));
             run.Resolved.Add(new ResolvedField(field, (string[])path.Clone()));
             return;
         }
@@ -361,6 +386,7 @@ public sealed partial class JsonValidator
                 or Rule.PresentIf or Rule.PresentUnless or Rule.MissingIf or Rule.MissingUnless or Rule.AcceptedIf or Rule.DeclinedIf;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
+            if (rule is Rule.Exists or Rule.Unique && errors.Has(key)) continue;
             if (check.Custom is { } custom)
             {
                 var parameters = check.Parameters!;
@@ -377,6 +403,7 @@ public sealed partial class JsonValidator
             var error = rule switch
             {
                 Rule.Present when missing => "must be present.",
+                Rule.Exists or Rule.Unique when !check.Database!.Passes(path, value, run) => "database presence failed.",
                 Rule.Missing when !missing => "must be missing.",
                 Rule.Prohibited when !IsEmpty(value, blank) => "is prohibited.",
                 Rule.Prohibits when !IsEmpty(value, blank) => ConditionalFieldError(check, field, path, root, run.Messages),
@@ -445,8 +472,8 @@ public sealed partial class JsonValidator
             };
             if (error is null)
                 continue;
-            errors.Add(key, run.Messages.Format(check, field, path, value, run, rule == Rule.Membership
-                ? "The selected :attribute is invalid." : "The :attribute field " + error));
+            errors.Add(key, run.Messages.Format(check, field, path, value, run, rule is Rule.Membership or Rule.Exists
+                ? "The selected :attribute is invalid." : rule == Rule.Unique ? "The :attribute has already been taken." : "The :attribute field " + error));
             if (implicitRule || field.Bail)
                 break;
         }
