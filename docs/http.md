@@ -2,6 +2,12 @@
 
 ## Sessions
 
+`Put(values)` writes multiple keys, including dotted paths. `Replace(values)` updates those keys while preserving the rest of the session, as in Laravel. `Only(keys)` selects top-level keys; `Except(keys)` copies session data with selected top-level or dotted paths removed. Neither selection changes the session.
+
+`Remember<T>(key, factory)` stores and returns the factory result when a value is missing or null. Existing values, including false and zero, skip the factory. `Increment` and `Decrement` update and return signed 64-bit counters, starting at zero for missing or null values; overflow throws. These operations use ASP.NET Core session's request consistency and do not add cross-request atomic locking. `Remove<T>` retrieves and removes a value, like `Pull<T>`.
+
+`Exists(keys)` requires all keys to exist, including null values. `Has(keys)` requires all values to be non-null; `HasAny(keys)` requires at least one non-null value. `Missing(keys)` reports whether any requested key is absent. These behaviors follow the [pinned Laravel session tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Session/SessionStoreTest.php).
+
 `FlashInputAsync(except: ["password"])` snapshots body/query input into the next request’s old-input data, excluding uploaded files and specified keys. Read it with `GetOldInput<T>(key, fallback)` or inspect `HasOldInput(key)`. `FlashInput(values)` stores an explicit input snapshot. `RequestInput.Input()` returns body/query values without files.
 
 Dotted keys such as `profile.name` read, write, and remove nested JSON object and indexed array values. Existing literal dotted session keys retain exact-key precedence for compatibility. Removing an interior array index preserves the remaining numeric keys, matching Laravel array semantics.
