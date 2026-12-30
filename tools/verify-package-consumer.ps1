@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var choices = new FileValidator(new Dictionary<string, string> { ["status"] = "in:open,pending|not_in:blocked", ["copy"] = "file" });
+if (choices.Validate(new Dictionary<string, object?> { ["status"] = "open", ["copy"] = file }).Count != 0 || choices.Validate(new Dictionary<string, object?> { ["status"] = "blocked", ["copy"] = file }).Count != 1) throw new Exception("Packaged native membership validation failed.");
 var emails = new FileValidator(new Dictionary<string, string> { ["contact"] = "email:rfc,dns", ["copy"] = "file" }, options => options.EmailDnsResolver = (_, _) => new([new("MX", "mail.example.net")]));
 if (emails.Validate(new Dictionary<string, object?> { ["contact"] = "person@example.net", ["copy"] = file }).Count != 0 || emails.Validate(new Dictionary<string, object?> { ["contact"] = "invalid", ["copy"] = file }).Count != 1) throw new Exception("Packaged native email validation failed.");
 var activeUrls = new FileValidator(new Dictionary<string, string> { ["link"] = "active_url", ["copy"] = "file" }, options => options.ActiveUrlResolver = host => host == "Example.COM.");

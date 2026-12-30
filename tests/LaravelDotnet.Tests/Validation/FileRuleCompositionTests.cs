@@ -120,7 +120,7 @@ public sealed class FileRuleCompositionTests
         {
             options.CustomRules["inspect"] = new JsonValidationRule(context =>
             {
-                Assert.Equal(new string?[] { null, "a,b", null }, context.Parameters);
+                Assert.Equal(new string?[] { "", "a,b", "" }, context.Parameters);
                 Assert.Equal("A", Assert.IsType<JsonElement>(context.GetNativeValue("metadata.rows.0.code")).GetString());
                 Assert.Null(context.GetNativeValue("metadata.rows.00.code"));
                 Assert.Null(context.GetNativeValue("absent"));

@@ -125,7 +125,7 @@ public sealed class CustomValidationRuleTests
     {
         var validator = new JsonValidator(new Dictionary<string, string> { ["value"] = "custom:\"a,b\",,\"\",*.age" }, options =>
             options.CustomRules.Add("custom", new JsonValidationRule(context =>
-                Assert.Equal(new string?[] { "a,b", null, "", "*.age" }, context.Parameters))));
+                Assert.Equal(new string?[] { "a,b", "", "", "*.age" }, context.Parameters))));
         Assert.Equal(0, validator.Validate(Parse("{\"value\":1}")).Count);
     }
 
