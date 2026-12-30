@@ -13,6 +13,12 @@ namespace LaravelDotnet.Tests.Auth;
 
 public sealed class CookieAuthenticationTests
 {
+    private sealed class RequestCredentials : ICredentialProvider
+    {
+        public Task<ClaimsPrincipal?> AuthenticateAsync(IReadOnlyDictionary<string, object?> credentials,
+            CancellationToken cancellationToken = default) => Task.FromResult<ClaimsPrincipal?>(
+                new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "42")], "web")));
+    }
     [Fact]
     public async Task CookieGuardsAuthenticateSubsequentRequestsAndSignOut()
     {
@@ -27,6 +33,12 @@ public sealed class CookieAuthenticationTests
         builder.Services.AddLaravelAuthorization((_, gate) => gate.Define("view", (_, _) => true));
         await using var app = builder.Build();
         app.UseAuthentication();
+        app.MapPost("/once", async (AuthenticationManager manager, HttpContext context) =>
+        {
+            var guard = manager.Guard("web");
+            await guard.OnceAsync(new RequestCredentials(), new Dictionary<string, object?>());
+            return Results.Text((await guard.IdAsync()) + ":" + context.User.FindFirst(ClaimTypes.NameIdentifier)!.Value);
+        });
         app.MapPost("/login", async (AuthenticationManager manager) =>
         {
             var user = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "42")], "web"));
@@ -45,6 +57,12 @@ public sealed class CookieAuthenticationTests
         await app.StartAsync();
         using var handler = new HttpClientHandler { CookieContainer = new CookieContainer() };
         using var client = new HttpClient(handler) { BaseAddress = new Uri(app.Urls.Single()) };
+        Assert.Equal("guest", await client.GetStringAsync("/user"));
+        using (var once = await client.PostAsync("/once", null))
+        {
+            Assert.Equal("42:42", await once.Content.ReadAsStringAsync());
+            Assert.False(once.Headers.Contains("Set-Cookie"));
+        }
         Assert.Equal("guest", await client.GetStringAsync("/user"));
         using (var unauthenticated = await client.GetAsync("/authenticated"))
             Assert.Equal(HttpStatusCode.Unauthorized, unauthenticated.StatusCode);

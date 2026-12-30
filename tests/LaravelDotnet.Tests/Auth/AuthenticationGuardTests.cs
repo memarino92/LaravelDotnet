@@ -9,6 +9,25 @@ namespace LaravelDotnet.Tests.Auth;
 
 public sealed class AuthenticationGuardTests
 {
+    private sealed class ValidatedCredentials : ICredentialProvider
+    {
+        public int Rehashes { get; private set; }
+        public bool FailRehash { get; set; }
+        public Task<ClaimsPrincipal?> AuthenticateAsync(IReadOnlyDictionary<string, object?> credentials, CancellationToken cancellationToken = default) =>
+            Task.FromResult<ClaimsPrincipal?>(credentials.GetValueOrDefault("password") as string == "correct"
+                ? new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "42")], "test")) : null);
+        public async Task<CredentialValidationResult?> ValidateCredentialsAsync(IReadOnlyDictionary<string, object?> credentials, CancellationToken cancellationToken = default)
+        {
+            var principal = await AuthenticateAsync(credentials, cancellationToken);
+            return principal is null ? null : new CredentialValidationResult(principal, (_, token) =>
+            {
+                token.ThrowIfCancellationRequested();
+                if (FailRehash) throw new InvalidOperationException("rehash failed");
+                Rehashes++;
+                return Task.CompletedTask;
+            });
+        }
+    }
     private sealed class Credentials : ICredentialProvider
     {
         public Task<ClaimsPrincipal?> AuthenticateAsync(IReadOnlyDictionary<string, object?> credentials, CancellationToken cancellationToken = default)
@@ -101,5 +120,135 @@ public sealed class AuthenticationGuardTests
         await guard.LogoutAsync();
         Assert.True(await guard.GuestAsync());
         Assert.False(context.User.Identity!.IsAuthenticated);
+    }
+
+    // AuthGuardTest::testLoginOnceSetsUser/testLoginOnceFailure/testSetUserFiresAuthenticatedEvent.
+    [Fact]
+    public async Task OnceAuthenticatesAndRehashesWithoutRequiringAnyHandler()
+    {
+        var context = new DefaultHttpContext(); // No authentication services registered.
+        var events = new LaravelDotnet.Events.EventDispatcher();
+        var observed = new List<string>();
+        events.Listen<AuthenticationAttempting>(message => { Assert.False(message.Remember); observed.Add("attempting"); });
+        events.Listen<AuthenticationValidated>(_ => { observed.Add("validated"); });
+        events.Listen<AuthenticationAuthenticated>(_ => { observed.Add("authenticated"); });
+        events.Listen<AuthenticationLogin>(_ => { observed.Add("login"); });
+        var guard = new AuthenticationGuard(context, "web", events);
+        var provider = new ValidatedCredentials();
+        Assert.True(await guard.OnceAsync(provider, new Dictionary<string, object?> { ["password"] = "correct" }));
+        Assert.Equal(1, provider.Rehashes);
+        Assert.Equal("42", await guard.IdAsync());
+        Assert.Same(context.User, await guard.UserAsync());
+        Assert.Equal(new[] { "attempting", "validated", "authenticated" }, observed);
+        Assert.False(context.Response.Headers.ContainsKey("Set-Cookie"));
+    }
+
+    [Fact]
+    public async Task SuccessfulOnceDoesNotReplaceTheHandlersExistingSession()
+    {
+        var authentication = new AuthenticationService();
+        using var services = new ServiceCollection().AddSingleton<IAuthenticationService>(authentication).BuildServiceProvider();
+        var context = new DefaultHttpContext { RequestServices = services };
+        var guard = new AuthenticationGuard(context, "web");
+        var previous = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "previous")], "web"));
+        await guard.LoginAsync(previous, remember: true);
+        Assert.True(await guard.OnceAsync(new ValidatedCredentials(), new Dictionary<string, object?> { ["password"] = "correct" }));
+        Assert.Equal("42", await guard.IdAsync());
+        Assert.Same(previous, authentication.User);
+        Assert.True(authentication.Remember);
+        Assert.Same(guard, guard.ForgetUser());
+        Assert.Same(previous, await guard.UserAsync());
+        Assert.Equal(1, authentication.Reads);
+    }
+
+    [Fact]
+    public async Task FailedOncePreservesTheRequestUserAndDoesNotRehash()
+    {
+        var context = new DefaultHttpContext();
+        var events = new LaravelDotnet.Events.EventDispatcher();
+        var failures = 0;
+        events.Listen<AuthenticationFailed>(_ => { failures++; });
+        var guard = new AuthenticationGuard(context, "web", events);
+        var previous = new ClaimsPrincipal(new ClaimsIdentity("existing"));
+        guard.SetUser(previous);
+        var provider = new ValidatedCredentials();
+        Assert.False(await guard.OnceAsync(provider, new Dictionary<string, object?> { ["password"] = "wrong" }));
+        Assert.Same(previous, await guard.UserAsync());
+        Assert.Same(previous, context.User);
+        Assert.Equal(0, provider.Rehashes);
+        Assert.Equal(1, failures);
+    }
+
+    [Fact]
+    public async Task SetUserFiresAuthenticatedAndResolvesFromTheRequestCache()
+    {
+        var context = new DefaultHttpContext();
+        var events = new LaravelDotnet.Events.EventDispatcher();
+        var principal = new ClaimsPrincipal(new ClaimsIdentity("test"));
+        var observed = 0;
+        events.Listen<AuthenticationAuthenticated>(message => { Assert.Same(principal, message.User); Assert.Equal("web", message.Scheme); observed++; });
+        var guard = new AuthenticationGuard(context, "web", events);
+        Assert.Same(guard, guard.SetUser(principal));
+        Assert.True(await guard.CheckAsync());
+        Assert.Same(principal, context.User);
+        Assert.Same(principal, await guard.UserAsync());
+        Assert.Equal(1, observed);
+        guard.SetUser(principal);
+        Assert.Equal(2, observed);
+        Assert.Throws<ArgumentNullException>(() => guard.SetUser(null!));
+    }
+
+    [Fact]
+    public async Task HandlerResolutionEmitsAuthenticatedOncePerCacheFill()
+    {
+        var authentication = new AuthenticationService();
+        using var services = new ServiceCollection().AddSingleton<IAuthenticationService>(authentication).BuildServiceProvider();
+        var context = new DefaultHttpContext { RequestServices = services };
+        var events = new LaravelDotnet.Events.EventDispatcher();
+        var observed = new List<string>();
+        events.Listen<AuthenticationLogin>(_ => { observed.Add("login"); });
+        events.Listen<AuthenticationAuthenticated>(_ => { observed.Add("authenticated"); });
+        var guard = new AuthenticationGuard(context, "web", events);
+        await guard.LoginAsync(new ClaimsPrincipal(new ClaimsIdentity("test")));
+        Assert.Equal(new[] { "login", "authenticated" }, observed);
+        guard.ForgetUser();
+        Assert.True(await guard.CheckAsync());
+        Assert.True(await guard.CheckAsync());
+        Assert.Equal(1, authentication.Reads);
+        Assert.Equal(new[] { "login", "authenticated", "authenticated" }, observed);
+    }
+
+    [Fact]
+    public async Task OnceHonorsDisabledRehashingAndPropagatesRehashFailuresBeforeSetUser()
+    {
+        var context = new DefaultHttpContext();
+        var guard = new AuthenticationGuard(context, "web") { RehashOnLogin = false };
+        var provider = new ValidatedCredentials();
+        var credentials = new Dictionary<string, object?> { ["password"] = "correct" };
+        Assert.True(await guard.OnceAsync(provider, credentials));
+        Assert.Equal(0, provider.Rehashes);
+        var previous = context.User;
+        guard.RehashOnLogin = true;
+        provider.FailRehash = true;
+        await Assert.ThrowsAsync<InvalidOperationException>(() => guard.OnceAsync(provider, credentials));
+        Assert.Same(previous, context.User);
+        Assert.Same(previous, await guard.UserAsync());
+    }
+
+    [Fact]
+    public async Task OnceCancellationAfterValidationDoesNotSetUserOrRehash()
+    {
+        using var cancelled = new CancellationTokenSource();
+        var context = new DefaultHttpContext();
+        var events = new LaravelDotnet.Events.EventDispatcher();
+        events.Listen<AuthenticationValidated>(_ => cancelled.Cancel());
+        var guard = new AuthenticationGuard(context, "web", events);
+        var previous = new ClaimsPrincipal(new ClaimsIdentity("previous"));
+        guard.SetUser(previous);
+        var provider = new ValidatedCredentials();
+        await Assert.ThrowsAsync<OperationCanceledException>(() => guard.OnceAsync(provider,
+            new Dictionary<string, object?> { ["password"] = "correct" }, cancelled.Token));
+        Assert.Same(previous, context.User);
+        Assert.Equal(0, provider.Rehashes);
     }
 }
