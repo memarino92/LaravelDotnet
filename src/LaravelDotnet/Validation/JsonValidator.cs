@@ -482,7 +482,7 @@ public sealed partial class JsonValidator
                 Rule.Present when missing => "must be present.",
                 Rule.Exists or Rule.Unique when !check.Database!.Passes(path, value, run) => "database presence failed.",
                 Rule.Timezone when !check.Timezone!.Passes(value) => "must be a valid timezone.",
-                Rule.DateFormat when !check.DateFormat!.Passes(value) => "must match the format " + string.Join(", ", check.DateFormat.Formats) + ".",
+                Rule.DateFormat when !check.DateFormat!.Passes(value) => "must match the format " + check.DateFormat.Formats[0] + ".",
                 Rule.Email when kind != JsonValueKind.String || !check.Email!.Passes(value.GetString()!) => "must be a valid email address.",
                 Rule.Date when !IsCalendarDate(value) => "must be a valid date.",
                 Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate => DateComparisonError(check, field, path, value, run),

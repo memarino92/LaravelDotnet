@@ -1,0 +1,6477 @@
+{
+    "originalCount": 25,
+    "cases": [
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "01/01/2000"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "1325376000"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "Not a date"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": [
+                    "Not",
+                    "a",
+                    "date"
+                ]
+            },
+            "rules": {
+                "x": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": {
+                    "$date": "2018-01-01T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": {
+                    "$date": "2018-01-01T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "01/01/2001"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "22000-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "00-01-01"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": [
+                    "Not",
+                    "a",
+                    "date"
+                ]
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "Contain null bytes \u0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2013-02"
+            },
+            "rules": {
+                "x": "date_format:Y-m"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01T00:00:00Atlantic/Azores"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:se"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01T00:00:00Z"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:sT"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01T00:00:00+0000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:sO"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01T00:00:00+00:30"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d\\TH:i:sP"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01 17:43:59"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01 17:43:59"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "2000-01-01 17:43:59"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s,H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "17:43:59"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s,H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "17:43:59"
+            },
+            "rules": {
+                "x": "date_format:H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "17:43:59"
+            },
+            "rules": {
+                "x": "date_format:H:i"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "testValidateDateAndFormat",
+            "input": {
+                "x": "17:43"
+            },
+            "rules": {
+                "x": "date_format:H:i"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 123
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 123
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 123
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 123
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 123
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 123
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 123
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 123
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 20240229
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 20240229
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 20240229
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 20240229
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 20240229
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 20240229
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 20240229
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": 20240229
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 20240229
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 20240229
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 20240229
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 20240229
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 20240229
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 20240229
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 20240229
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 20240229
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": [
+                    "2024-02-29"
+                ]
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": [
+                    "2024-02-29"
+                ]
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": [
+                    "2024-02-29"
+                ]
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": [
+                    "2024-02-29"
+                ]
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": [
+                    "2024-02-29"
+                ]
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": [
+                    "2024-02-29"
+                ]
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": [
+                    "2024-02-29"
+                ]
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": [
+                    "2024-02-29"
+                ]
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "2024-02-29",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "2024-02-29",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "2024-02-29",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "2024-02-29",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "2024-02-29",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "2024-02-29",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "2024-02-29",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "2024-02-29",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$stringable": "2024-02-29"
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$stringable": "2024-02-29"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$stringable": "2024-02-29"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$stringable": "2024-02-29"
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$stringable": "2024-02-29"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$stringable": "2024-02-29"
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$stringable": "2024-02-29"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$stringable": "2024-02-29"
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T12:30:00.000000+09:00"
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T12:30:00.000000+09:00"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T12:30:00.000000+09:00"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T12:30:00.000000+09:00"
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T12:30:00.000000+09:00"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T12:30:00.000000+09:00"
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T12:30:00.000000+09:00"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T12:30:00.000000+09:00"
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$date": "2024-02-29T00:00:00.000000+00:00"
+                }
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2023-02-29"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2023-02-29"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2023-02-29"
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2023-02-29"
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2023-02-29"
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2023-02-29"
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2023-02-29"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "2023-02-29"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "today"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "today"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "today"
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "today"
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "today"
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "today"
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "today"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "today"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "17:43:59"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "17:43:59"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "17:43:59"
+            },
+            "rules": {
+                "upload": "date_format:Ymd"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "17:43:59"
+            },
+            "rules": {
+                "upload": "nullable|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "17:43:59"
+            },
+            "rules": {
+                "upload": "sometimes|date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "17:43:59"
+            },
+            "rules": {
+                "upload": "bail|date|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "17:43:59"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,H:i:s"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateTypesAndGuards",
+            "input": {
+                "upload": "17:43:59"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-02-30"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-00-01"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-01-00"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-01-01 24:30:00"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-01-01 25:00:00"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-01-01 00:00:60"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-01-01 00:00:61"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-01-01+00:60"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "February 29, 2024"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "February 30, 2024"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "29 February 2024"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "01/02/2024"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "01-02-2024"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "1.2.2024"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-02"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-02-29\u0000"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@0"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@+1"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@-1"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@0.5"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@.5"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@0.0000001"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@-62135596800"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@-62135596800.000001"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@971890963199.999999"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@971890963200"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@9223372036854775807"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@9223372036854775808"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@-9223372036854775808"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@-9223372036854775809"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@9223372036854775807.999999"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@-9223372036854775808.000001"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@0001"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@1."
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "@1e0"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "\u0000\u0000 2024-02-29"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-\u0000 02-29"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-02-29\u0000 12:30:00"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeCalendarDateEdges",
+            "input": {
+                "upload": "2024-02-29\u0000junk"
+            },
+            "rules": {
+                "upload": "date"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-02-30"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "1704157445"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": 1704157445
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "01"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "9223372036854775807"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "-9223372036854775808"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "9223372036854775808"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "-9223372036854775809"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "+1"
+            },
+            "rules": {
+                "upload": "date_format:U"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "1704157445.123456"
+            },
+            "rules": {
+                "upload": "date_format:U.u"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-59"
+            },
+            "rules": {
+                "upload": "date_format:Y-z"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-366"
+            },
+            "rules": {
+                "upload": "date_format:Y-z"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-01-01st"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-dS"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-01-01nd"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-dS"
+            },
+            "valid": false,
+            "messages": [
+                "validation.date_format"
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.date_format"
+                ]
+            }
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "+2024-01-01"
+            },
+            "rules": {
+                "upload": "date_format:X-m-d"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-01-01"
+            },
+            "rules": {
+                "upload": "date_format:x-m-d"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-01-01 +00:30"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d p"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024,02,29"
+            },
+            "rules": {
+                "upload": "date_format:\"Y,m,d\""
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateFormatEdges",
+            "input": {
+                "upload": "2024-02-29"
+            },
+            "rules": {
+                "upload": "date_format:Y-m-d,d/m/Y"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeDateWildcardMessages",
+            "input": {
+                "rows": [
+                    {
+                        "date": "2024-02-29"
+                    },
+                    {
+                        "date": "bad"
+                    },
+                    {
+                        "date": {
+                            "$file": true,
+                            "name": "2024-02-29",
+                            "length": 0
+                        }
+                    },
+                    {
+                        "date": {
+                            "$date": "2024-02-29T00:00:00.000000+00:00"
+                        }
+                    }
+                ]
+            },
+            "rules": {
+                "rows.*.date": "date|date_format:Y-m-d,H:i:s"
+            },
+            "valid": false,
+            "messages": [
+                "Date 2 is invalid.",
+                "Date 2 needs Y-m-d.",
+                "Date 3 is invalid.",
+                "Date 3 needs Y-m-d.",
+                "Date 4 needs Y-m-d."
+            ],
+            "templates": {
+                "date": "validation.date",
+                "date_format": "validation.date_format",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "rows.1.date": [
+                    "Date 2 is invalid.",
+                    "Date 2 needs Y-m-d."
+                ],
+                "rows.2.date": [
+                    "Date 3 is invalid.",
+                    "Date 3 needs Y-m-d."
+                ],
+                "rows.3.date": [
+                    "Date 4 needs Y-m-d."
+                ]
+            },
+            "attributes": {
+                "rows.*.date": "Date :position"
+            },
+            "customMessages": {
+                "date": ":attribute is invalid.",
+                "date_format": ":attribute needs :format."
+            }
+        }
+    ]
+}

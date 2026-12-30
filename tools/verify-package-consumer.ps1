@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var dates = new FileValidator(new Dictionary<string, string> { ["day"] = "date|date_format:Y-m-d", ["created"] = "date", ["copy"] = "file" });
+if (dates.Validate(new Dictionary<string, object?> { ["day"] = "2024-02-29", ["created"] = new DateOnly(2024, 2, 29), ["copy"] = file }).Count != 0 || dates.Validate(new Dictionary<string, object?> { ["day"] = "2023-02-29", ["copy"] = file }).Count != 2) throw new Exception("Packaged native date validation failed.");
 var timezones = new FileValidator(new Dictionary<string, string> { ["zone"] = "timezone:per_country,ua", ["copy"] = "file" });
 if (timezones.Validate(new Dictionary<string, object?> { ["zone"] = "Europe/Kyiv", ["copy"] = file }).Count != 0 || timezones.Validate(new Dictionary<string, object?> { ["zone"] = "Europe/London", ["copy"] = file }).Count != 1) throw new Exception("Packaged native timezone validation failed.");
 var affixes = new FileValidator(new Dictionary<string, string> { ["label"] = "starts_with:INV-|ends_with:.txt|doesnt_start_with:TMP-|doesnt_end_with:.exe", ["copy"] = "file" });

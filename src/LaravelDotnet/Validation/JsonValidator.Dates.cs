@@ -191,11 +191,22 @@ public sealed partial class JsonValidator
 
     private static ParsedDate LocalDate(DateTime local, TimeZoneInfo zone) => new(local.Ticks - zone.GetUtcOffset(local).Ticks);
 
-    private static bool IsCalendarDate(JsonElement value)
+    internal static bool NativeCalendarDate(object? value)
     {
-        if (value.ValueKind is not (JsonValueKind.String or JsonValueKind.Number)) return false;
-        var text = ScalarText(value);
-        if (text.Contains('\0')) return false;
+        value = FilePolicy.NativePlain(value);
+        return value is DateOnly or DateTime or DateTimeOffset || (value is string || NativeNumeric(value)) && IsCalendarDateText(NativeNumberText(value));
+    }
+    private static bool IsCalendarDate(JsonElement value) => value.ValueKind is JsonValueKind.String or JsonValueKind.Number && IsCalendarDateText(ScalarText(value));
+    private static bool IsCalendarDateText(string text)
+    {
+        text = text.Replace('\0', ' ').Trim(' ', '\t', '\n', '\r', '\v', '\f');
+        if (text.StartsWith('@'))
+        {
+            var point = text.IndexOf('.');
+            var seconds = text.AsSpan(1, (point < 0 ? text.Length : point) - 1);
+            // date_parse represents Unix input as the epoch plus relative seconds; checkdate sees 1970-01-01.
+            return EpochCalendarDatePattern().IsMatch(text) && long.TryParse(seconds, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _);
+        }
         if (DateTime.TryParseExact(text, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)) return true;
         var structured = NumericCalendarDatePattern().Match(text);
         if (!structured.Success) structured = DayFirstCalendarDatePattern().Match(text);
@@ -214,6 +225,8 @@ public sealed partial class JsonValidator
         return DateTime.TryParse(text, DateFormatRule.ParsingCulture, DateTimeStyles.AllowWhiteSpaces, out _);
     }
 
+    [GeneratedRegex(@"\A@-?[0-9]+(?:\.[0-9]{1,6})?\z", RegexOptions.CultureInvariant)]
+    private static partial Regex EpochCalendarDatePattern();
     [GeneratedRegex(@"\A([+-]?[0-9]+)\s+(years?|months?|weeks?|days?|hours?|minutes?|seconds?)(?:\s+(ago))?\z", RegexOptions.CultureInvariant)]
     private static partial Regex RelativeDatePattern();
     [GeneratedRegex(@"\A(next|last)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\z", RegexOptions.CultureInvariant)]

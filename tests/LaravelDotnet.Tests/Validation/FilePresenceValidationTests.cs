@@ -28,6 +28,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> ArrayContentCases() => ReadCases("native-array-content.json");
     public static IEnumerable<object[]> AffixCases() => ReadCases("native-affixes.json");
     public static IEnumerable<object[]> TimezoneCases() => ReadCases("native-timezones.json");
+    public static IEnumerable<object[]> DateCases() => ReadCases("native-dates.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -97,6 +98,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(TimezoneCases))]
     public void NativeTimezonesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(DateCases))]
+    public void NativeDatesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -460,6 +464,7 @@ public sealed class FilePresenceValidationTests
     private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;
     private static object? Native(JsonElement value) => value.ValueKind switch
     {
+        JsonValueKind.Object when value.TryGetProperty("$date", out var date) => DateTimeOffset.Parse(date.GetString()!, System.Globalization.CultureInfo.InvariantCulture),
         JsonValueKind.Object when value.TryGetProperty("$stringable", out var text) => new StringableValue(text.GetString()!),
         JsonValueKind.Object when value.TryGetProperty("$object", out _) => new object(),
         JsonValueKind.Object when value.TryGetProperty("$nonFinite", out var number) => number.GetString() switch { "INF" => double.PositiveInfinity, "-INF" => double.NegativeInfinity, _ => double.NaN },
