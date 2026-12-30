@@ -26,7 +26,7 @@ public sealed partial class JsonValidator
                 if (check.Kind switch { Rule.Gt => comparison > 0, Rule.Gte => comparison >= 0, Rule.Lt => comparison < 0, _ => comparison <= 0 }) return null;
             }
         }
-        var display = name.Replace('_', ' ');
+        var display = run.Messages.Display(keys);
         if (field.Array && !numeric)
             return check.Kind switch
             {

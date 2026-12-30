@@ -6,13 +6,16 @@ namespace LaravelDotnet.Validation;
 /// <summary>A custom rule's concrete attribute, value, parameters and current validation data.</summary>
 public sealed class JsonFieldValidationContext
 {
-    internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors)
+    private readonly Func<string, string> format;
+    internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
+        Func<string, string> format)
     {
         Attribute = attribute;
         Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
         Input = input.Clone();
         Parameters = Array.AsReadOnly(parameters);
         Errors = errors;
+        this.format = format;
     }
 
     public string Attribute { get; }
@@ -30,6 +33,6 @@ public sealed class JsonFieldValidationContext
     {
         ArgumentNullException.ThrowIfNull(message);
         HasFailed = true;
-        Errors.Add(Attribute, message.Replace(":attribute", Attribute.Replace('_', ' '), StringComparison.Ordinal));
+        Errors.Add(Attribute, format(message));
     }
 }

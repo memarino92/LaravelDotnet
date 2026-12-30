@@ -20,6 +20,7 @@ public sealed class JsonValidationRule
     public bool IsDependent { get; }
 
     internal void Apply(JsonFieldValidationContext context) => validate(context);
+    internal string? MessageName { get; init; }
 
     /// <summary>Creates a typed enum rule. A nonempty only list takes precedence over except.</summary>
     public static JsonValidationRule Enum<T>(IEnumerable<T>? only = null, IEnumerable<T>? except = null) where T : struct, Enum =>

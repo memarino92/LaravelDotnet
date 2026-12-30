@@ -31,7 +31,7 @@ public sealed partial class JsonValidator
             foreach (var condition in conditions)
                 foreach (var field in condition.Fields)
                 {
-                    var expansion = new ValidationRun(snapshot, [field]);
+                    var expansion = new ValidationRun(snapshot, [field], run.Messages);
                     Visit(field, 0, new string[field.Path.Length], snapshot, expansion);
                     foreach (var source in expansion.Resolved)
                     {

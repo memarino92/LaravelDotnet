@@ -6,7 +6,7 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
-    private sealed record ReferenceMembership(Segment[] Prefix, string Pattern, string Display)
+    private sealed record ReferenceMembership(Segment[] Prefix, string Pattern, Segment[] Path)
     {
         public static ReferenceMembership Parse(string reference)
         {
@@ -24,8 +24,7 @@ public sealed partial class JsonValidator
                 if (slashes % 2 != 0) break;
                 leading = leading[..^1];
             }
-            return new(leading.Length == 0 ? [] : ParsePath(leading), EncodePattern(reference),
-                string.Join('.', ParsePath(reference).Select(segment => segment.Name)).Replace('_', ' '));
+            return new(leading.Length == 0 ? [] : ParsePath(leading), EncodePattern(reference), ParsePath(reference));
         }
 
         public bool Passes(JsonElement value, JsonElement root)

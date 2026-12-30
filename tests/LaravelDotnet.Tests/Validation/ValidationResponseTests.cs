@@ -266,6 +266,26 @@ public class ValidationResponseTests
         Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
     }
 
+    [Fact]
+    public async Task CustomMessagesAndLabelsKeepTechnicalErrorKeysIn422Responses()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/people", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["people.*.name"] = "required|string" }, options =>
+            {
+                options.Attributes.Add("people.*.name", "nom");
+                options.Messages.Add("people.*.name.required", "Le :attribute est obligatoire (ligne :position).");
+            });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/people", new { people = new[] { new { name = "" } } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "Le nom est obligatoire (ligne 1)." }, errors!.Errors["people.0.name"]);
+        using var valid = await client.PostAsJsonAsync("/people", new { people = new[] { new { name = "Taylor" } } });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
