@@ -1,0 +1,45 @@
+using System.Data.Common;
+
+namespace LaravelDotnet.Database.Eloquent;
+
+public sealed class MorphToManyRelation<T> : BelongsToManyRelation<T> where T : Model, new()
+{
+    public string MorphType { get; }
+    public string MorphClass { get; }
+    public bool IsInverse { get; }
+
+    private MorphToManyRelation(Model parent, DbConnection connection, string table, string foreignPivotKey,
+        string relatedPivotKey, string parentKey, string relatedKey, string morphType, bool inverse,
+        DbTransaction? transaction, bool constrainParent) : base(parent, connection, table, foreignPivotKey,
+            relatedPivotKey, parentKey, relatedKey, transaction, constrainParent)
+    {
+        IsInverse = inverse;
+        MorphType = morphType;
+        MorphClass = inverse ? new T().MorphClass : parent.MorphClass;
+        WherePivot(MorphType, MorphClass);
+        WithPivot(MorphType);
+    }
+
+    internal static MorphToManyRelation<T> CreateMorphRelation(Model parent, DbConnection connection, string name,
+        string? table, string? foreignPivotKey, string? relatedPivotKey, string? parentKey, string? relatedKey,
+        string? typeColumn, bool inverse, DbTransaction? transaction, bool constrainParent = true)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        var related = new T();
+        return new(parent, connection, table ?? LaravelDotnet.Support.Str.Plural(name),
+            foreignPivotKey ?? (inverse ? parent.GetForeignKey() : name + "_id"),
+            relatedPivotKey ?? (inverse ? name + "_id" : related.GetForeignKey()), parentKey ?? parent.KeyName,
+            relatedKey ?? related.KeyName, typeColumn ?? name + "_type", inverse, transaction, constrainParent)
+            { EventDispatcher = parent.EventDispatcher };
+    }
+
+    protected override Dictionary<string, object?> AttachRecord(object? id, IReadOnlyDictionary<string, object?>? attributes)
+    {
+        var record = base.AttachRecord(id, attributes);
+        record[MorphType] = MorphClass;
+        return record;
+    }
+
+    protected override Pivot NewPivot(IReadOnlyDictionary<string, object?> values) =>
+        base.NewPivot(values).SetMorphScope(MorphType, MorphClass);
+}

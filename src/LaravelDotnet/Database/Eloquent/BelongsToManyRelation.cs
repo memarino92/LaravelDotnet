@@ -3,7 +3,7 @@ using System.Globalization;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
+public class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
 {
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;
@@ -90,15 +90,18 @@ public sealed class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, ne
         var pivotValues = row.Where(pair => pair.Key.StartsWith("pivot_", StringComparison.Ordinal))
             .ToDictionary(pair => pair.Key[6..], pair => pair.Value, StringComparer.Ordinal);
         var model = base.Hydrate(attributes);
-        model.SetRelation(pivotAccessor, Pivot.FromRow(PivotTable, ForeignPivotKey, RelatedPivotKey, pivotValues, createdAt, updatedAt, TimeProvider));
+        model.SetRelation(pivotAccessor, NewPivot(pivotValues));
         return model;
     }
+
+    protected virtual Pivot NewPivot(IReadOnlyDictionary<string, object?> values) =>
+        Pivot.FromRow(PivotTable, ForeignPivotKey, RelatedPivotKey, values, createdAt, updatedAt, TimeProvider);
 
     private object? Id(object? value) => value is Model model ? model.GetAttribute(RelatedKey) : value;
 
     private string Timestamp() => TimeProvider.GetUtcNow().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
 
-    private Dictionary<string, object?> AttachRecord(object? id, IReadOnlyDictionary<string, object?>? attributes)
+    protected virtual Dictionary<string, object?> AttachRecord(object? id, IReadOnlyDictionary<string, object?>? attributes)
     {
         var record = attributes?.ToDictionary() ?? new Dictionary<string, object?>();
         record[ForeignPivotKey] = Parent.GetAttribute(ParentKey);

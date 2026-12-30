@@ -282,6 +282,14 @@ Pass optional table and key overrides as with `BelongsToMany`. The `configure` c
 
 In `WithHasMany`, `WithHasOne`, and `WithBelongsToMany` callbacks, `OrderBy(...).Limit(2).Offset(1)` selects rows within each parent's group. SQLite window functions apply the limit before rows are hydrated, retaining one batched related query. HasOne defaults to one row per parent; an offset skips rows within that group. Direct model/relationship queries retain ordinary global limits. The SQL builder exposes `GroupLimit(count, partitionColumn)` for explicit grouped queries and removes its internal row-number field from returned rows. [Laravel eager-limit tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentEagerLoadingLimitTest.php)
 
+### Polymorphic many-to-many relationships
+
+`post.MorphToMany<Tag>(connection, "taggable")` uses the `taggables` table with `taggable_id`, `taggable_type`, and `tag_id`. `tag.MorphedByMany<Post>(connection, "taggable")` reads or writes the inverse direction, constraining the type to Post's `MorphClass`. Override table, pivot keys, model keys, and type column for custom schemas. The usual pivot attributes, timestamps, aliases, create/save, attach/detach, sync, and toggle operations apply in both directions.
+
+All pivot queries and writes are scoped to the discriminator, so parents of different types can share the same ID and tag. Loaded pivots expose `MorphType` and `MorphDiscriminator`; their saves, refreshes, and deletes include the type alongside the original pivot keys.
+
+`WithMorphToMany<Tag>("tags", "taggable")` and `WithMorphedByMany<Post>("posts", "taggable")` batch eager loads through the same type-scoped join. They support related-query callbacks, per-parent limits, soft-delete options, custom keys, and caller transactions. [Laravel polymorphic many-to-many tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentPolymorphicRelationsIntegrationTest.php)
+
 Custom pivot subclasses and touching related timestamps remain pending.
 
 Loaded models and model sequences are included recursively by `ToDictionary`/`ToJson`. Relation keys become snake case, and hidden/visible rules apply to the original relation names. Circular references serialize repeated models’ attributes without traversing their relations again.

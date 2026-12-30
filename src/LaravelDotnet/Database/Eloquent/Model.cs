@@ -134,6 +134,18 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         => BelongsToManyRelation<T>.CreateRelation(this, connection, table, foreignPivotKey, relatedPivotKey,
             parentKey, relatedKey, transaction);
 
+    public MorphToManyRelation<T> MorphToMany<T>(DbConnection connection, string name, string? table = null,
+        string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
+        string? relatedKey = null, string? typeColumn = null, DbTransaction? transaction = null) where T : Model, new() =>
+        MorphToManyRelation<T>.CreateMorphRelation(this, connection, name, table, foreignPivotKey, relatedPivotKey,
+            parentKey, relatedKey, typeColumn, false, transaction);
+
+    public MorphToManyRelation<T> MorphedByMany<T>(DbConnection connection, string name, string? table = null,
+        string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
+        string? relatedKey = null, string? typeColumn = null, DbTransaction? transaction = null) where T : Model, new() =>
+        MorphToManyRelation<T>.CreateMorphRelation(this, connection, name, table, foreignPivotKey, relatedPivotKey,
+            parentKey, relatedKey, typeColumn, true, transaction);
+
     public HasManyRelation<T> HasMany<T>(DbConnection connection, string? foreignKey = null, string? localKey = null,
         DbTransaction? transaction = null) where T : Model, new()
     {
