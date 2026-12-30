@@ -7,6 +7,33 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void CreatesGeneratedColumnsAndCollations()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("products", table =>
+        {
+            table.String("name").Collation("nocase");
+            table.Integer("price");
+            table.Integer("double_price").VirtualAs("price * 2");
+            table.Integer("triple_price").StoredAs("price * 3");
+        });
+        using var command = db.CreateCommand();
+        command.CommandText = "insert into products(name,price) values ('Widget',4)";
+        command.ExecuteNonQuery();
+        var row = Assert.Single(new SqliteQueryBuilder("products").Where("name", "widget").Get(db));
+        Assert.Equal(8L, row["double_price"]);
+        Assert.Equal(12L, row["triple_price"]);
+        var columns = schema.GetColumns("products");
+        Assert.Equal("virtual", columns[2].Generation);
+        Assert.Equal("stored", columns[3].Generation);
+        Assert.Throws<InvalidOperationException>(() => schema.Create("invalid", table =>
+            table.Integer("value").StoredAs("1 + 1").Default(0)));
+        Assert.False(schema.HasTable("invalid"));
+    }
+
+    [Fact]
     public void MapsAdditionalLaravelColumnTypesToSqlite()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
