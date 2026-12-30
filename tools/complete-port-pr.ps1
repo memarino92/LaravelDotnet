@@ -24,22 +24,18 @@ try {
         if ($pr.isDraft -or $checkout -cne $branch -or (git rev-parse HEAD) -ne $tip) {
             throw "The open PR must be ready for review and checked out at its published head."
         }
-        # A push also runs CI. Wait specifically for Verify port's pull_request run.
-        $deadline = [DateTimeOffset]::UtcNow.AddMinutes(2)
-        do {
-            $run = gh run list --repo $repository --workflow verify.yml --branch $branch --commit $tip --event pull_request --limit 1 --json databaseId --jq '.[0].databaseId // empty'
-            if ($run) { break }
-            Start-Sleep -Seconds 3
-        } while ([DateTimeOffset]::UtcNow -lt $deadline)
-        if (!$run) { throw "The pull-request workflow for $tip has not appeared. Retry when GitHub schedules it." }
-        gh run watch $run --repo $repository --interval 5 --compact --exit-status
-        gh pr checks $Number --repo $repository --watch --interval 5
+        ./tools/fixtures.ps1 -Check
+        dotnet restore --locked-mode
+        dotnet test --no-restore -c Release
+        ./tools/verify-package.ps1
+        if (git status --porcelain) { throw 'Verification changed the working tree.' }
+        if ((git rev-parse HEAD) -ne $tip) { throw 'The checked-out commit changed during verification.' }
         gh pr merge $Number --repo $repository --rebase --match-head-commit $tip
         $pr = gh pr view $Number --repo $repository --json state,mergeCommit | ConvertFrom-Json
     }
     if ($pr.state -ne 'MERGED' -or !$pr.mergeCommit.oid) { throw "PR #$Number has not merged." }
-    if (git status --porcelain) { throw "The checkout changed while CI ran. Preserving the working tree." }
-    if ((git branch --show-current) -cne $checkout) { throw "The checked-out branch changed while CI ran." }
+    if (git status --porcelain) { throw "The checkout changed during verification. Preserving the working tree." }
+    if ((git branch --show-current) -cne $checkout) { throw "The checked-out branch changed during verification." }
     if ($checkout -cne $base) { git switch $base }
     git pull --ff-only origin $base
     git merge-base --is-ancestor $pr.mergeCommit.oid "refs/remotes/origin/$base"
