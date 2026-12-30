@@ -87,6 +87,6 @@ public sealed class EmailValidationTests
         Assert.True(new EmailValidationRule().WithNativeValidation(true).Passes(new string('é', 64) + "@example.com"));
         Assert.False(new EmailValidationRule().Passes(new string('é', 122) + "@example.com"));
         Assert.Throws<InvalidOperationException>(() => new JsonValidator(new Dictionary<string, string> { ["x"] = "email:dns" }));
-        Assert.Throws<NotSupportedException>(() => new JsonValidator(new Dictionary<string, string> { ["x"] = "email:spoof" }));
+        Assert.True(new EmailValidationRule().PreventSpoofing().Passes("plain@example.com"));
     }
 }

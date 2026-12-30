@@ -26,6 +26,7 @@ public sealed class FluentEmailReferenceTests
         var flags = row.GetProperty("policy");
         if (flags.ValueKind == JsonValueKind.Null) return;
         var policy = new EmailValidationRule();
+        if (flags.GetProperty("preventSpoofing").GetBoolean()) policy.PreventSpoofing();
         if (flags.GetProperty("rfcCompliant").GetBoolean()) policy.RfcCompliant();
         if (flags.GetProperty("strictRfcCompliant").GetBoolean()) policy.Strict();
         if (flags.GetProperty("nativeValidation").GetBoolean()) policy.WithNativeValidation();

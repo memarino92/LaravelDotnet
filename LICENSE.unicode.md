@@ -1,4 +1,4 @@
-Unicode SpecialCasing 16.0.0 data
+Unicode SpecialCasing, Scripts and ScriptExtensions 16.0.0 data
 
 Copyright © 2024 Unicode, Inc.
 

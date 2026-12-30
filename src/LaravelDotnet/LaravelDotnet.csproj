@@ -10,7 +10,8 @@
     <EmbeddedResource Include="Support/english-inflection-rules.json" LogicalName="LaravelDotnet.Support.EnglishInflectionRules" />
     <EmbeddedResource Include="Support/url-protocols.json" LogicalName="LaravelDotnet.Support.UrlProtocols" />
     <EmbeddedResource Include="Support/unicode-case-exceptions.json" LogicalName="LaravelDotnet.Support.UnicodeCaseExceptions" />
+    <EmbeddedResource Include="Validation/unicode-scripts.json" LogicalName="LaravelDotnet.Validation.UnicodeScripts" />
     <EmbeddedResource Include="Validation/timezone-identifiers.json" LogicalName="LaravelDotnet.Validation.TimezoneIdentifiers" />
-    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 </Project>

@@ -51,7 +51,7 @@ class FluentEmailCases
 }
 $source = file_get_contents($argv[1].'/ValidationEmailRuleTest.php');
 preg_match_all('/    public function (test\w+)\(([^)]*)\)/', $source, $matches, PREG_SET_ORDER);
-$excluded = ['testValidateMxRecord', 'testPreventSpoofing', 'testCombiningRules', 'testMacro', 'testItCanSetDefaultUsing', 'testValidationMessages'];
+$excluded = ['testValidateMxRecord', 'testCombiningRules', 'testMacro', 'testItCanSetDefaultUsing', 'testValidationMessages'];
 $methods = []; $declarations = '';
 foreach ($matches as $signature) {
     $method = $signature[1];
