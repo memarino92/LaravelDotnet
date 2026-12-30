@@ -95,6 +95,20 @@ Native `boolean` accepts booleans, integer 0/1 and strings `"0"`/`"1"`; `boolean
 
 The required/present/missing conditionals are implicit and stop later checks after failure. Prohibition conditionals use ordinary nullable/blank guards and continue unless `bail` applies. Messages use actual flag values for the `if` families and listed comparison values for `required_unless`/`prohibited_unless`. Laravel's `present_unless`/`missing_unless` replacers use only the first comparison value and lowercase placeholders. Referenced labels and value aliases follow the shared message options, including the reference's late unescaped-dot lookup.
 
+### Consent-conditioned presence
+
+`required_if_accepted:consent` and `required_if_declined:consent` require a nonempty upload when another field has an accepted or declined value. `prohibited_if_accepted` and `prohibited_if_declined` forbid a nonempty upload under those conditions. All require at least one parameter; later parameters are ignored. References bind to the same wildcard row and use original typed input without opening streams.
+
+Accepted values are exactly `"yes"`, `"on"`, `"1"`, integer 1, true and `"true"`; declined values are `"no"`, `"off"`, `"0"`, integer 0, false and `"false"`. Matching is case sensitive and rejects floating-point 0/1, arrays, files and null. A boolean declaration on the flag does not change this strict membership check. Required conditionals are implicit; prohibition conditionals honor ordinary nullable/blank guards. `sometimes` and `bail` retain their normal behavior. Message replacers substitute only `:other` and its case variants, with raw reference labels inserted after positional placeholders.
+
+```csharp
+var consent = new FileValidator(new Dictionary<string, string>
+{
+    ["rows.*.receipt"] = "required_if_accepted:rows.*.consent|file",
+    ["privateUpload"] = "prohibited_if_declined:consent"
+});
+```
+
 ## Fluent policies and sizes
 
 `new FileValidationRule()` starts with `file`. Configure it with `Required`, `Nullable`, `Sometimes`, `Bail`, `Types`, `Image`, `Encoding`, `Extensions`, `Min`, `Max`, `Size`, `Between`, `When` and `Unless`. `ToString()` returns normalized Laravel declarations, and `Passes(value)` checks a single supplied value. Later bound/type/extension calls update the builder; already constructed validators retain their snapshots.
@@ -222,5 +236,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `dependent-file-presence` replays 85 assertions and 19 explicit message assertions from ten pinned methods, plus 1,839 native/guard/parameter/message cases. It records error keys as well as messages, and shares the presence fixture's explicit native adaptations. A shared PHP harness normalizes irrelevant eval filenames so moving exporter code does not change reference data. Additional .NET checks cover JSON message parity, typed key lookup, callback stopping and row-specific multipart dependencies. Reproduce it with `tools/fixtures.ps1 -Suite dependent-file-presence -Check`.
 
 `value-file-presence` contains 6,624 cases, including 84 original assertions from nine pinned methods, 24 explicit message assertions and two original count assertions. Native matrices exercise eight value-conditioned presence rules, boolean declaration hints, strict type distinctions, missing/null values, wildcard binding, guards, parameter failures and message aliases. PHP float sentinels preserve integer/float distinctions through JSON. Reproduce it with `tools/fixtures.ps1 -Suite value-file-presence -Check`.
+
+`consent-file-presence` replays 22 original assertions from four methods within 736 cases covering strict accepted/declined values, native uploads, guards, parameter counts and wildcard messages. Reproduce it with `tools/fixtures.ps1 -Suite consent-file-presence -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

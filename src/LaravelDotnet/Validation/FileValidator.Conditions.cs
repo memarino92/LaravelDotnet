@@ -8,10 +8,13 @@ namespace LaravelDotnet.Validation;
 internal sealed partial class FilePolicy
 {
     private static bool IsValuePresence(string name) => name is "required_if" or "required_unless" or "present_if" or "present_unless"
-        or "missing_if" or "missing_unless" or "prohibited_if" or "prohibited_unless";
+        or "missing_if" or "missing_unless" or "prohibited_if" or "prohibited_unless" || IsConsentPresence(name);
+    private static bool IsConsentPresence(string name) => name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined";
     private static string NativeRuleName(string name) => JsonValidator.NormalizeRuleName(name) switch
     {
         "bool" => "boolean",
+        "requiredifaccepted" => "required_if_accepted", "requiredifdeclined" => "required_if_declined",
+        "prohibitedifaccepted" => "prohibited_if_accepted", "prohibitedifdeclined" => "prohibited_if_declined",
         "requiredif" => "required_if", "requiredunless" => "required_unless",
         "presentif" => "present_if", "presentunless" => "present_unless",
         "missingif" => "missing_if", "missingunless" => "missing_unless",
@@ -37,6 +40,22 @@ internal sealed partial class FilePolicy
     }
     private static string? ValuePresenceError(string name, string[] parameters, JsonFieldValidationContext context, bool missing, object? value)
     {
+        if (IsConsentPresence(name))
+        {
+            if (parameters.Length < 1) throw new ArgumentException($"Validation rule {name} requires at least 1 parameters.");
+            var flag = NativePlain(context.GetNativeValue(parameters[0]));
+            var accepted = name.EndsWith("_accepted", StringComparison.Ordinal);
+            var matchesConsent = flag switch
+            {
+                bool booleanFlag => booleanFlag == accepted,
+                string text => accepted ? text is "yes" or "on" or "1" or "true" : text is "no" or "off" or "0" or "false",
+                _ => Arr.Integral(flag) && Convert.ToDecimal(flag, CultureInfo.InvariantCulture) == (accepted ? 1 : 0)
+            };
+            if (!matchesConsent) return null;
+            var required = name.StartsWith("required_", StringComparison.Ordinal);
+            if (IsEmptyNative(value) != required) return null;
+            return $"The :attribute field is {(required ? "required" : "prohibited")} when :other is {(accepted ? "accepted" : "declined")}.";
+        }
         if (parameters.Length < 2) throw new ArgumentException($"Validation rule {name} requires at least 2 parameters.");
         var reference = parameters[0];
         if (name == "required_if" && !context.HasNativeValue(reference)) return null;

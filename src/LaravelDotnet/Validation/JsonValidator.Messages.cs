@@ -208,6 +208,8 @@ public sealed partial class JsonValidator
                 var labels = presenceReferences.Select(reference => ReferenceDisplay(ResolveOtherPath(reference, field, path), run)).ToArray();
                 message = Variants(message, check.Kind == Rule.Prohibits ? "other" : "values", string.Join(" / ", labels), string.Join(" / ", labels.Select(UpperFirst)));
             }
+            else if (check.Others is { Length: > 0 } consentReferences && check.Kind is (Rule.RequiredIfAccepted or Rule.RequiredIfDeclined or Rule.ProhibitedIfAccepted or Rule.ProhibitedIfDeclined))
+                message = Variants(message, "other", ReferenceDisplay(ResolveOtherPath(consentReferences[0], field, path), run));
             else if (check.Others is { Length: > 0 } references)
             {
                 var paths = references.Select(reference => ResolveOtherPath(reference, field, path)).ToArray();
