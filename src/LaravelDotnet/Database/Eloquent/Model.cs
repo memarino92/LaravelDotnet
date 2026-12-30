@@ -8,6 +8,7 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public abstract class Model
 {
+    private readonly Dictionary<string, object?> accessorCache = new(StringComparer.Ordinal);
     private readonly Dictionary<string, object?> relations = new(StringComparer.Ordinal);
 
     public Model SetRelation(string name, object? value)
@@ -299,7 +300,12 @@ public abstract class Model
     {
         attributes.TryGetValue(key, out var value);
         if (AttributeAccessors.TryGetValue(key, out var accessor) && accessor.Get is not null)
-            return accessor.Get(value);
+        {
+            if (accessor.Cache && accessorCache.TryGetValue(key, out var cached)) return cached;
+            var result = accessor.Get(value);
+            if (accessor.Cache) accessorCache[key] = result;
+            return result;
+        }
         return attributes.ContainsKey(key) ? CastAttribute(key, value) : relations.GetValueOrDefault(key);
     }
     public object? GetOriginal(string key, object? defaultValue = null) =>
@@ -311,9 +317,15 @@ public abstract class Model
     public Model SetAttribute(string key, object? value)
     {
         ArgumentException.ThrowIfNullOrEmpty(key);
+        accessorCache.Clear();
         if (AttributeAccessors.TryGetValue(key, out var accessor) && accessor.Set is not null)
         {
-            attributes[key] = accessor.Set(value);
+            var result = accessor.Set(value);
+            if (result is IReadOnlyDictionary<string, object?> mapped)
+            {
+                foreach (var (name, item) in mapped) attributes[name] = item;
+            }
+            else attributes[key] = result;
             return this;
         }
         if (key.Contains("->", StringComparison.Ordinal))
@@ -351,6 +363,7 @@ public abstract class Model
     {
         ArgumentNullException.ThrowIfNull(values);
         attributes = new(values, StringComparer.Ordinal);
+        accessorCache.Clear();
         if (sync) SyncOriginal();
         return this;
     }

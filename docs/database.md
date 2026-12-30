@@ -234,6 +234,8 @@ Loaded models and model sequences are included recursively by `ToDictionary`/`To
 
 Override `AttributeAccessors` with `ModelAttribute` getter/setter delegates to transform attribute access and assignment. Getters receive raw stored values, and setters return stored values. Protected `Appends` and instance `Append(names)` include computed getters in serialization. Hidden/visible rules also apply to appended values. Multi-column setter results and accessor caching remain pending.
 
+A `ModelAttribute` setter may return an `IReadOnlyDictionary<string, object?>` to assign several raw columns. Set `Cache: true` to reuse a getter’s result until attribute assignment or raw hydration invalidates the cache. Automatic persistence of mutations inside cached objects remains pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

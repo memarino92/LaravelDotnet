@@ -6,6 +6,41 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class CompositeAccessorUser : Model
+    {
+        public int Reads { get; private set; }
+        protected override IReadOnlyCollection<string> Appends => ["full_name"];
+        protected override IReadOnlyDictionary<string, ModelAttribute> AttributeAccessors => new Dictionary<string, ModelAttribute>
+        {
+            ["full_name"] = new(Get: _ =>
+            {
+                Reads++;
+                return GetAttribute("first_name") + " " + GetAttribute("last_name");
+            }, Set: value =>
+            {
+                var parts = ((string)value!).Split(' ', 2);
+                return new Dictionary<string, object?> { ["first_name"] = parts[0], ["last_name"] = parts.Length > 1 ? parts[1] : "" };
+            }, Cache: true)
+        };
+    }
+
+    [Fact]
+    public void MapsMultiColumnSettersAndInvalidatesAccessorCaches()
+    {
+        var user = new CompositeAccessorUser();
+        user["full_name"] = "Taylor Otwell";
+        Assert.False(user.GetAttributes().ContainsKey("full_name"));
+        Assert.Equal("Taylor", user["first_name"]);
+        Assert.Equal("Taylor Otwell", user["full_name"]);
+        Assert.Equal("Taylor Otwell", user.ToDictionary()["full_name"]);
+        Assert.Equal(1, user.Reads);
+        user["first_name"] = "Changed";
+        Assert.Equal("Changed Otwell", user["full_name"]);
+        Assert.Equal(2, user.Reads);
+        user.SetRawAttributes(new Dictionary<string, object?> { ["first_name"] = "New", ["last_name"] = "Name" });
+        Assert.Equal("New Name", user["full_name"]);
+        Assert.Equal(3, user.Reads);
+    }
     private sealed class AccessorUser : Model
     {
         protected override IReadOnlyCollection<string> Appends => ["display_name"];
