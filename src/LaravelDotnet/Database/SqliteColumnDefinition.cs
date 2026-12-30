@@ -8,6 +8,7 @@ public sealed class SqliteColumnDefinition
     private readonly string type;
     private bool nullable;
     private bool primary;
+    private bool unique;
     private bool autoIncrement;
     private bool hasDefault;
     private object? defaultValue;
@@ -21,6 +22,7 @@ public sealed class SqliteColumnDefinition
 
     public SqliteColumnDefinition Nullable(bool value = true) { nullable = value; return this; }
     public SqliteColumnDefinition Primary() { primary = true; return this; }
+    public SqliteColumnDefinition Unique() { unique = true; return this; }
     public SqliteColumnDefinition AutoIncrement() { autoIncrement = true; primary = true; return this; }
     public SqliteColumnDefinition Default(object? value) { defaultValue = value; hasDefault = true; return this; }
 
@@ -31,6 +33,7 @@ public sealed class SqliteColumnDefinition
         var sql = "\"" + name.Replace("\"", "\"\"") + "\" " + type;
         if (primary) sql += " primary key";
         if (autoIncrement) sql += " autoincrement";
+        if (unique) sql += " unique";
         sql += nullable ? " null" : " not null";
         if (hasDefault) sql += " default " + Literal(defaultValue);
         return sql;
