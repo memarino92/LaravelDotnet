@@ -6,6 +6,29 @@ namespace LaravelDotnet.Tests.Pagination;
 public sealed class LengthAwarePaginatorTests
 {
     [Fact]
+    public void MatchesUpstreamPaginationWindowRanges()
+    {
+        var small = new LengthAwarePaginator<string>(["a", "b"], 4, 2, 2);
+        Assert.Equal(new[] { "1", "2" }, PageLabels(small));
+        var middle = new LengthAwarePaginator<string>([], 20, 1, 12);
+        Assert.Equal(new[] { "1", "2", "...", "9", "10", "11", "12", "13", "14", "15", "...", "19", "20" }, PageLabels(middle));
+        var ending = new LengthAwarePaginator<string>([], 20, 1, 17);
+        Assert.Equal(new[] { "1", "2", "...", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20" }, PageLabels(ending));
+        var custom = new LengthAwarePaginator<string>([], 20, 1, 8).OnEachSide(1);
+        Assert.Equal(new[] { "1", "2", "...", "7", "8", "9", "...", "19", "20" }, PageLabels(custom));
+        var beginning = new LengthAwarePaginator<string>([], 20, 1, 1);
+        Assert.Equal(new[] { "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "...", "19", "20" }, PageLabels(beginning));
+        foreach (var paginator in new[] { small, middle, ending, custom, beginning })
+        {
+            foreach (var link in paginator.LinkCollection().Skip(1).SkipLast(1).Where(link => link["url"] is not null))
+                Assert.Equal("/?page=" + link["label"], link["url"]);
+        }
+    }
+
+    private static IEnumerable<string> PageLabels(LengthAwarePaginator<string> paginator) =>
+        paginator.LinkCollection().Skip(1).SkipLast(1).Select(link => (string)link["label"]!);
+
+    [Fact]
     public void SerializesPageMetadataAndSlidingLinks()
     {
         var page = new LengthAwarePaginator<string>(["a"], 100, 1, 50).OnEachSide(1);
