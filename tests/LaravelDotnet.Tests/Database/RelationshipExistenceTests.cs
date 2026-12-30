@@ -132,6 +132,20 @@ public sealed class RelationshipExistenceTests
             .OrderBy("id").Get(db).Select(user => user["id"]));
     }
 
+    [Fact]
+    public void PreservesCountCallbackLimitsOffsetsAndRawOrderBindings()
+    {
+        using var db = OpenDatabase();
+        Assert.Empty(Model.Query<User>(db).WhereHasMany<Post>(post => post.Limit(0), comparison: ">=", count: 2).Get());
+        Assert.Empty(Model.Query<User>(db).WhereHasMany<Post>(post => post.Offset(1), comparison: ">=", count: 2).Get());
+        var users = Model.Query<User>(db).WhereHasMany<Post>(post =>
+        {
+            post.QueryBuilder.OrderByRaw("case when ? then 0 else 1 end", true);
+            post.Limit(1);
+        }, comparison: ">=", count: 2).Get();
+        Assert.Equal(1L, Assert.Single(users).GetKey());
+    }
+
     private static SqliteConnection OpenDatabase()
     {
         var db = new SqliteConnection("Data Source=:memory:");

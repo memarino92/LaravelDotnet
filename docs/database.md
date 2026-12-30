@@ -254,6 +254,8 @@ Pass `comparison: ">=", count: 2` to a `WhereHas` filter for count comparisons; 
 
 The SQL builder exposes `WhereExists`, `WhereNotExists`, `OrWhereExists`, and `OrWhereNotExists` with a `SqliteQueryBuilder` subquery. Subquery parameters are imported into isolated bindings across joins, raw projections, filters, grouping, having, ordering, and nested subqueries. Quoted text and comments are preserved.
 
+Callback limits and offsets remain part of count subqueries as in Laravel. They apply to the aggregate result: `Limit(0)` or an offset that skips that result makes the count predicate fail. A positive limit does not cap the number of rows counted by `count(*)`.
+
 ### Relationships through an intermediate model
 
 `country.HasManyThrough<Post, User>(connection).Get()` joins posts through users. Defaults use `users.country_id`, `posts.user_id`, the country's primary key, and the user's primary key. Override `firstKey`, `secondKey`, `localKey`, and `secondLocalKey` for custom schemas and string keys. `HasOneThrough<Post, User>(connection).GetResults()` returns one match or null and supports `WithDefault` without assigning an intermediate foreign key.
