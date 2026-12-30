@@ -64,7 +64,7 @@ public sealed class FileValidator
     { var errors = Validate(input); if (errors.Count > 0) throw new ValidationException(errors); }
 }
 
-internal sealed class FilePolicy
+internal sealed partial class FilePolicy
 {
     private sealed record Constraint(string Name, string[] Parameters, decimal[] Bounds, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null);
     private readonly Constraint[] constraints;
@@ -82,7 +82,7 @@ internal sealed class FilePolicy
             var colon = token.IndexOf(':');
             var name = AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString());
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes"))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes") && !IsReferencePresence(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, [], applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -112,11 +112,7 @@ internal sealed class FilePolicy
         if (missing && sometimes) return;
         var blank = value is string text && text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
         var file = value as IFormFile;
-        bool Empty()
-        {
-            var emptyJson = value is JsonElement json && (json.ValueKind == JsonValueKind.Array && json.GetArrayLength() == 0 || json.ValueKind == JsonValueKind.Object && !json.EnumerateObject().Any());
-            return missing || value is null || blank || emptyJson || Arr.Accessible(value) && !Arr.Entries(value!).Any();
-        }
+        bool Empty() => missing || IsEmptyNative(value);
         var detected = false;
         string? mimeType = null;
         var dimensionsRead = false;
@@ -140,8 +136,9 @@ internal sealed class FilePolicy
                 continue;
             }
             if (rule.Name is "bail" or "nullable" or "sometimes") continue;
-            var implicitPresence = rule.Name is "required" or "present" or "filled" or "missing";
+            var implicitPresence = IsImplicitPresence(rule.Name);
             if (!implicitPresence && (missing || blank || nullable && value is null)) continue;
+            var references = IsReferencePresence(rule.Name) ? context.BindNativeReferences(rule.Parameters) : null;
             string? error = null;
             switch (rule.Name)
             {
@@ -205,6 +202,11 @@ internal sealed class FilePolicy
                         error = "The :attribute field must be a file of type: :values.";
                     break;
                 default:
+                    if (references is not null)
+                    {
+                        error = ReferencePresenceError(rule.Name, references, context, missing, value);
+                        break;
+                    }
                     var size = file is null ? JsonValidator.NativeFileMeasure(context.Value) : file.Length / 1024m;
                     var valid = rule.Name switch
                     {
@@ -225,7 +227,7 @@ internal sealed class FilePolicy
                     break;
             }
             if (error is null) continue;
-            context.FailNative(rule.Name, error, rule.Parameters);
+            context.FailNative(rule.Name, error, references ?? rule.Parameters);
             if (implicitPresence || bail) break;
         }
     }

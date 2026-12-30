@@ -152,7 +152,7 @@ public sealed class CustomValidationMessageTests
     [Theory]
     [InlineData("required_if:kind,person", "person", ":attribute needed when :other is :value", "name needed when type is person")]
     [InlineData("required_unless:kind,red,blue", "green", ":attribute needed unless :other is :values", "name needed unless type is red, blue")]
-    [InlineData("required_with:kind,other", "person", "need :attribute with :values", "need name with type, other")]
+    [InlineData("required_with:kind,other", "person", "need :attribute with :values", "need name with type / other")]
     public void ConditionalMessagesUseDisplayNamesAndValues(string rule, string kind, string template, string expected)
     {
         var validator = Validator("name", rule, options => { options.Messages.Add("name", template); options.Attributes.Add("kind", "type"); });

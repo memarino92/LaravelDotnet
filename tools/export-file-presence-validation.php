@@ -9,41 +9,8 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 require __DIR__.'/reference-validation/replay.php';
 
-class FilePresenceCases
-{
-    public string $method = '';
-    public array $rows = [], $messages = [];
-    public function getIlluminateArrayTranslator() { return new Translator(new ArrayLoader,'en'); }
-    public function assertTrue($actual) { $this->record($actual,true); }
-    public function assertFalse($actual) { $this->record($actual,false); }
-    public function assertSame($expected,$actual) {
-        if ($expected !== $actual) throw new \RuntimeException('Pinned presence message failed in '.$this->method);
-        $this->messages[] = ['source'=>$this->method,'message'=>$actual];
-    }
-    public function matrix(array $input,string $rule): void {
-        $v = new RecordingValidator($this->getIlluminateArrayTranslator(),$input,['upload'=>$rule]);
-        $actual=$v->passes(); $this->record($actual,$actual);
-    }
-    public function scenario(array $input,array $rules,array $attributes,array $messages): void {
-        $v=new RecordingValidator($this->getIlluminateArrayTranslator(),$input,$rules,$messages,$attributes);
-        $actual=$v->passes(); $this->record($actual,$actual);
-        $this->rows[array_key_last($this->rows)]['attributes']=$attributes;
-        $this->rows[array_key_last($this->rows)]['customMessages']=$messages;
-    }
-    private function record(bool $actual,bool $expected): void {
-        if ($actual !== $expected) throw new \RuntimeException('Pinned presence assertion failed in '.$this->method);
-        $v=RecordingValidator::$last;
-        $convert = function($value) use (&$convert) {
-            if ($value instanceof File) return $value->getPath() === '' ? ['$emptyPathFile'=>true] : ['$file'=>true,'name'=>$value instanceof UploadedFile ? $value->getClientOriginalName() : $value->getFilename(),'length'=>$value instanceof UploadedFile ? $value->getSize() : 1];
-            if ($value instanceof \Countable && !is_array($value)) return ['$countable'=>count($value)];
-            return is_array($value) ? array_map($convert,$value) : $value;
-        };
-        $templates=[];
-        foreach (['required','present','filled','missing','prohibited','file'] as $rule) $templates[$rule]=$v->getTranslator()->get('validation.'.$rule);
-        $this->rows[]=['source'=>$this->method,'input'=>$convert($v->originalData),'rules'=>$v->originalRules,
-            'valid'=>RecordingValidator::$operation==='passes' ? $expected : !$expected,'messages'=>$v->messages()->all(),'templates'=>$templates];
-    }
-}
+require __DIR__.'/reference-validation/file-presence.php';
+
 $methods=['testValidateFilled','testValidatePresent','testValidateMissing','testProhibited'];
 $source=file_get_contents($argv[1].'/ValidationValidatorTest.php'); $body='';
 foreach ($methods as $method) {

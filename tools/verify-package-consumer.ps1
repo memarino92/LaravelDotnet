@@ -38,6 +38,8 @@ if (!new FileValidationRule().Types("txt", "text/plain").Passes(file)) throw new
 if (new FileValidationRule().Types("png").Passes(file)) throw new Exception("Packaged content detection trusted the filename or header.");
 if (!new FileValidationRule().Encoding("UTF-8").Passes(file)) throw new Exception("Packaged encoding validation rejected UTF-8 text.");
 if (!new FileValidationRule().Rules("present", "filled").Passes(file) || new FileValidationRule().Rules("prohibited").Passes(file)) throw new Exception("Packaged file presence rules failed.");
+var dependent = new FileValidator(new Dictionary<string, string> { ["copy"] = "required_with:original|file" });
+if (dependent.Validate(new Dictionary<string, object?> { ["original"] = file }).Count != 1 || dependent.Validate(new Dictionary<string, object?> { ["original"] = file, ["copy"] = file }).Count != 0) throw new Exception("Packaged dependent upload validation failed.");
 using var invalidText = new MemoryStream(new byte[] { 0xf0, 0x28, 0x8c, 0x28 });
 var invalidFile = new FormFile(invalidText, 0, invalidText.Length, "x", "invalid.txt");
 if (new FileValidationRule().Encoding("UTF-8").Passes(invalidFile)) throw new Exception("Packaged encoding validation accepted invalid UTF-8.");

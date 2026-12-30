@@ -40,6 +40,10 @@ public sealed class JsonFieldValidationContext
     /// <summary>Reads a dotted or escaped literal path from the original typed input.</summary>
     public object? GetNativeValue(string attribute)
     { ArgumentNullException.ThrowIfNull(attribute); return JsonValidator.ReadNativeAttribute(NativeInput, attribute); }
+    /// <summary>Whether a dotted or escaped literal path exists in the typed input, including null values.</summary>
+    public bool HasNativeValue(string attribute)
+    { ArgumentNullException.ThrowIfNull(attribute); return JsonValidator.HasNativeAttribute(NativeInput, attribute); }
+    internal string[] BindNativeReferences(string[] references) => bindNativeParameters(references, true).Select(reference => reference ?? "").ToArray();
     internal JsonFieldValidationContext ForNativeRule(JsonValidationRule rule, string name, string?[] parameters, bool nullable)
     {
         var bound = bindNativeParameters(parameters, rule.IsDependent);

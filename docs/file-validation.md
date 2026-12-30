@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `nullable`, `sometimes` and `bail`. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `nullable`, `sometimes` and `bail`, plus the dependent presence rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Presence policies
 
@@ -57,6 +57,24 @@ var policy = new FileValidationRule().Nullable().Rules("present");
 ```
 
 `present`, `filled` and `missing` are implicit: they run for null/blank/missing values as appropriate, and a failure stops later checks on that field. `nullable` does not suppress them. A failed `prohibited` rule continues unless `bail` stops it. `sometimes` skips the entire policy for missing fields. Literal declarations preserve rule order; put an implicit presence rule before `file` when its failure should prevent the type check. Builder `Rules(...)` appends after the base constraints. Explicit fields are evaluated before wildcard expansions, and all failures share the ordinary labels, messages, first-failure option and HTTP 422 response.
+
+## Presence depending on other fields
+
+File declarations also support `required_with`, `required_with_all`, `required_without`, `required_without_all`, `present_with`, `present_with_all`, `missing_with`, `missing_with_all` and `prohibits`.
+
+| Rule | Condition |
+| --- | --- |
+| `required_with:a,b` | Require a nonempty value when any referenced field is nonempty |
+| `required_with_all:a,b` | Require a nonempty value when all referenced fields are nonempty |
+| `required_without:a,b` | Require a nonempty value when any referenced field is missing/empty |
+| `required_without_all:a,b` | Require a nonempty value when all referenced fields are missing/empty |
+| `present_with:a,b` / `present_with_all:a,b` | Require the key when any/all referenced keys exist, including null values |
+| `missing_with:a,b` / `missing_with_all:a,b` | Forbid the key when any/all referenced keys exist |
+| `prohibits:a,b` | A nonempty value prohibits nonempty referenced values |
+
+These checks use original uploads, so a selected zero-byte file can trigger another file's requirement. `required_with:rows.*.photo` on `rows.*.receipt` binds to the same concrete row. Dotted paths, escaped literal keys and quoted CSV parameters follow the shared field-reference conventions. No file streams are opened. The required/present/missing families are implicit and stop later checks after failure; `prohibits` follows ordinary nullable/blank guards and needs `bail` to stop later constraints.
+
+Reference-list messages join labels with ` / `. Required/present/missing families replace `:values`, `:Values` and `:VALUES`; `prohibits` replaces the corresponding `:other` variants. Referenced labels are inserted after positional replacement, so a `:position` inside another field's label remains literal. Use a static label for references when that is the intended message. Application replacers receive the bound reference parameters. Present/missing dependency rules require at least one parameter when evaluated; `sometimes` can skip evaluation on a missing field. Parameterless `required_with_all` and `required_without_all` retain Laravel's empty-list behavior and require a nonempty value.
 
 ## Fluent policies and sizes
 
@@ -82,7 +100,7 @@ var policy = FileValidationRule.Default().Rules(new JsonValidationRule(context =
 
 Register named callbacks through `FileValidationOptions.CustomRules`, then reference them with `Rules("approved_name:approved-")` or a literal declaration. Names normalize case and underscores; built-in file rules retain precedence. Ordinary callbacks skip absent, blank and nullable-null values; implicit callbacks run for these values. `Sometimes()` skips absent fields entirely, and `Bail()` stops after the first failure. Validators snapshot declarations and callback registrations, while callback state remains the application's responsibility.
 
-Callback `NativeValue` contains the original typed value; `Value` is the JSON projection, which represents uploaded files as null. `NativeInput` exposes the original input map, and `GetNativeValue("documents.0.file")` reads dotted paths with escaped literal keys. Dependent callbacks receive wildcard references bound to the concrete field. These native properties are null for JSON-only validation. `Messages`, `Attributes`, `Values` and `Replacers` use the shared validation formatting contracts, including wildcard labels and positional placeholders.
+Callback `NativeValue` contains the original typed value; `Value` is the JSON projection, which represents uploaded files as null. `NativeInput` exposes the original input map, and `GetNativeValue("documents.0.file")` reads dotted paths with escaped literal keys. `HasNativeValue(path)` distinguishes an existing null from a missing key and retains strict numeric list indexes. Dependent callbacks receive wildcard references bound to the concrete field. Native properties are null and `HasNativeValue` returns false for JSON-only validation. `Messages`, `Attributes`, `Values` and `Replacers` use the shared validation formatting contracts, including wildcard labels and positional placeholders.
 
 ## Client extensions
 
@@ -181,5 +199,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `avif-dimensions` adds 592 samples: 80 owned encoded/constructed containers and 512 deterministic byte mutations. PHP evaluates 11,960 recorded prefixes and 1,184 Laravel dimension/image checks. Cases cover primary-property selection, alpha, gain maps, tiled inheritance, extended/open box sizes, unsupported versions, malformed inputs and parser limits. Encoded opaque/transparent samples are stored as fixed bytes; fixture regeneration requires no image encoder. Tests also exercise nonseekable short reads, I/O failures and multipart preservation. `tools/fixtures.ps1 -Suite avif-dimensions -Check` requires PHP 8.4.29; `avifinfo-notices` reproduces the packaged notices from pinned sources.
 
 `file-presence-validation` replays 27 validation assertions and six message assertions from four pinned presence-test methods, plus 443 native upload/presence/order cases. Its constructed Symfony empty-path filesystem-file case maps to a null upload; `IFormFile` represents an actual upload, including a selected zero-byte file. PHP Countable inputs use corresponding .NET collections. The fixture records this adaptation explicitly. Additional .NET tests cover callback stopping, metadata-only checks, wildcard labels, first-failure behavior and multipart rejection. Reproduce it with `tools/fixtures.ps1 -Suite file-presence-validation -Check` and the locked reference runtime.
+
+`dependent-file-presence` replays 85 assertions and 19 explicit message assertions from ten pinned methods, plus 1,839 native/guard/parameter/message cases. It records error keys as well as messages, and shares the presence fixture's explicit native adaptations. A shared PHP harness normalizes irrelevant eval filenames so moving exporter code does not change reference data. Additional .NET checks cover JSON message parity, typed key lookup, callback stopping and row-specific multipart dependencies. Reproduce it with `tools/fixtures.ps1 -Suite dependent-file-presence -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

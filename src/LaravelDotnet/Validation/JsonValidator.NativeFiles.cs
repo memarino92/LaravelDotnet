@@ -23,29 +23,48 @@ public sealed partial class JsonValidator
     }
     private static object? ReadNativeValue(object? root, string[] path)
     {
-        if (root is null) return null;
-        object? current = root;
+        TryReadNativeValue(root, path, out var value);
+        return value;
+    }
+    private static bool TryReadNativeValue(object? root, string[] path, out object? current)
+    {
+        current = root;
+        if (root is null) return false;
         foreach (var key in path)
         {
             if (current is JsonElement json)
             {
                 if (json.ValueKind == JsonValueKind.Object && json.TryGetProperty(key, out var property)) current = property;
                 else if (json.ValueKind == JsonValueKind.Array && Arr.TryNumericKey(key, out var index) && index >= 0 && index < json.GetArrayLength()) current = json[(int)index];
-                else return null;
+                else { current = null; return false; }
             }
-            else if (!Arr.TryKey(current, key, out current)) return null;
+            else if (!Arr.TryKey(current, key, out current)) { current = null; return false; }
         }
-        return current;
+        return true;
     }
     internal static object? ReadNativeAttribute(object? input, string attribute) =>
         ReadNativeValue(input, ParsePath(attribute).Select(segment => segment.Name).ToArray());
+    internal static bool HasNativeAttribute(object? input, string attribute) =>
+        TryReadNativeValue(input, ParsePath(attribute).Select(segment => segment.Name).ToArray(), out _);
+    private static bool HasPresenceReferences(Rule kind) => kind is Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
+        or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll or Rule.Prohibits;
     private static string FormatNativeFailure(string name, string fallback, string?[] parameters, object? nativeValue,
         Field source, string[] path, JsonElement value, ValidationRun run)
     {
         var kind = name switch { "required" => Rule.Required, "present" => Rule.Present, "filled" => Rule.Filled, "missing" => Rule.Missing, "prohibited" => Rule.Prohibited, "extensions" => Rule.Extensions, "mimes" => Rule.Mimes, "mimetypes" => Rule.Mimetypes, "image" => Rule.Image, "dimensions" => Rule.Dimensions, "encoding" => Rule.Encoding, "min" or "max" or "size" or "between" => Rule.SizeCheck, _ => Rule.File };
+        kind = name switch
+        {
+            "required_with" => Rule.RequiredWith, "required_with_all" => Rule.RequiredWithAll,
+            "required_without" => Rule.RequiredWithout, "required_without_all" => Rule.RequiredWithoutAll,
+            "present_with" => Rule.PresentWith, "present_with_all" => Rule.PresentWithAll,
+            "missing_with" => Rule.MissingWith, "missing_with_all" => Rule.MissingWithAll,
+            "prohibits" => Rule.Prohibits, _ => kind
+        };
+        var references = HasPresenceReferences(kind)
+            ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
         var limit = kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null;
         if (limit is not null) limit = limit with { LowerText = parameters[0]!, UpperText = parameters[^1]! };
-        var check = new Check(kind, Size: limit,
+        var check = new Check(kind, Size: limit, Others: references,
             Name: name, MessageParameters: parameters);
         var field = nativeValue is IFormFile ? new Field(source.Path, [new Check(Rule.File)], false) : source;
         return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true);

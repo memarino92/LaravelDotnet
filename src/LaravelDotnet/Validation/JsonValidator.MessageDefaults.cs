@@ -51,7 +51,7 @@ public sealed partial class JsonValidator
             Rule.RequiredWithoutAll => "is required when none of :values are present.",
             Rule.MissingWith => "must be missing when :values is present.",
             Rule.MissingWithAll => "must be missing when :values are present.",
-            Rule.Prohibits => "prohibits :values from being present.",
+            Rule.Prohibits => "prohibits :other from being present.",
             Rule.RequiredIfAccepted or Rule.RequiredIfDeclined or Rule.ProhibitedIfAccepted or Rule.ProhibitedIfDeclined =>
                 $"is {(check.Kind is Rule.RequiredIfAccepted or Rule.RequiredIfDeclined ? "required" : "prohibited")} when :other is {(check.Kind is Rule.RequiredIfAccepted or Rule.ProhibitedIfAccepted ? "accepted" : "declined")}.",
             Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte => field.Array && !numeric ? check.Kind switch
