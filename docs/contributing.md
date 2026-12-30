@@ -39,6 +39,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `unicode-case-exceptions` | Exports Unicode 16.0.0 full-case exceptions for casing validation |
 | `timezone-identifiers` | Exports identifier/current/country metadata from the pinned timelib database |
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
+| `date-validation` | Replays seven pinned Laravel date-test methods through the locked reference runtime |
 | `english-inflection-rules` | Exports the English singularization and pluralization rules from Laravel's Doctrine Inflector dependency |
 | `english-inflection-cases` | Imports the Doctrine English word-pair test provider |
 
@@ -47,3 +48,11 @@ When changing the Laravel pin, update the commit and hashes, regenerate the refe
 The Unicode dependency uses a versioned upstream base URL and content hash. Its generated casing predicates carry [Unicode License V3](../LICENSE.unicode.md); the NuGet package declares `MIT AND Unicode-3.0` and package verification checks that notice alongside the MIT notices. Framework source code remains MIT-licensed.
 
 Timezone validation embeds identifier metadata from [timelib 2026.03](https://github.com/derickr/timelib/tree/2032b729ae230a968f183328e2150724c7ff25dc), database version 2026.6. The exporter reads the generated PHP preamble's current-identifier flag and country bytes, plus abbreviation names from `timezonemap.h` for date-format checks; it does not embed timezone transitions or depend on the host timezone database. Source hashes and the dependency commit are pinned in the upstream manifest. The package includes and verifies the [timelib MIT notice](../LICENSE.timelib.md).
+
+## Run the pinned validation reference
+
+The reference tooling in `tools/reference-validation` uses Composer's lock file to pin the PHP dependency graph. All Illuminate components are fixed to Laravel 13.45.0. Install it with PHP 8.3+ and Composer using `composer install --working-dir=tools/reference-validation --no-interaction --prefer-dist --no-scripts`. Vendor files stay ignored and are not part of the .NET package. PHP needs the extensions required by that lock file, including mbstring.
+
+Then run `./tools/fixtures.ps1 -Suite date-validation -Check` (omit `-Check` to regenerate). `-Php` selects a PHP executable, and `-ReferenceAutoload` can select an existing reference installation's `vendor/autoload.php`. The manual verification workflow installs the locked reference before checking fixtures; automatic CI stays paused.
+
+The exporter verifies the installed validation trait against the hash-checked pinned source, extracts seven named test methods, and runs their original assertions against Laravel. It freezes Carbon and built-in date/no-argument DateTime construction at 2018-01-01 UTC for repeatability. Its checked-in fixture records 161 assertions: 141 JSON-representable cases and 20 cases containing native PHP DateTime objects. Native cases are marked explicitly for future typed-value APIs; serializing a DateTime object to a JSON string does not preserve its original validation behavior.

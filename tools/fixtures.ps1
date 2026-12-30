@@ -1,5 +1,5 @@
 #requires -Version 7.3
-param([switch] $Check, [string] $Php = 'php', [string] $Suite, [string] $Python = 'python')
+param([switch] $Check, [string] $Php = 'php', [string] $Suite, [string] $Python = 'python', [string] $ReferenceAutoload)
 $ErrorActionPreference = 'Stop'
 $upstream = Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable
 $suites = if ($Suite) { $Suite } else { $upstream.fixtures.Keys }
@@ -23,7 +23,13 @@ try {
         }
         $generated = Join-Path $scratch.FullName "$name.json"
         $runtime = if ($spec.runtime -eq 'python') { $Python } else { $Php }
-        & $runtime (Join-Path $PSScriptRoot $spec.exporter) $scratch.FullName $generated
+        $exportArguments = @($scratch.FullName, $generated)
+        if ($spec.reference) {
+            $autoload = if ($ReferenceAutoload) { $ReferenceAutoload } else { Join-Path $PSScriptRoot 'reference-validation/vendor/autoload.php' }
+            if (!(Test-Path -LiteralPath $autoload)) { throw 'Install tools/reference-validation dependencies with Composer or pass -ReferenceAutoload.' }
+            $exportArguments += $autoload
+        }
+        & $runtime (Join-Path $PSScriptRoot $spec.exporter) @exportArguments
         if ($LASTEXITCODE -ne 0) { throw "Fixture export failed for $name." }
         if ($Check -and (Get-FileHash $generated).Hash -ne (Get-FileHash $destinations[$name]).Hash) {
             throw "Fixture $name has changed. Run tools/fixtures.ps1 and review the diff."
