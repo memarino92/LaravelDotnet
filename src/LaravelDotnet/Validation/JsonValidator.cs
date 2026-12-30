@@ -20,7 +20,8 @@ public sealed partial class JsonValidator
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
-        Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain
+        Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
+        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -36,13 +37,17 @@ public sealed partial class JsonValidator
         public bool Array { get; } = Rules.Any(r => r.Kind == Rule.Array);
     }
     private readonly Field[] fields;
-    private sealed record ResolvedField(Field Field, string[] Path, JsonElement Value);
+    private sealed record ResolvedField(Field Field, string[] Path);
     private sealed class ValidationRun(JsonElement root, Field[] fields)
     {
-        public JsonElement Root { get; } = root;
+        public JsonElement Root { get; set; } = root;
         public Field[] Fields { get; } = fields;
         public MessageBag Errors { get; } = new();
         public List<ResolvedField> Resolved { get; } = [];
+        public List<string[]> Exclusions { get; } = [];
+        public HashSet<string> RemovedRules { get; } = new(StringComparer.Ordinal);
+        public bool IsExcluded(string[] path) => Exclusions.Any(excluded =>
+            path.Length >= excluded.Length && path.AsSpan(0, excluded.Length).SequenceEqual(excluded));
         public Dictionary<Field, List<DistinctValue>> DistinctValues { get; } = new();
         public HashSet<Rule> NumericComparisons { get; } = [];
         public bool IsNumeric(Field field) => field.Numeric || field.Rules.Any(check => NumericComparisons.Contains(check.Kind));
@@ -66,8 +71,20 @@ public sealed partial class JsonValidator
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var run = new ValidationRun(input, fields);
-        foreach (var field in fields)
+        // Laravel appends wildcard expansions after explicit rules, preserving each group's order.
+        foreach (var field in fields.OrderBy(field => field.Path.Any(segment => segment.Wildcard)))
             Visit(field, 0, new string[field.Path.Length], input, run);
+        foreach (var resolved in run.Resolved)
+        {
+            if (run.IsExcluded(resolved.Path))
+            {
+                run.Root = RemoveJsonPaths(run.Root, [resolved.Path]);
+                run.RemovedRules.Add(JsonSerializer.Serialize(resolved.Path));
+                continue;
+            }
+            ValidateField(resolved.Field, resolved.Path, ReadPath(run.Root, resolved.Path), run);
+        }
+        if (run.Exclusions.Count > 0) run.Root = RemoveJsonPaths(run.Root, run.Exclusions);
         return run;
     }
 
@@ -87,6 +104,7 @@ public sealed partial class JsonValidator
             "prohibitedif" => Rule.ProhibitedIf, "prohibitedunless" => Rule.ProhibitedUnless,
             "presentif" => Rule.PresentIf, "presentunless" => Rule.PresentUnless,
             "missingif" => Rule.MissingIf, "missingunless" => Rule.MissingUnless,
+            "excludeif" => Rule.ExcludeIf, "excludeunless" => Rule.ExcludeUnless,
             "acceptedif" => Rule.AcceptedIf, "declinedif" => Rule.DeclinedIf,
             _ => null
         };
@@ -95,6 +113,12 @@ public sealed partial class JsonValidator
             var parameters = colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..]);
             if (parameters.Length < 2) throw new ArgumentException($"Validation rule {name} requires a reference field and value.");
             return new Check(conditional.Value, Condition: new ValueCondition(ParsePath(parameters[0] ?? ""), parameters[1..]));
+        }
+        if (name is "exclude_with" or "excludewith" or "exclude_without" or "excludewithout")
+        {
+            if (colon < 0) throw new ArgumentException($"Validation rule {name} requires a reference field.");
+            return new Check(name.Replace("_", "") == "excludewith" ? Rule.ExcludeWith : Rule.ExcludeWithout,
+                Others: ParseChoices(token[(colon + 1)..]).Select(ParsePath).ToArray());
         }
         if (name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined")
         {
@@ -203,7 +227,7 @@ public sealed partial class JsonValidator
         "accepted" => Rule.Accepted, "declined" => Rule.Declined,
         "missing" => Rule.Missing, "prohibited" => Rule.Prohibited,
         "ascii" => Rule.Ascii,
-        "lowercase" => Rule.Lowercase, "uppercase" => Rule.Uppercase,
+        "lowercase" => Rule.Lowercase, "uppercase" => Rule.Uppercase, "exclude" => Rule.Exclude,
         "base64" => Rule.Base64,
         "json" => Rule.Json,
         "ulid" => Rule.Ulid,
@@ -219,8 +243,7 @@ public sealed partial class JsonValidator
     {
         if (depth == field.Path.Length)
         {
-            run.Resolved.Add(new ResolvedField(field, (string[])path.Clone(), value));
-            ValidateField(field, path, value, run);
+            run.Resolved.Add(new ResolvedField(field, (string[])path.Clone()));
             return;
         }
 
@@ -265,13 +288,23 @@ public sealed partial class JsonValidator
         var key = string.Join('.', path);
         var kind = value.ValueKind;
         var missing = kind == JsonValueKind.Undefined;
-        if (missing && field.Sometimes)
+        if (missing && field.Sometimes && !field.Rules.Any(check => IsExclusion(check.Kind)))
             return;
         var blank = IsBlank(value);
         var nullable = kind == JsonValueKind.Null && field.Nullable;
         foreach (var check in field.Rules)
         {
             var rule = check.Kind;
+            if (IsExclusion(rule))
+            {
+                if (ShouldExclude(check, field, path, run))
+                {
+                    run.Exclusions.Add(path);
+                    break;
+                }
+                continue;
+            }
+            if (missing && field.Sometimes) continue;
             var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing
                 or Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
                 or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll

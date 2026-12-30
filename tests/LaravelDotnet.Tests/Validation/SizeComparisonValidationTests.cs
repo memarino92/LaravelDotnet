@@ -66,8 +66,9 @@ public sealed class SizeComparisonValidationTests
         var errors = new JsonValidator(new Dictionary<string, string>
         { ["items.*.max"] = "gte:items.*.min", ["lhs"] = "array|gte:rhs" }).Validate(input.RootElement);
         Assert.Equal("The items.0.max field must be greater than or equal to items.0.min.", errors.First("items.0.max"));
-        Assert.Equal("The lhs field must be greater than or equal to rhs.", errors.First("lhs"));
-        Assert.Equal(new[] { "items.0.max", "lhs" }, errors.Keys);
+        // Explicit rules run before appended wildcard expansions, so lhs has no numeric promotion yet.
+        Assert.Equal("The lhs field must have rhs items or more.", errors.First("lhs"));
+        Assert.Equal(new[] { "lhs", "items.0.max" }, errors.Keys);
         var arrayErrors = new JsonValidator(new Dictionary<string, string> { ["lhs"] = "array|gte:rhs" }).Validate(input.RootElement);
         Assert.Equal("The lhs field must have rhs items or more.", arrayErrors.First("lhs"));
     }

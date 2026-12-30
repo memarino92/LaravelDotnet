@@ -16,6 +16,14 @@ With `excludeUnvalidatedArrayKeys: true`, an `array` or `list` parent with expan
 
 Nested paths use dictionaries with string keys, including numeric indexes, when assembled from child rules. Sparse indexes retain their original keys. Whole values keep their JSON arrays as .NET arrays. Use `Arr.Get` for either shape. Escaped dots and asterisks in rule names remain literal keys. Returned values own their data and survive disposal of the input `JsonDocument`.
 
+`exclude` omits a field and its descendants from validation and `Validated(...)` output. `exclude_if:type,company` does so when the referenced value matches; `exclude_unless:type,person` does so unless it matches. Conditions accept multiple CSV choices and use the same null/boolean conversion as `required_if`. A missing reference never triggers `exclude_if`; `exclude_unless:reference,null` treats a missing reference as null.
+
+`exclude_with:reference` triggers when the first reference exists, including a null or blank value. `exclude_without:a,b` triggers when any reference is missing or empty; zero and false count as nonempty. Wildcard references bind to the corresponding row. For example, `rows.*.wheels` can use `exclude_if:rows.*.type,boat|required|integer`.
+
+Place exclusions before rules whose errors they should prevent. Earlier failures remain errors, and `bail` or a failing required rule can stop before a later exclusion. Explicit rules run before wildcard expansions, so a parent exclusion suppresses its wildcard descendants regardless of declaration order. Excluded fields remain visible to later dependent conditions until Laravel's removal phase. Exclusions remove child values even when a parent array rule retains other unvalidated keys, and deleting a list element preserves the remaining indexes.
+
+`WithJsonValidation` checks the bound JSON and returns field errors. Use `Validated(...)` when consuming the filtered values; the endpoint filter leaves the handler's original input intact.
+
 Use `json` for a field containing encoded JSON, such as the string `"[1,2,3]"`. The rule also accepts JSON numbers and `true` through Laravel's scalar conversion. `Str.IsJson(value)` checks JSON text directly and requires a string.
 
 `prohibits:email_address,emails` on `email` requires both other fields to be absent or empty whenever `email` is nonempty. It works with dotted references and corresponding wildcard rows.

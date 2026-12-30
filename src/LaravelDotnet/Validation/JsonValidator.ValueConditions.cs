@@ -14,16 +14,7 @@ public sealed partial class JsonValidator
         var other = run.Root;
         foreach (var key in keys) other = Child(other, key);
         if (check.Kind == Rule.RequiredIf && other.ValueKind == JsonValueKind.Undefined) return null;
-        var boolean = other.ValueKind is JsonValueKind.True or JsonValueKind.False || run.Fields.Any(candidate => candidate.ConvertsBoolean
-            && candidate.Path.Length == keys.Length && candidate.Path.Select((segment, index) => segment.Wildcard || segment.Name == keys[index]).All(match => match));
-        var isNull = other.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined;
-        var plain = JsonData.ConvertJson(other);
-        var matches = condition.Values.Any(expected =>
-        {
-            object? candidate = boolean && expected is "true" or "false" ? expected == "true" : expected;
-            if (isNull && candidate is string text && text.Equals("null", StringComparison.OrdinalIgnoreCase)) candidate = null;
-            return Arr.ValuesEqual(plain, candidate, strict: isNull || other.ValueKind is JsonValueKind.True or JsonValueKind.False);
-        });
+        var matches = ConditionMatches(condition, keys, other, run);
         var unless = check.Kind is Rule.RequiredUnless or Rule.ProhibitedUnless or Rule.PresentUnless or Rule.MissingUnless;
         if (matches == unless) return null;
         var empty = IsEmpty(value, IsBlank(value));
@@ -39,6 +30,7 @@ public sealed partial class JsonValidator
         };
         if (!invalid) return null;
         var name = string.Join('.', keys).Replace('_', ' ');
+        var plain = JsonData.ConvertJson(other);
         var display = unless ? DisplayConditionValue(condition.Values[0]) : DisplayConditionValue(plain);
         var verb = check.Kind switch
         {
@@ -52,6 +44,21 @@ public sealed partial class JsonValidator
         if (check.Kind is Rule.RequiredUnless or Rule.ProhibitedUnless)
             return $"{verb} unless {name} is in {string.Join(", ", condition.Values.Select(DisplayConditionValue))}.";
         return $"{verb} {(unless ? "unless" : "when")} {name} is {display}.";
+    }
+
+    private static bool ConditionMatches(ValueCondition condition, string[] keys, JsonElement other, ValidationRun run)
+    {
+        var boolean = other.ValueKind is JsonValueKind.True or JsonValueKind.False ||
+            !run.RemovedRules.Contains(JsonSerializer.Serialize(keys)) && run.Fields.Any(candidate => candidate.ConvertsBoolean
+            && candidate.Path.Length == keys.Length && candidate.Path.Select((segment, index) => segment.Wildcard || segment.Name == keys[index]).All(match => match));
+        var isNull = other.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined;
+        var plain = JsonData.ConvertJson(other);
+        return condition.Values.Any(expected =>
+        {
+            object? candidate = boolean && expected is "true" or "false" ? expected == "true" : expected;
+            if (isNull && candidate is string text && text.Equals("null", StringComparison.OrdinalIgnoreCase)) candidate = null;
+            return Arr.ValuesEqual(plain, candidate, strict: isNull || other.ValueKind is JsonValueKind.True or JsonValueKind.False);
+        });
     }
 
     private static string DisplayConditionValue(object? value) => value switch
