@@ -4,15 +4,20 @@ using Microsoft.AspNetCore.Http;
 
 namespace LaravelDotnet.Auth;
 
-public sealed class AuthenticationGuard(HttpContext context, string? scheme = null,
+public sealed partial class AuthenticationGuard(HttpContext context, string? scheme = null,
     LaravelDotnet.Events.EventDispatcher? events = null)
 {
     private bool resolved;
     private ClaimsPrincipal? user;
     public bool RehashOnLogin { get; set; } = true;
 
-    public async Task<bool> AttemptAsync(ICredentialProvider provider, IReadOnlyDictionary<string, object?> credentials,
-        bool remember = false, CancellationToken cancellationToken = default)
+    public Task<bool> AttemptAsync(ICredentialProvider provider, IReadOnlyDictionary<string, object?> credentials,
+        bool remember = false, CancellationToken cancellationToken = default) =>
+        AttemptCoreAsync(provider, credentials, null, remember, cancellationToken);
+
+    private async Task<bool> AttemptCoreAsync(ICredentialProvider provider, IReadOnlyDictionary<string, object?> credentials,
+        IEnumerable<Func<ClaimsPrincipal, AuthenticationGuard, CancellationToken, Task<bool>>>? conditions,
+        bool remember, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(provider);
         ArgumentNullException.ThrowIfNull(credentials);
@@ -27,6 +32,19 @@ public sealed class AuthenticationGuard(HttpContext context, string? scheme = nu
         }
         events?.DispatchEvent(new AuthenticationValidated(scheme, validation.Principal));
         cancellationToken.ThrowIfCancellationRequested();
+        if (conditions is not null)
+            foreach (var condition in conditions)
+            {
+                ArgumentNullException.ThrowIfNull(condition);
+                cancellationToken.ThrowIfCancellationRequested();
+                var allowed = await condition(validation.Principal, this, cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+                if (!allowed)
+                {
+                    events?.DispatchEvent(new AuthenticationFailed(scheme, snapshot));
+                    return false;
+                }
+            }
         if (RehashOnLogin) await validation.RehashPasswordIfRequiredAsync(cancellationToken: cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
         await LoginAsync(validation.Principal, remember);
