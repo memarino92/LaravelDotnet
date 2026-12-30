@@ -9,7 +9,11 @@ public static class CsrfExtensions
 {
     public static IServiceCollection AddLaravelCsrf(this IServiceCollection services)
     {
-        services.AddAntiforgery(options => options.HeaderName = "X-CSRF-TOKEN");
+        services.AddAntiforgery(options =>
+        {
+            options.HeaderName = "X-CSRF-TOKEN";
+            options.FormFieldName = "_token";
+        });
         return services;
     }
 
@@ -35,6 +39,9 @@ public static class CsrfExtensions
             if (HttpMethods.IsGet(method) || HttpMethods.IsHead(method) || HttpMethods.IsOptions(method))
                 return await next(invocation);
             var antiforgery = context.RequestServices.GetRequiredService<IAntiforgery>();
+            if (!context.Request.Headers.ContainsKey("X-CSRF-TOKEN") &&
+                context.Request.Headers.TryGetValue("X-XSRF-TOKEN", out var encoded))
+                context.Request.Headers["X-CSRF-TOKEN"] = Uri.UnescapeDataString(encoded.ToString());
             try { await antiforgery.ValidateRequestAsync(context); }
             catch (AntiforgeryValidationException)
             {

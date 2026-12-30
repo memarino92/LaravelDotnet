@@ -2,6 +2,8 @@
 
 ## CSRF protection
 
+Unsafe requests may also submit the token in the `_token` form field. JavaScript clients may copy the URL-encoded XSRF-TOKEN cookie into X-XSRF-TOKEN. The endpoint filter decodes that header when X-CSRF-TOKEN is absent.
+
 Register `AddLaravelCsrf()` and apply `WithCsrfProtection()` to endpoints that require token validation. `HttpContext.CsrfToken()` obtains a request token, stores its antiforgery cookie, and exposes an XSRF-TOKEN cookie. Send the token in X-CSRF-TOKEN for unsafe requests. Invalid tokens return HTTP 419 before the handler runs. GET, HEAD, and OPTIONS bypass validation. ASP.NET Core manages token generation and validation.
 
 `RequestInput.Collect()` collects the combined input. Pass one dotted path to collect its value, or an array of paths to collect the selected fields with their keys.

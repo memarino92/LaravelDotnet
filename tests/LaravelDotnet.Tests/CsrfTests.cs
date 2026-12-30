@@ -30,10 +30,17 @@ public sealed class CsrfTests
         request.Headers.Add("X-CSRF-TOKEN", token);
         using var valid = await client.SendAsync(request);
         Assert.Equal(HttpStatusCode.OK, valid.StatusCode);
+        using var form = new FormUrlEncodedContent(new Dictionary<string, string> { ["_token"] = token });
+        using var formResponse = await client.PostAsync("/submit", form);
+        Assert.Equal(HttpStatusCode.OK, formResponse.StatusCode);
+        using var xsrfRequest = new HttpRequestMessage(HttpMethod.Post, "/submit");
+        xsrfRequest.Headers.Add("X-XSRF-TOKEN", Uri.EscapeDataString(token));
+        using var xsrfResponse = await client.SendAsync(xsrfRequest);
+        Assert.Equal(HttpStatusCode.OK, xsrfResponse.StatusCode);
         using var invalidRequest = new HttpRequestMessage(HttpMethod.Post, "/submit");
         invalidRequest.Headers.Add("X-CSRF-TOKEN", "invalid");
         using var invalid = await client.SendAsync(invalidRequest);
         Assert.Equal(419, (int)invalid.StatusCode);
-        Assert.Equal(1, calls);
+        Assert.Equal(3, calls);
     }
 }
