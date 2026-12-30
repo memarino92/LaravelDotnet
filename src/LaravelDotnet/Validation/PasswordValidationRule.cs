@@ -4,14 +4,24 @@ using System.Globalization;
 
 namespace LaravelDotnet.Validation;
 
-/// <summary>A composable local password policy. Does not query a breach service.</summary>
+/// <summary>A composable password policy with an optional application compromise verifier.</summary>
 public sealed class PasswordValidationRule(int minimum = 8)
 {
     private readonly int minimum = Math.Max(1, minimum);
     private int? maximum;
+    private Func<string, int, bool>? compromiseVerifier;
+    private int compromiseThreshold;
     private bool mixedCase, letters, numbers, symbols;
 
     public static PasswordValidationRule Min(int minimum) => new(minimum);
+    /// <summary>Checks an application verifier after local validation succeeds. True means uncompromised.</summary>
+    public PasswordValidationRule Uncompromised(Func<string, int, bool> verifier, int threshold = 0)
+    {
+        ArgumentNullException.ThrowIfNull(verifier);
+        compromiseVerifier = verifier;
+        compromiseThreshold = threshold;
+        return this;
+    }
     public PasswordValidationRule Max(int maximum) { this.maximum = maximum; return this; }
     public PasswordValidationRule MixedCase() { mixedCase = true; return this; }
     public PasswordValidationRule Letters() { letters = true; return this; }
@@ -58,6 +68,9 @@ public sealed class PasswordValidationRule(int minimum = 8)
         var declaration = "string|min:" + minimum.ToString(System.Globalization.CultureInfo.InvariantCulture);
         if (maximum is not null and not 0) declaration += "|max:" + maximum.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
         foreach (var check in checks) declaration += "|password_" + check.Name;
+        var verifier = compromiseVerifier;
+        var threshold = compromiseThreshold;
+        JsonValidator? breach = null;
         var child = new JsonValidator(new Dictionary<string, string> { ["password"] = declaration }, options =>
         {
             options.Attributes["password"] = ":attribute";
@@ -71,11 +84,28 @@ public sealed class PasswordValidationRule(int minimum = 8)
                 }) { MessageName = "password." + check.Name };
             }
             configure?.Invoke(options);
+            if (verifier is not null)
+            {
+                breach = new JsonValidator(new Dictionary<string, string> { ["password"] = "compromise" }, target =>
+                {
+                    target.CustomRules["compromise"] = new JsonValidationRule(context =>
+                    {
+                        if (!verifier(context.Value.GetString()!, threshold))
+                            context.Fail("The given :attribute has appeared in a data leak. Please choose a different :attribute.");
+                    }) { MessageName = "password.uncompromised" };
+                    foreach (var pair in options.Messages) target.Messages[pair.Key] = pair.Value;
+                    foreach (var pair in options.Attributes) target.Attributes[pair.Key] = pair.Value;
+                    foreach (var pair in options.Values) target.Values[pair.Key] = pair.Value;
+                    foreach (var pair in options.Replacers) target.Replacers[pair.Key] = pair.Value;
+                });
+            }
         });
         return new JsonValidationRule(context =>
         {
             using var input = JsonDocument.Parse("{\"password\":" + context.Value.GetRawText() + "}");
-            foreach (var message in child.Validate(input.RootElement).All()) context.Fail(message);
+            var errors = child.Validate(input.RootElement);
+            if (errors.Count == 0 && breach is not null) errors = breach.Validate(input.RootElement);
+            foreach (var message in errors.All()) context.Fail(message);
         }) { MessageName = "password" };
     }
 }

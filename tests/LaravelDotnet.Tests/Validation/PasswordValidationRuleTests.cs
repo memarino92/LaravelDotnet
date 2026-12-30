@@ -96,6 +96,69 @@ public sealed class PasswordValidationRuleTests
         }
     }
 
+    // ValidationPasswordRuleTest::testUncompromised, with its deterministic breach counts.
+    [Theory]
+    [InlineData("123456", 25_000_000, 0, false)]
+    [InlineData("password", 10_000_000, 0, false)]
+    [InlineData("welcome", 500_000, 0, false)]
+    [InlineData("abc123", 300_000, 0, false)]
+    [InlineData("123456789", 20_000_000, 0, false)]
+    [InlineData("12345678", 15_000_000, 0, false)]
+    [InlineData("nuno", 5_000_000, 0, false)]
+    [InlineData("nuno", 5_000_000, 9_999_999, true)]
+    [InlineData("手田日尸Ｚ難金木水口火女月土廿卜竹弓一十山", 0, 0, true)]
+    [InlineData("!p8VrB", 0, 0, true)]
+    [InlineData("&xe6VeKWF#n4", 0, 0, true)]
+    [InlineData("%HurHUnw7zM!", 0, 0, true)]
+    [InlineData("rundeliekend", 0, 0, true)]
+    [InlineData("7Z^k5EvqQ9g%c!Jt9$ufnNpQy#Kf", 0, 0, true)]
+    [InlineData("NRs*Gz2@hSmB$vVBSPDfqbRtEzk4nF7ZAbM29VMW$BPD%b2U%3VmJAcrY5eZGVxP%z%apnwSX", 0, 0, true)]
+    [InlineData("boundary", 5, 5, true)]
+    [InlineData("boundary", 6, 5, false)]
+    public void CompromiseVerifierReceivesOriginalValueAndThreshold(string password, int count, int threshold, bool passes)
+    {
+        var calls = 0;
+        var policy = PasswordValidationRule.Min(2).Uncompromised((value, limit) =>
+        {
+            calls++;
+            Assert.Equal(password, value);
+            Assert.Equal(threshold, limit);
+            return count <= limit;
+        }, threshold);
+        Assert.Equal(passes, Passes(policy, password));
+        Assert.Equal(1, calls);
+    }
+
+    [Fact]
+    public void LocalFailuresAndAfterCallbacksSkipCompromiseChecks()
+    {
+        var calls = 0;
+        var policy = PasswordValidationRule.Min(8).MixedCase().Numbers().Uncompromised((_, _) => { calls++; return false; });
+        Assert.False(Passes(policy, "short"));
+        Assert.False(Passes(policy, 123456789));
+        Assert.Equal(0, calls);
+        var rule = policy.ToJsonRule(options => options.After.Add(context => context.Errors.Add("password", "Application rejection.")));
+        Assert.Equal("Application rejection.", Validate(rule, "Password123").First("secret"));
+        Assert.Equal(0, calls);
+        Assert.False(Passes(policy, "Password123"));
+        Assert.Equal(1, calls);
+    }
+
+    [Fact]
+    public void CompromisePoliciesSnapshotAndFormatTheirCanonicalMessage()
+    {
+        var policy = PasswordValidationRule.Min(2).Uncompromised((_, limit) => limit >= 5, 1);
+        var original = policy.ToJsonRule();
+        var customized = policy.ToJsonRule(options => options.Messages["password.uncompromised"] = "Choose a safer :attribute.");
+        policy.Uncompromised((_, _) => true, 10);
+        Assert.Equal("The given secret has appeared in a data leak. Please choose a different secret.", Validate(original, "password").First("secret"));
+        Assert.Equal("Choose a safer secret.", Validate(customized, "password").First("secret"));
+        Assert.True(Passes(policy, "password"));
+        Assert.Throws<ArgumentNullException>(() => policy.Uncompromised(null!));
+        var throwing = PasswordValidationRule.Min(2).Uncompromised((_, _) => throw new InvalidOperationException("Unavailable verifier."));
+        Assert.Throws<InvalidOperationException>(() => Passes(throwing, "password"));
+    }
+
     private static bool Passes(PasswordValidationRule policy, object value) => Validate(policy.ToJsonRule(), value).Count == 0;
     private static LaravelDotnet.Support.MessageBag Validate(JsonValidationRule rule, object value)
     {
