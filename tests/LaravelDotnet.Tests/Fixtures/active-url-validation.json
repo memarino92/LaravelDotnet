@@ -1,0 +1,687 @@
+{
+    "cases": [
+        {
+            "source": "testValidateActiveUrl",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "testValidateActiveUrl",
+            "input": {
+                "x": "fdsfs",
+                "0": "fdsfds"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "testValidateActiveUrl",
+            "input": {
+                "x": "http://google.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "google.com."
+            ]
+        },
+        {
+            "source": "testValidateActiveUrl",
+            "input": {
+                "x": "http://www.google.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "www.google.com."
+            ]
+        },
+        {
+            "source": "testValidateActiveUrl",
+            "input": {
+                "x": "http://www.google.com/about"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "www.google.com."
+            ]
+        },
+        {
+            "source": "testValidateActiveUrlWithFakedDnsLookups",
+            "input": {
+                "x": "https://this-domain-does-not-exist.invalid"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "this-domain-does-not-exist.invalid."
+            ]
+        },
+        {
+            "source": "testValidateActiveUrlWithFakedDnsLookups",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "testValidateActiveUrlWithFakedDnsLookups",
+            "input": {
+                "x": [
+                    "not-a-string"
+                ]
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "testValidateActiveUrlWithFakedDnsLookups",
+            "input": {
+                "x": "http://foo..com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "foo..com."
+            ]
+        },
+        {
+            "source": "testValidateActiveUrlWithFakedDnsLookups",
+            "input": {
+                "x": "http://127.0.0.1"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "127.0.0.1."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": null
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": false
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": 123
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": ""
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": " "
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "example.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "example.com:80"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "//Example.COM:80/x"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "Example.COM."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http:example.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http:/example.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://example.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://example.com:65535"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://example.com:65536"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://example.com:"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://example.com:00080"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://example.com:aa"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://example.com::80"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "example.com:."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "foo://bar"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "bar."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "foo://example.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://0"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://127.0.0.1"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "127.0.0.1."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://[::1]"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "[::1]."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://[::1"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "[:."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://foo..com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "foo..com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://-foo.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "-foo.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://foo-.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "foo-.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://foo_bar.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "foo_bar.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://foo bar"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "foo bar."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://foo%20bar"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "foo%20bar."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://é.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "é.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://xn--9ca.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "xn--9ca.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://EXAMPLE.COM."
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "EXAMPLE.COM.."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://example.com.."
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com..."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://user:password@example.com/path?q=x#f"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://first@second@example.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "file:///example.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "file://example.com/path"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "https://example.com/path"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": true,
+            "queries": [
+                "example.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://foo\tbar.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "foo_bar.com."
+            ]
+        },
+        {
+            "source": "activeUrlHostMatrix",
+            "input": {
+                "x": "http://foo\u0000bar.com"
+            },
+            "rules": {
+                "x": "active_url"
+            },
+            "nativeDates": false,
+            "valid": false,
+            "queries": [
+                "foo_bar.com."
+            ]
+        }
+    ]
+}

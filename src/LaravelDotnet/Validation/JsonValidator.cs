@@ -22,7 +22,7 @@ public sealed partial class JsonValidator
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
         Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
         Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique, Timezone, DateFormat,
-        Date, DateEquals, Email, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
+        Date, DateEquals, Email, ActiveUrl, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -38,6 +38,7 @@ public sealed partial class JsonValidator
         public bool Numeric { get; } = Rules.Any(r => r.Kind is Rule.Integer or Rule.Numeric or Rule.IntegerStrict or Rule.NumericStrict or Rule.Decimal);
         public bool Array { get; } = Rules.Any(r => r.Kind == Rule.Array);
     }
+    private readonly Func<string, bool>? activeUrlResolver;
     private readonly Field[] fields;
     private readonly bool stopOnFirstFailure;
     private readonly TimeProvider clock;
@@ -51,6 +52,7 @@ public sealed partial class JsonValidator
     private sealed class ValidationRun(JsonElement root, Field[] fields, ValidationMessages messages)
     {
         private DateTimeOffset? now;
+        public Func<string, bool>? ActiveUrlResolver { get; init; }
         public TimeProvider Clock { get; init; } = TimeProvider.System;
         public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
         public DateTimeOffset Now => now ??= Clock.GetUtcNow();
@@ -81,6 +83,7 @@ public sealed partial class JsonValidator
         clock = options.Clock ?? throw new ArgumentException("A validation clock is required.", nameof(configure));
         timeZone = options.TimeZone ?? throw new ArgumentException("A validation timezone is required.", nameof(configure));
         messages = new ValidationMessages(options.Messages, options.Attributes, options.Values, options.Replacers);
+        activeUrlResolver = options.ActiveUrlResolver;
         stopOnFirstFailure = options.StopOnFirstFailure;
         after = options.After.ToArray();
         if (after.Any(callback => callback is null)) throw new ArgumentException("After callbacks must not be null.", nameof(configure));
@@ -118,7 +121,7 @@ public sealed partial class JsonValidator
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
-        var run = new ValidationRun(input, fields, messages) { PresenceVerifier = verifier ?? presenceVerifier, ResolvePresence = resolvePresence, Clock = clock, TimeZone = timeZone };
+        var run = new ValidationRun(input, fields, messages) { PresenceVerifier = verifier ?? presenceVerifier, ResolvePresence = resolvePresence, Clock = clock, TimeZone = timeZone, ActiveUrlResolver = activeUrlResolver };
         // Laravel appends wildcard expansions after explicit rules, preserving each group's order.
         foreach (var field in fields.OrderBy(field => field.Path.Any(segment => segment.Wildcard)))
             Visit(field, 0, new string[field.Path.Length], input, run);
@@ -328,6 +331,7 @@ public sealed partial class JsonValidator
 
     private static Rule? ParseSimpleRule(string token) => token.ToLowerInvariant() switch
     {
+        "active_url" => Rule.ActiveUrl,
         "required" => Rule.Required, "present" => Rule.Present, "filled" => Rule.Filled,
         "string" => Rule.String, "bool" or "boolean" => Rule.Boolean,
         "bool:strict" or "boolean:strict" => Rule.BooleanStrict, "array" => Rule.Array,
@@ -466,6 +470,7 @@ public sealed partial class JsonValidator
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
                 Rule.Json when kind != JsonValueKind.True && !Str.IsJson(TextOrNumber(value)) =>
                     "must be a valid JSON string.",
+                Rule.ActiveUrl when kind != JsonValueKind.String || !ActiveUrlValidationRule.Check(value.GetString()!, run.ActiveUrlResolver) => "must be a valid URL.",
                 Rule.Url when kind != JsonValueKind.String || !Str.IsUrl(value.GetString(), check.Keys!) => "must be a valid URL.",
                 Rule.Membership when !check.Membership!.Passes(value, field.Array) => "is invalid.",
                 Rule.Distinct when !DistinctPasses(check.DistinctPath ?? field.Path, key, value, root, check.Keys!, distinctValues) => "has a duplicate value.",
