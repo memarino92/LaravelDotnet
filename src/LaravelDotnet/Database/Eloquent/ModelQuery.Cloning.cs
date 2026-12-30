@@ -1,3 +1,5 @@
+using System.Data.Common;
+
 namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
@@ -6,9 +8,20 @@ public partial class ModelQuery<T> where T : Model, new()
     private List<Action<ModelQuery<T>>> onCloneCallbacks = [];
 
     /// <summary>Copy query state while retaining the connection, transaction, and related parent.</summary>
-    public virtual ModelQuery<T> Clone()
+    public virtual ModelQuery<T> Clone() => CopyQuery();
+
+    protected ModelQuery<T> CloneForTransaction(DbTransaction transaction)
+    {
+        ArgumentNullException.ThrowIfNull(transaction);
+        return CopyQuery(transaction, rebind: true, notify: false);
+    }
+
+    protected virtual void RebindTransaction(DbTransaction transaction) => this.transaction = transaction;
+
+    private ModelQuery<T> CopyQuery(DbTransaction? transaction = null, bool rebind = false, bool notify = true)
     {
         var clone = (ModelQuery<T>)MemberwiseClone();
+        if (rebind) clone.RebindTransaction(transaction!);
         clone.QueryBuilder = QueryBuilder.Clone();
         clone.queryCasts = new(queryCasts, StringComparer.Ordinal);
         clone.aggregateAliases = new(aggregateAliases, StringComparer.Ordinal);
@@ -19,7 +32,8 @@ public partial class ModelQuery<T> where T : Model, new()
         clone.quietCreationDepth = 0;
         foreach (var recipe in eagerRecipes.Values) recipe(clone);
         clone.CopyCloneState();
-        foreach (var callback in clone.onCloneCallbacks.ToArray()) callback(clone);
+        if (notify)
+            foreach (var callback in clone.onCloneCallbacks.ToArray()) callback(clone);
         return clone;
     }
 

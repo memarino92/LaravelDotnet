@@ -18,8 +18,14 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
         return query.Update(new Dictionary<string, object?> { [model.UpdatedAtColumn!] = model.FreshTimestampString() });
     }
 
+    protected override void RebindTransaction(DbTransaction transaction)
+    {
+        base.RebindTransaction(transaction);
+        this.transaction = transaction;
+    }
+
     private readonly DbConnection connection;
-    private readonly DbTransaction? transaction;
+    private DbTransaction? transaction;
     private List<Action<SqliteQueryBuilder>> pivotConstraints = [];
     private readonly string relatedTable;
     private string pivotAccessor = "pivot";

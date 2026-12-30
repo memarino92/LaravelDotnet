@@ -5,7 +5,7 @@ namespace LaravelDotnet.Database.Eloquent;
 public partial class ModelQuery<T> where T : Model, new()
 {
     private readonly DbConnection connection;
-    private readonly DbTransaction? transaction;
+    private DbTransaction? transaction;
     private readonly string modelTable;
     private readonly string tableQualifier;
     private readonly string scopePath;
