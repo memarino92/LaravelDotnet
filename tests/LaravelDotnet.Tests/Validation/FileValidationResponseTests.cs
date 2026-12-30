@@ -13,6 +13,36 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ImageEndpointsRejectSvgByDefaultAndPreserveExplicitlyAcceptedContent()
+    {
+        const string svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1\" height=\"1\"><script>alert('test')</script></svg>";
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        async Task<IResult> Read(HttpContext context)
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("avatar"));
+            using var reader = new StreamReader(file.OpenReadStream());
+            return Results.Text(await reader.ReadToEndAsync(context.RequestAborted));
+        }
+        app.MapLaravelPost("/image", Read).WithFileValidation(new Dictionary<string, FileValidationRule> { ["avatar"] = new FileValidationRule().Required().Image() });
+        app.MapLaravelPost("/svg", Read).WithFileValidation(new Dictionary<string, FileValidationRule> { ["avatar"] = new FileValidationRule().Required().Image(allowSvg: true) });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var denied = new MultipartFormDataContent(); denied.Add(new StringContent(svg), "avatar", "pretend.png");
+        using var rejected = await client.PostAsync("/image", denied);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The avatar field must be an image." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["avatar"]);
+        Assert.Equal(0, calls);
+        using var allowed = new MultipartFormDataContent(); allowed.Add(new StringContent(svg), "avatar", "pretend.txt");
+        using var accepted = await client.PostAsync("/svg", allowed);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal(svg, await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task ContentSniffingRejectsSpoofedHeadersAndPreservesAcceptedFilesForHandlers()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

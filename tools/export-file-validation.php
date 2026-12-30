@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\File\UploadedFile as SymfonyUpload;
 
 require __DIR__.'/reference-validation/replay.php';
 if (hash_file('sha256', (new \ReflectionClass(File::class))->getFileName()) !== hash_file('sha256', $argv[1].'/File.php')) throw new \RuntimeException('Installed file builder differs from pinned source.');
+if (hash_file('sha256', (new \ReflectionClass(\Illuminate\Validation\Rules\ImageFile::class))->getFileName()) !== hash_file('sha256', $argv[1].'/ImageFile.php')) throw new \RuntimeException('Installed image builder differs from pinned source.');
 $manifest = json_decode(file_get_contents(__DIR__.'/upstream.json'), true, flags: JSON_THROW_ON_ERROR);
 if (hash_file('sha256', (new \ReflectionClass(\Symfony\Component\Mime\MimeTypes::class))->getFileName()) !== $manifest['fixtures']['mime-extensions']['files']['MimeTypes.php']) throw new \RuntimeException('Installed MIME table differs from pinned source.');
 $container = Container::getInstance();
@@ -35,9 +36,13 @@ class TestUpload extends SymfonyUpload
 }
 class TestUploadFactory
 {
+    public static string $png;
     public function create($name, $kilobytes = 0) { return new TestUpload($name, (int) ($kilobytes * 1024)); }
     public function createWithContent($name, $content) { return new TestUpload($name, strlen($content), $content); }
+    // The image assertions inspect PNG MIME only; reuse the pinned real PNG rather than requiring GD.
+    public function image($name) { return $this->createWithContent($name, self::$png); }
 }
+TestUploadFactory::$png = file_get_contents($argv[1].'/image.png');
 class ReportedMimeUpload extends TestUpload
 {
     public function __construct(string $name, public ?string $reportedMimeType) { parent::__construct($name, 0); }
@@ -70,7 +75,7 @@ class FileCases
         $this->rows[] = ['source' => $this->method, 'file' => $value instanceof TestUpload,
             'value' => $value instanceof TestUpload ? ['name' => $value->getClientOriginalName(), 'bytes' => $value->getSize()] : $value,
             'missing' => $missing, 'declaration' => $declaration, 'valid' => $validator->messages()->count() === 0, 'messages' => $validator->messages()->all()];
-        if ($value instanceof TestUpload && str_contains($declaration, 'mime')) {
+        if ($value instanceof TestUpload && (str_contains($declaration, 'mime') || str_contains($declaration, 'image'))) {
             $key = hash('sha256', $value->content);
             $this->contents[$key] = base64_encode($value->content);
             $this->rows[array_key_last($this->rows)]['content'] = $key;
@@ -80,14 +85,14 @@ class FileCases
     }
 }
 $methods = ['testBasic', 'testSingleExtension', 'testMultipleExtensions', 'testSize', 'testBetween', 'testMin', 'testMinWithHumanReadableSize', 'testMax', 'testMaxWithHumanReadableSize', 'testMaxWithHumanReadableSizeAndMultipleValue',
-    'testSingleMimetype', 'testMultipleMimeTypes', 'testSingleMime', 'testMultipleMimes', 'testMixOfMimetypesAndMimes'];
+    'testSingleMimetype', 'testMultipleMimeTypes', 'testSingleMime', 'testMultipleMimes', 'testMixOfMimetypesAndMimes', 'testImage', 'testImageFailsOnSvgByDefault'];
 $source = file_get_contents($argv[1].'/ValidationFileRuleTest.php');
 $declarations = '';
 foreach ($methods as $method) {
     if (!preg_match('/    public function '.$method.'\(\).*?\n    \}\n/s', $source, $match)) throw new \RuntimeException('Missing pinned method '.$method);
     $declarations .= str_replace(["__DIR__.'/Fixtures/image.png'", "__DIR__.'/Fixtures/image.svg'"], [var_export($argv[1].'/image.png', true), var_export($argv[1].'/image.svg', true)], $match[0]);
 }
-eval('namespace LaravelDotnetReference; use Illuminate\Validation\Rules\File; use LaravelDotnetReference\TestUpload as UploadedFile; class ReplayFileCases extends FileCases {'.$declarations.'}');
+eval('namespace LaravelDotnetReference; use Illuminate\Validation\Rule; use Illuminate\Validation\Rules\File; use LaravelDotnetReference\TestUpload as UploadedFile; class ReplayFileCases extends FileCases {'.$declarations.'}');
 try {
     $cases = new ReplayFileCases;
     foreach ($methods as $method) { File::$defaultCallback = null; $cases->method = $method; $cases->$method(); }
@@ -111,7 +116,13 @@ try {
     foreach (['file', 'required|file', 'nullable|file', 'sometimes|required|file'] as $rule) $cases->matrix(null, $rule, true);
     $cases->method = 'fileMimeContentMatrix';
     $contents = [file_get_contents($argv[1].'/image.png'), file_get_contents($argv[1].'/image.svg'), 'Hello World!', '%PDF-1.4'."\n".'1 0 obj<</Type/Catalog>>endobj'."\n%%EOF\n",
-        "<?xml version=\"1.0\"?><root>document</root>\n", '{"document":true}', '', "\x00\x01\x02\x03\xff\xfe", "\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xd9"];
+        "<?xml version=\"1.0\"?><root>document</root>\n", '{"document":true}', '', "\x00\x01\x02\x03\xff\xfe", "\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xd9",
+        'GIF89a'.pack('vvCCC', 1, 1, 0, 0, 0),
+        'BM'.pack('VvvV', 54, 0, 0, 54).pack('VVVvvVVVVVV', 40, 1, 1, 1, 24, 0, 0, 0, 0, 0, 0),
+        'RIFF'.pack('V', 20).'WEBPVP8 '.pack('V', 8).str_repeat("\0", 8),
+        pack('N', 24).'ftypavif'.pack('N', 0).'avifmif1',
+        pack('N', 24).'ftypheic'.pack('N', 0).'heicmif1',
+        pack('N', 24).'ftypmif1'.pack('N', 0).'mif1heif'];
     foreach ($contents as $content)
         foreach (['upload.txt', 'upload.png', 'upload.PHP', 'upload.php3', 'upload.php ', 'upload.php ', 'upload'] as $name)
             foreach (['mimes:png', 'mimes:txt', 'mimes:jpg', 'mimes:jpeg', 'mimes:php,txt', 'mimes:', 'mimes:PNG',
@@ -143,6 +154,27 @@ try {
                 $cases->matrix(new ReportedMimeUpload('upload.txt', $type), $rule);
     } finally { restore_error_handler(); }
     if ($nullMimeDeprecations !== 3) throw new \RuntimeException('Unexpected upstream null-MIME deprecation count.');
+    $cases->method = 'fileImageContentMatrix';
+    foreach ($contents as $content)
+        foreach (['upload.txt', 'upload.svg', 'upload.php'] as $name)
+            foreach (['image', 'image:allow_svg', 'image:ALLOW_SVG'] as $rule)
+                $cases->matrix(new TestUpload($name, strlen($content), $content), 'file|'.$rule);
+    $cases->method = 'fileImageReportedMimeMatrix';
+    foreach (['image/png', 'image/jpeg', 'image/gif', 'image/bmp', 'image/x-bmp', 'image/x-ms-bmp', 'image/webp', 'image/avif', 'image/heic', 'image/heif', 'image/heic-sequence', 'image/heif-sequence',
+        'image/svg+xml', 'image/x-icon', 'image/tiff', 'image/vnd.microsoft.icon', 'image/jxl', 'image/jp2', 'application/pdf', 'text/plain', null] as $type)
+        foreach (['upload.txt', 'upload.php'] as $name)
+            foreach (['image', 'image:allow_svg', 'image:php', 'image:ALLOW_SVG'] as $rule)
+                $cases->matrix(new ReportedMimeUpload($name, $type), $rule);
+    $cases->method = 'fileImagePresenceMatrix';
+    foreach ([null, '', ' ', [], 0, 'filename.png'] as $value)
+        foreach (['file|image', 'nullable|file|image', 'required|file|image', 'bail|file|image'] as $rule) $cases->matrix($value, $rule);
+    foreach ([false, true] as $allowSvg) {
+        $cases->method = 'fileImageBuilderMatrix';
+        $policy = File::image($allowSvg)->extensions('PNG')->max(10);
+        $declaration = implode('|', (new \ReflectionMethod(File::class, 'buildValidationRules'))->invoke($policy));
+        $cases->matrix(new TestUpload('file.png', 0, file_get_contents($argv[1].'/image.png')), $declaration);
+        $cases->rows[array_key_last($cases->rows)]['builderImage'] = $allowSvg;
+    }
     $invalidSizes = ['10xyz', "1kb\u{00a0}", "1\u{212a}B"];
     foreach ($invalidSizes as $size) {
         try { File::default()->max($size); }

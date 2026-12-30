@@ -62,7 +62,7 @@ internal sealed class FilePolicy
             var colon = token.IndexOf(':');
             var name = AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString());
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
                 throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declaration));
             var bounds = Array.Empty<decimal>();
             if (name is "min" or "max" or "size" or "between")
@@ -116,11 +116,12 @@ internal sealed class FilePolicy
                         error = "The :attribute field must have one of the following extensions: :values.";
                     break;
                 case "mimes":
-                    if (file is null || BlocksPhp(file, rule.Parameters)) { error = "The :attribute field must be a file of type: :values."; break; }
-                    var guessedExtension = FileMimeExtensions.Guess(Detect());
-                    var jpeg = rule.Parameters.Contains("jpg", StringComparer.Ordinal) || rule.Parameters.Contains("jpeg", StringComparer.Ordinal);
-                    if (!(jpeg && guessedExtension is "jpg" or "jpeg") && !rule.Parameters.Any(parameter => Arr.ValuesEqual(guessedExtension, parameter, strict: false)))
+                    if (!MatchesMimes(file, rule.Parameters, Detect))
                         error = "The :attribute field must be a file of type: :values.";
+                    break;
+                case "image":
+                    var imageTypes = rule.Parameters.Contains("allow_svg", StringComparer.Ordinal) ? ImageMimes.Append("svg").ToArray() : ImageMimes;
+                    if (!MatchesMimes(file, imageTypes, Detect)) error = "The :attribute field must be an image.";
                     break;
                 case "mimetypes":
                     if (file is null || BlocksPhp(file, rule.Parameters)) { error = "The :attribute field must be a file of type: :values."; break; }
@@ -155,6 +156,14 @@ internal sealed class FilePolicy
         }
     }
     private static readonly HashSet<string> BlockedPhp = new(StringComparer.Ordinal) { "php", "php3", "php4", "php5", "php7", "php8", "phtml", "phar" };
+    private static readonly string[] ImageMimes = ["jpg", "jpeg", "png", "gif", "bmp", "webp", "avif", "heic", "heif"];
+    private static bool MatchesMimes(IFormFile? file, string[] parameters, Func<string?> detect)
+    {
+        if (file is null || BlocksPhp(file, parameters)) return false;
+        var extension = FileMimeExtensions.Guess(detect());
+        var jpeg = parameters.Contains("jpg", StringComparer.Ordinal) || parameters.Contains("jpeg", StringComparer.Ordinal);
+        return (jpeg && extension is "jpg" or "jpeg") || parameters.Any(parameter => Arr.ValuesEqual(extension, parameter, strict: false));
+    }
     private static bool BlocksPhp(IFormFile file, string[] parameters) => !parameters.Contains("php", StringComparer.Ordinal) && BlockedPhp.Contains(Extension(file.FileName).AsSpan().Trim(" \t\n\r\0\v").ToString());
     private static string Extension(string name)
     {
