@@ -2,68 +2,10 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class HasManyRelation<T> : ModelQuery<T> where T : Model, new()
+public sealed class HasManyRelation<T> : HasOneOrManyRelation<T> where T : Model, new()
 {
-    private readonly DbConnection connection;
-    private readonly DbTransaction? transaction;
-    private string? inverseName;
-    public Model Parent { get; }
-    public string ForeignKeyName { get; }
-    public string LocalKeyName { get; }
-
     internal HasManyRelation(Model parent, DbConnection connection, string foreignKey, string localKey,
-        DbTransaction? transaction) : base(connection, transaction)
-    {
-        Parent = parent;
-        ForeignKeyName = foreignKey;
-        LocalKeyName = localKey;
-        this.connection = connection;
-        this.transaction = transaction;
-        Where(foreignKey, parent.GetAttribute(localKey));
-        QueryBuilder.WhereNotNull(foreignKey);
-    }
+        DbTransaction? transaction) : base(parent, connection, foreignKey, localKey, transaction) { }
 
-    public HasManyRelation<T> Inverse(string name)
-    {
-        ArgumentException.ThrowIfNullOrEmpty(name);
-        inverseName = name;
-        return this;
-    }
-
-    protected override void PrepareForCreate(T model)
-    {
-        model.SetAttribute(ForeignKeyName, Parent.GetAttribute(LocalKeyName));
-        if (inverseName is not null) model.SetRelation(inverseName, Parent);
-    }
-
-    protected override T Hydrate(IReadOnlyDictionary<string, object?> row)
-    {
-        var model = base.Hydrate(row);
-        if (inverseName is not null) model.SetRelation(inverseName, Parent);
-        return model;
-    }
-
-    public T? Save(T model)
-    {
-        ArgumentNullException.ThrowIfNull(model);
-        PrepareForCreate(model);
-        model.EventDispatcher ??= EventDispatcher;
-        return model.Save(connection, transaction) ? model : null;
-    }
-
-    public IReadOnlyList<T> SaveMany(IEnumerable<T> models)
-    {
-        ArgumentNullException.ThrowIfNull(models);
-        var items = models.ToArray();
-        foreach (var model in items) Save(model);
-        return items;
-    }
-
-    public IReadOnlyList<T> CreateMany(IEnumerable<IReadOnlyDictionary<string, object?>> records)
-    {
-        ArgumentNullException.ThrowIfNull(records);
-        var items = new List<T>();
-        foreach (var attributes in records) items.Add(Create(attributes));
-        return items;
-    }
+    public new HasManyRelation<T> Inverse(string name) { base.Inverse(name); return this; }
 }
