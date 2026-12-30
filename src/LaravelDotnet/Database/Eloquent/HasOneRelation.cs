@@ -6,6 +6,8 @@ public sealed class HasOneRelation<T> : HasOneOrManyRelation<T> where T : Model,
 {
     public override HasOneRelation<T> Clone() => (HasOneRelation<T>)base.Clone();
 
+    internal HasOneRelation(HasOneOrManyRelation<T> source) : base(source) { }
+
     private ModelDefault<T>? defaultModel;
     public HasOneRelation<T> WithDefault(bool enabled = true)
     { defaultModel = enabled ? ModelDefault<T>.Empty : null; return this; }

@@ -15,6 +15,12 @@ public abstract class MorphOneOrManyRelation<T> : HasOneOrManyRelation<T> where 
         QueryBuilder.Where(typeColumn, MorphClass);
     }
 
+    protected MorphOneOrManyRelation(MorphOneOrManyRelation<T> source) : base(source)
+    {
+        MorphType = source.MorphType;
+        MorphClass = source.MorphClass;
+    }
+
     protected override void PrepareForCreate(T model)
     {
         base.PrepareForCreate(model);

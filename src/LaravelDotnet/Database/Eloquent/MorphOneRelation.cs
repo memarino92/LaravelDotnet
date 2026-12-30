@@ -6,6 +6,8 @@ public sealed class MorphOneRelation<T> : MorphOneOrManyRelation<T> where T : Mo
 {
     public override MorphOneRelation<T> Clone() => (MorphOneRelation<T>)base.Clone();
 
+    internal MorphOneRelation(MorphOneOrManyRelation<T> source) : base(source) { }
+
     private ModelDefault<T>? defaultModel;
     internal MorphOneRelation(Model parent, DbConnection connection, string typeColumn, string idColumn,
         string localKey, DbTransaction? transaction) : base(parent, connection, typeColumn, idColumn, localKey, transaction) { }
