@@ -212,6 +212,8 @@ JSON casts `array`, `json`, and `object` expose decoded `JsonNode` values and st
 
 Models enable `Timestamps` by default. Inserts populate missing created/updated timestamps, and dirty updates populate the updated timestamp unless explicitly changed. Clean saves preserve timestamps. Override `Timestamps`, `CreatedAtColumn`, `UpdatedAtColumn`, or protected `FreshTimestamp()` for configuration and deterministic clocks. A null timestamp-column name disables that field.
 
+Set a model’s `EventDispatcher` to observe `eloquent.saving: Full.Type.Name` and corresponding creating/created, updating/updated, saved, deleting/deleted events. Listeners receive the model as their first payload value. Returning false from a before-event cancels the operation. After-events run after the write, before any caller-owned transaction commits.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

@@ -26,6 +26,15 @@ public abstract class Model
     }
     public bool Exists { get; private set; }
     public bool WasRecentlyCreated { get; private set; }
+    public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get; set; }
+
+    private bool FireEvent(string name, bool halt = true)
+    {
+        var eventName = "eloquent." + name + ": " + GetType().FullName;
+        if (halt) return EventDispatcher?.Until(eventName, this) is not false;
+        EventDispatcher?.Dispatch(eventName, this);
+        return true;
+    }
     public object? GetKey() => GetAttribute(KeyName);
 
     public static T Hydrate<T>(IReadOnlyDictionary<string, object?> values) where T : Model, new()
@@ -45,27 +54,34 @@ public abstract class Model
 
     public bool Save(DbConnection connection, DbTransaction? transaction = null)
     {
-        if (Timestamps && (!Exists || IsDirty())) UpdateTimestamps();
+        if (!FireEvent("saving")) return false;
         var query = new SqliteQueryBuilder(Table);
         if (!Exists)
         {
+            if (!FireEvent("creating")) return false;
+            if (Timestamps) UpdateTimestamps();
             if (Incrementing && GetKey() is null)
                 SetAttribute(KeyName, query.InsertGetId(connection, GetAttributes(), transaction: transaction));
             else query.Insert(connection, GetAttributes(), transaction);
             Exists = true;
             WasRecentlyCreated = true;
+            FireEvent("created", false);
         }
         else
         {
-            var dirty = GetDirty();
-            if (dirty.Count > 0)
+            if (IsDirty())
             {
+                if (!FireEvent("updating")) return false;
+                if (Timestamps) UpdateTimestamps();
+                var dirty = GetDirty();
                 var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
                 if (key is null) throw new InvalidOperationException("Updating a model requires its primary key.");
                 query.Where(KeyName, key).Update(connection, dirty, transaction);
                 SyncChanges();
+                FireEvent("updated", false);
             }
         }
+        FireEvent("saved", false);
         SyncOriginal();
         return true;
     }
@@ -73,10 +89,12 @@ public abstract class Model
     public bool Delete(DbConnection connection, DbTransaction? transaction = null)
     {
         if (!Exists) return false;
+        if (!FireEvent("deleting")) return false;
         var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
         if (key is null) throw new InvalidOperationException("Deleting a model requires its primary key.");
         new SqliteQueryBuilder(Table).Where(KeyName, key).Delete(connection, transaction: transaction);
         Exists = false;
+        FireEvent("deleted", false);
         return true;
     }
 
