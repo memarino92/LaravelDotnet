@@ -31,6 +31,35 @@ public sealed class SqliteQueryBuilder(string table)
     private long? offset;
     private (long Count, string Column)? groupLimit;
 
+    /// <summary>Copy this query so subsequent changes are independent.</summary>
+    public SqliteQueryBuilder Clone()
+    {
+        var clone = new SqliteQueryBuilder(table, havingBindingOffset)
+        {
+            nextJoinScope = nextJoinScope,
+            columns = columns is null ? null : new(columns),
+            whereBindingOffset = whereBindingOffset,
+            distinct = distinct,
+            limit = limit,
+            offset = offset,
+            groupLimit = groupLimit
+        };
+        clone.joins.AddRange(joins);
+        clone.selectValues.AddRange(selectValues.Select(CloneBinding));
+        clone.groups.AddRange(groups);
+        clone.groupValues.AddRange(groupValues.Select(CloneBinding));
+        clone.havings.AddRange(havings);
+        clone.havingValues.AddRange(havingValues.Select(CloneBinding));
+        clone.predicates.AddRange(predicates);
+        clone.bindings.AddRange(bindings.Select(binding => (binding.Name, CloneBinding(binding.Value)!)));
+        clone.orders.AddRange(orders);
+        clone.orderValues.AddRange(orderValues.Select(CloneBinding));
+        foreach (var scope in modelScopes) clone.modelScopes.Add(scope.Key, scope.Value);
+        return clone;
+    }
+
+    private static object? CloneBinding(object? value) => value is byte[] bytes ? bytes.ToArray() : value;
+
     public SqliteQueryBuilder Select(params string[] columns)
     {
         Array.ForEach(columns, column => ArgumentException.ThrowIfNullOrEmpty(column));

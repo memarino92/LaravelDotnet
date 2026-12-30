@@ -4,6 +4,8 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public sealed class BelongsToRelation<T> : ModelQuery<T> where T : Model, new()
 {
+    public override BelongsToRelation<T> Clone() => (BelongsToRelation<T>)base.Clone();
+
     private ModelDefault<T>? defaultModel;
     public BelongsToRelation<T> WithDefault(bool enabled = true)
     { defaultModel = enabled ? ModelDefault<T>.Empty : null; return this; }

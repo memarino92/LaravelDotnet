@@ -10,7 +10,7 @@ public partial class ModelQuery<T> where T : Model, new()
     private readonly string tableQualifier;
     private readonly string scopePath;
     private int nextRelationshipScope;
-    private readonly Dictionary<string, EagerLoad> eagerLoads = new(StringComparer.Ordinal);
+    private Dictionary<string, EagerLoad> eagerLoads = new(StringComparer.Ordinal);
     private int trashedMode;
     private string? eagerGroupColumn;
     internal ModelQuery<T> ForEagerGroup(string column) { eagerGroupColumn = column; return this; }
@@ -49,6 +49,7 @@ public partial class ModelQuery<T> where T : Model, new()
             }
         });
         SetNestedLoader<TRelated, ModelQuery<TRelated>>(name, () => new(connection, transaction), configure);
+        eagerRecipes[name] = target => target.WithBelongsTo(name, foreignKey, ownerKey, configure, defaultModel);
         return this;
     }
 
@@ -73,6 +74,7 @@ public partial class ModelQuery<T> where T : Model, new()
             configure?.Invoke(relation);
             relation.LoadNestedMissing(models.Cast<Model>().ToArray());
         };
+        eagerRecipes[name] = target => target.WithMorphTo(name, types, typeColumn, idColumn, ownerKey, configure);
         return this;
     }
 
@@ -134,6 +136,7 @@ public partial class ModelQuery<T> where T : Model, new()
             }
         });
         SetNestedLoader<TRelated, TRelation>(name, factory, configure);
+        eagerRecipes[name] = target => target.WithPivotRelation<TRelated, TRelation>(name, factory, configure);
         return this;
     }
 
@@ -186,6 +189,7 @@ public partial class ModelQuery<T> where T : Model, new()
             }
         });
         SetNestedLoader<TRelated, TRelation>(name, factory, configure);
+        eagerRecipes[name] = target => target.WithThroughRelation<TRelated, TThrough, TRelation>(name, factory, configure, one, defaultModel);
         return this;
     }
 
@@ -251,10 +255,11 @@ public partial class ModelQuery<T> where T : Model, new()
             }
         });
         SetNestedLoader<TRelated, ModelQuery<TRelated>>(name, () => new(connection, transaction), configure);
+        eagerRecipes[name] = target => target.WithHasOneOrMany(name, foreignKey, localKey, configure, one, defaultModel, morphTypeColumn);
         return this;
     }
 
-    public SqliteQueryBuilder QueryBuilder { get; }
+    public SqliteQueryBuilder QueryBuilder { get; private set; }
     public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get; set; }
 
     public ModelQuery(DbConnection connection, DbTransaction? transaction = null) : this(connection, transaction, null, "r") { }
