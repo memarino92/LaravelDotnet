@@ -6,6 +6,19 @@ namespace LaravelDotnet.Tests.Pagination;
 public sealed class LengthAwarePaginatorTests
 {
     [Fact]
+    public void GeneratesInclusiveUrlRangesAndEnumeratesPageItems()
+    {
+        var page = new LengthAwarePaginator<string>(["a", "b"], 8, 2).SetPath("/users").SetPageName("p");
+        Assert.Equal(new[] { 2, 3, 4 }, page.GetUrlRange(2, 4).Keys);
+        Assert.Equal("/users?p=3", page.GetUrlRange(2, 4)[3]);
+        Assert.Equal(new[] { 3, 2, 1 }, page.GetUrlRange(3, 1).Keys);
+        Assert.Single(page.GetUrlRange(2, 2));
+        Assert.Equal(2, page.Count);
+        Assert.Equal("a", page[0]);
+        Assert.Equal(new[] { "a", "b" }, page.ToArray());
+    }
+
+    [Fact]
     public void GeneratesUrlsWithCustomNamesQueriesAndFragments()
     {
         var page = new LengthAwarePaginator<string>(["a"], 4, 2, 2)

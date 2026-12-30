@@ -1,6 +1,6 @@
 namespace LaravelDotnet.Pagination;
 
-public sealed class LengthAwarePaginator<T>
+public sealed class LengthAwarePaginator<T> : IReadOnlyList<T>
 {
     private readonly Dictionary<string, string?> query = [];
     private string? fragment;
@@ -48,6 +48,23 @@ public sealed class LengthAwarePaginator<T>
 
     public string? PreviousPageUrl => OnFirstPage ? null : Url((long)CurrentPage - 1);
     public string? NextPageUrl => HasMorePages ? Url((long)CurrentPage + 1) : null;
+
+    public IReadOnlyDictionary<int, string> GetUrlRange(int start, int end)
+    {
+        var urls = new Dictionary<int, string>();
+        var direction = start <= end ? 1L : -1L;
+        for (long page = start; ; page += direction)
+        {
+            urls.Add((int)page, Url(page));
+            if (page == end) break;
+        }
+        return urls;
+    }
+
+    public int Count => Items.Count;
+    public T this[int index] => Items[index];
+    public IEnumerator<T> GetEnumerator() => Items.GetEnumerator();
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
     public LengthAwarePaginator(IEnumerable<T> items, long total, int perPage, int currentPage = 1)
     {

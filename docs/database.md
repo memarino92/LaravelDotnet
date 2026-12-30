@@ -140,6 +140,8 @@ Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. Fo
 
 Configure paginator links with `SetPath("/users")`, `SetPageName("page")`, `Appends(query)`, and `Fragment("results")`. `Url(page)` generates a page URL, preserving an existing query string and encoding appended values. `PreviousPageUrl` and `NextPageUrl` return null at the respective boundaries.
 
+`GetUrlRange(2, 4)` maps each page in an inclusive range to its URL and supports descending ranges. A paginator implements `IReadOnlyList<T>`, allowing indexing, counting, and enumeration of the current page’s items.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
