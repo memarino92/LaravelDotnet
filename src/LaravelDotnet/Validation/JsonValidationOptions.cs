@@ -8,4 +8,7 @@ public sealed class JsonValidationOptions
 
     /// <summary>Callbacks run in registration order after field rules and exclusions, even when rules fail.</summary>
     public IList<Action<JsonValidationContext>> After { get; } = new List<Action<JsonValidationContext>>();
+
+    /// <summary>Application rules usable by name in pipe-delimited declarations.</summary>
+    public IDictionary<string, JsonValidationRule> CustomRules { get; } = new Dictionary<string, JsonValidationRule>(StringComparer.OrdinalIgnoreCase);
 }

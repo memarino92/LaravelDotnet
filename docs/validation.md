@@ -18,6 +18,24 @@ var validator = new JsonValidator(rules, options =>
 
 Options and callback registrations are snapshotted when constructing the validator. Each validation invocation has its own context and errors, and runs its callbacks once. Keep callbacks synchronous; use application services before validation for asynchronous work.
 
+Register an application rule through `options.CustomRules`, then use its name in a pipe-delimited declaration:
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["name"] = "required|string|expected_name:taylor"
+}, options => options.CustomRules.Add("ExpectedName", new JsonValidationRule(context =>
+{
+    if (context.Value.ValueKind != JsonValueKind.String ||
+        context.Value.GetString() != context.Parameters[0])
+        context.Fail(":attribute must match the expected name.");
+})));
+```
+
+Custom rule names match without case or underscores, so `ExpectedName` and `expected_name` identify the same rule. Existing built-in rules take precedence. Parameters use CSV parsing; unquoted empty fields are null, quoted empty fields are empty strings, and quoted commas remain inside a value. `Fail(message)` adds a message for the concrete attribute, replaces `:attribute`, and supports multiple messages. Rules can inspect `Input`, `Value`, `Attribute`, `Parameters`, and the current `Errors`. Input and value snapshots remain usable after the source document is disposed. `GetValue("profile.name")` reads a field reference and supports escaped literal dots and asterisks; missing references return `JsonValueKind.Undefined`.
+
+Ordinary custom rules skip missing values, blank strings and nullable nulls. Set `implicitRule: true` on `JsonValidationRule` to run for those values; `sometimes` still skips a missing field. Set `dependent: true` when parameters are field references: wildcard references bind to the current attribute's row and retain escapes for literal names. Custom failures participate in `bail`, stop-on-first-failure, after callbacks, throwing entry points and endpoint 422 responses. Exclusions can skip them. Rule callbacks are synchronous, and exceptions propagate. Registrations are snapshotted at construction; application callback state should support the validator's intended concurrent use.
+
 `JsonValidator.Validated(input)` validates and returns a detached `Dictionary<string, object?>` containing the fields addressed by the rules. Invalid input throws `ValidationException` with the same field errors as `Validate(input)`. Each call validates its supplied input independently.
 
 ```csharp

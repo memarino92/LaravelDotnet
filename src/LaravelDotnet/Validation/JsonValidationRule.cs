@@ -1,0 +1,23 @@
+namespace LaravelDotnet.Validation;
+
+/// <summary>A synchronous application validation rule. Report failures through the supplied context.</summary>
+public sealed class JsonValidationRule
+{
+    private readonly Action<JsonFieldValidationContext> validate;
+
+    public JsonValidationRule(Action<JsonFieldValidationContext> validate, bool implicitRule = false, bool dependent = false)
+    {
+        ArgumentNullException.ThrowIfNull(validate);
+        this.validate = validate;
+        IsImplicit = implicitRule;
+        IsDependent = dependent;
+    }
+
+    /// <summary>Whether to run for missing, blank and nullable values.</summary>
+    public bool IsImplicit { get; }
+
+    /// <summary>Whether parameters are field references whose wildcards bind to the current row.</summary>
+    public bool IsDependent { get; }
+
+    internal void Apply(JsonFieldValidationContext context) => validate(context);
+}

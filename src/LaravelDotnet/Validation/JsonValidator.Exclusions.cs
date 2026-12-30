@@ -13,6 +13,9 @@ public sealed partial class JsonValidator
         return value;
     }
 
+    internal static JsonElement ReadAttribute(JsonElement input, string attribute) =>
+        ReadPath(input, ParsePath(attribute).Select(segment => segment.Name).ToArray());
+
     private static bool ShouldExclude(Check check, Field field, string[] path, ValidationRun run)
     {
         if (check.Kind == Rule.Exclude) return true;

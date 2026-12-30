@@ -197,6 +197,27 @@ public class ValidationResponseTests
         Assert.Equal(1, calls); Assert.Equal(3, callbacks);
     }
 
+    [Fact]
+    public async Task CustomValidationRulesReturnTheirMessagesBeforeTheHandler()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/even", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["amount"] = "required|integer|even" }, options =>
+                options.CustomRules.Add("even", new JsonValidationRule(context =>
+                {
+                    if (context.Value.ValueKind != JsonValueKind.Number || !context.Value.TryGetInt32(out var amount) || amount % 2 != 0)
+                        context.Fail(":attribute must be an even integer.");
+                })));
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/even", new { amount = 3 });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "amount must be an even integer." }, errors!.Errors["amount"]);
+        using var valid = await client.PostAsJsonAsync("/even", new { amount = 4 });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
