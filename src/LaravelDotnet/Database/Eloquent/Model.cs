@@ -273,10 +273,15 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
                 }
             }
         }
+        FinishSave(connection, transaction);
+        return true;
+    }
+
+    private void FinishSave(DbConnection connection, DbTransaction? transaction)
+    {
         FireEvent("saved", false);
         if (IsDirty()) TouchOwners(connection, transaction);
         SyncOriginal();
-        return true;
     }
 
     public Model? Fresh(DbConnection connection, DbTransaction? transaction = null)
