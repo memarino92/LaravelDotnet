@@ -7,6 +7,12 @@ namespace LaravelDotnet.Http;
 
 public sealed class SessionStore(ISession session)
 {
+    public void FlashInput(IReadOnlyDictionary<string, object?> input) => Flash("_old_input", input);
+    public T? GetOldInput<T>(string? key = null, T? defaultValue = default) =>
+        Get(key is null ? "_old_input" : "_old_input." + key, defaultValue);
+    public bool HasOldInput(string? key = null) => key is null
+        ? Get<Dictionary<string, JsonElement>>("_old_input") is { Count: > 0 }
+        : Exists("_old_input." + key);
     public void Flash<T>(string key, T value)
     {
         Put(key, value);
@@ -110,6 +116,14 @@ public sealed class SessionStore(ISession session)
 
 public static class SessionRequestExtensions
 {
+    public static async Task FlashInputAsync(this HttpContext context, IEnumerable<string>? except = null,
+        CancellationToken cancellationToken = default)
+    {
+        var input = await context.Request.ReadLaravelInputAsync(cancellationToken);
+        var values = LaravelDotnet.Support.Arr.Except(input.Input(), (except ?? []).ToArray());
+        context.LaravelSession().FlashInput(values);
+    }
+
     public static SessionStore LaravelSession(this HttpContext context) => new(context.Session);
 
     public static IApplicationBuilder UseLaravelSession(this IApplicationBuilder app)

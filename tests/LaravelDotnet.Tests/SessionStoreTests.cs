@@ -11,6 +11,36 @@ namespace LaravelDotnet.Tests;
 public sealed class SessionStoreTests
 {
     [Fact]
+    public async Task FlashesSelectedOldInputForTheNextRequest()
+    {
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Services.AddDistributedMemoryCache();
+        builder.Services.AddSession();
+        await using var app = builder.Build();
+        app.UseLaravelSession();
+        app.MapPost("/submit", async (HttpContext context) =>
+        {
+            await context.FlashInputAsync(except: ["password"]);
+            return Results.NoContent();
+        });
+        app.MapGet("/old", (HttpContext context) =>
+        {
+            var session = context.LaravelSession();
+            Assert.False(session.HasOldInput("password"));
+            return session.GetOldInput("name", "missing");
+        });
+        await app.StartAsync();
+        using var handler = new HttpClientHandler { CookieContainer = new CookieContainer() };
+        using var client = new HttpClient(handler) { BaseAddress = new Uri(app.Urls.Single()) };
+        using var form = new FormUrlEncodedContent(new Dictionary<string, string> { ["name"] = "Taylor", ["password"] = "secret" });
+        using var submitted = await client.PostAsync("/submit", form);
+        Assert.Equal(HttpStatusCode.NoContent, submitted.StatusCode);
+        Assert.Equal("Taylor", await client.GetStringAsync("/old"));
+        Assert.Equal("missing", await client.GetStringAsync("/old"));
+    }
+
+    [Fact]
     public async Task AgesFlashDataAndKeepsValuesForAnotherRequest()
     {
         var builder = WebApplication.CreateBuilder();

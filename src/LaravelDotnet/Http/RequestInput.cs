@@ -89,6 +89,7 @@ public sealed partial class RequestInput
         }
     }
 
+    public Dictionary<string, object?> Input() => Arr.CopyMap(combined);
     public object? Input(string path, object? fallback = null) => Read(combined, path.Split('.'), fallback);
 
     private static object? Read(object? current, ReadOnlySpan<string> path, object? fallback)
