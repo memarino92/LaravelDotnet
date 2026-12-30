@@ -11,11 +11,16 @@ class FilePresenceCases
 {
     public string $method = '';
     public array $rows = [], $messages = [];
+    public array $counts = [];
     public array $messageRules = ['required','present','filled','missing','prohibited','file'];
     public bool $includeErrorKeys = false;
     public function getIlluminateArrayTranslator() { return new Translator(new ArrayLoader,'en'); }
     public function assertTrue($actual) { $this->record($actual,true); }
     public function assertFalse($actual) { $this->record($actual,false); }
+    public function assertCount($expected,$actual) {
+        if (count($actual)!==$expected) throw new \RuntimeException('Pinned presence count failed in '.$this->method);
+        $this->counts[]=['source'=>$this->method,'count'=>$expected];
+    }
     public function assertSame($expected,$actual) {
         if ($expected !== $actual) throw new \RuntimeException('Pinned presence message failed in '.$this->method);
         $this->messages[] = ['source'=>$this->method,'message'=>$actual];
@@ -24,11 +29,13 @@ class FilePresenceCases
         $v = new RecordingValidator($this->getIlluminateArrayTranslator(),$input,['upload'=>$rule]);
         $actual=$v->passes(); $this->record($actual,$actual);
     }
-    public function scenario(array $input,array $rules,array $attributes,array $messages): void {
+    public function scenario(array $input,array $rules,array $attributes,array $messages,array $values=[]): void {
         $v=new RecordingValidator($this->getIlluminateArrayTranslator(),$input,$rules,$messages,$attributes);
+        if (count($values)) $v->setValueNames($values);
         $actual=$v->passes(); $this->record($actual,$actual);
         $this->rows[array_key_last($this->rows)]['attributes']=$attributes;
         $this->rows[array_key_last($this->rows)]['customMessages']=$messages;
+        if (count($values)) $this->rows[array_key_last($this->rows)]['values']=$values;
     }
     public function exceptionMatrix(array $input,string $rule,string $class): void {
         $v=new RecordingValidator($this->getIlluminateArrayTranslator(),$input,['upload'=>$rule]);
@@ -42,6 +49,7 @@ class FilePresenceCases
         throw new \RuntimeException('Expected parameter exception for '.$rule);
     }
     private function convert($value) {
+        if (is_float($value)) return ['$float'=>$value];
         if ($value instanceof File) return $value->getPath() === '' ? ['$emptyPathFile'=>true] : ['$file'=>true,'name'=>$value instanceof UploadedFile ? $value->getClientOriginalName() : 'reference.txt','length'=>$value instanceof UploadedFile ? $value->getSize() : 1];
         if ($value instanceof \Countable && !is_array($value)) return ['$countable'=>count($value)];
         return is_array($value) ? array_map(fn($item)=>$this->convert($item),$value) : $value;

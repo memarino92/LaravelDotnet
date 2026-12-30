@@ -13,6 +13,46 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ValueConditionedUploadsUseMultipartFlagsAndPreserveContent()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/conditional", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("rows.0.receipt"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string>
+        {
+            ["rows.*.enabled"] = "boolean", ["rows.*.receipt"] = "required_if:rows.*.enabled,true|file"
+        }, options =>
+        {
+            options.Attributes["rows.*.receipt"] = "Receipt :position";
+            options.Attributes["rows.*.enabled"] = "enabled";
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var wrongRow = new MultipartFormDataContent();
+        wrongRow.Add(new StringContent("1"), "rows[0][enabled]");
+        wrongRow.Add(new StringContent("0"), "rows[1][enabled]");
+        wrongRow.Add(new StringContent("wrong row"), "rows[1][receipt]", "receipt.txt");
+        using var rejected = await client.PostAsync("/conditional", wrongRow);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.Equal(new[] { "rows.0.receipt" }, errors.Keys);
+        Assert.Equal(new[] { "The Receipt 1 field is required when enabled is 1." }, errors["rows.0.receipt"]);
+        Assert.Equal(0, calls);
+        using var matched = new MultipartFormDataContent();
+        matched.Add(new StringContent("1"), "rows[0][enabled]");
+        matched.Add(new StringContent("original receipt"), "rows[0][receipt]", "receipt.txt");
+        using var accepted = await client.PostAsync("/conditional", matched);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original receipt", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task DependentUploadsBindToTheirOwnRowAndPreserveAcceptedContent()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

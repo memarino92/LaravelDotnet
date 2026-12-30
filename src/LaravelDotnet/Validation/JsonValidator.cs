@@ -103,7 +103,7 @@ public sealed partial class JsonValidator
             throw new ArgumentException("Custom validation rules require a name and implementation.", nameof(configure));
         Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
             declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(token => ParseRule(token, customRules, databaseRules, emailValidators, options.EmailDnsResolver)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal));
+                .Select(token => ParseRule(token, customRules, databaseRules, emailValidators, options.EmailDnsResolver)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal) || options.NativeBooleanAttributes.Contains(attribute));
         fields = rules.Select(pair => CompileField(pair.Key, pair.Value)).ToArray();
         conditions = options.Conditions.Select(condition => new ConditionalRegistration(
             condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
@@ -469,7 +469,8 @@ public sealed partial class JsonValidator
                     child => child.RunValidation(root, nestedPath: path, parent: run).Errors, field.Nullable, nativeValue, run.NativeRoot,
                     (name, message, arguments) => FormatNativeFailure(name, message, arguments, nativeValue, field, path, value, run),
                     (arguments, dependent) => dependent ? arguments.Select(argument => (string?)string.Join('.', ResolveOtherPath(ParsePath(argument ?? ""), nativeBinding, path)
-                        .Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : arguments);
+                        .Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : arguments,
+                    attribute => HasBooleanRule(ParsePath(attribute).Select(segment => segment.Name).ToArray(), run));
                 var count = errors.Count;
                 custom.Apply(context);
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;

@@ -3,6 +3,7 @@ namespace LaravelDotnet.Validation;
 /// <summary>Configures validation execution. A validator snapshots these options at construction.</summary>
 public sealed class JsonValidationOptions
 {
+    internal ISet<string> NativeBooleanAttributes { get; } = new HashSet<string>(StringComparer.Ordinal);
     /// <summary>Stops processing further fields after the first field with errors.</summary>
     public bool StopOnFirstFailure { get; set; }
 

@@ -10,9 +10,10 @@ public sealed class JsonFieldValidationContext
     private readonly Func<JsonValidator, MessageBag> validateNested;
     private readonly Func<string, string, string?[], string> formatNative;
     private readonly Func<string?[], bool, string?[]> bindNativeParameters;
+    private readonly Func<string, bool> hasBooleanRule;
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
         Func<string, string> format, Func<JsonValidator, MessageBag> validateNested, bool nullable, object? nativeValue, object? nativeInput,
-        Func<string, string, string?[], string> formatNative, Func<string?[], bool, string?[]> bindNativeParameters)
+        Func<string, string, string?[], string> formatNative, Func<string?[], bool, string?[]> bindNativeParameters, Func<string, bool> hasBooleanRule)
     {
         Attribute = attribute;
         Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
@@ -26,6 +27,7 @@ public sealed class JsonFieldValidationContext
         NativeInput = nativeInput as IReadOnlyDictionary<string, object?>;
         this.formatNative = formatNative;
         this.bindNativeParameters = bindNativeParameters;
+        this.hasBooleanRule = hasBooleanRule;
     }
 
     public string Attribute { get; }
@@ -44,11 +46,12 @@ public sealed class JsonFieldValidationContext
     public bool HasNativeValue(string attribute)
     { ArgumentNullException.ThrowIfNull(attribute); return JsonValidator.HasNativeAttribute(NativeInput, attribute); }
     internal string[] BindNativeReferences(string[] references) => bindNativeParameters(references, true).Select(reference => reference ?? "").ToArray();
+    internal bool NativeHasBooleanRule(string reference) => hasBooleanRule(reference);
     internal JsonFieldValidationContext ForNativeRule(JsonValidationRule rule, string name, string?[] parameters, bool nullable)
     {
         var bound = bindNativeParameters(parameters, rule.IsDependent);
         return new JsonFieldValidationContext(Attribute, Value, Input, bound, Errors, message => formatNative(name, message, bound),
-            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters);
+            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule);
     }
     internal void FailNative(string name, string message, params string?[] parameters)
     {
