@@ -132,6 +132,27 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void TraversesCursorPagesUsingSelectedAliasesAndExpressions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id); insert into users values (1), (2), (3), (4)";
+        setup.ExecuteNonQuery();
+        SqliteQueryBuilder Users() => new SqliteQueryBuilder("users").Select("id as user_id")
+            .SelectRaw("id + ? as rank", 10).OrderBy("rank").OrderBy("user_id");
+        var first = Users().CursorPaginate(db, 2);
+        Assert.Equal(12L, first.NextCursor!.Parameter("rank"));
+        var secondQuery = Users();
+        var second = secondQuery.CursorPaginate(db, 2, first.NextCursor);
+        Assert.Equal(new object?[] { 3L, 4L }, second.Items.Select(row => row["user_id"]));
+        Assert.Contains("id + @s0 > @p0", secondQuery.ToSql());
+        Assert.Contains("\"id\" > @p2", secondQuery.ToSql());
+        var previous = Users().CursorPaginate(db, 2, second.PreviousCursor);
+        Assert.Equal(new object?[] { 1L, 2L }, previous.Items.Select(row => row["user_id"]));
+    }
+
+    [Fact]
     public void TraversesCursorPagesWithMixedColumnDirections()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

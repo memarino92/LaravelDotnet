@@ -939,6 +939,7 @@ public sealed class SqliteQueryBuilder(string table)
             throw new InvalidOperationException("Cursor pagination requires explicit column ordering.");
         var ordering = orders.Select(order => (order.Column, Descending: order.Sql.EndsWith(" desc", StringComparison.Ordinal))).ToArray();
         var names = ordering.Select(order => order.Column[(order.Column.LastIndexOf('.') + 1)..]).ToArray();
+        var expressions = ordering.Select(order => ResolveCursorExpression(order.Column)).ToArray();
         var backwards = cursor?.PointsToPreviousItems == true;
         var values = cursor is null ? null : names.Select(cursor.Parameter).ToArray();
         if (values is not null)
@@ -951,9 +952,9 @@ public sealed class SqliteQueryBuilder(string table)
                     outer.OrWhere(group =>
                     {
                         for (int previous = 0; previous < position; previous++)
-                            group.Where(ordering[previous].Column, values[previous]);
+                            group.WhereRaw(expressions[previous] + " = ?", values[previous]);
                         var comparison = ordering[position].Descending != backwards ? "<" : ">";
-                        group.Where(ordering[position].Column, comparison, values[position]);
+                        group.WhereRaw(expressions[position] + " " + comparison + " ?", values[position]);
                     });
                 }
             });
@@ -975,6 +976,19 @@ public sealed class SqliteQueryBuilder(string table)
                     throw new InvalidOperationException($"Cursor ordering column [{name}] must be selected."));
             return parameters;
         }, cursor);
+    }
+
+    private string ResolveCursorExpression(string column)
+    {
+        foreach (var selection in columns ?? [])
+        {
+            var separator = selection.LastIndexOf(" as ", StringComparison.OrdinalIgnoreCase);
+            if (separator < 0) continue;
+            var alias = selection[(separator + 4)..];
+            if (alias == column || alias == Quote(column))
+                return selection[..separator];
+        }
+        return Wrap(column);
     }
 
     public LaravelDotnet.Pagination.LengthAwarePaginator<IReadOnlyDictionary<string, object?>> Paginate(
