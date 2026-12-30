@@ -12,6 +12,38 @@ public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? 
         Execute("create table " + WrapTable(table) + " (" + blueprint.Compile() + ")");
     }
 
+    public void Table(string table, Action<SqliteBlueprint> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        var blueprint = new SqliteBlueprint();
+        configure(blueprint);
+        var target = WrapTable(table);
+        var statements = blueprint.CompileAddColumns().Select(column => "alter table " + target + " add column " + column).ToArray();
+        if (statements.Length == 0) return;
+        using var ownedTransaction = transaction is null ? connection.BeginTransaction() : null;
+        var active = transaction ?? ownedTransaction!;
+        var savepoint = "schema_" + Guid.NewGuid().ToString("N");
+        active.Save(savepoint);
+        try
+        {
+            foreach (var sql in statements)
+            {
+                using var command = connection.CreateCommand();
+                command.Transaction = active;
+                command.CommandText = sql;
+                command.ExecuteNonQuery();
+            }
+            active.Release(savepoint);
+            ownedTransaction?.Commit();
+        }
+        catch
+        {
+            active.Rollback(savepoint);
+            active.Release(savepoint);
+            throw;
+        }
+    }
+
     public void Drop(string table) => Execute("drop table " + WrapTable(table));
 
     public void DropIfExists(string table) => Execute("drop table if exists " + WrapTable(table));

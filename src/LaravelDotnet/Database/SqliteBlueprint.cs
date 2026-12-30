@@ -48,6 +48,13 @@ public sealed class SqliteBlueprint
         return column;
     }
 
+    internal IReadOnlyList<string> CompileAddColumns()
+    {
+        if (constraints.Count > 0 || foreignKeys.Count > 0)
+            throw new InvalidOperationException("Adding table constraints to existing SQLite tables requires a table rebuild.");
+        return columns.Select(column => column.Compile()).ToArray();
+    }
+
     internal string Compile()
     {
         if (columns.Count == 0) throw new InvalidOperationException("A table requires at least one column.");

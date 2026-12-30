@@ -7,6 +7,29 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void AddsColumnsAtomicallyAndPreservesCallerTransactions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("users", table => table.Id());
+        schema.Table("users", table => { table.String("name").Default("unknown"); table.Text("notes").Nullable(); });
+        Assert.True(schema.HasColumns("users", ["name", "notes"]));
+        Assert.Throws<SqliteException>(() => schema.Table("users", table =>
+        {
+            table.Text("first").Nullable();
+            table.Text("name").Nullable();
+        }));
+        Assert.False(schema.HasColumn("users", "first"));
+        using (var transaction = db.BeginTransaction())
+        {
+            new SqliteSchemaBuilder(db, transaction).Table("users", table => table.Text("temporary").Nullable());
+            transaction.Rollback();
+        }
+        Assert.False(schema.HasColumn("users", "temporary"));
+    }
+
+    [Fact]
     public void CreatesAndEnforcesForeignKeyBlueprints()
     {
         using var db = new SqliteConnection("Data Source=:memory:;Foreign Keys=True");

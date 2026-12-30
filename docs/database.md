@@ -172,6 +172,8 @@ Use `table.Primary("user_id", "team_id")` and `table.Unique("team_id", "user_id"
 
 `table.Foreign("parent_id").References("id").On("parents").CascadeOnDelete()` creates a foreign key. Both column lists may contain multiple entries. Actions include `CascadeOnUpdate`, `RestrictOnDelete`, `NullOnDelete`, and validated `OnDelete`/`OnUpdate` strings. Enable SQLite foreign-key enforcement on the connection when required.
 
+`Table("users", table => table.Text("notes").Nullable())` adds columns to an existing table. Multiple additions run atomically within a savepoint and respect the caller’s transaction. Adding table-level constraints to existing tables still requires rebuild support, which is pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
