@@ -311,10 +311,7 @@ public partial class ModelQuery<T> where T : Model, new()
 
     public virtual T Create(IReadOnlyDictionary<string, object?> attributes)
     {
-        var model = new T { EventDispatcher = EventDispatcher };
-        model.MergeCasts(queryCasts);
-        model.Fill(attributes);
-        PrepareForCreate(model);
+        var model = NewModelInstance(attributes, prepare: true);
         model.Save(connection, transaction);
         return model;
     }
