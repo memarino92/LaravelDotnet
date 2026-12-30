@@ -114,6 +114,8 @@ Supply raw expression values as additional arguments, for example `HavingRaw("co
 
 `GroupByRaw("substr(team, 1, ?)", 1)` groups rows by a SQL expression with bound values. Calls append to existing grouping columns. Grouping parameters remain independent of HAVING parameters.
 
+`WhereRaw("id = ? or email = ?", 1, "foo")` accepts a SQL condition with bound values. `OrWhereRaw` joins a condition using OR. The same conditions apply to reads, updates, and deletes. SQL text should come from the application, with user values supplied through placeholders.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

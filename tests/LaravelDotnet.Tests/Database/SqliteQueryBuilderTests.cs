@@ -132,6 +132,37 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CompilesRawWhereBindings()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").WhereRaw("id = ? or email = ?", 1, "foo");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where id = @p0 or email = @p1", command.CommandText);
+        Assert.Equal(1, command.Parameters["@p0"].Value);
+        Assert.Equal("foo", command.Parameters["@p1"].Value);
+        Assert.EndsWith(" or active = @p2", query.OrWhereRaw("active = ?", true).ToSql());
+    }
+
+    [Fact]
+    public void KeepsRawClauseBindingsIndependentOfCallOrder()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(team, active); insert into users values ('aa',1), ('ab',1), ('ba',0)";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").HavingRaw("count(*) > ?", 1)
+            .GroupByRaw("substr(team, 1, ?)", 1).WhereRaw("active = ?", 1);
+        Assert.Equal(1L, query.Count(db));
+        using var command = query.CreateCommand(db);
+        Assert.Equal(3, command.Parameters.Count);
+        Assert.Equal("@p0", command.Parameters[0].ParameterName);
+        Assert.Equal("@g0", command.Parameters[1].ParameterName);
+        Assert.Equal("@h0", command.Parameters[2].ParameterName);
+        Assert.Equal(2, new SqliteQueryBuilder("users").WhereRaw("active = ?", 1).Delete(db));
+    }
+
+    [Fact]
     public void GroupsByBoundRawExpressions()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
