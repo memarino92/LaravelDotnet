@@ -9,6 +9,32 @@ public sealed class ModelQuery<T> where T : Model, new()
     private readonly Dictionary<string, object?> creationAttributes = [];
     private readonly List<Action<IReadOnlyList<T>>> eagerLoads = [];
 
+    public ModelQuery<T> WithBelongsTo<TRelated>(string name, string? foreignKey = null, string? ownerKey = null,
+        Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        ownerKey ??= new TRelated().KeyName;
+        foreignKey ??= name + "_" + ownerKey;
+        eagerLoads.Add(models =>
+        {
+            var keys = models.Select(model => model.GetAttribute(foreignKey)).Where(value => value is not null).Distinct().ToArray();
+            var related = new ModelQuery<TRelated>(connection, transaction) { EventDispatcher = EventDispatcher };
+            related.QueryBuilder.WhereIn(ownerKey, keys);
+            configure?.Invoke(related);
+            var owners = keys.Length == 0 ? [] : related.Get();
+            var lookup = owners.Where(owner => owner.GetAttribute(ownerKey) is not null)
+                .ToLookup(owner => MatchKey(owner.GetAttribute(ownerKey)), StringComparer.Ordinal);
+            foreach (var model in models)
+            {
+                var key = model.GetAttribute(foreignKey);
+                model.SetRelation(name, key is null ? null : lookup[MatchKey(key)].FirstOrDefault());
+            }
+        });
+        return this;
+    }
+
+    private static string? MatchKey(object? value) => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
+
     public ModelQuery<T> WithHasMany<TRelated>(string name, string? foreignKey = null, string? localKey = null,
         Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
     {
@@ -23,7 +49,6 @@ public sealed class ModelQuery<T> where T : Model, new()
             related.QueryBuilder.WhereIn(foreignKey, keys);
             configure?.Invoke(related);
             var children = keys.Length == 0 ? [] : related.Get();
-            static string? MatchKey(object? value) => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
             var lookup = children.Where(child => child.GetAttribute(foreignKey) is not null)
                 .ToLookup(child => MatchKey(child.GetAttribute(foreignKey)), StringComparer.Ordinal);
             foreach (var model in models)
