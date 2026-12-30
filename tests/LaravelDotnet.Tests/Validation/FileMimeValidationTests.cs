@@ -12,7 +12,7 @@ public sealed class FileMimeValidationTests
     public void InspectionStopsAtTheNativeByteLimit()
     {
         using var stream = new LongContentStream();
-        Assert.Equal("text/plain", LibmagicFileMimeTypeGuesser.Instance.GuessMimeType(stream));
+        Assert.Equal("application/pdf", LibmagicFileMimeTypeGuesser.Instance.GuessMimeType(stream));
         Assert.Equal(7 * 1024 * 1024, stream.BytesRead);
     }
 
@@ -189,6 +189,7 @@ public sealed class FileMimeValidationTests
         {
             if (BytesRead >= 7 * 1024 * 1024) throw new InvalidOperationException("Reading past the native inspection limit.");
             buffer.AsSpan(offset, count).Fill((byte)'a');
+            if (BytesRead == 0) "%PDF-1.4\n"u8.CopyTo(buffer.AsSpan(offset, count));
             BytesRead += count;
             return count;
         }
