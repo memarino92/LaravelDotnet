@@ -13,7 +13,7 @@ public class ModelQuery<T> where T : Model, new()
     public ModelQuery<T> WithTrashed() { trashedMode = 1; return this; }
     public ModelQuery<T> OnlyTrashed() { trashedMode = 2; return this; }
     public ModelQuery<T> WithoutTrashed() { trashedMode = 0; return this; }
-    private void ApplyScopes()
+    protected virtual void ApplyScopes()
     {
         var model = new T();
         QueryBuilder.SetModelNullScope(model.UsesSoftDeletes && trashedMode != 1 ? QualifyColumn(model.DeletedAtColumn) : null, trashedMode == 2);
@@ -121,6 +121,56 @@ public class ModelQuery<T> where T : Model, new()
         return this;
     }
 
+    public ModelQuery<T> WithHasManyThrough<TRelated, TThrough>(string name, string? firstKey = null,
+        string? secondKey = null, string? localKey = null, string? secondLocalKey = null,
+        Action<HasManyThroughRelation<TRelated, TThrough>>? configure = null)
+        where TRelated : Model, new() where TThrough : Model, new() =>
+        WithThroughRelation<TRelated, TThrough, HasManyThroughRelation<TRelated, TThrough>>(name,
+            () => new(new T(), connection, firstKey, secondKey, localKey, secondLocalKey, transaction, false),
+            configure, false, null);
+
+    public ModelQuery<T> WithHasOneThrough<TRelated, TThrough>(string name, string? firstKey = null,
+        string? secondKey = null, string? localKey = null, string? secondLocalKey = null,
+        Action<HasOneThroughRelation<TRelated, TThrough>>? configure = null, ModelDefault<TRelated>? defaultModel = null)
+        where TRelated : Model, new() where TThrough : Model, new() =>
+        WithThroughRelation<TRelated, TThrough, HasOneThroughRelation<TRelated, TThrough>>(name,
+            () => new(new T(), connection, firstKey, secondKey, localKey, secondLocalKey, transaction, false),
+            configure, true, defaultModel);
+
+    private ModelQuery<T> WithThroughRelation<TRelated, TThrough, TRelation>(string name, Func<TRelation> factory,
+        Action<TRelation>? configure, bool one, ModelDefault<TRelated>? defaultModel)
+        where TRelated : Model, new() where TThrough : Model, new()
+        where TRelation : HasOneOrManyThroughRelation<TRelated, TThrough>
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        eagerLoads.Add(models =>
+        {
+            foreach (var model in models) model.SetRelation(name, one
+                ? defaultModel?.Create(model, EventDispatcher) : Array.Empty<TRelated>());
+            if (models.Count == 0) return;
+            var relation = factory();
+            relation.EventDispatcher = EventDispatcher;
+            var keys = models.Select(model => model.GetAttribute(relation.LocalKey))
+                .Where(key => key is not null).Distinct().ToArray();
+            if (keys.Length == 0) return;
+            relation.QueryBuilder.WhereIn(relation.QualifiedFirstKey, keys);
+            relation.ForEagerGroup(relation.QualifiedFirstKey);
+            if (one) relation.Limit(1);
+            configure?.Invoke(relation);
+            relation.EnsureThroughKey();
+            var lookup = relation.Get().ToLookup(model => MatchKey(model.GetAttribute("laravel_through_key")), StringComparer.Ordinal);
+            foreach (var model in models)
+            {
+                var key = model.GetAttribute(relation.LocalKey);
+                if (key is null) continue;
+                var related = lookup[MatchKey(key)].ToArray();
+                if (!one) model.SetRelation(name, related);
+                else if (related.Length > 0) model.SetRelation(name, related[0]);
+            }
+        });
+        return this;
+    }
+
     public ModelQuery<T> WithHasMany<TRelated>(string name, string? foreignKey = null, string? localKey = null,
         Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
         => WithHasOneOrMany(name, foreignKey, localKey, configure, false, null);
@@ -207,6 +257,7 @@ public class ModelQuery<T> where T : Model, new()
     public ModelQuery<T> Offset(long count) { QueryBuilder.Offset(count); return this; }
     public IReadOnlyList<T> Get()
     {
+        PrepareForRead();
         ApplyScopes();
         var models = QueryBuilder.Get(connection, transaction: transaction).Select(Hydrate).ToArray();
         foreach (var load in eagerLoads) load(models);
@@ -240,6 +291,7 @@ public class ModelQuery<T> where T : Model, new()
     }
 
     protected virtual void PrepareForCreate(T model) { }
+    protected virtual void PrepareForRead() { }
 
     protected virtual string QualifyColumn(string column) => column;
 

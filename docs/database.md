@@ -244,6 +244,14 @@ Call `WithDefault()` before `GetResults()` on a `HasOne` or `BelongsTo` relation
 
 For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(values)` or `ModelDefault<Profile>.Configure((profile, parent) => ...)` to `WithHasOne`; the same option applies to `WithBelongsTo`. `ModelDefault<T>.Empty` creates empty defaults, and `Factory` may return a replacement model or null to retain the initialized instance. Each parent gets its own default, initialized before matching; a fetched model replaces it when found. Default initialization never saves a row. [Laravel default-model tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentBelongsToTest.php)
 
+### Relationships through an intermediate model
+
+`country.HasManyThrough<Post, User>(connection).Get()` joins posts through users. Defaults use `users.country_id`, `posts.user_id`, the country's primary key, and the user's primary key. Override `firstKey`, `secondKey`, `localKey`, and `secondLocalKey` for custom schemas and string keys. `HasOneThrough<Post, User>(connection).GetResults()` returns one match or null and supports `WithDefault` without assigning an intermediate foreign key.
+
+`WithHasManyThrough<Post, User>("posts")` and `WithHasOneThrough<Post, User>("post")` batch eager loading with related-query callbacks, custom keys, per-parent limits/offsets, and caller-owned transactions. HasOneThrough eager loads accept a `defaultModel`. Related models retain Laravel's `laravel_through_key` attribute, including when selected columns are customized, to identify their far parent.
+
+Soft-deleted intermediate rows are excluded independently of related-model soft deletes. `WithTrashedParents()` includes them; pass false to restore filtering. `WithTrashed` and `OnlyTrashed` still apply to the related model. Use qualified columns when names overlap across the join. These relationships query the existing intermediate graph; create or change its links through the corresponding direct relationships. [Laravel through relationship tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentHasManyThroughIntegrationTest.php)
+
 ### Polymorphic child relationships
 
 `post.MorphMany<Comment>(connection, "commentable")` constrains both `commentable_id` and `commentable_type`. `MorphOne` offers the same query and persistence operations, with `GetResults()` returning one match or null. Both support `Create`, `CreateMany`, `Save`, `SaveMany`, inverse-parent caching, and caller-owned transactions. Writes assign both parent fields after guarded filling. Override the type/ID column names and local key for custom schemas.
