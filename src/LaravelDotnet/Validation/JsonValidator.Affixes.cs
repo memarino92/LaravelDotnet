@@ -6,19 +6,24 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
-    private sealed class AffixRule(string name, string[] choices)
+    internal sealed class AffixRule(string name, string[] choices)
     {
         private readonly bool prefix = name is "starts_with" or "doesnt_start_with";
         private readonly bool negate = name is "doesnt_start_with" or "doesnt_end_with";
 
+        internal bool PassesNative(object? value)
+        {
+            value = FilePolicy.NativePlain(value);
+            return (value is string || NativeNumeric(value)) && Matches(NativeNumberText(value));
+        }
+
+        private bool Matches(string text) => (prefix ? Str.StartsWith(text, choices) : Str.EndsWith(text, choices)) != negate;
+        internal string FailureTemplate => $"The :attribute field must {(negate ? "not " : "")}{(prefix ? "start" : "end")} with one of the following: :values.";
+
         public string? ErrorFor(JsonElement value, Func<object?, string> display)
         {
             var text = TextOrNumber(value);
-            if (text is not null)
-            {
-                var match = prefix ? Str.StartsWith(text, choices) : Str.EndsWith(text, choices);
-                if (match != negate) return null;
-            }
+            if (text is not null && Matches(text)) return null;
             return $"must {(negate ? "not " : "")}{(prefix ? "start" : "end")} with one of the following: {string.Join(", ", choices.Select(choice => display(choice)))}.";
         }
     }

@@ -547,6 +547,15 @@
         "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26"
       }
     },
+    "native-affixes": {
+      "reference": true,
+      "exporter": "export-native-affixes.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
+        "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26"
+      }
+    },
     "native-array-content": {
       "reference": true,
       "exporter": "export-native-array-content.php",

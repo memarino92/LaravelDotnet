@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var affixes = new FileValidator(new Dictionary<string, string> { ["label"] = "starts_with:INV-|ends_with:.txt|doesnt_start_with:TMP-|doesnt_end_with:.exe", ["copy"] = "file" });
+if (affixes.Validate(new Dictionary<string, object?> { ["label"] = "INV-2026.txt", ["copy"] = file }).Count != 0 || affixes.Validate(new Dictionary<string, object?> { ["label"] = "TMP-2026.exe", ["copy"] = file }).Count != 4) throw new Exception("Packaged native prefix/suffix validation failed.");
 var content = new FileValidator(new Dictionary<string, string> { ["roles"] = "contains:reader|doesnt_contain:admin", ["copy"] = "file" });
 if (content.Validate(new Dictionary<string, object?> { ["roles"] = new[] { "reader", "writer" }, ["copy"] = file }).Count != 0 || content.Validate(new Dictionary<string, object?> { ["roles"] = new[] { "admin" }, ["copy"] = file }).Count != 2) throw new Exception("Packaged native array content validation failed.");
 var references = new FileValidator(new Dictionary<string, string> { ["selection"] = "in_array:allowed.*", ["copy"] = "file" });
