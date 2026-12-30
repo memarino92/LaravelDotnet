@@ -147,6 +147,26 @@ public class ValidationResponseTests
         Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
     }
 
+    [Fact]
+    public async Task ExcludedFieldsSkipValidationWhileOtherRequestsReceive422()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/profiles", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string>
+            {
+                ["type"] = "required|in:person,company", ["age"] = "exclude_if:type,company|required|integer"
+            });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var valid = await client.PostAsJsonAsync("/profiles", new { type = "company", age = "ignored" });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode);
+        using var invalid = await client.PostAsJsonAsync("/profiles", new { type = "person", age = "invalid" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "The age field must be an integer." }, errors!.Errors["age"]);
+        Assert.Equal(1, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]

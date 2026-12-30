@@ -14,18 +14,20 @@ public sealed partial class JsonValidator
         if (run.Errors.Count > 0) throw new ValidationException(run.Errors);
         var parents = new HashSet<string>(StringComparer.Ordinal);
         if (excludeUnvalidatedArrayKeys)
-            foreach (var resolved in run.Resolved)
+            foreach (var resolved in run.Resolved.Where(resolved => !run.IsExcluded(resolved.Path)))
                 for (var length = 1; length < resolved.Path.Length; length++)
                     parents.Add(JsonSerializer.Serialize(resolved.Path[..length]));
 
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);
         foreach (var resolved in run.Resolved)
         {
-            if (resolved.Value.ValueKind == JsonValueKind.Undefined) continue;
-            if (excludeUnvalidatedArrayKeys && resolved.Value.ValueKind != JsonValueKind.Null &&
+            if (run.IsExcluded(resolved.Path)) continue;
+            var value = ReadPath(run.Root, resolved.Path);
+            if (value.ValueKind == JsonValueKind.Undefined) continue;
+            if (excludeUnvalidatedArrayKeys && value.ValueKind != JsonValueKind.Null &&
                 resolved.Field.Rules.Any(check => check.Kind == Rule.List || check.Kind == Rule.Array && check.Keys is null) &&
                 parents.Contains(JsonSerializer.Serialize(resolved.Path))) continue;
-            SetValidatedValue(result, resolved.Path, JsonData.ConvertJson(resolved.Value));
+            SetValidatedValue(result, resolved.Path, JsonData.ConvertJson(value));
         }
         return result;
     }
