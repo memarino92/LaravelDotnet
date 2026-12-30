@@ -244,6 +244,8 @@ Standard `JsonSerializer.Serialize(model)` uses model attribute/relation seriali
 
 `Model.Query<User>(connection).WithHasMany<Post>("posts").Paginate(15, 2)` returns typed model items with length-aware totals and page metadata. Eager loads apply to page items, and paginator JSON uses model serialization rules. Empty results return an empty page with a zero total.
 
+Override `UsesSoftDeletes` to enable timestamp-based deletion. Model queries exclude deleted rows by default, with `WithTrashed`, `OnlyTrashed`, and `WithoutTrashed` controlling filtering. `Restore` restores a row and `ForceDelete` removes it permanently. The default column is `deleted_at`. Queries apply these scopes through model query terminal methods.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

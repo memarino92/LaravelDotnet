@@ -74,6 +74,33 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         Regex.Replace(Regex.Replace(GetType().Name, "([A-Z]+)([A-Z][a-z])", "$1_$2"), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant());
     public virtual string KeyName => "id";
     public virtual bool Incrementing => true;
+    public virtual bool UsesSoftDeletes => false;
+    public virtual string DeletedAtColumn => "deleted_at";
+    private bool forceDeleting;
+    public bool Trashed() => GetAttribute(DeletedAtColumn) is not null;
+
+    public bool Restore(DbConnection connection, DbTransaction? transaction = null)
+    {
+        if (!UsesSoftDeletes) throw new InvalidOperationException("This model does not use soft deletes.");
+        if (!FireEvent("restoring")) return false;
+        SetAttribute(DeletedAtColumn, null);
+        var saved = Save(connection, transaction);
+        if (saved) FireEvent("restored", false);
+        return saved;
+    }
+
+    public bool ForceDelete(DbConnection connection, DbTransaction? transaction = null)
+    {
+        if (!FireEvent("forceDeleting")) return false;
+        forceDeleting = true;
+        try
+        {
+            var deleted = Delete(connection, transaction);
+            if (deleted) FireEvent("forceDeleted", false);
+            return deleted;
+        }
+        finally { forceDeleting = false; }
+    }
     public virtual bool Timestamps => true;
     public virtual string? CreatedAtColumn => "created_at";
     public virtual string? UpdatedAtColumn => "updated_at";
@@ -143,9 +170,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
 
     public static T? Find<T>(DbConnection connection, object id, DbTransaction? transaction = null) where T : Model, new()
     {
-        var model = new T();
-        var row = new SqliteQueryBuilder(model.Table).Where(model.KeyName, id).First(connection, transaction: transaction);
-        return row is null ? null : Hydrate<T>(row);
+        return Query<T>(connection, transaction).Find(id);
     }
 
     public bool Save(DbConnection connection, DbTransaction? transaction = null)
@@ -210,8 +235,21 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         if (!FireEvent("deleting")) return false;
         var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
         if (key is null) throw new InvalidOperationException("Deleting a model requires its primary key.");
-        new SqliteQueryBuilder(Table).Where(KeyName, key).Delete(connection, transaction: transaction);
-        Exists = false;
+        var query = new SqliteQueryBuilder(Table).Where(KeyName, key);
+        if (UsesSoftDeletes && !forceDeleting)
+        {
+            var timestamp = FreshTimestamp().ToString(DateFormat, CultureInfo.InvariantCulture);
+            var values = new Dictionary<string, object?> { [DeletedAtColumn] = timestamp };
+            if (Timestamps && UpdatedAtColumn is { } updated) values[updated] = timestamp;
+            query.Update(connection, values, transaction);
+            foreach (var (name, value) in values) { SetAttribute(name, value); original[name] = attributes[name]; }
+            FireEvent("trashed", false);
+        }
+        else
+        {
+            query.Delete(connection, transaction: transaction);
+            Exists = false;
+        }
         FireEvent("deleted", false);
         return true;
     }
