@@ -14,6 +14,26 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task ConditionalAddressAndConsentRulesReturnErrorsBeforeHandler()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/delivery", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string>
+            { ["mode"] = "required|in:pickup,shipping", ["address"] = "required_if:mode,shipping|string", ["consent"] = "accepted_if:mode,shipping" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/delivery", new { mode = "shipping", consent = false });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var response = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "address", "consent" }, response!.Errors.Keys);
+        Assert.Equal(new[] { "The consent field must be accepted when mode is shipping." }, response.Errors["consent"]);
+        using var pickup = await client.PostAsJsonAsync("/delivery", new { mode = "pickup" });
+        Assert.Equal(HttpStatusCode.NoContent, pickup.StatusCode);
+        using var shipping = await client.PostAsJsonAsync("/delivery", new { mode = "shipping", address = "1 Main Street", consent = true });
+        Assert.Equal(HttpStatusCode.NoContent, shipping.StatusCode); Assert.Equal(2, calls);
+    }
+
+    [Fact]
     public async Task ReferenceMembershipReturnsSelectedFieldErrors()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

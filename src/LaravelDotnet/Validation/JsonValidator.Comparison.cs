@@ -29,9 +29,16 @@ public sealed partial class JsonValidator
 
     private static (JsonElement Value, string Name) ResolveOther(Segment[] other, Field field, string[] path, JsonElement root)
     {
+        var resolved = ResolveOtherPath(other, field, path);
+        var candidate = root;
+        foreach (var key in resolved) candidate = Child(candidate, key);
+        return (candidate, string.Join('.', resolved).Replace('_', ' '));
+    }
+
+    private static string[] ResolveOtherPath(Segment[] other, Field field, string[] path)
+    {
         var resolved = new string[other.Length];
         var wildcard = 0;
-        var candidate = root;
         for (var i = 0; i < other.Length; i++)
         {
             var key = other[i].Name;
@@ -41,9 +48,8 @@ public sealed partial class JsonValidator
                 if (wildcard < path.Length) key = path[wildcard++];
             }
             resolved[i] = key;
-            candidate = Child(candidate, key);
         }
-        return (candidate, string.Join('.', resolved).Replace('_', ' '));
+        return resolved;
     }
 
     private static string? ConsentError(Check check, Field field, string[] path, JsonElement root)
