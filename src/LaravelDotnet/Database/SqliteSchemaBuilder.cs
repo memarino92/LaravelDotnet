@@ -9,7 +9,9 @@ public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? 
         ArgumentNullException.ThrowIfNull(configure);
         var blueprint = new SqliteBlueprint();
         configure(blueprint);
-        Execute("create table " + WrapTable(table) + " (" + blueprint.Compile() + ")");
+        var (schema, name) = Parse(table);
+        var create = "create table " + WrapTable(table) + " (" + blueprint.Compile() + ")";
+        ExecuteStatements(new[] { create }.Concat(blueprint.CompileIndexes(schema, name)).ToArray());
     }
 
     public void Table(string table, Action<SqliteBlueprint> configure)
@@ -18,8 +20,15 @@ public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? 
         var blueprint = new SqliteBlueprint();
         configure(blueprint);
         var target = WrapTable(table);
-        var statements = blueprint.CompileAddColumns().Select(column => "alter table " + target + " add column " + column).ToArray();
-        if (statements.Length == 0) return;
+        var (schema, name) = Parse(table);
+        var statements = blueprint.CompileAddColumns().Select(column => "alter table " + target + " add column " + column)
+            .Concat(blueprint.CompileIndexes(schema, name)).ToArray();
+        ExecuteStatements(statements);
+    }
+
+    private void ExecuteStatements(IReadOnlyList<string> statements)
+    {
+        if (statements.Count == 0) return;
         using var ownedTransaction = transaction is null ? connection.BeginTransaction() : null;
         var active = transaction ?? ownedTransaction!;
         var savepoint = "schema_" + Guid.NewGuid().ToString("N");

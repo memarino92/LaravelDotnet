@@ -7,6 +7,31 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void CreatesNamedIndexesAtomicallyWithTables()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("users", table =>
+        {
+            table.Id();
+            table.String("email");
+            table.Unique(new[] { "email" }, "unique_user_email");
+            table.Index(new[] { "id", "email" });
+        });
+        Assert.True(schema.HasIndex("users", "unique_user_email", "unique"));
+        Assert.True(schema.HasIndex("users", "users_id_email_index"));
+        schema.Table("users", table => table.Index(new[] { "email" }, "email_lookup"));
+        Assert.True(schema.HasIndex("users", "email_lookup"));
+        Assert.Throws<SqliteException>(() => schema.Create("failed", table =>
+        {
+            table.Id();
+            table.Index(new[] { "id" }, "email_lookup");
+        }));
+        Assert.False(schema.HasTable("failed"));
+    }
+
+    [Fact]
     public void CreatesGeneratedColumnsAndCollations()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
