@@ -5,7 +5,7 @@ namespace LaravelDotnet.Auth;
 public sealed class CredentialValidationResult
 {
     private readonly Func<bool, CancellationToken, Task>? rehash;
-    public ClaimsPrincipal Principal { get; }
+    public ClaimsPrincipal Principal { get; internal set; }
 
     public CredentialValidationResult(ClaimsPrincipal principal, Func<bool, CancellationToken, Task>? rehash = null)
     {
