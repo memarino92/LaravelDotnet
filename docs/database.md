@@ -244,6 +244,14 @@ Call `WithDefault()` before `GetResults()` on a `HasOne` or `BelongsTo` relation
 
 For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(values)` or `ModelDefault<Profile>.Configure((profile, parent) => ...)` to `WithHasOne`; the same option applies to `WithBelongsTo`. `ModelDefault<T>.Empty` creates empty defaults, and `Factory` may return a replacement model or null to retain the initialized instance. Each parent gets its own default, initialized before matching; a fetched model replaces it when found. Default initialization never saves a row. [Laravel default-model tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentBelongsToTest.php)
 
+### Polymorphic child relationships
+
+`post.MorphMany<Comment>(connection, "commentable")` constrains both `commentable_id` and `commentable_type`. `MorphOne` offers the same query and persistence operations, with `GetResults()` returning one match or null. Both support `Create`, `CreateMany`, `Save`, `SaveMany`, inverse-parent caching, and caller-owned transactions. Writes assign both parent fields after guarded filling. Override the type/ID column names and local key for custom schemas.
+
+`Model.MorphClass` defaults to the model's full .NET type name. Override it with a stable discriminator such as `"post"` when database values should survive namespace/type renames. Parents with equal IDs but different discriminators remain separate. Global morph maps and inverse MorphTo resolution remain pending.
+
+`WithMorphMany<Comment>("comments", "commentable")` and `WithMorphOne<Comment>("comment", "commentable")` batch eager loading by parent IDs and type. Supply related-query callbacks for ordering, per-parent limits/offsets, and soft-delete options. MorphOne supports direct `WithDefault` and eager `defaultModel` definitions; defaults receive the parent ID and type before configuration and remain unsaved. [Laravel polymorphic constraints tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentMorphTest.php)
+
 ### Many-to-many relationships
 
 `user.BelongsToMany<Role>(connection).Get()` joins roles through a pivot table. The default table combines alphabetically sorted singular model names, such as `role_user`, with `user_id` and `role_id` keys. Override the table, pivot keys, and parent/related keys for existing schemas or string identifiers. Related soft-delete scopes apply. Use qualified column names such as `roles.id` when both joined tables contain that name.

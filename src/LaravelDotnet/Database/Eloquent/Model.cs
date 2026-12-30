@@ -73,6 +73,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     public virtual string Table => LaravelDotnet.Support.Str.Plural(
         Regex.Replace(Regex.Replace(GetType().Name, "([A-Z]+)([A-Z][a-z])", "$1_$2"), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant());
     public virtual string KeyName => "id";
+    public virtual string MorphClass => GetType().FullName ?? GetType().Name;
     public virtual bool Incrementing => true;
     public virtual bool UsesSoftDeletes => false;
     public virtual string DeletedAtColumn => "deleted_at";
@@ -148,6 +149,22 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         localKey ??= KeyName;
         foreignKey ??= GetForeignKey();
         return new(this, connection, foreignKey, localKey, transaction)
+            { EventDispatcher = EventDispatcher };
+    }
+
+    public MorphManyRelation<T> MorphMany<T>(DbConnection connection, string name, string? typeColumn = null,
+        string? idColumn = null, string? localKey = null, DbTransaction? transaction = null) where T : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        return new(this, connection, typeColumn ?? name + "_type", idColumn ?? name + "_id", localKey ?? KeyName, transaction)
+            { EventDispatcher = EventDispatcher };
+    }
+
+    public MorphOneRelation<T> MorphOne<T>(DbConnection connection, string name, string? typeColumn = null,
+        string? idColumn = null, string? localKey = null, DbTransaction? transaction = null) where T : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        return new(this, connection, typeColumn ?? name + "_type", idColumn ?? name + "_id", localKey ?? KeyName, transaction)
             { EventDispatcher = EventDispatcher };
     }
 
