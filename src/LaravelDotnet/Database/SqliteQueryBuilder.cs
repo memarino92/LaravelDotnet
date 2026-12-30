@@ -1289,6 +1289,56 @@ public sealed class SqliteQueryBuilder(string table)
     public int InsertOrIgnore(DbConnection connection, IEnumerable<IReadOnlyDictionary<string, object?>> rows, DbTransaction? transaction = null) =>
         ExecuteInsert(connection, rows, transaction, ignore: true);
 
+    public IReadOnlyList<IReadOnlyDictionary<string, object?>> InsertOrIgnoreReturning(DbConnection connection,
+        IReadOnlyDictionary<string, object?> values, IEnumerable<string>? returning = null,
+        IEnumerable<string>? uniqueBy = null, DbTransaction? transaction = null) => values.Count == 0 ? [] :
+        InsertOrIgnoreReturning(connection, [values], returning, uniqueBy, transaction);
+
+    public IReadOnlyList<IReadOnlyDictionary<string, object?>> InsertOrIgnoreReturning(DbConnection connection,
+        IReadOnlyDictionary<string, object?> values, string uniqueBy, IEnumerable<string>? returning = null,
+        DbTransaction? transaction = null) => InsertOrIgnoreReturning(connection, values, returning, [uniqueBy], transaction);
+
+    public IReadOnlyList<IReadOnlyDictionary<string, object?>> InsertOrIgnoreReturning(DbConnection connection,
+        IEnumerable<IReadOnlyDictionary<string, object?>> rows, string uniqueBy, IEnumerable<string>? returning = null,
+        DbTransaction? transaction = null) => InsertOrIgnoreReturning(connection, rows, returning, [uniqueBy], transaction);
+
+    public IReadOnlyList<IReadOnlyDictionary<string, object?>> InsertOrIgnoreReturning(DbConnection connection,
+        IEnumerable<IReadOnlyDictionary<string, object?>> rows, IEnumerable<string>? returning = null,
+        IEnumerable<string>? uniqueBy = null, DbTransaction? transaction = null)
+    {
+        ArgumentNullException.ThrowIfNull(rows);
+        using var iterator = rows.GetEnumerator();
+        if (!iterator.MoveNext()) return [];
+        var returnedColumns = (returning ?? ["*"]).ToArray();
+        if (returnedColumns.Length == 0) throw new ArgumentException("The returning columns must not be empty.", nameof(returning));
+        var keys = uniqueBy?.ToArray();
+        if (keys is []) throw new ArgumentException("The unique columns must not be empty.", nameof(uniqueBy));
+        var fields = iterator.Current.Keys.ToArray();
+        if (fields.Length == 0) throw new ArgumentException("Batch rows require at least one column.", nameof(rows));
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        var tuples = new List<string>();
+        do
+        {
+            var row = iterator.Current;
+            if (row.Count != fields.Length) throw new ArgumentException("Batch rows must have the same columns.", nameof(rows));
+            tuples.Add(BindInsertRow(command, fields, row));
+        } while (iterator.MoveNext());
+        var conflict = keys is null ? "" : $" ({string.Join(", ", keys.Select(Wrap))})";
+        command.CommandText = $"insert into {from} ({string.Join(", ", fields.Select(Wrap))}) values {string.Join(", ", tuples)}" +
+            $" on conflict{conflict} do nothing returning {string.Join(", ", returnedColumns.Select(Wrap))}";
+        using var reader = command.ExecuteReader();
+        var names = Enumerable.Range(0, reader.FieldCount).Select(reader.GetName).ToArray();
+        var result = new List<IReadOnlyDictionary<string, object?>>();
+        while (reader.Read())
+        {
+            var row = new Dictionary<string, object?>(names.Length, StringComparer.Ordinal);
+            for (var i = 0; i < names.Length; i++) row[names[i]] = reader.IsDBNull(i) ? null : reader.GetValue(i);
+            result.Add(row);
+        }
+        return result;
+    }
+
     public int InsertUsing(DbConnection connection, IEnumerable<string> columns, SqliteQueryBuilder source, DbTransaction? transaction = null) =>
         ExecuteInsertUsing(connection, columns, source, transaction, ignore: false);
 
