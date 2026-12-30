@@ -132,6 +132,37 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void GroupsNestedWhereConditionsWithBindings()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").Where("email", "foo")
+            .OrWhere(group => group.Where("name", "bar").Where("age", 25));
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" where \"email\" = @p0 or (\"name\" = @p1 and \"age\" = @p2)", command.CommandText);
+        Assert.Equal("foo", command.Parameters["@p0"].Value);
+        Assert.Equal("bar", command.Parameters["@p1"].Value);
+        Assert.Equal(25, command.Parameters["@p2"].Value);
+        query.Where(group => group.Having("ignored", 1));
+        Assert.Equal(command.CommandText, query.ToSql());
+        query.Where(group => group.Where(inner => inner.Where("active", true)));
+        Assert.EndsWith(" and ((\"active\" = @p3))", query.ToSql());
+    }
+
+    [Fact]
+    public void ExecutesNestedWherePrecedence()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(name, age); insert into users values ('a',20), ('b',30), ('c',40)";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").Where("age", ">", 20)
+            .Where(group => group.Where("name", "a").OrWhereRaw("name = ?", "b"));
+        Assert.Equal(1L, query.Count(db));
+        Assert.Equal(1, query.Delete(db));
+    }
+
+    [Fact]
     public void CompilesRawWhereBindings()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
