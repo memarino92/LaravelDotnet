@@ -12,6 +12,18 @@ public abstract class Model
         Regex.Replace(Regex.Replace(GetType().Name, "([A-Z]+)([A-Z][a-z])", "$1_$2"), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant());
     public virtual string KeyName => "id";
     public virtual bool Incrementing => true;
+    public virtual bool Timestamps => true;
+    public virtual string? CreatedAtColumn => "created_at";
+    public virtual string? UpdatedAtColumn => "updated_at";
+    protected virtual DateTimeOffset FreshTimestamp() => DateTimeOffset.UtcNow;
+
+    public Model UpdateTimestamps()
+    {
+        var timestamp = FreshTimestamp().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+        if (UpdatedAtColumn is { } updated && !IsDirty(updated)) SetAttribute(updated, timestamp);
+        if (!Exists && CreatedAtColumn is { } created && !IsDirty(created)) SetAttribute(created, timestamp);
+        return this;
+    }
     public bool Exists { get; private set; }
     public bool WasRecentlyCreated { get; private set; }
     public object? GetKey() => GetAttribute(KeyName);
@@ -33,6 +45,7 @@ public abstract class Model
 
     public bool Save(DbConnection connection, DbTransaction? transaction = null)
     {
+        if (Timestamps && (!Exists || IsDirty())) UpdateTimestamps();
         var query = new SqliteQueryBuilder(Table);
         if (!Exists)
         {
