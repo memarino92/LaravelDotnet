@@ -81,22 +81,6 @@ public partial class ModelQuery<T> where T : Model, new()
         queryCasts = new(queryCasts, StringComparer.Ordinal)
     };
 
-    protected TResult WithSavepointIfNeeded<TResult>(Func<TResult> action)
-    {
-        if (transaction is null || !transaction.SupportsSavepoints) return action();
-        var savepoint = "create_" + Guid.NewGuid().ToString("N");
-        transaction.Save(savepoint);
-        try
-        {
-            var result = action();
-            transaction.Release(savepoint);
-            return result;
-        }
-        catch
-        {
-            transaction.Rollback(savepoint);
-            transaction.Release(savepoint);
-            throw;
-        }
-    }
+    protected TResult WithSavepointIfNeeded<TResult>(Func<TResult> action) =>
+        DatabaseTransactions.WithSavepoint(transaction, action);
 }
