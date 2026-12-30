@@ -82,10 +82,11 @@ public sealed partial class JsonValidator
             var size = check.Kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte ||
                 check.Kind == Rule.SizeCheck && check.Size!.Name is "size" or "min" or "max" or "between";
             var candidates = new List<string>();
-            if (size) candidates.Add(Identity([.. path, name, type]));
-            candidates.Add(Identity([.. path, name]));
-            if (size) candidates.Add(Identity([name, type]));
-            candidates.Add(Identity([name]));
+            var rulePath = name.Split('.');
+            if (size) candidates.Add(Identity([.. path, .. rulePath, type]));
+            candidates.Add(Identity([.. path, .. rulePath]));
+            if (size) candidates.Add(Identity([.. rulePath, type]));
+            candidates.Add(Identity(rulePath));
             candidates.Add(Identity(path));
             string? template = null;
             foreach (var candidate in candidates)
