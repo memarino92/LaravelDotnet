@@ -15,6 +15,9 @@ public sealed class JsonValidationOptions
     /// <summary>Application rules usable by name in pipe-delimited declarations.</summary>
     public IDictionary<string, JsonValidationRule> CustomRules { get; } = new Dictionary<string, JsonValidationRule>(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Fluent database rules usable by name in declarations. Builders are snapshotted at construction.</summary>
+    public IDictionary<string, DatabaseValidationRule> DatabaseRules { get; } = new Dictionary<string, DatabaseValidationRule>(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>Inline messages keyed by attribute.rule, rule, or attribute. Size variants use a .string/.numeric/.array suffix.</summary>
     public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
 

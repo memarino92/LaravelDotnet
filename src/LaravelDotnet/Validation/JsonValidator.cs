@@ -76,11 +76,12 @@ public sealed partial class JsonValidator
         after = options.After.ToArray();
         if (after.Any(callback => callback is null)) throw new ArgumentException("After callbacks must not be null.", nameof(configure));
         var customRules = options.CustomRules.ToDictionary(pair => NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
+        var databaseRules = options.DatabaseRules.ToDictionary(pair => NormalizeRuleName(pair.Key), pair => pair.Value.Snapshot(), StringComparer.Ordinal);
         if (customRules.Any(pair => pair.Key.Length == 0 || pair.Value is null))
             throw new ArgumentException("Custom validation rules require a name and implementation.", nameof(configure));
         Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
             declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(token => ParseRule(token, customRules)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal));
+                .Select(token => ParseRule(token, customRules, databaseRules)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal));
         fields = rules.Select(pair => CompileField(pair.Key, pair.Value)).ToArray();
         conditions = options.Conditions.Select(condition => new ConditionalRegistration(
             condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
@@ -144,10 +145,11 @@ public sealed partial class JsonValidator
 
     private static string NormalizeRuleName(string name) => name.Replace("_", "").ToLowerInvariant();
 
-    private static Check ParseRule(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules)
+    private static Check ParseRule(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules,
+        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules)
     {
         var colon = token.IndexOf(':');
-        var parsed = ParseRuleCore(token, customRules);
+        var parsed = ParseRuleCore(token, customRules, databaseRules);
         var rawName = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
         var name = parsed.Kind switch
         {
@@ -161,13 +163,18 @@ public sealed partial class JsonValidator
         return parsed with { Name = name, MessageParameters = colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..]) };
     }
 
-    private static Check ParseRuleCore(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules)
+    private static Check ParseRuleCore(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules,
+        IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules)
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
         if (name is "exists" or "unique")
+        {
+            if (colon < 0 && databaseRules.TryGetValue(NormalizeRuleName(name), out var named))
+                return new Check(named.Unique ? Rule.Unique : Rule.Exists, Database: DatabaseRule.FromBuilder(named));
             return new Check(name == "exists" ? Rule.Exists : Rule.Unique,
                 Database: DatabaseRule.Parse(name == "unique", colon < 0 ? null : token[(colon + 1)..]));
+        }
         Rule? conditional = name.Replace("_", "") switch
         {
             "requiredif" => Rule.RequiredIf, "requiredunless" => Rule.RequiredUnless,
@@ -281,6 +288,11 @@ public sealed partial class JsonValidator
         if (name is "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with")
             return new Check(Rule.Affix, Affix: new AffixRule(name, colon < 0 ? [] : ParseChoices(token[(colon + 1)..])));
         if (ParseSimpleRule(token) is { } simple) return new Check(simple);
+        if (databaseRules.TryGetValue(NormalizeRuleName(name), out var database))
+        {
+            if (colon >= 0) throw new ArgumentException("Named database rules do not accept inline parameters; configure the builder instead.");
+            return new Check(database.Unique ? Rule.Unique : Rule.Exists, Database: DatabaseRule.FromBuilder(database));
+        }
         if (customRules.TryGetValue(NormalizeRuleName(name), out var custom))
             return new Check(Rule.Custom, Custom: custom, Parameters: colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..]));
         throw new ArgumentException($"Unsupported Laravel validation rule [{token}].");
