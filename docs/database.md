@@ -178,6 +178,8 @@ Additional blueprint types include integer-size aliases, `Float`, `Double`, `Dec
 
 Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define generated expressions using trusted SQL. Generated columns cannot also specify defaults or primary keys. `Collation("nocase")` assigns a quoted SQLite collation name.
 
+`table.Index(new[] { "team_id", "email" }, "team_email_lookup")` creates a named index. Omit its name for the conventional table/columns/index name. `table.Unique(new[] { "email" }, "unique_email")` creates a named unique index. Both work in `Create` and `Table` callbacks. Table creation and its indexes execute atomically.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

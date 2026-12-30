@@ -5,6 +5,31 @@ public sealed class SqliteBlueprint
     private readonly List<SqliteColumnDefinition> columns = [];
     private readonly List<string> constraints = [];
     private readonly List<SqliteForeignKeyDefinition> foreignKeys = [];
+    private readonly List<(string[] Columns, string? Name, bool Unique)> indexes = [];
+
+    public void Index(IEnumerable<string> columns, string? name = null) => AddIndex(columns, name, false);
+    public void Unique(IEnumerable<string> columns, string name) => AddIndex(columns, name, true);
+
+    private void AddIndex(IEnumerable<string> columns, string? name, bool unique)
+    {
+        ArgumentNullException.ThrowIfNull(columns);
+        var fields = columns.ToArray();
+        if (fields.Length == 0) throw new ArgumentException("An index requires columns.", nameof(columns));
+        Array.ForEach(fields, field => ArgumentException.ThrowIfNullOrEmpty(field));
+        indexes.Add((fields, name, unique));
+    }
+
+    internal IEnumerable<string> CompileIndexes(string schema, string table)
+    {
+        static string Quote(string value) => "\"" + value.Replace("\"", "\"\"") + "\"";
+        foreach (var index in indexes)
+        {
+            var name = index.Name ?? (table + "_" + string.Join("_", index.Columns) + (index.Unique ? "_unique" : "_index")).ToLowerInvariant();
+            ArgumentException.ThrowIfNullOrEmpty(name);
+            yield return "create " + (index.Unique ? "unique " : "") + "index " + Quote(schema) + "." + Quote(name) +
+                " on " + Quote(table) + " (" + string.Join(", ", index.Columns.Select(Quote)) + ")";
+        }
+    }
 
     public SqliteForeignKeyDefinition Foreign(params string[] columns)
     {
