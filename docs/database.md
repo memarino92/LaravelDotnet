@@ -202,6 +202,8 @@ Pass an `EventDispatcher` as the migrator’s `events` argument to receive typed
 
 Derive from `Database.Eloquent.Model` to use attribute access, original snapshots, dirty tracking, and last-change snapshots. `ForceFill` assigns values directly. `SetRawAttributes(values, sync: true)` hydrates a clean snapshot. `SyncChanges()` captures pending changes and `SyncOriginal()` marks current values clean. Persistence, guarded filling, casts, and relationships remain pending.
 
+`Model.Fill(values)` applies mass-assignment rules. Override protected `Fillable` and `Guarded` collections to configure attributes. Models are fully guarded by default and throw `MassAssignmentException` when filled. Explicit fillable entries take precedence. `ForceFill` bypasses guarding. Schema-based guardable-column discovery and JSON-path assignment remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
