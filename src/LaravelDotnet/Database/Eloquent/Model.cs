@@ -6,9 +6,15 @@ using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-[System.Text.Json.Serialization.JsonConverter(typeof(ModelJsonConverterFactory))]
-public abstract class Model : LaravelDotnet.Routing.IUrlRoutable
+public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDictionary<string, object?>
 {
+    public IEnumerable<string> Keys => ToDictionary().Keys;
+    public IEnumerable<object?> Values => ToDictionary().Values;
+    public int Count => ToDictionary().Count;
+    public bool ContainsKey(string key) => ToDictionary().ContainsKey(key);
+    public bool TryGetValue(string key, out object? value) => ToDictionary().TryGetValue(key, out value);
+    public IEnumerator<KeyValuePair<string, object?>> GetEnumerator() => ToDictionary().GetEnumerator();
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
     public virtual string RouteKeyName => KeyName;
     public object? GetRouteKey(string? bindingField = null) => GetAttribute(bindingField ?? RouteKeyName);
     private readonly Dictionary<string, object?> accessorCache = new(StringComparer.Ordinal);

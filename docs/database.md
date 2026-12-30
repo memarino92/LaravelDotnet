@@ -240,7 +240,7 @@ Cached accessor values with setters are merged back into raw attributes before d
 
 Models implement `IUrlRoutable`. Override `RouteKeyName` for slug URLs, or use explicit binding fields. Register `EloquentRouteModelResolver<User>` as the scoped `IRouteModelResolver<User>` service with an open scoped `DbConnection` to resolve incoming `RouteModel<User>` parameters through Eloquent queries. Scoped child bindings and soft-delete route options remain pending.
 
-Standard `JsonSerializer.Serialize(model)` uses model attribute/relation serialization, including hidden fields, through a model converter. This also applies to models inside paginator JSON. JSON deserialization into models is intentionally explicit through attribute assignment/hydration APIs so mass-assignment rules can be chosen by the caller.
+Standard `JsonSerializer.Serialize(model)` uses model attribute/relation serialization, including hidden fields, through its read-only dictionary contract. This also applies to models inside paginator JSON. JSON deserialization into models is intentionally explicit through attribute assignment/hydration APIs so mass-assignment rules can be chosen by the caller.
 
 ## Migration history
 
