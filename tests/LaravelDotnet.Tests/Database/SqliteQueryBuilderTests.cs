@@ -132,6 +132,21 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void ExcludesInclusiveHavingRanges()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id); insert into users values (1), (2), (3), (4), (5)";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").GroupBy("id").HavingNotBetween("id", 2, 4);
+        Assert.Equal("select * from \"users\" group by \"id\" having \"id\" not between @h0 and @h1", query.ToSql());
+        Assert.Equal(2L, query.Count(db));
+        query.OrHavingNotBetween("id", 1, 3);
+        Assert.Equal(3L, query.Count(db));
+    }
+
+    [Fact]
     public void CombinesAlternativeHavingRanges()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

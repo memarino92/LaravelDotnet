@@ -106,6 +106,8 @@ Pass a callback to group conditions with parentheses, as in `OrHaving(group => g
 
 `OrHavingBetween("team_id", 10, 20)` combines an inclusive range with preceding HAVING conditions using OR. It accepts the same bounds as `HavingBetween`.
 
+`HavingNotBetween("team_id", 2, 4)` excludes the inclusive range. Use `OrHavingNotBetween` to combine the exclusion with preceding conditions using OR.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

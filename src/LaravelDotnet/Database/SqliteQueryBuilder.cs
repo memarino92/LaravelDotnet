@@ -531,12 +531,19 @@ public sealed class SqliteQueryBuilder(string table)
     public SqliteQueryBuilder OrHavingBetween(string column, params object?[] bounds)
         => AddHavingBetween("or", column, bounds);
 
-    private SqliteQueryBuilder AddHavingBetween(string conjunction, string column, object?[] bounds)
+    public SqliteQueryBuilder HavingNotBetween(string column, params object?[] bounds)
+        => AddHavingBetween("and", column, bounds, true);
+
+    public SqliteQueryBuilder OrHavingNotBetween(string column, params object?[] bounds)
+        => AddHavingBetween("or", column, bounds, true);
+
+    private SqliteQueryBuilder AddHavingBetween(string conjunction, string column, object?[] bounds, bool not = false)
     {
         var values = FlattenBounds(bounds).Take(2).ToArray();
         if (values.Length < 2)
             throw new ArgumentException("A range requires two bounds.", nameof(bounds));
-        return AddHavingCondition(conjunction, $"{Wrap(column)} between {BindHaving(values[0])} and {BindHaving(values[1])}");
+        var comparison = not ? "not between" : "between";
+        return AddHavingCondition(conjunction, $"{Wrap(column)} {comparison} {BindHaving(values[0])} and {BindHaving(values[1])}");
     }
 
     private static IEnumerable<object?> FlattenBounds(Array bounds)
