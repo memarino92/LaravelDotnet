@@ -119,6 +119,28 @@ public abstract class Model
         return true;
     }
 
+    public Model? Fresh(DbConnection connection, DbTransaction? transaction = null)
+    {
+        if (!Exists) return null;
+        var row = new SqliteQueryBuilder(Table).Where(KeyName, GetKey()).First(connection, transaction: transaction);
+        if (row is null) return null;
+        var model = (Model)(Activator.CreateInstance(GetType()) ??
+            throw new InvalidOperationException("Models require a parameterless constructor."));
+        model.SetRawAttributes(row, sync: true);
+        model.Exists = true;
+        model.EventDispatcher = EventDispatcher;
+        model.FireEvent("retrieved", false);
+        return model;
+    }
+
+    public Model Refresh(DbConnection connection, DbTransaction? transaction = null)
+    {
+        if (!Exists) return this;
+        var fresh = Fresh(connection, transaction) ?? throw new ModelNotFoundException(GetType(), [GetKey()]);
+        SetRawAttributes(fresh.GetAttributes(), sync: true);
+        return this;
+    }
+
     public bool Delete(DbConnection connection, DbTransaction? transaction = null)
     {
         if (!Exists) return false;

@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+
+    [Fact]
+    public void ReloadsFreshInstancesAndRefreshesExistingModels()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("users", table => { table.Id(); table.String("name"); });
+        var user = new User();
+        user["name"] = "Original";
+        user.Save(db);
+        new LaravelDotnet.Database.SqliteQueryBuilder("users").Where("id", user.GetKey())
+            .Update(db, new Dictionary<string, object?> { ["name"] = "Database" });
+        user["name"] = "Unsaved";
+        var fresh = Assert.IsType<User>(user.Fresh(db));
+        Assert.Equal("Database", fresh["name"]);
+        Assert.Equal("Unsaved", user["name"]);
+        Assert.Same(user, user.Refresh(db));
+        Assert.Equal("Database", user["name"]);
+        Assert.True(user.IsClean());
+        Assert.Null(new User().Fresh(db));
+        var error = Assert.Throws<ModelNotFoundException>(() => Model.Query<User>(db).FindOrFail(99));
+        Assert.Equal(typeof(User), error.ModelType);
+        Assert.Equal(new object?[] { 99 }, error.Ids);
+        new LaravelDotnet.Database.SqliteQueryBuilder("users").Delete(db);
+        Assert.Throws<ModelNotFoundException>(() => user.Refresh(db));
+    }
     private sealed class DateUser : Model
     {
         protected override IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>

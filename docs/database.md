@@ -222,6 +222,8 @@ Set a model’s `EventDispatcher` to observe `eloquent.saving: Full.Type.Name` a
 
 Date casts `date`/`immutable_date` return midnight UTC `DateTimeOffset` values. `datetime`/`immutable_datetime` return timestamps, and `timestamp` returns Unix seconds. Date/time assignments accept .NET date values and Unix-second integers, storing database-formatted strings. Override `DateFormat` with a .NET format string when required. Custom per-cast date formats remain pending.
 
+`Fresh(connection)` returns a new clean model from current database values, leaving the original instance’s attributes intact. `Refresh(connection)` reloads the same instance and throws when its persisted row disappeared. Query methods `FirstOrFail` and `FindOrFail` throw `ModelNotFoundException` with model type and requested IDs.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
