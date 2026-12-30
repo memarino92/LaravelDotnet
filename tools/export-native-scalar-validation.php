@@ -38,6 +38,8 @@ foreach (['1.234567890123456789012345678901','1.234567890123456789012345678902']
     foreach (['min:1.234567890123456789012345678902','max:1.234567890123456789012345678901','size:1.234567890123456789012345678901'] as $rule)
         $cases->matrix(['upload'=>$value],'numeric|'.$rule);
 foreach (['size:2|gte:other','gte:other|size:2','bail|size:3|gte:other'] as $rule) $cases->matrix(['upload'=>'10','other'=>'9'],$rule);
+$cases->method='scalarRuleOrder';
+foreach (['gt:rhs|min:10','min:10|gt:rhs'] as $rule) $cases->scenario(['lhs'=>'15','rhs'=>10],['lhs'=>$rule],[],[]);
 $cases->method='nativeComparisons';
 foreach ([null,false,true,0,1,1.0,'1','2','abc','abcd',[],[1],[1,2],$file] as $value)
     foreach ([[],[null],[false],[1],[1.0],['2'],['abc'],[[]],[[1]],[$file]] as $other)

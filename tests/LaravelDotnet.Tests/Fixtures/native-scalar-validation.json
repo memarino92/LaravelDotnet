@@ -44397,6 +44397,154 @@
             }
         },
         {
+            "source": "scalarRuleOrder",
+            "input": {
+                "lhs": "15",
+                "rhs": 10
+            },
+            "rules": {
+                "lhs": "gt:rhs|min:10"
+            },
+            "valid": false,
+            "messages": [
+                "validation.min.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "string": "validation.string",
+                "integer": "validation.integer",
+                "numeric": "validation.numeric",
+                "decimal": "validation.decimal",
+                "gt": "validation.gt",
+                "gte": "validation.gte",
+                "lt": "validation.lt",
+                "lte": "validation.lte",
+                "min": "validation.min",
+                "max": "validation.max",
+                "size": "validation.size",
+                "between": "validation.between",
+                "array": "validation.array",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file",
+                "min.numeric": "validation.min.numeric",
+                "min.string": "validation.min.string",
+                "min.array": "validation.min.array",
+                "min.file": "validation.min.file",
+                "max.numeric": "validation.max.numeric",
+                "max.string": "validation.max.string",
+                "max.array": "validation.max.array",
+                "max.file": "validation.max.file",
+                "size.numeric": "validation.size.numeric",
+                "size.string": "validation.size.string",
+                "size.array": "validation.size.array",
+                "size.file": "validation.size.file",
+                "between.numeric": "validation.between.numeric",
+                "between.string": "validation.between.string",
+                "between.array": "validation.between.array",
+                "between.file": "validation.between.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.min.string"
+                ]
+            },
+            "attributes": [],
+            "customMessages": []
+        },
+        {
+            "source": "scalarRuleOrder",
+            "input": {
+                "lhs": "15",
+                "rhs": 10
+            },
+            "rules": {
+                "lhs": "min:10|gt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.min.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "string": "validation.string",
+                "integer": "validation.integer",
+                "numeric": "validation.numeric",
+                "decimal": "validation.decimal",
+                "gt": "validation.gt",
+                "gte": "validation.gte",
+                "lt": "validation.lt",
+                "lte": "validation.lte",
+                "min": "validation.min",
+                "max": "validation.max",
+                "size": "validation.size",
+                "between": "validation.between",
+                "array": "validation.array",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file",
+                "min.numeric": "validation.min.numeric",
+                "min.string": "validation.min.string",
+                "min.array": "validation.min.array",
+                "min.file": "validation.min.file",
+                "max.numeric": "validation.max.numeric",
+                "max.string": "validation.max.string",
+                "max.array": "validation.max.array",
+                "max.file": "validation.max.file",
+                "size.numeric": "validation.size.numeric",
+                "size.string": "validation.size.string",
+                "size.array": "validation.size.array",
+                "size.file": "validation.size.file",
+                "between.numeric": "validation.between.numeric",
+                "between.string": "validation.between.string",
+                "between.array": "validation.between.array",
+                "between.file": "validation.between.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.min.string"
+                ]
+            },
+            "attributes": [],
+            "customMessages": []
+        },
+        {
             "source": "nativeComparisons",
             "input": {
                 "upload": null
