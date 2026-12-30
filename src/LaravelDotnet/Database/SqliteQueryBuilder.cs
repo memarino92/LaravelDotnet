@@ -198,6 +198,12 @@ public sealed class SqliteQueryBuilder(string table)
         return filter.Length == 0 ? "" : " where " + filter;
     }
 
+    internal void ClearJoins()
+    {
+        joins.Clear();
+        bindings.RemoveAll(binding => binding.Name.StartsWith("@j", StringComparison.Ordinal));
+    }
+
     public SqliteQueryBuilder Join(string table, string first, string second) => Join(table, first, "=", second);
 
     public SqliteQueryBuilder Join(string table, string first, string comparison, string second) =>
