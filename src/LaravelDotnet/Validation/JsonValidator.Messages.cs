@@ -21,11 +21,19 @@ public sealed partial class JsonValidator
 
         private readonly Entry[] templates;
         private readonly Entry[] attributes;
+        private readonly Dictionary<string, Dictionary<string, string>> values;
+        private readonly Dictionary<string, Func<JsonValidationMessageContext, string>> replacers;
 
-        public ValidationMessages(IEnumerable<KeyValuePair<string, string>> templates, IEnumerable<KeyValuePair<string, string>> attributes)
+        public ValidationMessages(IEnumerable<KeyValuePair<string, string>> templates, IEnumerable<KeyValuePair<string, string>> attributes,
+            IEnumerable<KeyValuePair<string, IReadOnlyDictionary<string, string>>> values,
+            IEnumerable<KeyValuePair<string, Func<JsonValidationMessageContext, string>>> replacers)
         {
             this.templates = templates.Select(pair => new Entry(pair.Key, pair.Value)).ToArray();
             this.attributes = attributes.Select(pair => new Entry(pair.Key, pair.Value)).ToArray();
+            this.values = values.ToDictionary(pair => Identity(ParsePath(pair.Key).Select(segment => segment.Name)),
+                pair => pair.Value.ToDictionary(alias => alias.Key, alias => alias.Value ?? throw new ArgumentException("Value aliases must not be null."), StringComparer.Ordinal), StringComparer.Ordinal);
+            this.replacers = replacers.ToDictionary(pair => NormalizeRuleName(pair.Key),
+                pair => pair.Value ?? throw new ArgumentException("Message replacers must not be null."), StringComparer.Ordinal);
         }
 
         private static string EncodeKey(string text) => text.Replace("%", "%25").Replace(".", "%2E").Replace("*", "%2A").Replace("\\", "%5C");
@@ -53,9 +61,23 @@ public sealed partial class JsonValidator
             return Positions(string.IsNullOrEmpty(label) || label == "0" ? string.Join('.', path).Replace('_', ' ') : label, path);
         }
 
+        public string Value(string[] path, object? value)
+        {
+            if (value is JsonElement json) value = JsonData.ConvertJson(json);
+            if (Arr.Accessible(value)) return "array";
+            var key = value switch
+            {
+                null => "", bool flag => flag ? "1" : "0",
+                double or float or decimal => DataNumber.Integer(value, 0, strict: false)?.ToString(CultureInfo.InvariantCulture) ?? "0",
+                _ => Str.StringValue(value)
+            };
+            return values.TryGetValue(Identity(path), out var aliases) && aliases.TryGetValue(key, out var alias) ? alias : DisplayConditionValue(value);
+        }
+
         public string Format(Check check, Field field, string[] path, JsonElement value, ValidationRun run, string fallback)
         {
             var name = check.Custom?.MessageName ?? check.Name;
+            replacers.TryGetValue(NormalizeRuleName(name), out var replacer);
             var type = run.IsNumeric(field) ? "numeric" : value.ValueKind is JsonValueKind.Array or JsonValueKind.Object ? "array" : "string";
             var size = check.Kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte ||
                 check.Kind == Rule.SizeCheck && check.Size!.Name is "size" or "min" or "max" or "between";
@@ -72,16 +94,25 @@ public sealed partial class JsonValidator
                 if (template is not null) break;
             }
             var label = Display(path);
-            if (template is null && check.Custom is null)
+            if (template is null && check.Custom is null && replacer is null)
             {
                 // The default suffix already contains values; don't reinterpret placeholders inside input data.
                 var at = fallback.IndexOf(":attribute", StringComparison.Ordinal);
                 return at < 0 ? fallback : fallback[..at] + label + fallback[(at + 10)..];
             }
-            var message = Variants(template ?? fallback, "attribute", label);
+            var message = Variants(template ?? (check.Custom is null && replacer is not null ? DefaultTemplate(check, field, run) ?? fallback : fallback), "attribute", label);
             if (value.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object))
-                message = message.Replace(":input", DisplayConditionValue(JsonData.ConvertJson(value)), StringComparison.Ordinal);
+                message = message.Replace(":input", Value(path, JsonData.ConvertJson(value)), StringComparison.Ordinal);
             message = Positions(message, path);
+            if (replacer is not null)
+            {
+                var attributeName = string.Join('.', path);
+                var context = new JsonValidationMessageContext(message, name, attributeName, run.Root, value,
+                    MessageParameters(check, field, path),
+                    attribute => Display(attribute == attributeName ? path : ParsePath(attribute).Select(segment => segment.Name).ToArray()),
+                    (attribute, candidate) => Value(attribute == attributeName ? path : ParsePath(attribute).Select(segment => segment.Name).ToArray(), candidate));
+                return replacer(context) ?? throw new InvalidOperationException("A validation message replacer returned null.");
+            }
             var parameters = check.MessageParameters ?? [];
             string Parameter(int index) => index < parameters.Length ? parameters[index] ?? "" : "";
             switch (check.Kind)
@@ -100,7 +131,7 @@ public sealed partial class JsonValidator
                 case Rule.Decimal: message = message.Replace(":decimal", check.Places!.Display); break;
                 case Rule.MultipleOf: message = Variants(message, "value", Parameter(0)); break;
                 case Rule.Affix or Rule.Membership or Rule.DoesntContain or Rule.ArrayKeys or Rule.RequiredArrayKeys or Rule.InArrayKeys:
-                    var choices = parameters.Select(parameter => DisplayConditionValue(parameter)).ToArray();
+                    var choices = parameters.Select(parameter => Value(path, parameter)).ToArray();
                     message = Variants(message, "values", string.Join(", ", choices), string.Join(", ", choices.Select(UpperFirst)));
                     break;
             }
@@ -110,12 +141,12 @@ public sealed partial class JsonValidator
                 message = Variants(message, "other", Display(keys));
                 if (check.Kind is Rule.RequiredUnless or Rule.ProhibitedUnless)
                 {
-                    var choices = condition.Values.Select(DisplayConditionValue).ToArray();
+                    var choices = condition.Values.Select(candidate => Value(keys, candidate)).ToArray();
                     message = Variants(message, "values", string.Join(", ", choices), string.Join(", ", choices.Select(UpperFirst)));
                 }
                 else
                     message = Variants(message, "value", check.Kind is Rule.PresentUnless or Rule.MissingUnless
-                        ? DisplayConditionValue(condition.Values[0]) : DisplayConditionValue(JsonData.ConvertJson(ReadPath(run.Root, keys))));
+                        ? Value(keys, condition.Values[0]) : Value(keys, JsonData.ConvertJson(ReadPath(run.Root, keys))));
             }
             else if (check.Others is { Length: > 0 } references)
             {
@@ -136,6 +167,16 @@ public sealed partial class JsonValidator
             else if (check.Reference is { } reference)
                 message = Variants(message, "other", Display(reference.Path.Select(segment => segment.Name).ToArray()));
             return message;
+        }
+
+        private static string?[] MessageParameters(Check check, Field field, string[] path)
+        {
+            static string Reference(string[] keys) => string.Join('.', keys.Select(key => key.Replace(".", @"\.").Replace("*", @"\*")));
+            if (check.Custom is not null) return (string?[])check.Parameters!.Clone();
+            if (check.Condition is { } condition)
+                return [Reference(ResolveOtherPath(condition.Other, field, path)), .. condition.Values];
+            if (check.Others is { } others) return others.Select(reference => (string?)Reference(ResolveOtherPath(reference, field, path))).ToArray();
+            return (string?[])(check.MessageParameters ?? []).Clone();
         }
 
         private static string Variants(string message, string name, string value, string? capitalized = null) => message

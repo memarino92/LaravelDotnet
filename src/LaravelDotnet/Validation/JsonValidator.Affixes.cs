@@ -11,7 +11,7 @@ public sealed partial class JsonValidator
         private readonly bool prefix = name is "starts_with" or "doesnt_start_with";
         private readonly bool negate = name is "doesnt_start_with" or "doesnt_end_with";
 
-        public string? ErrorFor(JsonElement value)
+        public string? ErrorFor(JsonElement value, Func<object?, string> display)
         {
             var text = TextOrNumber(value);
             if (text is not null)
@@ -19,7 +19,7 @@ public sealed partial class JsonValidator
                 var match = prefix ? Str.StartsWith(text, choices) : Str.EndsWith(text, choices);
                 if (match != negate) return null;
             }
-            return $"must {(negate ? "not " : "")}{(prefix ? "start" : "end")} with one of the following: {string.Join(", ", choices)}.";
+            return $"must {(negate ? "not " : "")}{(prefix ? "start" : "end")} with one of the following: {string.Join(", ", choices.Select(choice => display(choice)))}.";
         }
     }
 

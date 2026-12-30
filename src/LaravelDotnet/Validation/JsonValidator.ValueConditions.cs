@@ -31,7 +31,7 @@ public sealed partial class JsonValidator
         if (!invalid) return null;
         var name = run.Messages.Display(keys);
         var plain = JsonData.ConvertJson(other);
-        var display = unless ? DisplayConditionValue(condition.Values[0]) : DisplayConditionValue(plain);
+        var display = run.Messages.Value(keys, unless ? condition.Values[0] : plain);
         var verb = check.Kind switch
         {
             Rule.RequiredIf or Rule.RequiredUnless => "is required",
@@ -42,7 +42,7 @@ public sealed partial class JsonValidator
             _ => "must be declined"
         };
         if (check.Kind is Rule.RequiredUnless or Rule.ProhibitedUnless)
-            return $"{verb} unless {name} is in {string.Join(", ", condition.Values.Select(DisplayConditionValue))}.";
+            return $"{verb} unless {name} is in {string.Join(", ", condition.Values.Select(candidate => run.Messages.Value(keys, candidate)))}.";
         return $"{verb} {(unless ? "unless" : "when")} {name} is {display}.";
     }
 

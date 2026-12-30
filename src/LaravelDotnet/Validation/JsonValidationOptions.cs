@@ -18,6 +18,12 @@ public sealed class JsonValidationOptions
     /// <summary>Display labels keyed by concrete or wildcard attribute paths.</summary>
     public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
+    /// <summary>Display-value aliases for concrete attributes, keyed by scalar PHP-style array keys.</summary>
+    public IDictionary<string, IReadOnlyDictionary<string, string>> Values { get; } = new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.Ordinal);
+
+    /// <summary>Custom replacements after common placeholders and before built-in rule replacements.</summary>
+    public IDictionary<string, Func<JsonValidationMessageContext, string>> Replacers { get; } = new Dictionary<string, Func<JsonValidationMessageContext, string>>(StringComparer.OrdinalIgnoreCase);
+
     internal sealed record ConditionalRegistration(string[] Attributes, string Rules, Func<JsonConditionalValidationContext, bool> Predicate);
     internal List<ConditionalRegistration> Conditions { get; } = [];
 

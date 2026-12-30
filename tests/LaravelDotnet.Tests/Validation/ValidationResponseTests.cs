@@ -286,6 +286,31 @@ public class ValidationResponseTests
         Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
     }
 
+    [Fact]
+    public async Task ValueAliasesAndApplicationReplacersFormat422Responses()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0; var replacements = 0;
+        app.MapLaravelPost("/types", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["type"] = "required|in:5,300" }, options =>
+            {
+                options.Values.Add("type", new Dictionary<string, string> { ["5"] = "Short", ["300"] = "Long" });
+                options.Messages.Add("in", "Choose :values.");
+                options.Replacers.Add("in", context =>
+                {
+                    Interlocked.Increment(ref replacements);
+                    return context.Message.Replace(":values", string.Join(" or ", context.Parameters.Select(value => context.GetDisplayableValue(context.Attribute, value))));
+                });
+            });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/types", new { type = "4" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "Choose Short or Long." }, errors!.Errors["type"]);
+        using var valid = await client.PostAsJsonAsync("/types", new { type = "5" });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls); Assert.Equal(1, replacements);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
