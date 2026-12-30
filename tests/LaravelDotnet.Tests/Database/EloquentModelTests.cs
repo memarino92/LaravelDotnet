@@ -6,6 +6,46 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+
+    [Fact]
+    public void PreservesCachedMutationsWhenAnotherAttributeIsAssigned()
+    {
+        var user = new AddressUser();
+        user["street"] = "Original";
+        user.SyncOriginal();
+        Assert.IsType<Address>(user["address"]).Street = "Changed";
+        user["other"] = "value";
+        Assert.Equal("Changed", user.GetAttributes()["street"]);
+        Assert.True(user.IsDirty("street"));
+        var json = new JsonUser();
+        json["options"] = new Dictionary<string, object?> { ["enabled"] = true };
+        json.SyncOriginalAttribute("options");
+        Assert.True(json.IsClean("options"));
+        Assert.IsType<string>(json.GetOriginal()["options"]);
+    }
+
+    [Fact]
+    public void SkipsWritesWhenAnUpdatingListenerRestoresOriginalValues()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("users", table => { table.Id(); table.String("name"); });
+        var user = new User();
+        user["name"] = "Original";
+        user.Save(db);
+        var dispatcher = new LaravelDotnet.Events.EventDispatcher();
+        dispatcher.Listen("eloquent.updating: " + typeof(User).FullName,
+            (Action<LaravelDotnet.Events.EventContext>)(_ => user["name"] = user.GetOriginal("name")));
+        var updated = false;
+        dispatcher.Listen("eloquent.updated: " + typeof(User).FullName,
+            (Action<LaravelDotnet.Events.EventContext>)(_ => updated = true));
+        user.EventDispatcher = dispatcher;
+        user["name"] = "Changed";
+        Assert.True(user.Save(db));
+        Assert.False(updated);
+        Assert.True(user.IsClean());
+        Assert.Equal("Original", Model.Find<User>(db, user.GetKey()!)!["name"]);
+    }
     private sealed class SoftUser : Model
     {
         public override string Table => "users";
