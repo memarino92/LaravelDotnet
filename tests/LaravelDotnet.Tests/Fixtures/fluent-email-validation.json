@@ -367,6 +367,158 @@
             "upstreamExpected": true
         },
         {
+            "source": "testPreventSpoofing",
+            "input": {
+                "my_email": "admin@examрle.com"
+            },
+            "rules": {
+                "my_email": "email:spoof"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": true,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": false,
+            "upstreamExpected": false
+        },
+        {
+            "source": "testPreventSpoofing",
+            "input": {
+                "my_email": "admin@examрle.com"
+            },
+            "rules": {
+                "my_email": "email:spoof"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": true,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": false,
+            "upstreamExpected": false
+        },
+        {
+            "source": "testPreventSpoofing",
+            "input": {
+                "my_email": "admin@examрle.com"
+            },
+            "rules": {
+                "my_email": "email:spoof"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": true,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": false,
+            "upstreamExpected": false
+        },
+        {
+            "source": "testPreventSpoofing",
+            "input": {
+                "my_email": "admin@examрle.com"
+            },
+            "rules": {
+                "my_email": "email:spoof"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": true,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": false,
+            "upstreamExpected": false
+        },
+        {
+            "source": "testPreventSpoofing",
+            "input": {
+                "my_email": "admin@example.com"
+            },
+            "rules": {
+                "my_email": "email:spoof"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": true,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": true,
+            "upstreamExpected": true
+        },
+        {
+            "source": "testPreventSpoofing",
+            "input": {
+                "my_email": "admin@example.com"
+            },
+            "rules": {
+                "my_email": "email:spoof"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": true,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": true,
+            "upstreamExpected": true
+        },
+        {
+            "source": "testPreventSpoofing",
+            "input": {
+                "my_email": "test👨‍💻@domain.com"
+            },
+            "rules": {
+                "my_email": "email:spoof"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": true,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": true,
+            "upstreamExpected": true
+        },
+        {
+            "source": "testPreventSpoofing",
+            "input": {
+                "my_email": "test👨‍💻@domain.com"
+            },
+            "rules": {
+                "my_email": "email:spoof"
+            },
+            "policy": {
+                "validateMxRecord": false,
+                "preventSpoofing": true,
+                "nativeValidation": false,
+                "nativeValidationWithUnicodeAllowed": false,
+                "rfcCompliant": false,
+                "strictRfcCompliant": false
+            },
+            "valid": true,
+            "upstreamExpected": true
+        },
+        {
             "source": "testWithNativeValidation",
             "input": {
                 "my_email": "tést@domain.com"

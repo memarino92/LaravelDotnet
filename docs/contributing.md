@@ -36,11 +36,13 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `typed-request-input` | Runs strict and loose request conversions against the pinned PHP trait |
 | `url-protocols` | Exports the protocol allowlist embedded in the URL helper |
 | `url-validation` | Imports Laravel's literal valid/invalid URL providers |
+| `unicode-scripts` | Exports pinned Unicode 16 Scripts and Script_Extensions ranges |
+| `email-spoof-validation` | Replays ICU script restriction results for all script/extension sets and combinations |
 | `unicode-case-exceptions` | Exports Unicode 16.0.0 full-case exceptions for casing validation |
 | `timezone-identifiers` | Exports identifier/current/country metadata from the pinned timelib database |
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
 | `email-validation` | Replays pinned Laravel email syntax assertions and edge matrices |
-| `fluent-email-validation` | Replays 310 cases from 21 fluent email syntax test methods; records one source/runtime disagreement explicitly |
+| `fluent-email-validation` | Replays 318 cases from 22 fluent email syntax/spoof test methods; records one source/runtime disagreement explicitly |
 | `email-dns-validation` | Runs pinned Egulias providers and offline DNS response matrices |
 | `active-url-validation` | Replays Laravel fake-DNS assertions and URL host extraction cases |
 | `date-validation` | Replays seven pinned Laravel date-test methods through the locked reference runtime |
@@ -61,4 +63,6 @@ Then run `./tools/fixtures.ps1 -Suite date-validation -Check` (omit `-Check` to 
 
 The exporter verifies the installed validation trait against the hash-checked pinned source, extracts seven named test methods, and runs their original assertions against Laravel. It freezes Carbon and built-in date/no-argument DateTime construction at 2018-01-01 UTC for repeatability. Its checked-in fixture records the 161 original assertions (141 JSON-representable cases and 20 native PHP DateTime cases), plus 593 additional date regressions evaluated by the same locked runtime. These include a deterministic 45-format/seven-instant matrix and adjacent numeric-field cases; the fixture contains 734 JSON cases in total. Native cases are marked explicitly for future typed-value APIs; serializing a DateTime object to a JSON string does not preserve its original validation behavior.
 
-Email DNS fixture regeneration additionally requires PHP `intl`; its DNS resolver is replaced with recorded responses, so regeneration never performs DNS requests.
+Email DNS and spoof fixture regeneration additionally require PHP `intl`; the DNS resolver is replaced with recorded responses, so regeneration never performs DNS requests.
+
+Email spoof behavior is pinned to the script restriction algorithm in ICU 77.1 (Unicode 16.0.0). Reference matrices were generated with PHP 8.4.29 / ICU 77.1. When refreshing with a different ICU version, review any fixture changes against the pinned Unicode tables rather than silently changing the application policy. The distributable includes the ICU/Unicode notices.

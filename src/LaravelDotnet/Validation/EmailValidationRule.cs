@@ -10,7 +10,8 @@ public sealed class EmailValidationRule
         dnsResolver = resolver;
         return this;
     }
-    private bool rfc, strict, filter, unicodeFilter;
+    private bool rfc, strict, filter, unicodeFilter, spoof;
+    public EmailValidationRule PreventSpoofing() { spoof = true; return this; }
     public EmailValidationRule RfcCompliant(bool strict = false)
     {
         if (strict) this.strict = true; else rfc = true;
@@ -29,7 +30,7 @@ public sealed class EmailValidationRule
         return this;
     }
     public EmailValidationRule Unless(bool condition, Action<EmailValidationRule> callback, Action<EmailValidationRule>? fallback = null) => When(!condition, callback, fallback);
-    private string[] Modes() => new[] { rfc ? "rfc" : null, strict ? "strict" : null, dnsResolver is not null ? "dns" : null, filter ? "filter" : null, unicodeFilter ? "filter_unicode" : null }
+    private string[] Modes() => new[] { rfc ? "rfc" : null, strict ? "strict" : null, dnsResolver is not null ? "dns" : null, spoof ? "spoof" : null, filter ? "filter" : null, unicodeFilter ? "filter_unicode" : null }
         .OfType<string>().ToArray();
     public bool Passes(string value) { ArgumentNullException.ThrowIfNull(value); return EmailSyntax.Check(value, Modes(), dnsResolver: dnsResolver); }
     public JsonValidationRule ToJsonRule()

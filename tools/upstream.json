@@ -35,6 +35,21 @@
       "license": {
         "spdx": "MIT",
         "sha256": "2e56ccade3e89c00da1b1bb33f24faaed6704605e339b44f52b8c31ef9f04b82"
+      },
+      "files": {
+        "src/Validation/Extra/SpoofCheckValidation.php": "ae637f94de111c2ad0ca066b3587405457edde033bca864f49f6c3c4085a6028"
+      }
+    },
+    "icu": {
+      "repository": "unicode-org/icu",
+      "release": "77.1",
+      "commit": "457157a92aa053e632cc7fcfd0e12f8a943b2d11",
+      "files": {
+        "icu4c/source/i18n/uspoof_impl.cpp": "b494eac6abef458e75094cd66ce3fccac60ad257f5434b9391698647d80edc61"
+      },
+      "license": {
+        "spdx": "Unicode-3.0",
+        "sha256": "451167c55c0fa447cc2d5632714f5e3c567fe4f1e1badefab2c1333852198aca"
       }
     }
   },
@@ -185,6 +200,25 @@
       "files": {
         "tests/Validation/ValidationEmailRuleTest.php": "e6c574c8195413b470bcee89b7d42b0fbc47fcc52dbe6cf8b2c98725e9cde246",
         "src/Illuminate/Validation/Rules/Email.php": "f5594e27e3e9cc60dd3c8c42e6ee952de62cf2929f992a2f9afc643b48975732",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
+    },
+    "unicode-scripts": {
+      "dependency": "unicode",
+      "exporter": "export-unicode-scripts.py",
+      "runtime": "python",
+      "destination": "../src/LaravelDotnet/Validation/unicode-scripts.json",
+      "files": {
+        "Scripts.txt": "9e88f0a677df47311106340be8ede2ecdacd9c1c931831218d2be6d5508e0039",
+        "ScriptExtensions.txt": "049117ce26b9769fe2749b06eef51a50a89faef4a97764dd2d81daa715980700",
+        "PropertyValueAliases.txt": "440fd3e5460b9bfe31da67b6f923992e1989d31fe2ed91e091c4b8f8e2620bf9"
+      }
+    },
+    "email-spoof-validation": {
+      "exporter": "export-email-spoof-validation.php",
+      "reference": true,
+      "files": {
+        "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
     }

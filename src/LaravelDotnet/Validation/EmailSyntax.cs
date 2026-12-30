@@ -28,7 +28,7 @@ internal static class EmailSyntax
                 case "strict": valid = Parse(value, filter: false, unicode: true, strict: true); break;
                 case "rfc": valid = Parse(value, filter: false, unicode: true, strict: false); break;
                 case "dns": valid = EmailDnsValidation.Passes(value, dnsResolver ?? throw new InvalidOperationException("Configure an email DNS resolver before using DNS validation.")); break;
-                case "spoof": throw new NotSupportedException($"Email mode [{mode}] is not implemented yet.");
+                case "spoof": valid = EmailSpoofValidation.Passes(value); break;
                 default: valid = custom is not null && custom.TryGetValue(mode, out var callback) ? callback(value) : Parse(value, false, true, false); break;
             }
             if (!valid) return false;
