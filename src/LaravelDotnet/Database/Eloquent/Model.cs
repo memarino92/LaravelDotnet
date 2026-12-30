@@ -237,6 +237,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
         var query = new SqliteQueryBuilder(Table);
         if (!Exists)
         {
+            if (UsesUniqueIds) SetUniqueIds();
             if (!FireEvent("creating")) return false;
             if (Timestamps) UpdateTimestamps();
             if (Incrementing && GetKey() is null)
