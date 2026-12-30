@@ -14,7 +14,7 @@ public class ModelQuery<T> where T : Model, new()
     private void ApplyScopes()
     {
         var model = new T();
-        QueryBuilder.SetModelNullScope(model.UsesSoftDeletes && trashedMode != 1 ? model.DeletedAtColumn : null, trashedMode == 2);
+        QueryBuilder.SetModelNullScope(model.UsesSoftDeletes && trashedMode != 1 ? QualifyColumn(model.DeletedAtColumn) : null, trashedMode == 2);
     }
 
     public ModelQuery<T> WithBelongsTo<TRelated>(string name, string? foreignKey = null, string? ownerKey = null,
@@ -107,7 +107,7 @@ public class ModelQuery<T> where T : Model, new()
         return models;
     }
     public T? First() => Limit(1).Get().FirstOrDefault();
-    public T? Find(object id) => Where(new T().KeyName, id).First();
+    public T? Find(object id) => Where(QualifyColumn(new T().KeyName), id).First();
     public T FirstOrFail() => First() ?? throw new ModelNotFoundException(typeof(T));
     public T FindOrFail(object id) => Find(id) ?? throw new ModelNotFoundException(typeof(T), [id]);
     public long Count() { ApplyScopes(); return QueryBuilder.Count(connection, transaction: transaction); }
@@ -124,7 +124,7 @@ public class ModelQuery<T> where T : Model, new()
         return new(items, total, perPage, page);
     }
 
-    public T Create(IReadOnlyDictionary<string, object?> attributes)
+    public virtual T Create(IReadOnlyDictionary<string, object?> attributes)
     {
         var model = new T { EventDispatcher = EventDispatcher };
         model.Fill(attributes);
@@ -134,6 +134,8 @@ public class ModelQuery<T> where T : Model, new()
     }
 
     protected virtual void PrepareForCreate(T model) { }
+
+    protected virtual string QualifyColumn(string column) => column;
 
     protected virtual T Hydrate(IReadOnlyDictionary<string, object?> row) => Model.Hydrate<T>(row, EventDispatcher);
 }

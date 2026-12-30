@@ -125,7 +125,17 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         return true;
     }
     public object? GetKey() => GetAttribute(KeyName);
-    public string GetForeignKey() => SnakeName(GetType().Name) + "_" + KeyName;
+    public virtual string GetForeignKey() => SnakeName(GetType().Name) + "_" + KeyName;
+
+    public BelongsToManyRelation<T> BelongsToMany<T>(DbConnection connection, string? table = null,
+        string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
+        string? relatedKey = null, DbTransaction? transaction = null) where T : Model, new()
+    {
+        var related = new T();
+        table ??= string.Join("_", new[] { SnakeName(GetType().Name), SnakeName(typeof(T).Name) }.Order(StringComparer.Ordinal));
+        return new(this, connection, table, foreignPivotKey ?? GetForeignKey(), relatedPivotKey ?? related.GetForeignKey(),
+            parentKey ?? KeyName, relatedKey ?? related.KeyName, transaction) { EventDispatcher = EventDispatcher };
+    }
 
     public HasManyRelation<T> HasMany<T>(DbConnection connection, string? foreignKey = null, string? localKey = null,
         DbTransaction? transaction = null) where T : Model, new()
@@ -202,9 +212,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
                 var dirty = GetDirty();
                 if (dirty.Count > 0)
                 {
-                    var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
-                    if (key is null) throw new InvalidOperationException("Updating a model requires its primary key.");
-                    query.Where(KeyName, key).Update(connection, dirty, transaction);
+                    SetKeysForSaveQuery(query).Update(connection, dirty, transaction);
                     SyncChanges();
                     FireEvent("updated", false);
                 }
@@ -218,10 +226,9 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     public Model? Fresh(DbConnection connection, DbTransaction? transaction = null)
     {
         if (!Exists) return null;
-        var row = new SqliteQueryBuilder(Table).Where(KeyName, GetKey()).First(connection, transaction: transaction);
+        var row = SetKeysForSaveQuery(new SqliteQueryBuilder(Table)).First(connection, transaction: transaction);
         if (row is null) return null;
-        var model = (Model)(Activator.CreateInstance(GetType()) ??
-            throw new InvalidOperationException("Models require a parameterless constructor."));
+        var model = NewInstanceForHydration();
         model.SetRawAttributes(row, sync: true);
         model.Exists = true;
         model.EventDispatcher = EventDispatcher;
@@ -241,9 +248,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     {
         if (!Exists) return false;
         if (!FireEvent("deleting")) return false;
-        var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
-        if (key is null) throw new InvalidOperationException("Deleting a model requires its primary key.");
-        var query = new SqliteQueryBuilder(Table).Where(KeyName, key);
+        var query = SetKeysForSaveQuery(new SqliteQueryBuilder(Table));
         if (UsesSoftDeletes && !forceDeleting)
         {
             var timestamp = FreshTimestamp().ToString(DateFormat, CultureInfo.InvariantCulture);
@@ -261,6 +266,16 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         FireEvent("deleted", false);
         return true;
     }
+
+    protected virtual SqliteQueryBuilder SetKeysForSaveQuery(SqliteQueryBuilder query)
+    {
+        var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
+        if (key is null) throw new InvalidOperationException("Persisting a model requires its primary key.");
+        return query.Where(KeyName, key);
+    }
+
+    protected virtual Model NewInstanceForHydration() => (Model)(Activator.CreateInstance(GetType()) ??
+        throw new InvalidOperationException("Models require a parameterless constructor."));
 
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];

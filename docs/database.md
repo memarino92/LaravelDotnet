@@ -244,6 +244,18 @@ Call `WithDefault()` before `GetResults()` on a `HasOne` or `BelongsTo` relation
 
 For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(values)` or `ModelDefault<Profile>.Configure((profile, parent) => ...)` to `WithHasOne`; the same option applies to `WithBelongsTo`. `ModelDefault<T>.Empty` creates empty defaults, and `Factory` may return a replacement model or null to retain the initialized instance. Each parent gets its own default, initialized before matching; a fetched model replaces it when found. Default initialization never saves a row. [Laravel default-model tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentBelongsToTest.php)
 
+### Many-to-many relationships
+
+`user.BelongsToMany<Role>(connection).Get()` joins roles through a pivot table. The default table combines alphabetically sorted singular model names, such as `role_user`, with `user_id` and `role_id` keys. Override the table, pivot keys, and parent/related keys for existing schemas or string identifiers. Related soft-delete scopes apply. Use qualified column names such as `roles.id` when both joined tables contain that name.
+
+`Attach(id, attributes)` links one ID or model; `AttachMany(idsOrModels, attributes)` links a sequence with shared pivot attributes. `Detach(id)`, `DetachMany(idsOrModels)`, and parameterless `Detach()` delete links for the current parent and return affected row counts. Related models remain intact. `UpdateExistingPivot(id, attributes)` changes pivot attributes. `WherePivot(column, comparison, value)` constrains reads, updates and detach operations; `OrderByPivot(column, direction)` orders related results.
+
+Each related model loads a `Pivot` in its `pivot` relation. `WithPivot("flag")` includes additional columns; `As("membership")` changes the relation name. Pivot attributes serialize separately from the related model. A loaded pivot supports `Save`, `Fresh`, `Refresh`, and `Delete`, using its original composite keys when it has no selected primary key. Pivot metadata exposes the table and both key names.
+
+`WithTimestamps()` adds and loads `created_at` and `updated_at`; optional column names configure custom timestamps. Set the relationship's `TimeProvider` for deterministic clocks. `Create(attributes, pivotAttributes)` creates and attaches a related model; `Save(model, pivotAttributes)` saves and attaches an existing instance, returning null if saving is cancelled. These writes use the supplied transaction and do not refresh cached relationship collections. They do not create an implicit transaction or suppress duplicate links; configure pivot uniqueness and caller-owned transactions as needed. [Laravel many-to-many tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentBelongsToManyTest.php)
+
+Many-to-many eager loading, synchronization, custom pivot subclasses, and touching related timestamps remain pending.
+
 Loaded models and model sequences are included recursively by `ToDictionary`/`ToJson`. Relation keys become snake case, and hidden/visible rules apply to the original relation names. Circular references serialize repeated models’ attributes without traversing their relations again.
 
 Override `AttributeAccessors` with `ModelAttribute` getter/setter delegates to transform attribute access and assignment. Getters receive raw stored values, and setters return stored values. Protected `Appends` and instance `Append(names)` include computed getters in serialization. Hidden/visible rules also apply to appended values. Multi-column setter results and accessor caching remain pending.
