@@ -132,7 +132,7 @@ public sealed partial class JsonValidator
                 if (template is not null) break;
             }
             var label = Display(path);
-            if (!expandFallback && template is null && check.Custom is null && replacer is null && (HasPresenceReferences(check.Kind) || check.Condition is not null))
+            if (!expandFallback && template is null && check.Custom is null && replacer is null && (HasPresenceReferences(check.Kind) || check.Condition is not null || check.Kind is Rule.Same or Rule.Different))
             {
                 fallback = DefaultTemplate(check, field, run) ?? fallback;
                 expandFallback = true;
@@ -218,6 +218,8 @@ public sealed partial class JsonValidator
             }
             else if (check.Others is { Length: > 0 } consentReferences && check.Kind is (Rule.RequiredIfAccepted or Rule.RequiredIfDeclined or Rule.ProhibitedIfAccepted or Rule.ProhibitedIfDeclined))
                 message = Variants(message, "other", ReferenceDisplay(ResolveOtherPath(consentReferences[0], field, path), run));
+            else if (check.Others is { Length: > 0 } equalityReferences && check.Kind is Rule.Same or Rule.Different)
+                message = Variants(message, "other", ReferenceDisplay(ResolveOtherPath(equalityReferences[0], field, path), run));
             else if (check.Others is { Length: > 0 } references)
             {
                 var paths = references.Select(reference => ResolveOtherPath(reference, field, path)).ToArray();

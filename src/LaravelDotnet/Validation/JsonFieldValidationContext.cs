@@ -13,9 +13,10 @@ public sealed class JsonFieldValidationContext
     private readonly Func<string, bool> hasBooleanRule;
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
         Func<string, string> format, Func<JsonValidator, MessageBag> validateNested, bool nullable, object? nativeValue, object? nativeInput,
-        Func<string, string, string?[], string> formatNative, Func<string?[], bool, string?[]> bindNativeParameters, Func<string, bool> hasBooleanRule)
+        Func<string, string, string?[], string> formatNative, Func<string?[], bool, string?[]> bindNativeParameters, Func<string, bool> hasBooleanRule, string nativeAttribute)
     {
         Attribute = attribute;
+        NativeAttribute = nativeAttribute;
         Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
         Input = input.Clone();
         Parameters = Array.AsReadOnly(parameters);
@@ -31,6 +32,7 @@ public sealed class JsonFieldValidationContext
     }
 
     public string Attribute { get; }
+    internal string NativeAttribute { get; }
     public JsonElement Value { get; }
     public JsonElement Input { get; }
     public IReadOnlyList<string?> Parameters { get; }
@@ -51,7 +53,7 @@ public sealed class JsonFieldValidationContext
     {
         var bound = bindNativeParameters(parameters, rule.IsDependent);
         return new JsonFieldValidationContext(Attribute, Value, Input, bound, Errors, message => formatNative(name, message, bound),
-            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule);
+            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule, NativeAttribute);
     }
     internal void FailNative(string name, string message, params string?[] parameters)
     {

@@ -96,10 +96,11 @@ public sealed partial class JsonValidator
         kind = name switch
         {
             "ip" => Rule.Ip, "ipv4" => Rule.Ipv4, "ipv6" => Rule.Ipv6, "mac_address" => Rule.MacAddress,
-            "hex_color" => Rule.HexColor, "uuid" => Rule.Uuid, "ulid" => Rule.Ulid, "url" => Rule.Url, "active_url" => Rule.ActiveUrl, "email" => Rule.Email, "in" or "not_in" => Rule.Membership, _ => kind
+            "hex_color" => Rule.HexColor, "uuid" => Rule.Uuid, "ulid" => Rule.Ulid, "url" => Rule.Url, "active_url" => Rule.ActiveUrl, "email" => Rule.Email, "in" or "not_in" => Rule.Membership, "same" => Rule.Same, "different" => Rule.Different, "confirmed" => Rule.Confirmed, _ => kind
         };
         var references = HasPresenceReferences(kind)
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
+        if (kind is Rule.Same or Rule.Different) references = parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray();
         var comparison = kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte;
         if (comparison) references = parameters.Take(1).Select(parameter => ParsePath(parameter ?? "")).ToArray();
         var digits = name is "digits" or "digits_between" or "min_digits" or "max_digits";
