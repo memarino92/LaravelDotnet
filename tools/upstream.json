@@ -12,6 +12,15 @@
       "repository": "symfony/uid",
       "release": "v8.0.0",
       "commit": "8395a2cc2ed49aa68f602c5c489f60ab853893df"
+    },
+    "unicode": {
+      "release": "16.0.0",
+      "baseUrl": "https://www.unicode.org/Public/16.0.0/ucd",
+      "license": {
+        "spdx": "Unicode-3.0",
+        "url": "https://www.unicode.org/license.txt",
+        "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+      }
     }
   },
   "fixtures": {
@@ -93,6 +102,15 @@
       "exporter": "export-url-fixtures.py",
       "files": {
         "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196"
+      }
+    },
+    "unicode-case-exceptions": {
+      "dependency": "unicode",
+      "runtime": "python",
+      "exporter": "export-unicode-case-exceptions.py",
+      "destination": "../src/LaravelDotnet/Support/unicode-case-exceptions.json",
+      "files": {
+        "SpecialCasing.txt": "8d5de354eef79f2395a54c9c7dcebbaf3d30fc962d0f85611ea97aa973a0c451"
       }
     }
   }

@@ -14,6 +14,23 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task CaseRulesRejectMixedAndExpandingUppercaseValues()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/codes", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["slug"] = "required|lowercase", ["code"] = "required|uppercase" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/codes", new { slug = "Mixed", code = "ß" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var response = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "slug", "code" }, response!.Errors.Keys);
+        Assert.Equal(new[] { "The code field must be uppercase." }, response.Errors["code"]);
+        using var valid = await client.PostAsJsonAsync("/codes", new { slug = "carácter", code = "SS" });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
+    [Fact]
     public async Task CrossFieldRangeRulesRejectReversedBounds()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

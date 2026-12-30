@@ -20,7 +20,7 @@ public sealed partial class JsonValidator
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
-        Gt, Gte, Lt, Lte
+        Gt, Gte, Lt, Lte, Lowercase, Uppercase
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -190,6 +190,7 @@ public sealed partial class JsonValidator
         "accepted" => Rule.Accepted, "declined" => Rule.Declined,
         "missing" => Rule.Missing, "prohibited" => Rule.Prohibited,
         "ascii" => Rule.Ascii,
+        "lowercase" => Rule.Lowercase, "uppercase" => Rule.Uppercase,
         "base64" => Rule.Base64,
         "json" => Rule.Json,
         "ulid" => Rule.Ulid,
@@ -305,6 +306,8 @@ public sealed partial class JsonValidator
                     "must only contain letters, numbers, dashes, and underscores.",
                 Rule.Ascii when kind != JsonValueKind.String || !Str.IsAscii(value.GetString()) =>
                     "must only contain single-byte alphanumeric characters and symbols.",
+                Rule.Lowercase when kind != JsonValueKind.String || !UnicodeCase.IsUnchanged(value.GetString()!, upper: false) => "must be lowercase.",
+                Rule.Uppercase when kind != JsonValueKind.String || !UnicodeCase.IsUnchanged(value.GetString()!, upper: true) => "must be uppercase.",
                 Rule.HexColor when kind != JsonValueKind.String || !HexColorPattern().IsMatch(value.GetString()!) =>
                     "must be a valid hexadecimal color.",
                 Rule.MacAddress when kind != JsonValueKind.String || !MacAddressPattern().IsMatch(value.GetString()!) =>
