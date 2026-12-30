@@ -5,7 +5,41 @@ namespace LaravelDotnet.Tests.Database;
 
 public sealed class EloquentModelTests
 {
-    private sealed class User : Model { }
+    private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class TimestampedUser : Model
+    {
+        public override string Table => "users";
+        protected override DateTimeOffset FreshTimestamp() => new(2020, 1, 2, 3, 4, 5, TimeSpan.Zero);
+    }
+
+    [Fact]
+    public void WritesTimestampsAndPreservesExplicitValues()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("users", table =>
+        {
+            table.Id();
+            table.String("name");
+            table.Timestamps();
+        });
+        var user = new TimestampedUser();
+        user["name"] = "Taylor";
+        user["created_at"] = "2019-01-01 00:00:00";
+        user.Save(db);
+        Assert.Equal("2019-01-01 00:00:00", user["created_at"]);
+        Assert.Equal("2020-01-02 03:04:05", user["updated_at"]);
+        user["name"] = "Changed";
+        user["updated_at"] = "2021-01-01 00:00:00";
+        user.Save(db);
+        Assert.Equal("2021-01-01 00:00:00", user["updated_at"]);
+        user.Save(db);
+        Assert.Equal("2021-01-01 00:00:00", user["updated_at"]);
+        user["name"] = "Changed again";
+        user.Save(db);
+        Assert.Equal("2020-01-02 03:04:05", user["updated_at"]);
+        Assert.Equal("2019-01-01 00:00:00", user["created_at"]);
+    }
 
     [Fact]
     public void PersistsHydratesUpdatesAndDeletesModels()

@@ -210,6 +210,8 @@ JSON casts `array`, `json`, and `object` expose decoded `JsonNode` values and st
 
 `model.Save(connection)` inserts new models or updates dirty attributes through the query builder. Table names default to plural snake-case class names. Override `Table`, `KeyName`, or `Incrementing` when needed. `Model.Find<T>(connection, id)` hydrates a clean existing model, and `Delete` removes it. Updates use the original primary key, allowing key changes. Optional transactions are passed through. Timestamps, model lifecycle events, relationships, and model query builders remain pending.
 
+Models enable `Timestamps` by default. Inserts populate missing created/updated timestamps, and dirty updates populate the updated timestamp unless explicitly changed. Clean saves preserve timestamps. Override `Timestamps`, `CreatedAtColumn`, `UpdatedAtColumn`, or protected `FreshTimestamp()` for configuration and deterministic clocks. A null timestamp-column name disables that field.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
