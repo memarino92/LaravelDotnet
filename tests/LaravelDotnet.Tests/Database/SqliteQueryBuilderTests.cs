@@ -132,6 +132,28 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void SelectsRawAggregatesAndBoundExpressions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(team); insert into users values ('a'), ('a'), ('b')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").Select("team").SelectRaw("count(*) + ? as total", 1)
+            .GroupBy("team").Having("total", ">", 2);
+        Assert.Equal("select \"team\", count(*) + @s0 as total from \"users\" group by \"team\" having \"total\" > @h0", query.ToSql());
+        var rows = query.Get(db);
+        Assert.Single(rows);
+        Assert.Equal(3L, rows[0]["total"]);
+        using var replaced = query.Select("team").CreateCommand(db);
+        Assert.False(replaced.Parameters.Contains("@s0"));
+        var nested = new SqliteQueryBuilder("users").Where(group => group.SelectRaw("?", "ignored").Where("team", "a"));
+        using var command = nested.CreateCommand(db);
+        Assert.Single(command.Parameters.Cast<System.Data.Common.DbParameter>());
+        Assert.Equal(2L, nested.Count(db));
+    }
+
+    [Fact]
     public void EmbedsExplicitSqlExpressionsWithoutBindingThem()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

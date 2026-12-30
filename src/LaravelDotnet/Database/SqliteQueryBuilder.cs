@@ -10,6 +10,7 @@ public sealed class SqliteQueryBuilder(string table)
     private readonly List<string> joins = [];
     private int nextJoinScope;
     private List<string>? columns;
+    private readonly List<object?> selectValues = [];
     private readonly List<string> groups = [];
     private readonly List<object?> groupValues = [];
     private readonly List<string> havings = [];
@@ -32,14 +33,15 @@ public sealed class SqliteQueryBuilder(string table)
     public SqliteQueryBuilder Select(params string[] columns)
     {
         Array.ForEach(columns, column => ArgumentException.ThrowIfNullOrEmpty(column));
-        this.columns = columns.ToList();
+        this.columns = columns.Select(Wrap).ToList();
+        selectValues.Clear();
         return this;
     }
 
     public SqliteQueryBuilder AddSelect(params string[] columns)
     {
         Array.ForEach(columns, column => ArgumentException.ThrowIfNullOrEmpty(column));
-        foreach (var column in columns)
+        foreach (var column in columns.Select(Wrap))
         {
             this.columns ??= [];
             if (!this.columns.Contains(column))
@@ -47,6 +49,19 @@ public sealed class SqliteQueryBuilder(string table)
                 this.columns.Add(column);
             }
         }
+        return this;
+    }
+
+    public SqliteQueryBuilder SelectRaw(string sql, params object?[] values)
+    {
+        var expression = BindRaw(sql, values, value =>
+        {
+            var name = FormattableString.Invariant($"@s{selectValues.Count}");
+            selectValues.Add(value);
+            return name;
+        });
+        columns ??= [];
+        columns.Add(expression);
         return this;
     }
 
@@ -60,7 +75,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     private string CompileProjection(IEnumerable<string>? selected)
     {
-        var projection = selected is null ? "*" : string.Join(", ", selected.Select(Wrap));
+        var projection = selected is null ? "*" : string.Join(", ", selected);
         return CompileSelect((distinct ? "distinct " : "") + projection, includeOrdering: true);
     }
 
@@ -849,7 +864,7 @@ public sealed class SqliteQueryBuilder(string table)
     public IReadOnlyList<IReadOnlyDictionary<string, object?>> Get(
         DbConnection connection, IEnumerable<string>? selectedColumns = null, DbTransaction? transaction = null)
     {
-        using var command = CreateCommand(connection, transaction, CompileProjection(columns ?? selectedColumns));
+        using var command = CreateCommand(connection, transaction, CompileProjection(columns ?? selectedColumns?.Select(Wrap)));
         using var reader = command.ExecuteReader();
         var names = Enumerable.Range(0, reader.FieldCount).Select(reader.GetName).ToArray();
         var rows = new List<IReadOnlyDictionary<string, object?>>();
@@ -1111,6 +1126,8 @@ public sealed class SqliteQueryBuilder(string table)
         var command = connection.CreateCommand();
         command.CommandText = sql;
         command.Transaction = transaction;
+        for (int i = 0; i < selectValues.Count; i++)
+            AddParameter(command, FormattableString.Invariant($"@s{i}"), selectValues[i]);
         foreach (var (name, value) in bindings)
             AddParameter(command, name, value);
         if (includeHaving)
