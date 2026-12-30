@@ -10,7 +10,7 @@ public partial class ModelQuery<T> where T : Model, new()
     private readonly string tableQualifier;
     private readonly string scopePath;
     private int nextRelationshipScope;
-    private readonly List<Action<IReadOnlyList<T>>> eagerLoads = [];
+    private readonly Dictionary<string, EagerLoad> eagerLoads = new(StringComparer.Ordinal);
     private int trashedMode;
     private string? eagerGroupColumn;
     internal ModelQuery<T> ForEagerGroup(string column) { eagerGroupColumn = column; return this; }
@@ -30,13 +30,14 @@ public partial class ModelQuery<T> where T : Model, new()
         ArgumentException.ThrowIfNullOrEmpty(name);
         ownerKey ??= new TRelated().KeyName;
         foreignKey ??= name + "_" + ownerKey;
-        eagerLoads.Add(models =>
+        RegisterEagerLoad(name, models =>
         {
             foreach (var model in models) model.SetRelation(name, defaultModel?.Create(model, EventDispatcher));
             var keys = models.Select(model => model.GetAttribute(foreignKey)).Where(value => value is not null).Distinct().ToArray();
             var related = new ModelQuery<TRelated>(connection, transaction) { EventDispatcher = EventDispatcher };
             related.QueryBuilder.WhereIn(ownerKey, keys);
             configure?.Invoke(related);
+            related.SkipEagerLoads = deferNestedEagerLoads;
             var owners = keys.Length == 0 ? [] : related.Get();
             var lookup = owners.Where(owner => owner.GetAttribute(ownerKey) is not null)
                 .ToLookup(owner => MatchKey(owner.GetAttribute(ownerKey)), StringComparer.Ordinal);
@@ -47,6 +48,7 @@ public partial class ModelQuery<T> where T : Model, new()
                 if (owner is not null) model.SetRelation(name, owner);
             }
         });
+        SetNestedLoader<TRelated, ModelQuery<TRelated>>(name, () => new(connection, transaction), configure);
         return this;
     }
 
@@ -57,13 +59,20 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
         ArgumentNullException.ThrowIfNull(types);
-        eagerLoads.Add(models =>
+        RegisterEagerLoad(name, models =>
         {
             var relation = new MorphToRelation(new T(), connection, name, types, typeColumn, idColumn, ownerKey, transaction)
                 { EventDispatcher = EventDispatcher };
             configure?.Invoke(relation);
-            relation.Load(models.Cast<Model>().ToArray());
+            relation.Load(models.Cast<Model>().ToArray(), deferNestedEagerLoads);
         });
+        eagerLoads[name].Nested = models =>
+        {
+            var relation = new MorphToRelation(new T(), connection, name, types, typeColumn, idColumn, ownerKey, transaction)
+                { EventDispatcher = EventDispatcher };
+            configure?.Invoke(relation);
+            relation.LoadNestedMissing(models.Cast<Model>().ToArray());
+        };
         return this;
     }
 
@@ -100,7 +109,7 @@ public partial class ModelQuery<T> where T : Model, new()
         Action<TRelation>? configure) where TRelated : Model, new() where TRelation : BelongsToManyRelation<TRelated>
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
-        eagerLoads.Add(models =>
+        RegisterEagerLoad(name, models =>
         {
             foreach (var model in models) model.SetRelation(name, Array.Empty<TRelated>());
             if (models.Count == 0) return;
@@ -114,6 +123,7 @@ public partial class ModelQuery<T> where T : Model, new()
             configure?.Invoke(relation);
             // The parent pivot key is required to match each joined row back to its parent.
             relation.WithPivot(relation.ForeignPivotKey, relation.RelatedPivotKey);
+            relation.SkipEagerLoads = deferNestedEagerLoads;
             var related = relation.Get();
             var lookup = related.ToLookup(model => MatchKey(((Pivot)model.GetRelation(relation.PivotAccessor)!)
                 .GetAttribute(relation.ForeignPivotKey)), StringComparer.Ordinal);
@@ -123,6 +133,7 @@ public partial class ModelQuery<T> where T : Model, new()
                 if (key is not null) model.SetRelation(name, lookup[MatchKey(key)].ToArray());
             }
         });
+        SetNestedLoader<TRelated, TRelation>(name, factory, configure);
         return this;
     }
 
@@ -148,7 +159,7 @@ public partial class ModelQuery<T> where T : Model, new()
         where TRelation : HasOneOrManyThroughRelation<TRelated, TThrough>
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
-        eagerLoads.Add(models =>
+        RegisterEagerLoad(name, models =>
         {
             foreach (var model in models) model.SetRelation(name, one
                 ? defaultModel?.Create(model, EventDispatcher) : Array.Empty<TRelated>());
@@ -163,6 +174,7 @@ public partial class ModelQuery<T> where T : Model, new()
             if (one) relation.Limit(1);
             configure?.Invoke(relation);
             relation.EnsureThroughKey();
+            relation.SkipEagerLoads = deferNestedEagerLoads;
             var lookup = relation.Get().ToLookup(model => MatchKey(model.GetAttribute("laravel_through_key")), StringComparer.Ordinal);
             foreach (var model in models)
             {
@@ -173,6 +185,7 @@ public partial class ModelQuery<T> where T : Model, new()
                 else if (related.Length > 0) model.SetRelation(name, related[0]);
             }
         });
+        SetNestedLoader<TRelated, TRelation>(name, factory, configure);
         return this;
     }
 
@@ -209,7 +222,7 @@ public partial class ModelQuery<T> where T : Model, new()
         var parent = new T();
         foreignKey ??= parent.GetForeignKey();
         localKey ??= parent.KeyName;
-        eagerLoads.Add(models =>
+        RegisterEagerLoad(name, models =>
         {
             if (one)
                 foreach (var model in models)
@@ -225,6 +238,7 @@ public partial class ModelQuery<T> where T : Model, new()
             related.ForEagerGroup(foreignKey);
             if (one) related.Limit(1);
             configure?.Invoke(related);
+            related.SkipEagerLoads = deferNestedEagerLoads;
             var children = keys.Length == 0 ? [] : related.Get();
             var lookup = children.Where(child => child.GetAttribute(foreignKey) is not null)
                 .ToLookup(child => MatchKey(child.GetAttribute(foreignKey)), StringComparer.Ordinal);
@@ -236,6 +250,7 @@ public partial class ModelQuery<T> where T : Model, new()
                 else if (matches.Length > 0) model.SetRelation(name, matches[0]);
             }
         });
+        SetNestedLoader<TRelated, ModelQuery<TRelated>>(name, () => new(connection, transaction), configure);
         return this;
     }
 
@@ -274,8 +289,7 @@ public partial class ModelQuery<T> where T : Model, new()
         PrepareForRead();
         ApplyScopes();
         var models = QueryBuilder.Get(connection, transaction: transaction).Select(Hydrate).ToArray();
-        foreach (var load in eagerLoads) load(models);
-        return models;
+        return SkipEagerLoads ? models : Load(models);
     }
     public T? First() => Limit(1).Get().FirstOrDefault();
     public T? Find(object id) => Where(QualifyColumn(new T().KeyName), id).First();

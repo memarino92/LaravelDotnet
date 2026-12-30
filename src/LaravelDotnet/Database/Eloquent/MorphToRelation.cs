@@ -85,11 +85,11 @@ public sealed class MorphToRelation
         var registration = types.Resolve(discriminator);
         var ownerKey = OwnerKeyName ?? registration.OwnerKey;
         var owners = registration.Fetch(connection, transaction, [id], ownerKey, EventDispatcher, trashedMode,
-            constraints.GetValueOrDefault(registration.ModelType));
+            constraints.GetValueOrDefault(registration.ModelType), false);
         return owners.FirstOrDefault() ?? DefaultFor(Child, discriminator);
     }
 
-    internal void Load(IReadOnlyList<Model> children)
+    internal void Load(IReadOnlyList<Model> children, bool skipEagerLoads = false)
     {
         var entries = children.Select(child => (Child: child, Type: TypeName(child.GetAttribute(MorphType)),
             Id: child.GetAttribute(ForeignKeyName))).ToArray();
@@ -100,7 +100,7 @@ public sealed class MorphToRelation
             var registration = types.Resolve(group.Key);
             var ownerKey = OwnerKeyName ?? registration.OwnerKey;
             var owners = registration.Fetch(connection, transaction, group.Select(entry => entry.Id).Distinct(),
-                ownerKey, EventDispatcher, trashedMode, constraints.GetValueOrDefault(registration.ModelType));
+                ownerKey, EventDispatcher, trashedMode, constraints.GetValueOrDefault(registration.ModelType), skipEagerLoads);
             var lookup = owners.Where(owner => owner.GetAttribute(ownerKey) is not null)
                 .ToLookup(owner => Key(owner.GetAttribute(ownerKey)), StringComparer.Ordinal);
             foreach (var entry in group)
@@ -111,6 +111,19 @@ public sealed class MorphToRelation
     internal SqliteQueryBuilder BuildOwnerQuery(MorphMap.Registration registration, string? alias, string path) =>
         registration.BuildQuery(connection, transaction, alias, path, EventDispatcher, trashedMode,
             constraints.GetValueOrDefault(registration.ModelType));
+
+    internal void LoadNestedMissing(IReadOnlyList<Model> children)
+    {
+        var owners = children.Select(child => child.GetRelation(RelationName)).OfType<Model>()
+            .Distinct<Model>(ReferenceEqualityComparer.Instance).ToArray();
+        var registrations = types.Registrations();
+        foreach (var group in owners.GroupBy(owner => owner.GetType()))
+        {
+            var registration = registrations.FirstOrDefault(entry => entry.ModelType == group.Key);
+            registration?.LoadMissing(connection, transaction, group.ToArray(), EventDispatcher,
+                constraints.GetValueOrDefault(group.Key));
+        }
+    }
 
     public Model Associate(Model? owner)
     {

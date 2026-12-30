@@ -14,7 +14,7 @@ public sealed class MorphMap
         discriminator ??= new T().MorphClass;
         ArgumentException.ThrowIfNullOrEmpty(discriminator);
         var registration = new Registration(discriminator, typeof(T), new T().KeyName, () => new T(),
-            (connection, transaction, ids, ownerKey, events, trashed, constraint) =>
+            (connection, transaction, ids, ownerKey, events, trashed, constraint, skipEagerLoads) =>
             {
                 var query = new ModelQuery<T>(connection, transaction) { EventDispatcher = events };
                 query.QueryBuilder.WhereIn(ownerKey, ids);
@@ -23,6 +23,7 @@ public sealed class MorphMap
                 if (trashed == 1) query.WithTrashed();
                 else if (trashed == 2) query.OnlyTrashed();
                 else if (trashed == 0) query.WithoutTrashed();
+                query.SkipEagerLoads = skipEagerLoads;
                 return query.Get();
             }, (connection, transaction, alias, path, events, trashed, constraint) =>
             {
@@ -34,6 +35,12 @@ public sealed class MorphMap
                 else if (trashed == 0) query.WithoutTrashed();
                 query.ApplySubqueryScopes();
                 return query.QueryBuilder;
+            }, (connection, transaction, models, events, constraint) =>
+            {
+                var query = new ModelQuery<T>(connection, transaction) { EventDispatcher = events };
+                configure?.Invoke(query);
+                constraint?.Invoke(query);
+                query.LoadMissing(models.Cast<T>().ToArray());
             });
         lock (sync)
         {
@@ -61,6 +68,7 @@ public sealed class MorphMap
     { lock (sync) return registrations.Values.ToArray(); }
 
     internal sealed record Registration(string Discriminator, Type ModelType, string OwnerKey, Func<Model> NewModel,
-        Func<DbConnection, DbTransaction?, IEnumerable<object?>, string, EventDispatcher?, int?, Action<object>?, IReadOnlyList<Model>> Fetch,
-        Func<DbConnection, DbTransaction?, string?, string, EventDispatcher?, int?, Action<object>?, SqliteQueryBuilder> BuildQuery);
+        Func<DbConnection, DbTransaction?, IEnumerable<object?>, string, EventDispatcher?, int?, Action<object>?, bool, IReadOnlyList<Model>> Fetch,
+        Func<DbConnection, DbTransaction?, string?, string, EventDispatcher?, int?, Action<object>?, SqliteQueryBuilder> BuildQuery,
+        Action<DbConnection, DbTransaction?, IReadOnlyList<Model>, EventDispatcher?, Action<object>?> LoadMissing);
 }
