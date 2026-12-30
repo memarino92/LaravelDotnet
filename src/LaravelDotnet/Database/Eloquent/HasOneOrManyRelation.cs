@@ -36,6 +36,12 @@ public abstract class HasOneOrManyRelation<T> : ModelQuery<T> where T : Model, n
         if (inverseName is not null) model.SetRelation(inverseName, Parent);
     }
 
+    protected override void PrepareUpsertRow(IDictionary<string, object?> row)
+    {
+        base.PrepareUpsertRow(row);
+        row[ForeignKeyName] = Parent.GetAttribute(LocalKeyName);
+    }
+
     protected override T Hydrate(IReadOnlyDictionary<string, object?> row)
     {
         var model = base.Hydrate(row);

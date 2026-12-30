@@ -20,4 +20,10 @@ public abstract class MorphOneOrManyRelation<T> : HasOneOrManyRelation<T> where 
         base.PrepareForCreate(model);
         model.SetAttribute(MorphType, MorphClass);
     }
+
+    protected override void PrepareUpsertRow(IDictionary<string, object?> row)
+    {
+        row[MorphType] = MorphClass;
+        base.PrepareUpsertRow(row);
+    }
 }
