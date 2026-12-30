@@ -938,7 +938,8 @@ public sealed class SqliteQueryBuilder(string table)
         var sql = havings.Count == 0
             ? CompileSelect(projection, includeOrdering: groups.Count > 0)
             : $"select {projection} from ({ToSql()}) as \"temp_table\"";
-        using var command = CreateCommand(connection, transaction, sql);
+        using var command = CreateCommand(connection, transaction, sql,
+            includeSelect: havings.Count > 0, includeOrder: havings.Count > 0 || groups.Count > 0);
         var result = command.ExecuteScalar();
         return result is DBNull ? null : result;
     }
@@ -975,7 +976,7 @@ public sealed class SqliteQueryBuilder(string table)
     public int Delete(DbConnection connection, object? id = null, DbTransaction? transaction = null)
     {
         if (id is not null) Where("id", id);
-        using var command = CreateCommand(connection, transaction, $"delete from {from}{CompileWriteFilter()}", limit.HasValue || joins.Count > 0);
+        using var command = CreateCommand(connection, transaction, $"delete from {from}{CompileWriteFilter()}", limit.HasValue || joins.Count > 0, includeSelect: false);
         return command.ExecuteNonQuery();
     }
 
@@ -999,7 +1000,7 @@ public sealed class SqliteQueryBuilder(string table)
         if (values is not { Count: > 0 } && amounts is not { Count: > 0 })
             throw new ArgumentException("An update requires at least one column.");
         var filter = CompileWriteFilter();
-        using var command = CreateCommand(connection, transaction, "", limit.HasValue || joins.Count > 0);
+        using var command = CreateCommand(connection, transaction, "", limit.HasValue || joins.Count > 0, includeSelect: false);
         var assignments = new List<string>();
         if (amounts is not null)
         foreach (var (column, amount) in amounts)
@@ -1121,23 +1122,29 @@ public sealed class SqliteQueryBuilder(string table)
         return $"({string.Join(", ", placeholders)})";
     }
 
-    private DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction, string sql, bool includeHaving = true)
+    private DbCommand CreateCommand(DbConnection connection, DbTransaction? transaction, string sql, bool includeHaving = true, bool includeSelect = true, bool includeOrder = true)
     {
         var command = connection.CreateCommand();
         command.CommandText = sql;
         command.Transaction = transaction;
-        for (int i = 0; i < selectValues.Count; i++)
-            AddParameter(command, FormattableString.Invariant($"@s{i}"), selectValues[i]);
+        if (includeSelect)
+        {
+            for (int i = 0; i < selectValues.Count; i++)
+                AddParameter(command, FormattableString.Invariant($"@s{i}"), selectValues[i]);
+        }
         foreach (var (name, value) in bindings)
             AddParameter(command, name, value);
         if (includeHaving)
         {
-            for (int i = 0; i < orderValues.Count; i++)
-                AddParameter(command, FormattableString.Invariant($"@o{i}"), orderValues[i]);
             for (int i = 0; i < groupValues.Count; i++)
                 AddParameter(command, FormattableString.Invariant($"@g{i}"), groupValues[i]);
             for (int i = 0; i < havingValues.Count; i++)
                 AddParameter(command, FormattableString.Invariant($"@h{havingBindingOffset + i}"), havingValues[i]);
+            if (includeOrder)
+            {
+                for (int i = 0; i < orderValues.Count; i++)
+                    AddParameter(command, FormattableString.Invariant($"@o{i}"), orderValues[i]);
+            }
         }
         return command;
     }
