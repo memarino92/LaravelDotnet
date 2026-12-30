@@ -57,6 +57,7 @@ public sealed partial class JsonValidator
             Condition = check.Condition is { } condition ? new ValueCondition(BindPath(condition.Other), condition.Values) : null,
             DistinctPath = check.Kind == Rule.Distinct ? source.Path : check.DistinctPath,
             Database = check.Database?.Bind(source, path),
+            NativeBindingPath = check.Custom is not null ? check.NativeBindingPath ?? source.Path : check.NativeBindingPath,
             Parameters = check.Custom?.IsDependent == true ? check.Parameters!.Select(parameter => (string?)string.Join('.',
                 ResolveOtherPath(ParsePath(parameter ?? ""), source, path).Select(key => key.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : check.Parameters
         }).ToArray();

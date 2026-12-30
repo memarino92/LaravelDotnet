@@ -26,9 +26,19 @@ public sealed partial class JsonValidator
         if (root is null) return null;
         object? current = root;
         foreach (var key in path)
-            if (!Arr.TryKey(current, key, out current)) return null;
+        {
+            if (current is JsonElement json)
+            {
+                if (json.ValueKind == JsonValueKind.Object && json.TryGetProperty(key, out var property)) current = property;
+                else if (json.ValueKind == JsonValueKind.Array && Arr.TryNumericKey(key, out var index) && index >= 0 && index < json.GetArrayLength()) current = json[(int)index];
+                else return null;
+            }
+            else if (!Arr.TryKey(current, key, out current)) return null;
+        }
         return current;
     }
+    internal static object? ReadNativeAttribute(object? input, string attribute) =>
+        ReadNativeValue(input, ParsePath(attribute).Select(segment => segment.Name).ToArray());
     private static string FormatNativeFailure(string name, string fallback, string?[] parameters, object? nativeValue,
         Field source, string[] path, JsonElement value, ValidationRun run)
     {
@@ -41,6 +51,7 @@ public sealed partial class JsonValidator
         return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true);
     }
     internal static string[] ParseFileParameters(string text) => ParseChoiceFields(text).Select(value => value ?? "").ToArray();
+    internal static string?[] ParseNativeCustomParameters(string text) => ParseChoiceFields(text);
     internal static decimal NativeFileMeasure(JsonElement value) => value.ValueKind switch
     {
         JsonValueKind.Array => value.GetArrayLength(),

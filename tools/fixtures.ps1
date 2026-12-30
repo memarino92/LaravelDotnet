@@ -15,7 +15,9 @@ try {
         foreach ($entry in $spec.files.GetEnumerator()) {
             $url = if ($source.baseUrl) { "$($source.baseUrl.TrimEnd('/'))/$($entry.Key)" }
                 else { "https://raw.githubusercontent.com/$($source.repository)/$($source.commit)/$($entry.Key)" }
-            $file = Join-Path $scratch.FullName ([IO.Path]::GetFileName($entry.Key))
+            $sourceName = if ($spec.sourceNames -and $spec.sourceNames.ContainsKey($entry.Key)) { $spec.sourceNames[$entry.Key] } else { [IO.Path]::GetFileName($entry.Key) }
+            if ($sourceName -in @('.', '..') -or $sourceName -ne [IO.Path]::GetFileName($sourceName)) { throw "Invalid fixture source filename [$sourceName]." }
+            $file = Join-Path $scratch.FullName $sourceName
             Invoke-WebRequest $url -OutFile $file
             if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $entry.Value) {
                 throw "Unexpected upstream contents for $($entry.Key) at $($source.commit ?? $source.release)"

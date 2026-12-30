@@ -12,6 +12,9 @@ public sealed class FileValidationOptions
     public bool StopOnFirstFailure { get; set; }
     public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
     public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
+    public IDictionary<string, JsonValidationRule> CustomRules { get; } = new Dictionary<string, JsonValidationRule>(StringComparer.OrdinalIgnoreCase);
+    public IDictionary<string, IReadOnlyDictionary<string, string>> Values { get; } = new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.Ordinal);
+    public IDictionary<string, Func<JsonValidationMessageContext, string>> Replacers { get; } = new Dictionary<string, Func<JsonValidationMessageContext, string>>(StringComparer.OrdinalIgnoreCase);
 }
 
 /// <summary>Validates typed request values, preserving IFormFile instances and nested file groups.</summary>
@@ -21,25 +24,37 @@ public sealed class FileValidator
     public FileValidator(IReadOnlyDictionary<string, FileValidationRule> rules, Action<FileValidationOptions>? configure = null)
         : this(Declarations(rules), configure) { }
     public FileValidator(IReadOnlyDictionary<string, string> rules, Action<FileValidationOptions>? configure = null)
+        : this(Declarations(rules), configure) { }
+    private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure)
     {
         ArgumentNullException.ThrowIfNull(rules);
         var options = new FileValidationOptions();
         configure?.Invoke(options);
         ArgumentNullException.ThrowIfNull(options.MimeTypeGuesser);
-        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser))).ToArray();
+        if (options.CustomRules.Values.Any(rule => rule is null)) throw new ArgumentException("Custom file rules must not be null.", nameof(configure));
+        var customRules = options.CustomRules.ToDictionary(pair => JsonValidator.NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
+        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, customRules))).ToArray();
         validator = new JsonValidator(policies.ToDictionary(policy => policy.Key, policy => policy.Name), target =>
         {
             target.StopOnFirstFailure = options.StopOnFirstFailure;
             foreach (var pair in options.Messages) target.Messages[pair.Key] = pair.Value;
             foreach (var pair in options.Attributes) target.Attributes[pair.Key] = pair.Value;
+            foreach (var pair in options.Values) target.Values[pair.Key] = pair.Value;
+            foreach (var pair in options.Replacers) target.Replacers[pair.Key] = pair.Value;
             foreach (var policy in policies) target.CustomRules[policy.Name] = new JsonValidationRule(policy.Policy.Validate, implicitRule: true);
         });
     }
-    private static Dictionary<string, string> Declarations(IReadOnlyDictionary<string, FileValidationRule> rules)
+    private static Dictionary<string, object[]> Declarations(IReadOnlyDictionary<string, FileValidationRule> rules)
     {
         ArgumentNullException.ThrowIfNull(rules);
         if (rules.Values.Any(rule => rule is null)) throw new ArgumentException("File policies must not be null.", nameof(rules));
-        return rules.ToDictionary(pair => pair.Key, pair => pair.Value.ToString(), StringComparer.Ordinal);
+        return rules.ToDictionary(pair => pair.Key, pair => pair.Value.BuildRules(), StringComparer.Ordinal);
+    }
+    private static Dictionary<string, object[]> Declarations(IReadOnlyDictionary<string, string> rules)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        if (rules.Values.Any(rule => rule is null)) throw new ArgumentException("File declarations must not be null.", nameof(rules));
+        return rules.ToDictionary(pair => pair.Key, pair => new object[] { pair.Value }, StringComparer.Ordinal);
     }
     public MessageBag Validate(IReadOnlyDictionary<string, object?> input)
     { ArgumentNullException.ThrowIfNull(input); return validator.ValidateFiles(input); }
@@ -49,32 +64,37 @@ public sealed class FileValidator
 
 internal sealed class FilePolicy
 {
-    private sealed record Constraint(string Name, string[] Parameters, decimal[] Bounds);
+    private sealed record Constraint(string Name, string[] Parameters, decimal[] Bounds, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null);
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly bool nullable, bail, sometimes;
-    public FilePolicy(string declaration, IFileMimeTypeGuesser mimeTypeGuesser)
+    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IReadOnlyDictionary<string, JsonValidationRule> customRules)
     {
         this.mimeTypeGuesser = mimeTypeGuesser;
-        ArgumentNullException.ThrowIfNull(declaration);
-        constraints = declaration.Split('|', StringSplitOptions.RemoveEmptyEntries).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
+        constraints = declarations.SelectMany(declaration => declaration is JsonValidationRule custom
+            ? new[] { new Constraint(custom.MessageName ?? "custom", [], [], custom, []) }
+            : ((string)declaration).Split('|', StringSplitOptions.RemoveEmptyEntries).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
         {
             var colon = token.IndexOf(':');
             var name = AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString());
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
             if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "encoding" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
-                throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declaration));
+            {
+                if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
+                    return new Constraint(name, parameters, [], applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
+                throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declarations));
+            }
             var bounds = Array.Empty<decimal>();
             if (name is "min" or "max" or "size" or "between")
             {
-                if (parameters.Length != (name == "between" ? 2 : 1)) throw new ArgumentException($"Invalid bounds for [{token}].", nameof(declaration));
-                bounds = parameters.Select(value => decimal.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ? number : throw new ArgumentException($"Invalid bound [{value}].", nameof(declaration))).ToArray();
+                if (parameters.Length != (name == "between" ? 2 : 1)) throw new ArgumentException($"Invalid bounds for [{token}].", nameof(declarations));
+                bounds = parameters.Select(value => decimal.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) ? number : throw new ArgumentException($"Invalid bound [{value}].", nameof(declarations))).ToArray();
             }
             return new Constraint(name, parameters, bounds);
-        }).ToArray();
-        nullable = constraints.Any(rule => rule.Name == "nullable");
-        bail = constraints.Any(rule => rule.Name == "bail");
-        sometimes = constraints.Any(rule => rule.Name == "sometimes");
+        })).ToArray();
+        nullable = constraints.Any(rule => rule.Custom is null && rule.Name == "nullable");
+        bail = constraints.Any(rule => rule.Custom is null && rule.Name == "bail");
+        sometimes = constraints.Any(rule => rule.Custom is null && rule.Name == "sometimes");
     }
     public void Validate(JsonFieldValidationContext context)
     {
@@ -99,6 +119,15 @@ internal sealed class FilePolicy
         }
         foreach (var rule in constraints)
         {
+            if (rule.Custom is { } custom)
+            {
+                if (!custom.IsImplicit && (missing || blank || nullable && value is null)) continue;
+                var scoped = context.ForNativeRule(custom, rule.Name, rule.CallbackParameters!, nullable && value is null);
+                var count = context.Errors.Count;
+                custom.Apply(scoped);
+                if ((scoped.HasFailed || context.Errors.Count > count) && (bail || custom.IsImplicit)) break;
+                continue;
+            }
             if (rule.Name is "bail" or "nullable" or "sometimes") continue;
             if (rule.Name != "required" && (missing || blank || nullable && value is null)) continue;
             string? error = null;

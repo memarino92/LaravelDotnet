@@ -6,6 +6,30 @@ namespace LaravelDotnet.Validation;
 /// <summary>Composes content and metadata checks for ASP.NET Core uploaded files.</summary>
 public sealed class FileValidationRule
 {
+    private static object? defaultPolicy;
+    public static FileValidationRule Default() => Volatile.Read(ref defaultPolicy) switch
+    {
+        Func<FileValidationRule?> factory => factory() ?? new(),
+        FileValidationRule policy => policy,
+        _ => new()
+    };
+    public static FileValidationRule Defaults() => Default();
+    public static void Defaults(FileValidationRule policy)
+    { ArgumentNullException.ThrowIfNull(policy); Volatile.Write(ref defaultPolicy, policy); }
+    public static void Defaults(Func<FileValidationRule?> factory)
+    { ArgumentNullException.ThrowIfNull(factory); Volatile.Write(ref defaultPolicy, factory); }
+    public static void ResetDefaults() => Volatile.Write(ref defaultPolicy, null);
+
+    private readonly List<object> additionalRules = [];
+    /// <summary>Appends declarations, registered rule names, or JsonValidationRule callbacks.</summary>
+    public FileValidationRule Rules(params object[] rules)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        if (rules.Any(rule => rule is not (string or JsonValidationRule)))
+            throw new ArgumentException("File constraints must be declarations or JSON validation rules.", nameof(rules));
+        additionalRules.AddRange(rules);
+        return this;
+    }
     private sealed record Bound(decimal Value, bool Text);
     private Bound? minimum, maximum;
     private string[] extensions = [];
@@ -46,9 +70,10 @@ public sealed class FileValidationRule
     public FileValidationRule When(bool condition, Action<FileValidationRule> callback, Action<FileValidationRule>? fallback = null)
     { ArgumentNullException.ThrowIfNull(callback); if (condition) callback(this); else fallback?.Invoke(this); return this; }
     public FileValidationRule Unless(bool condition, Action<FileValidationRule> callback, Action<FileValidationRule>? fallback = null) => When(!condition, callback, fallback);
-    public override string ToString()
+    public override string ToString() => string.Join('|', BuildRules().Select(rule => rule is string text ? text : "[callback]"));
+    internal object[] BuildRules()
     {
-        var rules = new List<string>();
+        var rules = new List<object>();
         if (required) rules.Add("required");
         if (nullable) rules.Add("nullable");
         if (bail) rules.Add("bail");
@@ -64,9 +89,10 @@ public sealed class FileValidationRule
         else if (maximum is not null) rules.Add("max:" + Text(maximum));
         if (!string.IsNullOrEmpty(encoding) && encoding != "0") rules.Add("encoding:" + encoding);
         if (image) rules.Add(allowSvg ? "image:allow_svg" : "image");
-        return string.Join('|', rules);
+        rules.AddRange(additionalRules);
+        return rules.ToArray();
     }
-    public bool Passes(object? value) => new FileValidator(new Dictionary<string, string> { ["file"] = ToString() }).Validate(new Dictionary<string, object?> { ["file"] = value }).Count == 0;
+    public bool Passes(object? value) => new FileValidator(new Dictionary<string, FileValidationRule> { ["file"] = this }).Validate(new Dictionary<string, object?> { ["file"] = value }).Count == 0;
     private static string Text(Bound bound) => bound.Value == 0 && decimal.GetBits(bound.Value)[3] < 0 ? "-0" : bound.Value.ToString("G29", CultureInfo.InvariantCulture);
     private static Bound ConvertSize(string size)
     {

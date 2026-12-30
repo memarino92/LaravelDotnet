@@ -825,6 +825,737 @@
             "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
+            "source": "testMacro",
+            "file": true,
+            "value": {
+                "name": "foo.png",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|mimes:txt,csv",
+            "valid": false,
+            "messages": [
+                "validation.mimes"
+            ],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mimeType": "image/png",
+            "reportedMimeType": "image/png"
+        },
+        {
+            "source": "testMacro",
+            "file": true,
+            "value": {
+                "name": "foo.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|mimes:txt,csv",
+            "valid": true,
+            "messages": [],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mimeType": "text/plain",
+            "reportedMimeType": "text/plain"
+        },
+        {
+            "source": "testMacro",
+            "file": true,
+            "value": {
+                "name": "foo.csv",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|mimes:txt,csv",
+            "valid": true,
+            "messages": [],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mimeType": "text/csv",
+            "reportedMimeType": "text/csv"
+        },
+        {
+            "source": "testItCanSetDefaultUsing",
+            "file": true,
+            "value": {
+                "name": "foo.png",
+                "bytes": 13631488
+            },
+            "missing": false,
+            "declaration": "file|mimes:txt|max:12288",
+            "valid": false,
+            "messages": [
+                "validation.mimes",
+                "validation.max.file"
+            ],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mimeType": "image/png",
+            "reportedMimeType": "image/png"
+        },
+        {
+            "source": "testItCanSetDefaultUsing",
+            "file": true,
+            "value": {
+                "name": "foo.png",
+                "bytes": 1572864
+            },
+            "missing": false,
+            "declaration": "file|between:1024,2048|image",
+            "valid": true,
+            "messages": [],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mimeType": "image/png",
+            "reportedMimeType": "image/png"
+        },
+        {
+            "source": "testFileSizeConversionWithDifferentUnits",
+            "file": true,
+            "value": {
+                "name": "foo.png",
+                "bytes": 5120000
+            },
+            "missing": false,
+            "declaration": "file|size:5000|image",
+            "valid": true,
+            "messages": [],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mimeType": "image/png",
+            "reportedMimeType": "image/png"
+        },
+        {
+            "source": "testFileSizeConversionWithDifferentUnits",
+            "file": true,
+            "value": {
+                "name": "foo.png",
+                "bytes": 2048000000
+            },
+            "missing": false,
+            "declaration": "file|size:2000000|image",
+            "valid": true,
+            "messages": [],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mimeType": "image/png",
+            "reportedMimeType": "image/png"
+        },
+        {
+            "source": "testFileSizeConversionWithDifferentUnits",
+            "file": true,
+            "value": {
+                "name": "foo.png",
+                "bytes": 1024000000000
+            },
+            "missing": false,
+            "declaration": "file|size:1000000000|image",
+            "valid": true,
+            "messages": [],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "mimeType": "image/png",
+            "reportedMimeType": "image/png"
+        },
+        {
+            "source": "testItUsesTheCorrectValidationMessageForFile",
+            "file": true,
+            "value": {
+                "name": "test.json",
+                "bytes": 14
+            },
+            "missing": false,
+            "declaration": "max:0",
+            "valid": false,
+            "messages": [
+                "validation.max.file"
+            ]
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.name_prefix"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "bail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "nullable|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "file|always_fail|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "always_fail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "sometimes|always_fail|file",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "bail|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "nullable|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "file|always_fail|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "always_fail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "sometimes|always_fail|file",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "bail|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "nullable|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "file|always_fail|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "always_fail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "sometimes|always_fail|file",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.name_prefix"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "bail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "nullable|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.name_prefix"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "file|always_fail|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "always_fail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "sometimes|always_fail|file",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "filename.txt",
+            "missing": false,
+            "declaration": "file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.name_prefix"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "filename.txt",
+            "missing": false,
+            "declaration": "bail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "filename.txt",
+            "missing": false,
+            "declaration": "nullable|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.name_prefix"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "filename.txt",
+            "missing": false,
+            "declaration": "file|always_fail|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "filename.txt",
+            "missing": false,
+            "declaration": "always_fail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": "filename.txt",
+            "missing": false,
+            "declaration": "sometimes|always_fail|file",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "good.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "good.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "bail|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "good.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "nullable|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "good.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|always_fail|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "good.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "always_fail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "good.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "sometimes|always_fail|file",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "bad.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.name_prefix"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "bad.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "bail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.name_prefix"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "bad.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "nullable|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.name_prefix"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "bad.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "file|always_fail|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "bad.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "always_fail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": true,
+            "value": {
+                "name": "bad.txt",
+                "bytes": 1
+            },
+            "missing": false,
+            "declaration": "sometimes|always_fail|file",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": true,
+            "declaration": "file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": true,
+            "declaration": "bail|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": true,
+            "declaration": "nullable|file|name_prefix:good",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": true,
+            "declaration": "file|always_fail|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": true,
+            "declaration": "always_fail|file|name_prefix:good",
+            "valid": false,
+            "messages": [
+                "validation.always_fail"
+            ],
+            "applicationRules": true
+        },
+        {
+            "source": "fileApplicationRuleMatrix",
+            "file": false,
+            "value": null,
+            "missing": true,
+            "declaration": "sometimes|always_fail|file",
+            "valid": true,
+            "messages": [],
+            "applicationRules": true
+        },
+        {
             "source": "fileSizeMatrix",
             "file": true,
             "value": {
@@ -38567,5 +39298,11 @@
         "10xyz",
         "1kb ",
         "1KB"
+    ],
+    "builderExceptions": [
+        {
+            "source": "testFileSizeConversionWithDifferentUnits",
+            "class": "InvalidArgumentException"
+        }
     ]
 }
