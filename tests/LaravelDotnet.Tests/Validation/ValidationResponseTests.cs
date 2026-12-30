@@ -6,6 +6,7 @@ using LaravelDotnet.Support;
 using LaravelDotnet.Validation;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Xunit;
 
 namespace LaravelDotnet.Tests.Validation;
