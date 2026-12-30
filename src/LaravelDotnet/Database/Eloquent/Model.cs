@@ -9,6 +9,29 @@ namespace LaravelDotnet.Database.Eloquent;
 public abstract class Model
 {
     private readonly Dictionary<string, object?> accessorCache = new(StringComparer.Ordinal);
+    private bool mergingAccessors;
+
+    private void MergeCachedAccessors()
+    {
+        if (mergingAccessors) return;
+        mergingAccessors = true;
+        try
+        {
+            foreach (var (key, value) in accessorCache.ToArray())
+                if (AttributeAccessors.TryGetValue(key, out var accessor) && accessor.Set is not null)
+                    StoreAccessorResult(key, accessor.Set(value));
+        }
+        finally { mergingAccessors = false; }
+    }
+
+    private void StoreAccessorResult(string key, object? result)
+    {
+        if (result is IReadOnlyDictionary<string, object?> mapped)
+        {
+            foreach (var (name, item) in mapped) attributes[name] = item;
+        }
+        else attributes[key] = result;
+    }
     private readonly Dictionary<string, object?> relations = new(StringComparer.Ordinal);
 
     public Model SetRelation(string name, object? value)
@@ -310,7 +333,11 @@ public abstract class Model
     }
     public object? GetOriginal(string key, object? defaultValue = null) =>
         original.TryGetValue(key, out var value) ? CastAttribute(key, value) : defaultValue;
-    public IReadOnlyDictionary<string, object?> GetAttributes() => Snapshot(attributes);
+    public IReadOnlyDictionary<string, object?> GetAttributes()
+    {
+        MergeCachedAccessors();
+        return Snapshot(attributes);
+    }
     public IReadOnlyDictionary<string, object?> GetOriginal() => Snapshot(original);
     public IReadOnlyDictionary<string, object?> GetChanges() => Snapshot(changes);
 
@@ -320,12 +347,7 @@ public abstract class Model
         accessorCache.Clear();
         if (AttributeAccessors.TryGetValue(key, out var accessor) && accessor.Set is not null)
         {
-            var result = accessor.Set(value);
-            if (result is IReadOnlyDictionary<string, object?> mapped)
-            {
-                foreach (var (name, item) in mapped) attributes[name] = item;
-            }
-            else attributes[key] = result;
+            StoreAccessorResult(key, accessor.Set(value));
             return this;
         }
         if (key.Contains("->", StringComparison.Ordinal))
@@ -368,7 +390,7 @@ public abstract class Model
         return this;
     }
 
-    public Model SyncOriginal() { original = new(attributes, StringComparer.Ordinal); return this; }
+    public Model SyncOriginal() { MergeCachedAccessors(); original = new(attributes, StringComparer.Ordinal); return this; }
 
     public Model SyncOriginalAttribute(string key)
     {
@@ -376,10 +398,13 @@ public abstract class Model
         return this;
     }
 
-    public IReadOnlyDictionary<string, object?> GetDirty() =>
-        attributes.Where(pair => !original.TryGetValue(pair.Key, out var value) ||
+    public IReadOnlyDictionary<string, object?> GetDirty()
+    {
+        MergeCachedAccessors();
+        return attributes.Where(pair => !original.TryGetValue(pair.Key, out var value) ||
             !Equivalent(CastAttribute(pair.Key, pair.Value), CastAttribute(pair.Key, value)))
             .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+    }
 
     public bool IsDirty(params string[] keys) => ContainsChanges(GetDirty(), keys);
     public bool IsClean(params string[] keys) => !IsDirty(keys);

@@ -6,6 +6,35 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class Address { public string Street { get; set; } = ""; }
+    private sealed class AddressUser : Model
+    {
+        public override string Table => "users";
+        public override bool Timestamps => false;
+        protected override IReadOnlyDictionary<string, ModelAttribute> AttributeAccessors => new Dictionary<string, ModelAttribute>
+        {
+            ["address"] = new(Get: _ => new Address { Street = (string?)GetAttribute("street") ?? "" },
+                Set: value => new Dictionary<string, object?> { ["street"] = ((Address)value!).Street }, Cache: true)
+        };
+    }
+
+    [Fact]
+    public void PersistsChangesInsideCachedValueObjects()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("users", table => { table.Id(); table.String("street"); });
+        var user = new AddressUser();
+        user["street"] = "Original";
+        user.Save(db);
+        var address = Assert.IsType<Address>(user["address"]);
+        address.Street = "Changed";
+        Assert.True(user.IsDirty("street"));
+        Assert.Same(address, user["address"]);
+        user.Save(db);
+        Assert.True(user.IsClean());
+        Assert.Equal("Changed", Model.Find<AddressUser>(db, user.GetKey()!)!["street"]);
+    }
     private sealed class CompositeAccessorUser : Model
     {
         public int Reads { get; private set; }
