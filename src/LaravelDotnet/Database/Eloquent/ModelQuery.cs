@@ -18,13 +18,14 @@ public class ModelQuery<T> where T : Model, new()
     }
 
     public ModelQuery<T> WithBelongsTo<TRelated>(string name, string? foreignKey = null, string? ownerKey = null,
-        Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
+        Action<ModelQuery<TRelated>>? configure = null, ModelDefault<TRelated>? defaultModel = null) where TRelated : Model, new()
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
         ownerKey ??= new TRelated().KeyName;
         foreignKey ??= name + "_" + ownerKey;
         eagerLoads.Add(models =>
         {
+            foreach (var model in models) model.SetRelation(name, defaultModel?.Create(model, EventDispatcher));
             var keys = models.Select(model => model.GetAttribute(foreignKey)).Where(value => value is not null).Distinct().ToArray();
             var related = new ModelQuery<TRelated>(connection, transaction) { EventDispatcher = EventDispatcher };
             related.QueryBuilder.WhereIn(ownerKey, keys);
@@ -35,7 +36,8 @@ public class ModelQuery<T> where T : Model, new()
             foreach (var model in models)
             {
                 var key = model.GetAttribute(foreignKey);
-                model.SetRelation(name, key is null ? null : lookup[MatchKey(key)].FirstOrDefault());
+                var owner = key is null ? null : lookup[MatchKey(key)].FirstOrDefault();
+                if (owner is not null) model.SetRelation(name, owner);
             }
         });
         return this;
@@ -45,14 +47,14 @@ public class ModelQuery<T> where T : Model, new()
 
     public ModelQuery<T> WithHasMany<TRelated>(string name, string? foreignKey = null, string? localKey = null,
         Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
-        => WithHasOneOrMany(name, foreignKey, localKey, configure, false);
+        => WithHasOneOrMany(name, foreignKey, localKey, configure, false, null);
 
     public ModelQuery<T> WithHasOne<TRelated>(string name, string? foreignKey = null, string? localKey = null,
-        Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
-        => WithHasOneOrMany(name, foreignKey, localKey, configure, true);
+        Action<ModelQuery<TRelated>>? configure = null, ModelDefault<TRelated>? defaultModel = null) where TRelated : Model, new()
+        => WithHasOneOrMany(name, foreignKey, localKey, configure, true, defaultModel);
 
     private ModelQuery<T> WithHasOneOrMany<TRelated>(string name, string? foreignKey, string? localKey,
-        Action<ModelQuery<TRelated>>? configure, bool one) where TRelated : Model, new()
+        Action<ModelQuery<TRelated>>? configure, bool one, ModelDefault<TRelated>? defaultModel) where TRelated : Model, new()
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
         var parent = new T();
@@ -60,6 +62,10 @@ public class ModelQuery<T> where T : Model, new()
         localKey ??= parent.KeyName;
         eagerLoads.Add(models =>
         {
+            if (one)
+                foreach (var model in models)
+                    model.SetRelation(name, defaultModel?.Create(model, EventDispatcher,
+                        child => child.SetAttribute(foreignKey, model.GetAttribute(localKey))));
             var keys = models.Select(model => model.GetAttribute(localKey)).Where(value => value is not null).Distinct().ToArray();
             var related = new ModelQuery<TRelated>(connection, transaction) { EventDispatcher = EventDispatcher };
             related.QueryBuilder.WhereIn(foreignKey, keys);
@@ -71,7 +77,8 @@ public class ModelQuery<T> where T : Model, new()
             {
                 var key = model.GetAttribute(localKey);
                 var matches = key is null ? Array.Empty<TRelated>() : lookup[MatchKey(key)].ToArray();
-                model.SetRelation(name, one ? matches.FirstOrDefault() : matches);
+                if (!one) model.SetRelation(name, matches);
+                else if (matches.Length > 0) model.SetRelation(name, matches[0]);
             }
         });
         return this;

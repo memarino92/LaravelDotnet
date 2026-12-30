@@ -4,6 +4,18 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public sealed class BelongsToRelation<T> : ModelQuery<T> where T : Model, new()
 {
+    private ModelDefault<T>? defaultModel;
+    public BelongsToRelation<T> WithDefault(bool enabled = true)
+    { defaultModel = enabled ? ModelDefault<T>.Empty : null; return this; }
+    public BelongsToRelation<T> WithDefault(ModelDefault<T> definition)
+    { ArgumentNullException.ThrowIfNull(definition); defaultModel = definition; return this; }
+    public BelongsToRelation<T> WithDefault(IReadOnlyDictionary<string, object?> attributes) =>
+        WithDefault(ModelDefault<T>.WithAttributes(attributes));
+    public BelongsToRelation<T> WithDefault(Action<T, Model> configure) => WithDefault(ModelDefault<T>.Configure(configure));
+
+    public T? GetResults() => (Child.GetAttribute(ForeignKeyName) is null ? null : First())
+        ?? defaultModel?.Create(Child, EventDispatcher);
+
     public Model Child { get; }
     public string ForeignKeyName { get; }
     public string OwnerKeyName { get; }
