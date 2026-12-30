@@ -24,7 +24,7 @@ public partial class ModelQuery<T> where T : Model, new()
         return models;
     }
 
-    public T FindOrNew(object id) => Find(id) ?? NewModelInstance(new Dictionary<string, object?>());
+    public T FindOrNew(object id) => Find(id) ?? Make();
 
     public T FindOr(object id, Func<T> fallback)
     {
@@ -71,8 +71,9 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         var model = new T { EventDispatcher = EventDispatcher };
         model.MergeCasts(queryCasts);
-        if (force) model.ForceFill(attributes);
-        else model.Fill(attributes);
+        var values = GetCreationAttributes(attributes, force);
+        if (force) model.ForceFill(values);
+        else model.Fill(values);
         if (prepare) PrepareForCreate(model);
         return model;
     }

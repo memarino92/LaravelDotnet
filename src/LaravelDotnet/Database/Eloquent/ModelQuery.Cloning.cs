@@ -24,6 +24,7 @@ public partial class ModelQuery<T> where T : Model, new()
         if (rebind) clone.RebindTransaction(transaction!);
         clone.QueryBuilder = QueryBuilder.Clone();
         clone.queryCasts = new(queryCasts, StringComparer.Ordinal);
+        clone.pendingAttributes = new(pendingAttributes, StringComparer.Ordinal);
         clone.aggregateAliases = new(aggregateAliases, StringComparer.Ordinal);
         clone.onCloneCallbacks = new(onCloneCallbacks);
         clone.eagerLoads = new(StringComparer.Ordinal);

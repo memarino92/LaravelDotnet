@@ -9,6 +9,18 @@ public sealed class MorphToManyRelation<T> : BelongsToManyRelation<T> where T : 
     public new MorphToManyRelation<T> Named(string name, string? inverseName = null)
     { base.Named(name, inverseName); return this; }
 
+    public override MorphToManyRelation<T> WithAttributes(string attribute, object? value, bool asConditions = true)
+    { base.WithAttributes(attribute, value, asConditions); return this; }
+
+    public override MorphToManyRelation<T> WithAttributes(IReadOnlyDictionary<string, object?> attributes, bool asConditions = true)
+    { base.WithAttributes(attributes, asConditions); return this; }
+
+    public override MorphToManyRelation<T> WithPivotValue(string column, object? value)
+    { base.WithPivotValue(column, value); return this; }
+
+    public override MorphToManyRelation<T> WithPivotValue(IReadOnlyDictionary<string, object?> values)
+    { base.WithPivotValue(values); return this; }
+
     public string MorphType { get; }
     public string MorphClass { get; }
     public bool IsInverse { get; }
