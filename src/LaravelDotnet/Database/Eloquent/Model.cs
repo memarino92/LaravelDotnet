@@ -136,6 +136,15 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
             { EventDispatcher = EventDispatcher };
     }
 
+    public HasOneRelation<T> HasOne<T>(DbConnection connection, string? foreignKey = null, string? localKey = null,
+        DbTransaction? transaction = null) where T : Model, new()
+    {
+        localKey ??= KeyName;
+        foreignKey ??= GetForeignKey();
+        return new(this, connection, foreignKey, localKey, transaction)
+            { EventDispatcher = EventDispatcher };
+    }
+
     public BelongsToRelation<T> BelongsTo<T>(DbConnection connection, string? foreignKey = null, string? ownerKey = null,
         DbTransaction? transaction = null, string? relationName = null) where T : Model, new()
     {

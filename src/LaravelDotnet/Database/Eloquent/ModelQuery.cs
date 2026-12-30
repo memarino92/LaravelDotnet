@@ -45,6 +45,14 @@ public class ModelQuery<T> where T : Model, new()
 
     public ModelQuery<T> WithHasMany<TRelated>(string name, string? foreignKey = null, string? localKey = null,
         Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
+        => WithHasOneOrMany(name, foreignKey, localKey, configure, false);
+
+    public ModelQuery<T> WithHasOne<TRelated>(string name, string? foreignKey = null, string? localKey = null,
+        Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
+        => WithHasOneOrMany(name, foreignKey, localKey, configure, true);
+
+    private ModelQuery<T> WithHasOneOrMany<TRelated>(string name, string? foreignKey, string? localKey,
+        Action<ModelQuery<TRelated>>? configure, bool one) where TRelated : Model, new()
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
         var parent = new T();
@@ -62,7 +70,8 @@ public class ModelQuery<T> where T : Model, new()
             foreach (var model in models)
             {
                 var key = model.GetAttribute(localKey);
-                model.SetRelation(name, key is null ? Array.Empty<TRelated>() : lookup[MatchKey(key)].ToArray());
+                var matches = key is null ? Array.Empty<TRelated>() : lookup[MatchKey(key)].ToArray();
+                model.SetRelation(name, one ? matches.FirstOrDefault() : matches);
             }
         });
         return this;

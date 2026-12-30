@@ -236,6 +236,10 @@ Date casts `date`/`immutable_date` return midnight UTC `DateTimeOffset` values. 
 
 `WithBelongsTo<User>("user")` loads owners in one related query and caches matching model instances or null. Its default foreign key is the relation name plus the owner key, such as `user_id`. Supply foreign/owner keys and an optional related-query callback to customize matching. Multiple children of the same owner share the hydrated owner instance.
 
+`parent.HasOne<Profile>(connection).GetResults()` returns the first matching child, or null for a missing child or parent key. The relationship supports the same foreign/local key overrides, `Create`, `Save`, transactions, and `Inverse(name)` as `HasMany`. It does not enforce uniqueness in the database; add a unique foreign-key index when required.
+
+`Model.Query<User>(connection).WithHasOne<Profile>("profile").Get()` loads one child per parent through a batched related query. Unmatched parents cache a loaded null relation. Supply foreign/local keys and a query callback to constrain and order matching rows; the first row in each parent group is selected. Related model soft-delete scopes apply to both direct and eager queries. [Laravel HasOne tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentHasOneTest.php)
+
 Loaded models and model sequences are included recursively by `ToDictionary`/`ToJson`. Relation keys become snake case, and hidden/visible rules apply to the original relation names. Circular references serialize repeated models’ attributes without traversing their relations again.
 
 Override `AttributeAccessors` with `ModelAttribute` getter/setter delegates to transform attribute access and assignment. Getters receive raw stored values, and setters return stored values. Protected `Appends` and instance `Append(names)` include computed getters in serialization. Hidden/visible rules also apply to appended values. Multi-column setter results and accessor caching remain pending.
