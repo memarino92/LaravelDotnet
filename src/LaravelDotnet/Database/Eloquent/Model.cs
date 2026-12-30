@@ -6,8 +6,10 @@ using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public abstract class Model
+public abstract class Model : LaravelDotnet.Routing.IUrlRoutable
 {
+    public virtual string RouteKeyName => KeyName;
+    public object? GetRouteKey(string? bindingField = null) => GetAttribute(bindingField ?? RouteKeyName);
     private readonly Dictionary<string, object?> accessorCache = new(StringComparer.Ordinal);
     private bool mergingAccessors;
 

@@ -6,6 +6,33 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class RoutablePost : Model
+    {
+        public override string Table => "posts";
+        public override string RouteKeyName => "slug";
+        public override bool Timestamps => false;
+    }
+
+    [Fact]
+    public async Task ResolvesEloquentRouteKeysAndExplicitBindingFields()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("posts", table => { table.Id(); table.String("slug"); });
+        var post = new RoutablePost();
+        post["slug"] = "first-post";
+        post.Save(db);
+        LaravelDotnet.Routing.IUrlRoutable routable = post;
+        Assert.Equal("first-post", routable.GetRouteKey());
+        Assert.Equal(1L, routable.GetRouteKey("id"));
+        var resolver = new EloquentRouteModelResolver<RoutablePost>(db);
+        Assert.Equal(1L, (await resolver.ResolveAsync("first-post", null, CancellationToken.None))!.GetKey());
+        Assert.Equal("first-post", (await resolver.ResolveAsync("1", "id", CancellationToken.None))!["slug"]);
+        Assert.Null(await resolver.ResolveAsync("missing", null, CancellationToken.None));
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+        Assert.Throws<OperationCanceledException>(() => resolver.ResolveAsync("1", "id", cancelled.Token));
+    }
     private sealed class Address { public string Street { get; set; } = ""; }
     private sealed class AddressUser : Model
     {
