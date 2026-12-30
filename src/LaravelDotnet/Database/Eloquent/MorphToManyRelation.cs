@@ -10,8 +10,8 @@ public sealed class MorphToManyRelation<T> : BelongsToManyRelation<T> where T : 
 
     private MorphToManyRelation(Model parent, DbConnection connection, string table, string foreignPivotKey,
         string relatedPivotKey, string parentKey, string relatedKey, string morphType, bool inverse,
-        DbTransaction? transaction, bool constrainParent) : base(parent, connection, table, foreignPivotKey,
-            relatedPivotKey, parentKey, relatedKey, transaction, constrainParent)
+        DbTransaction? transaction, bool constrainParent, string? queryAlias, string scopePath) : base(parent, connection, table, foreignPivotKey,
+            relatedPivotKey, parentKey, relatedKey, transaction, constrainParent, queryAlias, scopePath)
     {
         IsInverse = inverse;
         MorphType = morphType;
@@ -22,14 +22,15 @@ public sealed class MorphToManyRelation<T> : BelongsToManyRelation<T> where T : 
 
     internal static MorphToManyRelation<T> CreateMorphRelation(Model parent, DbConnection connection, string name,
         string? table, string? foreignPivotKey, string? relatedPivotKey, string? parentKey, string? relatedKey,
-        string? typeColumn, bool inverse, DbTransaction? transaction, bool constrainParent = true)
+        string? typeColumn, bool inverse, DbTransaction? transaction, bool constrainParent = true,
+        string? queryAlias = null, string scopePath = "r")
     {
         ArgumentException.ThrowIfNullOrEmpty(name);
         var related = new T();
         return new(parent, connection, table ?? LaravelDotnet.Support.Str.Plural(name),
             foreignPivotKey ?? (inverse ? parent.GetForeignKey() : name + "_id"),
             relatedPivotKey ?? (inverse ? name + "_id" : related.GetForeignKey()), parentKey ?? parent.KeyName,
-            relatedKey ?? related.KeyName, typeColumn ?? name + "_type", inverse, transaction, constrainParent)
+            relatedKey ?? related.KeyName, typeColumn ?? name + "_type", inverse, transaction, constrainParent, queryAlias, scopePath)
             { EventDispatcher = parent.EventDispatcher };
     }
 

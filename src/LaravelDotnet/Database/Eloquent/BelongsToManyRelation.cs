@@ -23,7 +23,7 @@ public class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
 
     internal BelongsToManyRelation(Model parent, DbConnection connection, string table, string foreignPivotKey,
         string relatedPivotKey, string parentKey, string relatedKey, DbTransaction? transaction,
-        bool constrainParent = true) : base(connection, transaction)
+        bool constrainParent = true, string? queryAlias = null, string scopePath = "r") : base(connection, transaction, queryAlias, scopePath)
     {
         Parent = parent;
         PivotTable = table;
@@ -33,7 +33,7 @@ public class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
         RelatedKey = relatedKey;
         this.connection = connection;
         this.transaction = transaction;
-        relatedTable = new T().Table;
+        relatedTable = QueryTable;
         QueryBuilder.Join(table, relatedTable + "." + relatedKey, table + "." + relatedPivotKey)
             .WhereNotNull(table + "." + foreignPivotKey).Select(relatedTable + ".*");
         if (constrainParent) QueryBuilder.Where(table + "." + foreignPivotKey, parent.GetAttribute(parentKey));
@@ -42,14 +42,14 @@ public class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
 
     internal static BelongsToManyRelation<T> CreateRelation(Model parent, DbConnection connection, string? table,
         string? foreignPivotKey, string? relatedPivotKey, string? parentKey, string? relatedKey,
-        DbTransaction? transaction, bool constrainParent = true)
+        DbTransaction? transaction, bool constrainParent = true, string? queryAlias = null, string scopePath = "r")
     {
         var related = new T();
         table ??= string.Join("_", new[] { Model.SnakeName(parent.GetType().Name), Model.SnakeName(typeof(T).Name) }
             .Order(StringComparer.Ordinal));
         return new(parent, connection, table, foreignPivotKey ?? parent.GetForeignKey(),
             relatedPivotKey ?? related.GetForeignKey(), parentKey ?? parent.KeyName, relatedKey ?? related.KeyName,
-            transaction, constrainParent) { EventDispatcher = parent.EventDispatcher };
+            transaction, constrainParent, queryAlias, scopePath) { EventDispatcher = parent.EventDispatcher };
     }
 
     public BelongsToManyRelation<T> WithPivot(params string[] columns)
