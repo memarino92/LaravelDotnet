@@ -180,6 +180,8 @@ Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define gen
 
 `table.Index(new[] { "team_id", "email" }, "team_email_lookup")` creates a named index. Omit its name for the conventional table/columns/index name. `table.Unique(new[] { "email" }, "unique_email")` creates a named unique index. Both work in `Create` and `Table` callbacks. Table creation and its indexes execute atomically.
 
+`RenameColumn(table, from, to)` renames a column and lets SQLite update dependent indexes. `DropColumns(table, columns)` removes a batch atomically. `DropIndex(name)` removes an index and accepts schema-qualified names. SQLite rejects operations that violate dependent constraints.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

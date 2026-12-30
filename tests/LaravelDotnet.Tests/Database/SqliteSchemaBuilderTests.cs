@@ -7,6 +7,30 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void RenamesAndDropsColumnsAndIndexes()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("users", table =>
+        {
+            table.Id();
+            table.String("name");
+            table.Text("notes").Nullable();
+            table.Index(new[] { "name" }, "name_lookup");
+        });
+        schema.RenameColumn("users", "name", "display\"name");
+        Assert.True(schema.HasColumn("users", "display\"name"));
+        Assert.True(schema.HasIndex("users", new[] { "display\"name" }));
+        Assert.Throws<SqliteException>(() => schema.DropColumns("users", "notes", "missing"));
+        Assert.True(schema.HasColumn("users", "notes"));
+        schema.DropIndex("name_lookup");
+        Assert.False(schema.HasIndex("users", "name_lookup"));
+        schema.DropColumns("users", "notes", "display\"name");
+        Assert.Equal(new[] { "id" }, schema.GetColumnListing("users"));
+    }
+
+    [Fact]
     public void CreatesNamedIndexesAtomicallyWithTables()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

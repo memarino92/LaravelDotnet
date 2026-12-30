@@ -53,6 +53,31 @@ public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? 
         }
     }
 
+    public void RenameColumn(string table, string from, string to)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(from);
+        ArgumentException.ThrowIfNullOrEmpty(to);
+        Execute("alter table " + WrapTable(table) + " rename column " + Quote(from) + " to " + Quote(to));
+    }
+
+    public void DropColumns(string table, params string[] columns)
+    {
+        ArgumentNullException.ThrowIfNull(columns);
+        var target = WrapTable(table);
+        var statements = columns.Select(column =>
+        {
+            ArgumentException.ThrowIfNullOrEmpty(column);
+            return "alter table " + target + " drop column " + Quote(column);
+        }).ToArray();
+        ExecuteStatements(statements);
+    }
+
+    public void DropIndex(string name)
+    {
+        var (schema, index) = Parse(name);
+        Execute("drop index " + Quote(schema) + "." + Quote(index));
+    }
+
     public void Drop(string table) => Execute("drop table " + WrapTable(table));
 
     public void DropIfExists(string table) => Execute("drop table if exists " + WrapTable(table));
