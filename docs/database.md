@@ -136,6 +136,8 @@ Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. Fo
 
 `GetCountForPagination(connection)` returns the total before the page’s limit, offset, and ordering. Grouped queries count matching groups through a subquery, retaining HAVING filters and projection bindings. The original query remains available to fetch its page. Supply a column to count its non-null values or distinct values when `Distinct()` is set.
 
+`Paginate(connection, perPage: 15, page: 2)` fetches a page and returns a `LengthAwarePaginator` containing items, total, current and last page, item positions, and navigation flags. It applies the page limit to the builder. The generic paginator can also wrap an existing item sequence.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
