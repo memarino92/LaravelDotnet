@@ -104,14 +104,21 @@ public sealed class SqliteQueryBuilder(string table)
         return sql;
     }
 
-    private string? modelScope;
-    internal void SetModelNullScope(string? column, bool notNull = false) =>
-        modelScope = column is null ? null : Wrap(column) + (notNull ? " is not null" : " is null");
+    private readonly Dictionary<string, string> modelScopes = new(StringComparer.Ordinal);
+    internal void SetModelNullScope(string? column, bool notNull = false, string scopeName = "model")
+    {
+        if (column is null) modelScopes.Remove(scopeName);
+        else modelScopes[scopeName] = Wrap(column) + (notNull ? " is not null" : " is null");
+    }
 
     private string CompileFilter()
     {
         var filter = string.Join(" ", predicates);
-        if (modelScope is not null) filter = filter.Length == 0 ? modelScope : "(" + filter + ") and " + modelScope;
+        if (modelScopes.Count > 0)
+        {
+            var scopes = string.Join(" and ", modelScopes.Values);
+            filter = filter.Length == 0 ? scopes : "(" + filter + ") and " + scopes;
+        }
         return filter.Length == 0 ? "" : " where " + filter;
     }
 

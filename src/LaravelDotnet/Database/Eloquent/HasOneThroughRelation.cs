@@ -1,0 +1,24 @@
+using System.Data.Common;
+
+namespace LaravelDotnet.Database.Eloquent;
+
+public sealed class HasOneThroughRelation<T, TThrough> : HasOneOrManyThroughRelation<T, TThrough>
+    where T : Model, new() where TThrough : Model, new()
+{
+    private ModelDefault<T>? defaultModel;
+    internal HasOneThroughRelation(Model parent, DbConnection connection, string? firstKey, string? secondKey,
+        string? localKey, string? secondLocalKey, DbTransaction? transaction, bool constrainParent = true)
+        : base(parent, connection, firstKey, secondKey, localKey, secondLocalKey, transaction, constrainParent) { }
+
+    public new HasOneThroughRelation<T, TThrough> WithTrashedParents(bool include = true)
+    { base.WithTrashedParents(include); return this; }
+    public HasOneThroughRelation<T, TThrough> WithDefault(bool enabled = true)
+    { defaultModel = enabled ? ModelDefault<T>.Empty : null; return this; }
+    public HasOneThroughRelation<T, TThrough> WithDefault(ModelDefault<T> definition)
+    { ArgumentNullException.ThrowIfNull(definition); defaultModel = definition; return this; }
+    public HasOneThroughRelation<T, TThrough> WithDefault(IReadOnlyDictionary<string, object?> attributes) =>
+        WithDefault(ModelDefault<T>.WithAttributes(attributes));
+    public HasOneThroughRelation<T, TThrough> WithDefault(Action<T, Model> configure) => WithDefault(ModelDefault<T>.Configure(configure));
+    public T? GetResults() => (Parent.GetAttribute(LocalKey) is null ? null : First())
+        ?? defaultModel?.Create(Parent, EventDispatcher);
+}

@@ -1,0 +1,14 @@
+using System.Data.Common;
+
+namespace LaravelDotnet.Database.Eloquent;
+
+public sealed class HasManyThroughRelation<T, TThrough> : HasOneOrManyThroughRelation<T, TThrough>
+    where T : Model, new() where TThrough : Model, new()
+{
+    internal HasManyThroughRelation(Model parent, DbConnection connection, string? firstKey, string? secondKey,
+        string? localKey, string? secondLocalKey, DbTransaction? transaction, bool constrainParent = true)
+        : base(parent, connection, firstKey, secondKey, localKey, secondLocalKey, transaction, constrainParent) { }
+
+    public new HasManyThroughRelation<T, TThrough> WithTrashedParents(bool include = true)
+    { base.WithTrashedParents(include); return this; }
+}

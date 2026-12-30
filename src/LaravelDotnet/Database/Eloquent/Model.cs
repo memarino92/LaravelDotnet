@@ -164,6 +164,16 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
             { EventDispatcher = EventDispatcher };
     }
 
+    public HasManyThroughRelation<T, TThrough> HasManyThrough<T, TThrough>(DbConnection connection,
+        string? firstKey = null, string? secondKey = null, string? localKey = null, string? secondLocalKey = null,
+        DbTransaction? transaction = null) where T : Model, new() where TThrough : Model, new() =>
+        new(this, connection, firstKey, secondKey, localKey, secondLocalKey, transaction);
+
+    public HasOneThroughRelation<T, TThrough> HasOneThrough<T, TThrough>(DbConnection connection,
+        string? firstKey = null, string? secondKey = null, string? localKey = null, string? secondLocalKey = null,
+        DbTransaction? transaction = null) where T : Model, new() where TThrough : Model, new() =>
+        new(this, connection, firstKey, secondKey, localKey, secondLocalKey, transaction);
+
     public MorphManyRelation<T> MorphMany<T>(DbConnection connection, string name, string? typeColumn = null,
         string? idColumn = null, string? localKey = null, DbTransaction? transaction = null) where T : Model, new()
     {
