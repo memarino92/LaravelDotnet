@@ -43,6 +43,10 @@ public static class AuthorizationExtensions
         return services;
     }
 
+    public static RouteHandlerBuilder WithAbility(this RouteHandlerBuilder route, Enum ability,
+        Func<EndpointFilterInvocationContext, object?[]>? arguments = null) =>
+        route.WithAbility(Gate.AbilityName(ability), arguments);
+
     public static RouteHandlerBuilder WithAbility(this RouteHandlerBuilder route, string ability,
         Func<EndpointFilterInvocationContext, object?[]>? arguments = null)
     {
