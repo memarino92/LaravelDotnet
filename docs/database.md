@@ -186,7 +186,9 @@ Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define gen
 
 ## Running migrations
 
-`Migration` pairs a unique name with Up/Down callbacks receiving a connection and transaction. `new SqliteMigrator(connection).Run(migrations)` sorts by name, skips applied migrations, and records each successful Up callback in the same transaction. A failed migration rolls back its schema/data and history. Previously completed migrations remain applied. Pass `step: true` for one batch per migration. Rollback orchestration remains pending.
+`Migration` pairs a unique name with Up/Down callbacks receiving a connection and transaction. `new SqliteMigrator(connection).Run(migrations)` sorts by name, skips applied migrations, and records each successful Up callback in the same transaction. A failed migration rolls back its schema/data and history. Previously completed migrations remain applied. Pass `step: true` for one batch per migration.
+
+`Rollback(migrations)` runs Down callbacks for the latest batch in reverse migration-name order. Pass `steps` to select that many migrations across batches. Each Down callback and history deletion commit together. Missing migration definitions are skipped and retain their history. Failed Down callbacks roll back their own changes.
 
 ## Migration history
 
