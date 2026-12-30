@@ -22,7 +22,7 @@ public sealed class SqliteSchemaBuilderTests
         Assert.False(schema.HasIndex("users", new[] { "email", "team" }));
         Assert.False(schema.HasIndex("users", "users_team_email", "unique"));
         Assert.True(schema.HasIndex("memberships", new[] { "user_id", "team_id" }, "primary"));
-        Assert.Single(schema.GetIndexes("memberships").Where(index => index.Primary));
+        Assert.Single(schema.GetIndexes("memberships"), index => index.Primary);
         Assert.Empty(schema.GetIndexes("missing"));
     }
 
