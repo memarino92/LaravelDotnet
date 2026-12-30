@@ -1,5 +1,5 @@
 #requires -Version 7.3
-param([switch] $Check, [string] $Php = 'php', [string] $Suite)
+param([switch] $Check, [string] $Php = 'php', [string] $Suite, [string] $Python = 'python')
 $ErrorActionPreference = 'Stop'
 $upstream = Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable
 $suites = if ($Suite) { $Suite } else { $upstream.fixtures.Keys }
@@ -21,8 +21,9 @@ try {
             }
         }
         $generated = Join-Path $scratch.FullName "$name.json"
-        & $Php (Join-Path $PSScriptRoot $spec.exporter) $scratch.FullName $generated
-        if ($LASTEXITCODE -ne 0) { throw "PHP export failed for $name." }
+        $runtime = if ($spec.runtime -eq 'python') { $Python } else { $Php }
+        & $runtime (Join-Path $PSScriptRoot $spec.exporter) $scratch.FullName $generated
+        if ($LASTEXITCODE -ne 0) { throw "Fixture export failed for $name." }
         if ($Check -and (Get-FileHash $generated).Hash -ne (Get-FileHash $destinations[$name]).Hash) {
             throw "Fixture $name has changed. Run tools/fixtures.ps1 and review the diff."
         }

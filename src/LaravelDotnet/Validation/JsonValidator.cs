@@ -18,7 +18,7 @@ public sealed partial class JsonValidator
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
         RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
-        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json
+        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -123,6 +123,8 @@ public sealed partial class JsonValidator
             return new Check(Rule.RequiredArrayKeys, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
         if (name is "in_array_keys" or "inarraykeys")
             return new Check(Rule.InArrayKeys, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
+        if (name == "url")
+            return new Check(Rule.Url, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
         if (name == "decimal")
             return new Check(Rule.Decimal, Places: DecimalPlaces.Parse(colon < 0 ? "" : token[(colon + 1)..]));
         if (name is "min" or "max" or "between" or "size" or "digits" or "digits_between" or "min_digits" or "max_digits")
@@ -235,6 +237,7 @@ public sealed partial class JsonValidator
                 Rule.String when kind != JsonValueKind.String => "must be a string.",
                 Rule.Json when kind != JsonValueKind.True && !Str.IsJson(TextOrNumber(value)) =>
                     "must be a valid JSON string.",
+                Rule.Url when kind != JsonValueKind.String || !Str.IsUrl(value.GetString(), check.Keys!) => "must be a valid URL.",
                 Rule.Ulid when kind != JsonValueKind.String || !Str.IsUlid(value.GetString()) => "must be a valid ULID.",
                 Rule.Uuid when kind != JsonValueKind.String || !Str.IsUuid(value.GetString(), check.UuidVersion) =>
                     "must be a valid UUID.",

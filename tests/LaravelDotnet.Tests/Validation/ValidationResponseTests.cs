@@ -12,6 +12,22 @@ namespace LaravelDotnet.Tests.Validation;
 
 public class ValidationResponseTests
 {
+    [Fact]
+    public async Task UrlProtocolRulesReturnFieldErrorsBeforeCallingHandler()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/links", (JsonElement input) => { calls++; return input.GetProperty("url").GetString(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["url"] = "required|url:https,foo" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/links", new { url = "http://laravel.com" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "The url field must be a valid URL." }, errors!.Errors["url"]);
+        using var valid = await client.PostAsJsonAsync("/links", new { url = "foo://bar" });
+        Assert.Equal(HttpStatusCode.OK, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
