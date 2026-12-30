@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Validation;
 
@@ -29,7 +30,7 @@ public static class ValidationEndpointExtensions
                     if (input.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object))
                         return ValueTask.FromResult<object?>(Results.BadRequest("Expected a JSON object or array."));
 
-                    var errors = validator.Validate(input);
+                    var errors = validator.Validate(input, () => invocation.HttpContext.RequestServices.GetService<IPresenceVerifier>());
                     return errors.Count == 0 ? next(invocation) :
                         ValueTask.FromResult<object?>(Results.Json(ValidationErrorResponse.FromMessages(errors),
                             statusCode: StatusCodes.Status422UnprocessableEntity));

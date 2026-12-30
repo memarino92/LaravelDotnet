@@ -33,6 +33,7 @@ public sealed partial class JsonValidator
                 {
                     var expansion = new ValidationRun(snapshot, [field], run.Messages);
                     Visit(field, 0, new string[field.Path.Length], snapshot, expansion);
+                    run.WildcardAttributes.UnionWith(expansion.WildcardAttributes);
                     foreach (var source in expansion.Resolved)
                     {
                         var itemPath = field.Path[^1].Wildcard || source.Path.Length == 1 ? source.Path : source.Path[..^1];
@@ -55,6 +56,7 @@ public sealed partial class JsonValidator
             Others = check.Others?.Select(BindPath).ToArray(),
             Condition = check.Condition is { } condition ? new ValueCondition(BindPath(condition.Other), condition.Values) : null,
             DistinctPath = check.Kind == Rule.Distinct ? source.Path : check.DistinctPath,
+            Database = check.Database?.Bind(source, path),
             Parameters = check.Custom?.IsDependent == true ? check.Parameters!.Select(parameter => (string?)string.Join('.',
                 ResolveOtherPath(ParsePath(parameter ?? ""), source, path).Select(key => key.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : check.Parameters
         }).ToArray();

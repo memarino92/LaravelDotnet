@@ -75,14 +75,19 @@ public sealed class SqlitePresenceVerifier : IPresenceVerifier
         foreach (var (key, value) in conditions)
         {
             if (value is Action<SqliteQueryBuilder> callback) { query.Where(callback); continue; }
-            var expression = Column(key, castJson: false);
-            switch (value)
-            {
-                case "NULL": query.WhereRaw(expression + " is null"); break;
-                case "NOT_NULL": query.WhereRaw(expression + " is not null"); break;
-                case string text when text.StartsWith('!'): Equal(query, expression, text[1..], "!="); break;
-                default: Equal(query, expression, value); break;
-            }
+            AddCondition(query, key, value);
+        }
+    }
+
+    internal static void AddCondition(SqliteQueryBuilder query, string key, object? value)
+    {
+        var expression = Column(key, castJson: false);
+        switch (value)
+        {
+            case "NULL": query.WhereRaw(expression + " is null"); break;
+            case "NOT_NULL": query.WhereRaw(expression + " is not null"); break;
+            case string text when text.StartsWith('!'): Equal(query, expression, text[1..], "!="); break;
+            default: Equal(query, expression, value); break;
         }
     }
 

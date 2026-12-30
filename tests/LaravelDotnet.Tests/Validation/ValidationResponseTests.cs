@@ -311,6 +311,34 @@ public class ValidationResponseTests
         Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls); Assert.Equal(1, replacements);
     }
 
+    [Fact]
+    public async Task DatabaseRulesResolveAVerifierLazilyAndOncePerRequest()
+    {
+        using var connection = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); connection.Open();
+        using (var command = connection.CreateCommand())
+        { command.CommandText = "create table users(id integer primary key); insert into users values (1)"; command.ExecuteNonQuery(); }
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        var resolutions = 0; var calls = 0;
+        Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions.AddTransient<IPresenceVerifier>(builder.Services, _ =>
+        { Interlocked.Increment(ref resolutions); return new SqlitePresenceVerifier(connection); });
+        await using var app = builder.Build();
+        app.MapLaravelPost("/members", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["id"] = "integer|exists:users,id", ["other"] = "exists:users,id" });
+        app.MapLaravelPost("/configured-members", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["id"] = "exists:users,id" }, options => options.PresenceVerifier = new SqlitePresenceVerifier(connection));
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalidType = await client.PostAsJsonAsync("/members", new { id = "bad" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalidType.StatusCode); Assert.Equal(0, resolutions);
+        using var missing = await client.PostAsJsonAsync("/members", new { id = 99, other = 1 });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, missing.StatusCode); Assert.Equal(1, resolutions);
+        var errors = await missing.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "The selected id is invalid." }, errors!.Errors["id"]);
+        using var valid = await client.PostAsJsonAsync("/members", new { id = 1, other = 1 });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(2, resolutions);
+        using var configured = await client.PostAsJsonAsync("/configured-members", new { id = 1 });
+        Assert.Equal(HttpStatusCode.NoContent, configured.StatusCode); Assert.Equal(2, resolutions); Assert.Equal(2, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
