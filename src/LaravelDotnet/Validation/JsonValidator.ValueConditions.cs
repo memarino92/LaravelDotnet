@@ -48,9 +48,7 @@ public sealed partial class JsonValidator
 
     private static bool ConditionMatches(ValueCondition condition, string[] keys, JsonElement other, ValidationRun run)
     {
-        var boolean = other.ValueKind is JsonValueKind.True or JsonValueKind.False ||
-            !run.RemovedRules.Contains(JsonSerializer.Serialize(keys)) && run.Fields.Any(candidate => candidate.ConvertsBoolean
-            && candidate.Path.Length == keys.Length && candidate.Path.Select((segment, index) => segment.Wildcard || segment.Name == keys[index]).All(match => match));
+        var boolean = other.ValueKind is JsonValueKind.True or JsonValueKind.False || HasBooleanRule(keys, run);
         var isNull = other.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined;
         var plain = JsonData.ConvertJson(other);
         return condition.Values.Any(expected =>
@@ -60,6 +58,9 @@ public sealed partial class JsonValidator
             return Arr.ValuesEqual(plain, candidate, strict: isNull || other.ValueKind is JsonValueKind.True or JsonValueKind.False);
         });
     }
+    private static bool HasBooleanRule(string[] keys, ValidationRun run) =>
+        !run.RemovedRules.Contains(JsonSerializer.Serialize(keys)) && run.Fields.Any(candidate => candidate.ConvertsBoolean
+            && candidate.Path.Length == keys.Length && candidate.Path.Select((segment, index) => segment.Wildcard || segment.Name == keys[index]).All(match => match));
 
     private static string DisplayConditionValue(object? value) => value switch
     {

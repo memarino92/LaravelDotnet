@@ -43,6 +43,7 @@ public sealed class FileValidator
             foreach (var pair in options.Attributes) target.Attributes[pair.Key] = pair.Value;
             foreach (var pair in options.Values) target.Values[pair.Key] = pair.Value;
             foreach (var pair in options.Replacers) target.Replacers[pair.Key] = pair.Value;
+            foreach (var policy in policies.Where(policy => policy.Policy.ConvertsBoolean)) target.NativeBooleanAttributes.Add(policy.Key);
             foreach (var policy in policies) target.CustomRules[policy.Name] = new JsonValidationRule(policy.Policy.Validate, implicitRule: true);
         });
     }
@@ -71,18 +72,20 @@ internal sealed partial class FilePolicy
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
     private readonly bool nullable, bail, sometimes;
+    internal bool ConvertsBoolean { get; }
     public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules)
     {
         this.mimeTypeGuesser = mimeTypeGuesser;
         this.dimensionsReader = dimensionsReader;
+        ConvertsBoolean = declarations.OfType<string>().SelectMany(declaration => declaration.Split('|')).Contains("boolean", StringComparer.Ordinal);
         constraints = declarations.SelectMany(declaration => declaration is JsonValidationRule custom
             ? new[] { new Constraint(custom.MessageName ?? "custom", [], [], custom, []) }
             : ((string)declaration).Split('|', StringSplitOptions.RemoveEmptyEntries).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
         {
             var colon = token.IndexOf(':');
-            var name = AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString());
+            var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes") && !IsReferencePresence(name))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array") && !IsReferencePresence(name) && !IsValuePresence(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, [], applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -138,7 +141,7 @@ internal sealed partial class FilePolicy
             if (rule.Name is "bail" or "nullable" or "sometimes") continue;
             var implicitPresence = IsImplicitPresence(rule.Name);
             if (!implicitPresence && (missing || blank || nullable && value is null)) continue;
-            var references = IsReferencePresence(rule.Name) ? context.BindNativeReferences(rule.Parameters) : null;
+            var references = IsReferencePresence(rule.Name) || IsValuePresence(rule.Name) ? context.BindNativeReferences(rule.Parameters) : null;
             string? error = null;
             switch (rule.Name)
             {
@@ -158,6 +161,8 @@ internal sealed partial class FilePolicy
                     if (!Empty()) error = "The :attribute field is prohibited.";
                     break;
                 case "file": if (file is null) error = "The :attribute field must be a file."; break;
+                case "boolean": if (!NativeBoolean(value, rule.Parameters)) error = "The :attribute field must be true or false."; break;
+                case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
                 case "extensions":
                     var extension = file is null ? "" : Extension(file.FileName);
                     if (file is null || BlocksPhp(file, rule.Parameters) || !rule.Parameters.Any(parameter => Arr.ValuesEqual(extension, parameter, strict: false)))
@@ -204,7 +209,7 @@ internal sealed partial class FilePolicy
                 default:
                     if (references is not null)
                     {
-                        error = ReferencePresenceError(rule.Name, references, context, missing, value);
+                        error = IsValuePresence(rule.Name) ? ValuePresenceError(rule.Name, references, context, missing, value) : ReferencePresenceError(rule.Name, references, context, missing, value);
                         break;
                     }
                     var size = file is null ? JsonValidator.NativeFileMeasure(context.Value) : file.Length / 1024m;

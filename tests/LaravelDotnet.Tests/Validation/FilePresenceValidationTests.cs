@@ -9,6 +9,7 @@ public sealed class FilePresenceValidationTests
 {
     public static IEnumerable<object[]> LaravelCases() => ReadCases("file-presence-validation.json");
     public static IEnumerable<object[]> DependentCases() => ReadCases("dependent-file-presence.json");
+    public static IEnumerable<object[]> ValueCases() => ReadCases("value-file-presence.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -21,18 +22,24 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(DependentCases))]
     public void NativeDependentPresenceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(ValueCases))]
+    public void NativeValuePresenceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
         var row = fixture.RootElement;
         var input = row.GetProperty("input").ValueKind == JsonValueKind.Array ? new Dictionary<string, object?>() : (Dictionary<string, object?>)Native(row.GetProperty("input"))!;
-        var rules = row.GetProperty("rules").EnumerateObject().ToDictionary(property => property.Name, property => property.Value.GetString()!);
+        var rules = row.GetProperty("rules").EnumerateObject().ToDictionary(property => property.Name, property => Declaration(property.Value));
         var defaultMessages = row.TryGetProperty("useDefaultMessages", out var defaults) && defaults.GetBoolean();
         var validator = new FileValidator(rules, options =>
         {
             if (!defaultMessages && row.TryGetProperty("templates", out var templates)) foreach (var template in templates.EnumerateObject()) options.Messages[template.Name] = template.Value.GetString()!;
-            if (!defaultMessages && row.TryGetProperty("customMessages", out var messages)) foreach (var message in messages.EnumerateObject()) options.Messages[message.Name] = message.Value.GetString()!;
+            if (!defaultMessages && row.TryGetProperty("customMessages", out var messages) && messages.ValueKind == JsonValueKind.Object) foreach (var message in messages.EnumerateObject()) options.Messages[message.Name] = message.Value.GetString()!;
             if (row.TryGetProperty("attributes", out var attributes) && attributes.ValueKind == JsonValueKind.Object) foreach (var attribute in attributes.EnumerateObject()) options.Attributes[attribute.Name] = attribute.Value.GetString()!;
+            if (row.TryGetProperty("values", out var values) && values.ValueKind == JsonValueKind.Object) foreach (var field in values.EnumerateObject()) options.Values[field.Name] = field.Value.ValueKind == JsonValueKind.Array
+                ? field.Value.EnumerateArray().Select((alias, index) => KeyValuePair.Create(index.ToString(System.Globalization.CultureInfo.InvariantCulture), alias.GetString()!)).ToDictionary()
+                : field.Value.EnumerateObject().ToDictionary(alias => alias.Name, alias => alias.Value.GetString()!);
         });
         if (row.TryGetProperty("exception", out var exception))
         {
@@ -161,14 +168,43 @@ public sealed class FilePresenceValidationTests
         var stopped = new FileValidator(new Dictionary<string, string> { ["a"] = "present", ["b"] = "present" }, options => options.StopOnFirstFailure = true);
         Assert.Equal(new[] { "a" }, stopped.Validate(new Dictionary<string, object?>()).ToDictionary().Keys);
     }
+    [Fact]
+    public void ValueConditionsSnapshotBooleanHintsAndStopImplicitFailures()
+    {
+        var flag = new FileValidationRule().Rules("boolean");
+        var calls = 0;
+        var later = new JsonValidationRule(_ => calls++);
+        var declarations = new Dictionary<string, FileValidationRule>
+        {
+            ["flag"] = flag, ["upload"] = new FileValidationRule().Nullable().Rules("required_if:flag,true", later)
+        };
+        // A fluent flag also has a file constraint; only the conditional's result matters here.
+        var validator = new FileValidator(declarations);
+        flag.Rules("prohibited"); declarations.Clear();
+        var errors = validator.Validate(new Dictionary<string, object?> { ["flag"] = "1" });
+        Assert.Equal(new[] { "The upload field is required when flag is 1." }, errors.ToDictionary()["upload"]);
+        Assert.Equal(0, calls);
+        var file = new MetadataFile("x", 0);
+        foreach (var bail in new[] { false, true })
+        {
+            calls = 0;
+            var policy = new FileValidationRule().Rules("prohibited_if:flag,enabled", later);
+            if (bail) policy.Bail();
+            var prohibited = new FileValidator(new Dictionary<string, FileValidationRule> { ["upload"] = policy });
+            Assert.Equal(1, prohibited.Validate(new Dictionary<string, object?> { ["flag"] = "enabled", ["upload"] = file }).Count);
+            Assert.Equal(bail ? 0 : 1, calls);
+        }
+    }
+    private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;
     private static object? Native(JsonElement value) => value.ValueKind switch
     {
+        JsonValueKind.Object when value.TryGetProperty("$float", out var number) => number.GetDouble(),
         JsonValueKind.Object when value.TryGetProperty("$emptyPathFile", out _) => null,
         JsonValueKind.Object when value.TryGetProperty("$file", out _) => new MetadataFile(value.GetProperty("name").GetString()!, value.GetProperty("length").GetInt64()),
         JsonValueKind.Object when value.TryGetProperty("$countable", out var count) => Enumerable.Repeat<object?>(null, count.GetInt32()).ToList(),
         JsonValueKind.Object => value.EnumerateObject().ToDictionary(property => property.Name, property => Native(property.Value)),
         JsonValueKind.Array => value.EnumerateArray().Select(Native).ToArray(),
-        JsonValueKind.String => value.GetString(), JsonValueKind.Number => value.GetDouble(),
+        JsonValueKind.String => value.GetString(), JsonValueKind.Number => value.TryGetInt64(out var integer) ? (object)integer : value.GetDouble(),
         JsonValueKind.True => true, JsonValueKind.False => false, _ => null
     };
     private sealed class MetadataFile(string filename, long length) : IFormFile

@@ -58,13 +58,20 @@ public sealed partial class JsonValidator
             "required_without" => Rule.RequiredWithout, "required_without_all" => Rule.RequiredWithoutAll,
             "present_with" => Rule.PresentWith, "present_with_all" => Rule.PresentWithAll,
             "missing_with" => Rule.MissingWith, "missing_with_all" => Rule.MissingWithAll,
-            "prohibits" => Rule.Prohibits, _ => kind
+            "prohibits" => Rule.Prohibits,
+            "required_if" => Rule.RequiredIf, "required_unless" => Rule.RequiredUnless,
+            "present_if" => Rule.PresentIf, "present_unless" => Rule.PresentUnless,
+            "missing_if" => Rule.MissingIf, "missing_unless" => Rule.MissingUnless,
+            "prohibited_if" => Rule.ProhibitedIf, "prohibited_unless" => Rule.ProhibitedUnless,
+            "boolean" => Rule.Boolean, "array" => Rule.Array, _ => kind
         };
         var references = HasPresenceReferences(kind)
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
         var limit = kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null;
+        var condition = kind is Rule.RequiredIf or Rule.RequiredUnless or Rule.PresentIf or Rule.PresentUnless or Rule.MissingIf or Rule.MissingUnless or Rule.ProhibitedIf or Rule.ProhibitedUnless
+            ? new ValueCondition(ParsePath(parameters[0] ?? ""), parameters[1..]) : null;
         if (limit is not null) limit = limit with { LowerText = parameters[0]!, UpperText = parameters[^1]! };
-        var check = new Check(kind, Size: limit, Others: references,
+        var check = new Check(kind, Size: limit, Others: references, Condition: condition,
             Name: name, MessageParameters: parameters);
         var field = nativeValue is IFormFile ? new Field(source.Path, [new Check(Rule.File)], false) : source;
         return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true);

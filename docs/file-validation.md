@@ -76,6 +76,25 @@ These checks use original uploads, so a selected zero-byte file can trigger anot
 
 Reference-list messages join labels with ` / `. Required/present/missing families replace `:values`, `:Values` and `:VALUES`; `prohibits` replaces the corresponding `:other` variants. Referenced labels are inserted after positional replacement, so a `:position` inside another field's label remains literal. Use a static label for references when that is the intended message. Application replacers receive the bound reference parameters. Present/missing dependency rules require at least one parameter when evaluated; `sometimes` can skip evaluation on a missing field. Parameterless `required_with_all` and `required_without_all` retain Laravel's empty-list behavior and require a nonempty value.
 
+### Value-conditioned presence
+
+`required_if:flag,value` / `required_unless:flag,value` require a nonempty value when the flag matches / does not match. `present_if` / `present_unless` require the key under those conditions; `missing_if` / `missing_unless` forbid the key. `prohibited_if` / `prohibited_unless` forbid a nonempty value. Multiple comparison values are allowed. All eight rules require a reference and at least one comparison value when evaluated.
+
+```csharp
+var conditional = new FileValidator(new Dictionary<string, string>
+{
+    ["rows.*.enabled"] = "boolean",
+    ["rows.*.receipt"] = "required_if:rows.*.enabled,true|file",
+    ["privateUpload"] = "prohibited_unless:access,internal"
+});
+```
+
+Conditions read the original typed input. Laravel's loose comparison applies to ordinary scalar values; actual boolean/null flags use strict comparisons after converting literal `true`, `false` or `null`. A flag declared with the exact bare `boolean` token also converts lowercase boolean comparison parameters. `boolean:strict`, `bool` and differently cased declarations validate boolean types but do not provide that conversion hint. `required_if` skips a missing reference; the other families compare it as null. Wildcards bind both references and comparison parameters to the same row.
+
+Native `boolean` accepts booleans, integer 0/1 and strings `"0"`/`"1"`; `boolean:strict` accepts only booleans. Floating-point 0/1 are rejected. Native `array` accepts maps/lists and optional allowed keys. These declarations allow mixed multipart flags and uploads in one validator. A file reference remains an object for conditions, rather than the JSON null used for transport: boolean comparisons can use its truthiness, while comparisons to strings never invent a PHP temporary filename. No streams are opened.
+
+The required/present/missing conditionals are implicit and stop later checks after failure. Prohibition conditionals use ordinary nullable/blank guards and continue unless `bail` applies. Messages use actual flag values for the `if` families and listed comparison values for `required_unless`/`prohibited_unless`. Laravel's `present_unless`/`missing_unless` replacers use only the first comparison value and lowercase placeholders. Referenced labels and value aliases follow the shared message options, including the reference's late unescaped-dot lookup.
+
 ## Fluent policies and sizes
 
 `new FileValidationRule()` starts with `file`. Configure it with `Required`, `Nullable`, `Sometimes`, `Bail`, `Types`, `Image`, `Encoding`, `Extensions`, `Min`, `Max`, `Size`, `Between`, `When` and `Unless`. `ToString()` returns normalized Laravel declarations, and `Passes(value)` checks a single supplied value. Later bound/type/extension calls update the builder; already constructed validators retain their snapshots.
@@ -201,5 +220,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `file-presence-validation` replays 27 validation assertions and six message assertions from four pinned presence-test methods, plus 443 native upload/presence/order cases. Its constructed Symfony empty-path filesystem-file case maps to a null upload; `IFormFile` represents an actual upload, including a selected zero-byte file. PHP Countable inputs use corresponding .NET collections. The fixture records this adaptation explicitly. Additional .NET tests cover callback stopping, metadata-only checks, wildcard labels, first-failure behavior and multipart rejection. Reproduce it with `tools/fixtures.ps1 -Suite file-presence-validation -Check` and the locked reference runtime.
 
 `dependent-file-presence` replays 85 assertions and 19 explicit message assertions from ten pinned methods, plus 1,839 native/guard/parameter/message cases. It records error keys as well as messages, and shares the presence fixture's explicit native adaptations. A shared PHP harness normalizes irrelevant eval filenames so moving exporter code does not change reference data. Additional .NET checks cover JSON message parity, typed key lookup, callback stopping and row-specific multipart dependencies. Reproduce it with `tools/fixtures.ps1 -Suite dependent-file-presence -Check`.
+
+`value-file-presence` contains 6,624 cases, including 84 original assertions from nine pinned methods, 24 explicit message assertions and two original count assertions. Native matrices exercise eight value-conditioned presence rules, boolean declaration hints, strict type distinctions, missing/null values, wildcard binding, guards, parameter failures and message aliases. PHP float sentinels preserve integer/float distinctions through JSON. Reproduce it with `tools/fixtures.ps1 -Suite value-file-presence -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

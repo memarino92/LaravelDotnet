@@ -132,7 +132,7 @@ public sealed partial class JsonValidator
                 if (template is not null) break;
             }
             var label = Display(path);
-            if (!expandFallback && template is null && check.Custom is null && replacer is null && HasPresenceReferences(check.Kind))
+            if (!expandFallback && template is null && check.Custom is null && replacer is null && (HasPresenceReferences(check.Kind) || check.Condition is not null))
             {
                 fallback = DefaultTemplate(check, field, run) ?? fallback;
                 expandFallback = true;
@@ -186,15 +186,22 @@ public sealed partial class JsonValidator
             if (check.Condition is { } condition)
             {
                 var keys = ResolveOtherPath(condition.Other, field, path);
-                message = Variants(message, "other", Display(keys));
-                if (check.Kind is Rule.RequiredUnless or Rule.ProhibitedUnless)
+                if (check.Kind is Rule.PresentUnless or Rule.MissingUnless)
+                    message = message.Replace(":other", ReferenceDisplay(keys, run), StringComparison.Ordinal).Replace(":value", Value(keys, condition.Values[0]), StringComparison.Ordinal);
+                else if (check.Kind is Rule.RequiredUnless or Rule.ProhibitedUnless)
                 {
+                    message = Variants(message, "other", ReferenceDisplay(keys, run));
                     var choices = condition.Values.Select(candidate => Value(keys, candidate)).ToArray();
                     message = Variants(message, "values", string.Join(", ", choices), string.Join(", ", choices.Select(UpperFirst)));
                 }
                 else
-                    message = Variants(message, "value", check.Kind is Rule.PresentUnless or Rule.MissingUnless
-                        ? Value(keys, condition.Values[0]) : Value(keys, JsonData.ConvertJson(ReadPath(run.Root, keys))));
+                {
+                    message = Variants(message, "other", ReferenceDisplay(keys, run));
+                    // Laravel restores escaped dots before the message replacer reads the data.
+                    // That late lookup treats them as nested paths, including for value aliases.
+                    var messageKeys = string.Join('.', keys).Split('.');
+                    message = Variants(message, "value", Value(messageKeys, JsonData.ConvertJson(ReadPath(run.Root, messageKeys))));
+                }
             }
             else if (check.Others is { } presenceReferences && HasPresenceReferences(check.Kind))
             {
