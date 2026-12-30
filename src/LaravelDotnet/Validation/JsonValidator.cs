@@ -20,12 +20,13 @@ public sealed partial class JsonValidator
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
-        Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf
+        Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
-        MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null);
+        MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null,
+        ArrayContentRule? Content = null);
     private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -165,6 +166,9 @@ public sealed partial class JsonValidator
             if (colon < 0) throw new ArgumentException("Validation rule in_array requires a reference field.");
             return new Check(Rule.InArray, Reference: ReferenceMembership.Parse(ParseChoices(token[(colon + 1)..])[0]));
         }
+        if (name is "contains" or "doesnt_contain" or "doesntcontain")
+            return new Check(name == "contains" ? Rule.Contains : Rule.DoesntContain,
+                Content: new ArrayContentRule(name != "contains", colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..])));
         if (name is "in" or "not_in" or "notin")
             return new Check(Rule.Membership, Membership: new MembershipRule(name != "in", colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..])));
         if (name is "multiple_of" or "multipleof")
@@ -311,6 +315,7 @@ public sealed partial class JsonValidator
                     "must only contain letters, numbers, dashes, and underscores.",
                 Rule.Ascii when kind != JsonValueKind.String || !Str.IsAscii(value.GetString()) =>
                     "must only contain single-byte alphanumeric characters and symbols.",
+                Rule.Contains or Rule.DoesntContain when !check.Content!.Passes(value) => check.Content.Error,
                 Rule.MultipleOf when !IsMultipleOf(value, check.Keys![0]) => $"must be a multiple of {check.Keys![0]}.",
                 Rule.Lowercase when kind != JsonValueKind.String || !UnicodeCase.IsUnchanged(value.GetString()!, upper: false) => "must be lowercase.",
                 Rule.Uppercase when kind != JsonValueKind.String || !UnicodeCase.IsUnchanged(value.GetString()!, upper: true) => "must be uppercase.",
