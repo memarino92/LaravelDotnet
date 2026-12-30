@@ -30,6 +30,68 @@ public sealed class ActiveUrlValidationTests
         Assert.Equal(row.GetProperty("queries").EnumerateArray().Select(query => query.GetString()), queries);
     }
 
+    [Theory]
+    [MemberData(nameof(LaravelCases))]
+    public void NativeValuesMatchPinnedFakeDnsCases(int number, string json)
+    {
+        using var document = JsonDocument.Parse(json);
+        var row = document.RootElement;
+        var queries = new List<string>();
+        var validator = new FileValidator(new Dictionary<string, string> { ["x"] = "active_url" }, options =>
+            options.ActiveUrlResolver = host => { queries.Add(host); return FakeDns(host); });
+        var input = row.GetProperty("input").EnumerateObject().ToDictionary(property => property.Name, property => (object?)property.Value.Clone());
+        Assert.True((validator.Validate(input).Count == 0) == row.GetProperty("valid").GetBoolean(), $"Native active URL reference case {number}");
+        Assert.Equal(row.GetProperty("queries").EnumerateArray().Select(query => query.GetString()), queries);
+    }
+
+    [Fact]
+    public void NativeResolverSnapshotsConfigurationAndPreservesUploadsAcrossRuns()
+    {
+        FileValidationOptions? configuration = null;
+        var queries = new List<string>();
+        using var stream = new MemoryStream("upload"u8.ToArray());
+        var file = new Microsoft.AspNetCore.Http.FormFile(stream, 0, stream.Length, "copy", "file.txt");
+        var validator = new FileValidator(new Dictionary<string, string> { ["links.*"] = "nullable|ActiveUrl", ["copy"] = "file" }, options =>
+        {
+            configuration = options;
+            options.ActiveUrlResolver = host => { queries.Add(host); return host == "Example.COM."; };
+            options.Attributes["links.*"] = "website";
+            options.Messages["active_url"] = "Unreachable :attribute.";
+        });
+        configuration!.ActiveUrlResolver = _ => false;
+        var input = new Dictionary<string, object?> { ["links"] = new object?[] { "//Example.COM/path", null, "", "https://other.test" }, ["copy"] = file };
+        for (var run = 0; run < 2; run++)
+        {
+            var errors = validator.Validate(input);
+            Assert.Equal(1, errors.Count);
+            Assert.Equal("Unreachable website.", errors.First("links.3"));
+        }
+        Assert.Equal(new[] { "Example.COM.", "other.test.", "Example.COM.", "other.test." }, queries);
+        Assert.Equal(0, stream.Position);
+    }
+
+    [Fact]
+    public void NativeResolverHonorsGuardsAndReportsConfigurationAndLookupFailures()
+    {
+        var missing = new FileValidator(new Dictionary<string, string> { ["x"] = "nullable|active_url" });
+        foreach (var input in new[] { new Dictionary<string, object?>(), new() { ["x"] = null }, new() { ["x"] = " " } })
+            Assert.Equal(0, missing.Validate(input).Count);
+        foreach (var value in new object[] { "no-host", 123, new object(), new StringableUrl(), new[] { "https://example.com" } })
+            Assert.Equal(1, missing.Validate(new Dictionary<string, object?> { ["x"] = value }).Count);
+        Assert.Throws<InvalidOperationException>(() => missing.Validate(new Dictionary<string, object?> { ["x"] = "//example.com" }));
+        var offline = new FileValidator(new Dictionary<string, string> { ["x"] = "active_url" }, options => options.ActiveUrlResolver = _ => throw new InvalidOperationException("offline"));
+        Assert.Equal("The x field must be a valid URL.", offline.Validate(new Dictionary<string, object?> { ["x"] = "//example.com" }).First("x"));
+        var bail = new FileValidator(new Dictionary<string, string> { ["x"] = "bail|integer|active_url" });
+        Assert.Equal(1, bail.Validate(new Dictionary<string, object?> { ["x"] = "//example.com" }).Count);
+        var sometimes = new FileValidator(new Dictionary<string, string> { ["x"] = "sometimes|active_url" });
+        Assert.Equal(0, sometimes.Validate(new Dictionary<string, object?>()).Count);
+    }
+
+    private sealed class StringableUrl
+    {
+        public override string ToString() => "https://example.com";
+    }
+
     private static bool FakeDns(string host)
     {
         host = host.TrimEnd('.');

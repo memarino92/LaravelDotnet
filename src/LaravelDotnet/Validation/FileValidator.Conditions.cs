@@ -13,7 +13,7 @@ internal sealed partial class FilePolicy
     private static string NativeRuleName(string name) => JsonValidator.NormalizeRuleName(name) switch
     {
         "bool" => "boolean", "int" => "integer",
-        "multipleof" => "multiple_of",
+        "multipleof" => "multiple_of", "activeurl" => "active_url",
         "alphanum" => "alpha_num", "alphadash" => "alpha_dash",
         "macaddress" => "mac_address", "hexcolor" => "hex_color",
         "arraykeys" => "array_keys", "requiredarraykeys" => "required_array_keys", "inarraykeys" => "in_array_keys",
