@@ -132,6 +132,26 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void GroupsByBoundRawExpressions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var upstream = new SqliteQueryBuilder("users").GroupByRaw("DATE(created_at), ? DESC", "foo");
+        using var command = upstream.CreateCommand(db);
+        Assert.Equal("select * from \"users\" group by DATE(created_at), @g0 DESC", command.CommandText);
+        Assert.Equal("foo", command.Parameters["@g0"].Value);
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(team); insert into users values ('aa'), ('ab'), ('ba')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").HavingRaw("count(*) > ?", 1)
+            .GroupByRaw("substr(team, 1, ?)", 1);
+        Assert.Equal(1L, query.Count(db));
+        using var bound = query.CreateCommand(db);
+        Assert.Equal(1, bound.Parameters["@g0"].Value);
+        Assert.Equal(1, bound.Parameters["@h0"].Value);
+    }
+
+    [Fact]
     public void BindsRawHavingValuesAcrossNestedGroups()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
