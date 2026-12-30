@@ -132,7 +132,7 @@ public sealed partial class JsonValidator
                 if (template is not null) break;
             }
             var label = Display(path);
-            if (!expandFallback && template is null && check.Custom is null && replacer is null && (HasPresenceReferences(check.Kind) || check.Condition is not null || check.Kind is Rule.Same or Rule.Different))
+            if (!expandFallback && template is null && check.Custom is null && replacer is null && (HasPresenceReferences(check.Kind) || check.Condition is not null || check.Reference is not null || check.Kind is Rule.Same or Rule.Different))
             {
                 fallback = DefaultTemplate(check, field, run) ?? fallback;
                 expandFallback = true;
@@ -245,7 +245,7 @@ public sealed partial class JsonValidator
                 }
             }
             else if (check.Reference is { } reference)
-                message = Variants(message, "other", Display(reference.Path.Select(segment => segment.Name).ToArray()));
+                message = Variants(message, "other", ReferenceDisplay(reference.Path.Select(segment => segment.Name).ToArray(), run));
             return message;
         }
 

@@ -105,7 +105,7 @@ internal sealed partial class FilePolicy
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
             if (name is "in" or "not_in") return new Constraint(name, parameters, Membership: new JsonValidator.MembershipRule(name == "not_in", colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])));
             if (name == "email") return new Constraint(name, parameters, Email: new JsonValidator.EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url" or "same" or "different" or "confirmed") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url" or "same" or "different" or "confirmed" or "in_array") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -182,6 +182,10 @@ internal sealed partial class FilePolicy
                 case "accepted": if (!NativeAcceptance(value, true)) error = "The :attribute field must be accepted."; break;
                 case "declined": if (!NativeAcceptance(value, false)) error = "The :attribute field must be declined."; break;
                 case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
+                case "in_array":
+                    if (rule.Parameters.Length == 0) throw new ArgumentException("Validation rule in_array requires at least 1 parameters.");
+                    if (!JsonValidator.NativeReferenceMembership(value, context.NativeInput, rule.Parameters[0])) error = "The :attribute field must exist in :other.";
+                    break;
                 case "same" or "different" or "confirmed":
                     error = NativeFieldEqualityError(rule.Name, value, references!, rule.DefaultConfirmation, context);
                     break;

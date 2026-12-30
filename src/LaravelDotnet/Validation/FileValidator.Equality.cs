@@ -17,7 +17,7 @@ internal sealed partial class FilePolicy
             ? "The :attribute field and :other must be different." : null;
     }
 
-    private static bool StrictNativeEqual(object? left, object? right)
+    internal static bool StrictNativeEqual(object? left, object? right)
     {
         left = NativePlain(left); right = NativePlain(right);
         if (Arr.Accessible(left) || Arr.Accessible(right))
