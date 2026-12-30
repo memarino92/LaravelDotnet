@@ -12,11 +12,12 @@ public partial class ModelQuery<T> where T : Model, new()
     private int nextRelationshipScope;
     private Dictionary<string, EagerLoad> eagerLoads = new(StringComparer.Ordinal);
     private int trashedMode;
+    private bool softDeleteScopeRemoved;
     private string? eagerGroupColumn;
     internal ModelQuery<T> ForEagerGroup(string column) { eagerGroupColumn = column; return this; }
-    public ModelQuery<T> WithTrashed() { trashedMode = 1; return this; }
-    public ModelQuery<T> OnlyTrashed() { trashedMode = 2; return this; }
-    public ModelQuery<T> WithoutTrashed() { trashedMode = 0; return this; }
+    public ModelQuery<T> WithTrashed() { trashedMode = 1; softDeleteScopeRemoved = true; return this; }
+    public ModelQuery<T> OnlyTrashed() { trashedMode = 2; softDeleteScopeRemoved = true; return this; }
+    public ModelQuery<T> WithoutTrashed() { trashedMode = 0; softDeleteScopeRemoved = true; return this; }
     protected virtual void ApplyScopes()
     {
         var model = new T();
