@@ -7,6 +7,11 @@
       "repository": "doctrine/inflector",
       "release": "2.1.1",
       "commit": "46351b6812b7b6d52b82c3efa5dfb786a198ec88"
+    },
+    "uid": {
+      "repository": "symfony/uid",
+      "release": "v8.0.0",
+      "commit": "8395a2cc2ed49aa68f602c5c489f60ab853893df"
     }
   },
   "fixtures": {

@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace LaravelDotnet.Support;
 
-public static class Str
+public static partial class Str
 {
     public static bool StartsWith(object? value, object? needles) => HasAffix(value, needles, prefix: true);
     public static bool EndsWith(object? value, object? needles) => HasAffix(value, needles, prefix: false);

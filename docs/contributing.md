@@ -10,6 +10,8 @@ After pushing the feature branch and opening its pull request, run `./tools/comp
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, README, and NuGet license expression match the repository. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
 
+ULID generation behavior and its binary/base32 reference vector use [Symfony Uid v8.0.0](https://github.com/symfony/uid/tree/8395a2cc2ed49aa68f602c5c489f60ab853893df), pinned under `dependencies.uid` in the upstream manifest. Its 2020-present copyright notice is included alongside HttpFoundation's notice in the packaged [Symfony license](../LICENSE.symfony.md).
+
 ## Refresh reference cases
 
 With PHP 8.2+ CLI, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` if PHP is outside your PATH.
