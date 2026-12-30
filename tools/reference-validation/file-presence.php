@@ -37,6 +37,8 @@ class FilePresenceCases
         $v=new RecordingValidator($this->getIlluminateArrayTranslator(),$input,$rules,$messages,$attributes);
         if (count($values)) $v->setValueNames($values);
         $actual=$v->passes(); $this->record($actual,$actual);
+        // Preserve the existing scenario field order after capturing constructor options.
+        unset($this->rows[array_key_last($this->rows)]['attributes'],$this->rows[array_key_last($this->rows)]['customMessages']);
         $this->rows[array_key_last($this->rows)]['attributes']=$attributes;
         $this->rows[array_key_last($this->rows)]['customMessages']=$messages;
         if (count($values)) $this->rows[array_key_last($this->rows)]['values']=$values;
@@ -52,7 +54,7 @@ class FilePresenceCases
         }
         throw new \RuntimeException('Expected parameter exception for '.$rule);
     }
-    private function convert($value) {
+    protected function convert($value) {
         if (is_float($value)) return ['$float'=>$value];
         if ($value instanceof File) return $value->getPath() === '' ? ['$emptyPathFile'=>true] : ['$file'=>true,'name'=>$value instanceof UploadedFile ? $value->getClientOriginalName() : 'reference.txt','length'=>$value instanceof UploadedFile ? $value->getSize() : 1];
         if ($value instanceof \Countable && !is_array($value)) return ['$countable'=>count($value)];
@@ -66,5 +68,7 @@ class FilePresenceCases
         $this->rows[]=['source'=>$this->method,'input'=>$this->convert($v->originalData),'rules'=>$v->originalRules,
             'valid'=>$v->messages()->count()===0,'messages'=>$v->messages()->all(),'templates'=>$templates];
         if ($this->includeErrorKeys) $this->rows[array_key_last($this->rows)]['errorMap']=$v->messages()->getMessages();
+        if (count($v->originalAttributes)) $this->rows[array_key_last($this->rows)]['attributes']=$v->originalAttributes;
+        if (count($v->originalMessages)) $this->rows[array_key_last($this->rows)]['customMessages']=$v->originalMessages;
     }
 }
