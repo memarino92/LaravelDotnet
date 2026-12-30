@@ -8,6 +8,9 @@ namespace LaravelDotnet.Http;
 
 public sealed class SessionStore(ISession session)
 {
+    public void PasswordConfirmed(TimeProvider? clock = null) =>
+        Put("auth.password_confirmed_at", (clock ?? TimeProvider.System).GetUtcNow().ToUnixTimeSeconds());
+
     public void FlashInput(IReadOnlyDictionary<string, object?> input) => Flash("_old_input", input);
     public T? GetOldInput<T>(string? key = null, T? defaultValue = default) =>
         Get(key is null ? "_old_input" : "_old_input." + key, defaultValue);
@@ -178,8 +181,16 @@ public static class SessionRequestExtensions
         app.UseSession();
         return app.Use(async (context, next) =>
         {
+            var aged = false;
+            void AgeFlashData()
+            {
+                if (aged) return;
+                aged = true;
+                context.LaravelSession().AgeFlashData();
+            }
+            context.Response.OnStarting(() => { AgeFlashData(); return Task.CompletedTask; });
             try { await next(context); }
-            finally { context.LaravelSession().AgeFlashData(); }
+            finally { AgeFlashData(); }
         });
     }
 }
