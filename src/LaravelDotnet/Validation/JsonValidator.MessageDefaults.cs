@@ -25,6 +25,7 @@ public sealed partial class JsonValidator
                 _ => $"must be :size{unit}."
             },
             Rule.Decimal => "must have :decimal decimal places.",
+            Rule.DateFormat => "must match the format :format.",
             Rule.MultipleOf => "must be a multiple of :value.",
             Rule.Affix => $"must {(check.Name.StartsWith("doesnt", StringComparison.Ordinal) ? "not " : "")}{(check.Name.Contains("start", StringComparison.Ordinal) ? "start" : "end")} with one of the following: :values.",
             Rule.DoesntContain => "must not contain any of the following: :values.",

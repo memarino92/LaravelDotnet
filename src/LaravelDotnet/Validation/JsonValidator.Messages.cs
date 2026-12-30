@@ -118,6 +118,7 @@ public sealed partial class JsonValidator
             string Parameter(int index) => index < parameters.Length ? parameters[index] ?? "" : "";
             switch (check.Kind)
             {
+                case Rule.DateFormat: message = message.Replace(":format", string.Join(", ", check.DateFormat!.Formats), StringComparison.Ordinal); break;
                 case Rule.SizeCheck:
                     var limit = check.Size!;
                     message = limit.Name switch

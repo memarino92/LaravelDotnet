@@ -21,14 +21,14 @@ public sealed partial class JsonValidator
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
         Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
-        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique, Timezone
+        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique, Timezone, DateFormat
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
         MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null,
         ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null, Segment[]? DistinctPath = null,
-        string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null);
+        string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null, DateFormatRule? DateFormat = null);
     private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -169,6 +169,7 @@ public sealed partial class JsonValidator
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
         if (name == "timezone") return new Check(Rule.Timezone, Timezone: TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]));
+        if (name == "date_format") return new Check(Rule.DateFormat, DateFormat: new DateFormatRule(colon < 0 ? null : token[(colon + 1)..]));
         if (name is "exists" or "unique")
         {
             if (colon < 0 && databaseRules.TryGetValue(NormalizeRuleName(name), out var named))
@@ -418,6 +419,7 @@ public sealed partial class JsonValidator
                 Rule.Present when missing => "must be present.",
                 Rule.Exists or Rule.Unique when !check.Database!.Passes(path, value, run) => "database presence failed.",
                 Rule.Timezone when !check.Timezone!.Passes(value) => "must be a valid timezone.",
+                Rule.DateFormat when !check.DateFormat!.Passes(value) => "must match the format " + string.Join(", ", check.DateFormat.Formats) + ".",
                 Rule.Missing when !missing => "must be missing.",
                 Rule.Prohibited when !IsEmpty(value, blank) => "is prohibited.",
                 Rule.Prohibits when !IsEmpty(value, blank) => ConditionalFieldError(check, field, path, root, run.Messages),
