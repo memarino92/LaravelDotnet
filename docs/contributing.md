@@ -4,11 +4,11 @@
 
 Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
 
-After pushing the feature branch and opening its pull request, run `./tools/complete-port-pr.ps1 -Number 123` with the GitHub CLI authenticated. The command waits for the PR's verification workflow and all reported checks, rebase merges the tested commit, fast-forwards the checkout, and cleans up the merged branch. Rerunning it after a successful merge resumes cleanup. It preserves branch tips that have advanced since the merge.
+After pushing the feature branch and opening its pull request, run `./tools/complete-port-pr.ps1 -Number 123` with the GitHub CLI authenticated. The command runs fixture verification, locked restore, the full Release test suite, and package verification locally, rebase merges the tested commit, fast-forwards the checkout, and cleans up the merged branch. Rerunning it after a successful merge resumes cleanup. It preserves branch tips that have advanced since the merge.
 
 ## Verify the distributable package
 
-After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, README, and NuGet license expression match the repository. CI runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
+After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, README, and NuGet license expression match the repository. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
 
 ## Refresh reference cases
 
@@ -33,4 +33,4 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `english-inflection-rules` | Exports the English singularization and pluralization rules from Laravel's Doctrine Inflector dependency |
 | `english-inflection-cases` | Imports the Doctrine English word-pair test provider |
 
-When changing the Laravel pin, update the commit and hashes, regenerate the reference data, and review the diff. The [CI workflow](../.github/workflows/verify.yml) checks all datasets before running the Release tests. Code and cases adapted from Laravel retain the [upstream license](../LICENSE.laravel.md).
+When changing the Laravel pin, update the commit and hashes, regenerate the reference data, and review the diff. The [CI workflow](../.github/workflows/verify.yml) can be dispatched manually to check all datasets and run the Release tests. Automatic push and pull-request runs are paused while local verification is required by the merge script. Code and cases adapted from Laravel retain the [upstream license](../LICENSE.laravel.md).
