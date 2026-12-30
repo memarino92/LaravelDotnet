@@ -204,6 +204,18 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder WhereRaw(string sql, params object?[] values)
+    {
+        AddPredicate("and", BindRaw(sql, values, Bind));
+        return this;
+    }
+
+    public SqliteQueryBuilder OrWhereRaw(string sql, params object?[] values)
+    {
+        AddPredicate("or", BindRaw(sql, values, Bind));
+        return this;
+    }
+
     private string Bind(object? value)
     {
         var name = FormattableString.Invariant($"@p{bindings.Count}");
