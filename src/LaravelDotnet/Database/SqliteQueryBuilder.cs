@@ -79,16 +79,16 @@ public sealed class SqliteQueryBuilder(string table)
         return CompileSelect((distinct ? "distinct " : "") + projection, includeOrdering: true);
     }
 
-    private string CompileSelect(string projection, bool includeOrdering)
+    private string CompileSelect(string projection, bool includeOrdering, bool includePagination = true)
     {
         var ordering = includeOrdering && orders.Count > 0 ? " order by " + string.Join(", ", orders.Select(order => order.Sql)) : "";
         var grouping = groups.Count == 0 ? "" : " group by " + string.Join(", ", groups);
         var joined = joins.Count == 0 ? "" : " " + string.Join(" ", joins);
         var having = havings.Count == 0 ? "" : " having " + string.Join(" ", havings);
         var sql = $"select {projection} from {from}{joined}{CompileFilter()}{grouping}{having}{ordering}";
-        if (limit.HasValue || offset.HasValue)
+        if (includePagination && (limit.HasValue || offset.HasValue))
             sql += FormattableString.Invariant($" limit {limit ?? -1}");
-        if (offset.HasValue)
+        if (includePagination && offset.HasValue)
             sql += FormattableString.Invariant($" offset {offset.Value}");
         return sql;
     }
@@ -929,6 +929,21 @@ public sealed class SqliteQueryBuilder(string table)
 
     public object? Max(DbConnection connection, string column, DbTransaction? transaction = null) =>
         Aggregate(connection, "max", column, transaction);
+
+    public long GetCountForPagination(DbConnection connection, string column = "*", DbTransaction? transaction = null)
+    {
+        var alias = column.IndexOf(" as ", StringComparison.OrdinalIgnoreCase);
+        var argument = Wrap(alias < 0 ? column : column[..alias]);
+        if (distinct && column != "*") argument = "distinct " + argument;
+        var grouped = groups.Count > 0 || havings.Count > 0;
+        var projection = columns is null ? (joins.Count > 0 ? tableQualifier + ".*" : "*") : string.Join(", ", columns);
+        var aggregate = $"count({argument}) as \"aggregate\"";
+        var sql = grouped
+            ? $"select {aggregate} from ({CompileSelect(projection, false, false)}) as \"aggregate_table\""
+            : CompileSelect(aggregate, false, false);
+        using var command = CreateCommand(connection, transaction, sql, includeSelect: grouped, includeOrder: false);
+        return Convert.ToInt64(command.ExecuteScalar());
+    }
 
     private object? Aggregate(DbConnection connection, string function, string column, DbTransaction? transaction)
     {
