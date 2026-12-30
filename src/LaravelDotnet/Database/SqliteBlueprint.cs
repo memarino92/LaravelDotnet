@@ -31,6 +31,36 @@ public sealed class SqliteBlueprint
     public SqliteColumnDefinition Id(string name = "id") => Integer(name).AutoIncrement();
     public SqliteColumnDefinition Integer(string name) => Add(name, "integer");
     public SqliteColumnDefinition BigInteger(string name) => Integer(name);
+    public SqliteColumnDefinition TinyInteger(string name) => Integer(name);
+    public SqliteColumnDefinition SmallInteger(string name) => Integer(name);
+    public SqliteColumnDefinition MediumInteger(string name) => Integer(name);
+    public SqliteColumnDefinition UnsignedBigInteger(string name) => Integer(name);
+    public SqliteColumnDefinition Float(string name) => Add(name, "float");
+    public SqliteColumnDefinition Double(string name) => Add(name, "double");
+    public SqliteColumnDefinition Decimal(string name, int total = 8, int places = 2)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(total);
+        ArgumentOutOfRangeException.ThrowIfNegative(places);
+        if (places > total) throw new ArgumentOutOfRangeException(nameof(places));
+        return Add(name, "numeric");
+    }
+    public SqliteColumnDefinition Char(string name, int length = 255) => String(name, length);
+    public SqliteColumnDefinition MediumText(string name) => Text(name);
+    public SqliteColumnDefinition LongText(string name) => Text(name);
+    public SqliteColumnDefinition Json(string name) => Text(name);
+    public SqliteColumnDefinition Jsonb(string name) => Text(name);
+    public SqliteColumnDefinition Uuid(string name) => String(name);
+    public SqliteColumnDefinition Ulid(string name) => String(name, 26);
+    public SqliteColumnDefinition Date(string name) => Add(name, "date");
+    public SqliteColumnDefinition Time(string name) => Add(name, "time");
+    public SqliteColumnDefinition Timestamp(string name) => DateTime(name);
+    public SqliteColumnDefinition Year(string name) => Integer(name);
+    public void Timestamps()
+    {
+        Timestamp("created_at").Nullable();
+        Timestamp("updated_at").Nullable();
+    }
+    public SqliteColumnDefinition SoftDeletes(string name = "deleted_at") => Timestamp(name).Nullable();
     public SqliteColumnDefinition String(string name, int length = 255)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(length);

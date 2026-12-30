@@ -7,6 +7,48 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void MapsAdditionalLaravelColumnTypesToSqlite()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("types", table =>
+        {
+            table.TinyInteger("tiny");
+            table.SmallInteger("small");
+            table.MediumInteger("medium");
+            table.UnsignedBigInteger("unsigned");
+            table.Float("float_value");
+            table.Double("double_value");
+            table.Decimal("amount", 12, 4);
+            table.Char("code", 10);
+            table.Json("payload");
+            table.Jsonb("binary_payload");
+            table.Uuid("uuid");
+            table.Ulid("ulid");
+            table.Date("day");
+            table.Time("time_value");
+            table.Year("year_value");
+            table.Timestamps();
+            table.SoftDeletes();
+        });
+        var columns = schema.GetColumns("types").ToDictionary(column => column.Name);
+        Assert.Equal("integer", columns["unsigned"].Type);
+        Assert.Equal("numeric", columns["amount"].Type);
+        Assert.Equal("float", columns["float_value"].Type);
+        Assert.Equal("double", columns["double_value"].Type);
+        Assert.Equal("text", columns["payload"].Type);
+        Assert.Equal("text", columns["binary_payload"].Type);
+        Assert.Equal("varchar", columns["uuid"].Type);
+        Assert.Equal("varchar", columns["ulid"].Type);
+        Assert.Equal("date", columns["day"].Type);
+        Assert.Equal("time", columns["time_value"].Type);
+        Assert.True(columns["created_at"].Nullable);
+        Assert.True(columns["updated_at"].Nullable);
+        Assert.True(columns["deleted_at"].Nullable);
+    }
+
+    [Fact]
     public void AddsColumnsAtomicallyAndPreservesCallerTransactions()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
