@@ -108,6 +108,10 @@ public sealed class MorphToRelation
         }
     }
 
+    internal SqliteQueryBuilder BuildOwnerQuery(MorphMap.Registration registration, string? alias, string path) =>
+        registration.BuildQuery(connection, transaction, alias, path, EventDispatcher, trashedMode,
+            constraints.GetValueOrDefault(registration.ModelType));
+
     public Model Associate(Model? owner)
     {
         if (owner is null) return Dissociate();

@@ -24,6 +24,16 @@ public sealed class MorphMap
                 else if (trashed == 2) query.OnlyTrashed();
                 else if (trashed == 0) query.WithoutTrashed();
                 return query.Get();
+            }, (connection, transaction, alias, path, events, trashed, constraint) =>
+            {
+                var query = new ModelQuery<T>(connection, transaction, alias, path) { EventDispatcher = events };
+                configure?.Invoke(query);
+                constraint?.Invoke(query);
+                if (trashed == 1) query.WithTrashed();
+                else if (trashed == 2) query.OnlyTrashed();
+                else if (trashed == 0) query.WithoutTrashed();
+                query.ApplySubqueryScopes();
+                return query.QueryBuilder;
             });
         lock (sync)
         {
@@ -47,6 +57,10 @@ public sealed class MorphMap
             : throw new InvalidOperationException($"Morph model [{model.GetType().FullName}] is not registered.");
     }
 
+    internal IReadOnlyList<Registration> Registrations()
+    { lock (sync) return registrations.Values.ToArray(); }
+
     internal sealed record Registration(string Discriminator, Type ModelType, string OwnerKey, Func<Model> NewModel,
-        Func<DbConnection, DbTransaction?, IEnumerable<object?>, string, EventDispatcher?, int?, Action<object>?, IReadOnlyList<Model>> Fetch);
+        Func<DbConnection, DbTransaction?, IEnumerable<object?>, string, EventDispatcher?, int?, Action<object>?, IReadOnlyList<Model>> Fetch,
+        Func<DbConnection, DbTransaction?, string?, string, EventDispatcher?, int?, Action<object>?, SqliteQueryBuilder> BuildQuery);
 }

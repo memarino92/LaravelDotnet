@@ -22,6 +22,7 @@ public partial class ModelQuery<T> where T : Model, new()
         var model = new T();
         QueryBuilder.SetModelNullScope(model.UsesSoftDeletes && trashedMode != 1 ? QualifyColumn(model.DeletedAtColumn) : null, trashedMode == 2);
     }
+    internal void ApplySubqueryScopes() => ApplyScopes();
 
     public ModelQuery<T> WithBelongsTo<TRelated>(string name, string? foreignKey = null, string? ownerKey = null,
         Action<ModelQuery<TRelated>>? configure = null, ModelDefault<TRelated>? defaultModel = null) where TRelated : Model, new()
