@@ -2,8 +2,8 @@ using System.Buffers.Binary;
 
 namespace LaravelDotnet.Validation;
 
-/// <summary>Reads PNG, JPEG, GIF, BMP, WebP, TIFF, ICO and PSD headers without decoding pixels.</summary>
-public sealed class ImageHeaderDimensionsReader : IImageDimensionsReader
+/// <summary>Reads raster headers, including JPEG 2000, IFF, WBMP and XBM, without decoding pixels.</summary>
+public sealed partial class ImageHeaderDimensionsReader : IImageDimensionsReader
 {
     public static ImageHeaderDimensionsReader Instance { get; } = new();
     public ImageDimensions? ReadDimensions(Stream stream)
@@ -16,6 +16,8 @@ public sealed class ImageHeaderDimensionsReader : IImageDimensionsReader
         if (header[..4].SequenceEqual("II*\0"u8)) return Tiff(stream, bigEndian: false);
         if (header[..4].SequenceEqual("MM\0*"u8)) return Tiff(stream, bigEndian: true);
         if (header[..4].SequenceEqual(new byte[] { 0, 0, 1, 0 })) return Icon(stream);
+        if (header[..4].SequenceEqual("FORM"u8)) return Iff(stream);
+        if (header[..4].SequenceEqual(new byte[] { 0xff, 0x4f, 0xff, 0x51 })) return Jpeg2000(stream);
         var count = 4;
         while (count < header.Length)
         {
@@ -44,7 +46,13 @@ public sealed class ImageHeaderDimensionsReader : IImageDimensionsReader
             if (bytes[12..16].SequenceEqual("VP8 "u8) && count >= 30 && bytes[23..26].SequenceEqual(new byte[] { 0x9d, 0x01, 0x2a }))
                 return new(U16(bytes[26..]) & 0x3fff, U16(bytes[28..]) & 0x3fff);
         }
-        return null;
+        using var replay = new HeaderReplayStream(bytes.ToArray(), stream);
+        if (count >= 12 && bytes[..12].SequenceEqual(new byte[] { 0, 0, 0, 12, 0x6a, 0x50, 0x20, 0x20, 13, 10, 0x87, 10 }))
+        { replay.StopRecording(); if (!Skip(replay, 12)) return null; return Jp2(replay); }
+        var wireless = Wbmp(replay);
+        if (wireless is not null || count < 12) return wireless;
+        replay.Replay();
+        return Xbm(replay);
     }
     private static ImageDimensions? Jpeg(Stream stream)
     {
