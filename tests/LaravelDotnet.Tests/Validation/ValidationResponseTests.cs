@@ -131,6 +131,22 @@ public class ValidationResponseTests
         Assert.Equal(HttpStatusCode.OK, valid.StatusCode); Assert.Equal(1, calls);
     }
 
+    [Fact]
+    public async Task DecimalMultipleRulesRejectInvalidQuantitiesBeforeCallingHandler()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/quantities", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["items.*.quantity"] = "required|multiple_of:0.3" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/quantities", new { items = new[] { new { quantity = "10.6" } } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "The items.0.quantity field must be a multiple of 0.3." }, errors!.Errors["items.0.quantity"]);
+        using var valid = await client.PostAsJsonAsync("/quantities", new { items = new[] { new { quantity = "10.5" } } });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
