@@ -110,7 +110,7 @@ public sealed partial class ImageHeaderDimensionsReader
         private int position;
         private bool replaying;
         private readonly byte[] initial = prefix;
-        public void Replay() { replaying = true; position = 0; }
+        public void Replay(bool recordTail = false) { replaying = !recordTail; position = 0; }
         public void StopRecording() => replaying = true;
         public override int Read(Span<byte> buffer)
         {

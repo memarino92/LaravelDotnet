@@ -13,6 +13,41 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task AvifDimensionsRejectBeforeHandlersAndAcceptedImagesRetainEncodedBytes()
+    {
+        using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "avif-dimensions.json")));
+        var samples = fixture.RootElement.GetProperty("samples").EnumerateArray().ToDictionary(row => row.GetProperty("name").GetString()!);
+        var bytes = Convert.FromBase64String(samples["owned-encoded-alpha"].GetProperty("content").GetString()!);
+        var invalid = Convert.FromBase64String(samples["zero-width"].GetProperty("content").GetString()!);
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/avif", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("images.0"));
+            using var output = new MemoryStream(); await file.CopyToAsync(output, context.RequestAborted);
+            return Results.Bytes(output.ToArray());
+        }).WithFileValidation(new Dictionary<string, FileValidationRule>
+        { ["images.*"] = new FileValidationRule().Required().Image().Dimensions(new DimensionsValidationRule().Width(31).Height(17)) }, options =>
+        {
+            options.Attributes["images.*"] = "Image :position";
+            options.Messages["dimensions"] = ":attribute needs :width by :height.";
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var denied = new MultipartFormDataContent(); denied.Add(new ByteArrayContent(invalid), "images[0]", "image.avif");
+        using var rejected = await client.PostAsync("/avif", denied);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "Image 1 needs 31 by 17." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["images.0"]);
+        Assert.Equal(0, calls);
+        using var allowed = new MultipartFormDataContent(); allowed.Add(new ByteArrayContent(bytes), "images[0]", "image.avif");
+        using var accepted = await client.PostAsync("/avif", allowed);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal(bytes, await accepted.Content.ReadAsByteArrayAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task DimensionFailuresRejectBeforeHandlersAndAcceptedImagesKeepTheirBytes()
     {
         using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "dimensions-validation.json")));

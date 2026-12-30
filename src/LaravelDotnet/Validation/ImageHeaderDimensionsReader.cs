@@ -59,6 +59,9 @@ public sealed partial class ImageHeaderDimensionsReader : IImageDimensionsReader
         using var replay = new HeaderReplayStream(bytes.ToArray(), stream);
         if (count >= 12 && bytes[..12].SequenceEqual(new byte[] { 0, 0, 0, 12, 0x6a, 0x50, 0x20, 0x20, 13, 10, 0x87, 10 }))
         { replay.StopRecording(); if (!Skip(replay, 12)) return null; return Jp2(replay); }
+        var avif = new AvifParser(replay);
+        if (avif.Identify()) { replay.StopRecording(); return avif.Dimensions(); }
+        replay.Replay(recordTail: true);
         var wireless = Wbmp(replay);
         if (wireless is not null || count < 12) return wireless;
         replay.Replay();

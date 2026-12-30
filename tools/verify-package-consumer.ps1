@@ -54,6 +54,8 @@ var flashBytes = new byte[40]; "FWS"u8.CopyTo(flashBytes);
 new byte[] { 0x58, 0, 0x4d, 0x80, 0, 0xaa, 0 }.CopyTo(flashBytes, 8);
 using var flash = new MemoryStream(flashBytes);
 if (ImageHeaderDimensionsReader.Instance.ReadDimensions(flash) != new ImageDimensions(31, 17)) throw new Exception("Packaged Flash dimensions failed.");
+using var avif = new MemoryStream(Convert.FromBase64String("AAAAFGZ0eXBhdmlmAAAAAG1pZjEAAABsbWV0YQAAAAAAAAAOcGl0bQAAAAAAAQAAAA5paW5mAAAAAAAAAAAARGlwcnAAAAAnaXBjbwAAABRpc3BlAAAAAAAAAB8AAAARAAAAC2F2MUOBAAAAAAAVaXBtYQAAAAAAAAABAAECAQI="));
+if (!new FileValidationRule().Image().Dimensions(new DimensionsValidationRule().Width(31).Height(17)).Passes(new FormFile(avif, 0, avif.Length, "x", "image.avif"))) throw new Exception("Packaged AVIF metadata validation failed.");
 if (new DimensionsValidationRule().RatioBetween(0.5, 1.5).ToString() != "dimensions:min_ratio=0.5,max_ratio=1.5") throw new Exception("Packaged dimensions builder failed.");
 var callbackRan = false;
 if (!new FileValidationRule().Rules(new JsonValidationRule(context =>
