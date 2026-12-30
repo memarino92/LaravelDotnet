@@ -6,6 +6,36 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { }
+
+    [Fact]
+    public void PersistsHydratesUpdatesAndDeletesModels()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("users", table =>
+        {
+            table.Id();
+            table.String("name");
+        });
+        var user = new User();
+        user["name"] = "Taylor";
+        Assert.True(user.Save(db));
+        Assert.True(user.Exists);
+        Assert.True(user.WasRecentlyCreated);
+        Assert.Equal(1L, user.GetKey());
+        Assert.True(user.IsClean());
+        var loaded = Assert.IsType<User>(Model.Find<User>(db, 1));
+        Assert.False(loaded.WasRecentlyCreated);
+        loaded["name"] = "Updated";
+        loaded["id"] = 2L;
+        loaded.Save(db);
+        Assert.True(loaded.WasChanged("name"));
+        Assert.Null(Model.Find<User>(db, 1));
+        Assert.Equal("Updated", Model.Find<User>(db, 2)!["name"]);
+        Assert.True(loaded.Delete(db));
+        Assert.False(loaded.Exists);
+        Assert.Null(Model.Find<User>(db, 2));
+    }
     private sealed class JsonUser : Model
     {
         protected override IReadOnlyCollection<string> Fillable => ["options->enabled"];

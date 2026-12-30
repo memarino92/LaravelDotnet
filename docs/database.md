@@ -208,6 +208,8 @@ Override `Casts` with attribute-to-cast definitions for `integer`, `boolean`, `f
 
 JSON casts `array`, `json`, and `object` expose decoded `JsonNode` values and store serialized JSON. Reassign modified values to persist them. Object paths such as `options->enabled` update one nested value while preserving siblings and obey exact fillable entries during `Fill`. Numeric array-path assignment remains pending.
 
+`model.Save(connection)` inserts new models or updates dirty attributes through the query builder. Table names default to plural snake-case class names. Override `Table`, `KeyName`, or `Incrementing` when needed. `Model.Find<T>(connection, id)` hydrates a clean existing model, and `Delete` removes it. Updates use the original primary key, allowing key changes. Optional transactions are passed through. Timestamps, model lifecycle events, relationships, and model query builders remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

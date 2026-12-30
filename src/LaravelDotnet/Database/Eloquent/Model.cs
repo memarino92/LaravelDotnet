@@ -1,11 +1,72 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Data.Common;
+using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Database.Eloquent;
 
 public abstract class Model
 {
+    public virtual string Table => LaravelDotnet.Support.Str.Plural(
+        Regex.Replace(Regex.Replace(GetType().Name, "([A-Z]+)([A-Z][a-z])", "$1_$2"), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant());
+    public virtual string KeyName => "id";
+    public virtual bool Incrementing => true;
+    public bool Exists { get; private set; }
+    public bool WasRecentlyCreated { get; private set; }
+    public object? GetKey() => GetAttribute(KeyName);
+
+    public static T Hydrate<T>(IReadOnlyDictionary<string, object?> values) where T : Model, new()
+    {
+        var model = new T();
+        model.SetRawAttributes(values, sync: true);
+        model.Exists = true;
+        return model;
+    }
+
+    public static T? Find<T>(DbConnection connection, object id, DbTransaction? transaction = null) where T : Model, new()
+    {
+        var model = new T();
+        var row = new SqliteQueryBuilder(model.Table).Where(model.KeyName, id).First(connection, transaction: transaction);
+        return row is null ? null : Hydrate<T>(row);
+    }
+
+    public bool Save(DbConnection connection, DbTransaction? transaction = null)
+    {
+        var query = new SqliteQueryBuilder(Table);
+        if (!Exists)
+        {
+            if (Incrementing && GetKey() is null)
+                SetAttribute(KeyName, query.InsertGetId(connection, GetAttributes(), transaction: transaction));
+            else query.Insert(connection, GetAttributes(), transaction);
+            Exists = true;
+            WasRecentlyCreated = true;
+        }
+        else
+        {
+            var dirty = GetDirty();
+            if (dirty.Count > 0)
+            {
+                var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
+                if (key is null) throw new InvalidOperationException("Updating a model requires its primary key.");
+                query.Where(KeyName, key).Update(connection, dirty, transaction);
+                SyncChanges();
+            }
+        }
+        SyncOriginal();
+        return true;
+    }
+
+    public bool Delete(DbConnection connection, DbTransaction? transaction = null)
+    {
+        if (!Exists) return false;
+        var key = original.TryGetValue(KeyName, out var previous) ? previous : GetKey();
+        if (key is null) throw new InvalidOperationException("Deleting a model requires its primary key.");
+        new SqliteQueryBuilder(Table).Where(KeyName, key).Delete(connection, transaction: transaction);
+        Exists = false;
+        return true;
+    }
+
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];
     protected virtual IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>();
