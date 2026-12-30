@@ -4,4 +4,6 @@
 
 Guest users are represented by null and require `allowGuests: true` on an ability. `Before` callbacks may return true/false to override an ability or null to continue. Unknown abilities are denied.
 
+`After` callbacks observe nullable results and may supply an undecided result. Their return values preserve existing allow/deny decisions and response metadata. `ForUser(principal)` copies definitions/hooks into a gate with a fixed identity. `Check`, `Any`, and `None` evaluate ability sequences.
+
 Responses preserve messages, application codes, and optional HTTP statuses. `DenyAsNotFound` uses status 404. `Authorize` throws `AuthorizationDeniedException` on denial. HTTP exception mapping, policies, after callbacks, authentication guards, and user stores remain pending.
