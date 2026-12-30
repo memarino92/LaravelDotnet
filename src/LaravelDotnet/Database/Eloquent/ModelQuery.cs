@@ -288,6 +288,8 @@ public partial class ModelQuery<T> where T : Model, new()
     }
 
     protected string QueryTable => tableQualifier;
+    protected DbConnection QueryConnection => connection;
+    protected DbTransaction? QueryTransaction => transaction;
 
     public string Qualify(string column) => column.Contains('.') ? column : tableQualifier + "." + column;
 
