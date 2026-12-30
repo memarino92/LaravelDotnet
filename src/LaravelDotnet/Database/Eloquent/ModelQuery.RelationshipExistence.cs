@@ -41,6 +41,7 @@ public partial class ModelQuery<T> where T : Model, new()
         string? foreignKey, string? localKey, string comparison, long count, bool or) where TRelated : Model, new()
     {
         var related = NewRelatedQuery<TRelated>();
+        related.ForOneOfMany([foreignKey ?? new T().GetForeignKey()]);
         configure?.Invoke(related);
         related.QueryBuilder.GroupWhereClauses();
         related.QueryBuilder.WhereColumn(related.Qualify(foreignKey ?? new T().GetForeignKey()), Qualify(localKey ?? new T().KeyName));

@@ -91,6 +91,7 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         ArgumentException.ThrowIfNullOrEmpty(morphName);
         var related = NewRelatedQuery<TRelated>();
+        related.ForOneOfMany([idColumn ?? morphName + "_id", typeColumn ?? morphName + "_type"]);
         configure?.Invoke(related);
         related.QueryBuilder.GroupWhereClauses();
         related.QueryBuilder.Where(related.Qualify(typeColumn ?? morphName + "_type"), new T().MorphClass)

@@ -12,7 +12,7 @@ public abstract class MorphOneOrManyRelation<T> : HasOneOrManyRelation<T> where 
     {
         MorphType = typeColumn;
         MorphClass = parent.MorphClass;
-        QueryBuilder.Where(typeColumn, MorphClass);
+        QueryBuilder.Where(Qualify(typeColumn), MorphClass);
     }
 
     protected MorphOneOrManyRelation(MorphOneOrManyRelation<T> source) : base(source)

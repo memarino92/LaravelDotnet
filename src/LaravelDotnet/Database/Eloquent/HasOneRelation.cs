@@ -2,8 +2,10 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class HasOneRelation<T> : HasOneOrManyRelation<T> where T : Model, new()
+public sealed partial class HasOneRelation<T> : HasOneOrManyRelation<T> where T : Model, new()
 {
+    protected override IReadOnlyList<string> GetOneOfManyGroups() => [ForeignKeyName];
+
     public override HasOneRelation<T> Clone() => (HasOneRelation<T>)base.Clone();
 
     internal HasOneRelation(HasOneOrManyRelation<T> source) : base(source) { }

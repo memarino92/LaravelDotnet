@@ -198,6 +198,21 @@ public sealed class SqliteQueryBuilder(string table)
         return filter.Length == 0 ? "" : " where " + filter;
     }
 
+    internal void QualifySimpleSelection(string table)
+    {
+        if (columns is null) return;
+        var qualifier = Wrap(table) + ".";
+        const string identifier = "\"(?:\"\"|[^\"])*\"";
+        for (var i = 0; i < columns.Count; i++)
+            if (columns[i] == "*" || Regex.IsMatch(columns[i], "^" + identifier + "(?: as " + identifier + ")?$", RegexOptions.IgnoreCase))
+                columns[i] = qualifier + columns[i];
+    }
+
+    internal void QualifyDefaultSelection(string table)
+    {
+        if (columns is null || columns is ["*"]) Select(table + ".*");
+    }
+
     internal void ClearJoins()
     {
         joins.Clear();
@@ -1515,7 +1530,7 @@ public sealed class SqliteQueryBuilder(string table)
         command.Parameters.Add(parameter);
     }
 
-    private static string Wrap(string identifier)
+    internal static string Wrap(string identifier)
     {
         ArgumentException.ThrowIfNullOrEmpty(identifier);
         var aliasIndex = identifier.IndexOf(" as ", StringComparison.OrdinalIgnoreCase);

@@ -12,6 +12,9 @@ public partial class ModelQuery<T> where T : Model, new()
         public SqliteQueryBuilder Builder = null!;
         public EventDispatcher? Events;
         public bool SkipEagerLoads;
+        public string[]? OneOfManyGroups;
+        public bool IsOneOfMany;
+        public string? OneOfManyAlias;
         public int nextRelationshipScope;
         public Dictionary<string, EagerLoad> eagerLoads = new(StringComparer.Ordinal);
         public bool softDeleteScopeRemoved;
