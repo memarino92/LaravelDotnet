@@ -50,14 +50,17 @@ public sealed class SizeComparisonValidationTests
         Assert.Equal(expected, errors.Count == 0);
     }
     [Fact]
-    public void NumericPromotionAffectsSubsequentSizeRulesWithoutLeakingAcrossRuns()
+    public void NumericPromotionIsLocalToComparisonWithoutLeakingAcrossRuns()
     {
         using var input = JsonDocument.Parse("{\"lhs\":\"15\",\"rhs\":10}");
         var comparisonFirst = new JsonValidator(new Dictionary<string, string> { ["lhs"] = "gt:rhs|min:10" });
-        Assert.Equal(0, comparisonFirst.Validate(input.RootElement).Count);
+        Assert.Equal(new[] { "The lhs field must be at least 10 characters." }, comparisonFirst.Validate(input.RootElement).All());
+        Assert.Equal(new[] { "The lhs field must be at least 10 characters." }, comparisonFirst.Validate(input.RootElement).All());
         var sizeFirst = new JsonValidator(new Dictionary<string, string> { ["lhs"] = "min:10|gt:rhs" });
         Assert.Equal("The lhs field must be at least 10 characters.", sizeFirst.Validate(input.RootElement).First());
         Assert.NotEmpty(sizeFirst.Validate(input.RootElement).All());
+        var numeric = new JsonValidator(new Dictionary<string, string> { ["lhs"] = "numeric|gt:rhs|min:10" });
+        Assert.Empty(numeric.Validate(input.RootElement).All());
     }
     [Fact]
     public void WildcardReferenceAndArrayMessagesUseResolvedPaths()
