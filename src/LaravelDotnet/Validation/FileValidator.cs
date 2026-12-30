@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace LaravelDotnet.Validation;
 
-/// <summary>Configures uploaded-file error messages and labels.</summary>
+/// <summary>Configures typed request validation, messages, date execution and application adapters.</summary>
 public sealed class FileValidationOptions
 {
     public IFileMimeTypeGuesser MimeTypeGuesser { get; set; } = LibmagicFileMimeTypeGuesser.Instance;
@@ -16,6 +16,10 @@ public sealed class FileValidationOptions
     public Func<string, EmailDnsQuery, EmailDnsResponse>? EmailDnsResolver { get; set; }
     /// <summary>Registers application email strategies by their exact names.</summary>
     public IDictionary<string, Func<string, bool>> EmailValidators { get; } = new Dictionary<string, Func<string, bool>>(StringComparer.Ordinal);
+    /// <summary>Clock used by relative date comparisons, snapshotted at construction.</summary>
+    public TimeProvider Clock { get; set; } = TimeProvider.System;
+    /// <summary>Timezone for date text and unspecified native dates.</summary>
+    public TimeZoneInfo TimeZone { get; set; } = TimeZoneInfo.Utc;
     public bool StopOnFirstFailure { get; set; }
     public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
     public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -48,6 +52,9 @@ public sealed class FileValidator
         validator = new JsonValidator(policies.ToDictionary(policy => policy.Key, policy => policy.Name), target =>
         {
             target.StopOnFirstFailure = options.StopOnFirstFailure;
+            target.Clock = options.Clock;
+            target.TimeZone = options.TimeZone;
+            foreach (var policy in policies.Where(policy => policy.Policy.DateFormatDeclaration is not null)) target.NativeDateFormats[policy.Key] = policy.Policy.DateFormatDeclaration!;
             target.ActiveUrlResolver = options.ActiveUrlResolver;
             target.EmailDnsResolver = options.EmailDnsResolver;
             foreach (var pair in emailValidators) target.EmailValidators[pair.Key] = pair.Value;
@@ -81,13 +88,14 @@ public sealed class FileValidator
 
 internal sealed partial class FilePolicy
 {
-    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null);
+    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null, string? DateFormatArguments = null);
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
     private readonly Func<string, bool>? activeUrlResolver;
     private readonly bool nullable, bail, sometimes;
     internal bool ConvertsBoolean { get; }
+    internal string? DateFormatDeclaration => constraints.FirstOrDefault(rule => rule.DateFormat is not null)?.DateFormatArguments;
     internal bool Numeric => constraints.Any(rule => rule.Custom is null && rule.Name is "numeric" or "integer" or "decimal");
     internal bool Array => constraints.Any(rule => rule.Custom is null && rule.Name is "array" or "list");
     public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules, Func<string, bool>? activeUrlResolver, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver)
@@ -103,13 +111,14 @@ internal sealed partial class FilePolicy
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name == "date_format") return new Constraint(name, parameters, DateFormat: JsonValidator.CompileNativeDateFormat(colon < 0 ? null : token[(colon + 1)..]), MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
+            if (IsDateComparison(name)) return new Constraint(name, parameters, MessageParameters: name == "date_equals" && colon >= 0 && JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]) is [null] ? [null] : null);
+            if (name == "date_format") return new Constraint(name, parameters, DateFormat: JsonValidator.CompileNativeDateFormat(colon < 0 ? null : token[(colon + 1)..]), DateFormatArguments: colon < 0 ? null : token[(colon + 1)..], MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
             if (name == "timezone") return new Constraint(name, parameters, Timezone: JsonValidator.TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]), MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
             if (name is "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with") return new Constraint(name, parameters, Affix: new JsonValidator.AffixRule(name, parameters), MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
             if (name is "contains" or "doesnt_contain") return new Constraint(name, parameters, Content: new JsonValidator.ArrayContentRule(name == "doesnt_contain", colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])));
             if (name is "in" or "not_in") return new Constraint(name, parameters, Membership: new JsonValidator.MembershipRule(name == "not_in", colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])));
             if (name == "email") return new Constraint(name, parameters, Email: new JsonValidator.EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url" or "same" or "different" or "confirmed" or "in_array" or "date") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url" or "same" or "different" or "confirmed" or "in_array" or "date") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name) && !IsDateComparison(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -161,7 +170,7 @@ internal sealed partial class FilePolicy
             if (rule.Name is "bail" or "nullable" or "sometimes") continue;
             var implicitPresence = IsImplicitPresence(rule.Name);
             if (!implicitPresence && (missing || blank || nullable && value is null)) continue;
-            var references = IsReferencePresence(rule.Name) || IsValuePresence(rule.Name) || IsSizeComparison(rule.Name) || rule.Name is "same" or "different" or "confirmed" ? context.BindNativeReferences(rule.Parameters) : null;
+            var references = rule.Name == "date_equals" ? rule.Parameters : IsReferencePresence(rule.Name) || IsValuePresence(rule.Name) || IsSizeComparison(rule.Name) || IsDateComparison(rule.Name) || rule.Name is "same" or "different" or "confirmed" ? context.BindNativeReferences(rule.Parameters) : null;
             var numeric = Numeric || IsSizeComparison(rule.Name) && JsonValidator.NativeNumeric(NativePlain(value));
             string? error = null;
             switch (rule.Name)
@@ -186,6 +195,17 @@ internal sealed partial class FilePolicy
                 case "accepted": if (!NativeAcceptance(value, true)) error = "The :attribute field must be accepted."; break;
                 case "declined": if (!NativeAcceptance(value, false)) error = "The :attribute field must be declined."; break;
                 case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
+                case "date_equals" or "before" or "before_or_equal" or "after" or "after_or_equal":
+                    if (rule.Parameters.Length == 0) throw new ArgumentException($"Validation rule {rule.Name} requires at least 1 parameters.");
+                    if (!context.NativeDateComparison(rule.Name, rule.MessageParameters ?? references!)) error = rule.Name switch
+                    {
+                        "date_equals" => "The :attribute field must be a date equal to :date.",
+                        "before" => "The :attribute field must be a date before :date.",
+                        "before_or_equal" => "The :attribute field must be a date before or equal to :date.",
+                        "after" => "The :attribute field must be a date after :date.",
+                        _ => "The :attribute field must be a date after or equal to :date."
+                    };
+                    break;
                 case "date":
                     if (!JsonValidator.NativeCalendarDate(value)) error = "The :attribute field must be a valid date.";
                     break;

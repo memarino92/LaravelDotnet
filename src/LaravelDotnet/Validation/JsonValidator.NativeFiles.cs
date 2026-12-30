@@ -101,6 +101,7 @@ public sealed partial class JsonValidator
         var references = HasPresenceReferences(kind)
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
         if (kind is Rule.Same or Rule.Different) references = parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray();
+        if (name is "date_equals" or "before" or "before_or_equal" or "after" or "after_or_equal") { kind = DateComparisonKind(name); references = parameters.Select(parameter => DateComparisonPath(kind, parameter ?? "")).ToArray(); }
         var comparison = kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte;
         if (comparison) references = parameters.Take(1).Select(parameter => ParsePath(parameter ?? "")).ToArray();
         var digits = name is "digits" or "digits_between" or "min_digits" or "max_digits";

@@ -11,29 +11,48 @@ public sealed partial class JsonValidator
         public long UnixSeconds => (long)Math.Floor((decimal)(UtcTicks - DateTime.UnixEpoch.Ticks) / TimeSpan.TicksPerSecond);
     }
 
+    private static Segment[] DateComparisonPath(Rule kind, string reference) => kind == Rule.DateEquals
+        ? reference.Split('.').Select(part => new Segment(part, false)).ToArray() : ParsePath(reference);
+    private static Rule DateComparisonKind(string name) => name switch
+    {
+        "date_equals" => Rule.DateEquals, "before" => Rule.BeforeDate, "before_or_equal" => Rule.BeforeOrEqualDate,
+        "after" => Rule.AfterDate, "after_or_equal" => Rule.AfterOrEqualDate, _ => throw new ArgumentException("Unknown date comparison.", nameof(name))
+    };
+    private static ParsedDate? ParseComparisonDate(JsonElement value, ValidationRun run, DateFormatRule? format, object? native) => FilePolicy.NativePlain(native) switch
+    {
+        DateTimeOffset date => new(date.UtcTicks),
+        DateTime date => date.Kind == DateTimeKind.Unspecified ? LocalDate(date, run.TimeZone) : new(new DateTimeOffset(date).UtcTicks),
+        DateOnly date => LocalDate(date.ToDateTime(TimeOnly.MinValue), run.TimeZone),
+        _ => ParseDate(value, run, format)
+    };
     private static string? DateComparisonError(Check check, Field field, string[] path, JsonElement value, ValidationRun run)
     {
         if (value.ValueKind is not (JsonValueKind.String or JsonValueKind.Number)) return DateFailure();
         var otherPath = ResolveOtherPath(check.Others![0], field, path);
         var parameter = string.Join('.', otherPath);
-        var format = field.Rules.FirstOrDefault(rule => rule.DateFormat is not null)?.DateFormat;
-        var first = ParseDate(value, run, format);
+        var nullParameter = check.Kind == Rule.DateEquals && check.MessageParameters is { Length: > 0 } arguments && arguments[0] is null;
+        var protectedReference = check.Kind == Rule.DateEquals && otherPath.Any(part => part.Contains('*'));
+        JsonElement OtherValue() => nullParameter ? run.Root : protectedReference ? default : ReadPath(run.Root, otherPath);
+        object? OtherNative() => nullParameter ? run.NativeRoot : protectedReference ? null : ReadNativeValue(run.NativeRoot, otherPath);
+        var format = field.Rules.FirstOrDefault(rule => rule.DateFormat is not null)?.DateFormat ?? field.NativeDateFormat;
+        var first = ParseComparisonDate(value, run, format, ReadNativeValue(run.NativeRoot, path));
         ParsedDate? second;
         if (format is not null)
         {
-            var otherFormat = run.Resolved.FirstOrDefault(item => item.Path.AsSpan().SequenceEqual(otherPath))?.Field.Rules
-                .FirstOrDefault(rule => rule.DateFormat is not null)?.DateFormat ?? format;
-            second = ParseDateText(parameter, run, otherFormat);
+            var otherField = run.Resolved.FirstOrDefault(item => item.Path.AsSpan().SequenceEqual(otherPath))?.Field;
+            var otherFormat = otherField?.Rules.FirstOrDefault(rule => rule.DateFormat is not null)?.DateFormat ?? otherField?.NativeDateFormat ?? format;
+            second = nullParameter ? null : ParseDateText(parameter, run, otherFormat);
             if (second is null)
             {
-                var otherValue = ReadPath(run.Root, otherPath);
+                var otherValue = OtherValue();
                 // Laravel's formatted branch ignores an absent/null comparison field.
-                if (otherValue.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined) return null;
-                second = ParseDate(otherValue, run, otherFormat);
+                var nativeOther = OtherNative();
+                if (otherValue.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined && nativeOther is null) return null;
+                second = ParseComparisonDate(otherValue, run, otherFormat, nativeOther);
             }
             if (first is null || second is null) return DateFailure();
         }
-        else second = ParseDateText(parameter, run) ?? ParseDate(ReadPath(run.Root, otherPath), run);
+        else second = (nullParameter ? null : ParseDateText(parameter, run)) ?? ParseComparisonDate(OtherValue(), run, null, OtherNative());
 
         long? a = format is null ? first?.UnixSeconds : first?.UtcTicks;
         long? b = format is null ? second?.UnixSeconds : second?.UtcTicks;

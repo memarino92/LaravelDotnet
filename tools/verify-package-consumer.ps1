@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var dateComparisons = new FileValidator(new Dictionary<string, string> { ["from"] = "date_format:d/m/Y|before:until", ["until"] = "date_format:Y-m-d", ["copy"] = "file" });
+if (dateComparisons.Validate(new Dictionary<string, object?> { ["from"] = "05/08/2020", ["until"] = "2020-08-06", ["copy"] = file }).Count != 0 || dateComparisons.Validate(new Dictionary<string, object?> { ["from"] = "07/08/2020", ["until"] = "2020-08-06", ["copy"] = file }).Count != 1) throw new Exception("Packaged native date comparison failed.");
 var dates = new FileValidator(new Dictionary<string, string> { ["day"] = "date|date_format:Y-m-d", ["created"] = "date", ["copy"] = "file" });
 if (dates.Validate(new Dictionary<string, object?> { ["day"] = "2024-02-29", ["created"] = new DateOnly(2024, 2, 29), ["copy"] = file }).Count != 0 || dates.Validate(new Dictionary<string, object?> { ["day"] = "2023-02-29", ["copy"] = file }).Count != 2) throw new Exception("Packaged native date validation failed.");
 var timezones = new FileValidator(new Dictionary<string, string> { ["zone"] = "timezone:per_country,ua", ["copy"] = "file" });
