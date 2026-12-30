@@ -13,6 +13,39 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task EmailPoliciesValidateContactDetailsAlongsideUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/contacts", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            Assert.Equal("person@example.net", input.Input("email"));
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string>
+        { ["email"] = "required|email:rfc,dns", ["document"] = "required|file" }, options =>
+            options.EmailDnsResolver = (_, _) => new([new("MX", "mail.example.net")]));
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("invalid"), "email");
+        bad.Add(new StringContent("original content"), "document", "document.txt");
+        using var rejected = await client.PostAsync("/contacts", bad);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.Equal(new[] { "email" }, errors.Keys);
+        Assert.Equal(new[] { "The email field must be a valid email address." }, errors["email"]);
+        Assert.Equal(0, calls);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("person@example.net"), "email");
+        good.Add(new StringContent("original content"), "document", "document.txt");
+        using var accepted = await client.PostAsync("/contacts", good);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task UrlPoliciesPreserveAcceptedInternationalLinksAndUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

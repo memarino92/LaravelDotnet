@@ -21,6 +21,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> TextCases() => ReadCases("native-text.json");
     public static IEnumerable<object[]> IdentifierCases() => ReadCases("native-identifiers.json");
     public static IEnumerable<object[]> UrlCases() => ReadCases("native-urls.json");
+    public static IEnumerable<object[]> EmailCases() => ReadCases("native-email.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -69,6 +70,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(UrlCases))]
     public void NativeUrlsMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(EmailCases))]
+    public void NativeEmailsMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);

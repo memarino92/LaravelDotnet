@@ -12,6 +12,10 @@ public sealed class FileValidationOptions
     public IImageDimensionsReader ImageDimensionsReader { get; set; } = ImageHeaderDimensionsReader.Instance;
     /// <summary>Resolves parsed active_url hosts, including their appended trailing dot.</summary>
     public Func<string, bool>? ActiveUrlResolver { get; set; }
+    /// <summary>Supplies deterministic DNS responses for email:dns.</summary>
+    public Func<string, EmailDnsQuery, EmailDnsResponse>? EmailDnsResolver { get; set; }
+    /// <summary>Registers application email strategies by their exact names.</summary>
+    public IDictionary<string, Func<string, bool>> EmailValidators { get; } = new Dictionary<string, Func<string, bool>>(StringComparer.Ordinal);
     public bool StopOnFirstFailure { get; set; }
     public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
     public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -36,12 +40,17 @@ public sealed class FileValidator
         ArgumentNullException.ThrowIfNull(options.MimeTypeGuesser);
         ArgumentNullException.ThrowIfNull(options.ImageDimensionsReader);
         if (options.CustomRules.Values.Any(rule => rule is null)) throw new ArgumentException("Custom file rules must not be null.", nameof(configure));
+        var emailValidators = options.EmailValidators.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+        if (emailValidators.Any(pair => pair.Key.Length == 0 || pair.Value is null))
+            throw new ArgumentException("Email validators require a name and implementation.", nameof(configure));
         var customRules = options.CustomRules.ToDictionary(pair => JsonValidator.NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
-        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, options.ImageDimensionsReader, customRules, options.ActiveUrlResolver))).ToArray();
+        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, options.ImageDimensionsReader, customRules, options.ActiveUrlResolver, emailValidators, options.EmailDnsResolver))).ToArray();
         validator = new JsonValidator(policies.ToDictionary(policy => policy.Key, policy => policy.Name), target =>
         {
             target.StopOnFirstFailure = options.StopOnFirstFailure;
             target.ActiveUrlResolver = options.ActiveUrlResolver;
+            target.EmailDnsResolver = options.EmailDnsResolver;
+            foreach (var pair in emailValidators) target.EmailValidators[pair.Key] = pair.Value;
             foreach (var pair in options.Messages) target.Messages[pair.Key] = pair.Value;
             foreach (var pair in options.Attributes) target.Attributes[pair.Key] = pair.Value;
             foreach (var pair in options.Values) target.Values[pair.Key] = pair.Value;
@@ -72,7 +81,7 @@ public sealed class FileValidator
 
 internal sealed partial class FilePolicy
 {
-    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null);
+    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null);
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
@@ -81,7 +90,7 @@ internal sealed partial class FilePolicy
     internal bool ConvertsBoolean { get; }
     internal bool Numeric => constraints.Any(rule => rule.Custom is null && rule.Name is "numeric" or "integer" or "decimal");
     internal bool Array => constraints.Any(rule => rule.Custom is null && rule.Name is "array" or "list");
-    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules, Func<string, bool>? activeUrlResolver)
+    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules, Func<string, bool>? activeUrlResolver, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver)
     {
         this.activeUrlResolver = activeUrlResolver;
         this.mimeTypeGuesser = mimeTypeGuesser;
@@ -94,6 +103,7 @@ internal sealed partial class FilePolicy
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
+            if (name == "email") return new Constraint(name, parameters, Email: new JsonValidator.EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
             if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
@@ -171,6 +181,11 @@ internal sealed partial class FilePolicy
                 case "accepted": if (!NativeAcceptance(value, true)) error = "The :attribute field must be accepted."; break;
                 case "declined": if (!NativeAcceptance(value, false)) error = "The :attribute field must be declined."; break;
                 case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
+                case "email":
+                    var emailValue = NativePlain(value);
+                    var emailText = emailValue is string emailString ? emailString : emailValue is not null && !emailValue.GetType().IsValueType && emailValue is not IFormFile ? DataString.Read(emailValue, strict: true) : null;
+                    if (emailText is null || !rule.Email!.Passes(emailText)) error = "The :attribute field must be a valid email address.";
+                    break;
                 case "active_url":
                     if (NativePlain(value) is not string activeUrl || !ActiveUrlValidationRule.Check(activeUrl, activeUrlResolver)) error = "The :attribute field must be a valid URL.";
                     break;

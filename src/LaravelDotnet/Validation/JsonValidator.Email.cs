@@ -2,7 +2,7 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
-    private sealed class EmailRule
+    internal sealed class EmailRule
     {
         private readonly string[] modes;
         private readonly IReadOnlyDictionary<string, Func<string, bool>> validators;

@@ -33,6 +33,10 @@ public sealed class EmailDnsValidationTests
         var email = row.GetProperty("email").GetString()!;
         Assert.True(new EmailValidationRule().ValidateMxRecord(Resolve).Passes(email) == row.GetProperty("valid").GetBoolean(), $"DNS reference case {number}: {email}");
         Assert.Equal(row.GetProperty("queries").EnumerateArray().Select(query => query[0].GetString() + "/" + query[1].GetString()), queries.Select(query => query[0] + "/" + query[1]));
+        queries.Clear();
+        var native = new FileValidator(new Dictionary<string, string> { ["x"] = "email:dns" }, options => options.EmailDnsResolver = Resolve);
+        Assert.Equal(row.GetProperty("valid").GetBoolean(), native.Validate(new Dictionary<string, object?> { ["x"] = email }).Count == 0);
+        Assert.Equal(row.GetProperty("queries").EnumerateArray().Select(query => query[0].GetString() + "/" + query[1].GetString()), queries.Select(query => query[0] + "/" + query[1]));
     }
 
     [Fact]
