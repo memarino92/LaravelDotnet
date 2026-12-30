@@ -1,5 +1,7 @@
 # Authorization
 
+Register request-scoped gates with `services.AddLaravelAuthorization((provider, gate) => ...)`. Authenticated `HttpContext.User` identities supply the user. Apply `WithAbility("edit", invocation => [invocation.GetArgument<Post>(0)])` to an endpoint to authorize bound arguments before its handler. Denials produce problem responses using the authorization status and message.
+
 Register `IAuthorizationPolicy<TResource>` implementations with `gate.Policy(policy)`. The first ability argument selects a resource policy, with remaining arguments passed to it. Policy Before may decide early. Returning null from Authorize permits a named-ability fallback. Exact resource registrations take priority over assignable registrations.
 
 `Gate` evaluates named abilities against a user resolver returning a .NET `ClaimsPrincipal`. Define callbacks returning booleans or `AuthorizationResponse` values, then call `Allows`, `Denies`, `Inspect`, or `Authorize`.
