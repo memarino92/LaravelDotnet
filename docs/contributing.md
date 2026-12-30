@@ -43,6 +43,8 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
 | `file-validation` | Replays 70 assertions/exception expectations from all 23 file test methods plus 2,494 metadata/content/image/encoding/builder/application-rule cases, an image-builder exception and three rejected size suffixes using temporary Symfony files |
 | `dimensions-validation` | Replays six dimension-builder methods, 52 original raster/SVG assertions and the original dimension-message method, plus 312 constraint/presence cases and 5,573 PHP image-header observations |
+| `avif-dimensions` | Records 11,960 prefix observations and 1,184 Laravel dimension/image checks across 80 owned AVIF samples and 512 deterministic mutations |
+| `avifinfo-notices` | Reproduces libavifinfo BSD and AOM patent notices from the hash-pinned PHP 8.4.29 sources |
 | `mime-extensions` | Imports all 1,848 preferred extensions from pinned Symfony Mime v8.2.3 |
 | `libgnurx-source` | Packages hash-pinned corresponding source, licenses and Windows build instructions with deterministic ZIP metadata |
 | `encoding-byte-validity` | Records byte-language membership for all 79 pinned encodings, including exhaustive one/two-byte and CJK/UTF-7/HZ units, plus 91 mode profiles and refined transitions |
@@ -59,6 +61,8 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 When changing the Laravel pin, update the commit and hashes, regenerate the reference data, and review the diff. The [CI workflow](../.github/workflows/verify.yml) can be dispatched manually to check all datasets and run the Release tests. Automatic push and pull-request runs are paused while local verification is required by the merge script. Code and cases adapted from Laravel retain the [upstream license](../LICENSE.laravel.md).
 
 The Unicode dependency uses a versioned upstream base URL and content hash. Its generated casing predicates carry [Unicode License V3](../LICENSE.unicode.md); the NuGet package identifies Unicode-3.0 in its composite license expression and package verification checks that notice alongside the other component notices. Content detection adds BSD libmagic and the LGPL libgnurx corresponding-source archive, as described in the [dependency notices](../LICENSE.libmagic.md). Framework source code remains MIT-licensed.
+
+AVIF dimension parsing adapts libavifinfo bundled with the pinned PHP source commit. Its [BSD copyright/license and full Alliance for Open Media patent notice](../LICENSE.avifinfo.md) are generated from hash-checked inputs and verified in the package. The AVIF fixture evaluates fixed owned metadata/pixel samples through PHP 8.4.29 and locked Laravel; GD is only used when creating the checked-in sample bytes, not during regeneration or application validation.
 
 Timezone validation embeds identifier metadata from [timelib 2026.03](https://github.com/derickr/timelib/tree/2032b729ae230a968f183328e2150724c7ff25dc), database version 2026.6. The exporter reads the generated PHP preamble's current-identifier flag and country bytes, plus abbreviation names and their first-listed offsets from `timezonemap.h` for date-format checks/comparisons; it does not embed timezone transitions or depend on the host timezone database. Source hashes and the dependency commit are pinned in the upstream manifest. The package includes and verifies the [timelib MIT notice](../LICENSE.timelib.md).
 

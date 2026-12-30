@@ -147,6 +147,11 @@
         "CP50221",
         "CP50222"
       ]
+    },
+    "avifinfo": {
+      "repository": "php/php-src",
+      "release": "php-8.4.29",
+      "commit": "7d70f887545452179c543abf44c97d643498f62d"
     }
   },
   "fixtures": {
@@ -414,6 +419,29 @@
         "tests/Validation/Fixtures/empty.png": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "tests/Validation/Fixtures/image.svg": "404406d82a921e9e43fdc11163bc4b4fcf91874b0c7369daaaca01996a5e9b06",
         "tests/Validation/Fixtures/image2.svg": "b4ba4d1ed6fcfabd12f6596352a4a98992ad54e24f293a25c3d22ed84081757a"
+      }
+    },
+    "avifinfo-notices": {
+      "exporter": "export-avifinfo-notices.py",
+      "runtime": "python",
+      "dependency": "avifinfo",
+      "destination": "../LICENSE.avifinfo.md",
+      "files": {
+        "ext/standard/libavifinfo/avifinfo.c": "0ac975eb6e69cae7b82d45bb5bbb104df5095b684d98dd086ce2b973481a68fb",
+        "ext/standard/libavifinfo/avifinfo.h": "27bd5244b84405f6a5232f352d5a360d95f77e2d354d5968fc543d637ca84816",
+        "ext/standard/libavifinfo/LICENSE": "5d40dcb72f934c3d08e10ddb8ba4844de17bf6f9aabc1a382aacf8a8bf4567f8",
+        "ext/standard/libavifinfo/PATENTS": "aef98cc6105f279463c37ec8c46dec5f2d133b6a91531ae9ec274e80fece9a88"
+      },
+      "sourceNames": {
+        "ext/standard/libavifinfo/LICENSE": "avifinfo-LICENSE",
+        "ext/standard/libavifinfo/PATENTS": "avifinfo-PATENTS"
+      }
+    },
+    "avif-dimensions": {
+      "exporter": "export-avif-dimensions.php",
+      "reference": true,
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
     }
   }
