@@ -10,6 +10,10 @@ public sealed partial class AuthenticationGuard(HttpContext context, string? sch
     private bool resolved;
     private ClaimsPrincipal? user;
     public bool RehashOnLogin { get; set; } = true;
+    public bool HasUser => user is not null;
+
+    public async Task<ClaimsPrincipal> AuthenticateAsync() =>
+        await UserAsync() ?? throw new AuthenticationRequiredException();
 
     public Task<bool> AttemptAsync(ICredentialProvider provider, IReadOnlyDictionary<string, object?> credentials,
         bool remember = false, CancellationToken cancellationToken = default) =>
