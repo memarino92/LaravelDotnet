@@ -7,6 +7,31 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void EnforcesCompositeAndColumnConstraints()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("memberships", table =>
+        {
+            table.Integer("user_id");
+            table.Integer("team_id");
+            table.String("token").Unique();
+            table.Primary("user_id", "team_id");
+            table.Unique("team_id", "user_id");
+        });
+        Assert.True(schema.HasIndex("memberships", new[] { "user_id", "team_id" }, "primary"));
+        Assert.True(schema.HasIndex("memberships", new[] { "team_id", "user_id" }, "unique"));
+        Assert.True(schema.HasIndex("memberships", new[] { "token" }, "unique"));
+        using var command = db.CreateCommand();
+        command.CommandText = "insert into memberships values (1,2,'a')";
+        command.ExecuteNonQuery();
+        Assert.Throws<SqliteException>(() => command.ExecuteNonQuery());
+        command.CommandText = "insert into memberships values (2,2,'a')";
+        Assert.Throws<SqliteException>(() => command.ExecuteNonQuery());
+    }
+
+    [Fact]
     public void CreatesTablesFromTypedBlueprints()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

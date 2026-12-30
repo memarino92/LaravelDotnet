@@ -168,6 +168,8 @@ Cursor ordering can reference selected aliases, including `SelectRaw("id + ? as 
 
 `Create("users", table => { table.Id(); table.String("name"); table.Text("notes").Nullable(); })` creates a table from a typed blueprint. Common integer, string, text, boolean, datetime, and binary columns are available. Column modifiers include `Primary()`, `AutoIncrement()`, `Nullable()`, and `Default(value)`. Use `SqlExpression` for SQL defaults such as `CURRENT_TIMESTAMP`. SQLite string lengths are accepted for API compatibility and do not constrain stored values.
 
+Use `table.Primary("user_id", "team_id")` and `table.Unique("team_id", "user_id")` for composite constraints. A column’s `Unique()` modifier adds a single-column constraint. SQLite assigns names to indexes backing these inline constraints. Explicit index naming is still pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

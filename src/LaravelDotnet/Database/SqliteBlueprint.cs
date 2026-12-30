@@ -3,6 +3,22 @@ namespace LaravelDotnet.Database;
 public sealed class SqliteBlueprint
 {
     private readonly List<SqliteColumnDefinition> columns = [];
+    private readonly List<string> constraints = [];
+
+    public void Primary(params string[] columns) => AddConstraint("primary key", columns);
+    public void Unique(params string[] columns) => AddConstraint("unique", columns);
+
+    private void AddConstraint(string kind, string[] columns)
+    {
+        ArgumentNullException.ThrowIfNull(columns);
+        if (columns.Length == 0) throw new ArgumentException("A constraint requires at least one column.", nameof(columns));
+        var identifiers = columns.Select(column =>
+        {
+            ArgumentException.ThrowIfNullOrEmpty(column);
+            return "\"" + column.Replace("\"", "\"\"") + "\"";
+        });
+        constraints.Add(kind + " (" + string.Join(", ", identifiers) + ")");
+    }
 
     public SqliteColumnDefinition Id(string name = "id") => Integer(name).AutoIncrement();
     public SqliteColumnDefinition Integer(string name) => Add(name, "integer");
@@ -27,6 +43,6 @@ public sealed class SqliteBlueprint
     internal string Compile()
     {
         if (columns.Count == 0) throw new InvalidOperationException("A table requires at least one column.");
-        return string.Join(", ", columns.Select(column => column.Compile()));
+        return string.Join(", ", columns.Select(column => column.Compile()).Concat(constraints));
     }
 }
