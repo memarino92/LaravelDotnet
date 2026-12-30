@@ -25,11 +25,13 @@ public sealed partial class JsonValidator
             return Parameters.Any(parameter => Arr.ValuesEqual(text, parameter ?? "", strict: false));
         }
 
-        private static string ScalarText(JsonElement value) => value.ValueKind switch
-        {
-            JsonValueKind.True => "1",
-            JsonValueKind.False or JsonValueKind.Null or JsonValueKind.Undefined => "",
-            _ => TextOrNumber(value)!
-        };
     }
+
+    private static string ScalarText(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.True => "1",
+        JsonValueKind.False or JsonValueKind.Null or JsonValueKind.Undefined => "",
+        JsonValueKind.Array or JsonValueKind.Object => "Array",
+        _ => TextOrNumber(value)!
+    };
 }

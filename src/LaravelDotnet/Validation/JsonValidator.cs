@@ -18,7 +18,7 @@ public sealed partial class JsonValidator
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
         RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
-        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership
+        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -50,8 +50,9 @@ public sealed partial class JsonValidator
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var errors = new MessageBag();
+        var distinctValues = new Dictionary<Field, List<DistinctValue>>();
         foreach (var field in fields)
-            Visit(field, 0, new string[field.Path.Length], input, input, errors);
+            Visit(field, 0, new string[field.Path.Length], input, input, errors, distinctValues);
         return errors;
     }
 
@@ -126,6 +127,8 @@ public sealed partial class JsonValidator
             return new Check(Rule.InArrayKeys, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
         if (name == "url")
             return new Check(Rule.Url, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
+        if (name == "distinct")
+            return new Check(Rule.Distinct, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
         if (name is "in" or "not_in" or "notin")
             return new Check(Rule.Membership, Membership: new MembershipRule(name != "in", colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..])));
         if (name == "decimal")
@@ -162,11 +165,12 @@ public sealed partial class JsonValidator
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
-    private static void Visit(Field field, int depth, string[] path, JsonElement value, JsonElement root, MessageBag errors)
+    private static void Visit(Field field, int depth, string[] path, JsonElement value, JsonElement root, MessageBag errors,
+        Dictionary<Field, List<DistinctValue>> distinctValues)
     {
         if (depth == field.Path.Length)
         {
-            ValidateField(field, path, value, root, errors);
+            ValidateField(field, path, value, root, errors, distinctValues);
             return;
         }
 
@@ -174,7 +178,7 @@ public sealed partial class JsonValidator
         void VisitChild(string key, JsonElement child)
         {
             path[depth] = key;
-            Visit(field, depth + 1, path, child, root, errors);
+            Visit(field, depth + 1, path, child, root, errors, distinctValues);
         }
         if (!segment.Wildcard)
         {
@@ -203,7 +207,8 @@ public sealed partial class JsonValidator
         return default;
     }
 
-    private static void ValidateField(Field field, string[] path, JsonElement value, JsonElement root, MessageBag errors)
+    private static void ValidateField(Field field, string[] path, JsonElement value, JsonElement root, MessageBag errors,
+        Dictionary<Field, List<DistinctValue>> distinctValues)
     {
         var key = string.Join('.', path);
         var kind = value.ValueKind;
@@ -242,6 +247,7 @@ public sealed partial class JsonValidator
                     "must be a valid JSON string.",
                 Rule.Url when kind != JsonValueKind.String || !Str.IsUrl(value.GetString(), check.Keys!) => "must be a valid URL.",
                 Rule.Membership when !check.Membership!.Passes(value, field.Array) => "is invalid.",
+                Rule.Distinct when !DistinctPasses(field, key, value, root, check.Keys!, distinctValues) => "has a duplicate value.",
                 Rule.Ulid when kind != JsonValueKind.String || !Str.IsUlid(value.GetString()) => "must be a valid ULID.",
                 Rule.Uuid when kind != JsonValueKind.String || !Str.IsUuid(value.GetString(), check.UuidVersion) =>
                     "must be a valid UUID.",

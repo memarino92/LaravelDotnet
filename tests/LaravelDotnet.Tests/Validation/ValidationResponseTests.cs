@@ -14,6 +14,23 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task DistinctWildcardErrorsPreventHandlerAndKeepStrictTypesSeparate()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/contacts", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["contacts"] = "required|array", ["contacts.*.id"] = "required|distinct:strict" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = await client.PostAsJsonAsync("/contacts", new { contacts = new[] { new { id = 1 }, new { id = 1 } } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var response = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "contacts.0.id", "contacts.1.id" }, response!.Errors.Keys);
+        using var input = JsonDocument.Parse("{\"contacts\":[{\"id\":1},{\"id\":\"1\"}]}");
+        using var valid = await client.PostAsJsonAsync("/contacts", input.RootElement);
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
+    }
+
+    [Fact]
     public async Task ArrayMembershipRulesRejectUnlistedValuesWithLaravelMessage()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

@@ -47,7 +47,13 @@ public static partial class Arr
         {
             if (long.TryParse(a, NumberStyles.Integer, CultureInfo.InvariantCulture, out var x) &&
                 long.TryParse(b, NumberStyles.Integer, CultureInfo.InvariantCulture, out var y)) return x == y;
-            return double.Parse(a, CultureInfo.InvariantCulture) == double.Parse(b, CultureInfo.InvariantCulture);
+            var first = double.Parse(a, CultureInfo.InvariantCulture);
+            var second = double.Parse(b, CultureInfo.InvariantCulture);
+            if (left is string && right is string && first == second
+                && (!double.IsFinite(first) || (!a.Contains('.') && !a.Contains('e', StringComparison.OrdinalIgnoreCase)
+                    && !b.Contains('.') && !b.Contains('e', StringComparison.OrdinalIgnoreCase))))
+                return Equals(left, right);
+            return first == second;
         }
         return Equals(left, right);
     }
