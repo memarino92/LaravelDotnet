@@ -79,6 +79,21 @@
       "files": {
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
+    },
+    "url-protocols": {
+      "runtime": "python",
+      "exporter": "export-url-fixtures.py",
+      "files": {
+        "src/Illuminate/Support/Str.php": "4b66dbc1fa0f7dbf44a452e31c0433e10ac731df3a190d45c5dd28fa8b827c79"
+      },
+      "destination": "../src/LaravelDotnet/Support/url-protocols.json"
+    },
+    "url-validation": {
+      "runtime": "python",
+      "exporter": "export-url-fixtures.py",
+      "files": {
+        "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196"
+      }
     }
   }
 }

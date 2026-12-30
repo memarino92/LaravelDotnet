@@ -60,4 +60,4 @@ The suite uses checked-in PHP reference data and exercises HTTP behavior through
 
 ## License
 
-LaravelDotnet is distributed under the [MIT License](LICENSE). Code and test cases adapted from Laravel retain Taylor Otwell's [upstream MIT notice](LICENSE.laravel.md). The HTTP format aliases and query normalization follow Symfony HttpFoundation and carry its [MIT notice](LICENSE.symfony.md). The English inflection rules and reference cases carry the [Doctrine Project MIT notice](LICENSE.doctrine.md).
+LaravelDotnet is distributed under the [MIT License](LICENSE). Code and test cases adapted from Laravel retain Taylor Otwell's [upstream MIT notice](LICENSE.laravel.md). The HTTP format aliases and query normalization follow Symfony HttpFoundation, and URL syntax follows Laravel's Symfony-derived validator; these carry the [Symfony MIT notice](LICENSE.symfony.md). The English inflection rules and reference cases carry the [Doctrine Project MIT notice](LICENSE.doctrine.md).

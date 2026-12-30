@@ -14,7 +14,7 @@ ULID generation behavior and its binary/base32 reference vector use [Symfony Uid
 
 ## Refresh reference cases
 
-With PHP 8.2+ CLI, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` if PHP is outside your PATH.
+With PHP 8.2+ CLI, Python 3, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` or `-Python <executable>` when a runtime is outside your PATH. The URL suites export pinned literal data with Python; the other suites use PHP.
 
 ```powershell
 ./tools/fixtures.ps1 -Check   # Compare against the checked-in JSON
@@ -32,6 +32,8 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `rate-limiter-keys` | Regenerates the PHP key translation table embedded in the framework |
 | `content-negotiation` | Imports the HTTP request content preference provider |
 | `typed-request-input` | Runs strict and loose request conversions against the pinned PHP trait |
+| `url-protocols` | Exports the protocol allowlist embedded in the URL helper |
+| `url-validation` | Imports Laravel's literal valid/invalid URL providers |
 | `english-inflection-rules` | Exports the English singularization and pluralization rules from Laravel's Doctrine Inflector dependency |
 | `english-inflection-cases` | Imports the Doctrine English word-pair test provider |
 
