@@ -2,11 +2,13 @@
 
 ## Authentication guards
 
+For cookie sessions, configure `services.AddAuthentication("web").AddCookie("web")`, register Laravel authentication/authorization services, and use ASP.NET Core authentication middleware. `Guard("web").LoginAsync(principal, remember: true)` issues a persistent cookie through the handler. Later requests resolve that identity through the same scheme, and `LogoutAsync` removes the session cookie.
+
 `EloquentCredentialProvider<User>` accepts an open connection, an ASP.NET Core Identity `IPasswordHasher<User>`, and a model-to-principal factory. It looks up non-password credentials through Eloquent and verifies the supplied password against the raw stored hash. Password-only credentials are rejected. Supply a custom password-column name when needed. Automatic password rehashing remains pending.
 
-`ICredentialProvider` validates credential dictionaries and returns a principal or null. `guard.AttemptAsync(provider, credentials, remember)` signs in on success. `ValidateAsync` checks credentials without establishing a session. Failed attempts preserve the current authenticated user. Providers receive cancellation tokens. Database-backed providers remain pending.
+`ICredentialProvider` validates credential dictionaries and returns a principal or null. `guard.AttemptAsync(provider, credentials, remember)` signs in on success. `ValidateAsync` checks credentials without establishing a session. Failed attempts preserve the current authenticated user. Providers receive cancellation tokens. Eloquent-backed providers are available.
 
-Register `AddLaravelAuthentication()` alongside ASP.NET Core `AddAuthentication` and the desired handlers. Resolve the scoped `AuthenticationManager` and call `Guard("scheme")` for named guards or `Guard()` for defaults. Guards expose `UserAsync`, `CheckAsync`, `GuestAsync`, `IdAsync`, `LoginAsync`, and `LogoutAsync`. Login accepts a principal and an optional persistent-login flag. Cookie/token handling uses the configured ASP.NET Core handlers. Credential providers and password-based attempts remain pending.
+Register `AddLaravelAuthentication()` alongside ASP.NET Core `AddAuthentication` and the desired handlers. Resolve the scoped `AuthenticationManager` and call `Guard("scheme")` for named guards or `Guard()` for defaults. Guards expose `UserAsync`, `CheckAsync`, `GuestAsync`, `IdAsync`, `LoginAsync`, and `LogoutAsync`. Login accepts a principal and an optional persistent-login flag. Cookie/token handling uses the configured ASP.NET Core handlers. Credential providers can be supplied to guard attempts.
 
 Register request-scoped gates with `services.AddLaravelAuthorization((provider, gate) => ...)`. Authenticated `HttpContext.User` identities supply the user. Apply `WithAbility("edit", invocation => [invocation.GetArgument<Post>(0)])` to an endpoint to authorize bound arguments before its handler. Denials produce problem responses using the authorization status and message.
 
@@ -18,4 +20,4 @@ Guest users are represented by null and require `allowGuests: true` on an abilit
 
 `After` callbacks observe nullable results and may supply an undecided result. Their return values preserve existing allow/deny decisions and response metadata. `ForUser(principal)` copies definitions/hooks into a gate with a fixed identity. `Check`, `Any`, and `None` evaluate ability sequences.
 
-Responses preserve messages, application codes, and optional HTTP statuses. `DenyAsNotFound` uses status 404. `Authorize` throws `AuthorizationDeniedException` on denial. HTTP exception mapping, policies, after callbacks, authentication guards, and user stores remain pending.
+Responses preserve messages, application codes, and optional HTTP statuses. `DenyAsNotFound` uses status 404. `Authorize` throws `AuthorizationDeniedException` on denial. General exception middleware, password reset, and additional user-store adapters remain pending.
