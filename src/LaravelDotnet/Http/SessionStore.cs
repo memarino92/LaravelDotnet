@@ -1,10 +1,41 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Builder;
 
 namespace LaravelDotnet.Http;
 
 public sealed class SessionStore(ISession session)
 {
+    public void Flash<T>(string key, T value)
+    {
+        Put(key, value);
+        Put("_flash.new", (Get<string[]>("_flash.new") ?? []).Append(key).Distinct().ToArray());
+        Put("_flash.old", (Get<string[]>("_flash.old") ?? []).Except(new[] { key }).ToArray());
+    }
+
+    public void Now<T>(string key, T value)
+    {
+        Put(key, value);
+        Put("_flash.old", (Get<string[]>("_flash.old") ?? []).Append(key).Distinct().ToArray());
+    }
+
+    public void Reflash()
+    {
+        Keep(Get<string[]>("_flash.old") ?? []);
+    }
+
+    public void Keep(params string[] keys)
+    {
+        Put("_flash.new", (Get<string[]>("_flash.new") ?? []).Concat(keys).Distinct().ToArray());
+        Put("_flash.old", (Get<string[]>("_flash.old") ?? []).Except(keys).ToArray());
+    }
+
+    public void AgeFlashData()
+    {
+        Forget(Get<string[]>("_flash.old") ?? []);
+        Put("_flash.old", Get<string[]>("_flash.new") ?? []);
+        Put("_flash.new", Array.Empty<string>());
+    }
     public T? Get<T>(string key, T? defaultValue = default) =>
         session.GetString(key) is { } json ? JsonSerializer.Deserialize<T>(json) : defaultValue;
 
@@ -36,4 +67,14 @@ public sealed class SessionStore(ISession session)
 public static class SessionRequestExtensions
 {
     public static SessionStore LaravelSession(this HttpContext context) => new(context.Session);
+
+    public static IApplicationBuilder UseLaravelSession(this IApplicationBuilder app)
+    {
+        app.UseSession();
+        return app.Use(async (context, next) =>
+        {
+            try { await next(context); }
+            finally { context.LaravelSession().AgeFlashData(); }
+        });
+    }
 }
