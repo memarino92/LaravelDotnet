@@ -17,7 +17,7 @@ public sealed partial class AuthenticationGuard(HttpContext context, string? sch
 
     private async Task<bool> AttemptCoreAsync(ICredentialProvider provider, IReadOnlyDictionary<string, object?> credentials,
         IEnumerable<Func<ClaimsPrincipal, AuthenticationGuard, CancellationToken, Task<bool>>>? conditions,
-        bool remember, CancellationToken cancellationToken)
+        bool remember, CancellationToken cancellationToken, bool persist = true)
     {
         ArgumentNullException.ThrowIfNull(provider);
         ArgumentNullException.ThrowIfNull(credentials);
@@ -47,7 +47,8 @@ public sealed partial class AuthenticationGuard(HttpContext context, string? sch
             }
         if (RehashOnLogin) await validation.RehashPasswordIfRequiredAsync(cancellationToken: cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
-        await LoginAsync(validation.Principal, remember);
+        if (persist) await LoginAsync(validation.Principal, remember);
+        else SetUser(validation.Principal);
         return true;
     }
 
@@ -66,6 +67,7 @@ public sealed partial class AuthenticationGuard(HttpContext context, string? sch
         var result = await context.AuthenticateAsync(scheme);
         user = result.Succeeded ? result.Principal : null;
         resolved = true;
+        if (user is not null) events?.DispatchEvent(new AuthenticationAuthenticated(scheme, user));
         return user;
     }
 
@@ -78,10 +80,9 @@ public sealed partial class AuthenticationGuard(HttpContext context, string? sch
     {
         ArgumentNullException.ThrowIfNull(principal);
         await context.SignInAsync(scheme, principal, new AuthenticationProperties { IsPersistent = remember });
-        user = principal;
-        resolved = true;
-        context.User = principal;
+        SetCurrentUser(principal);
         events?.DispatchEvent(new AuthenticationLogin(scheme, principal, remember));
+        events?.DispatchEvent(new AuthenticationAuthenticated(scheme, principal));
     }
 
     public async Task LogoutAsync()
