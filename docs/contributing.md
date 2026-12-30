@@ -4,7 +4,7 @@
 
 Work one observable contract at a time. Select a case from the pinned Laravel tests, express its inputs and expected result, implement the C# API, and exercise it from an application. Reuse data providers directly where possible. For tests that boot a PHP application, translate the scenario and assertions into a .NET integration test and record the upstream method it covers.
 
-After pushing the feature branch and opening its pull request, run `./tools/complete-port-pr.ps1 -Number 123` with the GitHub CLI authenticated. The command runs fixture verification, locked restore, the full Release test suite, and package verification locally, rebase merges the tested commit, fast-forwards the checkout, and cleans up the merged branch. Rerunning it after a successful merge resumes cleanup. It preserves branch tips that have advanced since the merge.
+After pushing the feature branch and opening its pull request, run `./tools/complete-port-pr.ps1 -Number 123` with the GitHub CLI authenticated. The command runs locked restore, the full Release test suite, and package verification locally, rebase merges the tested commit, fast-forwards the checkout, and cleans up the merged branch. Rerunning it after a successful merge resumes cleanup. It preserves branch tips that have advanced since the merge.
 
 ## Verify the distributable package
 
