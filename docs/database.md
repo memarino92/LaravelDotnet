@@ -244,6 +244,16 @@ Call `WithDefault()` before `GetResults()` on a `HasOne` or `BelongsTo` relation
 
 For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(values)` or `ModelDefault<Profile>.Configure((profile, parent) => ...)` to `WithHasOne`; the same option applies to `WithBelongsTo`. `ModelDefault<T>.Empty` creates empty defaults, and `Factory` may return a replacement model or null to retain the initialized instance. Each parent gets its own default, initialized before matching; a fetched model replaces it when found. Default initialization never saves a row. [Laravel default-model tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentBelongsToTest.php)
 
+### Relationship existence filters
+
+`Model.Query<User>(connection).WhereHasMany<Post>(posts => posts.Where("published", true)).Get()` filters parents using a correlated subquery. `WhereDoesntHaveMany` excludes matching parents. `WhereHasOne`/`WhereDoesntHaveOne` use the same foreign/local-key rules. Supply custom `foreignKey` and `localKey` values when required.
+
+`WhereHasBelongsTo<User>` and `WhereDoesntHaveBelongsTo<User>` correlate an owner key to the current model's foreign key. All existence filters accept related-query callbacks and respect related soft-delete options. `OrWhereHasMany`, `OrWhereDoesntHaveMany`, and `OrWhereHasBelongsTo` combine alternatives while the parent's soft-delete scope remains active. Callback predicates are grouped before correlation, including OR conditions.
+
+Pass `comparison: ">=", count: 2` to a `WhereHas` filter for count comparisons; existence/absence cases use EXISTS/NOT EXISTS. Callbacks can nest further relationship filters. Self-relations receive isolated table aliases; `query.Qualify("name")` returns the current query's qualified column for callbacks that need an explicit qualifier. These filters run in the parent SQL query and do not load related models. [Laravel relationship-filter tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentWhereHasTest.php)
+
+The SQL builder exposes `WhereExists`, `WhereNotExists`, `OrWhereExists`, and `OrWhereNotExists` with a `SqliteQueryBuilder` subquery. Subquery parameters are imported into isolated bindings across joins, raw projections, filters, grouping, having, ordering, and nested subqueries. Quoted text and comments are preserved.
+
 ### Relationships through an intermediate model
 
 `country.HasManyThrough<Post, User>(connection).Get()` joins posts through users. Defaults use `users.country_id`, `posts.user_id`, the country's primary key, and the user's primary key. Override `firstKey`, `secondKey`, `localKey`, and `secondLocalKey` for custom schemas and string keys. `HasOneThrough<Post, User>(connection).GetResults()` returns one match or null and supports `WithDefault` without assigning an intermediate foreign key.

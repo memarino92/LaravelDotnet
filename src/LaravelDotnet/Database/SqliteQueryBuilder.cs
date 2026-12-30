@@ -373,6 +373,52 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder WhereExists(SqliteQueryBuilder query) => AddExists("and", query, false);
+    public SqliteQueryBuilder OrWhereExists(SqliteQueryBuilder query) => AddExists("or", query, false);
+    public SqliteQueryBuilder WhereNotExists(SqliteQueryBuilder query) => AddExists("and", query, true);
+    public SqliteQueryBuilder OrWhereNotExists(SqliteQueryBuilder query) => AddExists("or", query, true);
+
+    private SqliteQueryBuilder AddExists(string conjunction, SqliteQueryBuilder query, bool negate)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        AddPredicate(conjunction, (negate ? "not exists (" : "exists (") + ImportSubquery(query, query.ToSql()) + ")");
+        return this;
+    }
+
+    internal void GroupWhereClauses()
+    {
+        if (predicates.Count == 0) return;
+        var predicate = "(" + string.Join(" ", predicates) + ")";
+        predicates.Clear();
+        predicates.Add(predicate);
+    }
+
+    internal SqliteQueryBuilder WhereRelatedCount(SqliteQueryBuilder query, string comparison, long count, bool or)
+    {
+        ValidateComparison(comparison);
+        var sql = ImportSubquery(query, query.CompileSelect("count(*)", false, false));
+        AddPredicate(or ? "or" : "and", "(" + sql + ") " + comparison + " " + Bind(count));
+        return this;
+    }
+
+    private string ImportSubquery(SqliteQueryBuilder query, string sql)
+    {
+        var values = query.bindings.ToDictionary(pair => pair.Name, pair => (object?)pair.Value, StringComparer.Ordinal);
+        for (var i = 0; i < query.selectValues.Count; i++) values[FormattableString.Invariant($"@s{i}")] = query.selectValues[i];
+        for (var i = 0; i < query.groupValues.Count; i++) values[FormattableString.Invariant($"@g{i}")] = query.groupValues[i];
+        for (var i = 0; i < query.havingValues.Count; i++) values[FormattableString.Invariant($"@h{query.havingBindingOffset + i}")] = query.havingValues[i];
+        for (var i = 0; i < query.orderValues.Count; i++) values[FormattableString.Invariant($"@o{i}")] = query.orderValues[i];
+        var imported = new Dictionary<string, string>(StringComparer.Ordinal);
+        // Quoted tokens and comments are consumed before recognizing named SQL parameters.
+        const string tokens = """'(?:''|[^'])*'|"(?:""|[^"])*"|\x60(?:\x60\x60|[^\x60])*\x60|\[[^\]]*\]|--[^\r\n]*|/\*[\s\S]*?\*/|@[A-Za-z_][A-Za-z0-9_]*""";
+        return Regex.Replace(sql, tokens, match =>
+        {
+            if (!match.Value.StartsWith('@') || !values.TryGetValue(match.Value, out var value)) return match.Value;
+            if (!imported.TryGetValue(match.Value, out var name)) imported[match.Value] = name = Bind(value);
+            return name;
+        });
+    }
+
     public SqliteQueryBuilder WhereRaw(string sql, params object?[] values)
     {
         AddPredicate("and", BindRaw(sql, values, Bind));
