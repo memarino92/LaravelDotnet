@@ -27,6 +27,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> ReferenceMembershipCases() => ReadCases("native-reference-membership.json");
     public static IEnumerable<object[]> ArrayContentCases() => ReadCases("native-array-content.json");
     public static IEnumerable<object[]> AffixCases() => ReadCases("native-affixes.json");
+    public static IEnumerable<object[]> TimezoneCases() => ReadCases("native-timezones.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -93,6 +94,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(AffixCases))]
     public void NativeAffixesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(TimezoneCases))]
+    public void NativeTimezonesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
