@@ -2,6 +2,8 @@
 
 ## Authentication guards
 
+Supply an `EventDispatcher` to guards/managers to receive typed attempting, validated, failed, login, and logout events. Attempt events include a credential snapshot and remember flag. Successful handler sign-in precedes the login event, and handler sign-out precedes logout notification.
+
 For cookie sessions, configure `services.AddAuthentication("web").AddCookie("web")`, register Laravel authentication/authorization services, and use ASP.NET Core authentication middleware. `Guard("web").LoginAsync(principal, remember: true)` issues a persistent cookie through the handler. Later requests resolve that identity through the same scheme, and `LogoutAsync` removes the session cookie.
 
 `EloquentCredentialProvider<User>` accepts an open connection, an ASP.NET Core Identity `IPasswordHasher<User>`, and a model-to-principal factory. It looks up non-password credentials through Eloquent and verifies the supplied password against the raw stored hash. Password-only credentials are rejected. Supply a custom password-column name when needed. Automatic password rehashing remains pending.

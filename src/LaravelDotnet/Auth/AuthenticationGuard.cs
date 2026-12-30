@@ -4,7 +4,8 @@ using Microsoft.AspNetCore.Http;
 
 namespace LaravelDotnet.Auth;
 
-public sealed class AuthenticationGuard(HttpContext context, string? scheme = null)
+public sealed class AuthenticationGuard(HttpContext context, string? scheme = null,
+    LaravelDotnet.Events.EventDispatcher? events = null)
 {
     private bool resolved;
     private ClaimsPrincipal? user;
@@ -15,8 +16,15 @@ public sealed class AuthenticationGuard(HttpContext context, string? scheme = nu
         ArgumentNullException.ThrowIfNull(provider);
         ArgumentNullException.ThrowIfNull(credentials);
         cancellationToken.ThrowIfCancellationRequested();
+        var snapshot = new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new Dictionary<string, object?>(credentials));
+        events?.DispatchEvent(new AuthenticationAttempting(scheme, snapshot, remember));
         var principal = await provider.AuthenticateAsync(credentials, cancellationToken);
-        if (principal is null) return false;
+        if (principal is null)
+        {
+            events?.DispatchEvent(new AuthenticationFailed(scheme, snapshot));
+            return false;
+        }
+        events?.DispatchEvent(new AuthenticationValidated(scheme, principal));
         await LoginAsync(principal, remember);
         return true;
     }
@@ -51,13 +59,16 @@ public sealed class AuthenticationGuard(HttpContext context, string? scheme = nu
         user = principal;
         resolved = true;
         context.User = principal;
+        events?.DispatchEvent(new AuthenticationLogin(scheme, principal, remember));
     }
 
     public async Task LogoutAsync()
     {
+        var previous = await UserAsync();
         await context.SignOutAsync(scheme);
         user = null;
         resolved = true;
         context.User = new ClaimsPrincipal(new ClaimsIdentity());
+        events?.DispatchEvent(new AuthenticationLogout(scheme, previous));
     }
 }
