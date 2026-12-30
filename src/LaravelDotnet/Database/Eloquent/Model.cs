@@ -134,6 +134,50 @@ public abstract class Model
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];
     protected virtual IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>();
+    protected virtual IReadOnlyCollection<string> Hidden => [];
+    protected virtual IReadOnlyCollection<string> Visible => [];
+    private HashSet<string>? hidden;
+    private HashSet<string>? visible;
+
+    public Model SetHidden(IEnumerable<string> names)
+    {
+        ArgumentNullException.ThrowIfNull(names);
+        hidden = new(names, StringComparer.Ordinal);
+        return this;
+    }
+
+    public Model SetVisible(IEnumerable<string> names)
+    {
+        ArgumentNullException.ThrowIfNull(names);
+        visible = new(names, StringComparer.Ordinal);
+        return this;
+    }
+
+    public Model MakeHidden(params string[] names)
+    {
+        hidden ??= new(Hidden, StringComparer.Ordinal);
+        hidden.UnionWith(names);
+        return this;
+    }
+
+    public Model MakeVisible(params string[] names)
+    {
+        hidden ??= new(Hidden, StringComparer.Ordinal);
+        hidden.ExceptWith(names);
+        visible ??= new(Visible, StringComparer.Ordinal);
+        if (visible.Count > 0) visible.UnionWith(names);
+        return this;
+    }
+
+    public IReadOnlyDictionary<string, object?> ToDictionary()
+    {
+        var excluded = hidden ?? new HashSet<string>(Hidden, StringComparer.Ordinal);
+        var included = visible ?? new HashSet<string>(Visible, StringComparer.Ordinal);
+        return attributes.Keys.Where(key => !excluded.Contains(key) && (included.Count == 0 || included.Contains(key)))
+            .ToDictionary(key => key, GetAttribute, StringComparer.Ordinal);
+    }
+
+    public string ToJson() => JsonSerializer.Serialize(ToDictionary());
 
     public bool IsFillable(string key)
     {

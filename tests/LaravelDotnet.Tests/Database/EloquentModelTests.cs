@@ -6,6 +6,31 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class SerializedUser : Model
+    {
+        protected override IReadOnlyCollection<string> Hidden => ["password"];
+        protected override IReadOnlyDictionary<string, string> Casts =>
+            new Dictionary<string, string> { ["active"] = "boolean" };
+    }
+
+    [Fact]
+    public void SerializesCastValuesAndAppliesVisibilityRules()
+    {
+        var user = new SerializedUser();
+        user.ForceFill(new Dictionary<string, object?> { ["name"] = "Taylor", ["password"] = "secret", ["active"] = 1 });
+        Assert.False(user.ToDictionary().ContainsKey("password"));
+        using (var json = System.Text.Json.JsonDocument.Parse(user.ToJson()))
+            Assert.True(json.RootElement.GetProperty("active").GetBoolean());
+        user.SetVisible(["name"]);
+        Assert.Equal(new[] { "name" }, user.ToDictionary().Keys);
+        user.MakeVisible("password");
+        Assert.Equal("secret", user.ToDictionary()["password"]);
+        user.MakeHidden("name");
+        Assert.False(user.ToDictionary().ContainsKey("name"));
+        Assert.Equal("Taylor", user["name"]);
+        user.SetVisible([]).SetHidden([]);
+        Assert.Equal(3, user.ToDictionary().Count);
+    }
     private sealed class Post : Model
     {
         public override bool Timestamps => false;
