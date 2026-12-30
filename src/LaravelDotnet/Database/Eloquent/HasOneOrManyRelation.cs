@@ -4,8 +4,14 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public abstract partial class HasOneOrManyRelation<T> : ModelRelationQuery<T> where T : Model, new()
 {
+    protected override void RebindTransaction(DbTransaction transaction)
+    {
+        base.RebindTransaction(transaction);
+        this.transaction = transaction;
+    }
+
     private readonly DbConnection connection;
-    private readonly DbTransaction? transaction;
+    private DbTransaction? transaction;
     private string? inverseName;
     public Model Parent { get; }
     public string ForeignKeyName { get; }
