@@ -11,4 +11,23 @@ public sealed class JsonValidationOptions
 
     /// <summary>Application rules usable by name in pipe-delimited declarations.</summary>
     public IDictionary<string, JsonValidationRule> CustomRules { get; } = new Dictionary<string, JsonValidationRule>(StringComparer.OrdinalIgnoreCase);
+
+    internal sealed record ConditionalRegistration(string[] Attributes, string Rules, Func<JsonConditionalValidationContext, bool> Predicate);
+    internal List<ConditionalRegistration> Conditions { get; } = [];
+
+    /// <summary>Appends rules when the predicate matches the current input or wildcard item.</summary>
+    public JsonValidationOptions Sometimes(string attribute, string rules, Func<JsonConditionalValidationContext, bool> predicate) =>
+        Sometimes([attribute], rules, predicate);
+
+    /// <summary>Appends the same conditional rules to each supplied attribute pattern.</summary>
+    public JsonValidationOptions Sometimes(IEnumerable<string> attributes, string rules, Func<JsonConditionalValidationContext, bool> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(attributes);
+        ArgumentNullException.ThrowIfNull(rules);
+        ArgumentNullException.ThrowIfNull(predicate);
+        var names = attributes.ToArray();
+        if (names.Any(name => name is null)) throw new ArgumentException("Conditional attribute names must not be null.", nameof(attributes));
+        Conditions.Add(new(names, rules, predicate));
+        return this;
+    }
 }

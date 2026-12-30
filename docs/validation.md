@@ -18,6 +18,21 @@ var validator = new JsonValidator(rules, options =>
 
 Options and callback registrations are snapshotted when constructing the validator. Each validation invocation has its own context and errors, and runs its callbacks once. Keep callbacks synchronous; use application services before validation for asynchronous work.
 
+`options.Sometimes(attribute, rules, predicate)` appends rules only when its predicate matches. It supports several attributes through the `IEnumerable<string>` overload, and wildcard predicates run for each expanded attribute:
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["contacts.*.kind"] = "required|in:link,note"
+}, options => options.Sometimes("contacts.*.value", "required|url:https", context =>
+    context.Item.ValueKind == JsonValueKind.Object && context.Item.TryGetProperty("kind", out var kind) &&
+    kind.ValueKind == JsonValueKind.String && kind.GetString() == "link"));
+```
+
+The predicate receives the original `Input`, the concrete `Attribute` and its `Value`, plus `Item`: the parent object for a nested field, or the current value for a terminal wildcard/root field. Missing values use `JsonValueKind.Undefined`, so a predicate can add `required` for a missing row member. These JSON views own their data and remain usable after disposal of the source document. `GetValue` reads dotted references and escaped literal names from the input.
+
+Predicates run before field validation, in registration and expansion order, and are evaluated afresh for each invocation. Matching rules append to existing rules for that concrete attribute; a field without base rules appears in validated output only if a registration selects it. Combined fields share `bail`, nullable and numeric metadata. Dependent wildcard parameters bind to the originating pattern even when an explicit base rule addresses the same field. Conditional `distinct` checks retain the originating wildcard candidate scope. Configuration and attribute lists are snapshotted at construction. Predicate exceptions propagate and prevent field validation and after callbacks for that invocation. Guard against missing properties and unexpected JSON kinds in predicates. The `sometimes` rule token still means “skip this field if it is absent”; it is separate from conditional registration.
+
 Register an application rule through `options.CustomRules`, then use its name in a pipe-delimited declaration:
 
 ```csharp

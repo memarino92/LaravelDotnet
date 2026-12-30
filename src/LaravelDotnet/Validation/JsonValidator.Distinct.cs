@@ -9,11 +9,12 @@ public sealed partial class JsonValidator
 {
     private sealed record DistinctValue(string Key, JsonElement Value, object? Plain);
 
-    private static bool DistinctPasses(Field field, string key, JsonElement value, JsonElement root, string[] options,
-        Dictionary<Field, List<DistinctValue>> cache)
+    private static bool DistinctPasses(Segment[] scope, string key, JsonElement value, JsonElement root, string[] options,
+        Dictionary<string, List<DistinctValue>> cache)
     {
-        if (!cache.TryGetValue(field, out var candidates))
-            cache[field] = candidates = CollectDistinctValues(field.Path, root);
+        var identity = JsonSerializer.Serialize(scope);
+        if (!cache.TryGetValue(identity, out var candidates))
+            cache[identity] = candidates = CollectDistinctValues(scope, root);
         var ignoreCase = options.Contains("ignore_case", StringComparer.Ordinal) && value.ValueKind == JsonValueKind.String;
         var strict = options.Contains("strict", StringComparer.Ordinal);
         var plain = JsonData.ConvertJson(value);
