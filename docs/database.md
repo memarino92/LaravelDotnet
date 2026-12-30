@@ -400,6 +400,19 @@ Only aggregate attributes are assigned and synchronized as original values; othe
 
 `Model.Query<User>(connection).WhereHasMany<Post>(posts => posts.Where("published", true)).Get()` filters parents using a correlated subquery. `WhereDoesntHaveMany` excludes matching parents. `WhereHasOne`/`WhereDoesntHaveOne` use the same foreign/local-key rules. Supply custom `foreignKey` and `localKey` values when required.
 
+`WithWhereHasMany<Post>("published", posts => posts.Where("live", true))` filters parent rows and eagerly loads matching children using the same callback. `WithWhereHas<Post>` is the many-child shorthand. Count comparisons select parents, while eager loading returns all matching related rows rather than limiting them to that count. A zero-count comparison retains parents with empty matches; singular helpers can supply the usual default model. Both query phases retain soft-delete options and caller transactions. Callback OR predicates are grouped under the selected parent keys during loading. [Laravel combined filtering/loading](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/src/Illuminate/Database/Eloquent/Concerns/QueriesRelationships.php#L186)
+
+| Relationship | Combined helper |
+| --- | --- |
+| Direct children | `WithWhereHasMany`, `WithWhereHasOne` |
+| Owner | `WithWhereHasBelongsTo` |
+| Pivot | `WithWhereHasBelongsToMany` |
+| Through | `WithWhereHasManyThrough`, `WithWhereHasOneThrough` |
+| Morph children | `WithWhereHasMorphMany`, `WithWhereHasMorphOne` |
+| Morph pivot | `WithWhereHasMorphToMany`, `WithWhereHasMorphedByMany` |
+
+The name is the cache key at the current relationship level. `"published:id,user_id,title"` also selects those related columns and caches them as `published`. Include keys needed for matching, such as a child's foreign key or an owner's key; pivot and through matching retain their own attachment/through fields. The selection applies to eager loading, before the callback, and does not replace the existence query's projection. Configure deeper relationships through typed nested callbacks. Callbacks may run during filtering, loading and loader replay. Custom keys, pivot filters, morph names and comparison/count arguments follow the corresponding existence APIs. Owner helpers infer the foreign key from the related model type when it is omitted, independently of the cache alias. One-of-many callbacks select the same winner in both phases, including through relationships. [Laravel self-reference and projection tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentIntegrationTest.php#L2049)
+
 `WhereHasBelongsTo<User>` and `WhereDoesntHaveBelongsTo<User>` correlate an owner key to the current model's foreign key. All existence filters accept related-query callbacks and respect related soft-delete options. `OrWhereHasMany`, `OrWhereDoesntHaveMany`, and `OrWhereHasBelongsTo` combine alternatives while the parent's soft-delete scope remains active. Callback predicates are grouped before correlation, including OR conditions.
 
 Pass `comparison: ">=", count: 2` to a `WhereHas` filter for count comparisons; existence/absence cases use EXISTS/NOT EXISTS. Callbacks can nest further relationship filters. Self-relations receive isolated table aliases; `query.Qualify("name")` returns the current query's qualified column for callbacks that need an explicit qualifier. These filters run in the parent SQL query and do not load related models. [Laravel relationship-filter tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentWhereHasTest.php)
