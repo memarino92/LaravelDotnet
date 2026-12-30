@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Builder;
 
@@ -53,16 +54,10 @@ public sealed class SessionStore(ISession session)
             session.SetString(key, JsonSerializer.Serialize(value));
             return;
         }
-        var parts = key.Split('.');
-        var root = session.GetString(parts[0]) is { } json ? JsonNode.Parse(json) as JsonObject ?? new JsonObject() : new JsonObject();
-        var parent = root;
-        foreach (var part in parts.Skip(1).SkipLast(1))
-        {
-            if (parent[part] is not JsonObject child) parent[part] = child = new JsonObject();
-            parent = child;
-        }
-        parent[parts[^1]] = JsonSerializer.SerializeToNode(value);
-        session.SetString(parts[0], root.ToJsonString());
+        var rootKey = key.Split('.')[0];
+        var values = ReadRoot(rootKey);
+        Arr.SetPath(values, key, value);
+        session.SetString(rootKey, JsonSerializer.Serialize(values[rootKey]));
     }
     public bool Exists(string key) => TryRead(key, out _);
     public bool Has(string key) => TryRead(key, out var node) && node is not null;
@@ -74,26 +69,24 @@ public sealed class SessionStore(ISession session)
             if (session.TryGetValue(key, out _)) { session.Remove(key); continue; }
             var parts = key.Split('.');
             if (parts.Length < 2 || session.GetString(parts[0]) is not { } json) continue;
-            var root = JsonNode.Parse(json);
-            var parent = root;
-            foreach (var part in parts.Skip(1).SkipLast(1))
-                parent = (parent as JsonObject)?[part];
-            if (parent is JsonObject map && map.Remove(parts[^1]))
-                session.SetString(parts[0], root!.ToJsonString());
+            var values = new Dictionary<string, object?> { [parts[0]] = JsonData.Decode(json) };
+            Arr.Forget(values, key);
+            session.SetString(parts[0], JsonSerializer.Serialize(values[parts[0]]));
         }
     }
 
     private bool TryRead(string key, out JsonNode? node)
     {
         if (session.GetString(key) is { } exact) { node = JsonNode.Parse(exact); return true; }
-        var parts = key.Split('.');
-        node = session.GetString(parts[0]) is { } json ? JsonNode.Parse(json) : null;
-        foreach (var part in parts.Skip(1))
-        {
-            if (node is not JsonObject map || !map.TryGetPropertyValue(part, out node)) return false;
-        }
-        return parts.Length > 1;
+        var values = ReadRoot(key.Split('.')[0]);
+        var found = Arr.TryGet(values, key, out var value);
+        node = found ? JsonSerializer.SerializeToNode(value) : null;
+        return found;
     }
+
+    private Dictionary<string, object?> ReadRoot(string key) => session.GetString(key) is { } json
+        ? new() { [key] = JsonData.Decode(json) } : new();
+
     public void Flush() => session.Clear();
 
     public T? Pull<T>(string key, T? defaultValue = default)
