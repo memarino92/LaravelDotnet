@@ -3,6 +3,11 @@
   "release": "v13.45.0",
   "commit": "d511e1f6376ba37d2de4bd30cefc4acbd1b800ea",
   "dependencies": {
+    "symfony-mime": {
+      "repository": "symfony/mime",
+      "release": "v8.2.3",
+      "commit": "f42731916f2706b42e3f8081f30eabb445508380"
+    },
     "inflector": {
       "repository": "doctrine/inflector",
       "release": "2.1.1",
@@ -51,6 +56,11 @@
         "spdx": "Unicode-3.0",
         "sha256": "451167c55c0fa447cc2d5632714f5e3c567fe4f1e1badefab2c1333852198aca"
       }
+    },
+    "file-magician": {
+      "repository": "ied206/Joveler.FileMagician",
+      "release": "v2.3.1",
+      "commit": "20be3ce7f023b6bbb54a17d0d79fc1c01dc3477b"
     }
   },
   "fixtures": {
@@ -231,6 +241,14 @@
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
     },
+    "mime-extensions": {
+      "exporter": "export-mime-extensions.php",
+      "dependency": "symfony-mime",
+      "destination": "../src/LaravelDotnet/Validation/mime-extensions.json",
+      "files": {
+        "MimeTypes.php": "88b2f427cdd6f890cd46ee316fd615eecd23c5f158d8948adb7737a5bc937945"
+      }
+    },
     "file-validation": {
       "exporter": "export-file-validation.php",
       "reference": true,
@@ -238,7 +256,36 @@
         "tests/Validation/ValidationFileRuleTest.php": "6cac96325fb1eb1788641be885d00d84240a2140454707bb2d0df0120de759a4",
         "src/Illuminate/Validation/Rules/File.php": "ba20bf7cfe1dfb0e0ab7fe915b009b03c2dcfda129f19b97623894a3720e0f84",
         "tests/Validation/Fixtures/image.png": "b5cce85f7f16e348716cff8c076a3bb45f1e5529235ee645da1f8b607b92371a",
+        "tests/Validation/Fixtures/image.svg": "404406d82a921e9e43fdc11163bc4b4fcf91874b0c7369daaaca01996a5e9b06",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
+    },
+    "libgnurx-source": {
+      "exporter": "export-libgnurx-source.py",
+      "runtime": "python",
+      "dependency": "file-magician",
+      "destination": "../third-party/libgnurx-source.zip",
+      "files": {
+        "LICENSE.BSD-2": "5e8912f3730b60c051fdf274118dd4c9f3ef008a2cf126665d3f87b1fe0d95a4",
+        "LICENSE.LGPLv2.1": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+        "native/windows/README.md": "569b4465069cc77ab50e74dcd9b862bf2aa7976827fa63e35997a56d90daaa4e",
+        "native/windows/libgnurx-2.5.1/COPYING.LIB": "ca0061fc1381a3ab242310e4b3f56389f28e3d460eb2fd822ed7a21c6f030532",
+        "native/windows/libgnurx-2.5.1/ChangeLog": "c79c3ce9e0384b2f701d7e005af572f507a856122368085416eeb3af49ec88c3",
+        "native/windows/libgnurx-2.5.1/Makefile.in": "dbefcd8eb941b7d64b9e111ec61e441200a4490557ac2cf6f3597ee9bd5f8f39",
+        "native/windows/libgnurx-2.5.1/README": "b1f90a6bc4268e26ddf69f8f25de5613ec7c08afa6d5d402e0da77991ea2a010",
+        "native/windows/libgnurx-2.5.1/aclocal.m4": "61a0b8abb2cbc7a60cfb743633466eb31074066c240b3e89ac69af921af15536",
+        "native/windows/libgnurx-2.5.1/configure": "5c6b39f8fcecb4f474fd962cc088d8660dc36a74c8f16a4bb74aed3a63822729",
+        "native/windows/libgnurx-2.5.1/configure.ac": "5ff49cec39dba4574c2c3be7b4d765f3b52fd207c4c3ca13710a711a1d75bd3e",
+        "native/windows/libgnurx-2.5.1/pkgid.m4": "cc8db1160d08cec9ce38042c93783bb90fa3c57369ddce5a93511aacd30e1332",
+        "native/windows/libgnurx-2.5.1/regcomp.c": "7d32c1260541ab86821315ce2a582c9db804039dc4891ce5fb4d5fbbbc77700d",
+        "native/windows/libgnurx-2.5.1/regex.3": "776eea3ec57697f39250cc5a5d323ca6a7e143e4c0922ce585312659399dd2c1",
+        "native/windows/libgnurx-2.5.1/regex.7": "8fef09b72a56ccc3eeb16f9b73d9766cdd257a9063d85420a517fdaae2051b4d",
+        "native/windows/libgnurx-2.5.1/regex.c": "e011f4074f17700849d021fc889a8f391504d82acdcf16392b42224d0f581d34",
+        "native/windows/libgnurx-2.5.1/regex.h": "aa73762ba0c53df4afcd24177760ff13dd6dd4ebdae9efe9f54ebc4a5c4f1a71",
+        "native/windows/libgnurx-2.5.1/regex_internal.c": "27987f4b563f04f2911ca7517a9ef380a3a0248c972d0a011f7f103cdfe3a326",
+        "native/windows/libgnurx-2.5.1/regex_internal.h": "13c3e7ec1fbab9bb91e02f8e25379941b4b5024f45e69d67437ac74b2087f562",
+        "native/windows/libgnurx-2.5.1/regexec.c": "553810638035f21d1eae307f08dacb0967151cee741354bf0547a1fd5f9e3246",
+        "native/windows/libmagic-msys2.sh": "01adb13e83b04af7364b1681effb2edb875eb649d5341bd6eaaeee13c4bfcc3f"
       }
     }
   }

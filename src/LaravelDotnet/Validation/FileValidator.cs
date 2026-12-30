@@ -8,6 +8,7 @@ namespace LaravelDotnet.Validation;
 /// <summary>Configures uploaded-file error messages and labels.</summary>
 public sealed class FileValidationOptions
 {
+    public IFileMimeTypeGuesser MimeTypeGuesser { get; set; } = LibmagicFileMimeTypeGuesser.Instance;
     public bool StopOnFirstFailure { get; set; }
     public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
     public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -24,7 +25,8 @@ public sealed class FileValidator
         ArgumentNullException.ThrowIfNull(rules);
         var options = new FileValidationOptions();
         configure?.Invoke(options);
-        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value))).ToArray();
+        ArgumentNullException.ThrowIfNull(options.MimeTypeGuesser);
+        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser))).ToArray();
         validator = new JsonValidator(policies.ToDictionary(policy => policy.Key, policy => policy.Name), target =>
         {
             target.StopOnFirstFailure = options.StopOnFirstFailure;
@@ -49,16 +51,18 @@ internal sealed class FilePolicy
 {
     private sealed record Constraint(string Name, string[] Parameters, decimal[] Bounds);
     private readonly Constraint[] constraints;
+    private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly bool nullable, bail, sometimes;
-    public FilePolicy(string declaration)
+    public FilePolicy(string declaration, IFileMimeTypeGuesser mimeTypeGuesser)
     {
+        this.mimeTypeGuesser = mimeTypeGuesser;
         ArgumentNullException.ThrowIfNull(declaration);
         constraints = declaration.Split('|', StringSplitOptions.RemoveEmptyEntries).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
         {
             var colon = token.IndexOf(':');
             var name = AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString());
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
                 throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declaration));
             var bounds = Array.Empty<decimal>();
             if (name is "min" or "max" or "size" or "between")
@@ -79,6 +83,22 @@ internal sealed class FilePolicy
         if (missing && sometimes) return;
         var blank = value is string text && text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
         var file = value as IFormFile;
+        var detected = false;
+        string? mimeType = null;
+        string? Detect()
+        {
+            if (detected) return mimeType;
+            using var stream = file!.OpenReadStream();
+            var position = stream.CanSeek ? stream.Position : (long?)null;
+            try
+            {
+                if (position is not null) stream.Position = 0;
+                mimeType = mimeTypeGuesser.GuessMimeType(stream);
+                detected = true;
+                return mimeType;
+            }
+            finally { if (position is not null) stream.Position = position.Value; }
+        }
         foreach (var rule in constraints)
         {
             if (rule.Name is "bail" or "nullable" or "sometimes") continue;
@@ -92,8 +112,22 @@ internal sealed class FilePolicy
                 case "file": if (file is null) error = "The :attribute field must be a file."; break;
                 case "extensions":
                     var extension = file is null ? "" : Extension(file.FileName);
-                    if (file is null || !rule.Parameters.Contains("php", StringComparer.Ordinal) && BlockedPhp.Contains(extension.AsSpan().Trim(" \t\n\r\0\v").ToString()) || !rule.Parameters.Any(parameter => Arr.ValuesEqual(extension, parameter, strict: false)))
+                    if (file is null || BlocksPhp(file, rule.Parameters) || !rule.Parameters.Any(parameter => Arr.ValuesEqual(extension, parameter, strict: false)))
                         error = "The :attribute field must have one of the following extensions: :values.";
+                    break;
+                case "mimes":
+                    if (file is null || BlocksPhp(file, rule.Parameters)) { error = "The :attribute field must be a file of type: :values."; break; }
+                    var guessedExtension = FileMimeExtensions.Guess(Detect());
+                    var jpeg = rule.Parameters.Contains("jpg", StringComparer.Ordinal) || rule.Parameters.Contains("jpeg", StringComparer.Ordinal);
+                    if (!(jpeg && guessedExtension is "jpg" or "jpeg") && !rule.Parameters.Any(parameter => Arr.ValuesEqual(guessedExtension, parameter, strict: false)))
+                        error = "The :attribute field must be a file of type: :values.";
+                    break;
+                case "mimetypes":
+                    if (file is null || BlocksPhp(file, rule.Parameters)) { error = "The :attribute field must be a file of type: :values."; break; }
+                    var type = Detect();
+                    var wildcard = (type ?? "").Split('/')[0] + "/*";
+                    if (!rule.Parameters.Any(parameter => Arr.ValuesEqual(type, parameter, strict: false) || Arr.ValuesEqual(wildcard, parameter, strict: false)))
+                        error = "The :attribute field must be a file of type: :values.";
                     break;
                 default:
                     var size = file is null ? JsonValidator.NativeFileMeasure(context.Value) : file.Length / 1024m;
@@ -121,6 +155,7 @@ internal sealed class FilePolicy
         }
     }
     private static readonly HashSet<string> BlockedPhp = new(StringComparer.Ordinal) { "php", "php3", "php4", "php5", "php7", "php8", "phtml", "phar" };
+    private static bool BlocksPhp(IFormFile file, string[] parameters) => !parameters.Contains("php", StringComparer.Ordinal) && BlockedPhp.Contains(Extension(file.FileName).AsSpan().Trim(" \t\n\r\0\v").ToString());
     private static string Extension(string name)
     {
         var start = Math.Max(name.LastIndexOf('/'), name.LastIndexOf('\\')) + 1;

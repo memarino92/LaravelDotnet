@@ -1,6 +1,6 @@
 # Uploaded-file validation
 
-`FileValidator` validates typed request maps containing ASP.NET Core `IFormFile` instances. It shares the framework's field traversal, wildcard expansion, message formatting and error envelope. The first supported file contracts are presence, file type, client extensions and size; MIME/content sniffing, image dimensions and encoding checks remain separate port work.
+`FileValidator` validates typed request maps containing ASP.NET Core `IFormFile` instances. It shares the framework's field traversal, wildcard expansion, message formatting and error envelope. Supported contracts include presence, file type, client extensions, content-based MIME types and size. Image dimensions and encoding checks remain separate port work.
 
 ```csharp
 using LaravelDotnet.Http;
@@ -14,11 +14,11 @@ app.MapLaravelPost("/avatar", async (HttpContext context) =>
     return Results.Ok(new { file.FileName, file.Length });
 }).WithFileValidation(new Dictionary<string, FileValidationRule>
 {
-    ["avatar"] = new FileValidationRule().Required().Extensions("png", "jpg").Max("2mb")
+    ["avatar"] = new FileValidationRule().Required().Types("png", "jpg").Extensions("png", "jpg").Max("2mb")
 });
 ```
 
-The endpoint filter parses the request and returns the ordinary `message`/`errors` JSON envelope with status 422 before invoking the handler on validation failure. Malformed form data returns 400. File streams remain available to the handler and belong to the active request. ASP.NET Core supplies multipart parsing and body limits; the metadata validators never open or copy file streams.
+The endpoint filter parses the request and returns the ordinary `message`/`errors` JSON envelope with status 422 before invoking the handler on validation failure. Malformed form data returns 400. File streams remain available to the handler and belong to the active request. ASP.NET Core supplies multipart parsing and body limits. Metadata checks never open streams; MIME checks inspect content through a disposable read lease.
 
 ## Validate a typed map
 
@@ -40,11 +40,11 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `min`, `max`, `size`, `between`, `required`, `nullable`, `sometimes` and `bail`. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `min`, `max`, `size`, `between`, `required`, `nullable`, `sometimes` and `bail`. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Fluent policies and sizes
 
-`new FileValidationRule()` starts with `file`. Configure it with `Required`, `Nullable`, `Sometimes`, `Bail`, `Extensions`, `Min`, `Max`, `Size`, `Between`, `When` and `Unless`. `ToString()` returns normalized Laravel declarations, and `Passes(value)` checks a single supplied value. Later bound/extension calls update the builder; already constructed validators retain their snapshots.
+`new FileValidationRule()` starts with `file`. Configure it with `Required`, `Nullable`, `Sometimes`, `Bail`, `Types`, `Extensions`, `Min`, `Max`, `Size`, `Between`, `When` and `Unless`. `ToString()` returns normalized Laravel declarations, and `Passes(value)` checks a single supplied value. Later bound/type/extension calls update the builder; already constructed validators retain their snapshots.
 
 Numeric size bounds are kilobytes measured as `IFormFile.Length / 1024`, with inclusive bounds and fractional sizes preserved. Human-readable `kb`, `mb`, `gb` and `tb` strings follow pinned Laravel's decimal conversion and rounding: `1mb` becomes 1,000 kilobytes, `1gb` becomes 1,000,000, and `1tb` becomes 1,000,000,000. Thus `Max(1024)` and `Max("1mb")` have different limits. Suffixes are case insensitive and surrounding spaces are trimmed. Invalid suffixes fail during builder configuration. Trimming/case conversion follows PHP's ASCII behavior, and rounded negative zero remains `-0` in declarations.
 
@@ -54,10 +54,31 @@ File-size messages use `min.file`, `max.file`, `size.file` and `between.file`, w
 
 `Extensions("PNG", "jpg")` normalizes allowed extensions to ASCII lowercase. Checks use the final client filename extension; they do not infer content from the filename or trust the client Content-Type as proof of content. Literal declaration parameters preserve their whitespace; rule names are trimmed independently. In literal declarations, use lowercase extension parameters, matching Laravel's comparison semantics. Numeric extension strings retain PHP loose equality, so an extension `00` matches an allowed `0`. An empty extension list on a builder removes the constraint.
 
-The pinned PHP-upload rule blocks `php`, `php3`, `php4`, `php5`, `php7`, `php8`, `phtml` and `phar` extensions unless the parameters explicitly include `php`; the extension must still appear in the allowed list. The port retains that behavior. Content-based MIME and image policies will add separate checks.
+The pinned PHP-upload rule blocks `php`, `php3`, `php4`, `php5`, `php7`, `php8`, `phtml` and `phar` extensions unless the parameters explicitly include `php`; the extension must still appear in the allowed list. This protection also applies independently to `mimes` and `mimetypes`, before opening the file stream.
+
+## Content-based types
+
+`Types("png", "jpg")` emits `mimes:png,jpg`. It detects the file's MIME type from its bytes and resolves that type to Symfony's preferred extension. It uses the complete pinned Symfony Mime v8.2.3 table of 1,848 preferred extensions. The client filename and Content-Type header do not determine the detected type. Both `jpg` and `jpeg` allow JPEG content. Type parameters retain case and whitespace, matching Laravel; use lowercase values.
+
+`Types("image/png", "image/jpeg")` emits `mimetypes:image/png,image/jpeg`, which accepts either exact detected MIME type. `image/*` accepts that top-level type; `*/*` is not a global wildcard. Mixing forms, such as `Types("png", "image/png")`, emits `mimetypes:image/png|mimes:png`; **both constraints must pass**. `Extensions` adds a separate check on the client filename. An empty `Types()` call removes the type constraint. MIME failures use `mimes`/`mimetypes` message templates with `:values` substitution.
+
+The default `LibmagicFileMimeTypeGuesser` uses Joveler.FileMagician 2.3.1 and its bundled libmagic 5.45 database. It reads up to libmagic's configured inspection limit (7 MiB), handles short/nonseekable reads, and leaves its supplied stream open. Each detection uses an independent native cookie. `FileValidator` detects once per field per validation, restores a seekable read lease's original position, then disposes that lease. An `IFormFile` implementation must return a disposable read lease from `OpenReadStream`, as ASP.NET Core's `FormFile` does; the underlying request file remains readable.
+
+Native assets support Windows x86/x64/arm64, glibc Linux x64/arm/arm64 and macOS x64/arm64. The signature database is embedded in the framework assembly; preserve the matching native library assets supplied by NuGet. Package verification builds and runs an isolated NuGet consumer to verify native/database deployment. Unsupported deployments, including musl Linux, can provide a detector through `FileValidationOptions.MimeTypeGuesser`:
+
+```csharp
+var validator = new FileValidator(rules, options =>
+{
+    options.MimeTypeGuesser = applicationContentDetector;
+});
+```
+
+Implement `IFileMimeTypeGuesser.GuessMimeType(Stream)` to return a MIME type or null. The stream starts at the file's beginning; leave it open. A shared implementation must support concurrent calls. Detector/I/O failures propagate; unavailable native assets do not silently bypass validation. Applications using Joveler.FileMagician directly must coordinate its global native initialization, or supply their own detector. File classification depends on the provider/database version, as it does with PHP's fileinfo extension.
+
+The Windows dependency dynamically links LGPL libgnurx. The package includes its full license and corresponding source/build archive, plus the libmagic BSD notice. See [dependency notices](../LICENSE.libmagic.md). LaravelDotnet framework code remains MIT; the package's composite license expression also identifies the bundled third-party source components.
 
 ## Reference coverage
 
-`file-validation` contains 349 cases: 38 original assertions from ten pinned `ValidationFileRuleTest` methods plus 311 size, extension, human-unit and presence cases evaluated by the locked Laravel runtime. The reference adapter uses real temporary Symfony uploaded-file instances with declared size metadata, matching Laravel's fake-file size contract; temporary files are cleaned up. Three rejected human-size suffix cases are also verified against the runtime. The PNG fixture and framework sources are hash pinned.
+`file-validation` contains 1,433 cases: 49 original assertions from fifteen pinned `ValidationFileRuleTest` methods plus 1,384 size, extension, MIME, human-unit, builder and presence cases evaluated by the locked Laravel runtime. The reference adapter uses real temporary Symfony uploaded-file instances with declared size metadata, matching Laravel's fake-file size contract; temporary files are cleaned up. Nine content samples include pinned PNG/SVG fixtures, text, PDF, XML, JSON, empty, binary and JPEG data. Three rejected human-size suffix cases are also verified. Controlled MIME reports cover JPEG aliases, unknown/null reports and case sensitivity; the exporter captures and verifies only the three known upstream `explode(null)` deprecations in those null-report cases. Source, image and MIME-table hashes are pinned.
 
-Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime to reproduce the data. .NET tests include metadata-only files whose stream methods throw and loopback multipart requests covering errors, malformed forms, nested groups and readable content after validation. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)
+Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the cases. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. .NET tests exercise every preferred mapping, content detection, metadata-only files whose stream methods throw, stream lifecycle, and loopback multipart requests with spoofed headers and readable content after validation. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

@@ -3,17 +3,25 @@ using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Validation;
 
-/// <summary>Composes metadata checks for ASP.NET Core uploaded files.</summary>
+/// <summary>Composes content and metadata checks for ASP.NET Core uploaded files.</summary>
 public sealed class FileValidationRule
 {
     private sealed record Bound(decimal Value, bool Text);
     private Bound? minimum, maximum;
     private string[] extensions = [];
+    private string[] types = [];
     private bool required, nullable, bail, sometimes;
     public FileValidationRule Required(bool value = true) { required = value; return this; }
     public FileValidationRule Nullable(bool value = true) { nullable = value; return this; }
     public FileValidationRule Bail(bool value = true) { bail = value; return this; }
     public FileValidationRule Sometimes(bool value = true) { sometimes = value; return this; }
+    public FileValidationRule Types(params string[] values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        if (values.Any(value => value is null)) throw new ArgumentException("Types must not be null.", nameof(values));
+        types = values.ToArray();
+        return this;
+    }
     public FileValidationRule Extensions(params string[] values)
     {
         ArgumentNullException.ThrowIfNull(values);
@@ -40,6 +48,10 @@ public sealed class FileValidationRule
         if (bail) rules.Add("bail");
         if (sometimes) rules.Add("sometimes");
         rules.Add("file");
+        var mimetypes = types.Where(value => value.Contains('/')).ToArray();
+        var mimes = types.Where(value => !value.Contains('/')).ToArray();
+        if (mimetypes.Length > 0) rules.Add("mimetypes:" + string.Join(',', mimetypes));
+        if (mimes.Length > 0) rules.Add("mimes:" + string.Join(',', mimes));
         if (extensions.Length > 0) rules.Add("extensions:" + string.Join(',', extensions));
         if (minimum is not null && maximum is not null) rules.Add(minimum == maximum ? "size:" + Text(minimum) : "between:" + Text(minimum) + "," + Text(maximum));
         else if (minimum is not null) rules.Add("min:" + Text(minimum));
