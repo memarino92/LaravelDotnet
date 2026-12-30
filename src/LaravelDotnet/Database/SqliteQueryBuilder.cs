@@ -29,6 +29,7 @@ public sealed class SqliteQueryBuilder(string table)
     private bool distinct;
     private long? limit;
     private long? offset;
+    private (long Count, string Column)? groupLimit;
 
     public SqliteQueryBuilder Select(params string[] columns)
     {
@@ -76,6 +77,16 @@ public sealed class SqliteQueryBuilder(string table)
     private string CompileProjection(IEnumerable<string>? selected)
     {
         var projection = selected is null ? "*" : string.Join(", ", selected);
+        if (groupLimit is { } grouped)
+        {
+            var ordering = orders.Count == 0 ? "" : " order by " + string.Join(", ", orders.Select(order => order.Sql));
+            var row = "row_number() over (partition by " + Wrap(grouped.Column) + ordering + ") as \"laravel_row\"";
+            var inner = CompileSelect((distinct ? "distinct " : "") + projection + ", " + row, false, false);
+            var upper = (decimal)grouped.Count + (offset ?? 0);
+            var sql = FormattableString.Invariant($"select * from ({inner}) as \"laravel_table\" where \"laravel_row\" <= {upper}");
+            if (offset is > 0) sql += FormattableString.Invariant($" and \"laravel_row\" > {offset.Value}");
+            return sql + " order by \"laravel_row\"";
+        }
         return CompileSelect((distinct ? "distinct " : "") + projection, includeOrdering: true);
     }
 
@@ -799,6 +810,13 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder GroupLimit(long value, string column)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(column);
+        if (value >= 0) groupLimit = (value, column);
+        return this;
+    }
+
     public SqliteQueryBuilder Offset(long value)
     {
         offset = Math.Max(0, value);
@@ -883,7 +901,10 @@ public sealed class SqliteQueryBuilder(string table)
         {
             var row = new Dictionary<string, object?>(names.Length, StringComparer.Ordinal);
             for (var i = 0; i < names.Length; i++)
+            {
+                if (groupLimit.HasValue && names[i] == "laravel_row") continue;
                 row[names[i]] = reader.IsDBNull(i) ? null : reader.GetValue(i);
+            }
             rows.Add(row);
         }
         return rows;

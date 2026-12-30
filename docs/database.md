@@ -260,7 +260,9 @@ Each related model loads a `Pivot` in its `pivot` relation. `WithPivot("flag")` 
 
 `Model.Query<User>(connection).WithBelongsToMany<Role>("roles").Get()` loads all parents' related rows with one additional joined query. Each parent caches an array, including an empty array when no links match. Shared related rows use separate model instances for each pivot association. This preserves per-parent pivot values and accessor names.
 
-Pass optional table and key overrides as with `BelongsToMany`. The `configure` callback receives a `BelongsToManyRelation<T>` for pivot columns, filters, ordering, accessor names, nested eager loads, and related soft-delete options. Eager loading also applies to `First` and paginated parent items, uses caller transactions, and skips the related query when no parent keys exist. Query-builder limits in the callback apply to the complete related query; per-parent limits remain pending.
+Pass optional table and key overrides as with `BelongsToMany`. The `configure` callback receives a `BelongsToManyRelation<T>` for pivot columns, filters, ordering, accessor names, nested eager loads, and related soft-delete options. Eager loading also applies to `First` and paginated parent items, uses caller transactions, and skips the related query when no parent keys exist.
+
+In `WithHasMany`, `WithHasOne`, and `WithBelongsToMany` callbacks, `OrderBy(...).Limit(2).Offset(1)` selects rows within each parent's group. SQLite window functions apply the limit before rows are hydrated, retaining one batched related query. HasOne defaults to one row per parent; an offset skips rows within that group. Direct model/relationship queries retain ordinary global limits. The SQL builder exposes `GroupLimit(count, partitionColumn)` for explicit grouped queries and removes its internal row-number field from returned rows. [Laravel eager-limit tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentEagerLoadingLimitTest.php)
 
 Custom pivot subclasses and touching related timestamps remain pending.
 
