@@ -7,6 +7,20 @@ public sealed class Gate(Func<ClaimsPrincipal?> user)
     private readonly Dictionary<string, (Func<ClaimsPrincipal?, IReadOnlyList<object?>, AuthorizationResponse> Callback, bool Guests)> abilities = new(StringComparer.Ordinal);
     private readonly List<Func<ClaimsPrincipal?, string, IReadOnlyList<object?>, bool?>> before = [];
     private readonly List<Func<ClaimsPrincipal?, string, bool?, IReadOnlyList<object?>, bool?>> after = [];
+    private readonly Dictionary<Type, (Func<ClaimsPrincipal?, string, object, IReadOnlyList<object?>, AuthorizationResponse?> Callback, bool Guests)> policies = [];
+
+    public Gate Policy<TResource>(IAuthorizationPolicy<TResource> policy, bool allowGuests = false)
+    {
+        ArgumentNullException.ThrowIfNull(policy);
+        policies[typeof(TResource)] = ((principal, ability, resource, arguments) =>
+        {
+            var typed = (TResource)resource;
+            var result = policy.Before(principal, ability, typed);
+            if (result.HasValue) return result.Value ? AuthorizationResponse.Allow() : AuthorizationResponse.Deny();
+            return policy.Authorize(principal, ability, typed, arguments);
+        }, allowGuests);
+        return this;
+    }
 
     public Gate After(Func<ClaimsPrincipal?, string, bool?, IReadOnlyList<object?>, bool?> callback)
     {
@@ -21,6 +35,7 @@ public sealed class Gate(Func<ClaimsPrincipal?> user)
         foreach (var ability in abilities) gate.abilities.Add(ability.Key, ability.Value);
         gate.before.AddRange(before);
         gate.after.AddRange(after);
+        foreach (var policy in policies) gate.policies.Add(policy.Key, policy.Value);
         return gate;
     }
 
@@ -59,6 +74,16 @@ public sealed class Gate(Func<ClaimsPrincipal?> user)
                 response = result.Value ? AuthorizationResponse.Allow() : AuthorizationResponse.Deny();
                 break;
             }
+        }
+        if (response is null && arguments.FirstOrDefault() is { } resource)
+        {
+            var type = resource.GetType();
+            var registration = policies.TryGetValue(type, out var exact)
+                ? (Found: true, Policy: exact)
+                : policies.Where(pair => pair.Key.IsAssignableFrom(type))
+                    .Select(pair => (Found: true, Policy: pair.Value)).FirstOrDefault();
+            if (registration.Found && (principal is not null || registration.Policy.Guests))
+                response = registration.Policy.Callback(principal, ability, resource, Array.AsReadOnly(arguments.Skip(1).ToArray()));
         }
         if (response is null && abilities.TryGetValue(ability, out var definition) && (principal is not null || definition.Guests))
             response = definition.Callback(principal, values);

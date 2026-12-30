@@ -6,6 +6,30 @@ namespace LaravelDotnet.Tests.Auth;
 
 public sealed class GateTests
 {
+    private sealed record Post(string Owner);
+    private sealed class PostPolicy : IAuthorizationPolicy<Post>
+    {
+        public bool? Before(ClaimsPrincipal? user, string ability, Post resource) =>
+            user?.IsInRole("admin") == true ? true : null;
+        public AuthorizationResponse? Authorize(ClaimsPrincipal? user, string ability, Post resource, IReadOnlyList<object?> arguments) =>
+            ability == "edit" ? (user?.FindFirst("id")?.Value == resource.Owner
+                ? AuthorizationResponse.Allow() : AuthorizationResponse.Deny("Owner required")) : null;
+    }
+
+    [Fact]
+    public void ResolvesTypedPoliciesAndPreservesBeforeOverrides()
+    {
+        var owner = new ClaimsPrincipal(new ClaimsIdentity([new Claim("id", "1")], "test"));
+        var gate = new Gate(() => owner).Policy(new PostPolicy());
+        Assert.True(gate.Allows("edit", new Post("1")));
+        Assert.Equal("Owner required", gate.Inspect("edit", new Post("2")).Message);
+        gate.Define("view", (_, _) => true);
+        Assert.True(gate.Allows("view", new Post("2")));
+        Assert.False(gate.ForUser(null).Allows("edit", new Post("1")));
+        var admin = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.Role, "admin")], "test"));
+        Assert.True(gate.ForUser(admin).Allows("edit", new Post("2")));
+    }
+
     [Fact]
     public void RunsAfterHooksWithoutOverridingDecidedResults()
     {
