@@ -67,11 +67,12 @@ public partial class ModelQuery<T> where T : Model, new()
         return NewModelInstance(values, prepare: true);
     }
 
-    protected T NewModelInstance(IReadOnlyDictionary<string, object?> attributes, bool prepare = false)
+    protected T NewModelInstance(IReadOnlyDictionary<string, object?> attributes, bool prepare = false, bool force = false)
     {
         var model = new T { EventDispatcher = EventDispatcher };
         model.MergeCasts(queryCasts);
-        model.Fill(attributes);
+        if (force) model.ForceFill(attributes);
+        else model.Fill(attributes);
         if (prepare) PrepareForCreate(model);
         return model;
     }

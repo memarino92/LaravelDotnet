@@ -16,6 +16,7 @@ public partial class ModelQuery<T> where T : Model, new()
         clone.eagerLoads = new(StringComparer.Ordinal);
         clone.eagerRecipes = new(StringComparer.Ordinal);
         clone.deferNestedEagerLoads = false;
+        clone.quietCreationDepth = 0;
         foreach (var recipe in eagerRecipes.Values) recipe(clone);
         clone.CopyCloneState();
         foreach (var callback in clone.onCloneCallbacks.ToArray()) callback(clone);
