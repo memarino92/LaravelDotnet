@@ -1,0 +1,5521 @@
+{
+    "originalCount": 16,
+    "cases": [
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": "aslsdlks"
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": [
+                    "not a string"
+                ]
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": {
+                    "$stringable": "aslsdlks"
+                }
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": {
+                    "$stringable": "foo@gmail.com"
+                }
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": "foo@gmail.com"
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateEmail",
+            "input": {
+                "x": "\"foo\r\nBcc: victim@example.com\"@example.com"
+            },
+            "rules": {
+                "x": "Email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmailWithInternationalCharacters",
+            "input": {
+                "x": "foo@gmäil.com"
+            },
+            "rules": {
+                "x": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateEmailWithStrictCheck",
+            "input": {
+                "x": "foo@bar "
+            },
+            "rules": {
+                "x": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmailWithFilterCheck",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmailWithFilterCheck",
+            "input": {
+                "x": "example@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateEmailWithFilterCheck",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmailWithFilterCheck",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmailWithFilterUnicodeCheck",
+            "input": {
+                "x": "foo@bar"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "testValidateEmailWithFilterUnicodeCheck",
+            "input": {
+                "x": "example@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateEmailWithFilterUnicodeCheck",
+            "input": {
+                "x": "exämple@example.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateEmailWithFilterUnicodeCheck",
+            "input": {
+                "x": "exämple@exämple.com"
+            },
+            "rules": {
+                "x": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "x": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": [],
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": [
+                    "a@example.com"
+                ]
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "person@example.com",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "plain@example.com"
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "bad"
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "a@localhost"
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "\"a\"@example.com"
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "exämple@example.com"
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "sometimes|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "email:rfc,filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailTypesAndGuards",
+            "input": {
+                "upload": "foo@gmäil.com"
+            },
+            "rules": {
+                "upload": "email:unknown"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email",
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email",
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email",
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "plain@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "plain@example.com"
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "plain@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "plain@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "plain@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "plain@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "plain@example.com"
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "\"a\"@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "\"a\"@example.com"
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "\"a\"@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "\"a\"@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "\"a\"@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "\"a\"@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "\"a\"@example.com"
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a@localhost"
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a@localhost"
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a@localhost"
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a@localhost"
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a@localhost"
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a@localhost"
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a@localhost"
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "exämple@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "exämple@example.com"
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "exämple@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "exämple@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "exämple@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "exämple@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "exämple@example.com"
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a\r@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a\r@example.com"
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a\r@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a\r@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a\r@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a\r@example.com"
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email",
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "a\r@example.com"
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            "rules": {
+                "upload": "email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            "rules": {
+                "upload": "nullable|email"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            "rules": {
+                "upload": "email:strict"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            "rules": {
+                "upload": "email:filter"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            "rules": {
+                "upload": "email:filter_unicode"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            "rules": {
+                "upload": "email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email",
+                "validation.string"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableEmail",
+            "input": {
+                "upload": {
+                    "$stringable": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+            },
+            "rules": {
+                "upload": "bail|email|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.email"
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.email"
+                ]
+            }
+        },
+        {
+            "source": "nativeEmailWildcardMessages",
+            "input": {
+                "contacts": [
+                    {
+                        "email": "plain@example.com"
+                    },
+                    {
+                        "email": "bad"
+                    },
+                    {
+                        "email": {
+                            "$stringable": "bad"
+                        }
+                    },
+                    {
+                        "email": {
+                            "$file": true,
+                            "name": "person@example.com",
+                            "length": 0
+                        }
+                    }
+                ]
+            },
+            "rules": {
+                "contacts.*.email": "email"
+            },
+            "valid": false,
+            "messages": [
+                "Contact 2 must be reachable.",
+                "Contact 3 must be reachable.",
+                "Contact 4 must be reachable."
+            ],
+            "templates": {
+                "email": "validation.email",
+                "string": "validation.string",
+                "required": "validation.required"
+            },
+            "errorMap": {
+                "contacts.1.email": [
+                    "Contact 2 must be reachable."
+                ],
+                "contacts.2.email": [
+                    "Contact 3 must be reachable."
+                ],
+                "contacts.3.email": [
+                    "Contact 4 must be reachable."
+                ]
+            },
+            "attributes": {
+                "contacts.*.email": "Contact :position"
+            },
+            "customMessages": {
+                "email": ":attribute must be reachable."
+            }
+        }
+    ]
+}

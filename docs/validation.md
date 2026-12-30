@@ -475,3 +475,6 @@ Checks retain the original input and actual attribute path, so confirmation, cro
 Password rules preserve Laravel's implicit-policy behavior with explicit guards for optional missing and nullable blank values. `Required(policy)` and `Sometimes(policy)` can apply presence settings to a specific builder without changing global defaults; the no-argument factories still use defaults. Size message variants follow declared numeric/array/list rules rather than the submitted value's JSON kind.
 
 The `password-validation` fixture replays 130 original assertions from 18 pinned password test methods, including custom closures/objects, messages, presence and breach-check ordering, plus 96 blank/nullable/required/bail matrix cases. The reference uses an injected deterministic compromise verifier with the original breach counts; it makes no HTTP requests. Regenerate/check with `tools/fixtures.ps1 -Suite password-validation -Check` using the locked reference runtime. Callback/object cases map to .NET `JsonValidationRule` callbacks.
+
+
+Typed multipart `FileValidator` supports the same email declarations, `EmailDnsResolver` and `EmailValidators` options. See [native email validation](file-validation.md) for stringable inputs and upload preservation.
