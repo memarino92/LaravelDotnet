@@ -127,16 +127,13 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     public object? GetKey() => GetAttribute(KeyName);
     public string GetForeignKey() => SnakeName(GetType().Name) + "_" + KeyName;
 
-    public ModelQuery<T> HasMany<T>(DbConnection connection, string? foreignKey = null, string? localKey = null,
+    public HasManyRelation<T> HasMany<T>(DbConnection connection, string? foreignKey = null, string? localKey = null,
         DbTransaction? transaction = null) where T : Model, new()
     {
         localKey ??= KeyName;
         foreignKey ??= SnakeName(GetType().Name) + "_" + KeyName;
-        var value = GetAttribute(localKey);
-        var query = new ModelQuery<T>(connection, transaction) { EventDispatcher = EventDispatcher };
-        query.Where(foreignKey, value).WithCreationAttribute(foreignKey, value);
-        query.QueryBuilder.WhereNotNull(foreignKey);
-        return query;
+        return new(this, connection, foreignKey, localKey, transaction)
+            { EventDispatcher = EventDispatcher };
     }
 
     public BelongsToRelation<T> BelongsTo<T>(DbConnection connection, string? foreignKey = null, string? ownerKey = null,
