@@ -236,6 +236,8 @@ Override `AttributeAccessors` with `ModelAttribute` getter/setter delegates to t
 
 A `ModelAttribute` setter may return an `IReadOnlyDictionary<string, object?>` to assign several raw columns. Set `Cache: true` to reuse a getter’s result until attribute assignment or raw hydration invalidates the cache. Automatic persistence of mutations inside cached objects remains pending.
 
+Cached accessor values with setters are merged back into raw attributes before dirty checks, raw attribute reads, and original-state synchronization. Mutating a cached value object and saving the model therefore persists the setter’s mapped columns.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
