@@ -4,6 +4,14 @@ namespace LaravelDotnet.Database;
 
 public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? transaction = null)
 {
+    public void Create(string table, Action<SqliteBlueprint> configure)
+    {
+        ArgumentNullException.ThrowIfNull(configure);
+        var blueprint = new SqliteBlueprint();
+        configure(blueprint);
+        Execute("create table " + WrapTable(table) + " (" + blueprint.Compile() + ")");
+    }
+
     public void Drop(string table) => Execute("drop table " + WrapTable(table));
 
     public void DropIfExists(string table) => Execute("drop table if exists " + WrapTable(table));
