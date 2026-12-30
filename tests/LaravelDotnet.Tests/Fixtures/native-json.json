@@ -1,0 +1,4926 @@
+{
+    "originalCount": 6,
+    "cases": [
+        {
+            "source": "testValidateJson",
+            "input": {
+                "foo": "aslksd"
+            },
+            "rules": {
+                "foo": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "foo": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "testValidateJson",
+            "input": {
+                "foo": "[]"
+            },
+            "rules": {
+                "foo": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateJson",
+            "input": {
+                "foo": "{\"name\":\"John\",\"age\":\"34\"}"
+            },
+            "rules": {
+                "foo": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testValidateJson",
+            "input": {
+                "foo": [
+                    "array"
+                ]
+            },
+            "rules": {
+                "foo": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "foo": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "testValidateJson",
+            "input": {
+                "foo": null
+            },
+            "rules": {
+                "foo": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "foo": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "testValidateJson",
+            "input": {
+                "foo": {
+                    "$stringable": "[]"
+                }
+            },
+            "rules": {
+                "foo": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": [],
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": [],
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": [],
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": [],
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": null
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": ""
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": " "
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": false
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": true
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": 0
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": 1
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$float": 1.25
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$float": 100000000000000
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$float": 100000000000000
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$float": 100000000000000
+                }
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$float": 100000000000000
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": []
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": [
+                    "x"
+                ]
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": [
+                    "x"
+                ]
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": [
+                    "x"
+                ]
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": [
+                    "x"
+                ]
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$object": true
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "empty.txt",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "empty.txt",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "empty.txt",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": {
+                    "$file": true,
+                    "name": "empty.txt",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[]"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[]"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[]"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{}"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{}"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{}"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{}"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "null"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "null"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "null"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "null"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "true"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "true"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "true"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "true"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "false"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "false"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "false"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "false"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "1.25"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "1.25"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "1.25"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "1.25"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"text\""
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"text\""
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"text\""
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"text\""
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[1,null,true]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[1,null,true]"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[1,null,true]"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[1,null,true]"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{\"x\":1,\"x\":2}"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{\"x\":1,\"x\":2}"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{\"x\":1,\"x\":2}"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{\"x\":1,\"x\":2}"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "NaN"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "NaN"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "NaN"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "NaN"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[1,]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[1,]"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[1,]"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "[1,]"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "/*x*/[]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "/*x*/[]"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "/*x*/[]"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "/*x*/[]"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{}[]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{}[]"
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{}[]"
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "{}[]"
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"\\uD800\""
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"\\uD800\""
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"\\uD800\""
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"\\uD800\""
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"\\uD83D\\uDE00\""
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"\\uD83D\\uDE00\""
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"\\uD83D\\uDE00\""
+            },
+            "rules": {
+                "upload": "sometimes|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonTypes",
+            "input": {
+                "upload": "\"\\uD83D\\uDE00\""
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json",
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": ""
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json",
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": " "
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "[]"
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "[]"
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "[]"
+                }
+            },
+            "rules": {
+                "upload": "json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "[]"
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "{}"
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "{}"
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "{}"
+                }
+            },
+            "rules": {
+                "upload": "json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "{}"
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "true"
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "true"
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "true"
+                }
+            },
+            "rules": {
+                "upload": "json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "true"
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json",
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "bad"
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "[1,]"
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "[1,]"
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "[1,]"
+                }
+            },
+            "rules": {
+                "upload": "json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json",
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "[1,]"
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "\"\\uD800\""
+                }
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "\"\\uD800\""
+                }
+            },
+            "rules": {
+                "upload": "nullable|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "\"\\uD800\""
+                }
+            },
+            "rules": {
+                "upload": "json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json",
+                "validation.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json",
+                    "validation.string"
+                ]
+            }
+        },
+        {
+            "source": "nativeStringableJson",
+            "input": {
+                "upload": {
+                    "$stringable": "\"\\uD800\""
+                }
+            },
+            "rules": {
+                "upload": "bail|json|string"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonDepth",
+            "input": {
+                "upload": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonDepth",
+            "input": {
+                "upload": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeJsonDepth",
+            "input": {
+                "upload": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeJsonDepth",
+            "input": {
+                "upload": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+            },
+            "rules": {
+                "upload": "json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "numeric"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "json|numeric"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "upload": "numeric:strict|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "numeric"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "json|numeric"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "upload": "numeric:strict|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "numeric"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "json|numeric"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "nativeNonfiniteNumbers",
+            "input": {
+                "upload": {
+                    "$nonFinite": "-INF"
+                }
+            },
+            "rules": {
+                "upload": "numeric:strict|json"
+            },
+            "valid": false,
+            "messages": [
+                "validation.json"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "upload": [
+                    "validation.json"
+                ]
+            }
+        },
+        {
+            "source": "jsonWildcardMessages",
+            "input": {
+                "rows": [
+                    {
+                        "metadata": "[]"
+                    },
+                    {
+                        "metadata": "bad"
+                    },
+                    {
+                        "metadata": {
+                            "$stringable": "bad"
+                        }
+                    },
+                    {
+                        "metadata": {
+                            "$file": true,
+                            "name": "empty.txt",
+                            "length": 0
+                        }
+                    }
+                ]
+            },
+            "rules": {
+                "rows.*.metadata": "json"
+            },
+            "valid": false,
+            "messages": [
+                "Metadata 2 contains invalid JSON.",
+                "Metadata 3 contains invalid JSON.",
+                "Metadata 4 contains invalid JSON."
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "json": "validation.json",
+                "string": "validation.string",
+                "numeric": "validation.numeric"
+            },
+            "errorMap": {
+                "rows.1.metadata": [
+                    "Metadata 2 contains invalid JSON."
+                ],
+                "rows.2.metadata": [
+                    "Metadata 3 contains invalid JSON."
+                ],
+                "rows.3.metadata": [
+                    "Metadata 4 contains invalid JSON."
+                ]
+            },
+            "attributes": {
+                "rows.*.metadata": "Metadata :position"
+            },
+            "customMessages": {
+                "json": ":attribute contains invalid JSON."
+            }
+        }
+    ]
+}

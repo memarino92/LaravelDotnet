@@ -17,6 +17,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> DigitCases() => ReadCases("native-digits.json");
     public static IEnumerable<object[]> MultipleCases() => ReadCases("native-multiple-of.json");
     public static IEnumerable<object[]> ArrayCases() => ReadCases("native-arrays.json");
+    public static IEnumerable<object[]> JsonCases() => ReadCases("native-json.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -53,6 +54,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(ArrayCases))]
     public void NativeArrayShapesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(JsonCases))]
+    public void NativeJsonMatchesPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -322,9 +326,49 @@ public sealed class FilePresenceValidationTests
             Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), errors.All());
         }
     }
+    [Fact]
+    public void StringableJsonDoesNotInspectPropertiesOrConvertBeforeBail()
+    {
+        var original = new ObservedStringable("[]");
+        var blocked = new FileValidator(new Dictionary<string, string> { ["metadata"] = "bail|array|json" });
+        Assert.Equal(1, blocked.Validate(new Dictionary<string, object?> { ["metadata"] = original }).Count);
+        Assert.Equal(0, original.Calls);
+        var valid = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json|probe" }, options =>
+            options.CustomRules["probe"] = new JsonValidationRule(context =>
+            {
+                Assert.Same(original, context.NativeValue);
+                Assert.Equal(JsonValueKind.Null, context.Value.ValueKind);
+            }));
+        Assert.Empty(valid.Validate(new Dictionary<string, object?> { ["metadata"] = original }).All());
+        Assert.Equal(1, original.Calls);
+        var blank = new ObservedStringable("");
+        Assert.Equal(1, new FileValidator(new Dictionary<string, string> { ["metadata"] = "nullable|json" }).Validate(new Dictionary<string, object?> { ["metadata"] = blank }).Count);
+        Assert.Equal(1, blank.Calls);
+    }
+    [Fact]
+    public void NonfiniteProjectionKeepsOriginalNumericValuesForCallbacks()
+    {
+        var validator = new FileValidator(new Dictionary<string, string> { ["number"] = "numeric:strict|probe" }, options =>
+            options.CustomRules["probe"] = new JsonValidationRule(context =>
+            {
+                Assert.True(double.IsNaN(Assert.IsType<double>(context.NativeValue)));
+                Assert.Equal(JsonValueKind.String, context.Value.ValueKind);
+                Assert.Equal("NaN", context.Value.GetString());
+            }));
+        Assert.Empty(validator.Validate(new Dictionary<string, object?> { ["number"] = double.NaN }).All());
+    }
+    private sealed class ObservedStringable(string text)
+    {
+        public int Calls { get; private set; }
+        public string UnsafeProperty => throw new InvalidOperationException("Stringable properties must not be serialized.");
+        public override string ToString() { Calls++; return text; }
+    }
     private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;
     private static object? Native(JsonElement value) => value.ValueKind switch
     {
+        JsonValueKind.Object when value.TryGetProperty("$stringable", out var text) => new StringableValue(text.GetString()!),
+        JsonValueKind.Object when value.TryGetProperty("$object", out _) => new object(),
+        JsonValueKind.Object when value.TryGetProperty("$nonFinite", out var number) => number.GetString() switch { "INF" => double.PositiveInfinity, "-INF" => double.NegativeInfinity, _ => double.NaN },
         JsonValueKind.Object when value.TryGetProperty("$float", out var number) => number.GetDouble(),
         JsonValueKind.Object when value.TryGetProperty("$emptyPathFile", out _) => null,
         JsonValueKind.Object when value.TryGetProperty("$file", out _) => new MetadataFile(value.GetProperty("name").GetString()!, value.GetProperty("length").GetInt64()),
@@ -334,6 +378,10 @@ public sealed class FilePresenceValidationTests
         JsonValueKind.String => value.GetString(), JsonValueKind.Number => value.TryGetInt64(out var integer) ? (object)integer : value.GetDouble(),
         JsonValueKind.True => true, JsonValueKind.False => false, _ => null
     };
+    private sealed class StringableValue(string text)
+    {
+        public override string ToString() => text;
+    }
     private sealed class MetadataFile(string filename, long length) : IFormFile
     {
         public string ContentType => "application/octet-stream";

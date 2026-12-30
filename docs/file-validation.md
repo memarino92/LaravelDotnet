@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `json`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Presence policies
 
@@ -198,6 +198,24 @@ Messages replace `:values`, `:Values` and `:VALUES` using key aliases. `array_ke
 
 Laravel protects literal `.` and `*` input keys before these non-dependent rules run, so listing either key does not match it. This also applies to the allowed-key form of `array`. Unexpected-key diagnostics restore those private random placeholders to the readable original keys in .NET; the reference adapter normalizes that implementation detail explicitly. Aliases for protected keys remain unused.
 
+## JSON metadata
+
+`json` validates a JSON document carried as an ordinary field alongside uploaded content. It shares the strict syntax checker with JSON validation, including surrogate-pair and nesting limits. It accepts scalar JSON documents as well as arrays/objects, rejects trailing content and comments, and leaves the original field unchanged.
+
+```csharp
+var metadata = new FileValidator(new Dictionary<string, string>
+{
+    ["metadata"] = "required|json",
+    ["document"] = "required|file"
+});
+```
+
+Native scalar conversion follows Laravel: finite numbers and true can form valid numeric JSON, while false, actual null, collections, ordinary objects and uploads fail. A string containing `null` is valid JSON. Reference objects overriding `ToString()` can supply a document; conversion happens only when the rule executes. Their properties are not serialized for path discovery. Stringable empty text is evaluated and fails rather than receiving the blank-string guard.
+
+Missing/blank strings skip this ordinary rule, `nullable` skips actual null, and `bail` stops subsequent checks after failure. Use `required` when metadata must be supplied. Validation does not read uploaded content as JSON or use client filenames.
+
+The native path projection represents stringable reference leaves as null without calling `ToString()`, and nonfinite numbers as named JSON strings so path discovery does not throw. Custom callbacks still receive original values through `NativeValue`, `NativeInput` and `GetNativeValue`; their JSON `Value`/`Input` views contain that projection. NaN and infinities fail `json` while retaining the pinned runtime's native numeric-rule behavior. JSON-only validation keeps its existing input contract.
+
 ## Fluent policies and sizes
 
 `new FileValidationRule()` starts with `file`. Configure it with `Required`, `Nullable`, `Sometimes`, `Bail`, `Types`, `Image`, `Encoding`, `Extensions`, `Min`, `Max`, `Size`, `Between`, `When` and `Unless`. `ToString()` returns normalized Laravel declarations, and `Passes(value)` checks a single supplied value. Later bound/type/extension calls update the builder; already constructed validators retain their snapshots.
@@ -339,5 +357,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `native-multiple-of` contains 356 cases, including all 60 original provider rows and 60 explicit message assertions from `testValidateMultipleOf`. It checks native types, decimal precision, zeroes, signs, exponents, guards, parameter behavior, size classification and wildcard messages. A shared JSON check verifies placeholder casing; HTTP tests accept an exact decimal quantity and preserve uploaded content. Reproduce it with `tools/fixtures.ps1 -Suite native-multiple-of -Check`.
 
 `native-arrays` contains 257 cases, including 13 original validation assertions and two explicit messages from seven methods. It checks list order, key constraints, native uploads, guards, parameters, protected keys, size classification and message aliases. Shared JSON checks cover protected keys and unexpected-key messages; multipart tests reject extra keys and sparse groups before handlers while retaining accepted content. Reproduce it with `tools/fixtures.ps1 -Suite native-arrays -Check`.
+
+`native-json` contains 180 cases, including all six original assertions from `testValidateJson`. It covers native scalars, stringable values, nonfinite numbers, syntax/depth limits, guards and wildcard messages. Additional .NET checks verify deferred conversion, property isolation, native callback values and multipart metadata/content preservation. Reproduce it with `tools/fixtures.ps1 -Suite native-json -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

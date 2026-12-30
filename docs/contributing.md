@@ -52,6 +52,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `native-digits` | 358 native digit-count cases, including all 17 original assertions from testValidateDigits |
 | `native-multiple-of` | 356 native multiple cases, including all 60 original provider rows and 60 message assertions |
 | `native-arrays` | 257 collection-shape cases, including 13 original validation assertions and two messages from seven methods |
+| `native-json` | 180 JSON metadata cases, including all six original assertions from testValidateJson |
 | `dimensions-validation` | Replays six dimension-builder methods, 52 original raster/SVG assertions and the original dimension-message method, plus 312 constraint/presence cases and 5,573 PHP image-header observations |
 | `avif-dimensions` | Records 11,960 prefix observations and 1,184 Laravel dimension/image checks across 80 owned AVIF samples and 512 deterministic mutations |
 | `avifinfo-notices` | Reproduces libavifinfo BSD and AOM patent notices from the hash-pinned PHP 8.4.29 sources |
