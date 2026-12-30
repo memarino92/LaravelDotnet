@@ -256,6 +256,8 @@ Build membership declarations with `new InRule("draft", "published").ToString()`
 
 `RequiredIfRule`, `ProhibitedIfRule`, and `ExcludeIfRule` accept a boolean or `Func<bool>` and emit `required`, `prohibited`, or `exclude` when true, otherwise an empty declaration. For example, `"string|" + new RequiredIfRule(() => needsName)` evaluates the condition while building that string. Callbacks run on each conversion to a string, and the constructed validator retains the resulting declaration; use `options.Sometimes` for conditions that inspect each validation input. `RequiredIfRule` also accepts nullable booleans, treating null as false. Null callback delegates are rejected, and callback exceptions propagate. Exclusion removes the field from validated output. [Laravel conditional builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRequiredIfTest.php)
 
+`RequiredUnlessRule`, `ProhibitedUnlessRule`, and `ExcludeUnlessRule` emit those same declarations when the condition is false. `new RequiredUnlessRule((bool?)null)` emits `required`; null means a false condition for both required builders. The inverse builders use the same conversion timing and callback guards as the `If` variants. [Laravel inverse conditional builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRequiredUnlessRuleTest.php)
+
 `AnyOfValidationRule` accepts a field when any complete alternative passes. Add scalar declarations in the constructor and object shapes with `Or`:
 
 ```csharp

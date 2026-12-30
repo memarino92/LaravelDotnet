@@ -6,6 +6,8 @@ Work one observable contract at a time. Select a case from the pinned Laravel te
 
 After pushing the feature branch and opening its pull request, run `./tools/complete-port-pr.ps1 -Number 123` with the GitHub CLI authenticated. The command runs locked restore, the full Release test suite, and package verification locally, rebase merges the tested commit, fast-forwards the checkout, and cleans up the merged branch. Rerunning it after a successful merge resumes cleanup. It preserves branch tips that have advanced since the merge.
 
+The boolean/callback conditional validation builders are generated deterministically from `tools/generate-conditional-rule-builders.py`, using the Laravel commit in the upstream manifest for provenance. Run `python tools/generate-conditional-rule-builders.py` after changing their shared template; run it with `--check` to detect stale output. The local PR completion gate checks these files before restore, so Python 3 must be on PATH. This check runs offline and does not schedule or enable automatic CI.
+
 ## Verify the distributable package
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, README, and NuGet license expression match the repository. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
