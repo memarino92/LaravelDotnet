@@ -4,10 +4,18 @@ namespace LaravelDotnet.Auth;
 
 public sealed partial class Gate(Func<ClaimsPrincipal?> user)
 {
-    private readonly Dictionary<string, (Func<ClaimsPrincipal?, IReadOnlyList<object?>, AuthorizationResponse> Callback, bool Guests)> abilities = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, (Func<ClaimsPrincipal?, IReadOnlyList<object?>, object?> Callback, bool Guests)> abilities = new(StringComparer.Ordinal);
     private readonly List<Func<ClaimsPrincipal?, string, IReadOnlyList<object?>, bool?>> before = [];
     private readonly List<Func<ClaimsPrincipal?, string, bool?, IReadOnlyList<object?>, bool?>> after = [];
-    private readonly Dictionary<Type, (Func<ClaimsPrincipal?, string, object, IReadOnlyList<object?>, AuthorizationResponse?> Callback, bool Guests)> policies = [];
+    private readonly Dictionary<Type, (Func<ClaimsPrincipal?, string, object, IReadOnlyList<object?>, object?> Callback, bool Guests)> policies = [];
+    private AuthorizationResponse? defaultDenialResponse;
+
+    public Gate DefaultDenialResponse(AuthorizationResponse response)
+    {
+        ArgumentNullException.ThrowIfNull(response);
+        defaultDenialResponse = response;
+        return this;
+    }
 
     public Gate Policy<TResource>(IAuthorizationPolicy<TResource> policy, bool allowGuests = false)
     {
@@ -16,7 +24,7 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user)
         {
             var typed = (TResource)resource;
             var result = policy.Before(principal, ability, typed);
-            if (result.HasValue) return result.Value ? AuthorizationResponse.Allow() : AuthorizationResponse.Deny();
+            if (result.HasValue) return result.Value;
             return policy.Authorize(principal, ability, typed, arguments);
         }, allowGuests);
         return this;
@@ -36,20 +44,23 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user)
         gate.before.AddRange(before);
         gate.after.AddRange(after);
         foreach (var policy in policies) gate.policies.Add(policy.Key, policy.Value);
+        gate.defaultDenialResponse = defaultDenialResponse;
         return gate;
     }
 
     public Gate Define(string ability, Func<ClaimsPrincipal?, IReadOnlyList<object?>, bool> callback, bool allowGuests = false)
     {
         ArgumentNullException.ThrowIfNull(callback);
-        return Define(ability, (principal, arguments) => callback(principal, arguments) ? AuthorizationResponse.Allow() : AuthorizationResponse.Deny(), allowGuests);
+        ArgumentException.ThrowIfNullOrEmpty(ability);
+        abilities[ability] = ((principal, arguments) => callback(principal, arguments), allowGuests);
+        return this;
     }
 
     public Gate Define(string ability, Func<ClaimsPrincipal?, IReadOnlyList<object?>, AuthorizationResponse> callback, bool allowGuests = false)
     {
         ArgumentException.ThrowIfNullOrEmpty(ability);
         ArgumentNullException.ThrowIfNull(callback);
-        abilities[ability] = (callback, allowGuests);
+        abilities[ability] = ((principal, arguments) => callback(principal, arguments), allowGuests);
         return this;
     }
 
@@ -62,16 +73,27 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user)
 
     public AuthorizationResponse Inspect(string ability, params object?[] arguments)
     {
+        try
+        {
+            var result = Raw(ability, arguments);
+            return result as AuthorizationResponse ?? (result is true
+                ? AuthorizationResponse.Allow() : defaultDenialResponse ?? AuthorizationResponse.Deny());
+        }
+        catch (AuthorizationDeniedException exception) { return exception.Response; }
+    }
+
+    public object? Raw(string ability, params object?[] arguments)
+    {
         ArgumentException.ThrowIfNullOrEmpty(ability);
         var principal = user();
         var values = Array.AsReadOnly(arguments);
-        AuthorizationResponse? response = null;
+        object? response = null;
         foreach (var callback in before)
         {
             var result = callback(principal, ability, values);
             if (result.HasValue)
             {
-                response = result.Value ? AuthorizationResponse.Allow() : AuthorizationResponse.Deny();
+                response = result.Value;
                 break;
             }
         }
@@ -89,11 +111,11 @@ public sealed partial class Gate(Func<ClaimsPrincipal?> user)
             response = definition.Callback(principal, values);
         foreach (var callback in after)
         {
-            var result = callback(principal, ability, response?.Allowed, values);
+            var result = callback(principal, ability, response is AuthorizationResponse decision ? decision.Allowed : (bool?)response, values);
             if (response is null && result.HasValue)
-                response = result.Value ? AuthorizationResponse.Allow() : AuthorizationResponse.Deny();
+                response = result.Value;
         }
-        return response ?? AuthorizationResponse.Deny();
+        return response;
     }
 
     public bool Allows(string ability, params object?[] arguments) => Inspect(ability, arguments).Allowed;
