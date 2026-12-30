@@ -7,6 +7,32 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteMigratorTests
 {
     [Fact]
+    public void DispatchesMigrationLifecycleEventsAndRollsBackListenerFailures()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var events = new LaravelDotnet.Events.EventDispatcher();
+        var observed = new List<string>();
+        events.Listen<MigrationStarted>(message => { observed.Add(message.Method + " started " + message.Name); });
+        events.Listen<MigrationEnded>(message =>
+        {
+            Assert.True(message.DurationMilliseconds >= 0);
+            observed.Add(message.Method + " ended " + message.Name);
+        });
+        var migration = new Migration("001_users", (connection, transaction) =>
+            new SqliteSchemaBuilder(connection, transaction).Create("users", table => table.Id()),
+            (connection, transaction) => new SqliteSchemaBuilder(connection, transaction).Drop("users"));
+        var migrator = new SqliteMigrator(db, events: events);
+        migrator.Run([migration]);
+        migrator.Rollback([migration]);
+        Assert.Equal(new[] { "up started 001_users", "up ended 001_users", "down started 001_users", "down ended 001_users" }, observed);
+        events.Listen<MigrationEnded>((Action<MigrationEnded>)(_ => throw new InvalidOperationException("listener failed")));
+        Assert.Throws<InvalidOperationException>(() => migrator.Run([migration]));
+        Assert.False(new SqliteSchemaBuilder(db).HasTable("users"));
+        Assert.Empty(new SqliteMigrationRepository(db).GetRan());
+    }
+
+    [Fact]
     public void ResetsAllBatchesInReverseAppliedOrder()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

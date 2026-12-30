@@ -194,6 +194,8 @@ Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define gen
 
 `ForeignId("person_id").Constrained()` infers the `people` table and `id` column using the existing pluralizer. Supply a table and referenced column explicitly when needed. Apply `Nullable()` before `Constrained()`, then configure actions on the returned foreign-key definition. `ForeignUuid` and `ForeignUlid` provide character identifier columns.
 
+Pass an `EventDispatcher` as the migrator’s `events` argument to receive typed `MigrationStarted` and `MigrationEnded` events for Up/Down callbacks. Events carry the migration, method, and name. Ended events include elapsed milliseconds and run inside the migration transaction before history is committed. Listener failures roll back that migration.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

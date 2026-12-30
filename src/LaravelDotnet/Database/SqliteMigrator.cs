@@ -2,7 +2,8 @@ using System.Data.Common;
 
 namespace LaravelDotnet.Database;
 
-public sealed class SqliteMigrator(DbConnection connection, string repositoryTable = "migrations")
+public sealed class SqliteMigrator(DbConnection connection, string repositoryTable = "migrations",
+    LaravelDotnet.Events.EventDispatcher? events = null)
 {
     public IReadOnlyList<string> Reset(IEnumerable<Migration> migrations)
     {
@@ -34,7 +35,7 @@ public sealed class SqliteMigrator(DbConnection connection, string repositoryTab
             using var transaction = connection.BeginTransaction();
             var history = new SqliteMigrationRepository(connection, repositoryTable, transaction);
             if (!history.GetRan().Contains(migration.Name, StringComparer.Ordinal)) continue;
-            migration.Down(connection, transaction);
+            Invoke(migration, "down", migration.Down, transaction);
             history.Delete(migration.Name);
             transaction.Commit();
             rolledBack.Add(migration.Name);
@@ -64,12 +65,21 @@ public sealed class SqliteMigrator(DbConnection connection, string repositoryTab
             using var transaction = connection.BeginTransaction();
             var history = new SqliteMigrationRepository(connection, repositoryTable, transaction);
             if (history.GetRan().Contains(migration.Name, StringComparer.Ordinal)) continue;
-            migration.Up(connection, transaction);
+            Invoke(migration, "up", migration.Up, transaction);
             history.Log(migration.Name, batch);
             transaction.Commit();
             applied.Add(migration.Name);
             if (step) batch = checked(batch + 1);
         }
         return applied;
+    }
+
+    private void Invoke(Migration migration, string method, Action<DbConnection, DbTransaction> callback, DbTransaction transaction)
+    {
+        events?.DispatchEvent(new MigrationStarted(migration, method, migration.Name));
+        var started = System.Diagnostics.Stopwatch.GetTimestamp();
+        callback(connection, transaction);
+        var duration = Math.Round(System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds, 2);
+        events?.DispatchEvent(new MigrationEnded(migration, method, migration.Name, duration));
     }
 }
