@@ -31,7 +31,7 @@ public sealed class FileMimeValidationTests
     {
         using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "file-validation.json")));
         var contents = document.RootElement.GetProperty("contents");
-        var cases = document.RootElement.GetProperty("cases").EnumerateArray().Where(row => row.TryGetProperty("content", out _) && !row.TryGetProperty("reportedMimeType", out _)).DistinctBy(row => row.GetProperty("content").GetString());
+        var cases = document.RootElement.GetProperty("cases").EnumerateArray().Where(row => row.TryGetProperty("content", out _) && row.TryGetProperty("mimeType", out _) && !row.TryGetProperty("reportedMimeType", out _)).DistinctBy(row => row.GetProperty("content").GetString());
         foreach (var row in cases)
         {
             var bytes = Convert.FromBase64String(contents.GetProperty(row.GetProperty("content").GetString()!).GetString()!);

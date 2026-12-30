@@ -3,6 +3,7 @@
 namespace LaravelDotnetReference;
 
 require __DIR__.'/reference-validation/encoding-reference.php';
+require __DIR__.'/reference-validation/encoding-modes.php';
 
 $data = withEncodingDeprecations(static function () {
     $stateful = ['UTF-7', 'UTF7-IMAP', 'SJIS-Mobile#SOFTBANK', 'JIS', 'ISO-2022-JP', 'ISO-2022-JP-MS', 'HZ', 'ISO-2022-KR',
@@ -38,6 +39,10 @@ $data = withEncodingDeprecations(static function () {
             default => 'double',
         };
         $row = ['kind' => $kind, 'single' => base64_encode($singles), 'pairs' => $composable ? null : base64_encode($pairs)];
+        if ($kind === 'stateful') {
+            $row['kind'] = 'modes';
+            $row += encodingModeTables($name);
+        }
         if ($kind === 'hz') {
             $shiftedSingle = str_repeat("\0", 32);
             $shiftedPairs = str_repeat("\0", 8192);

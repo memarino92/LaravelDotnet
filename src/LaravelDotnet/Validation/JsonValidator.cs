@@ -22,7 +22,7 @@ public sealed partial class JsonValidator
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
         Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
         Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom, Exists, Unique, Timezone, DateFormat,
-        Date, DateEquals, Email, ActiveUrl, File, Extensions, Mimes, Mimetypes, Image, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
+        Date, DateEquals, Email, ActiveUrl, File, Extensions, Mimes, Mimetypes, Image, Encoding, BeforeDate, BeforeOrEqualDate, AfterDate, AfterOrEqualDate
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,

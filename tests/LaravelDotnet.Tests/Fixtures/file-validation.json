@@ -739,6 +739,92 @@
             "mimeType": "image/svg+xml"
         },
         {
+            "source": "testEncoding",
+            "file": true,
+            "value": {
+                "name": "foo.txt",
+                "bytes": 6
+            },
+            "missing": false,
+            "declaration": "file|encoding:ascii",
+            "valid": false,
+            "messages": [
+                "validation.encoding"
+            ],
+            "content": "97d3de2d902a0299dea54af66b0b7a4974cdb91565fb86bea41fd81b9e6eb3d6"
+        },
+        {
+            "source": "testEncoding",
+            "file": true,
+            "value": {
+                "name": "foo.txt",
+                "bytes": 4
+            },
+            "missing": false,
+            "declaration": "file|encoding:utf-8",
+            "valid": false,
+            "messages": [
+                "validation.encoding"
+            ],
+            "content": "e9d358e7849a7e6a40ccb6b359ef443e65d687936ca525e720e85b6910f3e65f"
+        },
+        {
+            "source": "testEncoding",
+            "file": true,
+            "value": {
+                "name": "foo.txt",
+                "bytes": 6
+            },
+            "missing": false,
+            "declaration": "file|encoding:utf-8",
+            "valid": true,
+            "messages": [],
+            "content": "97d3de2d902a0299dea54af66b0b7a4974cdb91565fb86bea41fd81b9e6eb3d6"
+        },
+        {
+            "source": "testEncoding",
+            "file": true,
+            "value": {
+                "name": "foo-1.txt",
+                "bytes": 6
+            },
+            "missing": false,
+            "declaration": "file|encoding:utf-8",
+            "valid": true,
+            "messages": [],
+            "content": "97d3de2d902a0299dea54af66b0b7a4974cdb91565fb86bea41fd81b9e6eb3d6"
+        },
+        {
+            "source": "testEncoding",
+            "file": true,
+            "value": {
+                "name": "foo-2.txt",
+                "bytes": 4
+            },
+            "missing": false,
+            "declaration": "file|encoding:utf-8",
+            "valid": true,
+            "messages": [],
+            "content": "5d57d39e6b7d8ea050980e6665bb1da357db14249d74e122f7d4e8cc2253beff"
+        },
+        {
+            "source": "testEncodingWithInvalidParameter",
+            "file": true,
+            "value": {
+                "name": "foo.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|encoding:FOOBAR",
+            "valid": false,
+            "messages": [],
+            "exception": {
+                "class": "InvalidArgumentException",
+                "message": "Validation rule encoding parameter [FOOBAR] is not a valid encoding."
+            },
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
             "source": "fileSizeMatrix",
             "file": true,
             "value": {
@@ -37757,6 +37843,703 @@
             "content": "b5cce85f7f16e348716cff8c076a3bb45f1e5529235ee645da1f8b607b92371a",
             "mimeType": "image/png",
             "builderImage": true
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": null,
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": "",
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": " ",
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [],
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 0,
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 0,
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 0,
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 0,
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1,
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1,
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1,
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1,
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 12,
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 12,
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 12,
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 12,
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1.5,
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1.5,
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1.5,
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1.5,
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1.0e-7,
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1.0e-7,
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1.0e-7,
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": 1.0e-7,
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": "A",
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": "A",
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": "A",
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": "A",
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [
+                "A"
+            ],
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [
+                "A"
+            ],
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [
+                "A"
+            ],
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [
+                "A"
+            ],
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [
+                123
+            ],
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [
+                123
+            ],
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [
+                123
+            ],
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": [
+                123
+            ],
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": {
+                "A": 123
+            },
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": {
+                "A": 123
+            },
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file",
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": {
+                "A": 123
+            },
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": {
+                "A": 123
+            },
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.encoding"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": {
+                "AB": 123
+            },
+            "missing": false,
+            "declaration": "file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": {
+                "AB": 123
+            },
+            "missing": false,
+            "declaration": "nullable|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": {
+                "AB": 123
+            },
+            "missing": false,
+            "declaration": "bail|file|encoding:UTF-16",
+            "valid": false,
+            "messages": [
+                "validation.file"
+            ]
+        },
+        {
+            "source": "fileEncodingPresenceMatrix",
+            "file": false,
+            "value": {
+                "AB": 123
+            },
+            "missing": false,
+            "declaration": "encoding:UTF-16",
+            "valid": true,
+            "messages": []
+        },
+        {
+            "source": "fileEncodingBuilderMatrix",
+            "file": true,
+            "value": {
+                "name": "file.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|max:10",
+            "valid": true,
+            "messages": [],
+            "builderEncoding": null
+        },
+        {
+            "source": "fileEncodingBuilderMatrix",
+            "file": true,
+            "value": {
+                "name": "file.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|max:10",
+            "valid": true,
+            "messages": [],
+            "builderEncoding": ""
+        },
+        {
+            "source": "fileEncodingBuilderMatrix",
+            "file": true,
+            "value": {
+                "name": "file.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|max:10",
+            "valid": true,
+            "messages": [],
+            "builderEncoding": "0"
+        },
+        {
+            "source": "fileEncodingBuilderMatrix",
+            "file": true,
+            "value": {
+                "name": "file.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|max:10|encoding:UTF-8",
+            "valid": true,
+            "messages": [],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "builderEncoding": "UTF-8"
+        },
+        {
+            "source": "fileEncodingBuilderMatrix",
+            "file": true,
+            "value": {
+                "name": "file.txt",
+                "bytes": 0
+            },
+            "missing": false,
+            "declaration": "file|max:10|encoding:ascii",
+            "valid": true,
+            "messages": [],
+            "content": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "builderEncoding": "ascii"
         }
     ],
     "contents": {
@@ -37764,10 +38547,13 @@
         "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069": "SGVsbG8gV29ybGQh",
         "404406d82a921e9e43fdc11163bc4b4fcf91874b0c7369daaaca01996a5e9b06": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIzMDAiIHZpZXdCb3g9IjAgMCA0MDAgNjAwIj4KPC9zdmc+Cg==",
         "32a0669d1530eac74d0e87f59b4029020c289e5fb261ff01d852d45e0c51a201": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODMiIGhlaWdodD0iOTciIHZpZXdCb3g9IjAgMCAzODMgOTciPgogICAgPHRleHQgeD0iMTAiIHk9IjUwIiBmb250LXNpemU9IjMwIiBmaWxsPSJibGFjayI+WFNTIExvZ288L3RleHQ+CiAgICA8c2NyaXB0PmFsZXJ0KCdYU1MnKTs8L3NjcmlwdD4KPC9zdmc+",
+        "97d3de2d902a0299dea54af66b0b7a4974cdb91565fb86bea41fd81b9e6eb3d6": "4pyM77iP",
+        "e9d358e7849a7e6a40ccb6b359ef443e65d687936ca525e720e85b6910f3e65f": "8CiMKA==",
+        "5d57d39e6b7d8ea050980e6665bb1da357db14249d74e122f7d4e8cc2253beff": "8J+RjQ==",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": "",
         "b8274cd2f933ba897ac5a626e96063aa6ed45d4389b105279661a55aedd2bc6f": "JVBERi0xLjQKMSAwIG9iajw8L1R5cGUvQ2F0YWxvZz4+ZW5kb2JqCiUlRU9GCg==",
         "12bb9672f7c7c4f23457833cbd474becf0c497c197117b718b2c1531e053eb99": "PD94bWwgdmVyc2lvbj0iMS4wIj8+PHJvb3Q+ZG9jdW1lbnQ8L3Jvb3Q+Cg==",
         "aeda454f779b049c3bf371ddcfcb958ed9ffcebf4ba685f9068284bf157e1eb5": "eyJkb2N1bWVudCI6dHJ1ZX0=",
-        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": "",
         "949fabd3ca6ec0c475dfba1d815764e879a8f2c87d60dd7510d646a3027647df": "AAECA//+",
         "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab": "/9j/4AAQSkZJRgABAQAAAQABAAD/2Q==",
         "e166f869cdc0a87f67fc5841ad08082c87d0ffa3c1d677956415ea3110e1fd3f": "R0lGODlhAQABAAAAAA==",

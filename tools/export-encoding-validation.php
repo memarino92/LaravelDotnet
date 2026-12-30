@@ -7,6 +7,7 @@ use Illuminate\Translation\Translator;
 
 require __DIR__.'/reference-validation/replay.php';
 require __DIR__.'/reference-validation/encoding-reference.php';
+if (hash_file('sha256', (new \ReflectionClass(\Illuminate\Validation\Concerns\ReplacesAttributes::class))->getFileName()) !== hash_file('sha256', $argv[1].'/ReplacesAttributes.php')) throw new \RuntimeException('Installed encoding message replacer differs from pinned source.');
 
 // File content must be checked even when the bytes are NUL/whitespace; ordinary string fields skip blank values.
 class EncodingReferenceFile extends \Symfony\Component\HttpFoundation\File\File
@@ -32,6 +33,7 @@ $result = withEncodingDeprecations(static function () {
     for ($i = 0; $i < 128; $i++) $samples[] = substr(hash('sha256', 'encoding-validation-'.$i, true), 0, 1 + $i % 16);
     foreach (encodingNames() as $name)
         foreach (['日本語', '漢字', '한국어', 'é', '✌️', '🙂', 'Hello', "\0"] as $text) $samples[] = mb_convert_encoding($text, $name, 'UTF-8');
+    foreach (encodingNames() as $name) $samples[] = mb_convert_encoding(str_repeat("日本語 漢字 한국어 é 🙂\r\n", 140), $name, 'UTF-8');
     $samples = array_values(array_unique($samples, SORT_STRING));
     $rows = [];
     $translator = new Translator(new ArrayLoader, 'en');
@@ -59,6 +61,26 @@ $result = withEncodingDeprecations(static function () {
         } catch (\Throwable $exception) { $invalidNames[] = ['name' => $name, 'exception' => get_class($exception), 'message' => $exception->getMessage()]; }
     } } finally { restore_error_handler(); }
     if ($nullNameDeprecations !== 1) throw new \RuntimeException('Expected one empty-parameter upstream deprecation.');
-    return ['samples' => array_map(base64_encode(...), $samples), 'encodings' => $rows, 'invalidNames' => $invalidNames];
+    // Combine independent escape/data tokens rather than deriving expected results from the generated transition model.
+    $tokens = ["\x0e", "\x0f", "\x1b(B", "\x1b(H", "\x1b(J", "\x1b(I", "\x1b\x24@", "\x1b\x24B", "\x1b\x24(@", "\x1b\x24(B", "\x1b\x24(D",
+        "\x1b\x24(O", "\x1b\x24(P", "\x1b\x24(Q", "\x1b\x24(?", "\x1b\x24)C", "\x1b\x24E", "\x1b\x24F", "\x1b\x24G", "\x1b\x24O", "\x1b\x24P", "\x1b\x24Q",
+        'A', ' ', "\0", "\xa1", '!!', '0!', "\x7f\x7f", "\x81\x40", "\xff", "\x1b", "\x1b\x24"];
+    $modeSamples = [''];
+    foreach ($tokens as $a) {
+        $modeSamples[] = $a;
+        foreach ($tokens as $b) {
+            $modeSamples[] = $a.$b;
+            foreach ($tokens as $c) $modeSamples[] = $a.$b.$c;
+        }
+    }
+    $modeSamples = array_values(array_unique($modeSamples, SORT_STRING));
+    $modeRows = [];
+    foreach (['SJIS-Mobile#SOFTBANK', 'JIS', 'ISO-2022-JP', 'ISO-2022-JP-MS', 'ISO-2022-KR', 'ISO-2022-JP-2004', 'ISO-2022-JP-MOBILE#KDDI', 'CP50220', 'CP50221', 'CP50222'] as $name) {
+        $bits = str_repeat("\0", (count($modeSamples) + 7) >> 3);
+        foreach ($modeSamples as $index => $bytes) if (mb_check_encoding($bytes, $name)) setEncodingBit($bits, $index);
+        $modeRows[] = ['name' => $name, 'valid' => base64_encode($bits)];
+    }
+    return ['samples' => array_map(base64_encode(...), $samples), 'encodings' => $rows, 'invalidNames' => $invalidNames,
+        'modeSamples' => array_map(base64_encode(...), $modeSamples), 'modeEncodings' => $modeRows];
 });
 file_put_contents($argv[2], json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n");

@@ -53,14 +53,24 @@ class FileCases
     public string $method = '';
     public array $rows = [];
     public array $contents = [];
+    private ?\Throwable $expectedException = null;
+    protected function expectExceptionObject(\Throwable $exception): void { $this->expectedException = $exception; }
     protected function passes($rule, $values) { $this->replay($rule, $values, true, []); }
     protected function fails($rule, $values, $messages) { $this->replay($rule, $values, false, $messages); }
     private function replay($rule, $values, bool $expected, array $messages): void
     {
         foreach (Arr::wrap($values) as $value) {
             $validator = new RecordingValidator(resolve('translator'), ['my_file' => $value], ['my_file' => is_object($rule) ? clone $rule : $rule]);
-            if ($validator->passes() !== $expected || $validator->messages()->all() !== $messages) throw new \RuntimeException('Pinned file assertion failed in '.$this->method);
             $declaration = $rule instanceof File ? implode('|', (new \ReflectionMethod(File::class, 'buildValidationRules'))->invoke($rule)) : $rule;
+            try { $valid = $validator->passes(); }
+            catch (\Throwable $exception) {
+                if ($this->expectedException === null || get_class($exception) !== get_class($this->expectedException) || $exception->getMessage() !== $this->expectedException->getMessage()) throw $exception;
+                $this->record($value, $declaration, $validator, exception: $exception);
+                $this->expectedException = null;
+                continue;
+            }
+            if ($this->expectedException !== null) throw new \RuntimeException('Expected file exception was not thrown.');
+            if ($valid !== $expected || $validator->messages()->all() !== $messages) throw new \RuntimeException('Pinned file assertion failed in '.$this->method);
             $this->record($value, $declaration, $validator);
         }
     }
@@ -70,29 +80,30 @@ class FileCases
         $validator->passes();
         $this->record($value, $declaration, $validator, $missing);
     }
-    private function record($value, string $declaration, RecordingValidator $validator, bool $missing = false): void
+    private function record($value, string $declaration, RecordingValidator $validator, bool $missing = false, ?\Throwable $exception = null): void
     {
         $this->rows[] = ['source' => $this->method, 'file' => $value instanceof TestUpload,
             'value' => $value instanceof TestUpload ? ['name' => $value->getClientOriginalName(), 'bytes' => $value->getSize()] : $value,
-            'missing' => $missing, 'declaration' => $declaration, 'valid' => $validator->messages()->count() === 0, 'messages' => $validator->messages()->all()];
-        if ($value instanceof TestUpload && (str_contains($declaration, 'mime') || str_contains($declaration, 'image'))) {
+            'missing' => $missing, 'declaration' => $declaration, 'valid' => $exception === null && $validator->messages()->count() === 0, 'messages' => $exception === null ? $validator->messages()->all() : []];
+        if ($exception !== null) $this->rows[array_key_last($this->rows)]['exception'] = ['class' => get_class($exception), 'message' => $exception->getMessage()];
+        if ($value instanceof TestUpload && (str_contains($declaration, 'mime') || str_contains($declaration, 'image') || str_contains($declaration, 'encoding'))) {
             $key = hash('sha256', $value->content);
             $this->contents[$key] = base64_encode($value->content);
             $this->rows[array_key_last($this->rows)]['content'] = $key;
-            $this->rows[array_key_last($this->rows)]['mimeType'] = $value->getMimeType();
+            if (str_contains($declaration, 'mime') || str_contains($declaration, 'image')) $this->rows[array_key_last($this->rows)]['mimeType'] = $value->getMimeType();
             if ($value instanceof ReportedMimeUpload) $this->rows[array_key_last($this->rows)]['reportedMimeType'] = $value->reportedMimeType;
         }
     }
 }
 $methods = ['testBasic', 'testSingleExtension', 'testMultipleExtensions', 'testSize', 'testBetween', 'testMin', 'testMinWithHumanReadableSize', 'testMax', 'testMaxWithHumanReadableSize', 'testMaxWithHumanReadableSizeAndMultipleValue',
-    'testSingleMimetype', 'testMultipleMimeTypes', 'testSingleMime', 'testMultipleMimes', 'testMixOfMimetypesAndMimes', 'testImage', 'testImageFailsOnSvgByDefault'];
+    'testSingleMimetype', 'testMultipleMimeTypes', 'testSingleMime', 'testMultipleMimes', 'testMixOfMimetypesAndMimes', 'testImage', 'testImageFailsOnSvgByDefault', 'testEncoding', 'testEncodingWithInvalidParameter'];
 $source = file_get_contents($argv[1].'/ValidationFileRuleTest.php');
 $declarations = '';
 foreach ($methods as $method) {
     if (!preg_match('/    public function '.$method.'\(\).*?\n    \}\n/s', $source, $match)) throw new \RuntimeException('Missing pinned method '.$method);
     $declarations .= str_replace(["__DIR__.'/Fixtures/image.png'", "__DIR__.'/Fixtures/image.svg'"], [var_export($argv[1].'/image.png', true), var_export($argv[1].'/image.svg', true)], $match[0]);
 }
-eval('namespace LaravelDotnetReference; use Illuminate\Validation\Rule; use Illuminate\Validation\Rules\File; use LaravelDotnetReference\TestUpload as UploadedFile; class ReplayFileCases extends FileCases {'.$declarations.'}');
+eval('namespace LaravelDotnetReference; use InvalidArgumentException; use Illuminate\Validation\Rule; use Illuminate\Validation\Rules\File; use LaravelDotnetReference\TestUpload as UploadedFile; class ReplayFileCases extends FileCases {'.$declarations.'}');
 try {
     $cases = new ReplayFileCases;
     foreach ($methods as $method) { File::$defaultCallback = null; $cases->method = $method; $cases->$method(); }
@@ -174,6 +185,27 @@ try {
         $declaration = implode('|', (new \ReflectionMethod(File::class, 'buildValidationRules'))->invoke($policy));
         $cases->matrix(new TestUpload('file.png', 0, file_get_contents($argv[1].'/image.png')), $declaration);
         $cases->rows[array_key_last($cases->rows)]['builderImage'] = $allowSvg;
+    }
+    $cases->method = 'fileEncodingPresenceMatrix';
+    $nullEncodingDeprecations = 0;
+    set_error_handler(static function ($severity, $message) use (&$nullEncodingDeprecations) {
+        if ($severity !== E_DEPRECATED || !str_starts_with($message, 'mb_check_encoding(): Calling mb_check_encoding() without argument is deprecated')) return false;
+        $nullEncodingDeprecations++;
+        return true;
+    });
+    try {
+        foreach ([null, '', ' ', [], 0, 1, 12, 1.5, 1e-7, 'A', ['A'], [123], ['A' => 123], ['AB' => 123]] as $value)
+            foreach (['file|encoding:UTF-16', 'nullable|file|encoding:UTF-16', 'bail|file|encoding:UTF-16', 'encoding:UTF-16'] as $rule) $cases->matrix($value, $rule);
+    } finally { restore_error_handler(); }
+    if ($nullEncodingDeprecations !== 2) throw new \RuntimeException('Unexpected null-content encoding deprecation count.');
+    $cases->method = 'fileEncodingBuilderMatrix';
+    foreach ([null, '', '0', 'UTF-8', 'ascii', 'FOOBAR'] as $encoding) {
+        $policy = File::default()->encoding($encoding)->max(10);
+        $declaration = implode('|', (new \ReflectionMethod(File::class, 'buildValidationRules'))->invoke($policy));
+        if ($encoding !== 'FOOBAR') {
+            $cases->matrix(new TestUpload('file.txt', 0), $declaration);
+            $cases->rows[array_key_last($cases->rows)]['builderEncoding'] = $encoding;
+        }
     }
     $invalidSizes = ['10xyz', "1kb\u{00a0}", "1\u{212a}B"];
     foreach ($invalidSizes as $size) {
