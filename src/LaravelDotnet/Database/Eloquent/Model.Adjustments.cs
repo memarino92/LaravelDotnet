@@ -117,7 +117,7 @@ public abstract partial class Model
     internal IReadOnlyDictionary<string, object?> AddUpdatedAtValues(IReadOnlyDictionary<string, object?>? extra, string qualifier)
     {
         var values = extra is null ? new Dictionary<string, object?>() : new Dictionary<string, object?>(extra);
-        if (!Timestamps || UpdatedAtColumn is not { } column) return values;
+        if (!UsesTimestamps() || UpdatedAtColumn is not { } column) return values;
         if (!values.TryGetValue(column, out var timestamp))
         {
             timestamp = FreshTimestamp().ToString(DateFormat, CultureInfo.InvariantCulture);

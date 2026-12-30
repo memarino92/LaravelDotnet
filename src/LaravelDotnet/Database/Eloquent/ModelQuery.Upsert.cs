@@ -37,7 +37,7 @@ public partial class ModelQuery<T> where T : Model, new()
                 foreach (var row in rows)
                     if (!row.ContainsKey(column)) row[column] = model.NewUniqueId();
             }
-        if (model.Timestamps)
+        if (model.UsesTimestamps())
         {
             var timestamp = model.FreshTimestampString();
             foreach (var column in new[] { model.CreatedAtColumn, model.UpdatedAtColumn }.OfType<string>().Where(column => column.Length > 0))
