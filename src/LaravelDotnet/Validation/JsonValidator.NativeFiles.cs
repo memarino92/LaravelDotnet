@@ -13,7 +13,19 @@ public sealed partial class JsonValidator
         public override IFormFile Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotSupportedException();
         public override void Write(Utf8JsonWriter writer, IFormFile value, JsonSerializerOptions options) => writer.WriteNullValue();
     }
-    private static readonly JsonSerializerOptions FileProjectionOptions = new() { Converters = { new FileProjectionConverter() } };
+    private sealed class StringableProjectionConverter : JsonConverter<object>
+    {
+        public override bool CanConvert(Type typeToConvert) => !typeToConvert.IsValueType && typeToConvert != typeof(string)
+            && !typeof(System.Collections.IEnumerable).IsAssignableFrom(typeToConvert)
+            && typeToConvert.GetMethod(nameof(ToString), Type.EmptyTypes)?.DeclaringType != typeof(object);
+        public override object Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, object value, JsonSerializerOptions options) => writer.WriteNullValue();
+    }
+    private static readonly JsonSerializerOptions FileProjectionOptions = new()
+    {
+        NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
+        Converters = { new FileProjectionConverter(), new StringableProjectionConverter() }
+    };
 
     // The projection supplies container paths only. File policies receive original native values; streams are never serialized.
     internal MessageBag ValidateFiles(IReadOnlyDictionary<string, object?> input)
@@ -73,7 +85,7 @@ public sealed partial class JsonValidator
         };
         kind = name switch
         {
-            "multiple_of" => Rule.MultipleOf, "list" => Rule.List, "array_keys" => Rule.ArrayKeys,
+            "multiple_of" => Rule.MultipleOf, "json" => Rule.Json, "list" => Rule.List, "array_keys" => Rule.ArrayKeys,
             "required_array_keys" => Rule.RequiredArrayKeys, "in_array_keys" => Rule.InArrayKeys, _ => kind
         };
         var references = HasPresenceReferences(kind)
