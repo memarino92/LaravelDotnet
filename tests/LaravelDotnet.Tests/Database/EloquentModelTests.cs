@@ -30,7 +30,7 @@ public sealed class EloquentModelTests
         Assert.False(user.ToDictionary().ContainsKey("display_name"));
         Assert.False(user.GetAttributes().ContainsKey("display_name"));
         user.Append("name");
-        Assert.Equal(1, user.ToDictionary().Count);
+        Assert.Single(user.ToDictionary());
     }
 
     [Fact]
