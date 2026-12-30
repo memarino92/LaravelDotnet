@@ -6,6 +6,9 @@ public sealed class MorphToManyRelation<T> : BelongsToManyRelation<T> where T : 
 {
     public override MorphToManyRelation<T> Clone() => (MorphToManyRelation<T>)base.Clone();
 
+    public new MorphToManyRelation<T> Named(string name, string? inverseName = null)
+    { base.Named(name, inverseName); return this; }
+
     public string MorphType { get; }
     public string MorphClass { get; }
     public bool IsInverse { get; }

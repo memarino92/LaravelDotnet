@@ -131,14 +131,18 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
         return record;
     }
 
-    public void Attach(object? id, IReadOnlyDictionary<string, object?>? attributes = null) =>
+    public void Attach(object? id, IReadOnlyDictionary<string, object?>? attributes = null, bool touch = true)
+    {
         new SqliteQueryBuilder(PivotTable).Insert(connection, AttachRecord(id, attributes), transaction);
+        if (touch) TouchIfTouching();
+    }
 
-    public void AttachMany<TId>(IEnumerable<TId> ids, IReadOnlyDictionary<string, object?>? attributes = null)
+    public void AttachMany<TId>(IEnumerable<TId> ids, IReadOnlyDictionary<string, object?>? attributes = null, bool touch = true)
     {
         ArgumentNullException.ThrowIfNull(ids);
         var rows = ids.Select(id => AttachRecord(id, attributes)).ToArray();
         if (rows.Length > 0) new SqliteQueryBuilder(PivotTable).Insert(connection, rows, transaction);
+        if (touch) TouchIfTouching();
     }
 
     private SqliteQueryBuilder NewPivotQuery()
@@ -148,37 +152,48 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
         return query;
     }
 
-    public int Detach() => NewPivotQuery().Delete(connection, transaction: transaction);
-    public int Detach(object? id) => NewPivotQuery().Where(RelatedPivotKey, Id(id)).Delete(connection, transaction: transaction);
-    public int DetachMany<TId>(IEnumerable<TId> ids)
+    public int Detach(bool touch = true) => DetachQuery(NewPivotQuery(), touch);
+    public int Detach(object? id, bool touch = true) => DetachQuery(NewPivotQuery().Where(RelatedPivotKey, Id(id)), touch);
+    public int DetachMany<TId>(IEnumerable<TId> ids, bool touch = true)
     {
         ArgumentNullException.ThrowIfNull(ids);
-        return NewPivotQuery().WhereIn(RelatedPivotKey, ids.Select(id => Id(id))).Delete(connection, transaction: transaction);
+        var keys = ids.Select(id => Id(id)).ToArray();
+        return keys.Length == 0 ? 0 : DetachQuery(NewPivotQuery().WhereIn(RelatedPivotKey, keys), touch);
     }
 
-    public int UpdateExistingPivot(object? id, IReadOnlyDictionary<string, object?> attributes)
+    private int DetachQuery(SqliteQueryBuilder query, bool touch)
+    {
+        var count = query.Delete(connection, transaction: transaction);
+        if (touch) TouchIfTouching();
+        return count;
+    }
+
+    public int UpdateExistingPivot(object? id, IReadOnlyDictionary<string, object?> attributes, bool touch = true)
     {
         ArgumentNullException.ThrowIfNull(attributes);
         var values = attributes.ToDictionary();
         if (updatedAt is not null) values.TryAdd(updatedAt, Timestamp());
-        return values.Count == 0 ? 0 : NewPivotQuery().Where(RelatedPivotKey, Id(id)).Update(connection, values, transaction);
+        var count = values.Count == 0 ? 0 : NewPivotQuery().Where(RelatedPivotKey, Id(id)).Update(connection, values, transaction);
+        if (touch) TouchIfTouching();
+        return count;
     }
 
     public override T Create(IReadOnlyDictionary<string, object?> attributes) => Create(attributes, null);
 
-    public T Create(IReadOnlyDictionary<string, object?> attributes, IReadOnlyDictionary<string, object?>? pivotAttributes)
+    public T Create(IReadOnlyDictionary<string, object?> attributes, IReadOnlyDictionary<string, object?>? pivotAttributes, bool touch = true)
     {
-        var model = base.Create(attributes);
-        if (model.Exists) Attach(model, pivotAttributes);
+        var model = NewModelInstance(attributes, prepare: true);
+        model.Save(connection, transaction, touch: false);
+        if (model.Exists) Attach(model, pivotAttributes, touch);
         return model;
     }
 
-    public T? Save(T model, IReadOnlyDictionary<string, object?>? pivotAttributes = null)
+    public T? Save(T model, IReadOnlyDictionary<string, object?>? pivotAttributes = null, bool touch = true)
     {
         ArgumentNullException.ThrowIfNull(model);
         model.EventDispatcher ??= EventDispatcher;
-        if (!model.Save(connection, transaction)) return null;
-        Attach(model, pivotAttributes);
+        if (!model.Save(connection, transaction, touch: false)) return null;
+        Attach(model, pivotAttributes, touch);
         return model;
     }
 
@@ -232,42 +247,44 @@ public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : 
         var current = CurrentIds();
         var currentKeys = current.Select(KeyToken).ToHashSet(StringComparer.Ordinal);
         var detached = detaching ? current.Where(id => !desired.ContainsKey(KeyToken(id))).ToArray() : [];
-        if (detached.Length > 0) DetachMany(detached);
+        if (detached.Length > 0) DetachMany(detached, touch: false);
         var attached = new List<object?>();
         var updated = new List<object?>();
         foreach (var (key, record) in desired)
         {
             if (!currentKeys.Contains(key))
             {
-                Attach(record.Id, record.Attributes);
+                Attach(record.Id, record.Attributes, touch: false);
                 attached.Add(record.Id);
             }
-            else if (record.Attributes is { Count: > 0 } && UpdateExistingPivot(record.Id, record.Attributes) > 0)
+            else if (record.Attributes is { Count: > 0 } && UpdateExistingPivot(record.Id, record.Attributes, touch: false) > 0)
                 updated.Add(record.Id);
         }
+        if (attached.Count > 0 || detached.Length > 0 || updated.Count > 0) TouchIfTouching();
         return new(attached.ToArray(), detached, updated.ToArray());
     }
 
-    public PivotToggleChanges Toggle<TId>(IEnumerable<TId> ids)
+    public PivotToggleChanges Toggle<TId>(IEnumerable<TId> ids, bool touch = true)
     {
         ArgumentNullException.ThrowIfNull(ids);
-        return ToggleRecords(ids.Select(id => new PivotRecord(id)));
+        return ToggleRecords(ids.Select(id => new PivotRecord(id)), touch);
     }
 
-    public PivotToggleChanges ToggleRecords(IEnumerable<PivotRecord> records)
+    public PivotToggleChanges ToggleRecords(IEnumerable<PivotRecord> records, bool touch = true)
     {
         var desired = FormatRecords(records);
         if (desired.Count == 0) return new([], []);
         var detached = CurrentIds().Where(id => desired.ContainsKey(KeyToken(id))).ToArray();
-        if (detached.Length > 0) DetachMany(detached);
+        if (detached.Length > 0) DetachMany(detached, touch: false);
         var detachedKeys = detached.Select(KeyToken).ToHashSet(StringComparer.Ordinal);
         var attached = new List<object?>();
         foreach (var (key, record) in desired)
             if (!detachedKeys.Contains(key))
             {
-                Attach(record.Id, record.Attributes);
+                Attach(record.Id, record.Attributes, touch: false);
                 attached.Add(record.Id);
             }
+        if (touch && (attached.Count > 0 || detached.Length > 0)) TouchIfTouching();
         return new(attached.ToArray(), detached);
     }
 }

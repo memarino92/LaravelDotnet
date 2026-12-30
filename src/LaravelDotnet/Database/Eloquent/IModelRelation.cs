@@ -8,3 +8,8 @@ public interface IModelRelation
     object? GetResults();
     int? Touch();
 }
+
+internal interface INamedModelRelation
+{
+    void SetRelationName(string name);
+}
