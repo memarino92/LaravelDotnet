@@ -49,6 +49,20 @@ var validator = new JsonValidator(new Dictionary<string, string>
 
 Custom rule names match without case or underscores, so `ExpectedName` and `expected_name` identify the same rule. Existing built-in rules take precedence. Parameters use CSV parsing; unquoted empty fields are null, quoted empty fields are empty strings, and quoted commas remain inside a value. `Fail(message)` adds a message for the concrete attribute, replaces `:attribute`, and supports multiple messages. Rules can inspect `Input`, `Value`, `Attribute`, `Parameters`, and the current `Errors`. Input and value snapshots remain usable after the source document is disposed. `GetValue("profile.name")` reads a field reference and supports escaped literal dots and asterisks; missing references return `JsonValueKind.Undefined`.
 
+Use `JsonValidationRule.Enum<T>()` to register a typed enum rule. `only` and `except` accept collections of declared enum cases:
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["status"] = "required|workflow_status"
+}, options => options.CustomRules.Add("workflow_status",
+    JsonValidationRule.Enum<WorkflowStatus>(only: [WorkflowStatus.Pending])));
+```
+
+Enums with `JsonStringEnumMemberName` attributes use those case-sensitive string backing values, matching the existing enum input readers. C# enums without such attributes use their numeric backing values and accept castable numeric strings. Unknown values and null fail; `nullable` skips null, and `required` controls missing/blank input. Errors use `The selected status is invalid.` with the concrete attribute name.
+
+`EnumValidationRule<T>` also provides `Passes(value)` for native enum instances, scalar backing values and JSON values; `Only(...)` and `Except(...)` configure restrictions. A nonempty `only` list takes precedence over `except`; empty lists impose no restriction. `ToJsonRule(message)` snapshots the builder into a JSON callback and can supply a custom message with `:attribute`. Later builder changes do not affect that callback. `ToString()` produces Laravel's quoted `in` representation, preserving declared case order or the supplied `only` order and escaping CSV quotes. That string form follows the `in` rule's conversion behavior. Enum validation checks membership; use typed input readers to retrieve an enum instance from validated data.
+
 Ordinary custom rules skip missing values, blank strings and nullable nulls. Set `implicitRule: true` on `JsonValidationRule` to run for those values; `sometimes` still skips a missing field. Set `dependent: true` when parameters are field references: wildcard references bind to the current attribute's row and retain escapes for literal names. Custom failures participate in `bail`, stop-on-first-failure, after callbacks, throwing entry points and endpoint 422 responses. Exclusions can skip them. Rule callbacks are synchronous, and exceptions propagate. Registrations are snapshotted at construction; application callback state should support the validator's intended concurrent use.
 
 `JsonValidator.Validated(input)` validates and returns a detached `Dictionary<string, object?>` containing the fields addressed by the rules. Invalid input throws `ValidationException` with the same field errors as `Validate(input)`. Each call validates its supplied input independently.
