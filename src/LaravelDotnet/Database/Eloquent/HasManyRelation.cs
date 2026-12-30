@@ -36,6 +36,13 @@ public sealed class HasManyRelation<T> : ModelQuery<T> where T : Model, new()
         if (inverseName is not null) model.SetRelation(inverseName, Parent);
     }
 
+    protected override T Hydrate(IReadOnlyDictionary<string, object?> row)
+    {
+        var model = base.Hydrate(row);
+        if (inverseName is not null) model.SetRelation(inverseName, Parent);
+        return model;
+    }
+
     public T? Save(T model)
     {
         ArgumentNullException.ThrowIfNull(model);

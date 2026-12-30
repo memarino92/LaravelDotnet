@@ -119,5 +119,5 @@ public class ModelQuery<T> where T : Model, new()
 
     protected virtual void PrepareForCreate(T model) { }
 
-    private T Hydrate(IReadOnlyDictionary<string, object?> row) => Model.Hydrate<T>(row, EventDispatcher);
+    protected virtual T Hydrate(IReadOnlyDictionary<string, object?> row) => Model.Hydrate<T>(row, EventDispatcher);
 }

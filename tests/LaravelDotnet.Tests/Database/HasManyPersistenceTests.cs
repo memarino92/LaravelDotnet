@@ -87,7 +87,7 @@ public sealed class HasManyPersistenceTests
         var user = new User();
         user["id"] = 7L;
         var events = new EventDispatcher();
-        events.Listen("eloquent.saving: " + typeof(Post).FullName, (Func<EventContext, bool>)(context =>
+        events.Listen("eloquent.saving: " + typeof(Post).FullName, (Func<EventContext, object?>)(context =>
         {
             var post = Assert.IsType<Post>(context.Payload[0]);
             Assert.Equal(7L, post["user_id"]);
@@ -121,6 +121,19 @@ public sealed class HasManyPersistenceTests
             transaction.Rollback();
         }
         Assert.Equal(0, Model.Query<Post>(db).Count());
+    }
+
+    [Fact]
+    public void CachesTheInverseParentWhenQueryingChildren()
+    {
+        using var db = OpenDatabase();
+        var user = new User();
+        user["id"] = 7L;
+        user.HasMany<Post>(db).Create(new Dictionary<string, object?> { ["title"] = "First" });
+        Assert.False(Assert.Single(user.HasMany<Post>(db).Get()).RelationLoaded("user"));
+        var loaded = user.HasMany<Post>(db).Inverse("user").Get();
+        Assert.Same(user, Assert.Single(loaded).GetRelation("user"));
+        Assert.Same(user, user.HasMany<Post>(db).Inverse("user").First()!.GetRelation("user"));
     }
 
     private static SqliteConnection OpenDatabase()
