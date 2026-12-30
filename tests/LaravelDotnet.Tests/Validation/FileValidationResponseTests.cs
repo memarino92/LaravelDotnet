@@ -13,6 +13,38 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ContentSniffingRejectsSpoofedHeadersAndPreservesAcceptedFilesForHandlers()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/content", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var reader = new StreamReader(file.OpenReadStream());
+            return Results.Text(await reader.ReadToEndAsync(context.RequestAborted));
+        }).WithFileValidation(new Dictionary<string, FileValidationRule> { ["document"] = new FileValidationRule().Required().Types("txt", "text/plain") });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var spoof = new MultipartFormDataContent();
+        var body = new ByteArrayContent("%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\n%%EOF\n"u8.ToArray());
+        body.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("text/plain");
+        spoof.Add(body, "document", "pretend.txt");
+        using var rejected = await client.PostAsync("/content", spoof);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The document field must be a file of type: text/plain.", "The document field must be a file of type: txt." },
+            (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["document"]);
+        Assert.Equal(0, calls);
+        using var content = new MultipartFormDataContent();
+        content.Add(new StringContent("original content"), "document", "misleading.png");
+        using var accepted = await client.PostAsync("/content", content);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task MultipartFilesValidateBeforeHandlersAndRetainReadableContent()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

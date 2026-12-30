@@ -13,6 +13,8 @@ use Symfony\Component\HttpFoundation\File\UploadedFile as SymfonyUpload;
 
 require __DIR__.'/reference-validation/replay.php';
 if (hash_file('sha256', (new \ReflectionClass(File::class))->getFileName()) !== hash_file('sha256', $argv[1].'/File.php')) throw new \RuntimeException('Installed file builder differs from pinned source.');
+$manifest = json_decode(file_get_contents(__DIR__.'/upstream.json'), true, flags: JSON_THROW_ON_ERROR);
+if (hash_file('sha256', (new \ReflectionClass(\Symfony\Component\Mime\MimeTypes::class))->getFileName()) !== $manifest['fixtures']['mime-extensions']['files']['MimeTypes.php']) throw new \RuntimeException('Installed MIME table differs from pinned source.');
 $container = Container::getInstance();
 function resolve($abstract) { return Container::getInstance()->make($abstract); }
 $container->bind('translator', fn () => new Translator(new ArrayLoader, 'en'));
@@ -21,7 +23,7 @@ Facade::setFacadeApplication($container);
 class TestUpload extends SymfonyUpload
 {
     public static array $paths = [];
-    public function __construct(string $name, private int $bytes, string $content = '')
+    public function __construct(string $name, private int $bytes, public string $content = '')
     {
         $path = tempnam(sys_get_temp_dir(), 'laravel-file-ref-');
         self::$paths[] = $path;
@@ -36,10 +38,16 @@ class TestUploadFactory
     public function create($name, $kilobytes = 0) { return new TestUpload($name, (int) ($kilobytes * 1024)); }
     public function createWithContent($name, $content) { return new TestUpload($name, strlen($content), $content); }
 }
+class ReportedMimeUpload extends TestUpload
+{
+    public function __construct(string $name, public ?string $reportedMimeType) { parent::__construct($name, 0); }
+    public function getMimeType(): ?string { return $this->reportedMimeType; }
+}
 class FileCases
 {
     public string $method = '';
     public array $rows = [];
+    public array $contents = [];
     protected function passes($rule, $values) { $this->replay($rule, $values, true, []); }
     protected function fails($rule, $values, $messages) { $this->replay($rule, $values, false, $messages); }
     private function replay($rule, $values, bool $expected, array $messages): void
@@ -62,14 +70,22 @@ class FileCases
         $this->rows[] = ['source' => $this->method, 'file' => $value instanceof TestUpload,
             'value' => $value instanceof TestUpload ? ['name' => $value->getClientOriginalName(), 'bytes' => $value->getSize()] : $value,
             'missing' => $missing, 'declaration' => $declaration, 'valid' => $validator->messages()->count() === 0, 'messages' => $validator->messages()->all()];
+        if ($value instanceof TestUpload && str_contains($declaration, 'mime')) {
+            $key = hash('sha256', $value->content);
+            $this->contents[$key] = base64_encode($value->content);
+            $this->rows[array_key_last($this->rows)]['content'] = $key;
+            $this->rows[array_key_last($this->rows)]['mimeType'] = $value->getMimeType();
+            if ($value instanceof ReportedMimeUpload) $this->rows[array_key_last($this->rows)]['reportedMimeType'] = $value->reportedMimeType;
+        }
     }
 }
-$methods = ['testBasic', 'testSingleExtension', 'testMultipleExtensions', 'testSize', 'testBetween', 'testMin', 'testMinWithHumanReadableSize', 'testMax', 'testMaxWithHumanReadableSize', 'testMaxWithHumanReadableSizeAndMultipleValue'];
+$methods = ['testBasic', 'testSingleExtension', 'testMultipleExtensions', 'testSize', 'testBetween', 'testMin', 'testMinWithHumanReadableSize', 'testMax', 'testMaxWithHumanReadableSize', 'testMaxWithHumanReadableSizeAndMultipleValue',
+    'testSingleMimetype', 'testMultipleMimeTypes', 'testSingleMime', 'testMultipleMimes', 'testMixOfMimetypesAndMimes'];
 $source = file_get_contents($argv[1].'/ValidationFileRuleTest.php');
 $declarations = '';
 foreach ($methods as $method) {
     if (!preg_match('/    public function '.$method.'\(\).*?\n    \}\n/s', $source, $match)) throw new \RuntimeException('Missing pinned method '.$method);
-    $declarations .= str_replace("__DIR__.'/Fixtures/image.png'", var_export($argv[1].'/image.png', true), $match[0]);
+    $declarations .= str_replace(["__DIR__.'/Fixtures/image.png'", "__DIR__.'/Fixtures/image.svg'"], [var_export($argv[1].'/image.png', true), var_export($argv[1].'/image.svg', true)], $match[0]);
 }
 eval('namespace LaravelDotnetReference; use Illuminate\Validation\Rules\File; use LaravelDotnetReference\TestUpload as UploadedFile; class ReplayFileCases extends FileCases {'.$declarations.'}');
 try {
@@ -93,13 +109,47 @@ try {
     foreach ([null, '', ' ', [], 0, 'foo'] as $value)
         foreach (['file', 'required|file', 'nullable|file', 'sometimes|required|file', 'file|min:3', 'bail|file|min:3'] as $rule) $cases->matrix($value, $rule);
     foreach (['file', 'required|file', 'nullable|file', 'sometimes|required|file'] as $rule) $cases->matrix(null, $rule, true);
+    $cases->method = 'fileMimeContentMatrix';
+    $contents = [file_get_contents($argv[1].'/image.png'), file_get_contents($argv[1].'/image.svg'), 'Hello World!', '%PDF-1.4'."\n".'1 0 obj<</Type/Catalog>>endobj'."\n%%EOF\n",
+        "<?xml version=\"1.0\"?><root>document</root>\n", '{"document":true}', '', "\x00\x01\x02\x03\xff\xfe", "\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00\xff\xd9"];
+    foreach ($contents as $content)
+        foreach (['upload.txt', 'upload.png', 'upload.PHP', 'upload.php3', 'upload.php ', 'upload.php ', 'upload'] as $name)
+            foreach (['mimes:png', 'mimes:txt', 'mimes:jpg', 'mimes:jpeg', 'mimes:php,txt', 'mimes:', 'mimes:PNG',
+                'mimetypes:image/*', 'mimetypes:text/plain', 'mimetypes:application/pdf', 'mimetypes:image/png,php', 'mimetypes:*/*',
+                'mimetypes:TEXT/PLAIN', 'mimetypes:', 'mimes:png|mimetypes:text/plain', 'bail|mimes:png|mimetypes:text/plain'] as $rule)
+                $cases->matrix(new TestUpload($name, strlen($content), $content), 'file|'.$rule);
+    $cases->method = 'fileMimePresenceMatrix';
+    foreach ([null, '', ' ', [], 0, 'filename.png'] as $value)
+        foreach (['file|mimes:png', 'file|mimetypes:image/*', 'nullable|file|mimes:png', 'bail|file|mimes:png'] as $rule) $cases->matrix($value, $rule);
+    $builderTypes = [[], ['PNG'], ['png', 'image/png'], ['text/plain', 'png', 'image/*'], ['jpeg', 'jpg', 'jpeg']];
+    foreach ($builderTypes as $types) {
+        $cases->method = 'fileTypesBuilderMatrix';
+        $policy = File::types($types)->extensions('PNG')->max(10);
+        $declaration = implode('|', (new \ReflectionMethod(File::class, 'buildValidationRules'))->invoke($policy));
+        $cases->matrix(new TestUpload('file.png', 0, file_get_contents($argv[1].'/image.png')), $declaration);
+        $cases->rows[array_key_last($cases->rows)]['builderTypes'] = $types;
+    }
+    $cases->method = 'fileReportedMimeMatrix';
+    $nullMimeDeprecations = 0;
+    // Laravel calls explode(null) for an explicitly unknown MIME. Capture only that known upstream deprecation.
+    set_error_handler(static function ($severity, $message) use (&$nullMimeDeprecations) {
+        if ($severity !== E_DEPRECATED || !str_starts_with($message, 'explode(): Passing null to parameter #2')) return false;
+        $nullMimeDeprecations++;
+        return true;
+    });
+    try {
+        foreach (['image/jpeg', 'IMAGE/PNG', 'application/x-unknown-port-test', null] as $type)
+            foreach (['mimes:jpeg', 'mimes:jpg', 'mimes:JPEG', 'mimes:png', 'mimes:', 'mimetypes:image/*', 'mimetypes:*/*', 'mimetypes:', 'mimetypes:/*'] as $rule)
+                $cases->matrix(new ReportedMimeUpload('upload.txt', $type), $rule);
+    } finally { restore_error_handler(); }
+    if ($nullMimeDeprecations !== 3) throw new \RuntimeException('Unexpected upstream null-MIME deprecation count.');
     $invalidSizes = ['10xyz', "1kb\u{00a0}", "1\u{212a}B"];
     foreach ($invalidSizes as $size) {
         try { File::default()->max($size); }
         catch (\InvalidArgumentException) { continue; }
         throw new \RuntimeException('Pinned invalid size unexpectedly accepted.');
     }
-    file_put_contents($argv[2], json_encode(['cases' => $cases->rows, 'invalidSizes' => $invalidSizes], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n");
+    file_put_contents($argv[2], json_encode(['cases' => $cases->rows, 'contents' => $cases->contents, 'invalidSizes' => $invalidSizes], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)."\n");
 } finally {
     foreach (TestUpload::$paths as $path) if (is_file($path)) unlink($path);
     File::$defaultCallback = null;

@@ -40,6 +40,11 @@
         "resolved": "3.1.4",
         "contentHash": "5mj99LvCqrq3CNi06xYdyIAXOEh+5b33F2nErCzI5zWiDdLHXiPXEWFSUAF8zlIv0ZWqjZNCwHTQeAPYbF3pCg=="
       },
+      "Joveler.DynLoader": {
+        "type": "Transitive",
+        "resolved": "2.1.1",
+        "contentHash": "WGY2J3hhi52oj4BBE1Qqqzi2oj70vEeuYSSb29v1bc15oDM18ETbRfvLA97JrcvOIGQC2aW04+eB16RM0uOYVA=="
+      },
       "Microsoft.CodeCoverage": {
         "type": "Transitive",
         "resolved": "17.14.1",
@@ -134,7 +139,17 @@
       "laraveldotnet": {
         "type": "Project",
         "dependencies": {
+          "Joveler.FileMagician": "[2.3.1, )",
           "Microsoft.Data.Sqlite.Core": "[10.0.15, )"
+        }
+      },
+      "Joveler.FileMagician": {
+        "type": "CentralTransitive",
+        "requested": "[2.3.1, )",
+        "resolved": "2.3.1",
+        "contentHash": "6IiqMNPZE4zbySG3pX3Lnwkb0KR+XKhhVaEIdzUbUNtpSLxpFDbAZLvuWjKVcwQTJak4+5Omll7e3KIEhCH9Kg==",
+        "dependencies": {
+          "Joveler.DynLoader": "2.1.1"
         }
       },
       "Microsoft.Data.Sqlite.Core": {

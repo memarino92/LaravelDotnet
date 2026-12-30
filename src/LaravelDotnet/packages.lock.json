@@ -2,6 +2,15 @@
   "version": 2,
   "dependencies": {
     "net10.0": {
+      "Joveler.FileMagician": {
+        "type": "Direct",
+        "requested": "[2.3.1, )",
+        "resolved": "2.3.1",
+        "contentHash": "6IiqMNPZE4zbySG3pX3Lnwkb0KR+XKhhVaEIdzUbUNtpSLxpFDbAZLvuWjKVcwQTJak4+5Omll7e3KIEhCH9Kg==",
+        "dependencies": {
+          "Joveler.DynLoader": "2.1.1"
+        }
+      },
       "Microsoft.Data.Sqlite.Core": {
         "type": "Direct",
         "requested": "[10.0.15, )",
@@ -10,6 +19,11 @@
         "dependencies": {
           "SQLitePCLRaw.core": "2.1.13"
         }
+      },
+      "Joveler.DynLoader": {
+        "type": "Transitive",
+        "resolved": "2.1.1",
+        "contentHash": "WGY2J3hhi52oj4BBE1Qqqzi2oj70vEeuYSSb29v1bc15oDM18ETbRfvLA97JrcvOIGQC2aW04+eB16RM0uOYVA=="
       },
       "SQLitePCLRaw.core": {
         "type": "Transitive",

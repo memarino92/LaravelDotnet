@@ -15,22 +15,24 @@ public sealed class FileValidationTests
     }
     [Theory]
     [MemberData(nameof(LaravelCases))]
-    public void MatchesPinnedFileSizeExtensionAndPresenceCases(int number, string json)
+    public void MatchesPinnedFileValidationCases(int number, string json)
     {
         using var document = JsonDocument.Parse(json);
         var row = document.RootElement;
         var input = new Dictionary<string, object?>();
         if (!row.GetProperty("missing").GetBoolean()) input["my_file"] = row.GetProperty("file").GetBoolean()
-            ? Upload(row.GetProperty("value").GetProperty("name").GetString()!, row.GetProperty("value").GetProperty("bytes").GetInt64()) : Native(row.GetProperty("value"));
+            ? ReferenceUpload(row) : Native(row.GetProperty("value"));
         var declaration = row.GetProperty("declaration").GetString()!;
         var validator = new FileValidator(new Dictionary<string, string> { ["my_file"] = declaration }, options =>
         {
-            foreach (var name in new[] { "file", "required", "extensions", "min.file", "max.file", "size.file", "between.file", "min.string", "max.string", "size.string", "between.string" }) options.Messages[name] = "validation." + name;
+            if (row.TryGetProperty("reportedMimeType", out var mimeType)) options.MimeTypeGuesser = new ReportedMimeType(mimeType.GetString());
+            foreach (var name in new[] { "file", "required", "extensions", "mimes", "mimetypes", "min.file", "max.file", "size.file", "between.file", "min.string", "max.string", "size.string", "between.string" }) options.Messages[name] = "validation." + name;
         });
         var errors = validator.Validate(input);
         Assert.True(row.GetProperty("valid").GetBoolean() == (errors.Count == 0), $"File reference case {number} ({row.GetProperty("source")}): {row.GetProperty("value")} / {declaration}");
         Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(value => value.GetString()), errors.All());
         if (row.TryGetProperty("builderSize", out var size)) Assert.Equal(declaration, new FileValidationRule().Size(size.GetString()!).ToString());
+        if (row.TryGetProperty("builderTypes", out var types)) Assert.Equal(declaration, new FileValidationRule().Types(types.EnumerateArray().Select(value => value.GetString()!).ToArray()).Extensions("PNG").Max(10).ToString());
     }
 
     [Fact]
@@ -47,7 +49,7 @@ public sealed class FileValidationTests
         Assert.Equal("file|between:1,1", new FileValidationRule().Min("1kb").Max(1).ToString());
         Assert.Throws<ArgumentException>(() => new FileValidationRule().Max("10xyz"));
         Assert.Throws<ArgumentNullException>(() => new FileValidationRule().Extensions(null!));
-        Assert.Throws<ArgumentException>(() => new FileValidator(new Dictionary<string, string> { ["x"] = "mimes:png" }));
+        Assert.Throws<ArgumentException>(() => new FileValidator(new Dictionary<string, string> { ["x"] = "unknown_rule:png" }));
     }
 
     [Fact]
@@ -88,6 +90,23 @@ public sealed class FileValidationTests
     }
 
     private static IFormFile Upload(string name, long bytes) => new MetadataOnlyFile(name, bytes);
+    private sealed class ReportedMimeType(string? type) : IFileMimeTypeGuesser
+    {
+        public string? GuessMimeType(Stream stream) => type;
+    }
+    private static readonly Lazy<Dictionary<string, byte[]>> Contents = new(() =>
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "file-validation.json")));
+        return document.RootElement.GetProperty("contents").EnumerateObject().ToDictionary(pair => pair.Name, pair => Convert.FromBase64String(pair.Value.GetString()!));
+    });
+    private static IFormFile ReferenceUpload(JsonElement row)
+    {
+        var value = row.GetProperty("value");
+        var name = value.GetProperty("name").GetString()!;
+        if (!row.TryGetProperty("content", out var key)) return Upload(name, value.GetProperty("bytes").GetInt64());
+        var content = Contents.Value[key.GetString()!];
+        return new FormFile(new MemoryStream(content), 0, content.Length, "file", name) { Headers = new HeaderDictionary(), ContentType = "application/octet-stream" };
+    }
     private sealed class MetadataOnlyFile(string name, long bytes) : IFormFile
     {
         public string ContentType => "application/octet-stream";

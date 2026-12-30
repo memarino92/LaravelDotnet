@@ -10,7 +10,7 @@ The boolean/callback conditional validation builders are generated deterministic
 
 ## Verify the distributable package
 
-After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, README, and NuGet license expression match the repository. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
+After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
 
 ULID generation behavior and its binary/base32 reference vector use [Symfony Uid v8.0.0](https://github.com/symfony/uid/tree/8395a2cc2ed49aa68f602c5c489f60ab853893df), pinned under `dependencies.uid` in the upstream manifest. Its 2020-present copyright notice is included alongside HttpFoundation's notice in the packaged [Symfony license](../LICENSE.symfony.md).
 
@@ -41,7 +41,9 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `unicode-case-exceptions` | Exports Unicode 16.0.0 full-case exceptions for casing validation |
 | `timezone-identifiers` | Exports identifier/current/country metadata from the pinned timelib database |
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
-| `file-validation` | Replays 38 assertions from ten file test methods plus 311 metadata/presence cases and three rejected size suffixes using temporary Symfony uploads |
+| `file-validation` | Replays 49 assertions from fifteen file test methods plus 1,384 metadata/content/builder cases and three rejected size suffixes using temporary Symfony uploads |
+| `mime-extensions` | Imports all 1,848 preferred extensions from pinned Symfony Mime v8.2.3 |
+| `libgnurx-source` | Packages hash-pinned corresponding source, licenses and Windows build instructions with deterministic ZIP metadata |
 | `password-validation` | Replays 130 assertions from 18 password test methods plus 96 presence/bail cases with an offline compromise verifier |
 | `email-validation` | Replays pinned Laravel email syntax assertions and edge matrices |
 | `fluent-email-validation` | Replays 330 cases from 25 fluent email methods, including added constraints; records one source/runtime disagreement explicitly |
@@ -53,13 +55,13 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 
 When changing the Laravel pin, update the commit and hashes, regenerate the reference data, and review the diff. The [CI workflow](../.github/workflows/verify.yml) can be dispatched manually to check all datasets and run the Release tests. Automatic push and pull-request runs are paused while local verification is required by the merge script. Code and cases adapted from Laravel retain the [upstream license](../LICENSE.laravel.md).
 
-The Unicode dependency uses a versioned upstream base URL and content hash. Its generated casing predicates carry [Unicode License V3](../LICENSE.unicode.md); the NuGet package declares `MIT AND Unicode-3.0` and package verification checks that notice alongside the MIT notices. Framework source code remains MIT-licensed.
+The Unicode dependency uses a versioned upstream base URL and content hash. Its generated casing predicates carry [Unicode License V3](../LICENSE.unicode.md); the NuGet package identifies Unicode-3.0 in its composite license expression and package verification checks that notice alongside the other component notices. Content detection adds BSD libmagic and the LGPL libgnurx corresponding-source archive, as described in the [dependency notices](../LICENSE.libmagic.md). Framework source code remains MIT-licensed.
 
 Timezone validation embeds identifier metadata from [timelib 2026.03](https://github.com/derickr/timelib/tree/2032b729ae230a968f183328e2150724c7ff25dc), database version 2026.6. The exporter reads the generated PHP preamble's current-identifier flag and country bytes, plus abbreviation names and their first-listed offsets from `timezonemap.h` for date-format checks/comparisons; it does not embed timezone transitions or depend on the host timezone database. Source hashes and the dependency commit are pinned in the upstream manifest. The package includes and verifies the [timelib MIT notice](../LICENSE.timelib.md).
 
 ## Run the pinned validation reference
 
-The reference tooling in `tools/reference-validation` uses Composer's lock file to pin the PHP dependency graph. All Illuminate components are fixed to Laravel 13.45.0. Install it with PHP 8.3+ and Composer using `composer install --working-dir=tools/reference-validation --no-interaction --prefer-dist --no-scripts`. Vendor files stay ignored and are not part of the .NET package. PHP needs the extensions required by that lock file, including mbstring.
+The reference tooling in `tools/reference-validation` uses Composer's lock file to pin the PHP dependency graph. All Illuminate components are fixed to Laravel 13.45.0. Install it with PHP 8.3+ and Composer using `composer install --working-dir=tools/reference-validation --no-interaction --prefer-dist --no-scripts`. Vendor files stay ignored and are not part of the .NET package. PHP needs the extensions required by that lock file, including mbstring; file-content cases also require fileinfo.
 
 Then run `./tools/fixtures.ps1 -Suite date-validation -Check` (omit `-Check` to regenerate). `-Php` selects a PHP executable, and `-ReferenceAutoload` can select an existing reference installation's `vendor/autoload.php`. The manual verification workflow installs the locked reference before checking fixtures; automatic CI stays paused.
 
