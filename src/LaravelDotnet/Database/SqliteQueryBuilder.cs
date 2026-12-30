@@ -24,6 +24,7 @@ public sealed class SqliteQueryBuilder(string table)
     private readonly List<string> predicates = [];
     private readonly List<(string Name, object Value)> bindings = [];
     private readonly List<(string Column, string Sql)> orders = [];
+    private readonly List<object?> orderValues = [];
     private bool distinct;
     private long? limit;
     private long? offset;
@@ -733,6 +734,18 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder OrderByRaw(string sql, params object?[] values)
+    {
+        var expression = BindRaw(sql, values, value =>
+        {
+            var name = FormattableString.Invariant($"@o{orderValues.Count}");
+            orderValues.Add(value);
+            return name;
+        });
+        orders.Add(("", expression));
+        return this;
+    }
+
     public SqliteQueryBuilder OrderByDesc(string column) => OrderBy(column, "desc");
 
     public SqliteQueryBuilder Latest(string column = "created_at") => OrderByDesc(column);
@@ -742,6 +755,7 @@ public sealed class SqliteQueryBuilder(string table)
     public SqliteQueryBuilder Reorder()
     {
         orders.Clear();
+        orderValues.Clear();
         return this;
     }
 
@@ -749,6 +763,7 @@ public sealed class SqliteQueryBuilder(string table)
     {
         var replacement = CompileOrder(column, direction);
         orders.Clear();
+        orderValues.Clear();
         orders.Add(replacement);
         return this;
     }
@@ -1030,6 +1045,8 @@ public sealed class SqliteQueryBuilder(string table)
             AddParameter(command, name, value);
         if (includeHaving)
         {
+            for (int i = 0; i < orderValues.Count; i++)
+                AddParameter(command, FormattableString.Invariant($"@o{i}"), orderValues[i]);
             for (int i = 0; i < groupValues.Count; i++)
                 AddParameter(command, FormattableString.Invariant($"@g{i}"), groupValues[i]);
             for (int i = 0; i < havingValues.Count; i++)
