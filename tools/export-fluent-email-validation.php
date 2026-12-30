@@ -29,12 +29,13 @@ class FluentEmailCases
     public string $method = '';
     public array $rows = [];
     public int $knownDivergences = 0;
+    public function assertInstanceOf($class, $value) { if (!$value instanceof $class) throw new \RuntimeException('Unexpected default rule type.'); }
     protected function passes($rule, $values) { $this->record($rule, $values, true, []); }
-    protected function fails($rule, $values, $expectedMessages, $customValidationMessage = null) { $this->record($rule, $values, false, $expectedMessages); }
-    private function record($rule, $values, bool $expected, array $expectedMessages): void
+    protected function fails($rule, $values, $expectedMessages, $customValidationMessage = null) { $this->record($rule, $values, false, $expectedMessages, $customValidationMessage); }
+    private function record($rule, $values, bool $expected, array $expectedMessages, ?string $customValidationMessage = null): void
     {
         foreach (Arr::wrap($values) as $value) {
-            $validator = new Validator(Container::getInstance()->make('translator'), [self::ATTRIBUTE => $value], [self::ATTRIBUTE => is_object($rule) ? clone $rule : $rule]);
+            $validator = new Validator(Container::getInstance()->make('translator'), [self::ATTRIBUTE => $value], [self::ATTRIBUTE => is_object($rule) ? clone $rule : $rule], $customValidationMessage ? [self::ATTRIBUTE.'.email' => $customValidationMessage] : []);
             $actual = $validator->passes();
             $declarations = $rule instanceof Email ? (new \ReflectionMethod(Email::class, 'buildValidationRules'))->invoke($rule) : [$rule];
             $knownDivergence = $this->method === 'testEmailsThatFailWithNativeValidationAndRfcCompliant' && $value === ' space@domain.com' && $declarations === ['email:rfc'];
@@ -46,12 +47,16 @@ class FluentEmailCases
             }
             $this->rows[] = ['source' => $this->method, 'input' => [self::ATTRIBUTE => $value], 'rules' => [self::ATTRIBUTE => implode('|', $declarations)],
                 'policy' => $rule instanceof Email ? get_object_vars($rule) : null, 'valid' => $actual, 'upstreamExpected' => $expected];
+            if ($customValidationMessage !== null) {
+                $this->rows[array_key_last($this->rows)]['customMessage'] = $customValidationMessage;
+                $this->rows[array_key_last($this->rows)]['messages'] = $expectedMessages;
+            }
         }
     }
 }
 $source = file_get_contents($argv[1].'/ValidationEmailRuleTest.php');
 preg_match_all('/    public function (test\w+)\(([^)]*)\)/', $source, $matches, PREG_SET_ORDER);
-$excluded = ['testValidateMxRecord', 'testCombiningRules', 'testMacro', 'testItCanSetDefaultUsing', 'testValidationMessages'];
+$excluded = ['testValidateMxRecord', 'testCombiningRules', 'testMacro'];
 $methods = []; $declarations = '';
 foreach ($matches as $signature) {
     $method = $signature[1];
