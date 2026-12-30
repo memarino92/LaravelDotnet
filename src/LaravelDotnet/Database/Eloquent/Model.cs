@@ -260,6 +260,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];
     protected virtual IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>();
+    protected virtual IReadOnlyDictionary<string, IAttributeCast> CustomCasts => new Dictionary<string, IAttributeCast>();
     protected virtual IReadOnlyDictionary<string, ModelAttribute> AttributeAccessors => new Dictionary<string, ModelAttribute>();
     protected virtual IReadOnlyCollection<string> Appends => [];
     private readonly HashSet<string> appended = new(StringComparer.Ordinal);
@@ -379,10 +380,10 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
             if (accessor.Cache) accessorCache[key] = result;
             return result;
         }
-        return attributes.ContainsKey(key) ? CastAttribute(key, value) : relations.GetValueOrDefault(key);
+        return attributes.ContainsKey(key) || CustomCasts.ContainsKey(key) ? CastAttribute(key, value) : relations.GetValueOrDefault(key);
     }
     public object? GetOriginal(string key, object? defaultValue = null) =>
-        original.TryGetValue(key, out var value) ? CastAttribute(key, value) : defaultValue;
+        original.TryGetValue(key, out var value) ? CastAttribute(key, value, Snapshot(original)) : defaultValue;
     public IReadOnlyDictionary<string, object?> GetAttributes()
     {
         MergeCachedAccessors();
@@ -399,6 +400,11 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         if (AttributeAccessors.TryGetValue(key, out var accessor) && accessor.Set is not null)
         {
             StoreAccessorResult(key, accessor.Set(value));
+            return this;
+        }
+        if (CustomCasts.TryGetValue(key, out var custom))
+        {
+            StoreAccessorResult(key, custom.Set(this, key, value, Snapshot(attributes)));
             return this;
         }
         if (key.Contains("->", StringComparison.Ordinal))
@@ -454,7 +460,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     {
         MergeCachedAccessors();
         return attributes.Where(pair => !original.TryGetValue(pair.Key, out var value) ||
-            !Equivalent(CastAttribute(pair.Key, pair.Value), CastAttribute(pair.Key, value)))
+            !Equivalent(CastAttribute(pair.Key, pair.Value), CastAttribute(pair.Key, value, Snapshot(original))))
             .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
     }
 
@@ -463,8 +469,10 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     public Model SyncChanges() { changes = new(GetDirty(), StringComparer.Ordinal); return this; }
     public bool WasChanged(params string[] keys) => ContainsChanges(changes, keys);
 
-    private object? CastAttribute(string key, object? value)
+    private object? CastAttribute(string key, object? value, IReadOnlyDictionary<string, object?>? source = null)
     {
+        if (CustomCasts.TryGetValue(key, out var custom))
+            return custom.Get(this, key, value, source ?? Snapshot(attributes));
         if (value is null || !Casts.TryGetValue(key, out var cast)) return value;
         var definition = cast.Split(':', 2);
         return definition[0] switch

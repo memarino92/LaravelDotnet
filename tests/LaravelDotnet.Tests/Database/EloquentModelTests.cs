@@ -6,6 +6,35 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed record Money(decimal Amount);
+    private sealed class MoneyCast : IAttributeCast
+    {
+        public object? Get(Model model, string key, object? value, IReadOnlyDictionary<string, object?> attributes) =>
+            value is null ? null : new Money(Convert.ToDecimal(value) / 100);
+        public object? Set(Model model, string key, object? value, IReadOnlyDictionary<string, object?> attributes) =>
+            value is null ? null : checked((long)(((Money)value).Amount * 100));
+    }
+    private sealed class MoneyUser : Model
+    {
+        protected override IReadOnlyDictionary<string, IAttributeCast> CustomCasts =>
+            new Dictionary<string, IAttributeCast> { ["balance"] = new MoneyCast() };
+    }
+
+    [Fact]
+    public void ReadsAndWritesCustomAttributeCasts()
+    {
+        var user = new MoneyUser();
+        user.SetRawAttributes(new Dictionary<string, object?> { ["balance"] = 125L }, sync: true);
+        Assert.Equal(new Money(1.25m), user["balance"]);
+        user["balance"] = new Money(1.25m);
+        Assert.True(user.IsClean());
+        user["balance"] = new Money(2.5m);
+        Assert.Equal(250L, user.GetAttributes()["balance"]);
+        Assert.Equal(new Money(1.25m), user.GetOriginal("balance"));
+        Assert.True(user.IsDirty("balance"));
+        user["balance"] = null;
+        Assert.Null(user["balance"]);
+    }
 
     [Fact]
     public void PreservesCachedMutationsWhenAnotherAttributeIsAssigned()
