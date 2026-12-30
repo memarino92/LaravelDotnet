@@ -40,6 +40,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `timezone-identifiers` | Exports identifier/current/country metadata from the pinned timelib database |
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
 | `email-validation` | Replays pinned Laravel email syntax assertions and edge matrices |
+| `fluent-email-validation` | Replays 310 cases from 21 fluent email syntax test methods; records one source/runtime disagreement explicitly |
 | `email-dns-validation` | Runs pinned Egulias providers and offline DNS response matrices |
 | `active-url-validation` | Replays Laravel fake-DNS assertions and URL host extraction cases |
 | `date-validation` | Replays seven pinned Laravel date-test methods through the locked reference runtime |

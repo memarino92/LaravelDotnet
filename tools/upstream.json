@@ -178,6 +178,15 @@
         "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
+    },
+    "fluent-email-validation": {
+      "exporter": "export-fluent-email-validation.php",
+      "reference": true,
+      "files": {
+        "tests/Validation/ValidationEmailRuleTest.php": "e6c574c8195413b470bcee89b7d42b0fbc47fcc52dbe6cf8b2c98725e9cde246",
+        "src/Illuminate/Validation/Rules/Email.php": "f5594e27e3e9cc60dd3c8c42e6ee952de62cf2929f992a2f9afc643b48975732",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
     }
   }
 }

@@ -40,7 +40,7 @@ internal static class EmailSyntax
     {
         if (!filter && value.EnumerateRunes().Any(rune => rune.IsAscii ? rune.Value < 32 && rune.Value is not (0 or 9 or 10 or 13) || rune.Value == 127 : !RfcUnicode(rune)))
             return false;
-        var at = FindAt(value);
+        var at = FindAt(value, filter);
         if (at <= 0 || at == value.Length - 1) return false;
         var local = value[..at]; var domain = value[(at + 1)..];
         var warning = Encoding.UTF8.GetByteCount(local) > 64;
@@ -50,14 +50,19 @@ internal static class EmailSyntax
         return !strict || !warning;
     }
 
-    private static int FindAt(string text)
+    private static int FindAt(string text, bool filter)
     {
         var at = -1; var quote = false; var comments = 0; var literal = false;
         for (var index = 0; index < text.Length; index++)
         {
             var c = text[index];
             if (literal) { if (c == ']') literal = false; continue; }
-            if (c == '\\' && (quote || comments > 0)) { if (++index == text.Length) return -1; continue; }
+            if (c == '\\' && (quote || comments > 0))
+            {
+                if (!filter && quote && index + 1 < text.Length && text[index + 1] == '\\') continue;
+                if (++index == text.Length) return -1;
+                continue;
+            }
             if (comments > 0) { if (c == '(') comments++; else if (c == ')') comments--; continue; }
             if (c == '"') { quote = !quote; continue; }
             if (quote) continue;
@@ -106,6 +111,8 @@ internal static class EmailSyntax
                     if (local[index] == '\\')
                     {
                         if (++index >= local.Length) return false;
+                        // Egulias treats a quote immediately after any backslash as escaped, including a run of backslashes.
+                        if (!filter && local[index] == '\\') { characters++; firstQuotedCharacter = false; continue; }
                         var escaped = Rune.GetRuneAt(local, index);
                         if (filter && !escaped.IsAscii) return false;
                         index += escaped.Utf16SequenceLength; characters++; firstQuotedCharacter = false; continue;
@@ -204,7 +211,7 @@ internal static class EmailSyntax
             if (text[index] == '(') depth++;
             else if (text[index] == ')' && --depth < 0) return false;
         }
-        return depth == 0;
+        return depth == 0 && !".,[]<>:;".Contains(text[^1]);
     }
 
     private static bool Comment(string text, ref int index)
