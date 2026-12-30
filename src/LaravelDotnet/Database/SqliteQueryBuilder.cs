@@ -396,7 +396,7 @@ public sealed class SqliteQueryBuilder(string table)
     internal SqliteQueryBuilder WhereRelatedCount(SqliteQueryBuilder query, string comparison, long count, bool or)
     {
         ValidateComparison(comparison);
-        var sql = ImportSubquery(query, query.CompileSelect("count(*)", false, false));
+        var sql = ImportSubquery(query, query.CompileSelect("count(*)", includeOrdering: true));
         AddPredicate(or ? "or" : "and", "(" + sql + ") " + comparison + " " + Bind(count));
         return this;
     }
