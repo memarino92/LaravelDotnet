@@ -6,6 +6,33 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class DateUser : Model
+    {
+        protected override IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>
+        {
+            ["birthday"] = "date", ["logged_at"] = "datetime", ["epoch"] = "timestamp"
+        };
+    }
+
+    [Fact]
+    public void CastsDatesAndNormalizesAssignedDateValues()
+    {
+        var user = new DateUser();
+        user.SetRawAttributes(new Dictionary<string, object?>
+        {
+            ["birthday"] = "2020-01-02 12:34:56", ["logged_at"] = "2020-01-02 03:04:05", ["epoch"] = 0L
+        }, sync: true);
+        Assert.Equal(new DateTimeOffset(2020, 1, 2, 0, 0, 0, TimeSpan.Zero), user["birthday"]);
+        Assert.Equal(new DateTimeOffset(2020, 1, 2, 3, 4, 5, TimeSpan.Zero), user["logged_at"]);
+        Assert.Equal(0L, user["epoch"]);
+        user["logged_at"] = new DateTimeOffset(2020, 1, 2, 3, 4, 5, TimeSpan.Zero);
+        Assert.Equal("2020-01-02 03:04:05", user.GetAttributes()["logged_at"]);
+        Assert.True(user.IsClean("logged_at"));
+        user["birthday"] = new DateOnly(2021, 2, 3);
+        Assert.True(user.IsDirty("birthday"));
+        user["logged_at"] = null;
+        Assert.Null(user["logged_at"]);
+    }
     private sealed class SerializedUser : Model
     {
         protected override IReadOnlyCollection<string> Hidden => ["password"];

@@ -134,6 +134,7 @@ public abstract class Model
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];
     protected virtual IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>();
+    protected virtual string DateFormat => "yyyy-MM-dd HH:mm:ss";
     protected virtual IReadOnlyCollection<string> Hidden => [];
     protected virtual IReadOnlyCollection<string> Visible => [];
     private HashSet<string>? hidden;
@@ -239,6 +240,9 @@ public abstract class Model
             attributes[segments[0]] = root.ToJsonString();
             return this;
         }
+        if (value is not null && Casts.TryGetValue(key, out var dateCast) &&
+            dateCast is "date" or "datetime" or "immutable_date" or "immutable_datetime")
+            value = AsDateTime(value).ToString(DateFormat, CultureInfo.InvariantCulture);
         if (value is not null && IsJsonCast(key)) value = JsonSerializer.Serialize(value);
         attributes[key] = value;
         return this;
@@ -283,6 +287,9 @@ public abstract class Model
         var definition = cast.Split(':', 2);
         return definition[0] switch
         {
+            "datetime" or "immutable_datetime" => (object)AsDateTime(value),
+            "date" or "immutable_date" => (object)new DateTimeOffset(AsDateTime(value).Date, TimeSpan.Zero),
+            "timestamp" => (object)AsDateTime(value).ToUnixTimeSeconds(),
             "array" or "json" or "object" => (object?)JsonNode.Parse(Convert.ToString(value, CultureInfo.InvariantCulture)!),
             "int" or "integer" => checked((long)decimal.Truncate(Convert.ToDecimal(value, CultureInfo.InvariantCulture))),
             "real" or "float" or "double" => Convert.ToDouble(value, CultureInfo.InvariantCulture),
@@ -321,4 +328,14 @@ public abstract class Model
         new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new Dictionary<string, object?>(values, StringComparer.Ordinal));
 
     private bool IsJsonCast(string key) => Casts.TryGetValue(key, out var cast) && cast is "array" or "json" or "object";
+
+    private static DateTimeOffset AsDateTime(object value) => value switch
+    {
+        DateTimeOffset timestamp => timestamp,
+        DateTime date => new DateTimeOffset(DateTime.SpecifyKind(date, DateTimeKind.Utc)),
+        DateOnly date => new DateTimeOffset(date.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
+        byte or short or int or long or uint => DateTimeOffset.FromUnixTimeSeconds(Convert.ToInt64(value, CultureInfo.InvariantCulture)),
+        _ => DateTimeOffset.Parse(Convert.ToString(value, CultureInfo.InvariantCulture)!, CultureInfo.InvariantCulture,
+            DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal)
+    };
 }
