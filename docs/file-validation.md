@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `nullable`, `sometimes` and `bail`, plus the dependent presence rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Presence policies
 
@@ -108,6 +108,20 @@ var consent = new FileValidator(new Dictionary<string, string>
     ["privateUpload"] = "prohibited_if_declined:consent"
 });
 ```
+
+### Consent field validation
+
+`accepted` and `declined` validate the consent field itself using the exact strict values above. `accepted_if:mode,publish` and `declined_if:mode,publish` require those values only when another field matches any listed comparison value. They use the same dependency comparison, boolean declaration hints, wildcard binding and message formatting as `required_if`. Both conditional forms require at least two parameters when evaluated.
+
+```csharp
+var publication = new FileValidator(new Dictionary<string, string>
+{
+    ["consent"] = "accepted_if:mode,publish",
+    ["document"] = "required_if_accepted:consent|file"
+});
+```
+
+All four consent field rules are implicit: `nullable` does not suppress them for null, blank or missing fields, and failure stops later constraints. `sometimes` skips a missing field's entire policy. Conditional messages use the actual referenced value and support `:other`/`:value` case variants and value aliases. Use string declarations for standalone consent fields; fluent `FileValidationRule` starts with a separate `file` constraint.
 
 ## Fluent policies and sizes
 
@@ -238,5 +252,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `value-file-presence` contains 6,624 cases, including 84 original assertions from nine pinned methods, 24 explicit message assertions and two original count assertions. Native matrices exercise eight value-conditioned presence rules, boolean declaration hints, strict type distinctions, missing/null values, wildcard binding, guards, parameter failures and message aliases. PHP float sentinels preserve integer/float distinctions through JSON. Reproduce it with `tools/fixtures.ps1 -Suite value-file-presence -Check`.
 
 `consent-file-presence` replays 22 original assertions from four methods within 736 cases covering strict accepted/declined values, native uploads, guards, parameter counts and wildcard messages. Reproduce it with `tools/fixtures.ps1 -Suite consent-file-presence -Check`.
+
+`native-acceptance` contains 3,162 cases, including 62 original assertions and eight explicit message assertions from four methods. It covers strict consent membership, conditional flags, boolean hints, native uploads, guards, parameter errors and message/wildcard binding. HTTP checks combine consent and document validation and verify that accepted uploads retain their content. Reproduce it with `tools/fixtures.ps1 -Suite native-acceptance -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

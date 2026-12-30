@@ -7,7 +7,7 @@ internal sealed partial class FilePolicy
 {
     private static bool IsReferencePresence(string name) => name is "required_with" or "required_with_all" or "required_without" or "required_without_all"
         or "present_with" or "present_with_all" or "missing_with" or "missing_with_all" or "prohibits";
-    private static bool IsImplicitPresence(string name) => name is "required" or "present" or "filled" or "missing" || IsReferencePresence(name) && name != "prohibits"
+    private static bool IsImplicitPresence(string name) => name is "required" or "present" or "filled" or "missing" or "accepted" or "declined" || IsReferencePresence(name) && name != "prohibits"
         || IsValuePresence(name) && !name.StartsWith("prohibited_", StringComparison.Ordinal);
     private static bool IsEmptyNative(object? value)
     {
