@@ -20,7 +20,7 @@ public sealed partial class JsonValidator
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
-        Gt, Gte, Lt, Lte, Lowercase, Uppercase
+        Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -167,6 +167,11 @@ public sealed partial class JsonValidator
         }
         if (name is "in" or "not_in" or "notin")
             return new Check(Rule.Membership, Membership: new MembershipRule(name != "in", colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..])));
+        if (name is "multiple_of" or "multipleof")
+        {
+            if (colon < 0) throw new ArgumentException("Validation rule multiple_of requires a divisor.");
+            return new Check(Rule.MultipleOf, Keys: ParseChoices(token[(colon + 1)..]));
+        }
         if (name == "decimal")
             return new Check(Rule.Decimal, Places: DecimalPlaces.Parse(colon < 0 ? "" : token[(colon + 1)..]));
         if (name is "min" or "max" or "between" or "size" or "digits" or "digits_between" or "min_digits" or "max_digits")
@@ -306,6 +311,7 @@ public sealed partial class JsonValidator
                     "must only contain letters, numbers, dashes, and underscores.",
                 Rule.Ascii when kind != JsonValueKind.String || !Str.IsAscii(value.GetString()) =>
                     "must only contain single-byte alphanumeric characters and symbols.",
+                Rule.MultipleOf when !IsMultipleOf(value, check.Keys![0]) => $"must be a multiple of {check.Keys![0]}.",
                 Rule.Lowercase when kind != JsonValueKind.String || !UnicodeCase.IsUnchanged(value.GetString()!, upper: false) => "must be lowercase.",
                 Rule.Uppercase when kind != JsonValueKind.String || !UnicodeCase.IsUnchanged(value.GetString()!, upper: true) => "must be uppercase.",
                 Rule.HexColor when kind != JsonValueKind.String || !HexColorPattern().IsMatch(value.GetString()!) =>
