@@ -1,0 +1,2995 @@
+{
+  "version": "2026.6",
+  "zones": [
+    {
+      "id": "Africa/Abidjan",
+      "current": true,
+      "country": "CI"
+    },
+    {
+      "id": "Africa/Accra",
+      "current": true,
+      "country": "GH"
+    },
+    {
+      "id": "Africa/Addis_Ababa",
+      "current": true,
+      "country": "ET"
+    },
+    {
+      "id": "Africa/Algiers",
+      "current": true,
+      "country": "DZ"
+    },
+    {
+      "id": "Africa/Asmara",
+      "current": true,
+      "country": "ER"
+    },
+    {
+      "id": "Africa/Asmera",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Africa/Bamako",
+      "current": true,
+      "country": "ML"
+    },
+    {
+      "id": "Africa/Bangui",
+      "current": true,
+      "country": "CF"
+    },
+    {
+      "id": "Africa/Banjul",
+      "current": true,
+      "country": "GM"
+    },
+    {
+      "id": "Africa/Bissau",
+      "current": true,
+      "country": "GW"
+    },
+    {
+      "id": "Africa/Blantyre",
+      "current": true,
+      "country": "MW"
+    },
+    {
+      "id": "Africa/Brazzaville",
+      "current": true,
+      "country": "CG"
+    },
+    {
+      "id": "Africa/Bujumbura",
+      "current": true,
+      "country": "BI"
+    },
+    {
+      "id": "Africa/Cairo",
+      "current": true,
+      "country": "EG"
+    },
+    {
+      "id": "Africa/Casablanca",
+      "current": true,
+      "country": "MA"
+    },
+    {
+      "id": "Africa/Ceuta",
+      "current": true,
+      "country": "ES"
+    },
+    {
+      "id": "Africa/Conakry",
+      "current": true,
+      "country": "GN"
+    },
+    {
+      "id": "Africa/Dakar",
+      "current": true,
+      "country": "SN"
+    },
+    {
+      "id": "Africa/Dar_es_Salaam",
+      "current": true,
+      "country": "TZ"
+    },
+    {
+      "id": "Africa/Djibouti",
+      "current": true,
+      "country": "DJ"
+    },
+    {
+      "id": "Africa/Douala",
+      "current": true,
+      "country": "CM"
+    },
+    {
+      "id": "Africa/El_Aaiun",
+      "current": true,
+      "country": "EH"
+    },
+    {
+      "id": "Africa/Freetown",
+      "current": true,
+      "country": "SL"
+    },
+    {
+      "id": "Africa/Gaborone",
+      "current": true,
+      "country": "BW"
+    },
+    {
+      "id": "Africa/Harare",
+      "current": true,
+      "country": "ZW"
+    },
+    {
+      "id": "Africa/Johannesburg",
+      "current": true,
+      "country": "ZA"
+    },
+    {
+      "id": "Africa/Juba",
+      "current": true,
+      "country": "SS"
+    },
+    {
+      "id": "Africa/Kampala",
+      "current": true,
+      "country": "UG"
+    },
+    {
+      "id": "Africa/Khartoum",
+      "current": true,
+      "country": "SD"
+    },
+    {
+      "id": "Africa/Kigali",
+      "current": true,
+      "country": "RW"
+    },
+    {
+      "id": "Africa/Kinshasa",
+      "current": true,
+      "country": "CD"
+    },
+    {
+      "id": "Africa/Lagos",
+      "current": true,
+      "country": "NG"
+    },
+    {
+      "id": "Africa/Libreville",
+      "current": true,
+      "country": "GA"
+    },
+    {
+      "id": "Africa/Lome",
+      "current": true,
+      "country": "TG"
+    },
+    {
+      "id": "Africa/Luanda",
+      "current": true,
+      "country": "AO"
+    },
+    {
+      "id": "Africa/Lubumbashi",
+      "current": true,
+      "country": "CD"
+    },
+    {
+      "id": "Africa/Lusaka",
+      "current": true,
+      "country": "ZM"
+    },
+    {
+      "id": "Africa/Malabo",
+      "current": true,
+      "country": "GQ"
+    },
+    {
+      "id": "Africa/Maputo",
+      "current": true,
+      "country": "MZ"
+    },
+    {
+      "id": "Africa/Maseru",
+      "current": true,
+      "country": "LS"
+    },
+    {
+      "id": "Africa/Mbabane",
+      "current": true,
+      "country": "SZ"
+    },
+    {
+      "id": "Africa/Mogadishu",
+      "current": true,
+      "country": "SO"
+    },
+    {
+      "id": "Africa/Monrovia",
+      "current": true,
+      "country": "LR"
+    },
+    {
+      "id": "Africa/Nairobi",
+      "current": true,
+      "country": "KE"
+    },
+    {
+      "id": "Africa/Ndjamena",
+      "current": true,
+      "country": "TD"
+    },
+    {
+      "id": "Africa/Niamey",
+      "current": true,
+      "country": "NE"
+    },
+    {
+      "id": "Africa/Nouakchott",
+      "current": true,
+      "country": "MR"
+    },
+    {
+      "id": "Africa/Ouagadougou",
+      "current": true,
+      "country": "BF"
+    },
+    {
+      "id": "Africa/Porto-Novo",
+      "current": true,
+      "country": "BJ"
+    },
+    {
+      "id": "Africa/Sao_Tome",
+      "current": true,
+      "country": "ST"
+    },
+    {
+      "id": "Africa/Timbuktu",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Africa/Tripoli",
+      "current": true,
+      "country": "LY"
+    },
+    {
+      "id": "Africa/Tunis",
+      "current": true,
+      "country": "TN"
+    },
+    {
+      "id": "Africa/Windhoek",
+      "current": true,
+      "country": "NA"
+    },
+    {
+      "id": "America/Adak",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Anchorage",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Anguilla",
+      "current": true,
+      "country": "AI"
+    },
+    {
+      "id": "America/Antigua",
+      "current": true,
+      "country": "AG"
+    },
+    {
+      "id": "America/Araguaina",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Argentina/Buenos_Aires",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/Catamarca",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/ComodRivadavia",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Argentina/Cordoba",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/Jujuy",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/La_Rioja",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/Mendoza",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/Rio_Gallegos",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/Salta",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/San_Juan",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/San_Luis",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/Tucuman",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Argentina/Ushuaia",
+      "current": true,
+      "country": "AR"
+    },
+    {
+      "id": "America/Aruba",
+      "current": true,
+      "country": "AW"
+    },
+    {
+      "id": "America/Asuncion",
+      "current": true,
+      "country": "PY"
+    },
+    {
+      "id": "America/Atikokan",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Atka",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Bahia",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Bahia_Banderas",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Barbados",
+      "current": true,
+      "country": "BB"
+    },
+    {
+      "id": "America/Belem",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Belize",
+      "current": true,
+      "country": "BZ"
+    },
+    {
+      "id": "America/Blanc-Sablon",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Boa_Vista",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Bogota",
+      "current": true,
+      "country": "CO"
+    },
+    {
+      "id": "America/Boise",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Buenos_Aires",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Cambridge_Bay",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Campo_Grande",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Cancun",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Caracas",
+      "current": true,
+      "country": "VE"
+    },
+    {
+      "id": "America/Catamarca",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Cayenne",
+      "current": true,
+      "country": "GF"
+    },
+    {
+      "id": "America/Cayman",
+      "current": true,
+      "country": "KY"
+    },
+    {
+      "id": "America/Chicago",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Chihuahua",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Ciudad_Juarez",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Coral_Harbour",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Cordoba",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Costa_Rica",
+      "current": true,
+      "country": "CR"
+    },
+    {
+      "id": "America/Coyhaique",
+      "current": true,
+      "country": "CL"
+    },
+    {
+      "id": "America/Creston",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Cuiaba",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Curacao",
+      "current": true,
+      "country": "CW"
+    },
+    {
+      "id": "America/Danmarkshavn",
+      "current": true,
+      "country": "GL"
+    },
+    {
+      "id": "America/Dawson",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Dawson_Creek",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Denver",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Detroit",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Dominica",
+      "current": true,
+      "country": "DM"
+    },
+    {
+      "id": "America/Edmonton",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Eirunepe",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/El_Salvador",
+      "current": true,
+      "country": "SV"
+    },
+    {
+      "id": "America/Ensenada",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Fort_Nelson",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Fort_Wayne",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Fortaleza",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Glace_Bay",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Godthab",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Goose_Bay",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Grand_Turk",
+      "current": true,
+      "country": "TC"
+    },
+    {
+      "id": "America/Grenada",
+      "current": true,
+      "country": "GD"
+    },
+    {
+      "id": "America/Guadeloupe",
+      "current": true,
+      "country": "GP"
+    },
+    {
+      "id": "America/Guatemala",
+      "current": true,
+      "country": "GT"
+    },
+    {
+      "id": "America/Guayaquil",
+      "current": true,
+      "country": "EC"
+    },
+    {
+      "id": "America/Guyana",
+      "current": true,
+      "country": "GY"
+    },
+    {
+      "id": "America/Halifax",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Havana",
+      "current": true,
+      "country": "CU"
+    },
+    {
+      "id": "America/Hermosillo",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Indiana/Indianapolis",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Indiana/Knox",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Indiana/Marengo",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Indiana/Petersburg",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Indiana/Tell_City",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Indiana/Vevay",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Indiana/Vincennes",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Indiana/Winamac",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Indianapolis",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Inuvik",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Iqaluit",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Jamaica",
+      "current": true,
+      "country": "JM"
+    },
+    {
+      "id": "America/Jujuy",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Juneau",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Kentucky/Louisville",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Kentucky/Monticello",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Knox_IN",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Kralendijk",
+      "current": true,
+      "country": "BQ"
+    },
+    {
+      "id": "America/La_Paz",
+      "current": true,
+      "country": "BO"
+    },
+    {
+      "id": "America/Lima",
+      "current": true,
+      "country": "PE"
+    },
+    {
+      "id": "America/Los_Angeles",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Louisville",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Lower_Princes",
+      "current": true,
+      "country": "SX"
+    },
+    {
+      "id": "America/Maceio",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Managua",
+      "current": true,
+      "country": "NI"
+    },
+    {
+      "id": "America/Manaus",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Marigot",
+      "current": true,
+      "country": "MF"
+    },
+    {
+      "id": "America/Martinique",
+      "current": true,
+      "country": "MQ"
+    },
+    {
+      "id": "America/Matamoros",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Mazatlan",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Mendoza",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Menominee",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Merida",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Metlakatla",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Mexico_City",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Miquelon",
+      "current": true,
+      "country": "PM"
+    },
+    {
+      "id": "America/Moncton",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Monterrey",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Montevideo",
+      "current": true,
+      "country": "UY"
+    },
+    {
+      "id": "America/Montreal",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Montserrat",
+      "current": true,
+      "country": "MS"
+    },
+    {
+      "id": "America/Nassau",
+      "current": true,
+      "country": "BS"
+    },
+    {
+      "id": "America/New_York",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Nipigon",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Nome",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Noronha",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/North_Dakota/Beulah",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/North_Dakota/Center",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/North_Dakota/New_Salem",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Nuuk",
+      "current": true,
+      "country": "GL"
+    },
+    {
+      "id": "America/Ojinaga",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Panama",
+      "current": true,
+      "country": "PA"
+    },
+    {
+      "id": "America/Pangnirtung",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Paramaribo",
+      "current": true,
+      "country": "SR"
+    },
+    {
+      "id": "America/Phoenix",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Port-au-Prince",
+      "current": true,
+      "country": "HT"
+    },
+    {
+      "id": "America/Port_of_Spain",
+      "current": true,
+      "country": "TT"
+    },
+    {
+      "id": "America/Porto_Acre",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Porto_Velho",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Puerto_Rico",
+      "current": true,
+      "country": "PR"
+    },
+    {
+      "id": "America/Punta_Arenas",
+      "current": true,
+      "country": "CL"
+    },
+    {
+      "id": "America/Rainy_River",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Rankin_Inlet",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Recife",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Regina",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Resolute",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Rio_Branco",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Rosario",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Santa_Isabel",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Santarem",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Santiago",
+      "current": true,
+      "country": "CL"
+    },
+    {
+      "id": "America/Santo_Domingo",
+      "current": true,
+      "country": "DO"
+    },
+    {
+      "id": "America/Sao_Paulo",
+      "current": true,
+      "country": "BR"
+    },
+    {
+      "id": "America/Scoresbysund",
+      "current": true,
+      "country": "GL"
+    },
+    {
+      "id": "America/Shiprock",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Sitka",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/St_Barthelemy",
+      "current": true,
+      "country": "BL"
+    },
+    {
+      "id": "America/St_Johns",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/St_Kitts",
+      "current": true,
+      "country": "KN"
+    },
+    {
+      "id": "America/St_Lucia",
+      "current": true,
+      "country": "LC"
+    },
+    {
+      "id": "America/St_Thomas",
+      "current": true,
+      "country": "VI"
+    },
+    {
+      "id": "America/St_Vincent",
+      "current": true,
+      "country": "VC"
+    },
+    {
+      "id": "America/Swift_Current",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Tegucigalpa",
+      "current": true,
+      "country": "HN"
+    },
+    {
+      "id": "America/Thule",
+      "current": true,
+      "country": "GL"
+    },
+    {
+      "id": "America/Thunder_Bay",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Tijuana",
+      "current": true,
+      "country": "MX"
+    },
+    {
+      "id": "America/Toronto",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Tortola",
+      "current": true,
+      "country": "VG"
+    },
+    {
+      "id": "America/Vancouver",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Virgin",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "America/Whitehorse",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Winnipeg",
+      "current": true,
+      "country": "CA"
+    },
+    {
+      "id": "America/Yakutat",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "America/Yellowknife",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Antarctica/Casey",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/Davis",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/DumontDUrville",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/Macquarie",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Antarctica/Mawson",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/McMurdo",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/Palmer",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/Rothera",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/South_Pole",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Antarctica/Syowa",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/Troll",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Antarctica/Vostok",
+      "current": true,
+      "country": "AQ"
+    },
+    {
+      "id": "Arctic/Longyearbyen",
+      "current": true,
+      "country": "SJ"
+    },
+    {
+      "id": "Asia/Aden",
+      "current": true,
+      "country": "YE"
+    },
+    {
+      "id": "Asia/Almaty",
+      "current": true,
+      "country": "KZ"
+    },
+    {
+      "id": "Asia/Amman",
+      "current": true,
+      "country": "JO"
+    },
+    {
+      "id": "Asia/Anadyr",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Aqtau",
+      "current": true,
+      "country": "KZ"
+    },
+    {
+      "id": "Asia/Aqtobe",
+      "current": true,
+      "country": "KZ"
+    },
+    {
+      "id": "Asia/Ashgabat",
+      "current": true,
+      "country": "TM"
+    },
+    {
+      "id": "Asia/Ashkhabad",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Atyrau",
+      "current": true,
+      "country": "KZ"
+    },
+    {
+      "id": "Asia/Baghdad",
+      "current": true,
+      "country": "IQ"
+    },
+    {
+      "id": "Asia/Bahrain",
+      "current": true,
+      "country": "BH"
+    },
+    {
+      "id": "Asia/Baku",
+      "current": true,
+      "country": "AZ"
+    },
+    {
+      "id": "Asia/Bangkok",
+      "current": true,
+      "country": "TH"
+    },
+    {
+      "id": "Asia/Barnaul",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Beirut",
+      "current": true,
+      "country": "LB"
+    },
+    {
+      "id": "Asia/Bishkek",
+      "current": true,
+      "country": "KG"
+    },
+    {
+      "id": "Asia/Brunei",
+      "current": true,
+      "country": "BN"
+    },
+    {
+      "id": "Asia/Calcutta",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Chita",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Choibalsan",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Chongqing",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Chungking",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Colombo",
+      "current": true,
+      "country": "LK"
+    },
+    {
+      "id": "Asia/Dacca",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Damascus",
+      "current": true,
+      "country": "SY"
+    },
+    {
+      "id": "Asia/Dhaka",
+      "current": true,
+      "country": "BD"
+    },
+    {
+      "id": "Asia/Dili",
+      "current": true,
+      "country": "TL"
+    },
+    {
+      "id": "Asia/Dubai",
+      "current": true,
+      "country": "AE"
+    },
+    {
+      "id": "Asia/Dushanbe",
+      "current": true,
+      "country": "TJ"
+    },
+    {
+      "id": "Asia/Famagusta",
+      "current": true,
+      "country": "CY"
+    },
+    {
+      "id": "Asia/Gaza",
+      "current": true,
+      "country": "PS"
+    },
+    {
+      "id": "Asia/Harbin",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Hebron",
+      "current": true,
+      "country": "PS"
+    },
+    {
+      "id": "Asia/Ho_Chi_Minh",
+      "current": true,
+      "country": "VN"
+    },
+    {
+      "id": "Asia/Hong_Kong",
+      "current": true,
+      "country": "HK"
+    },
+    {
+      "id": "Asia/Hovd",
+      "current": true,
+      "country": "MN"
+    },
+    {
+      "id": "Asia/Irkutsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Istanbul",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Jakarta",
+      "current": true,
+      "country": "ID"
+    },
+    {
+      "id": "Asia/Jayapura",
+      "current": true,
+      "country": "ID"
+    },
+    {
+      "id": "Asia/Jerusalem",
+      "current": true,
+      "country": "IL"
+    },
+    {
+      "id": "Asia/Kabul",
+      "current": true,
+      "country": "AF"
+    },
+    {
+      "id": "Asia/Kamchatka",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Karachi",
+      "current": true,
+      "country": "PK"
+    },
+    {
+      "id": "Asia/Kashgar",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Kathmandu",
+      "current": true,
+      "country": "NP"
+    },
+    {
+      "id": "Asia/Katmandu",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Khandyga",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Kolkata",
+      "current": true,
+      "country": "IN"
+    },
+    {
+      "id": "Asia/Krasnoyarsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Kuala_Lumpur",
+      "current": true,
+      "country": "MY"
+    },
+    {
+      "id": "Asia/Kuching",
+      "current": true,
+      "country": "MY"
+    },
+    {
+      "id": "Asia/Kuwait",
+      "current": true,
+      "country": "KW"
+    },
+    {
+      "id": "Asia/Macao",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Macau",
+      "current": true,
+      "country": "MO"
+    },
+    {
+      "id": "Asia/Magadan",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Makassar",
+      "current": true,
+      "country": "ID"
+    },
+    {
+      "id": "Asia/Manila",
+      "current": true,
+      "country": "PH"
+    },
+    {
+      "id": "Asia/Muscat",
+      "current": true,
+      "country": "OM"
+    },
+    {
+      "id": "Asia/Nicosia",
+      "current": true,
+      "country": "CY"
+    },
+    {
+      "id": "Asia/Novokuznetsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Novosibirsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Omsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Oral",
+      "current": true,
+      "country": "KZ"
+    },
+    {
+      "id": "Asia/Phnom_Penh",
+      "current": true,
+      "country": "KH"
+    },
+    {
+      "id": "Asia/Pontianak",
+      "current": true,
+      "country": "ID"
+    },
+    {
+      "id": "Asia/Pyongyang",
+      "current": true,
+      "country": "KP"
+    },
+    {
+      "id": "Asia/Qatar",
+      "current": true,
+      "country": "QA"
+    },
+    {
+      "id": "Asia/Qostanay",
+      "current": true,
+      "country": "KZ"
+    },
+    {
+      "id": "Asia/Qyzylorda",
+      "current": true,
+      "country": "KZ"
+    },
+    {
+      "id": "Asia/Rangoon",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Riyadh",
+      "current": true,
+      "country": "SA"
+    },
+    {
+      "id": "Asia/Saigon",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Sakhalin",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Samarkand",
+      "current": true,
+      "country": "UZ"
+    },
+    {
+      "id": "Asia/Seoul",
+      "current": true,
+      "country": "KR"
+    },
+    {
+      "id": "Asia/Shanghai",
+      "current": true,
+      "country": "CN"
+    },
+    {
+      "id": "Asia/Singapore",
+      "current": true,
+      "country": "SG"
+    },
+    {
+      "id": "Asia/Srednekolymsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Taipei",
+      "current": true,
+      "country": "TW"
+    },
+    {
+      "id": "Asia/Tashkent",
+      "current": true,
+      "country": "UZ"
+    },
+    {
+      "id": "Asia/Tbilisi",
+      "current": true,
+      "country": "GE"
+    },
+    {
+      "id": "Asia/Tehran",
+      "current": true,
+      "country": "IR"
+    },
+    {
+      "id": "Asia/Tel_Aviv",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Thimbu",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Thimphu",
+      "current": true,
+      "country": "BT"
+    },
+    {
+      "id": "Asia/Tokyo",
+      "current": true,
+      "country": "JP"
+    },
+    {
+      "id": "Asia/Tomsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Ujung_Pandang",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Ulaanbaatar",
+      "current": true,
+      "country": "MN"
+    },
+    {
+      "id": "Asia/Ulan_Bator",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Asia/Urumqi",
+      "current": true,
+      "country": "CN"
+    },
+    {
+      "id": "Asia/Ust-Nera",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Vientiane",
+      "current": true,
+      "country": "LA"
+    },
+    {
+      "id": "Asia/Vladivostok",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Yakutsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Yangon",
+      "current": true,
+      "country": "MM"
+    },
+    {
+      "id": "Asia/Yekaterinburg",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Asia/Yerevan",
+      "current": true,
+      "country": "AM"
+    },
+    {
+      "id": "Atlantic/Azores",
+      "current": true,
+      "country": "PT"
+    },
+    {
+      "id": "Atlantic/Bermuda",
+      "current": true,
+      "country": "BM"
+    },
+    {
+      "id": "Atlantic/Canary",
+      "current": true,
+      "country": "ES"
+    },
+    {
+      "id": "Atlantic/Cape_Verde",
+      "current": true,
+      "country": "CV"
+    },
+    {
+      "id": "Atlantic/Faeroe",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Atlantic/Faroe",
+      "current": true,
+      "country": "FO"
+    },
+    {
+      "id": "Atlantic/Jan_Mayen",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Atlantic/Madeira",
+      "current": true,
+      "country": "PT"
+    },
+    {
+      "id": "Atlantic/Reykjavik",
+      "current": true,
+      "country": "IS"
+    },
+    {
+      "id": "Atlantic/South_Georgia",
+      "current": true,
+      "country": "GS"
+    },
+    {
+      "id": "Atlantic/St_Helena",
+      "current": true,
+      "country": "SH"
+    },
+    {
+      "id": "Atlantic/Stanley",
+      "current": true,
+      "country": "FK"
+    },
+    {
+      "id": "Australia/ACT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/Adelaide",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Brisbane",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Broken_Hill",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Canberra",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/Currie",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/Darwin",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Eucla",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Hobart",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/LHI",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/Lindeman",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Lord_Howe",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Melbourne",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/North",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/NSW",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/Perth",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Queensland",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/South",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/Sydney",
+      "current": true,
+      "country": "AU"
+    },
+    {
+      "id": "Australia/Tasmania",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/Victoria",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/West",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Australia/Yancowinna",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Brazil/Acre",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Brazil/DeNoronha",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Brazil/East",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Brazil/West",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Canada/Atlantic",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Canada/Central",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Canada/Eastern",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Canada/Mountain",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Canada/Newfoundland",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Canada/Pacific",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Canada/Saskatchewan",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Canada/Yukon",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "CET",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Chile/Continental",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Chile/EasterIsland",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "CST6CDT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Cuba",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "EET",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Egypt",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Eire",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "EST",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "EST5EDT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+0",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+1",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+10",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+11",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+12",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+2",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+3",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+4",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+5",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+6",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+7",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+8",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT+9",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-0",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-1",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-10",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-11",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-12",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-13",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-14",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-2",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-3",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-4",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-5",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-6",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-7",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-8",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT-9",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/GMT0",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/Greenwich",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/UCT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/Universal",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/UTC",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Etc/Zulu",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Europe/Amsterdam",
+      "current": true,
+      "country": "NL"
+    },
+    {
+      "id": "Europe/Andorra",
+      "current": true,
+      "country": "AD"
+    },
+    {
+      "id": "Europe/Astrakhan",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Europe/Athens",
+      "current": true,
+      "country": "GR"
+    },
+    {
+      "id": "Europe/Belfast",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Europe/Belgrade",
+      "current": true,
+      "country": "RS"
+    },
+    {
+      "id": "Europe/Berlin",
+      "current": true,
+      "country": "DE"
+    },
+    {
+      "id": "Europe/Bratislava",
+      "current": true,
+      "country": "SK"
+    },
+    {
+      "id": "Europe/Brussels",
+      "current": true,
+      "country": "BE"
+    },
+    {
+      "id": "Europe/Bucharest",
+      "current": true,
+      "country": "RO"
+    },
+    {
+      "id": "Europe/Budapest",
+      "current": true,
+      "country": "HU"
+    },
+    {
+      "id": "Europe/Busingen",
+      "current": true,
+      "country": "DE"
+    },
+    {
+      "id": "Europe/Chisinau",
+      "current": true,
+      "country": "MD"
+    },
+    {
+      "id": "Europe/Copenhagen",
+      "current": true,
+      "country": "DK"
+    },
+    {
+      "id": "Europe/Dublin",
+      "current": true,
+      "country": "IE"
+    },
+    {
+      "id": "Europe/Gibraltar",
+      "current": true,
+      "country": "GI"
+    },
+    {
+      "id": "Europe/Guernsey",
+      "current": true,
+      "country": "GG"
+    },
+    {
+      "id": "Europe/Helsinki",
+      "current": true,
+      "country": "FI"
+    },
+    {
+      "id": "Europe/Isle_of_Man",
+      "current": true,
+      "country": "IM"
+    },
+    {
+      "id": "Europe/Istanbul",
+      "current": true,
+      "country": "TR"
+    },
+    {
+      "id": "Europe/Jersey",
+      "current": true,
+      "country": "JE"
+    },
+    {
+      "id": "Europe/Kaliningrad",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Europe/Kiev",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Europe/Kirov",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Europe/Kyiv",
+      "current": true,
+      "country": "UA"
+    },
+    {
+      "id": "Europe/Lisbon",
+      "current": true,
+      "country": "PT"
+    },
+    {
+      "id": "Europe/Ljubljana",
+      "current": true,
+      "country": "SI"
+    },
+    {
+      "id": "Europe/London",
+      "current": true,
+      "country": "GB"
+    },
+    {
+      "id": "Europe/Luxembourg",
+      "current": true,
+      "country": "LU"
+    },
+    {
+      "id": "Europe/Madrid",
+      "current": true,
+      "country": "ES"
+    },
+    {
+      "id": "Europe/Malta",
+      "current": true,
+      "country": "MT"
+    },
+    {
+      "id": "Europe/Mariehamn",
+      "current": true,
+      "country": "AX"
+    },
+    {
+      "id": "Europe/Minsk",
+      "current": true,
+      "country": "BY"
+    },
+    {
+      "id": "Europe/Monaco",
+      "current": true,
+      "country": "MC"
+    },
+    {
+      "id": "Europe/Moscow",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Europe/Nicosia",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Europe/Oslo",
+      "current": true,
+      "country": "NO"
+    },
+    {
+      "id": "Europe/Paris",
+      "current": true,
+      "country": "FR"
+    },
+    {
+      "id": "Europe/Podgorica",
+      "current": true,
+      "country": "ME"
+    },
+    {
+      "id": "Europe/Prague",
+      "current": true,
+      "country": "CZ"
+    },
+    {
+      "id": "Europe/Riga",
+      "current": true,
+      "country": "LV"
+    },
+    {
+      "id": "Europe/Rome",
+      "current": true,
+      "country": "IT"
+    },
+    {
+      "id": "Europe/Samara",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Europe/San_Marino",
+      "current": true,
+      "country": "SM"
+    },
+    {
+      "id": "Europe/Sarajevo",
+      "current": true,
+      "country": "BA"
+    },
+    {
+      "id": "Europe/Saratov",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Europe/Simferopol",
+      "current": true,
+      "country": "UA"
+    },
+    {
+      "id": "Europe/Skopje",
+      "current": true,
+      "country": "MK"
+    },
+    {
+      "id": "Europe/Sofia",
+      "current": true,
+      "country": "BG"
+    },
+    {
+      "id": "Europe/Stockholm",
+      "current": true,
+      "country": "SE"
+    },
+    {
+      "id": "Europe/Tallinn",
+      "current": true,
+      "country": "EE"
+    },
+    {
+      "id": "Europe/Tirane",
+      "current": true,
+      "country": "AL"
+    },
+    {
+      "id": "Europe/Tiraspol",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Europe/Ulyanovsk",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Europe/Uzhgorod",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Europe/Vaduz",
+      "current": true,
+      "country": "LI"
+    },
+    {
+      "id": "Europe/Vatican",
+      "current": true,
+      "country": "VA"
+    },
+    {
+      "id": "Europe/Vienna",
+      "current": true,
+      "country": "AT"
+    },
+    {
+      "id": "Europe/Vilnius",
+      "current": true,
+      "country": "LT"
+    },
+    {
+      "id": "Europe/Volgograd",
+      "current": true,
+      "country": "RU"
+    },
+    {
+      "id": "Europe/Warsaw",
+      "current": true,
+      "country": "PL"
+    },
+    {
+      "id": "Europe/Zagreb",
+      "current": true,
+      "country": "HR"
+    },
+    {
+      "id": "Europe/Zaporozhye",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Europe/Zurich",
+      "current": true,
+      "country": "CH"
+    },
+    {
+      "id": "Factory",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "GB",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "GB-Eire",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "GMT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "GMT+0",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "GMT-0",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "GMT0",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Greenwich",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Hongkong",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "HST",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Iceland",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Indian/Antananarivo",
+      "current": true,
+      "country": "MG"
+    },
+    {
+      "id": "Indian/Chagos",
+      "current": true,
+      "country": "IO"
+    },
+    {
+      "id": "Indian/Christmas",
+      "current": true,
+      "country": "CX"
+    },
+    {
+      "id": "Indian/Cocos",
+      "current": true,
+      "country": "CC"
+    },
+    {
+      "id": "Indian/Comoro",
+      "current": true,
+      "country": "KM"
+    },
+    {
+      "id": "Indian/Kerguelen",
+      "current": true,
+      "country": "TF"
+    },
+    {
+      "id": "Indian/Mahe",
+      "current": true,
+      "country": "SC"
+    },
+    {
+      "id": "Indian/Maldives",
+      "current": true,
+      "country": "MV"
+    },
+    {
+      "id": "Indian/Mauritius",
+      "current": true,
+      "country": "MU"
+    },
+    {
+      "id": "Indian/Mayotte",
+      "current": true,
+      "country": "YT"
+    },
+    {
+      "id": "Indian/Reunion",
+      "current": true,
+      "country": "RE"
+    },
+    {
+      "id": "Iran",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Israel",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Jamaica",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Japan",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Kwajalein",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Libya",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "MET",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Mexico/BajaNorte",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Mexico/BajaSur",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Mexico/General",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "MST",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "MST7MDT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Navajo",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "NZ",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "NZ-CHAT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Pacific/Apia",
+      "current": true,
+      "country": "WS"
+    },
+    {
+      "id": "Pacific/Auckland",
+      "current": true,
+      "country": "NZ"
+    },
+    {
+      "id": "Pacific/Bougainville",
+      "current": true,
+      "country": "PG"
+    },
+    {
+      "id": "Pacific/Chatham",
+      "current": true,
+      "country": "NZ"
+    },
+    {
+      "id": "Pacific/Chuuk",
+      "current": true,
+      "country": "FM"
+    },
+    {
+      "id": "Pacific/Easter",
+      "current": true,
+      "country": "CL"
+    },
+    {
+      "id": "Pacific/Efate",
+      "current": true,
+      "country": "VU"
+    },
+    {
+      "id": "Pacific/Enderbury",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Pacific/Fakaofo",
+      "current": true,
+      "country": "TK"
+    },
+    {
+      "id": "Pacific/Fiji",
+      "current": true,
+      "country": "FJ"
+    },
+    {
+      "id": "Pacific/Funafuti",
+      "current": true,
+      "country": "TV"
+    },
+    {
+      "id": "Pacific/Galapagos",
+      "current": true,
+      "country": "EC"
+    },
+    {
+      "id": "Pacific/Gambier",
+      "current": true,
+      "country": "PF"
+    },
+    {
+      "id": "Pacific/Guadalcanal",
+      "current": true,
+      "country": "SB"
+    },
+    {
+      "id": "Pacific/Guam",
+      "current": true,
+      "country": "GU"
+    },
+    {
+      "id": "Pacific/Honolulu",
+      "current": true,
+      "country": "US"
+    },
+    {
+      "id": "Pacific/Johnston",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Pacific/Kanton",
+      "current": true,
+      "country": "KI"
+    },
+    {
+      "id": "Pacific/Kiritimati",
+      "current": true,
+      "country": "KI"
+    },
+    {
+      "id": "Pacific/Kosrae",
+      "current": true,
+      "country": "FM"
+    },
+    {
+      "id": "Pacific/Kwajalein",
+      "current": true,
+      "country": "MH"
+    },
+    {
+      "id": "Pacific/Majuro",
+      "current": true,
+      "country": "MH"
+    },
+    {
+      "id": "Pacific/Marquesas",
+      "current": true,
+      "country": "PF"
+    },
+    {
+      "id": "Pacific/Midway",
+      "current": true,
+      "country": "UM"
+    },
+    {
+      "id": "Pacific/Nauru",
+      "current": true,
+      "country": "NR"
+    },
+    {
+      "id": "Pacific/Niue",
+      "current": true,
+      "country": "NU"
+    },
+    {
+      "id": "Pacific/Norfolk",
+      "current": true,
+      "country": "NF"
+    },
+    {
+      "id": "Pacific/Noumea",
+      "current": true,
+      "country": "NC"
+    },
+    {
+      "id": "Pacific/Pago_Pago",
+      "current": true,
+      "country": "AS"
+    },
+    {
+      "id": "Pacific/Palau",
+      "current": true,
+      "country": "PW"
+    },
+    {
+      "id": "Pacific/Pitcairn",
+      "current": true,
+      "country": "PN"
+    },
+    {
+      "id": "Pacific/Pohnpei",
+      "current": true,
+      "country": "FM"
+    },
+    {
+      "id": "Pacific/Ponape",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Pacific/Port_Moresby",
+      "current": true,
+      "country": "PG"
+    },
+    {
+      "id": "Pacific/Rarotonga",
+      "current": true,
+      "country": "CK"
+    },
+    {
+      "id": "Pacific/Saipan",
+      "current": true,
+      "country": "MP"
+    },
+    {
+      "id": "Pacific/Samoa",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Pacific/Tahiti",
+      "current": true,
+      "country": "PF"
+    },
+    {
+      "id": "Pacific/Tarawa",
+      "current": true,
+      "country": "KI"
+    },
+    {
+      "id": "Pacific/Tongatapu",
+      "current": true,
+      "country": "TO"
+    },
+    {
+      "id": "Pacific/Truk",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Pacific/Wake",
+      "current": true,
+      "country": "UM"
+    },
+    {
+      "id": "Pacific/Wallis",
+      "current": true,
+      "country": "WF"
+    },
+    {
+      "id": "Pacific/Yap",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Poland",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Portugal",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "PRC",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "PST8PDT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "ROC",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "ROK",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Singapore",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Turkey",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "UCT",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Universal",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Alaska",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Aleutian",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Arizona",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Central",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/East-Indiana",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Eastern",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Hawaii",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Indiana-Starke",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Michigan",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Mountain",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Pacific",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "US/Samoa",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "UTC",
+      "current": true,
+      "country": "??"
+    },
+    {
+      "id": "W-SU",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "WET",
+      "current": false,
+      "country": "??"
+    },
+    {
+      "id": "Zulu",
+      "current": false,
+      "country": "??"
+    }
+  ]
+}

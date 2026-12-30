@@ -1,0 +1,792 @@
+[
+  {
+    "value": "India",
+    "rule": "Timezone",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone",
+    "valid": true
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kyiv",
+    "rule": "Timezone",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone",
+    "valid": false
+  },
+  {
+    "value": "africa/windhoek",
+    "rule": "Timezone",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Africa",
+    "valid": true
+  },
+  {
+    "value": "America/New_York",
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": "africa/windhoek",
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Africa",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": "America/New_York",
+    "rule": "Timezone:America",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": "america/new_york",
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:America",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": "Antarctica/Mawson",
+    "rule": "Timezone:Antarctica",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": "antarctica/mawson",
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Antarctica",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": "Arctic/Longyearbyen",
+    "rule": "Timezone:Arctic",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": "arctic/longyearbyen",
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Arctic",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": "Asia/Tokyo",
+    "rule": "Timezone:Asia",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": "asia/tokyo",
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Asia",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": "Atlantic/Cape_Verde",
+    "rule": "Timezone:Atlantic",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": "atlantic/cape_verde",
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Atlantic",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": "Australia/Sydney",
+    "rule": "Timezone:Australia",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": "australia/sydney",
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Australia",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": "Europe/Kyiv",
+    "rule": "Timezone:Europe",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": "europe/kyiv",
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Europe",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": "Indian/Christmas",
+    "rule": "Timezone:Indian",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": "indian/christmas",
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Indian",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": "Pacific/Fiji",
+    "rule": "Timezone:Pacific",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": "pacific/fiji",
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Pacific",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:UTC",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:UTC",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:UTC",
+    "valid": true
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:UTC",
+    "valid": false
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:UTC",
+    "valid": false
+  },
+  {
+    "value": "utc",
+    "rule": "Timezone:UTC",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:UTC",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:UTC",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:UTC",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:All",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:All",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:All",
+    "valid": true
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:All",
+    "valid": true
+  },
+  {
+    "value": "Indian/Christmas",
+    "rule": "Timezone:All",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kyiv",
+    "rule": "Timezone:All",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:All",
+    "valid": false
+  },
+  {
+    "value": "indian/christmas",
+    "rule": "Timezone:All",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:All",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:All",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:All",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:All_with_BC",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:All_with_BC",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:All_with_BC",
+    "valid": true
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:All_with_BC",
+    "valid": true
+  },
+  {
+    "value": "Indian/Christmas",
+    "rule": "Timezone:All_with_BC",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kyiv",
+    "rule": "Timezone:All_with_BC",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kyiv",
+    "rule": "Timezone:All_with_BC",
+    "valid": true
+  },
+  {
+    "value": "indian/christmas",
+    "rule": "Timezone:All_with_BC",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:All_with_BC",
+    "valid": true
+  },
+  {
+    "value": "Europe/London",
+    "rule": "Timezone:All_with_BC",
+    "valid": true
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:All_with_BC",
+    "valid": false
+  },
+  {
+    "value": "India",
+    "rule": "Timezone:Per_country,IN",
+    "valid": false
+  },
+  {
+    "value": "Cairo",
+    "rule": "Timezone:Per_country,CA",
+    "valid": false
+  },
+  {
+    "value": "UTC",
+    "rule": "Timezone:Per_country,GB",
+    "valid": false
+  },
+  {
+    "value": "Africa/Windhoek",
+    "rule": "Timezone:Per_country,NA",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kiev",
+    "rule": "Timezone:Per_country,UA",
+    "valid": false
+  },
+  {
+    "value": "Europe/Kyiv",
+    "rule": "Timezone:Per_country,UA",
+    "valid": true
+  },
+  {
+    "value": "Europe/Kyiv",
+    "rule": "Timezone:Per_country,ua",
+    "valid": true
+  },
+  {
+    "value": "utc",
+    "rule": "Timezone:Per_country,GB",
+    "valid": false
+  },
+  {
+    "value": "GMT",
+    "rule": "Timezone:Per_country,GB",
+    "valid": false
+  },
+  {
+    "value": "GB",
+    "rule": "Timezone:Per_country,GB",
+    "valid": false
+  },
+  {
+    "value": [
+      "this_is_not_a_timezone"
+    ],
+    "rule": "Timezone:Per_country,GB",
+    "valid": false
+  }
+]
