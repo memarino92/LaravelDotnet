@@ -168,6 +168,10 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
             { EventDispatcher = EventDispatcher };
     }
 
+    public MorphToRelation MorphTo(DbConnection connection, string name, MorphMap types, string? typeColumn = null,
+        string? idColumn = null, string? ownerKey = null, DbTransaction? transaction = null) =>
+        new(this, connection, name, types, typeColumn, idColumn, ownerKey, transaction);
+
     public BelongsToRelation<T> BelongsTo<T>(DbConnection connection, string? foreignKey = null, string? ownerKey = null,
         DbTransaction? transaction = null, string? relationName = null) where T : Model, new()
     {

@@ -47,6 +47,21 @@ public class ModelQuery<T> where T : Model, new()
 
     private static string? MatchKey(object? value) => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
 
+    public ModelQuery<T> WithMorphTo(string name, MorphMap types, string? typeColumn = null,
+        string? idColumn = null, string? ownerKey = null, Action<MorphToRelation>? configure = null)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        ArgumentNullException.ThrowIfNull(types);
+        eagerLoads.Add(models =>
+        {
+            var relation = new MorphToRelation(new T(), connection, name, types, typeColumn, idColumn, ownerKey, transaction)
+                { EventDispatcher = EventDispatcher };
+            configure?.Invoke(relation);
+            relation.Load(models.Cast<Model>().ToArray());
+        });
+        return this;
+    }
+
     public ModelQuery<T> WithBelongsToMany<TRelated>(string name, string? table = null,
         string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
         string? relatedKey = null, Action<BelongsToManyRelation<TRelated>>? configure = null) where TRelated : Model, new()

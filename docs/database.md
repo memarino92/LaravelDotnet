@@ -248,9 +248,19 @@ For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(valu
 
 `post.MorphMany<Comment>(connection, "commentable")` constrains both `commentable_id` and `commentable_type`. `MorphOne` offers the same query and persistence operations, with `GetResults()` returning one match or null. Both support `Create`, `CreateMany`, `Save`, `SaveMany`, inverse-parent caching, and caller-owned transactions. Writes assign both parent fields after guarded filling. Override the type/ID column names and local key for custom schemas.
 
-`Model.MorphClass` defaults to the model's full .NET type name. Override it with a stable discriminator such as `"post"` when database values should survive namespace/type renames. Parents with equal IDs but different discriminators remain separate. Global morph maps and inverse MorphTo resolution remain pending.
+`Model.MorphClass` defaults to the model's full .NET type name. Override it with a stable discriminator such as `"post"` when database values should survive namespace/type renames. Parents with equal IDs but different discriminators remain separate.
 
 `WithMorphMany<Comment>("comments", "commentable")` and `WithMorphOne<Comment>("comment", "commentable")` batch eager loading by parent IDs and type. Supply related-query callbacks for ordering, per-parent limits/offsets, and soft-delete options. MorphOne supports direct `WithDefault` and eager `defaultModel` definitions; defaults receive the parent ID and type before configuration and remain unsaved. [Laravel polymorphic constraints tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentMorphTest.php)
+
+### Inverse polymorphic relationships
+
+Create an explicit model registry with `var types = new MorphMap().Register<Post>().Register<Video>();`. Registration uses each model's `MorphClass`, or an explicit discriminator argument. Keep aliases aligned with the discriminator written by parent `MorphMany`/`MorphOne` relationships. Duplicate aliases/types are rejected, and unknown stored discriminators throw instead of resolving arbitrary .NET types. Registries are application-owned instances rather than global state.
+
+`comment.MorphTo(connection, "commentable", types).GetResults()` resolves the stored ID/type to a registered model. Override type/ID columns and owner keys for custom schemas. `Associate(owner)` assigns both fields and caches the owner; `Dissociate()` or `Associate(null)` nulls both fields and caches null. Call the child model's `Save` to persist these changes.
+
+`WithMorphTo("commentable", types)` eager loads one query per distinct stored type, sharing matching owners between children. Configure type-specific queries with `Constrain<Post>(query => ...)`, or supply a registration callback for shared constraints and nested eager loads. `WithTrashed`, `OnlyTrashed`, and `WithoutTrashed` control related soft-delete scopes. Caller transactions propagate to owner queries.
+
+Direct and eager `WithDefault` configurations create unsaved defaults for missing matches. A known discriminator creates its registered type; a missing discriminator creates an empty model. Pass `WithDefault(ModelDefault<Post>.Empty)` to choose an explicit default type. Defaults initialize per child before eager matching. [Laravel MorphTo tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentMorphToTest.php)
 
 ### Many-to-many relationships
 
