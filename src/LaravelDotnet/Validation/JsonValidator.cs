@@ -27,7 +27,7 @@ public sealed partial class JsonValidator
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
         MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null,
-        ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null);
+        ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null, Segment[]? DistinctPath = null);
     private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -39,18 +39,20 @@ public sealed partial class JsonValidator
     private readonly Field[] fields;
     private readonly bool stopOnFirstFailure;
     private readonly Action<JsonValidationContext>[] after;
+    private readonly ConditionalRegistration[] conditions;
+    private sealed record ConditionalRegistration(Field[] Fields, Func<JsonConditionalValidationContext, bool> Predicate);
     private sealed record ResolvedField(Field Field, string[] Path);
     private sealed class ValidationRun(JsonElement root, Field[] fields)
     {
         public JsonElement Root { get; set; } = root;
-        public Field[] Fields { get; } = fields;
+        public Field[] Fields { get; set; } = fields;
         public MessageBag Errors { get; } = new();
         public List<ResolvedField> Resolved { get; } = [];
         public List<string[]> Exclusions { get; } = [];
         public HashSet<string> RemovedRules { get; } = new(StringComparer.Ordinal);
         public bool IsExcluded(string[] path) => Exclusions.Any(excluded =>
             path.Length >= excluded.Length && path.AsSpan(0, excluded.Length).SequenceEqual(excluded));
-        public Dictionary<Field, List<DistinctValue>> DistinctValues { get; } = new();
+        public Dictionary<string, List<DistinctValue>> DistinctValues { get; } = new(StringComparer.Ordinal);
         public HashSet<Rule> NumericComparisons { get; } = [];
         public bool IsNumeric(Field field) => field.Numeric || field.Rules.Any(check => NumericComparisons.Contains(check.Kind));
     }
@@ -67,10 +69,12 @@ public sealed partial class JsonValidator
         var customRules = options.CustomRules.ToDictionary(pair => NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
         if (customRules.Any(pair => pair.Key.Length == 0 || pair.Value is null))
             throw new ArgumentException("Custom validation rules require a name and implementation.", nameof(configure));
-        fields = rules.Select(pair => new Field(
-            ParsePath(pair.Key),
-            pair.Value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(token => ParseRule(token, customRules)).ToArray(), pair.Value.Split('|').Contains("boolean", StringComparer.Ordinal))).ToArray();
+        Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
+            declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Select(token => ParseRule(token, customRules)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal));
+        fields = rules.Select(pair => CompileField(pair.Key, pair.Value)).ToArray();
+        conditions = options.Conditions.Select(condition => new ConditionalRegistration(
+            condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
     }
 
     private static Segment[] ParsePath(string path) => Regex.Split(path, @"(?<!\\)\.").Select(key =>
@@ -86,6 +90,7 @@ public sealed partial class JsonValidator
         // Laravel appends wildcard expansions after explicit rules, preserving each group's order.
         foreach (var field in fields.OrderBy(field => field.Path.Any(segment => segment.Wildcard)))
             Visit(field, 0, new string[field.Path.Length], input, run);
+        PrepareConditionalRules(run);
         foreach (var resolved in run.Resolved)
         {
             if (run.IsExcluded(resolved.Path))
@@ -368,7 +373,7 @@ public sealed partial class JsonValidator
                     "must be a valid JSON string.",
                 Rule.Url when kind != JsonValueKind.String || !Str.IsUrl(value.GetString(), check.Keys!) => "must be a valid URL.",
                 Rule.Membership when !check.Membership!.Passes(value, field.Array) => "is invalid.",
-                Rule.Distinct when !DistinctPasses(field, key, value, root, check.Keys!, distinctValues) => "has a duplicate value.",
+                Rule.Distinct when !DistinctPasses(check.DistinctPath ?? field.Path, key, value, root, check.Keys!, distinctValues) => "has a duplicate value.",
                 Rule.InArray when !check.Reference!.Passes(value, root) => $"must exist in {check.Reference.Display}.",
                 Rule.RequiredIf or Rule.RequiredUnless or Rule.ProhibitedIf or Rule.ProhibitedUnless or Rule.PresentIf or Rule.PresentUnless
                     or Rule.MissingIf or Rule.MissingUnless or Rule.AcceptedIf or Rule.DeclinedIf => ValueConditionError(check, field, path, value, run),

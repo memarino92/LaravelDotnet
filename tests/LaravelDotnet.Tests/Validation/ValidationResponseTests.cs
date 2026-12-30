@@ -218,6 +218,31 @@ public class ValidationResponseTests
         Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode); Assert.Equal(1, calls);
     }
 
+    [Fact]
+    public async Task ConditionalWildcardRulesAreEvaluatedForEachRequest()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/contacts", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["contacts.*.kind"] = "required|in:link,note" }, options =>
+                options.Sometimes("contacts.*.value", "required|url:https", context =>
+                    context.Item.ValueKind == JsonValueKind.Object && context.Item.TryGetProperty("kind", out var kind) &&
+                    kind.ValueKind == JsonValueKind.String && kind.GetString() == "link"));
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var note = await client.PostAsJsonAsync("/contacts", new { contacts = new[] { new { kind = "note", value = "free text" } } });
+        Assert.Equal(HttpStatusCode.NoContent, note.StatusCode);
+        using var invalid = await client.PostAsJsonAsync("/contacts", new { contacts = new[] { new { kind = "link", value = "free text" } } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, invalid.StatusCode);
+        var errors = await invalid.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "The contacts.0.value field must be a valid URL." }, errors!.Errors["contacts.0.value"]);
+        using var missingKind = await client.PostAsJsonAsync("/contacts", new { contacts = new[] { new { value = "text" } } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, missingKind.StatusCode);
+        var missingErrors = await missingKind.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "contacts.0.kind" }, missingErrors!.Errors.Keys);
+        using var link = await client.PostAsJsonAsync("/contacts", new { contacts = new[] { new { kind = "link", value = "https://laravel.com" } } });
+        Assert.Equal(HttpStatusCode.NoContent, link.StatusCode); Assert.Equal(2, calls);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
