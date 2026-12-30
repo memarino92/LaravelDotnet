@@ -98,7 +98,7 @@ public sealed class SessionStore(ISession session)
     public IReadOnlyDictionary<string, JsonElement> Except(params string[] keys)
     {
         var values = session.Keys.ToDictionary(key => key,
-            key => JsonData.Decode(session.GetString(key)!));
+            key => ReadValue(session.GetString(key)!));
         Arr.Forget(values, keys);
         return values.ToDictionary(entry => entry.Key, entry => JsonSerializer.SerializeToElement(entry.Value));
     }
@@ -109,7 +109,7 @@ public sealed class SessionStore(ISession session)
             if (session.TryGetValue(key, out _)) { session.Remove(key); continue; }
             var parts = key.Split('.');
             if (parts.Length < 2 || session.GetString(parts[0]) is not { } json) continue;
-            var values = new Dictionary<string, object?> { [parts[0]] = JsonData.Decode(json) };
+            var values = new Dictionary<string, object?> { [parts[0]] = ReadValue(json) };
             Arr.Forget(values, key);
             session.SetString(parts[0], JsonSerializer.Serialize(values[parts[0]]));
         }
@@ -125,7 +125,19 @@ public sealed class SessionStore(ISession session)
     }
 
     private Dictionary<string, object?> ReadRoot(string key) => session.GetString(key) is { } json
-        ? new() { [key] = JsonData.Decode(json) } : new();
+        ? new() { [key] = ReadValue(json) } : new();
+
+    private static object? ReadValue(string json) => Expand(JsonSerializer.Deserialize<JsonElement>(json));
+
+    // Expand containers for dotted array operations, retaining JSON scalars without numeric coercion.
+    private static object? Expand(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.Object => value.EnumerateObject().ToDictionary(property => property.Name,
+            property => Expand(property.Value), StringComparer.Ordinal),
+        JsonValueKind.Array => value.EnumerateArray().Select(Expand).ToArray(),
+        JsonValueKind.Null => null,
+        _ => value
+    };
 
     public void Flush() => session.Clear();
 

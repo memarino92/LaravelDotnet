@@ -120,6 +120,33 @@ public sealed class SessionDataOperationsTests
 
     private static SessionStore CreateSession() => new(new MemorySession());
 
+    [Fact]
+    public void PreservesJsonNumberPrecisionDuringNestedReadsAndUpdates()
+    {
+        var session = CreateSession();
+        const decimal precise = 12345678901234567890.123456789m;
+        const ulong large = ulong.MaxValue;
+        session.Put("account", new { balance = precise, id = large, name = "Taylor" });
+        session.Put("amounts", new[] { precise, 1m });
+        Assert.Equal(precise, session.Get<decimal>("account.balance"));
+        Assert.Equal(large, session.Get<ulong>("account.id"));
+        Assert.Equal(precise, session.Get<decimal>("amounts.0"));
+
+        session.Put("account.name", "Otwell");
+        session.Put("amounts.1", 2m);
+        Assert.Equal(precise, session.Get<decimal>("account.balance"));
+        Assert.Equal(large, session.Get<ulong>("account.id"));
+        Assert.Equal(new[] { precise, 2m }, session.Get<decimal[]>("amounts"));
+
+        session.Forget("account.name");
+        Assert.Equal(precise, session.Get<decimal>("account.balance"));
+        Assert.Equal(large, session.Get<ulong>("account.id"));
+        var snapshot = session.Except("account.id");
+        Assert.Equal(precise, snapshot["account"].GetProperty("balance").GetDecimal());
+        Assert.False(snapshot["account"].TryGetProperty("id", out _));
+        Assert.Equal(large, session.Get<ulong>("account.id"));
+    }
+
     private sealed class MemorySession : ISession
     {
         private readonly Dictionary<string, byte[]> values = new(StringComparer.Ordinal);
