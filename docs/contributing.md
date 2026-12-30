@@ -14,7 +14,7 @@ ULID generation behavior and its binary/base32 reference vector use [Symfony Uid
 
 ## Refresh reference cases
 
-With PHP 8.2+ CLI, Python 3, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` or `-Python <executable>` when a runtime is outside your PATH. The URL suites export pinned literal data with Python; the other suites use PHP.
+With PHP 8.2+ CLI, Python 3, PowerShell 7.3+, and network access, run either command from the repository root. Supply `-Php <executable>` or `-Python <executable>` when a runtime is outside your PATH. The URL and Unicode-case suites export pinned data with Python; the other suites use PHP.
 
 ```powershell
 ./tools/fixtures.ps1 -Check   # Compare against the checked-in JSON
@@ -34,7 +34,10 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `typed-request-input` | Runs strict and loose request conversions against the pinned PHP trait |
 | `url-protocols` | Exports the protocol allowlist embedded in the URL helper |
 | `url-validation` | Imports Laravel's literal valid/invalid URL providers |
+| `unicode-case-exceptions` | Exports Unicode 16.0.0 full-case exceptions for casing validation |
 | `english-inflection-rules` | Exports the English singularization and pluralization rules from Laravel's Doctrine Inflector dependency |
 | `english-inflection-cases` | Imports the Doctrine English word-pair test provider |
 
 When changing the Laravel pin, update the commit and hashes, regenerate the reference data, and review the diff. The [CI workflow](../.github/workflows/verify.yml) can be dispatched manually to check all datasets and run the Release tests. Automatic push and pull-request runs are paused while local verification is required by the merge script. Code and cases adapted from Laravel retain the [upstream license](../LICENSE.laravel.md).
+
+The Unicode dependency uses a versioned upstream base URL and content hash. Its generated casing predicates carry [Unicode License V3](../LICENSE.unicode.md); the NuGet package declares `MIT AND Unicode-3.0` and package verification checks that notice alongside the MIT notices. Framework source code remains MIT-licensed.

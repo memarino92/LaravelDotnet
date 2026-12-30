@@ -9,7 +9,7 @@ try {
     if ($packages.Count -ne 1) { throw 'Expected one framework package.' }
     $zip = [IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
     try {
-        foreach ($name in 'LICENSE', 'LICENSE.laravel.md', 'LICENSE.symfony.md', 'LICENSE.doctrine.md', 'README.md') {
+        foreach ($name in 'LICENSE', 'LICENSE.laravel.md', 'LICENSE.symfony.md', 'LICENSE.doctrine.md', 'LICENSE.unicode.md', 'README.md') {
             $entry = $zip.GetEntry($name)
             if (!$entry) { throw "The package is missing $name." }
             $stream = $entry.Open()
@@ -20,8 +20,8 @@ try {
         $reader = [IO.StreamReader]::new($zip.GetEntry('LaravelDotnet.nuspec').Open())
         try { $metadata = ([xml]$reader.ReadToEnd()).package.metadata }
         finally { $reader.Dispose() }
-        if ($metadata.license.type -ne 'expression' -or $metadata.license.InnerText -ne 'MIT' -or $metadata.readme -ne 'README.md') {
-            throw 'The package must declare the MIT license expression and its embedded README.'
+        if ($metadata.license.type -ne 'expression' -or $metadata.license.InnerText -ne 'MIT AND Unicode-3.0' -or $metadata.readme -ne 'README.md') {
+            throw 'The package must declare MIT AND Unicode-3.0 and its embedded README.'
         }
     } finally { $zip.Dispose() }
     Write-Output 'Verified the package license metadata, license notices, and the README.'

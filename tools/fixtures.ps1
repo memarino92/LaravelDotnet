@@ -13,11 +13,12 @@ try {
         $source = if ($spec.dependency) { $upstream.dependencies[$spec.dependency] } else { $upstream }
         $destinations[$name] = if ($spec.destination) { Join-Path $PSScriptRoot $spec.destination } else { Join-Path $fixtureDir "$name.json" }
         foreach ($entry in $spec.files.GetEnumerator()) {
-            $url = "https://raw.githubusercontent.com/$($source.repository)/$($source.commit)/$($entry.Key)"
+            $url = if ($source.baseUrl) { "$($source.baseUrl.TrimEnd('/'))/$($entry.Key)" }
+                else { "https://raw.githubusercontent.com/$($source.repository)/$($source.commit)/$($entry.Key)" }
             $file = Join-Path $scratch.FullName ([IO.Path]::GetFileName($entry.Key))
             Invoke-WebRequest $url -OutFile $file
             if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $entry.Value) {
-                throw "Unexpected upstream contents for $($entry.Key) at $($source.commit)"
+                throw "Unexpected upstream contents for $($entry.Key) at $($source.commit ?? $source.release)"
             }
         }
         $generated = Join-Path $scratch.FullName "$name.json"
