@@ -6,6 +6,24 @@ namespace LaravelDotnet.Tests.Pagination;
 public sealed class LengthAwarePaginatorTests
 {
     [Fact]
+    public void GeneratesUrlsWithCustomNamesQueriesAndFragments()
+    {
+        var page = new LengthAwarePaginator<string>(["a"], 4, 2, 2)
+            .SetPath("http://website.com").SetPageName("foo");
+        Assert.Equal("http://website.com?foo=2", page.Url(page.CurrentPage));
+        Assert.Equal("http://website.com?foo=1", page.Url(-1));
+        Assert.Equal("http://website.com?foo=1", page.PreviousPageUrl);
+        Assert.Null(page.NextPageUrl);
+        page.SetPath("http://website.com?key=value%20with%20spaces");
+        Assert.Equal("http://website.com?key=value%20with%20spaces&foo=2", page.Url(2));
+        page.SetPath("/users/").Appends(new Dictionary<string, string?> { ["search"] = "a b", ["foo"] = "99" }).Fragment("results");
+        Assert.Equal("/users?search=a%20b&foo=2#results", page.Url(2));
+        var first = new LengthAwarePaginator<string>(["a"], 4, 2);
+        Assert.Null(first.PreviousPageUrl);
+        Assert.Equal("/?page=2", first.NextPageUrl);
+    }
+
+    [Fact]
     public void ReportsCurrentAndLastPageInformation()
     {
         var page = new LengthAwarePaginator<string>(["item1", "item2", "item3", "item4"], 4, 2, 2);

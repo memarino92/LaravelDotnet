@@ -138,6 +138,8 @@ Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. Fo
 
 `Paginate(connection, perPage: 15, page: 2)` fetches a page and returns a `LengthAwarePaginator` containing items, total, current and last page, item positions, and navigation flags. It applies the page limit to the builder. The generic paginator can also wrap an existing item sequence.
 
+Configure paginator links with `SetPath("/users")`, `SetPageName("page")`, `Appends(query)`, and `Fragment("results")`. `Url(page)` generates a page URL, preserving an existing query string and encoding appended values. `PreviousPageUrl` and `NextPageUrl` return null at the respective boundaries.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
