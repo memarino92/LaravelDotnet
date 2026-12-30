@@ -1,4 +1,5 @@
 using System.Data.Common;
+using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Database;
 
@@ -523,6 +524,35 @@ public sealed class SqliteQueryBuilder(string table)
     {
         ArgumentException.ThrowIfNullOrEmpty(sql);
         return AddHavingCondition("or", sql);
+    }
+
+    public SqliteQueryBuilder HavingRaw(string sql, params object?[] values) =>
+        AddBoundHavingRaw("and", sql, values);
+
+    public SqliteQueryBuilder OrHavingRaw(string sql, params object?[] values) =>
+        AddBoundHavingRaw("or", sql, values);
+
+    private SqliteQueryBuilder AddBoundHavingRaw(string conjunction, string sql, object?[] values)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(sql);
+        ArgumentNullException.ThrowIfNull(values);
+        // Consume SQLite quoted tokens and comments before recognizing positional placeholders.
+        const string tokens = """'(?:''|[^'])*'|"(?:""|[^"])*"|\x60(?:\x60\x60|[^\x60])*\x60|\[[^\]]*\]|--[^\r\n]*|/\*[\s\S]*?\*/|\?[0-9]*""";
+        var placeholders = Regex.Matches(sql, tokens)
+            .Where(match => match.Value.StartsWith('?')).ToArray();
+        if (placeholders.Length != values.Length || placeholders.Any(match => match.Length != 1))
+            throw new ArgumentException("Supply one value for each unnumbered SQL placeholder.", nameof(values));
+        var result = new System.Text.StringBuilder();
+        var position = 0;
+        for (int i = 0; i < placeholders.Length; i++)
+        {
+            var placeholder = placeholders[i];
+            result.Append(sql, position, placeholder.Index - position);
+            result.Append(BindHaving(values[i]));
+            position = placeholder.Index + placeholder.Length;
+        }
+        result.Append(sql, position, sql.Length - position);
+        return AddHavingCondition(conjunction, result.ToString());
     }
 
     public SqliteQueryBuilder HavingNull(string column) =>

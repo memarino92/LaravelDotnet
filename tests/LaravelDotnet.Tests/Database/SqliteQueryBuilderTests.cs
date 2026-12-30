@@ -132,6 +132,27 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void BindsRawHavingValuesAcrossNestedGroups()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(team); insert into users values ('a'), ('a'), ('b')";
+        setup.ExecuteNonQuery();
+        var query = new SqliteQueryBuilder("users").Select("team").GroupBy("team")
+            .Having(group => group.HavingRaw("count(*) > ? and '?' = '?' /* ? */", 1))
+            .OrHavingRaw("team = ?", "b");
+        Assert.Equal(2L, query.Count(db));
+        using var command = query.CreateCommand(db);
+        Assert.Equal(2, command.Parameters.Count);
+        Assert.Equal(1, command.Parameters["@h0"].Value);
+        Assert.Equal("b", command.Parameters["@h1"].Value);
+        var before = query.ToSql();
+        Assert.Throws<ArgumentException>(() => query.HavingRaw("team = ? and team = ?", "a"));
+        Assert.Equal(before, query.ToSql());
+    }
+
+    [Fact]
     public void CompilesRawHavingComparisons()
     {
         Assert.Equal("select * from \"users\" having user_foo < user_bar",

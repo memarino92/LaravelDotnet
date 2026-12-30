@@ -110,6 +110,8 @@ Pass a callback to group conditions with parentheses, as in `OrHaving(group => g
 
 `HavingRaw("count(*) > 1")` filters groups using a SQL expression. `OrHavingRaw` joins the expression with OR. These string overloads accept trusted SQL text. Use the comparison methods for bound application values.
 
+Supply raw expression values as additional arguments, for example `HavingRaw("count(*) > ?", 1)`. Each unnumbered `?` placeholder receives a bound parameter. Placeholders inside quoted SQL tokens and comments are preserved. The number of values must match the placeholders.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
