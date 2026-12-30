@@ -930,6 +930,53 @@ public sealed class SqliteQueryBuilder(string table)
     public object? Max(DbConnection connection, string column, DbTransaction? transaction = null) =>
         Aggregate(connection, "max", column, transaction);
 
+    public LaravelDotnet.Pagination.CursorPaginator<IReadOnlyDictionary<string, object?>> CursorPaginate(
+        DbConnection connection, int perPage = 15, LaravelDotnet.Pagination.Cursor? cursor = null,
+        DbTransaction? transaction = null)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(perPage);
+        if (orders.Count == 0 || orders.Any(order => order.Column.Length == 0))
+            throw new InvalidOperationException("Cursor pagination requires explicit column ordering.");
+        var ordering = orders.Select(order => (order.Column, Descending: order.Sql.EndsWith(" desc", StringComparison.Ordinal))).ToArray();
+        var names = ordering.Select(order => order.Column[(order.Column.LastIndexOf('.') + 1)..]).ToArray();
+        var backwards = cursor?.PointsToPreviousItems == true;
+        var values = cursor is null ? null : names.Select(cursor.Parameter).ToArray();
+        if (values is not null)
+        {
+            Where(outer =>
+            {
+                for (int index = 0; index < ordering.Length; index++)
+                {
+                    var position = index;
+                    outer.OrWhere(group =>
+                    {
+                        for (int previous = 0; previous < position; previous++)
+                            group.Where(ordering[previous].Column, values[previous]);
+                        var comparison = ordering[position].Descending != backwards ? "<" : ">";
+                        group.Where(ordering[position].Column, comparison, values[position]);
+                    });
+                }
+            });
+        }
+        if (backwards)
+        {
+            orders.Clear();
+            foreach (var order in ordering)
+                OrderBy(order.Column, order.Descending ? "asc" : "desc");
+        }
+        offset = null;
+        limit = (long)perPage + 1;
+        var rows = Get(connection, transaction: transaction);
+        return new(rows, perPage, row =>
+        {
+            var parameters = new Dictionary<string, object?>();
+            foreach (var name in names)
+                parameters.Add(name, row.TryGetValue(name, out var value) ? value :
+                    throw new InvalidOperationException($"Cursor ordering column [{name}] must be selected."));
+            return parameters;
+        }, cursor);
+    }
+
     public LaravelDotnet.Pagination.LengthAwarePaginator<IReadOnlyDictionary<string, object?>> Paginate(
         DbConnection connection, int perPage = 15, int page = 1, DbTransaction? transaction = null)
     {
