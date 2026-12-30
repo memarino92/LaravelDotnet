@@ -1,5 +1,21 @@
 # JSON validation
 
+`IPresenceVerifier` defines database counts used by presence validation. `SqlitePresenceVerifier` implements them using the port's query builder and an open, caller-owned SQLite write connection:
+
+```csharp
+var verifier = new SqlitePresenceVerifier(connection, transaction);
+var matches = verifier.GetCount("users", "email", email,
+    excludeId: currentUserId, idColumn: "id",
+    extra: new Dictionary<string, object?> { ["deleted_at"] = "NULL" });
+var distinctMatches = verifier.GetMultiCount("users", "id", new[] { 1, 2, 2 });
+```
+
+`GetCount` counts matching rows and optionally excludes an identifier. Null and the exact string `"NULL"` disable the exclusion; an omitted/empty identifier column uses `id`. `GetMultiCount` counts distinct matching values, so duplicates in either the input or the table do not inflate its result. Normal SQL null semantics apply to multi-value membership.
+
+Extra conditions support equality, the exact `"NULL"` / `"NOT_NULL"` markers, and `"!value"` for inequality. An `Action<SqliteQueryBuilder>` value contributes a grouped condition; its dictionary key is ignored. Primary integer and boolean lookup values become strings, following Laravel. SQLite selectors such as `payload->number` or `payload->items[0]->name` extract JSON and cast it to text for primary presence comparisons. Extra JSON conditions retain their native SQL types.
+
+For named connections, construct the verifier with a `Func<string?, DbConnection>` that resolves the application's write connections, and pass `connectionName` on each count call. An optional transaction resolver supplies the transaction for the selected connection. Selection is per call; the verifier has no mutable current-connection setting. It does not open, close or dispose connections or transactions. Database errors propagate. This verifier is the foundation for the subsequent `exists`/`unique` rule integration.
+
 Configure inline messages and display labels with `JsonValidationOptions.Messages` and `Attributes`. Both are copied at construction and work with `JsonValidator` and `WithJsonValidation`:
 
 ```csharp
