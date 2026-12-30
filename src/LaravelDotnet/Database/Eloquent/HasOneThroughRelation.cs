@@ -7,6 +7,8 @@ public sealed class HasOneThroughRelation<T, TThrough> : HasOneOrManyThroughRela
 {
     public override HasOneThroughRelation<T, TThrough> Clone() => (HasOneThroughRelation<T, TThrough>)base.Clone();
 
+    internal HasOneThroughRelation(HasOneOrManyThroughRelation<T, TThrough> source) : base(source) { }
+
     private ModelDefault<T>? defaultModel;
     internal HasOneThroughRelation(Model parent, DbConnection connection, string? firstKey, string? secondKey,
         string? localKey, string? secondLocalKey, DbTransaction? transaction, bool constrainParent = true,

@@ -7,7 +7,13 @@ public abstract class HasOneOrManyThroughRelation<T, TThrough> : ModelRelationQu
 {
     private readonly string relatedTable;
     private readonly string throughAlias;
-    private bool includeTrashedParents;
+    private sealed class ThroughQueryState
+    {
+        public bool IncludeTrashedParents;
+        public ThroughQueryState Copy() => (ThroughQueryState)MemberwiseClone();
+    }
+    private ThroughQueryState throughState = new();
+    private bool includeTrashedParents { get => throughState.IncludeTrashedParents; set => throughState.IncludeTrashedParents = value; }
     public Model Parent { get; }
     public TThrough ThroughParent { get; } = new();
     public string FirstKey { get; }
@@ -28,14 +34,42 @@ public abstract class HasOneOrManyThroughRelation<T, TThrough> : ModelRelationQu
         relatedTable = QueryTable;
         throughAlias = relatedTable == ThroughParent.Table || outerQualifier == ThroughParent.Table
             ? "laravel_through_" + scopePath : ThroughParent.Table;
-        var joinedTable = throughAlias == ThroughParent.Table ? ThroughParent.Table : ThroughParent.Table + " as " + throughAlias;
-        QueryBuilder.Join(joinedTable, throughAlias + "." + SecondLocalKey, relatedTable + "." + SecondKey)
-            .Select(relatedTable + ".*");
+        JoinThroughParent();
+        QueryBuilder.Select(relatedTable + ".*");
         if (constrainParent)
             QueryBuilder.Where(QualifiedFirstKey, parent.GetAttribute(LocalKey)).WhereNotNull(QualifiedFirstKey);
         EnsureThroughKey();
         EventDispatcher = parent.EventDispatcher;
     }
+
+    protected HasOneOrManyThroughRelation(HasOneOrManyThroughRelation<T, TThrough> source) : base(source)
+    {
+        Parent = source.Parent;
+        ThroughParent = source.ThroughParent;
+        FirstKey = source.FirstKey;
+        SecondKey = source.SecondKey;
+        LocalKey = source.LocalKey;
+        SecondLocalKey = source.SecondLocalKey;
+        relatedTable = source.relatedTable;
+        throughAlias = source.throughAlias;
+        throughState = source.throughState;
+        QueryBuilder.ClearJoins();
+        JoinThroughParent();
+    }
+
+    private void JoinThroughParent()
+    {
+        var joinedTable = throughAlias == ThroughParent.Table ? ThroughParent.Table : ThroughParent.Table + " as " + throughAlias;
+        QueryBuilder.Join(joinedTable, throughAlias + "." + SecondLocalKey, relatedTable + "." + SecondKey);
+    }
+
+    protected override void CopyCloneState()
+    {
+        base.CopyCloneState();
+        throughState = throughState.Copy();
+    }
+
+    public virtual HasOneOrManyThroughRelation<T, TThrough> One() => this;
 
     internal void EnsureThroughKey() => QueryBuilder.AddSelect(QualifiedFirstKey + " as laravel_through_key");
     protected override void PrepareForRead() => EnsureThroughKey();

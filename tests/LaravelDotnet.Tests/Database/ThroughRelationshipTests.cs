@@ -155,6 +155,135 @@ public sealed class ThroughRelationshipTests
         Assert.Null(new Country().HasOneThrough<Post, User>(closed).GetResults());
     }
 
+    // EloquentHasManyThroughTest::testOne and HasManyThrough::one configuration contracts.
+    [Fact]
+    public void OneConvertsThroughRelationshipWithoutDuplicateJoinAndKeepsOrdering()
+    {
+        using var db = OpenDatabase();
+        var country = Model.Find<Country>(db, 1)!;
+        var many = country.HasManyThrough<Post, User>(db);
+        many.OrderBy("posts.id", "desc");
+        var sql = many.QueryBuilder.ToSql();
+        var one = many.One();
+        Assert.Same(many.QueryBuilder, one.QueryBuilder);
+        Assert.Equal(sql, one.QueryBuilder.ToSql());
+        Assert.Same(country, one.Parent);
+        Assert.Same(many.ThroughParent, one.ThroughParent);
+        Assert.Equal(2L, one.GetResults()!.GetKey());
+        Assert.Contains("limit 1", many.QueryBuilder.ToSql(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ConversionRetainsCustomKeysSelectionsAndThroughProjection()
+    {
+        using var db = OpenDatabase();
+        var country = Model.Find<Country>(db, 1)!;
+        var many = country.HasManyThrough<Post, User>(db, "country_code", "author_code", "code", "code");
+        many.QueryBuilder.Select("posts.title").OrderBy("posts.id", "desc");
+        var one = many.One();
+        Assert.Equal("country_code", one.FirstKey);
+        Assert.Equal("author_code", one.SecondKey);
+        Assert.Equal("code", one.LocalKey);
+        Assert.Equal("code", one.SecondLocalKey);
+        var model = one.GetResults()!;
+        Assert.Equal("Another title", model["title"]);
+        Assert.Equal("us", model["laravel_through_key"]);
+        Assert.Equal(new[] { "laravel_through_key", "title" }, model.GetAttributes().Keys.Order());
+    }
+
+    [Fact]
+    public void ThroughAndRelatedSoftDeleteChangesRemainSharedAcrossConversion()
+    {
+        using var db = OpenDatabase();
+        var many = Model.Find<Country>(db, 1)!.HasManyThrough<Post, User>(db);
+        var one = many.One();
+        Assert.Equal(2, many.Count());
+        one.WithTrashedParents();
+        Assert.Equal(3, many.Count());
+        one.WithTrashed();
+        Assert.Equal(4, many.Count());
+        many.WithTrashedParents(false);
+        Assert.Equal(3, one.Count());
+    }
+
+    [Fact]
+    public void CloningConvertedThroughRelationDetachesThroughAndQueryState()
+    {
+        using var db = OpenDatabase();
+        var many = Model.Find<Country>(db, 1)!.HasManyThrough<Post, User>(db);
+        var one = many.One();
+        var clone = one.Clone().WithTrashedParents();
+        Assert.IsType<HasOneThroughRelation<Post, User>>(clone);
+        Assert.Equal(3, clone.Count());
+        Assert.Equal(2, one.Count());
+        clone.WithTrashedParents(false);
+        one.WithTrashedParents();
+        Assert.Equal(2, clone.Count());
+        Assert.Equal(3, many.Count());
+        clone.Where("posts.id", 1);
+        Assert.Equal(1, clone.Count());
+        Assert.Equal(3, many.Count());
+    }
+
+    [Fact]
+    public void ConversionResetsExtraJoinsAndTheirBindingsBeforeRebuildingThroughJoin()
+    {
+        using var db = OpenDatabase();
+        var many = Model.Find<Country>(db, 1)!.HasManyThrough<Post, User>(db);
+        many.QueryBuilder.Join("countries as extra", join => join.On("extra.id", "users.country_id").Where("extra.code", "us"));
+        many.Where("posts.title", "A title");
+        var one = many.One();
+        Assert.DoesNotContain("extra", one.QueryBuilder.ToSql(), StringComparison.Ordinal);
+        using var command = one.QueryBuilder.CreateCommand(db);
+        Assert.Equal(2, command.Parameters.Count); // Parent and title remain; removed join value does not.
+        Assert.Equal(1L, one.GetResults()!.GetKey());
+    }
+
+    [Fact]
+    public void SameRelatedAndIntermediateTableKeepsItsAliasAfterConversion()
+    {
+        using var db = OpenDatabase();
+        var many = Model.Find<Country>(db, 1)!.HasManyThrough<User, User>(db, "country_id", "id", "id", "id");
+        var one = many.One();
+        Assert.Contains("laravel_through_r", one.QueryBuilder.ToSql(), StringComparison.Ordinal);
+        Assert.Equal(1L, one.GetResults()!.GetKey());
+        one.WithTrashedParents().WithTrashed();
+        one.QueryBuilder.Limit(10);
+        Assert.Equal(2, many.Get().Count);
+    }
+
+    [Fact]
+    public void ConvertedThroughDefaultsAndPendingCreationAttributesRemainAvailable()
+    {
+        using var db = OpenDatabase();
+        var missing = Model.Find<Country>(db, 3)!;
+        var one = missing.HasManyThrough<Post, User>(db).WithAttributes("title", "pending", false).One()
+            .WithDefault(new Dictionary<string, object?> { ["title"] = "Default" });
+        var fallback = one.GetResults()!;
+        Assert.False(fallback.Exists);
+        Assert.Equal("Default", fallback["title"]);
+        var created = one.ForceCreateQuietly(new Dictionary<string, object?>());
+        Assert.True(created.Exists);
+        Assert.Equal("pending", created["title"]);
+    }
+
+    [Fact]
+    public void ConvertedThroughReadKeepsTheCallerTransactionAndScopeChanges()
+    {
+        using var db = OpenDatabase();
+        var country = Model.Find<Country>(db, 1)!;
+        using (var transaction = db.BeginTransaction())
+        {
+            var one = country.HasManyThrough<Post, User>(db, transaction: transaction).One();
+            Model.Find<User>(db, 1, transaction)!.Delete(db, transaction);
+            Assert.Null(one.GetResults());
+            one.WithTrashedParents();
+            Assert.NotNull(one.GetResults());
+            transaction.Rollback();
+        }
+        Assert.Equal(2, country.HasManyThrough<Post, User>(db).Count());
+    }
+
     private static SqliteConnection OpenDatabase()
     {
         var db = new SqliteConnection("Data Source=:memory:");
