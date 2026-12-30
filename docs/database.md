@@ -252,6 +252,10 @@ For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(valu
 
 `WithCasts(values)` adds query-time primitive/date/JSON casts to hydrated models. `model.MergeCasts(values)` changes them on an instance; runtime definitions override declared casts. Casts apply to original values, dirty comparisons, and serialization while raw attributes retain their stored values. WithExists adds a boolean cast automatically. The SQL builder also exposes `SelectSub(query, alias)` for parameterized scalar subquery projections.
 
+`WithPivotCount<Product>("products")`, `WithPivotExists`, and `WithPivotAggregate<Product>("products", "order_product.quantity", "sum")` project aggregates over a many-to-many join. Columns without qualifiers refer to the related model; qualify pivot columns explicitly. A `SqlExpression` may supply a raw aggregate expression. Callbacks support pivot filters, related scopes, and nested constraints; custom tables/keys, aliases, self-relations, and pagination work as with the relationship query. [Laravel pivot aggregate tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentBelongsToManyAggregateTest.php)
+
+`WithMorphPivotCount<Product>("products", "taggable")`, `WithMorphPivotExists`, and `WithMorphPivotAggregate` add the polymorphic discriminator. Pass `inverse: true` for MorphedByMany aggregation. These projections stay scoped to the selected parent type, including inside callback OR groups, and return boolean existence attributes without loading pivot models.
+
 ### Relationship existence filters
 
 `Model.Query<User>(connection).WhereHasMany<Post>(posts => posts.Where("published", true)).Get()` filters parents using a correlated subquery. `WhereDoesntHaveMany` excludes matching parents. `WhereHasOne`/`WhereDoesntHaveOne` use the same foreign/local-key rules. Supply custom `foreignKey` and `localKey` values when required.
