@@ -7,6 +7,40 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
+    internal static void ValidateNativeSizeBounds(string name, string[] parameters) => SizeLimit.Parse(name, string.Join(',', parameters));
+    internal static bool NativeSizePasses(string name, string[] parameters, object? native, bool numeric)
+    {
+        var bounds = SizeLimit.Parse(name, string.Join(',', parameters));
+        var size = NativeMeasuredSize(native, numeric);
+        return size is not null && (name == "max" || size.CompareTo(bounds.Lower) >= 0) && (name == "min" || size.CompareTo(bounds.Upper) <= 0);
+    }
+    private static DecimalSize? NativeMeasuredSize(object? native, bool numeric) => DecimalSize.Parse(NativeMeasureText(native, numeric));
+    internal static string NativeMeasureText(object? native, bool numeric) => native switch
+    {
+        Microsoft.AspNetCore.Http.IFormFile file => (file.Length / 1024m).ToString(CultureInfo.InvariantCulture),
+        _ when numeric && NativeNumeric(native) => NativeNumberText(native),
+        _ when Arr.Accessible(native) => Arr.Entries(native!).Count().ToString(CultureInfo.InvariantCulture),
+        _ => (native is false or null ? "" : native is true ? "1" : NativeNumberText(native)).EnumerateRunes().Count().ToString(CultureInfo.InvariantCulture)
+    };
+    internal static bool NativeComparisonPasses(string name, string[] parameters, object? value, JsonFieldValidationContext context)
+    {
+        if (parameters.Length == 0) throw new ArgumentException($"Validation rule {name} requires at least 1 parameters.");
+        var other = FilePolicy.NativePlain(context.GetNativeValue(parameters[0]));
+        var numeric = NativeNumeric(value);
+        var literal = other is null && numeric && NativeNumeric(parameters[0]);
+        if (!literal && NativeNumeric(parameters[0])) return false;
+        if (!literal && !(numeric && NativeNumeric(other)) && NativeType(value) != NativeType(other)) return false;
+        var first = NativeMeasuredSize(value, numeric);
+        var second = literal ? DecimalSize.Parse(parameters[0], constrainExponent: false) : NativeMeasuredSize(other, numeric);
+        if (first is null || second is null) return false;
+        var comparison = first.CompareTo(second);
+        return name switch { "gt" => comparison > 0, "gte" => comparison >= 0, "lt" => comparison < 0, _ => comparison <= 0 };
+    }
+    private static string NativeType(object? value) => value switch
+    {
+        null => "null", bool => "bool", string => "string", Microsoft.AspNetCore.Http.IFormFile => "object",
+        _ when Arr.Integral(value) => "int", float or double or decimal => "float", _ when Arr.Accessible(value) => "array", _ => "object"
+    };
     // Compare decimal strings without rounding them or expanding their exponents into zeroes.
     private sealed record DecimalSize(int Sign, long Order, string Digits) : IComparable<DecimalSize>
     {

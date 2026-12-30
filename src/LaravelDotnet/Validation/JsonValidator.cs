@@ -31,14 +31,14 @@ public sealed partial class JsonValidator
         ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null, Segment[]? DistinctPath = null,
         string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null, DateFormatRule? DateFormat = null, EmailRule? Email = null,
         Segment[]? NativeBindingPath = null);
-    private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
+    private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean, bool NativeNumeric = false, bool NativeArray = false)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
         public bool Nullable { get; } = Rules.Any(r => r.Kind == Rule.Nullable);
         public bool Bail { get; } = Rules.Any(r => r.Kind == Rule.Bail);
-        public bool Numeric { get; } = Rules.Any(r => r.Kind is Rule.Integer or Rule.Numeric or Rule.IntegerStrict or Rule.NumericStrict or Rule.Decimal);
+        public bool Numeric { get; } = NativeNumeric || Rules.Any(r => r.Kind is Rule.Integer or Rule.Numeric or Rule.IntegerStrict or Rule.NumericStrict or Rule.Decimal);
         public bool File { get; } = Rules.Any(r => r.Kind == Rule.File);
-        public bool Array { get; } = Rules.Any(r => r.Kind is Rule.Array or Rule.List);
+        public bool Array { get; } = NativeArray || Rules.Any(r => r.Kind is Rule.Array or Rule.List);
     }
     private readonly Func<string, bool>? activeUrlResolver;
     private readonly Field[] fields;
@@ -103,7 +103,8 @@ public sealed partial class JsonValidator
             throw new ArgumentException("Custom validation rules require a name and implementation.", nameof(configure));
         Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
             declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(token => ParseRule(token, customRules, databaseRules, emailValidators, options.EmailDnsResolver)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal) || options.NativeBooleanAttributes.Contains(attribute));
+                .Select(token => ParseRule(token, customRules, databaseRules, emailValidators, options.EmailDnsResolver)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal) || options.NativeBooleanAttributes.Contains(attribute),
+                options.NativeNumericAttributes.Contains(attribute), options.NativeArrayAttributes.Contains(attribute));
         fields = rules.Select(pair => CompileField(pair.Key, pair.Value)).ToArray();
         conditions = options.Conditions.Select(condition => new ConditionalRegistration(
             condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
@@ -129,7 +130,8 @@ public sealed partial class JsonValidator
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
-        var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean)];
+        var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
+            fields.Single().NativeNumeric, fields.Single().NativeArray)];
         var run = new ValidationRun(input, runFields, parent is null ? messages : parent.Messages.WithOverrides(messages))
         {
             NativeRoot = nativeInput ?? parent?.NativeRoot,
@@ -437,6 +439,8 @@ public sealed partial class JsonValidator
         var nullable = kind == JsonValueKind.Null && field.Nullable;
         foreach (var check in field.Rules)
         {
+            // Laravel resets comparison-induced numeric classification before each rule.
+            run.NumericComparisons.Clear();
             var rule = check.Kind;
             if (IsExclusion(rule))
             {

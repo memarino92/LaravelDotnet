@@ -67,27 +67,27 @@ public sealed partial class JsonValidator
             "prohibited_if_accepted" => Rule.ProhibitedIfAccepted, "prohibited_if_declined" => Rule.ProhibitedIfDeclined,
             "boolean" => Rule.Boolean, "array" => Rule.Array,
             "accepted" => Rule.Accepted, "declined" => Rule.Declined,
-            "accepted_if" => Rule.AcceptedIf, "declined_if" => Rule.DeclinedIf, _ => kind
+            "accepted_if" => Rule.AcceptedIf, "declined_if" => Rule.DeclinedIf,
+            "string" => Rule.String, "integer" => Rule.Integer, "numeric" => Rule.Numeric, "decimal" => Rule.Decimal,
+            "gt" => Rule.Gt, "gte" => Rule.Gte, "lt" => Rule.Lt, "lte" => Rule.Lte, _ => kind
         };
         var references = HasPresenceReferences(kind)
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
+        var comparison = kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte;
+        if (comparison) references = parameters.Take(1).Select(parameter => ParsePath(parameter ?? "")).ToArray();
         var limit = kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null;
         var consent = name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined";
         var condition = !consent && kind is (Rule.RequiredIf or Rule.RequiredUnless or Rule.PresentIf or Rule.PresentUnless or Rule.MissingIf or Rule.MissingUnless or Rule.ProhibitedIf or Rule.ProhibitedUnless or Rule.AcceptedIf or Rule.DeclinedIf)
             ? new ValueCondition(ParsePath(parameters[0] ?? ""), parameters[1..]) : null;
         if (consent) references = parameters.Take(1).Select(parameter => ParsePath(parameter ?? "")).ToArray();
         if (limit is not null) limit = limit with { LowerText = parameters[0]!, UpperText = parameters[^1]! };
-        var check = new Check(kind, Size: limit, Others: references, Condition: condition,
+        var places = kind == Rule.Decimal ? new DecimalPlaces(0, 0, string.Join('-', parameters.Take(2))) : null;
+        var check = new Check(kind, Size: limit, Others: references, Condition: condition, Places: places,
             Name: name, MessageParameters: parameters);
-        var field = nativeValue is IFormFile ? new Field(source.Path, [new Check(Rule.File)], false) : source;
+        var numeric = source.Numeric || comparison && NativeNumeric(FilePolicy.NativePlain(nativeValue));
+        var field = new Field(source.Path, nativeValue is IFormFile ? [new Check(Rule.File)] : source.Rules, false, numeric, source.Array);
         return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true);
     }
     internal static string[] ParseFileParameters(string text) => ParseChoiceFields(text).Select(value => value ?? "").ToArray();
     internal static string?[] ParseNativeCustomParameters(string text) => ParseChoiceFields(text);
-    internal static decimal NativeFileMeasure(JsonElement value) => value.ValueKind switch
-    {
-        JsonValueKind.Array => value.GetArrayLength(),
-        JsonValueKind.Object => value.EnumerateObject().Count(),
-        _ => (TextOrNumber(value) ?? (value.ValueKind == JsonValueKind.True ? "1" : "")).EnumerateRunes().Count()
-    };
 }

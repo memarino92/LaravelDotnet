@@ -4,6 +4,8 @@ namespace LaravelDotnet.Validation;
 public sealed class JsonValidationOptions
 {
     internal ISet<string> NativeBooleanAttributes { get; } = new HashSet<string>(StringComparer.Ordinal);
+    internal ISet<string> NativeNumericAttributes { get; } = new HashSet<string>(StringComparer.Ordinal);
+    internal ISet<string> NativeArrayAttributes { get; } = new HashSet<string>(StringComparer.Ordinal);
     /// <summary>Stops processing further fields after the first field with errors.</summary>
     public bool StopOnFirstFailure { get; set; }
 

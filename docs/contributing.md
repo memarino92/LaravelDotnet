@@ -47,6 +47,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `value-file-presence` | 6,624 value-conditioned presence cases, including 84 original assertions from nine methods, 24 explicit messages and two count assertions |
 | `consent-file-presence` | 736 accepted/declined presence cases, including 22 original assertions from four methods |
 | `native-acceptance` | 3,162 consent field cases, including 62 original assertions and eight explicit messages from four methods |
+| `native-scalar-validation` | 1,216 scalar, sizing and comparison cases, including 87 original assertions from seven methods |
 | `dimensions-validation` | Replays six dimension-builder methods, 52 original raster/SVG assertions and the original dimension-message method, plus 312 constraint/presence cases and 5,573 PHP image-header observations |
 | `avif-dimensions` | Records 11,960 prefix observations and 1,184 Laravel dimension/image checks across 80 owned AVIF samples and 512 deterministic mutations |
 | `avifinfo-notices` | Reproduces libavifinfo BSD and AOM patent notices from the hash-pinned PHP 8.4.29 sources |

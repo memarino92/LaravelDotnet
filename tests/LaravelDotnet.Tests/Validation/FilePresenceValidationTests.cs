@@ -12,6 +12,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> ValueCases() => ReadCases("value-file-presence.json");
     public static IEnumerable<object[]> ConsentCases() => ReadCases("consent-file-presence.json");
     public static IEnumerable<object[]> AcceptanceCases() => ReadCases("native-acceptance.json");
+    public static IEnumerable<object[]> ScalarCases() => ReadCases("native-scalar-validation.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -33,6 +34,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(AcceptanceCases))]
     public void NativeAcceptanceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(ScalarCases))]
+    public void NativeScalarRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -43,7 +47,12 @@ public sealed class FilePresenceValidationTests
         var validator = new FileValidator(rules, options =>
         {
             if (!defaultMessages && row.TryGetProperty("templates", out var templates)) foreach (var template in templates.EnumerateObject()) options.Messages[template.Name] = template.Value.GetString()!;
-            if (!defaultMessages && row.TryGetProperty("customMessages", out var messages) && messages.ValueKind == JsonValueKind.Object) foreach (var message in messages.EnumerateObject()) options.Messages[message.Name] = message.Value.GetString()!;
+            if (!defaultMessages && row.TryGetProperty("customMessages", out var messages) && messages.ValueKind == JsonValueKind.Object) foreach (var message in messages.EnumerateObject())
+            {
+                if (message.Value.ValueKind == JsonValueKind.Object)
+                    foreach (var variant in message.Value.EnumerateObject()) options.Messages[message.Name + "." + variant.Name] = variant.Value.GetString()!;
+                else options.Messages[message.Name] = message.Value.GetString()!;
+            }
             if (row.TryGetProperty("attributes", out var attributes) && attributes.ValueKind == JsonValueKind.Object) foreach (var attribute in attributes.EnumerateObject()) options.Attributes[attribute.Name] = attribute.Value.GetString()!;
             if (row.TryGetProperty("values", out var values) && values.ValueKind == JsonValueKind.Object) foreach (var field in values.EnumerateObject()) options.Values[field.Name] = field.Value.ValueKind == JsonValueKind.Array
                 ? field.Value.EnumerateArray().Select((alias, index) => KeyValuePair.Create(index.ToString(System.Globalization.CultureInfo.InvariantCulture), alias.GetString()!)).ToDictionary()
@@ -217,6 +226,19 @@ public sealed class FilePresenceValidationTests
             var errors = validator.Validate(new Dictionary<string, object?> { ["flag"] = "enabled" });
             Assert.Equal(1, errors.Count);
             Assert.Equal(0, calls);
+        }
+    }
+    [Fact]
+    public void ComparisonNumericHintsDoNotLeakIntoLaterJsonRules()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "native-scalar-validation.json")));
+        var rows = fixture.RootElement.GetProperty("cases").EnumerateArray().Where(row => row.GetProperty("rules").TryGetProperty("upload", out var rule)
+            && rule.GetString() is "size:2|gte:other" or "gte:other|size:2" or "bail|size:3|gte:other").ToArray();
+        Assert.Equal(3, rows.Length);
+        foreach (var row in rows)
+        {
+            var validator = new JsonValidator(new Dictionary<string, string> { ["upload"] = row.GetProperty("rules").GetProperty("upload").GetString()! });
+            Assert.Equal(row.GetProperty("valid").GetBoolean(), validator.Validate(row.GetProperty("input")).Count == 0);
         }
     }
     private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;
