@@ -6,6 +6,30 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class Post : Model
+    {
+        public override bool Timestamps => false;
+        protected override IReadOnlyCollection<string> Fillable => ["title"];
+    }
+
+    [Fact]
+    public void QueriesAndCreatesRelatedModelsWithParentKeys()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new LaravelDotnet.Database.SqliteSchemaBuilder(db);
+        schema.Create("users", table => { table.Id(); table.String("name"); });
+        schema.Create("posts", table => { table.Id(); table.Integer("user_id").Nullable(); table.String("title"); });
+        var user = new User();
+        user["name"] = "Taylor";
+        user.Save(db);
+        var post = user.HasMany<Post>(db).Create(new Dictionary<string, object?> { ["title"] = "First", ["user_id"] = 99 });
+        Assert.Equal(user.GetKey(), post["user_id"]);
+        Assert.Equal("First", Assert.Single(user.HasMany<Post>(db).Get())["title"]);
+        Assert.Equal(user.GetKey(), post.BelongsTo<User>(db).First()!.GetKey());
+        Assert.Empty(new User().HasMany<Post>(db).Get());
+        Assert.Null(new Post().BelongsTo<User>(db).First());
+    }
     private sealed class QueryUser : Model
     {
         public override string Table => "users";
