@@ -19,7 +19,8 @@ public sealed partial class JsonValidator
         RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
-        RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf
+        RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
+        Gt, Gte, Lt, Lte
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
@@ -40,6 +41,8 @@ public sealed partial class JsonValidator
         public Field[] Fields { get; } = fields;
         public MessageBag Errors { get; } = new();
         public Dictionary<Field, List<DistinctValue>> DistinctValues { get; } = new();
+        public HashSet<Rule> NumericComparisons { get; } = [];
+        public bool IsNumeric(Field field) => field.Numeric || field.Rules.Any(check => NumericComparisons.Contains(check.Kind));
     }
 
     public JsonValidator(IReadOnlyDictionary<string, string> rules)
@@ -151,6 +154,12 @@ public sealed partial class JsonValidator
             return new Check(Rule.Url, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
         if (name == "distinct")
             return new Check(Rule.Distinct, Keys: colon < 0 ? [] : ParseChoices(token[(colon + 1)..]));
+        if (name is "gt" or "gte" or "lt" or "lte")
+        {
+            if (colon < 0) throw new ArgumentException($"Validation rule {name} requires a comparison field or number.");
+            var reference = ParseChoices(token[(colon + 1)..])[0];
+            return new Check(Enum.Parse<Rule>(name, ignoreCase: true), Keys: [reference], Others: [ParsePath(reference)]);
+        }
         if (name is "in_array" or "inarray")
         {
             if (colon < 0) throw new ArgumentException("Validation rule in_array requires a reference field.");
@@ -313,7 +322,8 @@ public sealed partial class JsonValidator
                 Rule.Boolean or Rule.BooleanStrict when !IsBoolean(value, rule == Rule.BooleanStrict) => "must be true or false.",
                 Rule.Integer or Rule.IntegerStrict when !IsInteger(value, rule == Rule.IntegerStrict) => "must be an integer.",
                 Rule.Numeric or Rule.NumericStrict when !IsNumeric(value, rule == Rule.NumericStrict) => "must be a number.",
-                Rule.SizeCheck => check.Size!.ErrorFor(field, value),
+                Rule.SizeCheck => check.Size!.ErrorFor(field, value, run.IsNumeric(field)),
+                Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte => CompareSizes(check, field, path, value, run),
                 Rule.Same or Rule.Different or Rule.Confirmed => CompareFields(check, field, path, value, root),
                 Rule.Decimal => check.Places!.ErrorFor(value),
                 Rule.Affix => check.Affix!.ErrorFor(value),
