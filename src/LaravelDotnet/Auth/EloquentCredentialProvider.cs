@@ -48,7 +48,25 @@ public sealed class EloquentCredentialProvider<T>(DbConnection connection, IPass
         if (lookup.Length == 0) return Task.FromResult<CredentialValidationResult?>(null);
         var query = NewQuery();
         cancellationToken.ThrowIfCancellationRequested();
-        foreach (var (key, value) in lookup) query.Where(key, value);
+        foreach (var (key, value) in lookup)
+        {
+            switch (value)
+            {
+                case Action<ModelQuery<T>> callback:
+                    callback(query);
+                    break;
+                case System.Collections.IDictionary dictionary:
+                    query.QueryBuilder.WhereIn(key, dictionary.Values.Cast<object?>());
+                    break;
+                case System.Collections.IEnumerable values when value is not string and not byte[]:
+                    query.QueryBuilder.WhereIn(key, values.Cast<object?>());
+                    break;
+                default:
+                    query.Where(key, value);
+                    break;
+            }
+            cancellationToken.ThrowIfCancellationRequested();
+        }
         var model = query.First();
         cancellationToken.ThrowIfCancellationRequested();
         if (model?.GetAttributes().GetValueOrDefault(passwordColumn) is not string hash)
