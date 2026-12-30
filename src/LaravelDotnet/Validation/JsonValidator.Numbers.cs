@@ -14,6 +14,27 @@ public sealed partial class JsonValidator
         float or double or decimal => PhpNumber.FloatText(Convert.ToDouble(value, CultureInfo.InvariantCulture)),
         _ => Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""
     };
+    internal static string? NativeDigitsError(string name, object? value, string[] parameters)
+    {
+        var required = name == "digits_between" ? 2 : 1;
+        if (parameters.Length < required) throw new ArgumentException($"Validation rule {name} requires at least {required} parameters.");
+        var text = value is string || NativeNumeric(value) ? NativeNumberText(value) : null;
+        var valid = text is not null && text.All(char.IsAsciiDigit) && (name switch
+        {
+            "digits" => Arr.ValuesEqual(text.Length, parameters[0], strict: false),
+            "min_digits" => Arr.CompareValues(text.Length, parameters[0]) >= 0,
+            "max_digits" => Arr.CompareValues(text.Length, parameters[0]) <= 0,
+            _ => Arr.CompareValues(text.Length, parameters[0]) >= 0 && Arr.CompareValues(text.Length, parameters[1]) <= 0
+        });
+        if (valid) return null;
+        return name switch
+        {
+            "digits" => "The :attribute field must be :digits digits.",
+            "min_digits" => "The :attribute field must have at least :min digits.",
+            "max_digits" => "The :attribute field must not have more than :max digits.",
+            _ => "The :attribute field must be between :min and :max digits."
+        };
+    }
     internal static string? NativeScalarError(string name, object? value, string[] parameters)
     {
         var strict = parameters.FirstOrDefault() == "strict";
