@@ -198,6 +198,10 @@ Pass an `EventDispatcher` as the migrator’s `events` argument to receive typed
 
 `DatabaseTransactions(connection).Transaction(transaction => ...)` commits a callback’s result or rolls back on failure. Nested calls on the same manager use savepoints. `AfterCommit(action)` queues actions until the outermost commit and discards actions registered in rolled-back scopes. An after-commit callback failure propagates after the data is committed. Deadlock retry and async callbacks remain pending.
 
+## Eloquent model state
+
+Derive from `Database.Eloquent.Model` to use attribute access, original snapshots, dirty tracking, and last-change snapshots. `ForceFill` assigns values directly. `SetRawAttributes(values, sync: true)` hydrates a clean snapshot. `SyncChanges()` captures pending changes and `SyncOriginal()` marks current values clean. Persistence, guarded filling, casts, and relationships remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
