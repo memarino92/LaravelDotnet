@@ -18,13 +18,14 @@ public sealed partial class JsonValidator
         Missing, Prohibited, Ascii, Alpha, AlphaAscii, AlphaNum, AlphaNumAscii, AlphaDash, AlphaDashAscii, Affix, Decimal,
         RequiredArrayKeys, ArrayKeys, InArrayKeys, Base64, Ip, Ipv4, Ipv6, Ulid, Uuid, Same, Different, Confirmed,
         RequiredWith, RequiredWithAll, RequiredWithout, RequiredWithoutAll, PresentWith, PresentWithAll, MissingWith, MissingWithAll,
-        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray
+        RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
+        RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
-        MembershipRule? Membership = null, ReferenceMembership? Reference = null);
-    private sealed record Field(Segment[] Path, Check[] Rules)
+        MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null);
+    private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
         public bool Nullable { get; } = Rules.Any(r => r.Kind == Rule.Nullable);
@@ -33,13 +34,20 @@ public sealed partial class JsonValidator
         public bool Array { get; } = Rules.Any(r => r.Kind == Rule.Array);
     }
     private readonly Field[] fields;
+    private sealed class ValidationRun(JsonElement root, Field[] fields)
+    {
+        public JsonElement Root { get; } = root;
+        public Field[] Fields { get; } = fields;
+        public MessageBag Errors { get; } = new();
+        public Dictionary<Field, List<DistinctValue>> DistinctValues { get; } = new();
+    }
 
     public JsonValidator(IReadOnlyDictionary<string, string> rules)
     {
         fields = rules.Select(pair => new Field(
             ParsePath(pair.Key),
             pair.Value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(ParseRule).ToArray())).ToArray();
+                .Select(ParseRule).ToArray(), pair.Value.Split('|').Contains("boolean", StringComparer.Ordinal))).ToArray();
     }
 
     private static Segment[] ParsePath(string path) => Regex.Split(path, @"(?<!\\)\.").Select(key =>
@@ -49,11 +57,10 @@ public sealed partial class JsonValidator
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
-        var errors = new MessageBag();
-        var distinctValues = new Dictionary<Field, List<DistinctValue>>();
+        var run = new ValidationRun(input, fields);
         foreach (var field in fields)
-            Visit(field, 0, new string[field.Path.Length], input, input, errors, distinctValues);
-        return errors;
+            Visit(field, 0, new string[field.Path.Length], input, run);
+        return run.Errors;
     }
 
     public void ValidateOrThrow(JsonElement input)
@@ -66,6 +73,21 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        Rule? conditional = name.Replace("_", "") switch
+        {
+            "requiredif" => Rule.RequiredIf, "requiredunless" => Rule.RequiredUnless,
+            "prohibitedif" => Rule.ProhibitedIf, "prohibitedunless" => Rule.ProhibitedUnless,
+            "presentif" => Rule.PresentIf, "presentunless" => Rule.PresentUnless,
+            "missingif" => Rule.MissingIf, "missingunless" => Rule.MissingUnless,
+            "acceptedif" => Rule.AcceptedIf, "declinedif" => Rule.DeclinedIf,
+            _ => null
+        };
+        if (conditional.HasValue)
+        {
+            var parameters = colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..]);
+            if (parameters.Length < 2) throw new ArgumentException($"Validation rule {name} requires a reference field and value.");
+            return new Check(conditional.Value, Condition: new ValueCondition(ParsePath(parameters[0] ?? ""), parameters[1..]));
+        }
         if (name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined")
         {
             if (colon < 0) throw new ArgumentException($"Validation rule {name} requires a field name.");
@@ -170,12 +192,11 @@ public sealed partial class JsonValidator
         _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
     };
 
-    private static void Visit(Field field, int depth, string[] path, JsonElement value, JsonElement root, MessageBag errors,
-        Dictionary<Field, List<DistinctValue>> distinctValues)
+    private static void Visit(Field field, int depth, string[] path, JsonElement value, ValidationRun run)
     {
         if (depth == field.Path.Length)
         {
-            ValidateField(field, path, value, root, errors, distinctValues);
+            ValidateField(field, path, value, run);
             return;
         }
 
@@ -183,7 +204,7 @@ public sealed partial class JsonValidator
         void VisitChild(string key, JsonElement child)
         {
             path[depth] = key;
-            Visit(field, depth + 1, path, child, root, errors, distinctValues);
+            Visit(field, depth + 1, path, child, run);
         }
         if (!segment.Wildcard)
         {
@@ -212,9 +233,11 @@ public sealed partial class JsonValidator
         return default;
     }
 
-    private static void ValidateField(Field field, string[] path, JsonElement value, JsonElement root, MessageBag errors,
-        Dictionary<Field, List<DistinctValue>> distinctValues)
+    private static void ValidateField(Field field, string[] path, JsonElement value, ValidationRun run)
     {
+        var root = run.Root;
+        var errors = run.Errors;
+        var distinctValues = run.DistinctValues;
         var key = string.Join('.', path);
         var kind = value.ValueKind;
         var missing = kind == JsonValueKind.Undefined;
@@ -228,7 +251,8 @@ public sealed partial class JsonValidator
             var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing
                 or Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
                 or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll
-                or Rule.RequiredIfAccepted or Rule.RequiredIfDeclined;
+                or Rule.RequiredIfAccepted or Rule.RequiredIfDeclined or Rule.RequiredIf or Rule.RequiredUnless
+                or Rule.PresentIf or Rule.PresentUnless or Rule.MissingIf or Rule.MissingUnless or Rule.AcceptedIf or Rule.DeclinedIf;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
             var error = rule switch
@@ -254,6 +278,8 @@ public sealed partial class JsonValidator
                 Rule.Membership when !check.Membership!.Passes(value, field.Array) => "is invalid.",
                 Rule.Distinct when !DistinctPasses(field, key, value, root, check.Keys!, distinctValues) => "has a duplicate value.",
                 Rule.InArray when !check.Reference!.Passes(value, root) => $"must exist in {check.Reference.Display}.",
+                Rule.RequiredIf or Rule.RequiredUnless or Rule.ProhibitedIf or Rule.ProhibitedUnless or Rule.PresentIf or Rule.PresentUnless
+                    or Rule.MissingIf or Rule.MissingUnless or Rule.AcceptedIf or Rule.DeclinedIf => ValueConditionError(check, field, path, value, run),
                 Rule.Ulid when kind != JsonValueKind.String || !Str.IsUlid(value.GetString()) => "must be a valid ULID.",
                 Rule.Uuid when kind != JsonValueKind.String || !Str.IsUuid(value.GetString(), check.UuidVersion) =>
                     "must be a valid UUID.",
