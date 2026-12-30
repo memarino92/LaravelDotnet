@@ -3,7 +3,7 @@ using System.Globalization;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
+public partial class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
 {
     public override BelongsToManyRelation<T> Clone() => (BelongsToManyRelation<T>)base.Clone();
 
