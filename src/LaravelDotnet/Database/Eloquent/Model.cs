@@ -1,0 +1,79 @@
+using System.Globalization;
+
+namespace LaravelDotnet.Database.Eloquent;
+
+public abstract class Model
+{
+    private Dictionary<string, object?> attributes = new(StringComparer.Ordinal);
+    private Dictionary<string, object?> original = new(StringComparer.Ordinal);
+    private Dictionary<string, object?> changes = new(StringComparer.Ordinal);
+
+    public object? this[string key]
+    {
+        get => GetAttribute(key);
+        set => SetAttribute(key, value);
+    }
+
+    public object? GetAttribute(string key) => attributes.GetValueOrDefault(key);
+    public object? GetOriginal(string key, object? defaultValue = null) => original.GetValueOrDefault(key, defaultValue);
+    public IReadOnlyDictionary<string, object?> GetAttributes() => Snapshot(attributes);
+    public IReadOnlyDictionary<string, object?> GetOriginal() => Snapshot(original);
+    public IReadOnlyDictionary<string, object?> GetChanges() => Snapshot(changes);
+
+    public Model SetAttribute(string key, object? value)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(key);
+        attributes[key] = value;
+        return this;
+    }
+
+    public Model ForceFill(IReadOnlyDictionary<string, object?> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        foreach (var (key, value) in values) SetAttribute(key, value);
+        return this;
+    }
+
+    public Model SetRawAttributes(IReadOnlyDictionary<string, object?> values, bool sync = false)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        attributes = new(values, StringComparer.Ordinal);
+        if (sync) SyncOriginal();
+        return this;
+    }
+
+    public Model SyncOriginal() { original = new(attributes, StringComparer.Ordinal); return this; }
+
+    public Model SyncOriginalAttribute(string key)
+    {
+        original[key] = GetAttribute(key);
+        return this;
+    }
+
+    public IReadOnlyDictionary<string, object?> GetDirty() =>
+        attributes.Where(pair => !original.TryGetValue(pair.Key, out var value) || !Equivalent(pair.Value, value))
+            .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+
+    public bool IsDirty(params string[] keys) => ContainsChanges(GetDirty(), keys);
+    public bool IsClean(params string[] keys) => !IsDirty(keys);
+    public Model SyncChanges() { changes = new(GetDirty(), StringComparer.Ordinal); return this; }
+    public bool WasChanged(params string[] keys) => ContainsChanges(changes, keys);
+
+    private static bool ContainsChanges(IReadOnlyDictionary<string, object?> values, string[] keys) =>
+        keys.Length == 0 ? values.Count > 0 : keys.Any(values.ContainsKey);
+
+    private static bool Equivalent(object? current, object? previous)
+    {
+        if (Equals(current, previous)) return true;
+        if (current is null || previous is null) return false;
+        var left = Convert.ToString(current, CultureInfo.InvariantCulture);
+        var right = Convert.ToString(previous, CultureInfo.InvariantCulture);
+        return current is not bool && previous is not bool &&
+            decimal.TryParse(left, NumberStyles.Float, CultureInfo.InvariantCulture, out _) &&
+            decimal.TryParse(right, NumberStyles.Float, CultureInfo.InvariantCulture, out _) &&
+            string.Equals(left, right, StringComparison.Ordinal);
+    }
+
+    private static IReadOnlyDictionary<string, object?> Snapshot(Dictionary<string, object?> values) =>
+        new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new(values, StringComparer.Ordinal));
+}
