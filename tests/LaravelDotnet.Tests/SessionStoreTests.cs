@@ -1,0 +1,48 @@
+using System.Net;
+using LaravelDotnet.Http;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.DependencyInjection;
+using Xunit;
+
+namespace LaravelDotnet.Tests;
+
+public sealed class SessionStoreTests
+{
+    [Fact]
+    public async Task StoresTypedValuesAcrossRequestsAndDistinguishesNull()
+    {
+        var builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls("http://127.0.0.1:0");
+        builder.Services.AddDistributedMemoryCache();
+        builder.Services.AddSession();
+        await using var app = builder.Build();
+        app.UseSession();
+        app.MapPost("/store", (HttpContext context) =>
+        {
+            var session = context.LaravelSession();
+            session.Put("name", "Taylor");
+            session.Put<string?>("nullable", null);
+            session.Push("items", 1);
+            session.Push("items", 2);
+            return Results.NoContent();
+        });
+        app.MapGet("/read", (HttpContext context) =>
+        {
+            var session = context.LaravelSession();
+            Assert.True(session.Exists("nullable"));
+            Assert.False(session.Has("nullable"));
+            Assert.True(session.Missing("absent"));
+            Assert.Equal(new[] { 1, 2 }, session.Get<int[]>("items"));
+            Assert.Equal(3, session.All().Count);
+            return session.Pull<string>("name") ?? "missing";
+        });
+        await app.StartAsync();
+        using var handler = new HttpClientHandler { CookieContainer = new CookieContainer() };
+        using var client = new HttpClient(handler) { BaseAddress = new Uri(app.Urls.Single()) };
+        using var stored = await client.PostAsync("/store", null);
+        Assert.Equal(HttpStatusCode.NoContent, stored.StatusCode);
+        Assert.Equal("Taylor", await client.GetStringAsync("/read"));
+    }
+}
