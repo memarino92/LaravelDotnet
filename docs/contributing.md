@@ -42,7 +42,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `timezone-identifiers` | Exports identifier/current/country metadata from the pinned timelib database |
 | `timezone-validation` | Imports all literal timezone cases from Laravel's validator tests |
 | `file-validation` | Replays 70 assertions/exception expectations from all 23 file test methods plus 2,494 metadata/content/image/encoding/builder/application-rule cases, an image-builder exception and three rejected size suffixes using temporary Symfony files |
-| `dimensions-validation` | Replays six dimension-builder methods, 52 original raster/SVG assertions and the original dimension-message method, plus 312 constraint/presence cases and 3,795 PHP image-header observations |
+| `dimensions-validation` | Replays six dimension-builder methods, 52 original raster/SVG assertions and the original dimension-message method, plus 312 constraint/presence cases and 5,573 PHP image-header observations |
 | `mime-extensions` | Imports all 1,848 preferred extensions from pinned Symfony Mime v8.2.3 |
 | `libgnurx-source` | Packages hash-pinned corresponding source, licenses and Windows build instructions with deterministic ZIP metadata |
 | `encoding-byte-validity` | Records byte-language membership for all 79 pinned encodings, including exhaustive one/two-byte and CJK/UTF-7/HZ units, plus 91 mode profiles and refined transitions |

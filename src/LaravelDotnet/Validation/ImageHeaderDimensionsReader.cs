@@ -12,6 +12,8 @@ public sealed partial class ImageHeaderDimensionsReader : IImageDimensionsReader
         Span<byte> header = stackalloc byte[32];
         if (!Read(stream, header[..2])) return null;
         if (!Read(stream, header[2..4])) return null;
+        if (header[..3].SequenceEqual("FWS"u8)) return Flash(stream, compressed: false);
+        if (header[..3].SequenceEqual("CWS"u8)) return Flash(stream, compressed: true);
         if (header[..3].SequenceEqual(new byte[] { 0xff, 0xd8, 0xff }))
         {
             using var markers = new HeaderReplayStream(header[2..4].ToArray(), stream);

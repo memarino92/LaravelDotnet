@@ -172,6 +172,33 @@ $headers['invalid-png-with-xbm-tail'] = "\x89PNQ\n".$headers['xbm'];
 $headers['invalid-bmp-with-xbm-tail'] = substr_replace($headers['bmp'],pack('V',0),14,4)."\n".$headers['xbm'];
 $headers['invalid-riff-with-xbm-tail'] = 'RIFF'.str_repeat("\0",8)."\n".$headers['xbm'];
 $headers['xbm-after-unrecognized-jpeg-prefix'] = "\xff\xd8not-a-jpeg\n".$headers['xbm'];
+function flashRectangle(int $left, int $right, int $top, int $bottom, int $bits): string {
+    $binary = str_pad(decbin($bits),5,'0',STR_PAD_LEFT);
+    foreach ([$left,$right,$top,$bottom] as $value) $binary .= str_pad(decbin($value),$bits,'0',STR_PAD_LEFT);
+    $binary = str_pad($binary,(int)ceil(strlen($binary)/8)*8,'0');
+    return implode('',array_map(fn($byte)=>chr(bindec($byte)),str_split($binary,8)));
+}
+function storedZlib(string $body): string {
+    $length = strlen($body);
+    return "\x78\x01\x01".pack('vv',$length,$length^65535).$body.hash('adler32',$body,true);
+}
+$flashBody = flashRectangle(0,620,0,340,11).implode('',array_map('chr',range(0,127)));
+$flashPrefix = chr(9).pack('V',strlen($flashBody)+8);
+$headers['swf'] = 'FWS'.$flashPrefix.$flashBody;
+$headers['swf-origin'] = 'FWS'.$flashPrefix.flashRectangle(10,630,20,360,11).str_repeat("\0",64);
+$headers['swf-fractional-twips'] = 'FWS'.$flashPrefix.flashRectangle(0,639,0,359,11).str_repeat("\0",64);
+$headers['swf-zero-bits'] = 'FWS'.$flashPrefix.str_repeat("\0",32);
+$headers['swc'] = 'CWS'.$flashPrefix.storedZlib($flashBody);
+$headers['swc-trailing-data'] = $headers['swc'].'ignored trailing bytes';
+$headers['invalid-swc-checksum'] = substr_replace($headers['swc'],"\0\0\0\0",-4);
+$headers['invalid-swc-block-length'] = substr_replace($headers['swc'],"\0\0",13,2);
+$headers['invalid-swc-short-input'] = 'CWS'.$flashPrefix.storedZlib(flashRectangle(0,620,0,340,11));
+$headers['swc-short-stream-padded'] = 'CWS'.$flashPrefix.str_pad(storedZlib(flashRectangle(0,620,0,340,11)),64,"\0");
+$headers['swc-empty-stream-padded'] = 'CWS'.$flashPrefix.str_pad(storedZlib(''),64,"\0");
+// Owned fixed-Huffman payload; stored as bytes so fixture generation does not depend on the encoder version.
+$headers['swc-fixed-huffman'] = 'CWS'.$flashPrefix.base64_decode('eAGLYPBtYFjFwMDIxMzCysbOwcnFzcPLxy8gKCQsIiomLiEpJS0jKyevoKikrKKqpq6hqaWto6unb2BoZGxiamZuYWllbWNrZ+/g6OTs4urm7uHp5e3j6+cfEBgUHBIaFh4RGRUdExsXn5CYlJySmpaekZmVnZObl19QWFRcUlpWXlFZVV1TW1cPAETeIZA=',true);
+// Owned dynamic-Huffman payload; seven-byte RECT followed by the sample sentence repeated 2,048 times.
+$headers['swc-dynamic-huffman'] = 'CWS'.chr(9).pack('V',126991).base64_decode('eJzty7ENAiEUANAbhQlcwNZSe1sivyA5wBxEW+dxSgfxvf7dt9tn+27XfORX7JexeqxUaos+6+ipxcolr3xO492jpBIrjlZ7nas+0sztuccp2bZt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27Zt27b9T/sHrL7MxQ==',true);
 $headerRows = [];
 foreach ($headers as $name=>$content) {
     if (str_starts_with($name, 'webp')) $content = str_pad($content, 32, "\0");
