@@ -2,6 +2,53 @@ namespace LaravelDotnet.Pagination;
 
 public sealed class LengthAwarePaginator<T>
 {
+    private readonly Dictionary<string, string?> query = [];
+    private string? fragment;
+    public string Path { get; private set; } = "/";
+    public string PageName { get; private set; } = "page";
+
+    public LengthAwarePaginator<T> SetPath(string path)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(path);
+        Path = path == "/" ? path : path.TrimEnd('/');
+        return this;
+    }
+
+    public LengthAwarePaginator<T> SetPageName(string name)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        PageName = name;
+        return this;
+    }
+
+    public LengthAwarePaginator<T> Fragment(string? value)
+    {
+        fragment = value;
+        return this;
+    }
+
+    public LengthAwarePaginator<T> Appends(IReadOnlyDictionary<string, string?> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        foreach (var (key, value) in values)
+            if (key != PageName) query[key] = value;
+        return this;
+    }
+
+    public string Url(long page)
+    {
+        var hash = Path.IndexOf('#');
+        var path = hash < 0 ? Path : Path[..hash];
+        var suffix = fragment is null ? (hash < 0 ? "" : Path[hash..]) : "#" + fragment;
+        var parameters = query.Where(pair => pair.Key != PageName && pair.Value is not null)
+            .Select(pair => Uri.EscapeDataString(pair.Key) + "=" + Uri.EscapeDataString(pair.Value!))
+            .Append(Uri.EscapeDataString(PageName) + "=" + Math.Max(1, page).ToString(System.Globalization.CultureInfo.InvariantCulture));
+        return path + (path.Contains('?') ? "&" : "?") + string.Join("&", parameters) + suffix;
+    }
+
+    public string? PreviousPageUrl => OnFirstPage ? null : Url((long)CurrentPage - 1);
+    public string? NextPageUrl => HasMorePages ? Url((long)CurrentPage + 1) : null;
+
     public LengthAwarePaginator(IEnumerable<T> items, long total, int perPage, int currentPage = 1)
     {
         ArgumentNullException.ThrowIfNull(items);
