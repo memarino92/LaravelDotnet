@@ -4,6 +4,8 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public sealed class MorphManyRelation<T> : MorphOneOrManyRelation<T> where T : Model, new()
 {
+    public override MorphManyRelation<T> Clone() => (MorphManyRelation<T>)base.Clone();
+
     internal MorphManyRelation(Model parent, DbConnection connection, string typeColumn, string idColumn,
         string localKey, DbTransaction? transaction) : base(parent, connection, typeColumn, idColumn, localKey, transaction) { }
 

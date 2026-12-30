@@ -5,6 +5,8 @@ namespace LaravelDotnet.Database.Eloquent;
 public sealed class HasOneThroughRelation<T, TThrough> : HasOneOrManyThroughRelation<T, TThrough>
     where T : Model, new() where TThrough : Model, new()
 {
+    public override HasOneThroughRelation<T, TThrough> Clone() => (HasOneThroughRelation<T, TThrough>)base.Clone();
+
     private ModelDefault<T>? defaultModel;
     internal HasOneThroughRelation(Model parent, DbConnection connection, string? firstKey, string? secondKey,
         string? localKey, string? secondLocalKey, DbTransaction? transaction, bool constrainParent = true,

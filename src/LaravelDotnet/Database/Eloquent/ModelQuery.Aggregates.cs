@@ -4,8 +4,8 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
-    private readonly Dictionary<string, string> queryCasts = new(StringComparer.Ordinal);
-    private readonly HashSet<string> aggregateAliases = new(StringComparer.Ordinal);
+    private Dictionary<string, string> queryCasts = new(StringComparer.Ordinal);
+    private HashSet<string> aggregateAliases = new(StringComparer.Ordinal);
 
     public ModelQuery<T> WithCasts(IReadOnlyDictionary<string, string> casts)
     {

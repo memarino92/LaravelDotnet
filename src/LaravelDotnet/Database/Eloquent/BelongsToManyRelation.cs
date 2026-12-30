@@ -5,9 +5,11 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
 {
+    public override BelongsToManyRelation<T> Clone() => (BelongsToManyRelation<T>)base.Clone();
+
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;
-    private readonly List<Action<SqliteQueryBuilder>> pivotConstraints = [];
+    private List<Action<SqliteQueryBuilder>> pivotConstraints = [];
     private readonly string relatedTable;
     private string pivotAccessor = "pivot";
     internal string PivotAccessor => pivotAccessor;
@@ -50,6 +52,12 @@ public class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
         return new(parent, connection, table, foreignPivotKey ?? parent.GetForeignKey(),
             relatedPivotKey ?? related.GetForeignKey(), parentKey ?? parent.KeyName, relatedKey ?? related.KeyName,
             transaction, constrainParent, queryAlias, scopePath) { EventDispatcher = parent.EventDispatcher };
+    }
+
+    protected override void CopyCloneState()
+    {
+        base.CopyCloneState();
+        pivotConstraints = new(pivotConstraints);
     }
 
     public BelongsToManyRelation<T> WithPivot(params string[] columns)

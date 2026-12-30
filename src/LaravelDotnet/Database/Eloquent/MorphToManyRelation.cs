@@ -4,6 +4,8 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public sealed class MorphToManyRelation<T> : BelongsToManyRelation<T> where T : Model, new()
 {
+    public override MorphToManyRelation<T> Clone() => (MorphToManyRelation<T>)base.Clone();
+
     public string MorphType { get; }
     public string MorphClass { get; }
     public bool IsInverse { get; }

@@ -4,6 +4,8 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public sealed class HasOneRelation<T> : HasOneOrManyRelation<T> where T : Model, new()
 {
+    public override HasOneRelation<T> Clone() => (HasOneRelation<T>)base.Clone();
+
     private ModelDefault<T>? defaultModel;
     public HasOneRelation<T> WithDefault(bool enabled = true)
     { defaultModel = enabled ? ModelDefault<T>.Empty : null; return this; }
