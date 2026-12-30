@@ -1,4 +1,5 @@
 using System.Text.Encodings.Web;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 
@@ -20,7 +21,8 @@ public static class SessionRedirectExtensions
     {
         var response = CreateRedirect(destination, status, headers);
         var request = context.Request;
-        var intended = HttpMethods.IsGet(request.Method) && context.GetEndpoint() is not null && !request.ExpectsJson()
+        var routed = context.GetEndpoint() is not null || context.Features.Get<IExceptionHandlerFeature>()?.Endpoint is not null;
+        var intended = HttpMethods.IsGet(request.Method) && routed && !request.ExpectsJson()
             ? request.GetEncodedUrl()
             : request.Headers.Referer.FirstOrDefault() ?? context.LaravelSession().Get<string>("_previous.url")
                 ?? UriHelper.BuildAbsolute(request.Scheme, request.Host, request.PathBase, "/");
