@@ -132,6 +132,22 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void PaginatesGroupedResultsWithTotals()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(team); insert into users values ('a'), ('a'), ('b'), ('c')";
+        setup.ExecuteNonQuery();
+        var page = new SqliteQueryBuilder("users").Select("team").GroupBy("team").OrderBy("team").Paginate(db, 2, 2);
+        Assert.Equal(3, page.Total);
+        Assert.Equal(2, page.LastPage);
+        Assert.Equal("c", Assert.Single(page.Items)["team"]);
+        Assert.Equal(3, page.FirstItem);
+        Assert.Equal(3, page.LastItem);
+    }
+
+    [Fact]
     public void CountsPaginationTotalsWithoutChangingThePageQuery()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

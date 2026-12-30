@@ -930,6 +930,16 @@ public sealed class SqliteQueryBuilder(string table)
     public object? Max(DbConnection connection, string column, DbTransaction? transaction = null) =>
         Aggregate(connection, "max", column, transaction);
 
+    public LaravelDotnet.Pagination.LengthAwarePaginator<IReadOnlyDictionary<string, object?>> Paginate(
+        DbConnection connection, int perPage = 15, int page = 1, DbTransaction? transaction = null)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(perPage);
+        page = Math.Max(1, page);
+        var total = GetCountForPagination(connection, transaction: transaction);
+        var items = ForPage(page, perPage).Get(connection, transaction: transaction);
+        return new(items, total, perPage, page);
+    }
+
     public long GetCountForPagination(DbConnection connection, string column = "*", DbTransaction? transaction = null)
     {
         var alias = column.IndexOf(" as ", StringComparison.OrdinalIgnoreCase);
