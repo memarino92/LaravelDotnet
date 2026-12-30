@@ -2,6 +2,8 @@
 
 ## Sessions
 
+`FlashInputAsync(except: ["password"])` snapshots body/query input into the next request’s old-input data, excluding uploaded files and specified keys. Read it with `GetOldInput<T>(key, fallback)` or inspect `HasOldInput(key)`. `FlashInput(values)` stores an explicit input snapshot. `RequestInput.Input()` returns body/query values without files.
+
 Dotted keys such as `profile.name` read, write, and remove nested JSON object values. Existing literal dotted session keys retain exact-key precedence for compatibility. Numeric array-path writes remain pending.
 
 `UseLaravelSession()` wraps ASP.NET Core session middleware and ages flash data after each request. `Flash(key, value)` keeps data through the next request. `Now` keeps it only for the current request. `Keep(keys)` preserves selected flash values, and `Reflash()` preserves all old flash values for another request. Flash tracking uses reserved _flash.new/_flash.old keys.
