@@ -13,6 +13,49 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task IdentifiersAndAddressesValidateAlongsideUploadedContent()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/identifiers", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            Assert.Equal("01:23:45:67:89:AB", input.Input("mac"));
+            Assert.Equal("#1a2B3c", input.Input("color"));
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string>
+        {
+            ["address"] = "required|ipv4", ["mac"] = "required|mac_address", ["color"] = "required|hex_color",
+            ["id"] = "required|uuid:4", ["event"] = "required|ulid", ["document"] = "required|file"
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("127.1"), "address");
+        bad.Add(new StringContent("01:23-45:67:89:AB"), "mac"); bad.Add(new StringContent("#12"), "color");
+        bad.Add(new StringContent("145a1e72-d11d-11e8-a8d5-f2801f1b9fd1"), "id");
+        bad.Add(new StringContent("81gd6r360bp37zj17nxb55yv40"), "event");
+        bad.Add(new StringContent("original content"), "document", "document.txt");
+        using var rejected = await client.PostAsync("/identifiers", bad);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.Equal(new[] { "address", "mac", "color", "id", "event" }, errors.Keys);
+        Assert.Equal(new[] { "The address field must be a valid IPv4 address." }, errors["address"]);
+        Assert.Equal(new[] { "The id field must be a valid UUID." }, errors["id"]);
+        Assert.Equal(0, calls);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("127.0.0.1"), "address");
+        good.Add(new StringContent("01:23:45:67:89:AB"), "mac"); good.Add(new StringContent("#1a2B3c"), "color");
+        good.Add(new StringContent("a0a2a2d2-0b87-4a18-83f2-2529882be2de"), "id");
+        good.Add(new StringContent("01gd6r360bp37zj17nxb55yv40"), "event");
+        good.Add(new StringContent("original content"), "document", "document.txt");
+        using var accepted = await client.PostAsync("/identifiers", good);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task TextPoliciesRejectInvalidFormFieldsAndPreserveAcceptedValuesAndFiles()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

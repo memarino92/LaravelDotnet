@@ -296,11 +296,7 @@ public sealed partial class JsonValidator
         if (name == "uuid" && colon >= 0)
         {
             var versions = ParseChoices(token[(colon + 1)..]);
-            if (versions.Length != 1) return new Check(Rule.Uuid);
-            if (versions[0] == "max") return new Check(Rule.Uuid, UuidVersion: "max");
-            var prefix = PhpNumber.NumericPrefix().Match(versions[0]).Value;
-            double.TryParse(prefix, NumberStyles.Float, CultureInfo.InvariantCulture, out var number);
-            return new Check(Rule.Uuid, UuidVersion: (int)number);
+            return new Check(Rule.Uuid, UuidVersion: NativeUuidVersion(versions));
         }
         if (name is "array_keys" or "arraykeys" || name == "array" && colon >= 0)
         {
@@ -605,8 +601,10 @@ public sealed partial class JsonValidator
 
     private static bool IsIpAddress(JsonElement value, Rule rule)
     {
-        if (value.ValueKind != JsonValueKind.String) return false;
-        var text = value.GetString()!;
+        return value.ValueKind == JsonValueKind.String && IsIpText(value.GetString()!, rule);
+    }
+    private static bool IsIpText(string text, Rule rule)
+    {
         if (text.AsSpan().ContainsAnyExcept("0123456789abcdefABCDEF:.") || !IPAddress.TryParse(text, out var ip))
             return false;
         if (ip.AddressFamily == AddressFamily.InterNetwork)
