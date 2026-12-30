@@ -3,6 +3,26 @@ namespace LaravelDotnet.Validation;
 /// <summary>Composes the supported Laravel email syntax validation modes.</summary>
 public sealed class EmailValidationRule
 {
+    private static object? defaultPolicy;
+    public static EmailValidationRule Default() => Volatile.Read(ref defaultPolicy) switch
+    {
+        Func<EmailValidationRule?> factory => factory() ?? new(),
+        EmailValidationRule policy => policy,
+        _ => new()
+    };
+    public static EmailValidationRule Defaults() => Default();
+    public static void Defaults(EmailValidationRule policy)
+    {
+        ArgumentNullException.ThrowIfNull(policy);
+        Volatile.Write(ref defaultPolicy, policy);
+    }
+    public static void Defaults(Func<EmailValidationRule?> factory)
+    {
+        ArgumentNullException.ThrowIfNull(factory);
+        Volatile.Write(ref defaultPolicy, factory);
+    }
+    public static void ResetDefaults() => Volatile.Write(ref defaultPolicy, null);
+
     private Func<string, EmailDnsQuery, EmailDnsResponse>? dnsResolver;
     public EmailValidationRule ValidateMxRecord(Func<string, EmailDnsQuery, EmailDnsResponse> resolver)
     {

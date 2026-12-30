@@ -22,7 +22,14 @@ public sealed class FluentEmailReferenceTests
         var valid = row.GetProperty("valid").GetBoolean();
         var rules = JsonSerializer.Deserialize<Dictionary<string, string>>(row.GetProperty("rules").GetRawText())!;
         var input = row.GetProperty("input");
-        Assert.True(valid == (new JsonValidator(rules).Validate(input).Count == 0), $"Email declaration reference case {number}: {input}");
+        void Configure(JsonValidationOptions options)
+        {
+            options.Attributes["my_email"] = "my email";
+            if (row.TryGetProperty("customMessage", out var message)) options.Messages["my_email.email"] = message.GetString()!;
+        }
+        var errors = new JsonValidator(rules, Configure).Validate(input);
+        if (row.TryGetProperty("messages", out var messages)) Assert.Equal(messages.EnumerateArray().Select(message => message.GetString()), errors.All());
+        Assert.True(valid == (errors.Count == 0), $"Email declaration reference case {number}: {input}");
         var flags = row.GetProperty("policy");
         if (flags.ValueKind == JsonValueKind.Null) return;
         var policy = new EmailValidationRule();
@@ -32,8 +39,10 @@ public sealed class FluentEmailReferenceTests
         if (flags.GetProperty("nativeValidation").GetBoolean()) policy.WithNativeValidation();
         if (flags.GetProperty("nativeValidationWithUnicodeAllowed").GetBoolean()) policy.WithNativeValidation(true);
         Assert.Equal(rules["my_email"], policy.ToString());
-        var validator = new JsonValidator(new Dictionary<string, string> { ["my_email"] = "policy" }, options => options.CustomRules["policy"] = policy.ToJsonRule());
-        Assert.True(valid == (validator.Validate(input).Count == 0), $"Email builder reference case {number}: {input}");
+        var validator = new JsonValidator(new Dictionary<string, string> { ["my_email"] = "policy" }, options => { Configure(options); options.CustomRules["policy"] = policy.ToJsonRule(); });
+        var fluentErrors = validator.Validate(input);
+        if (row.TryGetProperty("messages", out var expectedMessages)) Assert.Equal(expectedMessages.EnumerateArray().Select(message => message.GetString()), fluentErrors.All());
+        Assert.True(valid == (fluentErrors.Count == 0), $"Email builder reference case {number}: {input}");
     }
 
     [Fact]
