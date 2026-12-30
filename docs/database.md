@@ -144,6 +144,8 @@ Configure paginator links with `SetPath("/users")`, `SetPageName("page")`, `Appe
 
 `ToDictionary()` and `ToJson()` expose Laravel-style pagination metadata, items, and navigation links. `LinkCollection()` returns previous/next links and a sliding page window with ellipses. Configure nearby page counts with `OnEachSide(3)`.
 
+`Cursor` stores ordered pagination parameters and a next/previous direction. `Encode()` creates a URL-safe token and `Cursor.FromEncoded(token)` decodes it, returning null for malformed tokens. `Parameter(name)` requires the named value to exist. Cursor query execution is still pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
