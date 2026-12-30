@@ -252,6 +252,8 @@ Use `mac_address` for six hexadecimal octets separated consistently by colons or
 
 The `hex_color` rule accepts CSS hexadecimal color strings with a leading `#` and three, four, six, or eight hexadecimal digits. For example, `#abc` and `#FF000080` both pass. Combine it with `required` to require a value.
 
+Build membership declarations with `new InRule("draft", "published").ToString()` or `new NotInRule("admin", "root").ToString()`. Constructors also accept a single enumerable, dictionary (values only), `Collection`, or `IArrayable`. They snapshot values and quote commas, double quotes, and newlines using Laravel's rule format. Enums follow the existing backing-value convention: numeric by default, or string names declared with `JsonStringEnumMemberName`. Inclusion keeps exact scalar spelling; exclusion retains the existing PHP-style numeric equality. These declarations compose with `"required|" + rule`; values containing pipe characters require a custom rule because the JSON declaration API uses pipe separators. [Laravel membership builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationInRuleTest.php)
+
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.
 
 ```csharp
