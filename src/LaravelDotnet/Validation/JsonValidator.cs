@@ -36,11 +36,13 @@ public sealed partial class JsonValidator
         public bool Array { get; } = Rules.Any(r => r.Kind == Rule.Array);
     }
     private readonly Field[] fields;
+    private sealed record ResolvedField(Field Field, string[] Path, JsonElement Value);
     private sealed class ValidationRun(JsonElement root, Field[] fields)
     {
         public JsonElement Root { get; } = root;
         public Field[] Fields { get; } = fields;
         public MessageBag Errors { get; } = new();
+        public List<ResolvedField> Resolved { get; } = [];
         public Dictionary<Field, List<DistinctValue>> DistinctValues { get; } = new();
         public HashSet<Rule> NumericComparisons { get; } = [];
         public bool IsNumeric(Field field) => field.Numeric || field.Rules.Any(check => NumericComparisons.Contains(check.Kind));
@@ -57,14 +59,16 @@ public sealed partial class JsonValidator
     private static Segment[] ParsePath(string path) => Regex.Split(path, @"(?<!\\)\.").Select(key =>
         new Segment(key.Replace(@"\.", ".").Replace(@"\*", "*"), key == "*")).ToArray();
 
-    public MessageBag Validate(JsonElement input)
+    public MessageBag Validate(JsonElement input) => RunValidation(input).Errors;
+
+    private ValidationRun RunValidation(JsonElement input)
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var run = new ValidationRun(input, fields);
         foreach (var field in fields)
             Visit(field, 0, new string[field.Path.Length], input, run);
-        return run.Errors;
+        return run;
     }
 
     public void ValidateOrThrow(JsonElement input)
@@ -215,6 +219,7 @@ public sealed partial class JsonValidator
     {
         if (depth == field.Path.Length)
         {
+            run.Resolved.Add(new ResolvedField(field, (string[])path.Clone(), value));
             ValidateField(field, path, value, run);
             return;
         }
