@@ -14,6 +14,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> AcceptanceCases() => ReadCases("native-acceptance.json");
     public static IEnumerable<object[]> ScalarCases() => ReadCases("native-scalar-validation.json");
     public static IEnumerable<object[]> ComparisonCases() => ReadCases("native-comparisons.json");
+    public static IEnumerable<object[]> DigitCases() => ReadCases("native-digits.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -41,6 +42,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(ComparisonCases))]
     public void NativeComparisonsMatchOriginalLaravelTests(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(DigitCases))]
+    public void NativeDigitsMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -249,6 +253,31 @@ public sealed class FilePresenceValidationTests
             var validator = new JsonValidator(new Dictionary<string, string> { ["upload"] = row.GetProperty("rules").GetProperty("upload").GetString()! });
             Assert.Equal(row.GetProperty("valid").GetBoolean(), validator.Validate(row.GetProperty("input")).Count == 0);
         }
+    }
+    [Fact]
+    public void DigitReplacersRetainAllParametersAndFailuresRespectBail()
+    {
+        var calls = 0; var replacements = 0;
+        foreach (var bail in new[] { false, true })
+        {
+            calls = 0;
+            var validator = new FileValidator(new Dictionary<string, string>
+            {
+                ["code"] = (bail ? "bail|" : "") + "digits_between:2,3,ignored|later"
+            }, options =>
+            {
+                options.CustomRules["later"] = new JsonValidationRule(_ => calls++);
+                options.Replacers["digits_between"] = context =>
+                {
+                    replacements++;
+                    Assert.Equal(new[] { "2", "3", "ignored" }, context.Parameters);
+                    return "Invalid " + context.Attribute;
+                };
+            });
+            Assert.Equal(new[] { "Invalid code" }, validator.Validate(new Dictionary<string, object?> { ["code"] = "1" }).All());
+            Assert.Equal(bail ? 0 : 1, calls);
+        }
+        Assert.Equal(2, replacements);
     }
     private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;
     private static object? Native(JsonElement value) => value.ValueKind switch

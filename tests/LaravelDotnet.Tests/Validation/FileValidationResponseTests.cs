@@ -13,6 +13,40 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task DigitCodesPreserveLeadingZerosAlongsideUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/code", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            Assert.Equal("0012", input.Input("code"));
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string> { ["code"] = "required|digits:4", ["document"] = "required|file" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        foreach (var code in new[] { "12a4", "１２３４", "123" })
+        {
+            using var form = new MultipartFormDataContent(); form.Add(new StringContent(code), "code");
+            form.Add(new StringContent("original content"), "document", "document.txt");
+            using var rejected = await client.PostAsync("/code", form);
+            Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+            var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+            Assert.Equal(new[] { "code" }, errors.Keys);
+            Assert.Equal(new[] { "The code field must be 4 digits." }, errors["code"]);
+        }
+        Assert.Equal(0, calls);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("0012"), "code");
+        good.Add(new StringContent("original content"), "document", "document.txt");
+        using var accepted = await client.PostAsync("/code", good);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task ScalarFieldsAndUploadedContentValidateTogether()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

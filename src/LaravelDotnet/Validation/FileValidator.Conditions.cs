@@ -13,6 +13,7 @@ internal sealed partial class FilePolicy
     private static string NativeRuleName(string name) => JsonValidator.NormalizeRuleName(name) switch
     {
         "bool" => "boolean", "int" => "integer",
+        "digitsbetween" => "digits_between", "mindigits" => "min_digits", "maxdigits" => "max_digits",
         "acceptedif" => "accepted_if", "declinedif" => "declined_if",
         "requiredifaccepted" => "required_if_accepted", "requiredifdeclined" => "required_if_declined",
         "prohibitedifaccepted" => "prohibited_if_accepted", "prohibitedifdeclined" => "prohibited_if_declined",
@@ -27,6 +28,7 @@ internal sealed partial class FilePolicy
     };
     internal static object? NativePlain(object? value) => value is JsonElement json ? JsonData.ConvertJson(json) : value;
     private static bool IsSizeComparison(string name) => name is "gt" or "gte" or "lt" or "lte";
+    private static bool IsDigitRule(string name) => name is "digits" or "digits_between" or "min_digits" or "max_digits";
     private static bool NativeAcceptance(object? value, bool accepted)
     {
         value = NativePlain(value);

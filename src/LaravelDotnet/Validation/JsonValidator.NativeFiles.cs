@@ -75,12 +75,16 @@ public sealed partial class JsonValidator
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;
         var comparison = kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte;
         if (comparison) references = parameters.Take(1).Select(parameter => ParsePath(parameter ?? "")).ToArray();
-        var limit = kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null;
+        var digits = name is "digits" or "digits_between" or "min_digits" or "max_digits";
+        if (digits) kind = Rule.SizeCheck;
+        // Digit rules compare raw parameters at runtime; the size record only carries message text here.
+        var limit = digits ? new SizeLimit(name, parameters[0]!, parameters[name == "digits_between" ? 1 : 0]!, DecimalSize.Parse("0")!, DecimalSize.Parse("0")!)
+            : kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null;
         var consent = name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined";
         var condition = !consent && kind is (Rule.RequiredIf or Rule.RequiredUnless or Rule.PresentIf or Rule.PresentUnless or Rule.MissingIf or Rule.MissingUnless or Rule.ProhibitedIf or Rule.ProhibitedUnless or Rule.AcceptedIf or Rule.DeclinedIf)
             ? new ValueCondition(ParsePath(parameters[0] ?? ""), parameters[1..]) : null;
         if (consent) references = parameters.Take(1).Select(parameter => ParsePath(parameter ?? "")).ToArray();
-        if (limit is not null) limit = limit with { LowerText = parameters[0]!, UpperText = parameters[^1]! };
+        if (limit is not null && !digits) limit = limit with { LowerText = parameters[0]!, UpperText = parameters[^1]! };
         var places = kind == Rule.Decimal ? new DecimalPlaces(0, 0, string.Join('-', parameters.Take(2))) : null;
         var check = new Check(kind, Size: limit, Others: references, Condition: condition, Places: places,
             Name: name, MessageParameters: parameters);
