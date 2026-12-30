@@ -150,6 +150,8 @@ Configure paginator links with `SetPath("/users")`, `SetPageName("page")`, `Appe
 
 `OrderBy("team").OrderByDesc("id").CursorPaginate(connection, perPage: 15, cursor: cursor)` traverses rows using bound lexicographic predicates and one look-ahead row. Select all ordering columns and include a unique tie-breaker. The method applies cursor filtering and ordering to the builder. Explicit column orders are required. Raw-order and selected-alias cursor expressions remain pending.
 
+Cursor ordering can reference selected aliases, including `SelectRaw("id + ? as rank", 10).OrderBy("rank")`. Cursor predicates use the original selected expression while cursor tokens retain the alias and selected value.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
