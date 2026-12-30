@@ -81,7 +81,7 @@ public sealed class FileValidator
 
 internal sealed partial class FilePolicy
 {
-    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false);
+    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null);
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
@@ -103,6 +103,7 @@ internal sealed partial class FilePolicy
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
+            if (name is "contains" or "doesnt_contain") return new Constraint(name, parameters, Content: new JsonValidator.ArrayContentRule(name == "doesnt_contain", colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])));
             if (name is "in" or "not_in") return new Constraint(name, parameters, Membership: new JsonValidator.MembershipRule(name == "not_in", colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])));
             if (name == "email") return new Constraint(name, parameters, Email: new JsonValidator.EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
             if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url" or "same" or "different" or "confirmed" or "in_array") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
@@ -182,6 +183,9 @@ internal sealed partial class FilePolicy
                 case "accepted": if (!NativeAcceptance(value, true)) error = "The :attribute field must be accepted."; break;
                 case "declined": if (!NativeAcceptance(value, false)) error = "The :attribute field must be declined."; break;
                 case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
+                case "contains" or "doesnt_contain":
+                    if (!rule.Content!.PassesNative(value)) error = rule.Name == "contains" ? "The :attribute field is missing a required value." : "The :attribute field must not contain any of the following: :values.";
+                    break;
                 case "in_array":
                     if (rule.Parameters.Length == 0) throw new ArgumentException("Validation rule in_array requires at least 1 parameters.");
                     if (!JsonValidator.NativeReferenceMembership(value, context.NativeInput, rule.Parameters[0])) error = "The :attribute field must exist in :other.";
@@ -286,7 +290,7 @@ internal sealed partial class FilePolicy
                     break;
             }
             if (error is null) continue;
-            context.FailNative(rule.Name, error, rule.Membership?.Parameters ?? references ?? rule.Parameters);
+            context.FailNative(rule.Name, error, rule.Membership?.Parameters ?? rule.Content?.Parameters ?? references ?? rule.Parameters);
             if (implicitPresence || bail) break;
         }
     }
