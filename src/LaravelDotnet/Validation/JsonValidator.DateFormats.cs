@@ -94,12 +94,7 @@ public sealed partial class JsonValidator
             if (text.Contains('\0')) return null;
             if (!Matches(firstComparison, text, false, out var local, out var zone)) return null;
             if (zone is null) return LocalDate(local, run.TimeZone);
-            if (zone.Value.Token is 'O' or 'P')
-            {
-                var offset = zone.Value.Text.Replace(":", "");
-                var seconds = (int.Parse(offset.AsSpan(1, 2), CultureInfo.InvariantCulture) * 60 + int.Parse(offset.AsSpan(3, 2), CultureInfo.InvariantCulture)) * 60;
-                return new(local.Ticks - (offset[0] == '-' ? -1L : 1L) * seconds * TimeSpan.TicksPerSecond);
-            }
+            if (TimezoneRule.TryFixedOffset(zone.Value.Text, out var fixedOffset)) return new(local.Ticks - (long)fixedOffset * TimeSpan.TicksPerSecond);
             if (zone.Value.Token == 'T' && TimezoneRule.AbbreviationOffset(zone.Value.Text) is { } abbreviationOffset)
                 return new(local.Ticks - (long)abbreviationOffset * TimeSpan.TicksPerSecond);
             try { return LocalDate(local, TimeZoneInfo.FindSystemTimeZoneById(zone.Value.Text)); }
@@ -128,12 +123,15 @@ public sealed partial class JsonValidator
                 if (token is 'e' or 'T' or 'O' or 'P')
                 {
                     zone = (token, input);
-                    if (token == 'e' && !TimezoneRule.ContainsIdentifier(input)) return false;
-                    if (token == 'T' && !TimezoneRule.ContainsAbbreviation(input)) return false;
+                    if (token == 'e' && !TimezoneRule.ContainsIdentifier(input) &&
+                        !(input.Length == 6 && input[3] == ':' && TimezoneRule.TryFixedOffset(input, out _))) return false;
+                    if (token == 'T' && !TimezoneRule.ContainsAbbreviation(input) &&
+                        !(input.Length == 8 && input.StartsWith("GMT", StringComparison.Ordinal) && TimezoneRule.TryFixedOffset(input, out _))) return false;
+                    if (strict && (input is "-00:00" or "GMT-0000")) return false;
                     if (token is 'O' or 'P')
                     {
                         var compact = input.Replace(":", "");
-                        if (int.Parse(compact.AsSpan(3, 2), CultureInfo.InvariantCulture) > 59 || compact == "-0000") return false;
+                        if (int.Parse(compact.AsSpan(3, 2), CultureInfo.InvariantCulture) > 59 || strict && compact == "-0000") return false;
                     }
                 }
                 if (token == '\0' || token is 'e' or 'T' or 'O' or 'P' or 'D' or 'l')

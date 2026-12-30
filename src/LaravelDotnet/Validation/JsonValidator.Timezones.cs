@@ -1,4 +1,5 @@
 using System.Collections.Frozen;
+using System.Globalization;
 using System.Text.Json;
 
 namespace LaravelDotnet.Validation;
@@ -41,6 +42,18 @@ public sealed partial class JsonValidator
         public static bool ContainsIdentifier(string identifier) => Zones.Keys.Contains(identifier, StringComparer.OrdinalIgnoreCase);
         public static bool ContainsAbbreviation(string abbreviation) => Abbreviations.Contains(abbreviation);
         public static int? AbbreviationOffset(string abbreviation) => AbbreviationOffsets.TryGetValue(abbreviation, out var value) ? value : null;
+
+        public static bool TryFixedOffset(string text, out int seconds)
+        {
+            seconds = 0;
+            if (text.StartsWith("GMT", StringComparison.Ordinal)) text = text[3..];
+            if (text.Length == 6 && text[3] == ':') text = text.Remove(3, 1);
+            if (text.Length != 5 || text[0] is not ('+' or '-')) return false;
+            if (!int.TryParse(text.AsSpan(1, 2), NumberStyles.None, CultureInfo.InvariantCulture, out var hour) ||
+                !int.TryParse(text.AsSpan(3, 2), NumberStyles.None, CultureInfo.InvariantCulture, out var minute) || minute > 59) return false;
+            seconds = (hour * 60 + minute) * 60 * (text[0] == '-' ? -1 : 1);
+            return true;
+        }
 
         private static FrozenDictionary<string, int> LoadAbbreviationOffsets()
         {
