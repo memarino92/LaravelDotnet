@@ -11,13 +11,17 @@ public sealed partial class ImageHeaderDimensionsReader : IImageDimensionsReader
         ArgumentNullException.ThrowIfNull(stream);
         Span<byte> header = stackalloc byte[32];
         if (!Read(stream, header[..2])) return null;
-        if (header[0] == 0xff && header[1] == 0xd8) return Jpeg(stream);
         if (!Read(stream, header[2..4])) return null;
+        if (header[..3].SequenceEqual(new byte[] { 0xff, 0xd8, 0xff }))
+        {
+            using var markers = new HeaderReplayStream(header[2..4].ToArray(), stream);
+            markers.StopRecording(); return Jpeg(markers);
+        }
         if (header[..4].SequenceEqual("II*\0"u8)) return Tiff(stream, bigEndian: false);
         if (header[..4].SequenceEqual("MM\0*"u8)) return Tiff(stream, bigEndian: true);
         if (header[..4].SequenceEqual(new byte[] { 0, 0, 1, 0 })) return Icon(stream);
         if (header[..4].SequenceEqual("FORM"u8)) return Iff(stream);
-        if (header[..4].SequenceEqual(new byte[] { 0xff, 0x4f, 0xff, 0x51 })) return Jpeg2000(stream);
+        if (header[..3].SequenceEqual(new byte[] { 0xff, 0x4f, 0xff })) return header[3] == 0x51 ? Jpeg2000(stream) : null;
         var count = 4;
         while (count < header.Length)
         {
@@ -26,25 +30,29 @@ public sealed partial class ImageHeaderDimensionsReader : IImageDimensionsReader
             count += read;
         }
         var bytes = header[..count];
-        if (count >= 22 && bytes[..4].SequenceEqual("8BPS"u8)) return new(U32(bytes[18..]), U32(bytes[14..]));
-        if (count >= 25 && bytes[0] == 0x89 && bytes[1..8].SequenceEqual("PNG\r\n\x1a\n"u8))
-            return new(U32(bytes[16..]), U32(bytes[20..]));
+        if (bytes[..3].SequenceEqual("8BP"u8)) return count >= 22 ? new(U32(bytes[18..]), U32(bytes[14..])) : null;
+        if (bytes[0] == 0x89 && bytes[1..3].SequenceEqual("PN"u8))
+            return count >= 25 && bytes[1..8].SequenceEqual("PNG\r\n\x1a\n"u8) ? new(U32(bytes[16..]), U32(bytes[20..])) : null;
         if (count >= 11 && bytes[..3].SequenceEqual("GIF"u8))
             return new(U16(bytes[6..]), U16(bytes[8..]));
-        if (count >= 26 && bytes[..2].SequenceEqual("BM"u8))
+        if (bytes[..2].SequenceEqual("BM"u8))
         {
+            if (count < 30) return null;
             var size = BinaryPrimitives.ReadUInt32LittleEndian(bytes[14..]);
             if (size == 12) return new(U16(bytes[18..]), U16(bytes[20..]));
-            if (size >= 40 && count >= 30) return new(BinaryPrimitives.ReadInt32LittleEndian(bytes[18..]), Math.Abs((long)BinaryPrimitives.ReadInt32LittleEndian(bytes[22..])));
+            if (size > 12 && (size <= 64 || size is 108 or 124)) return new(BinaryPrimitives.ReadUInt32LittleEndian(bytes[18..]), Math.Abs((long)BinaryPrimitives.ReadInt32LittleEndian(bytes[22..])));
+            return null;
         }
-        if (count >= 30 && bytes[..4].SequenceEqual("RIFF"u8) && bytes[8..12].SequenceEqual("WEBP"u8))
+        if (bytes[..3].SequenceEqual("RIF"u8))
         {
+            if (count < 30 || !bytes[8..12].SequenceEqual("WEBP"u8)) return null;
             if (bytes[12..16].SequenceEqual("VP8X"u8) && count >= 30)
                 return new(1 + U24(bytes[24..]), 1 + U24(bytes[27..]));
-            if (bytes[12..16].SequenceEqual("VP8L"u8) && bytes[20] == 0x2f)
+            if (bytes[12..16].SequenceEqual("VP8L"u8))
                 return new(1 + (bytes[21] | (bytes[22] & 0x3f) << 8), 1 + ((bytes[22] >> 6) | bytes[23] << 2 | (bytes[24] & 0xf) << 10));
-            if (bytes[12..16].SequenceEqual("VP8 "u8) && count >= 30 && bytes[23..26].SequenceEqual(new byte[] { 0x9d, 0x01, 0x2a }))
+            if (bytes[12..16].SequenceEqual("VP8 "u8))
                 return new(U16(bytes[26..]) & 0x3fff, U16(bytes[28..]) & 0x3fff);
+            return null;
         }
         using var replay = new HeaderReplayStream(bytes.ToArray(), stream);
         if (count >= 12 && bytes[..12].SequenceEqual(new byte[] { 0, 0, 0, 12, 0x6a, 0x50, 0x20, 0x20, 13, 10, 0x87, 10 }))

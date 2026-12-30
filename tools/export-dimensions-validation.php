@@ -156,6 +156,22 @@ $headers['invalid-xbm-leading-space'] = " #define a_width 31\n #define a_height 
 $headers['invalid-xbm-no-value'] = "#define a_width31\n#define a_height17\n";
 $headers['xbm-after-invalid-wbmp'] = "\0".str_repeat("\x80",100)."\0\0\n#define a_width 31\n#define a_height 17\n";
 $headers['xbm-define-without-space'] = "#definea_width 31\n#definea_height 17\n";
+foreach ([12,13,16,40,56,64,108,124,0,11,65,100,125,4294967295] as $size) {
+    $bmp = substr_replace($headers['bmp'],pack('V',$size),14,4);
+    if ($size === 12) $bmp = substr_replace($bmp,pack('vv',31,17),18,4);
+    $headers[($size >= 12 && ($size <= 64 || in_array($size,[108,124])) ? '' : 'invalid-').'bmp-dib-'.$size] = $bmp;
+}
+$headers['bmp-negative-width-height'] = substr_replace($headers['bmp'],pack('VV',4294967295,4294967279),18,8);
+$headers['psd-alternate-fourth-byte'] = substr_replace($headers['psd'],'X',3,1);
+$headers['webp-lossy-without-frame-sync'] = substr_replace($headers['webp-lossy'],"\0\0\0",23,3);
+$headers['webp-lossless-without-signature'] = substr_replace($headers['webp-lossless'],"\0",20,1);
+$headers['webp-alternate-riff-byte'] = substr_replace($headers['webp-extended'],'X',3,1);
+$headers['invalid-webp-unknown-format'] = substr_replace($headers['webp-extended'],'Q',15,1);
+$headers['invalid-jpc-with-xbm-tail'] = "\xff\x4f\xff\x52\n".$headers['xbm'];
+$headers['invalid-png-with-xbm-tail'] = "\x89PNQ\n".$headers['xbm'];
+$headers['invalid-bmp-with-xbm-tail'] = substr_replace($headers['bmp'],pack('V',0),14,4)."\n".$headers['xbm'];
+$headers['invalid-riff-with-xbm-tail'] = 'RIFF'.str_repeat("\0",8)."\n".$headers['xbm'];
+$headers['xbm-after-unrecognized-jpeg-prefix'] = "\xff\xd8not-a-jpeg\n".$headers['xbm'];
 $headerRows = [];
 foreach ($headers as $name=>$content) {
     if (str_starts_with($name, 'webp')) $content = str_pad($content, 32, "\0");
