@@ -230,6 +230,8 @@ Date casts `date`/`immutable_date` return midnight UTC `DateTimeOffset` values. 
 
 `WithBelongsTo<User>("user")` loads owners in one related query and caches matching model instances or null. Its default foreign key is the relation name plus the owner key, such as `user_id`. Supply foreign/owner keys and an optional related-query callback to customize matching. Multiple children of the same owner share the hydrated owner instance.
 
+Loaded models and model sequences are included recursively by `ToDictionary`/`ToJson`. Relation keys become snake case, and hidden/visible rules apply to the original relation names. Circular references serialize repeated models’ attributes without traversing their relations again.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
