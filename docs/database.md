@@ -244,6 +244,14 @@ Call `WithDefault()` before `GetResults()` on a `HasOne` or `BelongsTo` relation
 
 For eager loading, pass `defaultModel: ModelDefault<Profile>.WithAttributes(values)` or `ModelDefault<Profile>.Configure((profile, parent) => ...)` to `WithHasOne`; the same option applies to `WithBelongsTo`. `ModelDefault<T>.Empty` creates empty defaults, and `Factory` may return a replacement model or null to retain the initialized instance. Each parent gets its own default, initialized before matching; a fetched model replaces it when found. Default initialization never saves a row. [Laravel default-model tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentBelongsToTest.php)
 
+### Relationship aggregates
+
+`Model.Query<User>(connection).WithCount<Post>("posts").WithExists<Post>("posts").Get()` projects `posts_count` and boolean `posts_exists` attributes in the parent SQL query without loading posts. These typed methods use HasMany/HasOne foreign/local-key rules. Callbacks constrain the related query; override keys or pass `alias` for custom columns. Related soft-delete scopes and self-relation aliases apply.
+
+`WithSum<Post>("posts", "score")`, `WithAvg`, `WithMin`, and `WithMax` project numeric aggregates such as `posts_sum_score`. `WithAggregate` accepts an explicit supported function. Empty sets return zero for counts, false for existence, and null for other aggregates. Set custom parent selections before adding aggregates to preserve both projections. Aggregate aliases can be ordered and used in grouped HAVING queries, including pagination. [Laravel WithCount/WithExists tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentWithCountTest.php)
+
+`WithCasts(values)` adds query-time primitive/date/JSON casts to hydrated models. `model.MergeCasts(values)` changes them on an instance; runtime definitions override declared casts. Casts apply to original values, dirty comparisons, and serialization while raw attributes retain their stored values. WithExists adds a boolean cast automatically. The SQL builder also exposes `SelectSub(query, alias)` for parameterized scalar subquery projections.
+
 ### Relationship existence filters
 
 `Model.Query<User>(connection).WhereHasMany<Post>(posts => posts.Where("published", true)).Get()` filters parents using a correlated subquery. `WhereDoesntHaveMany` excludes matching parents. `WhereHasOne`/`WhereDoesntHaveOne` use the same foreign/local-key rules. Supply custom `foreignKey` and `localKey` values when required.

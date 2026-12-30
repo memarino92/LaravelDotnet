@@ -298,6 +298,7 @@ public partial class ModelQuery<T> where T : Model, new()
     public virtual T Create(IReadOnlyDictionary<string, object?> attributes)
     {
         var model = new T { EventDispatcher = EventDispatcher };
+        model.MergeCasts(queryCasts);
         model.Fill(attributes);
         PrepareForCreate(model);
         model.Save(connection, transaction);
@@ -309,5 +310,5 @@ public partial class ModelQuery<T> where T : Model, new()
 
     protected virtual string QualifyColumn(string column) => tableQualifier == modelTable ? column : Qualify(column);
 
-    protected virtual T Hydrate(IReadOnlyDictionary<string, object?> row) => Model.Hydrate<T>(row, EventDispatcher);
+    protected virtual T Hydrate(IReadOnlyDictionary<string, object?> row) => Model.Hydrate<T>(row, EventDispatcher, queryCasts);
 }

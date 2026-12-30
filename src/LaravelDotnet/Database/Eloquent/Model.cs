@@ -212,9 +212,10 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         new(connection, transaction);
 
     public static T Hydrate<T>(IReadOnlyDictionary<string, object?> values,
-        LaravelDotnet.Events.EventDispatcher? events = null) where T : Model, new()
+        LaravelDotnet.Events.EventDispatcher? events = null, IReadOnlyDictionary<string, string>? casts = null) where T : Model, new()
     {
         var model = new T();
+        if (casts is not null) model.MergeCasts(casts);
         model.SetRawAttributes(values, sync: true);
         model.Exists = true;
         model.EventDispatcher = events;
@@ -268,6 +269,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         var row = SetKeysForSaveQuery(new SqliteQueryBuilder(Table)).First(connection, transaction: transaction);
         if (row is null) return null;
         var model = NewInstanceForHydration();
+        model.MergeCasts(runtimeCasts);
         model.SetRawAttributes(row, sync: true);
         model.Exists = true;
         model.EventDispatcher = EventDispatcher;
@@ -319,6 +321,16 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];
     protected virtual IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>();
+    private readonly Dictionary<string, string> runtimeCasts = new(StringComparer.Ordinal);
+    public Model MergeCasts(IReadOnlyDictionary<string, string> casts)
+    {
+        ArgumentNullException.ThrowIfNull(casts);
+        MergeCachedAccessors();
+        foreach (var (key, cast) in casts) runtimeCasts[key] = cast;
+        accessorCache.Clear();
+        return this;
+    }
+    private bool TryCast(string key, out string cast) => runtimeCasts.TryGetValue(key, out cast!) || Casts.TryGetValue(key, out cast!);
     protected virtual IReadOnlyDictionary<string, IAttributeCast> CustomCasts => new Dictionary<string, IAttributeCast>();
     protected virtual IReadOnlyDictionary<string, ModelAttribute> AttributeAccessors => new Dictionary<string, ModelAttribute>();
     protected virtual IReadOnlyCollection<string> Appends => [];
@@ -461,7 +473,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
             StoreAccessorResult(key, accessor.Set(value));
             return this;
         }
-        if (CustomCasts.TryGetValue(key, out var custom))
+        if (!runtimeCasts.ContainsKey(key) && CustomCasts.TryGetValue(key, out var custom))
         {
             StoreAccessorResult(key, custom.Set(this, key, value, Snapshot(attributes)));
             return this;
@@ -482,7 +494,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
             attributes[segments[0]] = root.ToJsonString();
             return this;
         }
-        if (value is not null && Casts.TryGetValue(key, out var dateCast) &&
+        if (value is not null && TryCast(key, out var dateCast) &&
             dateCast is "date" or "datetime" or "immutable_date" or "immutable_datetime")
             value = AsDateTime(value).ToString(DateFormat, CultureInfo.InvariantCulture);
         if (value is not null && IsJsonCast(key)) value = JsonSerializer.Serialize(value);
@@ -530,9 +542,9 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
 
     private object? CastAttribute(string key, object? value, IReadOnlyDictionary<string, object?>? source = null)
     {
-        if (CustomCasts.TryGetValue(key, out var custom))
+        if (!runtimeCasts.ContainsKey(key) && CustomCasts.TryGetValue(key, out var custom))
             return custom.Get(this, key, value, source ?? Snapshot(attributes));
-        if (value is null || !Casts.TryGetValue(key, out var cast)) return value;
+        if (value is null || !TryCast(key, out var cast)) return value;
         var definition = cast.Split(':', 2);
         return definition[0] switch
         {
@@ -576,7 +588,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     private static IReadOnlyDictionary<string, object?> Snapshot(Dictionary<string, object?> values) =>
         new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new Dictionary<string, object?>(values, StringComparer.Ordinal));
 
-    private bool IsJsonCast(string key) => Casts.TryGetValue(key, out var cast) && cast is "array" or "json" or "object";
+    private bool IsJsonCast(string key) => TryCast(key, out var cast) && cast is "array" or "json" or "object";
 
     private static DateTimeOffset AsDateTime(object value) => value switch
     {

@@ -72,6 +72,36 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder SelectSub(SqliteQueryBuilder query, string alias)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        return AddSubqueryProjection(query, alias, "(" + query.ToSql() + ")");
+    }
+
+    internal void AddRelatedAggregate(SqliteQueryBuilder query, string alias, string function, string column)
+    {
+        if (function is not ("count" or "exists" or "sum" or "avg" or "min" or "max"))
+            throw new ArgumentException("Unsupported relationship aggregate.", nameof(function));
+        columns ??= [tableQualifier + ".*"];
+        var sql = function == "exists" ? "exists (" + query.CompileSelect("1", false) + ")"
+            : "(" + query.CompileSelect(function + "(" + (column == "*" ? "*" : Wrap(column)) + ")", false) + ")";
+        AddSubqueryProjection(query, alias, sql);
+    }
+
+    private SqliteQueryBuilder AddSubqueryProjection(SqliteQueryBuilder query, string alias, string sql)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(alias);
+        var expression = ImportSubquery(query, sql, value =>
+        {
+            var name = FormattableString.Invariant($"@s{selectValues.Count}");
+            selectValues.Add(value);
+            return name;
+        });
+        columns ??= [];
+        columns.Add(expression + " as " + Quote(alias));
+        return this;
+    }
+
     public string ToSql() => CompileProjection(columns);
 
     private string CompileProjection(IEnumerable<string>? selected)
@@ -405,8 +435,9 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
-    private string ImportSubquery(SqliteQueryBuilder query, string sql)
+    private string ImportSubquery(SqliteQueryBuilder query, string sql, Func<object?, string>? bind = null)
     {
+        bind ??= Bind;
         var values = query.bindings.ToDictionary(pair => pair.Name, pair => (object?)pair.Value, StringComparer.Ordinal);
         for (var i = 0; i < query.selectValues.Count; i++) values[FormattableString.Invariant($"@s{i}")] = query.selectValues[i];
         for (var i = 0; i < query.groupValues.Count; i++) values[FormattableString.Invariant($"@g{i}")] = query.groupValues[i];
@@ -418,7 +449,7 @@ public sealed class SqliteQueryBuilder(string table)
         return Regex.Replace(sql, tokens, match =>
         {
             if (!match.Value.StartsWith('@') || !values.TryGetValue(match.Value, out var value)) return match.Value;
-            if (!imported.TryGetValue(match.Value, out var name)) imported[match.Value] = name = Bind(value);
+            if (!imported.TryGetValue(match.Value, out var name)) imported[match.Value] = name = bind(value);
             return name;
         });
     }
