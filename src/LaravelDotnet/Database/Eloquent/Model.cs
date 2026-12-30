@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDictionary<string, object?>
+public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDictionary<string, object?>
 {
     public IEnumerable<string> Keys => ToDictionary().Keys;
     public IEnumerable<object?> Values => ToDictionary().Values;
@@ -17,7 +17,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
     public virtual string RouteKeyName => KeyName;
     public object? GetRouteKey(string? bindingField = null) => GetAttribute(bindingField ?? RouteKeyName);
-    private readonly Dictionary<string, object?> accessorCache = new(StringComparer.Ordinal);
+    private Dictionary<string, object?> accessorCache = new(StringComparer.Ordinal);
     private bool mergingAccessors;
 
     private void MergeCachedAccessors()
@@ -41,7 +41,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
         }
         else attributes[key] = result;
     }
-    private readonly Dictionary<string, object?> relations = new(StringComparer.Ordinal);
+    private Dictionary<string, object?> relations = new(StringComparer.Ordinal);
 
     public Model SetRelation(string name, object? value)
     {
@@ -120,6 +120,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
 
     private bool FireEvent(string name, bool halt = true)
     {
+        if (quietEventDepth > 0) return true;
         var eventName = "eloquent." + name + ": " + GetType().FullName;
         if (halt) return EventDispatcher?.Until(eventName, this) is not false;
         EventDispatcher?.Dispatch(eventName, this);
@@ -241,6 +242,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
             else query.Insert(connection, GetAttributes(), transaction);
             Exists = true;
             WasRecentlyCreated = true;
+            RefreshSavedAttributes(connection, transaction);
             FireEvent("created", false);
         }
         else
@@ -253,6 +255,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
                 if (dirty.Count > 0)
                 {
                     SetKeysForSaveQuery(query).Update(connection, dirty, transaction);
+                    RefreshSavedAttributes(connection, transaction);
                     SyncChanges();
                     FireEvent("updated", false);
                 }
@@ -321,7 +324,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];
     protected virtual IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>();
-    private readonly Dictionary<string, string> runtimeCasts = new(StringComparer.Ordinal);
+    private Dictionary<string, string> runtimeCasts = new(StringComparer.Ordinal);
     public Model MergeCasts(IReadOnlyDictionary<string, string> casts)
     {
         ArgumentNullException.ThrowIfNull(casts);
@@ -334,7 +337,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     protected virtual IReadOnlyDictionary<string, IAttributeCast> CustomCasts => new Dictionary<string, IAttributeCast>();
     protected virtual IReadOnlyDictionary<string, ModelAttribute> AttributeAccessors => new Dictionary<string, ModelAttribute>();
     protected virtual IReadOnlyCollection<string> Appends => [];
-    private readonly HashSet<string> appended = new(StringComparer.Ordinal);
+    private HashSet<string> appended = new(StringComparer.Ordinal);
 
     public Model Append(params string[] names)
     {
