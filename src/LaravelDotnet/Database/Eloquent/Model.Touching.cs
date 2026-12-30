@@ -21,6 +21,7 @@ public abstract partial class Model
         ArgumentException.ThrowIfNullOrEmpty(name);
         ArgumentNullException.ThrowIfNull(connection);
         var relation = BuildRelationship(name, connection, transaction);
+        if (relation is INamedModelRelation named) named.SetRelationName(name);
         relation.EventDispatcher ??= EventDispatcher;
         return relation;
     }

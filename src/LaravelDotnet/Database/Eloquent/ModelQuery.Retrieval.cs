@@ -67,7 +67,7 @@ public partial class ModelQuery<T> where T : Model, new()
         return NewModelInstance(values, prepare: true);
     }
 
-    private T NewModelInstance(IReadOnlyDictionary<string, object?> attributes, bool prepare = false)
+    protected T NewModelInstance(IReadOnlyDictionary<string, object?> attributes, bool prepare = false)
     {
         var model = new T { EventDispatcher = EventDispatcher };
         model.MergeCasts(queryCasts);
