@@ -7,6 +7,32 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void CreatesTablesFromTypedBlueprints()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Create("users", table =>
+        {
+            table.Id();
+            table.String("name").Default("O'Reilly");
+            table.Boolean("active").Default(true);
+            table.Text("notes").Nullable();
+            table.DateTime("created_at").Default(new SqlExpression("CURRENT_TIMESTAMP"));
+        });
+        var columns = schema.GetColumns("users");
+        Assert.Equal("varchar", columns[1].Type);
+        Assert.Equal("'O''Reilly'", columns[1].Default);
+        Assert.True(columns[3].Nullable);
+        Assert.Equal("CURRENT_TIMESTAMP", columns[4].Default);
+        using var command = db.CreateCommand();
+        command.CommandText = "insert into users default values; select name from users";
+        Assert.Equal("O'Reilly", command.ExecuteScalar());
+        Assert.Throws<InvalidOperationException>(() => schema.Create("empty", _ => { }));
+        Assert.False(schema.HasTable("empty"));
+    }
+
+    [Fact]
     public void RenamesAndDropsQuotedTablesWithinTransactions()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
