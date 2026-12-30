@@ -132,6 +132,28 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void TraversesCursorPagesWithMixedColumnDirections()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(id, team); insert into users values (1,'a'), (2,'a'), (3,'b'), (4,'b'), (5,'c')";
+        setup.ExecuteNonQuery();
+        SqliteQueryBuilder Users() => new SqliteQueryBuilder("users").OrderBy("team").OrderByDesc("id");
+        var first = Users().CursorPaginate(db, 2);
+        Assert.Equal(new object?[] { 2L, 1L }, first.Items.Select(row => row["id"]));
+        var second = Users().CursorPaginate(db, 2, first.NextCursor);
+        Assert.Equal(new object?[] { 4L, 3L }, second.Items.Select(row => row["id"]));
+        var last = Users().CursorPaginate(db, 2, second.NextCursor);
+        Assert.Equal(5L, Assert.Single(last.Items)["id"]);
+        Assert.Null(last.NextCursor);
+        var previous = Users().CursorPaginate(db, 2, second.PreviousCursor);
+        Assert.Equal(new object?[] { 2L, 1L }, previous.Items.Select(row => row["id"]));
+        Assert.Null(previous.PreviousCursor);
+        Assert.Throws<InvalidOperationException>(() => new SqliteQueryBuilder("users").CursorPaginate(db));
+    }
+
+    [Fact]
     public void PaginatesGroupedResultsWithTotals()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
