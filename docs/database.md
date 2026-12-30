@@ -130,6 +130,8 @@ Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. Fo
 
 `WhereRowValues(["last_update", "order_number"], "<", [1, 2])` compares a row tuple to bound values. `OrWhereRowValues` joins with OR. Column and value counts must match and be positive.
 
+`new SqlExpression("last_update + 1")` represents trusted SQL used as a comparison value. It is embedded directly by WHERE and HAVING comparisons and row tuples, while surrounding ordinary values remain bound parameters. Construct expressions from application SQL.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

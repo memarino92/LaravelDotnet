@@ -345,6 +345,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     private string Bind(object? value)
     {
+        if (value is SqlExpression expression) return expression.Sql;
         var name = FormattableString.Invariant($"@p{whereBindingOffset + bindings.Count}");
         bindings.Add((name, value ?? DBNull.Value));
         return name;
@@ -756,6 +757,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     private string BindHaving(object? value)
     {
+        if (value is SqlExpression expression) return expression.Sql;
         var name = FormattableString.Invariant($"@h{havingBindingOffset + havingValues.Count}");
         havingValues.Add(value);
         return name;
