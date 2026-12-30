@@ -17,15 +17,17 @@ public abstract class HasOneOrManyThroughRelation<T, TThrough> : ModelQuery<T>
     internal string QualifiedFirstKey => throughAlias + "." + FirstKey;
 
     protected HasOneOrManyThroughRelation(Model parent, DbConnection connection, string? firstKey, string? secondKey,
-        string? localKey, string? secondLocalKey, DbTransaction? transaction, bool constrainParent) : base(connection, transaction)
+        string? localKey, string? secondLocalKey, DbTransaction? transaction, bool constrainParent,
+        string? queryAlias = null, string scopePath = "r", string? outerQualifier = null) : base(connection, transaction, queryAlias, scopePath)
     {
         Parent = parent;
         FirstKey = firstKey ?? parent.GetForeignKey();
         SecondKey = secondKey ?? ThroughParent.GetForeignKey();
         LocalKey = localKey ?? parent.KeyName;
         SecondLocalKey = secondLocalKey ?? ThroughParent.KeyName;
-        relatedTable = new T().Table;
-        throughAlias = relatedTable == ThroughParent.Table ? "laravel_through" : ThroughParent.Table;
+        relatedTable = QueryTable;
+        throughAlias = relatedTable == ThroughParent.Table || outerQualifier == ThroughParent.Table
+            ? "laravel_through_" + scopePath : ThroughParent.Table;
         var joinedTable = throughAlias == ThroughParent.Table ? ThroughParent.Table : ThroughParent.Table + " as " + throughAlias;
         QueryBuilder.Join(joinedTable, throughAlias + "." + SecondLocalKey, relatedTable + "." + SecondKey)
             .Select(relatedTable + ".*");

@@ -268,6 +268,8 @@ Callback limits and offsets remain part of count subqueries as in Laravel. They 
 
 Soft-deleted intermediate rows are excluded independently of related-model soft deletes. `WithTrashedParents()` includes them; pass false to restore filtering. `WithTrashed` and `OnlyTrashed` still apply to the related model. Use qualified columns when names overlap across the join. These relationships query the existing intermediate graph; create or change its links through the corresponding direct relationships. [Laravel through relationship tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Database/DatabaseEloquentHasManyThroughIntegrationTest.php)
 
+`WhereHasManyThrough<Post, User>`/`WhereDoesntHaveManyThrough` and `WhereHasOneThrough<Post, User>`/`WhereDoesntHaveOneThrough` filter far parents without loading related rows. Supply a relationship callback, the four optional key overrides, and optional count comparisons. Callbacks support related constraints, nested relationships, and `WithTrashedParents`; intermediate and related soft-delete scopes remain independent. Self-through queries alias conflicting related/intermediate tables before correlation.
+
 ### Polymorphic child relationships
 
 `post.MorphMany<Comment>(connection, "commentable")` constrains both `commentable_id` and `commentable_type`. `MorphOne` offers the same query and persistence operations, with `GetResults()` returning one match or null. Both support `Create`, `CreateMany`, `Save`, `SaveMany`, inverse-parent caching, and caller-owned transactions. Writes assign both parent fields after guarded filling. Override the type/ID column names and local key for custom schemas.
