@@ -1,5 +1,9 @@
 # HTTP requests
 
+## CSRF protection
+
+Register `AddLaravelCsrf()` and apply `WithCsrfProtection()` to endpoints that require token validation. `HttpContext.CsrfToken()` obtains a request token, stores its antiforgery cookie, and exposes an XSRF-TOKEN cookie. Send the token in X-CSRF-TOKEN for unsafe requests. Invalid tokens return HTTP 419 before the handler runs. GET, HEAD, and OPTIONS bypass validation. ASP.NET Core manages token generation and validation.
+
 `RequestInput.Collect()` collects the combined input. Pass one dotted path to collect its value, or an array of paths to collect the selected fields with their keys.
 
 `input.Fluent("user")` copies a nested input map or list into Fluent attributes. Missing and null fields return an empty instance or the supplied fallback map. Call `input.Fluent()` for all input fields or pass an array of field paths to select a subset.
