@@ -254,7 +254,11 @@ Each related model loads a `Pivot` in its `pivot` relation. `WithPivot("flag")` 
 
 `WithTimestamps()` adds and loads `created_at` and `updated_at`; optional column names configure custom timestamps. Set the relationship's `TimeProvider` for deterministic clocks. `Create(attributes, pivotAttributes)` creates and attaches a related model; `Save(model, pivotAttributes)` saves and attaches an existing instance, returning null if saving is cancelled. These writes use the supplied transaction and do not refresh cached relationship collections. They do not create an implicit transaction or suppress duplicate links; configure pivot uniqueness and caller-owned transactions as needed. [Laravel many-to-many tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Integration/Database/EloquentBelongsToManyTest.php)
 
-Many-to-many eager loading, synchronization, custom pivot subclasses, and touching related timestamps remain pending.
+`Sync(idsOrModels)` makes the current parent's pivot links match a sequence, returning `PivotChanges` with `Attached`, `Detached`, and `Updated` IDs. `SyncWithoutDetaching` preserves unlisted links. `SyncRecords([new PivotRecord(id, attributes)])` supplies per-ID pivot attributes; repeated IDs use the final attributes. `SyncWithPivotValues(ids, attributes)` applies shared attributes to new and existing links. An empty sync removes current links unless detaching is disabled; the disabled case returns without querying.
+
+`Toggle(idsOrModels)` removes requested existing links and attaches requested missing ones. `ToggleRecords` accepts per-ID attributes for new links. It returns attached/detached IDs. Sync and toggle honor pivot filters, preserve other parents' links, and use the supplied transaction. They do not create an implicit transaction: wrap the operation in a caller-owned transaction when a failure must roll back all changes. Change reports serialize with Laravel's lowercase keys.
+
+Many-to-many eager loading, custom pivot subclasses, and touching related timestamps remain pending.
 
 Loaded models and model sequences are included recursively by `ToDictionary`/`ToJson`. Relation keys become snake case, and hidden/visible rules apply to the original relation names. Circular references serialize repeated models’ attributes without traversing their relations again.
 
