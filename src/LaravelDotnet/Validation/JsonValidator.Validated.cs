@@ -5,6 +5,14 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
+    /// <summary>Validates and returns a detached container with typed access and field-selection helpers.</summary>
+    public ValidatedInput Safe(JsonElement input, bool excludeUnvalidatedArrayKeys = false) =>
+        new(Validated(input, excludeUnvalidatedArrayKeys));
+
+    /// <summary>Validates and selects only the named validated fields.</summary>
+    public Dictionary<string, object?> Safe(JsonElement input, string[] keys, bool excludeUnvalidatedArrayKeys = false) =>
+        Safe(input, excludeUnvalidatedArrayKeys).Only(keys);
+
     /// <summary>Validates once, throws on errors, and returns only values addressed by the rules.</summary>
     /// <param name="input">The JSON object or array to validate.</param>
     /// <param name="excludeUnvalidatedArrayKeys">Restrict array/list parents with child rules to those child values.</param>

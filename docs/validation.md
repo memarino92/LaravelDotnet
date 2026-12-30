@@ -60,6 +60,20 @@ Place exclusions before rules whose errors they should prevent. Earlier failures
 
 `WithJsonValidation` checks the bound JSON and returns field errors. Use `Validated(...)` when consuming the filtered values; the endpoint filter leaves the handler's original input intact.
 
+`JsonValidator.Safe(input)` runs validation once and wraps the result in `LaravelDotnet.Support.ValidatedInput`. It throws the same validation exception as `Validated(...)` and accepts the same `excludeUnvalidatedArrayKeys` option. Use `Safe(input, ["name", "profile.age"])` to return only selected validated fields as a dictionary.
+
+```csharp
+var safe = validator.Safe(input, excludeUnvalidatedArrayKeys: true);
+var name = safe.String("name");
+var age = safe.Integer("profile.age", fallback: null, strict: true);
+var selected = safe.Only("name", "profile.age");
+var withSource = safe.Merge(new Dictionary<string, object?> { ["source"] = "web" });
+```
+
+`ValidatedInput` provides dotted and wildcard `Input(...)` access, `All`, `Only`, `Except`, presence/filled checks and their conditional callbacks. `All("missing")` includes that field as null; `Only("missing")` omits it. `Merge` returns a new container, replaces root values rather than recursively merging them, and renumbers numeric root keys. Indexer writes and `Remove` target literal root keys; indexer reads use dotted input lookup. `Append(value)` or a null index appends at the next numeric key, retaining the index history after removals. You can also enumerate the container or call `ToDictionary` and `ToJson`.
+
+Typed access includes `String`/`Str`, `Boolean`, `Integer`, `Float`, `Clamp`, `Uuid`, `Ulid`, `Enum<T>`, `Enums<T>`, `Array`, and `Collect`. Scalar readers support the same strict flags and defaults as `Fluent`; enum string values use `JsonStringEnumMemberName` attributes. `File` accepts ASP.NET Core `IFormFile` values when a container is constructed from already validated application data. Containers and selected results copy nested arrays and dictionaries, and mutations do not rerun validation. Date and interval readers remain separate port work.
+
 Use `json` for a field containing encoded JSON, such as the string `"[1,2,3]"`. The rule also accepts JSON numbers and `true` through Laravel's scalar conversion. `Str.IsJson(value)` checks JSON text directly and requires a string.
 
 `prohibits:email_address,emails` on `email` requires both other fields to be absent or empty whenever `email` is nonempty. It works with dotted references and corresponding wildcard rows.
