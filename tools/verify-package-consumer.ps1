@@ -37,6 +37,7 @@ var file = new FormFile(stream, 0, stream.Length, "x", "misleading.png") { Heade
 if (!new FileValidationRule().Types("txt", "text/plain").Passes(file)) throw new Exception("Packaged content detection failed.");
 if (new FileValidationRule().Types("png").Passes(file)) throw new Exception("Packaged content detection trusted the filename or header.");
 if (!new FileValidationRule().Encoding("UTF-8").Passes(file)) throw new Exception("Packaged encoding validation rejected UTF-8 text.");
+if (!new FileValidationRule().Rules("present", "filled").Passes(file) || new FileValidationRule().Rules("prohibited").Passes(file)) throw new Exception("Packaged file presence rules failed.");
 using var invalidText = new MemoryStream(new byte[] { 0xf0, 0x28, 0x8c, 0x28 });
 var invalidFile = new FormFile(invalidText, 0, invalidText.Length, "x", "invalid.txt");
 if (new FileValidationRule().Encoding("UTF-8").Passes(invalidFile)) throw new Exception("Packaged encoding validation accepted invalid UTF-8.");
@@ -66,7 +67,7 @@ FileValidationRule.Defaults(() => new FileValidationRule().Max(0));
 try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packaged file defaults failed."); }
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
-Console.WriteLine("Verified content detection, encoding tables, native/database assets and stream ownership through the NuGet package.");
+Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')
 dotnet restore $project --configfile (Join-Path $projectDirectory 'NuGet.config') --packages (Join-Path $PackageDirectory 'packages')
 dotnet run --project $project --configuration Release --no-restore

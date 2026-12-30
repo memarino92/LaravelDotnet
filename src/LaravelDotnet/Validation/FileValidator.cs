@@ -82,7 +82,7 @@ internal sealed class FilePolicy
             var colon = token.IndexOf(':');
             var name = AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString());
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "nullable" or "bail" or "sometimes"))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes"))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, [], applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -112,6 +112,11 @@ internal sealed class FilePolicy
         if (missing && sometimes) return;
         var blank = value is string text && text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty;
         var file = value as IFormFile;
+        bool Empty()
+        {
+            var emptyJson = value is JsonElement json && (json.ValueKind == JsonValueKind.Array && json.GetArrayLength() == 0 || json.ValueKind == JsonValueKind.Object && !json.EnumerateObject().Any());
+            return missing || value is null || blank || emptyJson || Arr.Accessible(value) && !Arr.Entries(value!).Any();
+        }
         var detected = false;
         string? mimeType = null;
         var dimensionsRead = false;
@@ -135,13 +140,25 @@ internal sealed class FilePolicy
                 continue;
             }
             if (rule.Name is "bail" or "nullable" or "sometimes") continue;
-            if (rule.Name != "required" && (missing || blank || nullable && value is null)) continue;
+            var implicitPresence = rule.Name is "required" or "present" or "filled" or "missing";
+            if (!implicitPresence && (missing || blank || nullable && value is null)) continue;
             string? error = null;
             switch (rule.Name)
             {
                 case "required":
-                    var emptyJson = value is JsonElement json && (json.ValueKind == JsonValueKind.Array && json.GetArrayLength() == 0 || json.ValueKind == JsonValueKind.Object && !json.EnumerateObject().Any());
-                    if (missing || value is null || blank || emptyJson || Arr.Accessible(value) && !Arr.Entries(value!).Any()) error = "The :attribute field is required.";
+                    if (Empty()) error = "The :attribute field is required.";
+                    break;
+                case "present":
+                    if (missing) error = "The :attribute field must be present.";
+                    break;
+                case "filled":
+                    if (!missing && Empty()) error = "The :attribute field must have a value.";
+                    break;
+                case "missing":
+                    if (!missing) error = "The :attribute field must be missing.";
+                    break;
+                case "prohibited":
+                    if (!Empty()) error = "The :attribute field is prohibited.";
                     break;
                 case "file": if (file is null) error = "The :attribute field must be a file."; break;
                 case "extensions":
@@ -209,7 +226,7 @@ internal sealed class FilePolicy
             }
             if (error is null) continue;
             context.FailNative(rule.Name, error, rule.Parameters);
-            if (rule.Name == "required" || bail) break;
+            if (implicitPresence || bail) break;
         }
     }
     private static readonly HashSet<string> BlockedPhp = new(StringComparer.Ordinal) { "php", "php3", "php4", "php5", "php7", "php8", "phtml", "phar" };
