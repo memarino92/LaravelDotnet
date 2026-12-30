@@ -1257,7 +1257,7 @@ public sealed class SqliteQueryBuilder(string table)
         {
             if (values?.ContainsKey(column) == true) continue;
             var name = FormattableString.Invariant($"@set{assignments.Count}");
-            var field = Wrap(column);
+            var field = Wrap(column[(column.LastIndexOf('.') + 1)..]);
             assignments.Add($"{field} = {field} {operation} {name}");
             AddParameter(command, name, amount.ToString("G29", System.Globalization.CultureInfo.InvariantCulture));
         }
@@ -1265,7 +1265,7 @@ public sealed class SqliteQueryBuilder(string table)
         foreach (var (column, value) in values)
         {
             var name = FormattableString.Invariant($"@set{assignments.Count}");
-            assignments.Add($"{Wrap(column)} = {name}");
+            assignments.Add($"{Wrap(column[(column.LastIndexOf('.') + 1)..])} = {name}");
             AddParameter(command, name, value);
         }
         command.CommandText = $"update {from} set {string.Join(", ", assignments)}{filter}";
