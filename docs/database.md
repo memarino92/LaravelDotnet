@@ -220,6 +220,8 @@ Set a model’s `EventDispatcher` to observe `eloquent.saving: Full.Type.Name` a
 
 `model.ToDictionary()` and `ToJson()` serialize cast attribute values. Override protected `Hidden` or `Visible` collections to control output. `SetHidden`, `SetVisible`, `MakeHidden`, and `MakeVisible` change visibility on an instance while retaining its raw attributes. Relationship serialization and appended accessors remain pending.
 
+Date casts `date`/`immutable_date` return midnight UTC `DateTimeOffset` values. `datetime`/`immutable_datetime` return timestamps, and `timestamp` returns Unix seconds. Date/time assignments accept .NET date values and Unix-second integers, storing database-formatted strings. Override `DateFormat` with a .NET format string when required. Custom per-cast date formats remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
