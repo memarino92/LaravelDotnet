@@ -7,6 +7,31 @@ namespace LaravelDotnet.Validation;
 /// <summary>A composable password policy with an optional application compromise verifier.</summary>
 public sealed class PasswordValidationRule(int minimum = 8)
 {
+    private static object? defaultPolicy;
+    private bool required, sometimes;
+    /// <summary>Gets the configured policy, or a fresh eight-character policy.</summary>
+    public static PasswordValidationRule Default() => Volatile.Read(ref defaultPolicy) switch
+    {
+        Func<PasswordValidationRule?> factory => factory() ?? new(),
+        PasswordValidationRule policy => policy,
+        _ => new()
+    };
+    public static PasswordValidationRule Defaults() => Default();
+    public static void Defaults(PasswordValidationRule policy)
+    {
+        ArgumentNullException.ThrowIfNull(policy);
+        Volatile.Write(ref defaultPolicy, policy);
+    }
+    public static void Defaults(Func<PasswordValidationRule?> factory)
+    {
+        ArgumentNullException.ThrowIfNull(factory);
+        Volatile.Write(ref defaultPolicy, factory);
+    }
+    /// <summary>Restores the unconfigured eight-character default.</summary>
+    public static void ResetDefaults() => Volatile.Write(ref defaultPolicy, null);
+    public static PasswordValidationRule Required() { var policy = Default(); policy.required = true; return policy; }
+    public static PasswordValidationRule Sometimes() { var policy = Default(); policy.sometimes = true; return policy; }
+
     private readonly int minimum = Math.Max(1, minimum);
     private int? maximum;
     private Func<string, int, bool>? compromiseVerifier;
@@ -81,7 +106,8 @@ public sealed class PasswordValidationRule(int minimum = 8)
         if (letters) checks.Add(("letters", text => text.EnumerateRunes().Any(Rune.IsLetter), "must contain at least one letter."));
         if (symbols) checks.Add(("symbols", HasSymbol, "must contain at least one symbol."));
         if (numbers) checks.Add(("numbers", text => text.EnumerateRunes().Any(Rune.IsNumber), "must contain at least one number."));
-        var declaration = "string|min:" + minimum.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        var isRequired = required;
+        var declaration = (required ? "required|" : "") + (sometimes ? "sometimes|" : "") + "string|min:" + minimum.ToString(System.Globalization.CultureInfo.InvariantCulture);
         if (maximum is not null and not 0) declaration += "|max:" + maximum.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
         foreach (var check in checks) declaration += "|password_" + check.Name;
         var verifier = compromiseVerifier;
@@ -118,10 +144,10 @@ public sealed class PasswordValidationRule(int minimum = 8)
         });
         return new JsonValidationRule(context =>
         {
-            using var input = JsonDocument.Parse("{\"password\":" + context.Value.GetRawText() + "}");
+            using var input = JsonDocument.Parse(context.Value.ValueKind == JsonValueKind.Undefined ? "{}" : "{\"password\":" + context.Value.GetRawText() + "}");
             var errors = child.Validate(input.RootElement);
             if (errors.Count == 0 && breach is not null) errors = breach.Validate(input.RootElement);
             foreach (var message in errors.All()) context.Fail(message);
-        }) { MessageName = "password" };
+        }, implicitRule: isRequired) { MessageName = "password" };
     }
 }
