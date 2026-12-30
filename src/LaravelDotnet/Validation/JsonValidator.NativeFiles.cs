@@ -1,0 +1,48 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using LaravelDotnet.Support;
+using Microsoft.AspNetCore.Http;
+
+namespace LaravelDotnet.Validation;
+
+public sealed partial class JsonValidator
+{
+    private sealed class FileProjectionConverter : JsonConverter<IFormFile>
+    {
+        public override bool CanConvert(Type typeToConvert) => typeof(IFormFile).IsAssignableFrom(typeToConvert);
+        public override IFormFile Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotSupportedException();
+        public override void Write(Utf8JsonWriter writer, IFormFile value, JsonSerializerOptions options) => writer.WriteNullValue();
+    }
+    private static readonly JsonSerializerOptions FileProjectionOptions = new() { Converters = { new FileProjectionConverter() } };
+
+    // The projection supplies container paths only. File policies receive original native values; streams are never serialized.
+    internal MessageBag ValidateFiles(IReadOnlyDictionary<string, object?> input)
+    {
+        var projection = JsonSerializer.SerializeToElement(input, FileProjectionOptions);
+        return RunValidation(projection, nativeInput: input).Errors;
+    }
+    private static object? ReadNativeValue(object? root, string[] path)
+    {
+        if (root is null) return null;
+        object? current = root;
+        foreach (var key in path)
+            if (!Arr.TryKey(current, key, out current)) return null;
+        return current;
+    }
+    private static string FormatNativeFailure(string name, string fallback, string?[] parameters, object? nativeValue,
+        Field source, string[] path, JsonElement value, ValidationRun run)
+    {
+        var kind = name switch { "required" => Rule.Required, "extensions" => Rule.Extensions, "min" or "max" or "size" or "between" => Rule.SizeCheck, _ => Rule.File };
+        var check = new Check(kind, Size: kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null,
+            Name: name, MessageParameters: parameters);
+        var field = nativeValue is IFormFile ? new Field(source.Path, [new Check(Rule.File)], false) : source;
+        return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true);
+    }
+    internal static string[] ParseFileParameters(string text) => ParseChoiceFields(text).Select(value => value ?? "").ToArray();
+    internal static decimal NativeFileMeasure(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.Array => value.GetArrayLength(),
+        JsonValueKind.Object => value.EnumerateObject().Count(),
+        _ => (TextOrNumber(value) ?? (value.ValueKind == JsonValueKind.True ? "1" : "")).EnumerateRunes().Count()
+    };
+}

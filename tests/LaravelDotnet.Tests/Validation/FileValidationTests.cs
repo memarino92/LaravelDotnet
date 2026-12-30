@@ -1,0 +1,100 @@
+using System.Text.Json;
+using LaravelDotnet.Validation;
+using Microsoft.AspNetCore.Http;
+using Xunit;
+
+namespace LaravelDotnet.Tests.Validation;
+
+public sealed class FileValidationTests
+{
+    public static IEnumerable<object[]> LaravelCases()
+    {
+        using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "file-validation.json")));
+        var index = 0;
+        foreach (var row in document.RootElement.GetProperty("cases").EnumerateArray()) yield return [++index, row.GetRawText()];
+    }
+    [Theory]
+    [MemberData(nameof(LaravelCases))]
+    public void MatchesPinnedFileSizeExtensionAndPresenceCases(int number, string json)
+    {
+        using var document = JsonDocument.Parse(json);
+        var row = document.RootElement;
+        var input = new Dictionary<string, object?>();
+        if (!row.GetProperty("missing").GetBoolean()) input["my_file"] = row.GetProperty("file").GetBoolean()
+            ? Upload(row.GetProperty("value").GetProperty("name").GetString()!, row.GetProperty("value").GetProperty("bytes").GetInt64()) : Native(row.GetProperty("value"));
+        var declaration = row.GetProperty("declaration").GetString()!;
+        var validator = new FileValidator(new Dictionary<string, string> { ["my_file"] = declaration }, options =>
+        {
+            foreach (var name in new[] { "file", "required", "extensions", "min.file", "max.file", "size.file", "between.file", "min.string", "max.string", "size.string", "between.string" }) options.Messages[name] = "validation." + name;
+        });
+        var errors = validator.Validate(input);
+        Assert.True(row.GetProperty("valid").GetBoolean() == (errors.Count == 0), $"File reference case {number} ({row.GetProperty("source")}): {row.GetProperty("value")} / {declaration}");
+        Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(value => value.GetString()), errors.All());
+        if (row.TryGetProperty("builderSize", out var size)) Assert.Equal(declaration, new FileValidationRule().Size(size.GetString()!).ToString());
+    }
+
+    [Fact]
+    public void FluentPoliciesSnapshotAndNeverReadFileStreams()
+    {
+        var file = Upload("photo.PNG", 1024);
+        var policy = new FileValidationRule().Required().Extensions("PNG").Min(1).Max("2kb");
+        Assert.Equal("required|file|extensions:png|between:1,2", policy.ToString());
+        var validator = new FileValidator(new Dictionary<string, FileValidationRule> { ["avatar"] = policy });
+        policy.Size(5).Extensions("txt");
+        Assert.Equal(0, validator.Validate(new Dictionary<string, object?> { ["avatar"] = file }).Count);
+        Assert.False(policy.Passes(file));
+        Assert.True(new FileValidationRule().Size(0).Passes(Upload("empty.txt", 0)));
+        Assert.Equal("file|between:1,1", new FileValidationRule().Min("1kb").Max(1).ToString());
+        Assert.Throws<ArgumentException>(() => new FileValidationRule().Max("10xyz"));
+        Assert.Throws<ArgumentNullException>(() => new FileValidationRule().Extensions(null!));
+        Assert.Throws<ArgumentException>(() => new FileValidator(new Dictionary<string, string> { ["x"] = "mimes:png" }));
+    }
+
+    [Fact]
+    public void WildcardsLiteralKeysMessagesAndStopOnFirstFailureUseTheSharedEngine()
+    {
+        var validator = new FileValidator(new Dictionary<string, string> { ["photos.*"] = "required|file|extensions:png", [@"profile\.photo"] = "file|max:1" }, options =>
+        {
+            options.Attributes["photos.*"] = "Photo :position";
+            options.Messages["extensions"] = ":attribute needs :values.";
+            options.Messages["max.file"] = ":attribute is over :max KB.";
+        });
+        var input = new Dictionary<string, object?> { ["photos"] = new object[] { Upload("ok.png", 1), Upload("bad.txt", 1) }, ["profile.photo"] = Upload("big.png", 1025) };
+        var errors = validator.Validate(input);
+        Assert.Equal(new[] { "profile.photo", "photos.1" }, errors.ToDictionary().Keys);
+        Assert.Equal("profile.photo is over 1 KB.", errors.First("profile.photo"));
+        Assert.Equal("Photo 2 needs png.", errors.First("photos.1"));
+        var stop = new FileValidator(new Dictionary<string, string> { ["a"] = "required|file", ["b"] = "required|file" }, options => options.StopOnFirstFailure = true);
+        Assert.Equal(new[] { "a" }, stop.Validate(new Dictionary<string, object?>()).ToDictionary().Keys);
+        Assert.Throws<ValidationException>(() => stop.ValidateOrThrow(new Dictionary<string, object?>()));
+    }
+
+    [Fact]
+    public void FileMessageInputsRemainObjectsAndSizeParametersAreReplaced()
+    {
+        var validator = new FileValidator(new Dictionary<string, string> { ["x"] = "file|max:1" }, options => options.Messages["max.file"] = ":input :attribute :max");
+        Assert.Equal(":input x 1", validator.Validate(new Dictionary<string, object?> { ["x"] = Upload("big.txt", 1025) }).First());
+        var ordinary = new FileValidator(new Dictionary<string, string> { ["x"] = "file|max:1" });
+        Assert.Equal("The x field must not be greater than 1 kilobytes.", ordinary.Validate(new Dictionary<string, object?> { ["x"] = Upload("big.txt", 1025) }).First());
+    }
+    private static IFormFile Upload(string name, long bytes) => new MetadataOnlyFile(name, bytes);
+    private sealed class MetadataOnlyFile(string name, long bytes) : IFormFile
+    {
+        public string ContentType => "application/octet-stream";
+        public string ContentDisposition => "";
+        public IHeaderDictionary Headers { get; } = new HeaderDictionary();
+        public long Length => bytes;
+        public string Name => "file";
+        public string FileName => name;
+        public Stream OpenReadStream() => throw new InvalidOperationException("Metadata checks must not open streams.");
+        public void CopyTo(Stream target) => throw new InvalidOperationException("Metadata checks must not copy content.");
+        public Task CopyToAsync(Stream target, CancellationToken cancellationToken = default) => throw new InvalidOperationException("Metadata checks must not copy content.");
+    }
+    private static object? Native(JsonElement value) => value.ValueKind switch
+    {
+        JsonValueKind.String => value.GetString(), JsonValueKind.Number => value.GetDouble(),
+        JsonValueKind.True => true, JsonValueKind.False => false,
+        JsonValueKind.Array => value.EnumerateArray().Select(Native).ToArray(),
+        JsonValueKind.Object => value.EnumerateObject().ToDictionary(pair => pair.Name, pair => Native(pair.Value)), _ => null
+    };
+}

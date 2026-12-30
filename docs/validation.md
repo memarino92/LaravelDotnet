@@ -1,5 +1,7 @@
 # JSON validation
 
+Uploaded files use the typed [FileValidator and multipart endpoint filter](file-validation.md).
+
 `IPresenceVerifier` defines database counts used by presence validation. `SqlitePresenceVerifier` implements them using the port's query builder and an open, caller-owned SQLite write connection:
 
 ```csharp

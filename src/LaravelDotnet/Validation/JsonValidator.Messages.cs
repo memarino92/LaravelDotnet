@@ -85,11 +85,11 @@ public sealed partial class JsonValidator
             return values.TryGetValue(Identity(path), out var aliases) && aliases.TryGetValue(key, out var alias) ? alias : DisplayConditionValue(value);
         }
 
-        public string Format(Check check, Field field, string[] path, JsonElement value, ValidationRun run, string fallback)
+        public string Format(Check check, Field field, string[] path, JsonElement value, ValidationRun run, string fallback, bool expandFallback = false)
         {
             var name = check.Custom?.MessageName ?? check.Name;
             replacers.TryGetValue(NormalizeRuleName(name), out var replacer);
-            var type = run.IsNumeric(field) ? "numeric" : field.Array ? "array" : "string";
+            var type = run.IsNumeric(field) ? "numeric" : field.File ? "file" : field.Array ? "array" : "string";
             var size = check.Kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte ||
                 check.Kind == Rule.SizeCheck && check.Size!.Name is "size" or "min" or "max" or "between";
             var candidates = new List<string>();
@@ -106,14 +106,14 @@ public sealed partial class JsonValidator
                 if (template is not null) break;
             }
             var label = Display(path);
-            if (template is null && check.Custom is null && replacer is null)
+            if (!expandFallback && template is null && check.Custom is null && replacer is null)
             {
                 // The default suffix already contains values; don't reinterpret placeholders inside input data.
                 var at = fallback.IndexOf(":attribute", StringComparison.Ordinal);
                 return at < 0 ? fallback : fallback[..at] + label + fallback[(at + 10)..];
             }
             var message = Variants(template ?? (check.Custom is null && replacer is not null ? DefaultTemplate(check, field, run) ?? fallback : fallback), "attribute", label);
-            if (value.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object))
+            if (!field.File && value.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object))
                 message = message.Replace(":input", Value(path, JsonData.ConvertJson(value)), StringComparison.Ordinal);
             message = Positions(message, path);
             if (replacer is not null)
@@ -143,7 +143,7 @@ public sealed partial class JsonValidator
                     break;
                 case Rule.Decimal: message = message.Replace(":decimal", check.Places!.Display); break;
                 case Rule.MultipleOf: message = Variants(message, "value", Parameter(0)); break;
-                case Rule.Affix or Rule.Membership or Rule.DoesntContain or Rule.ArrayKeys or Rule.RequiredArrayKeys or Rule.InArrayKeys:
+                case Rule.Extensions or Rule.Affix or Rule.Membership or Rule.DoesntContain or Rule.ArrayKeys or Rule.RequiredArrayKeys or Rule.InArrayKeys:
                     var choices = parameters.Select(parameter => Value(path, parameter)).ToArray();
                     message = Variants(message, "values", string.Join(", ", choices), string.Join(", ", choices.Select(UpperFirst)));
                     break;

@@ -6,7 +6,7 @@ public sealed partial class JsonValidator
     private static string? DefaultTemplate(Check check, Field field, ValidationRun run)
     {
         var numeric = run.IsNumeric(field);
-        var unit = numeric ? "" : field.Array ? " items" : " characters";
+        var unit = numeric ? "" : field.File ? " kilobytes" : field.Array ? " items" : " characters";
         var suffix = check.Kind switch
         {
             Rule.SizeCheck => check.Size!.Name switch
@@ -24,6 +24,7 @@ public sealed partial class JsonValidator
                 "between" => $"must be between :min and :max{unit}.",
                 _ => $"must be :size{unit}."
             },
+            Rule.Extensions => "must have one of the following extensions: :values.",
             Rule.Decimal => "must have :decimal decimal places.",
             Rule.DateFormat => "must match the format :format.",
             Rule.DateEquals => "must be a date equal to :date.",

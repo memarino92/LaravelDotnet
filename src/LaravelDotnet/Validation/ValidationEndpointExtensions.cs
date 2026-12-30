@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Validation;
 
-public static class ValidationEndpointExtensions
+public static partial class ValidationEndpointExtensions
 {
     /// <summary>Validates a handler's bound JSON input and returns field errors before invoking the handler.</summary>
     public static RouteHandlerBuilder WithJsonValidation(this RouteHandlerBuilder route,
