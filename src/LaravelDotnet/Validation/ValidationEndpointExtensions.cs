@@ -9,8 +9,13 @@ public static class ValidationEndpointExtensions
     /// <summary>Validates a handler's bound JSON input and returns field errors before invoking the handler.</summary>
     public static RouteHandlerBuilder WithJsonValidation(this RouteHandlerBuilder route,
         IReadOnlyDictionary<string, string> rules)
+        => WithJsonValidation(route, rules, null);
+
+    /// <summary>Validates bound JSON with configured failure handling and after callbacks.</summary>
+    public static RouteHandlerBuilder WithJsonValidation(this RouteHandlerBuilder route,
+        IReadOnlyDictionary<string, string> rules, Action<JsonValidationOptions>? configure)
     {
-        var validator = new JsonValidator(rules);
+        var validator = new JsonValidator(rules, configure);
         return route.Produces<ValidationErrorResponse>(StatusCodes.Status422UnprocessableEntity)
             .AddEndpointFilterFactory((context, next) =>
             {

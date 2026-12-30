@@ -167,6 +167,36 @@ public class ValidationResponseTests
         Assert.Equal(1, calls);
     }
 
+    [Fact]
+    public async Task ConfiguredValidationCallbacksReturn422BeforeTheHandler()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0; var callbacks = 0;
+        app.MapLaravelPost("/checked", (JsonElement input) => { calls++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["first"] = "required|string", ["second"] = "required|string" }, options =>
+            {
+                options.StopOnFirstFailure = true;
+                options.After.Add(context =>
+                {
+                    Interlocked.Increment(ref callbacks);
+                    if (context.Input.TryGetProperty("first", out var first) && first.GetString() == "blocked")
+                        context.Errors.Add("first", "This value is blocked.");
+                });
+            });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var missing = await client.PostAsJsonAsync("/checked", new { });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, missing.StatusCode);
+        var missingErrors = await missing.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "first" }, missingErrors!.Errors.Keys);
+        using var blocked = await client.PostAsJsonAsync("/checked", new { first = "blocked", second = "ok" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, blocked.StatusCode);
+        var blockedErrors = await blocked.Content.ReadFromJsonAsync<ValidationErrorResponse>();
+        Assert.Equal(new[] { "This value is blocked." }, blockedErrors!.Errors["first"]);
+        using var valid = await client.PostAsJsonAsync("/checked", new { first = "ok", second = "ok" });
+        Assert.Equal(HttpStatusCode.NoContent, valid.StatusCode);
+        Assert.Equal(1, calls); Assert.Equal(3, callbacks);
+    }
+
     // ValidationExceptionTest::testExceptionSummarizesZeroErrors through testExceptionSummarizesThreeOrMoreErrors.
     [Theory]
     [InlineData(0, "The given data was invalid.")]
