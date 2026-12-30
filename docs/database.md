@@ -120,6 +120,8 @@ Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. Fo
 
 `WhereNot(group => group.Where("name", "a").OrWhere("name", "b"))` negates the entire group. `OrWhereNot` combines a negated group with preceding conditions using OR.
 
+`Where`, `OrWhere`, `WhereNot`, and `OrWhereNot` also accept a dictionary of column values or a sequence of `ValueComparison` records. A record accepts a column and value for equality, or a column, operator, and value. Collections form one parenthesized group. OR variants join their entries using OR.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

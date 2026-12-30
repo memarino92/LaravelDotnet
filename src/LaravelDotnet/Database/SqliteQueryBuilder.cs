@@ -205,6 +205,38 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder Where(IEnumerable<ValueComparison> conditions) => AddValueGroup("and", conditions);
+
+    public SqliteQueryBuilder OrWhere(IEnumerable<ValueComparison> conditions) => AddValueGroup("or", conditions);
+
+    public SqliteQueryBuilder WhereNot(IEnumerable<ValueComparison> conditions) => AddValueGroup("and", conditions, true);
+
+    public SqliteQueryBuilder OrWhereNot(IEnumerable<ValueComparison> conditions) => AddValueGroup("or", conditions, true);
+
+    public SqliteQueryBuilder Where(IReadOnlyDictionary<string, object?> conditions) => Where(ToComparisons(conditions));
+
+    public SqliteQueryBuilder OrWhere(IReadOnlyDictionary<string, object?> conditions) => OrWhere(ToComparisons(conditions));
+
+    public SqliteQueryBuilder WhereNot(IReadOnlyDictionary<string, object?> conditions) => WhereNot(ToComparisons(conditions));
+
+    public SqliteQueryBuilder OrWhereNot(IReadOnlyDictionary<string, object?> conditions) => OrWhereNot(ToComparisons(conditions));
+
+    private static IEnumerable<ValueComparison> ToComparisons(IReadOnlyDictionary<string, object?> conditions)
+    {
+        ArgumentNullException.ThrowIfNull(conditions);
+        return conditions.Select(pair => new ValueComparison(pair.Key, pair.Value));
+    }
+
+    private SqliteQueryBuilder AddValueGroup(string conjunction, IEnumerable<ValueComparison> conditions, bool negate = false)
+    {
+        ArgumentNullException.ThrowIfNull(conditions);
+        return AddNestedWhere(conjunction, group =>
+        {
+            foreach (var condition in conditions)
+                group.AddValueComparison(conjunction, condition.Column, condition.Operator, condition.Value);
+        }, negate);
+    }
+
     public SqliteQueryBuilder Where(Action<SqliteQueryBuilder> configure) => AddNestedWhere("and", configure);
 
     public SqliteQueryBuilder OrWhere(Action<SqliteQueryBuilder> configure) => AddNestedWhere("or", configure);
