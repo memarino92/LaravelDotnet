@@ -27,6 +27,7 @@ public sealed partial class JsonValidator
             Rule.Extensions => "must have one of the following extensions: :values.",
             Rule.Mimes or Rule.Mimetypes => "must be a file of type: :values.",
             Rule.Image => "must be an image.",
+            Rule.Dimensions => "has invalid image dimensions.",
             Rule.Encoding => "must be encoded in :encoding.",
             Rule.Decimal => "must have :decimal decimal places.",
             Rule.DateFormat => "must match the format :format.",

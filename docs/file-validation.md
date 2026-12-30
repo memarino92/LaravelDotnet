@@ -1,6 +1,6 @@
 # Uploaded-file validation
 
-`FileValidator` validates typed request maps containing ASP.NET Core `IFormFile` instances. It shares the framework's field traversal, wildcard expansion, message formatting and error envelope. Supported contracts include presence, file type, client extensions, content-based MIME/image types, encoding and size. Image dimensions remain separate port work.
+`FileValidator` validates typed request maps containing ASP.NET Core `IFormFile` instances. It shares the framework's field traversal, wildcard expansion, message formatting and error envelope. Supported contracts include presence, file type, client extensions, content-based MIME/image types, raster dimensions, encoding and size.
 
 ```csharp
 using LaravelDotnet.Http;
@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `encoding`, `min`, `max`, `size`, `between`, `required`, `nullable`, `sometimes` and `bail`. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `nullable`, `sometimes` and `bail`. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Fluent policies and sizes
 
@@ -108,6 +108,23 @@ SVG is rejected by default. `Image(allowSvg: true)` emits `image:allow_svg`; the
 
 Image rules compose with `Types`, `Extensions` and size bounds, sharing a single content detection per field. `ToString()` places `image` after the base metadata/MIME/size constraints, matching `ImageFile`'s custom-rule ordering. Image failures use the `image` message template and ordinary wildcard labels/positional placeholders. The filter preserves accepted content for the request handler.
 
+## Image dimensions
+
+`DimensionsValidationRule` builds ordered `dimensions:` declarations. `Width`, `Height`, `MinWidth`, `MinHeight`, `MaxWidth` and `MaxHeight` constrain raster header dimensions. `Ratio`, `MinRatio`, `MaxRatio` and `RatioBetween` accept numeric values or fraction strings such as `"16/9"`. Constraints retain insertion order; setting a key again updates its value in place. Constructor dictionaries and `When`/`Unless` are also supported.
+
+```csharp
+var avatar = new FileValidationRule().Required().Bail().Image().Max("2mb")
+    .Dimensions(new DimensionsValidationRule().MinWidth(100).MaxWidth(2000).Ratio("1/1"));
+```
+
+`Dimensions(...)` snapshots and appends the declaration; repeated calls add constraints. Literal `dimensions:min_width=100,ratio=1/1` works in `FileValidator` too. Laravel's ratio tolerance is `1 / (max((width + height) / 2, height) + 1)`, rather than exact floating-point equality. Dimensions use the stored header orientation, without EXIF rotation. Invalid/missing image headers fail validation; a recognized raster evaluated without any parameters raises `ArgumentException`. Empty ratio values also raise `ArgumentException`, corresponding to the pinned PHP reference's invalid-argument failure.
+
+The built-in `ImageHeaderDimensionsReader` supports PNG, JPEG, GIF, BMP and WebP (lossy, lossless and extended headers). Additional PHP formats, including TIFF, AVIF and HEIF, remain port work; their dimensions currently fail with the default reader. Applications can provide `FileValidationOptions.ImageDimensionsReader` implementing `IImageDimensionsReader` to support other formats. Return `ImageDimensions` or null, leave the supplied stream open and support concurrent calls. The reader receives a stream at its beginning. Validation caches its result once per field, restores a seekable read lease's position and disposes the lease; reader/I/O failures propagate. Header reading does not decode pixels or prove the image is complete. Some truncated JPEG frames retain zero components, matching PHP's header behavior.
+
+SVG dimensions pass without inspecting width/height when a sibling `image:allow_svg`, `mimes:svg` or explicit `mimetypes:image/svg+xml,image/svg` allows SVG, regardless of rule order. Otherwise SVG fails dimensions. This is the pinned Laravel behavior and does not sanitize SVG. MIME wildcard allowances alone do not opt in.
+
+Dimension failures use `dimensions` messages with named placeholders such as `:width`, `:min_width`, `:ratio`, `:min_ratio` and `:max_ratio`. Wildcard attribute labels, positional placeholders, application replacers and HTTP 422 responses follow the shared validation contracts.
+
 ## Encoding
 
 `Encoding("UTF-8")` adds `encoding:UTF-8` and validates every byte of the file. It checks whether the bytes are valid in that encoding; it does not guess an encoding, transcode content, or use the client Content-Type. A file can be valid in several encodings. Names are case insensitive but must be one of the 79 canonical names accepted by the pinned PHP 8.4.29 mbstring reference. Aliases such as `UTF8`, `US-ASCII` and `Latin1` are rejected, matching Laravel's name check. The full name list and provenance are in [the upstream manifest](../tools/upstream.json).
@@ -130,5 +147,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `file-validation` contains 2,564 cases: 70 original assertions/exception expectations from all 23 pinned `ValidationFileRuleTest` methods plus 2,494 size, extension, MIME/image/encoding, human-unit, builder, application-rule and presence cases evaluated by the locked Laravel runtime. A separate builder exception records the original invalid image-size conversion. The reference adapter uses temporary Symfony files with declared size metadata and the pinned Laravel filename-to-MIME mapping for metadata-only fake uploads; content uploads use real fileinfo detection. Temporary files are cleaned up. Its `fake()->image()` assertion reuses the pinned PNG because that assertion checks MIME classification only, avoiding a GD dependency. Content samples include the pinned PNG/SVG, a script-bearing SVG, text, PDF, XML, JSON, empty/binary data, image format headers and valid/invalid UTF-8. Three rejected human-size suffix cases are also verified. The exporter captures and verifies only the known upstream null-MIME and null-content encoding deprecations. Source, image and MIME-table hashes are pinned.
 
 `encoding-validation` evaluates 639 samples through Laravel's file-content encoding rule for all 79 names (50,481 evaluations), includes invalid-name exception messages, and independently evaluates 37,060 escape/data combinations across ten stateful families. `encoding-byte-validity` records exhaustive one/two-byte membership, CJK three/four-byte units, shifted UTF-7/HZ units and 91 mode profiles with refined transitions. .NET tests compare these facts across approximately fifteen million byte inputs, exercise the public file API for every Laravel sample, and cover stream failures, short reads, late invalid bytes, policy snapshots, messages and multipart byte preservation.
+
+`dimensions-validation` replays all six pinned `ValidationDimensionsRuleTest` methods (14 builder assertions and two messages) and all 52 assertions in `testValidateImageDimensions`. It adds 312 constraint/presence cases and 305 PHP-evaluated image-header/truncation observations. Regenerate it with `tools/fixtures.ps1 -Suite dimensions-validation -Check` and the locked PHP runtime. Native reader replacement, short reads, request-stream ownership, wildcard messages and multipart byte preservation have additional .NET coverage.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

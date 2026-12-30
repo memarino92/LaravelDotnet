@@ -144,6 +144,9 @@ public sealed partial class JsonValidator
                 case Rule.Decimal: message = message.Replace(":decimal", check.Places!.Display); break;
                 case Rule.MultipleOf: message = Variants(message, "value", Parameter(0)); break;
                 case Rule.Encoding: message = message.Replace(":encoding", Parameter(0)); break;
+                case Rule.Dimensions:
+                    foreach (var pair in ImageDimensionsConstraint.Named(parameters)) message = message.Replace(":" + pair.Key, pair.Value ?? "", StringComparison.Ordinal);
+                    break;
                 case Rule.Extensions or Rule.Mimes or Rule.Mimetypes or Rule.Affix or Rule.Membership or Rule.DoesntContain or Rule.ArrayKeys or Rule.RequiredArrayKeys or Rule.InArrayKeys:
                     var choices = parameters.Select(parameter => Value(path, parameter)).ToArray();
                     message = Variants(message, "values", string.Join(", ", choices), string.Join(", ", choices.Select(UpperFirst)));

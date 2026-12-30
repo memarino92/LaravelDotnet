@@ -44,6 +44,9 @@ if (!new FileValidationRule().Encoding("ISO-8859-1").Passes(invalidFile)) throw 
 using var jis = new MemoryStream(new byte[] { 0x1b, 0x24, 0x42, 0x24, 0x22, 0x1b, 0x28, 0x42 });
 if (!new FileValidationRule().Encoding("ISO-2022-JP").Passes(new FormFile(jis, 0, jis.Length, "x", "jis.txt"))) throw new Exception("Packaged stateful encoding validation failed.");
 using var reader = new StreamReader(file.OpenReadStream());
+using var header = new MemoryStream("GIF89a"u8.ToArray().Concat(new byte[] { 31, 0, 17, 0, 0 }).ToArray());
+if (ImageHeaderDimensionsReader.Instance.ReadDimensions(header) != new ImageDimensions(31, 17)) throw new Exception("Packaged image dimensions reader failed.");
+if (new DimensionsValidationRule().RatioBetween(0.5, 1.5).ToString() != "dimensions:min_ratio=0.5,max_ratio=1.5") throw new Exception("Packaged dimensions builder failed.");
 var callbackRan = false;
 if (!new FileValidationRule().Rules(new JsonValidationRule(context =>
 {
