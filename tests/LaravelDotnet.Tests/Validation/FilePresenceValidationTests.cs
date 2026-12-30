@@ -10,6 +10,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> LaravelCases() => ReadCases("file-presence-validation.json");
     public static IEnumerable<object[]> DependentCases() => ReadCases("dependent-file-presence.json");
     public static IEnumerable<object[]> ValueCases() => ReadCases("value-file-presence.json");
+    public static IEnumerable<object[]> ConsentCases() => ReadCases("consent-file-presence.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -25,6 +26,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(ValueCases))]
     public void NativeValuePresenceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(ConsentCases))]
+    public void NativeConsentPresenceRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);

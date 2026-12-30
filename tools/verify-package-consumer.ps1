@@ -40,6 +40,8 @@ if (!new FileValidationRule().Encoding("UTF-8").Passes(file)) throw new Exceptio
 if (!new FileValidationRule().Rules("present", "filled").Passes(file) || new FileValidationRule().Rules("prohibited").Passes(file)) throw new Exception("Packaged file presence rules failed.");
 var dependent = new FileValidator(new Dictionary<string, string> { ["copy"] = "required_with:original|file" });
 var conditional = new FileValidator(new Dictionary<string, string> { ["enabled"] = "boolean", ["copy"] = "required_if:enabled,true|file" });
+var consent = new FileValidator(new Dictionary<string, string> { ["copy"] = "required_if_accepted:consent|file" });
+if (consent.Validate(new Dictionary<string, object?> { ["consent"] = "yes" }).Count != 1 || consent.Validate(new Dictionary<string, object?> { ["consent"] = 1.0 }).Count != 0 || consent.Validate(new Dictionary<string, object?> { ["consent"] = "on", ["copy"] = file }).Count != 0) throw new Exception("Packaged consent-conditioned upload validation failed.");
 if (conditional.Validate(new Dictionary<string, object?> { ["enabled"] = "1" }).Count != 1 || conditional.Validate(new Dictionary<string, object?> { ["enabled"] = "0" }).Count != 0 || conditional.Validate(new Dictionary<string, object?> { ["enabled"] = true, ["copy"] = file }).Count != 0) throw new Exception("Packaged value-conditioned upload validation failed.");
 if (dependent.Validate(new Dictionary<string, object?> { ["original"] = file }).Count != 1 || dependent.Validate(new Dictionary<string, object?> { ["original"] = file, ["copy"] = file }).Count != 0) throw new Exception("Packaged dependent upload validation failed.");
 using var invalidText = new MemoryStream(new byte[] { 0xf0, 0x28, 0x8c, 0x28 });
