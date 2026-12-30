@@ -6,6 +6,32 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+
+    [Fact]
+    public void DispatchesLifecycleEventsAndHonorsCancellation()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("users", table => { table.Id(); table.String("name"); });
+        var dispatcher = new LaravelDotnet.Events.EventDispatcher();
+        var observed = new List<string>();
+        dispatcher.Listen("eloquent.*", (Action<LaravelDotnet.Events.EventContext>)(message => observed.Add(message.Name.Split(':')[0])));
+        var user = new User { EventDispatcher = dispatcher };
+        user["name"] = "Taylor";
+        user.Save(db);
+        user["name"] = "Updated";
+        user.Save(db);
+        user.Delete(db);
+        Assert.Equal(new[] { "eloquent.saving", "eloquent.creating", "eloquent.created", "eloquent.saved",
+            "eloquent.saving", "eloquent.updating", "eloquent.updated", "eloquent.saved",
+            "eloquent.deleting", "eloquent.deleted" }, observed);
+        dispatcher.Listen("eloquent.creating: " + typeof(User).FullName, (Func<LaravelDotnet.Events.EventContext, object?>)(_ => false));
+        var cancelled = new User { EventDispatcher = dispatcher };
+        cancelled["name"] = "Cancelled";
+        Assert.False(cancelled.Save(db));
+        Assert.False(cancelled.Exists);
+        Assert.Equal(0L, new LaravelDotnet.Database.SqliteQueryBuilder("users").Count(db));
+    }
     private sealed class TimestampedUser : Model
     {
         public override string Table => "users";
