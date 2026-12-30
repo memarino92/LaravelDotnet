@@ -56,19 +56,24 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     public Model UnsetRelation(string name) { relations.Remove(name); return this; }
     public IReadOnlyDictionary<string, object?> GetRelations() => Snapshot(relations);
 
-    public Model Replicate(IEnumerable<string>? except = null)
+    public Model Replicate(IEnumerable<string>? except = null) => ReplicateCore(except, quiet: false);
+
+    private Model ReplicateCore(IEnumerable<string>? except, bool quiet)
     {
         var excluded = new HashSet<string>(except ?? [], StringComparer.Ordinal) { KeyName };
         excluded.UnionWith(UniqueIds);
+        excluded.UnionWith(Refreshes);
+        excluded.Add("laravel_through_key");
         if (CreatedAtColumn is { } created) excluded.Add(created);
         if (UpdatedAtColumn is { } updated) excluded.Add(updated);
+        var values = GetAttributes().Where(pair => !excluded.Contains(pair.Key))
+            .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
         var copy = (Model)(Activator.CreateInstance(GetType()) ??
             throw new InvalidOperationException("Models require a parameterless constructor."));
-        copy.SetRawAttributes(attributes.Where(pair => !excluded.Contains(pair.Key))
-            .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal));
+        copy.SetRawAttributes(values);
         foreach (var relation in relations) copy.SetRelation(relation.Key, relation.Value);
         copy.EventDispatcher = EventDispatcher;
-        copy.FireEvent("replicating", false);
+        if (!quiet) copy.FireEvent("replicating", false);
         return copy;
     }
     public virtual string Table => LaravelDotnet.Support.Str.Plural(
