@@ -1,0 +1,35 @@
+using System.Text.Json;
+using LaravelDotnet.Support;
+
+namespace LaravelDotnet.Validation;
+
+/// <summary>A custom rule's concrete attribute, value, parameters and current validation data.</summary>
+public sealed class JsonFieldValidationContext
+{
+    internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors)
+    {
+        Attribute = attribute;
+        Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
+        Input = input.Clone();
+        Parameters = Array.AsReadOnly(parameters);
+        Errors = errors;
+    }
+
+    public string Attribute { get; }
+    public JsonElement Value { get; }
+    public JsonElement Input { get; }
+    public IReadOnlyList<string?> Parameters { get; }
+    public MessageBag Errors { get; }
+    internal bool HasFailed { get; private set; }
+
+    /// <summary>Returns a dotted or escaped literal field reference, or Undefined when missing.</summary>
+    public JsonElement GetValue(string attribute) => JsonValidator.ReadAttribute(Input, attribute);
+
+    /// <summary>Adds a failure for this attribute. The :attribute placeholder uses its concrete display name.</summary>
+    public void Fail(string message)
+    {
+        ArgumentNullException.ThrowIfNull(message);
+        HasFailed = true;
+        Errors.Add(Attribute, message.Replace(":attribute", Attribute.Replace('_', ' '), StringComparison.Ordinal));
+    }
+}

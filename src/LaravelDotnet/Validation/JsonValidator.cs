@@ -21,13 +21,13 @@ public sealed partial class JsonValidator
         RequiredIfAccepted, RequiredIfDeclined, ProhibitedIfAccepted, ProhibitedIfDeclined, Prohibits, Json, Url, Membership, Distinct, InArray,
         RequiredIf, RequiredUnless, ProhibitedIf, ProhibitedUnless, PresentIf, PresentUnless, MissingIf, MissingUnless, AcceptedIf, DeclinedIf,
         Gt, Gte, Lt, Lte, Lowercase, Uppercase, MultipleOf, Contains, DoesntContain,
-        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout
+        Exclude, ExcludeIf, ExcludeUnless, ExcludeWith, ExcludeWithout, Custom
     }
     private sealed record Segment(string Name, bool Wildcard);
     private sealed record Check(Rule Kind, SizeLimit? Size = null, AffixRule? Affix = null, DecimalPlaces? Places = null,
         string[]? Keys = null, HashSet<string>? Allowed = null, object? UuidVersion = null, Segment[][]? Others = null,
         MembershipRule? Membership = null, ReferenceMembership? Reference = null, ValueCondition? Condition = null,
-        ArrayContentRule? Content = null);
+        ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null);
     private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
@@ -64,10 +64,13 @@ public sealed partial class JsonValidator
         stopOnFirstFailure = options.StopOnFirstFailure;
         after = options.After.ToArray();
         if (after.Any(callback => callback is null)) throw new ArgumentException("After callbacks must not be null.", nameof(configure));
+        var customRules = options.CustomRules.ToDictionary(pair => NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
+        if (customRules.Any(pair => pair.Key.Length == 0 || pair.Value is null))
+            throw new ArgumentException("Custom validation rules require a name and implementation.", nameof(configure));
         fields = rules.Select(pair => new Field(
             ParsePath(pair.Key),
             pair.Value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(ParseRule).ToArray(), pair.Value.Split('|').Contains("boolean", StringComparer.Ordinal))).ToArray();
+                .Select(token => ParseRule(token, customRules)).ToArray(), pair.Value.Split('|').Contains("boolean", StringComparer.Ordinal))).ToArray();
     }
 
     private static Segment[] ParsePath(string path) => Regex.Split(path, @"(?<!\\)\.").Select(key =>
@@ -109,7 +112,9 @@ public sealed partial class JsonValidator
         if (errors.Count > 0) throw new ValidationException(errors);
     }
 
-    private static Check ParseRule(string token)
+    private static string NormalizeRuleName(string name) => name.Replace("_", "").ToLowerInvariant();
+
+    private static Check ParseRule(string token, IReadOnlyDictionary<string, JsonValidationRule> customRules)
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
@@ -225,10 +230,13 @@ public sealed partial class JsonValidator
             return new Check(Rule.SizeCheck, SizeLimit.Parse(name, colon < 0 ? "" : token[(colon + 1)..]));
         if (name is "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with")
             return new Check(Rule.Affix, Affix: new AffixRule(name, colon < 0 ? [] : ParseChoices(token[(colon + 1)..])));
-        return new Check(ParseSimpleRule(token));
+        if (ParseSimpleRule(token) is { } simple) return new Check(simple);
+        if (customRules.TryGetValue(NormalizeRuleName(name), out var custom))
+            return new Check(Rule.Custom, Custom: custom, Parameters: colon < 0 ? [] : ParseChoiceFields(token[(colon + 1)..]));
+        throw new ArgumentException($"Unsupported Laravel validation rule [{token}].");
     }
 
-    private static Rule ParseSimpleRule(string token) => token.ToLowerInvariant() switch
+    private static Rule? ParseSimpleRule(string token) => token.ToLowerInvariant() switch
     {
         "required" => Rule.Required, "present" => Rule.Present, "filled" => Rule.Filled,
         "string" => Rule.String, "bool" or "boolean" => Rule.Boolean,
@@ -251,7 +259,7 @@ public sealed partial class JsonValidator
         "alpha" => Rule.Alpha, "alpha:ascii" => Rule.AlphaAscii,
         "alpha_num" or "alphanum" => Rule.AlphaNum, "alpha_num:ascii" or "alphanum:ascii" => Rule.AlphaNumAscii,
         "alpha_dash" or "alphadash" => Rule.AlphaDash, "alpha_dash:ascii" or "alphadash:ascii" => Rule.AlphaDashAscii,
-        _ => throw new ArgumentException($"Unsupported Laravel validation rule [{token}].")
+        _ => null
     };
 
     private static void Visit(Field field, int depth, string[] path, JsonElement value, ValidationRun run)
@@ -320,13 +328,25 @@ public sealed partial class JsonValidator
                 continue;
             }
             if (missing && field.Sometimes) continue;
-            var implicitRule = rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing
+            var implicitRule = check.Custom?.IsImplicit == true || rule is Rule.Required or Rule.Filled or Rule.Present or Rule.Accepted or Rule.Declined or Rule.Missing
                 or Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
                 or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll
                 or Rule.RequiredIfAccepted or Rule.RequiredIfDeclined or Rule.RequiredIf or Rule.RequiredUnless
                 or Rule.PresentIf or Rule.PresentUnless or Rule.MissingIf or Rule.MissingUnless or Rule.AcceptedIf or Rule.DeclinedIf;
             if (!implicitRule && (missing || blank || nullable))
                 continue;
+            if (check.Custom is { } custom)
+            {
+                var parameters = check.Parameters!;
+                if (custom.IsDependent)
+                    parameters = parameters.Select(parameter => (string?)string.Join('.',
+                        ResolveOtherPath(ParsePath(parameter ?? ""), field, path).Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray();
+                var context = new JsonFieldValidationContext(key, value, root, parameters, errors);
+                var count = errors.Count;
+                custom.Apply(context);
+                if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;
+                continue;
+            }
             var error = rule switch
             {
                 Rule.Present when missing => "must be present.",
