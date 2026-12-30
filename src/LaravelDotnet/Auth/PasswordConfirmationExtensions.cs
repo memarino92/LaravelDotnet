@@ -1,7 +1,6 @@
 using LaravelDotnet.Http;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -40,11 +39,7 @@ public static class PasswordConfirmationExtensions
             var name = confirmationRoute ?? options.RouteName;
             var path = context.RequestServices.GetRequiredService<LinkGenerator>().GetPathByName(context, name, values: null)
                 ?? throw new InvalidOperationException($"Password confirmation route '{name}' was not found.");
-            var intended = HttpMethods.IsGet(context.Request.Method) ? context.Request.GetEncodedUrl()
-                : context.Request.Headers.Referer.FirstOrDefault() ?? session.Get<string>("_previous.url")
-                    ?? UriHelper.BuildAbsolute(context.Request.Scheme, context.Request.Host, context.Request.PathBase, "/");
-            session.Put("url.intended", intended);
-            return Results.Redirect(path);
+            return context.RedirectGuest(path);
         });
     }
 }
