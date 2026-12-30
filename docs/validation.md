@@ -256,6 +256,25 @@ Build membership declarations with `new InRule("draft", "published").ToString()`
 
 `RequiredIfRule`, `ProhibitedIfRule`, and `ExcludeIfRule` accept a boolean or `Func<bool>` and emit `required`, `prohibited`, or `exclude` when true, otherwise an empty declaration. For example, `"string|" + new RequiredIfRule(() => needsName)` evaluates the condition while building that string. Callbacks run on each conversion to a string, and the constructed validator retains the resulting declaration; use `options.Sometimes` for conditions that inspect each validation input. `RequiredIfRule` also accepts nullable booleans, treating null as false. Null callback delegates are rejected, and callback exceptions propagate. Exclusion removes the field from validated output. [Laravel conditional builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRequiredIfTest.php)
 
+`AnyOfValidationRule` accepts a field when any complete alternative passes. Add scalar declarations in the constructor and object shapes with `Or`:
+
+```csharp
+var identifier = new AnyOfValidationRule("integer", "uuid:4");
+var payload = new AnyOfValidationRule("required|string|min:10")
+    .Or(new Dictionary<string, string> { ["year"] = "required|integer" });
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["identifier"] = "required|identifier_choice",
+    ["persons.*.birth"] = "required|birth_choice"
+}, options =>
+{
+    options.CustomRules["identifier_choice"] = identifier.ToJsonRule();
+    options.CustomRules["birth_choice"] = payload.ToJsonRule();
+});
+```
+
+Each alternative gets an independent validator and stops at the first success. Plain rules inspect the entire value; keyed shape rules inspect an associative object. A numeric list or scalar is wrapped at key `0`, matching Laravel's branch data layout. No alternatives means failure. The outer rule remains nonimplicit: declare `required` on the outer field to reject missing or blank input. Branch failures produce one outer message (`The :attribute field is invalid.`), customizable under `attribute.any_of`. `ToJsonRule` snapshots alternatives; its optional configuration callback supplies branch custom rules, presence verifiers, messages, and other options, including nested `AnyOf` rules. Parent configuration is not automatically copied into child validators, and exclusions inside a branch do not alter outer validated data. [Laravel alternative rule tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationAnyOfRuleTest.php)
+
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.
 
 ```csharp
