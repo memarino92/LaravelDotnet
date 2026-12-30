@@ -2,6 +2,8 @@
 
 ## Sessions
 
+Dotted keys such as `profile.name` read, write, and remove nested JSON object values. Existing literal dotted session keys retain exact-key precedence for compatibility. Numeric array-path writes remain pending.
+
 `UseLaravelSession()` wraps ASP.NET Core session middleware and ages flash data after each request. `Flash(key, value)` keeps data through the next request. `Now` keeps it only for the current request. `Keep(keys)` preserves selected flash values, and `Reflash()` preserves all old flash values for another request. Flash tracking uses reserved _flash.new/_flash.old keys.
 
 Configure ASP.NET Core session services/cache and call `UseSession()`. `HttpContext.LaravelSession()` exposes typed `Get`, `Put`, `Pull`, and `Push` operations, plus `Exists`, `Has`, `Missing`, `Forget`, `Flush`, and `All`. Values use JSON serialization. Exists includes stored null values, while Has excludes them. Flash data and dotted session paths remain pending.

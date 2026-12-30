@@ -63,6 +63,8 @@ public sealed class SessionStoreTests
             session.Put<string?>("nullable", null);
             session.Push("items", 1);
             session.Push("items", 2);
+            session.Put("profile.name", "Taylor");
+            session.Put<string?>("profile.optional", null);
             return Results.NoContent();
         });
         app.MapGet("/read", (HttpContext context) =>
@@ -72,7 +74,13 @@ public sealed class SessionStoreTests
             Assert.False(session.Has("nullable"));
             Assert.True(session.Missing("absent"));
             Assert.Equal(new[] { 1, 2 }, session.Get<int[]>("items"));
-            Assert.Equal(3, session.All().Count);
+            Assert.Equal("Taylor", session.Get<string>("profile.name"));
+            Assert.True(session.Exists("profile.optional"));
+            Assert.False(session.Has("profile.optional"));
+            session.Forget("profile.name");
+            Assert.False(session.Exists("profile.name"));
+            Assert.True(session.Exists("profile.optional"));
+            Assert.Equal(4, session.All().Count);
             return session.Pull<string>("name") ?? "missing";
         });
         await app.StartAsync();
