@@ -132,6 +132,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void FiltersAnyAllOrNoneOfMultipleColumns()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(last_name, email); insert into users values ('Otwell','Otwell'), ('Otwell','other'), ('other','other')";
+        setup.ExecuteNonQuery();
+        string[] columns = ["last_name", "email"];
+        Assert.Equal(2L, new SqliteQueryBuilder("users").WhereAny(columns, "like", "%Otwell%").Count(db));
+        Assert.Equal(1L, new SqliteQueryBuilder("users").WhereAll(columns, "Otwell").Count(db));
+        Assert.Equal(1L, new SqliteQueryBuilder("users").WhereNone(columns, "Otwell").Count(db));
+        Assert.Equal(1L, new SqliteQueryBuilder("users").WhereAll(columns, "not like", "%Otwell%").Count(db));
+        Action<SqliteQueryBuilder>[] callbacks = [q => q.Where("last_name", "Otwell"), q => q.Where("email", "Otwell")];
+        Assert.Equal(2L, new SqliteQueryBuilder("users").WhereAny(callbacks).Count(db));
+        Assert.Equal(1L, new SqliteQueryBuilder("users").WhereAll(callbacks).Count(db));
+        Assert.Equal(1L, new SqliteQueryBuilder("users").WhereNone(callbacks).Count(db));
+    }
+
+    [Fact]
     public void OrdersByRawExpressionsAndClearsReplacedBindings()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

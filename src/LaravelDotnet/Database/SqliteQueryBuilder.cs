@@ -206,6 +206,40 @@ public sealed class SqliteQueryBuilder(string table)
         return this;
     }
 
+    public SqliteQueryBuilder WhereAll(IEnumerable<string> columns, object? value) => WhereAll(columns, "=", value);
+    public SqliteQueryBuilder WhereAll(IEnumerable<string> columns, string comparison, object? value) =>
+        AddMultiColumnWhere(columns, comparison, value, "and", false);
+    public SqliteQueryBuilder WhereAny(IEnumerable<string> columns, object? value) => WhereAny(columns, "=", value);
+    public SqliteQueryBuilder WhereAny(IEnumerable<string> columns, string comparison, object? value) =>
+        AddMultiColumnWhere(columns, comparison, value, "or", false);
+    public SqliteQueryBuilder WhereNone(IEnumerable<string> columns, object? value) => WhereNone(columns, "=", value);
+    public SqliteQueryBuilder WhereNone(IEnumerable<string> columns, string comparison, object? value) =>
+        AddMultiColumnWhere(columns, comparison, value, "or", true);
+
+    private SqliteQueryBuilder AddMultiColumnWhere(IEnumerable<string> columns, string comparison, object? value, string conjunction, bool negate)
+    {
+        ArgumentNullException.ThrowIfNull(columns);
+        return AddNestedWhere("and", group =>
+        {
+            foreach (var column in columns)
+                group.AddValueComparison(conjunction, column, comparison, value);
+        }, negate);
+    }
+
+    public SqliteQueryBuilder WhereAll(IEnumerable<Action<SqliteQueryBuilder>> conditions) => AddCallbackGroup(conditions, "and", false);
+    public SqliteQueryBuilder WhereAny(IEnumerable<Action<SqliteQueryBuilder>> conditions) => AddCallbackGroup(conditions, "or", false);
+    public SqliteQueryBuilder WhereNone(IEnumerable<Action<SqliteQueryBuilder>> conditions) => AddCallbackGroup(conditions, "or", true);
+
+    private SqliteQueryBuilder AddCallbackGroup(IEnumerable<Action<SqliteQueryBuilder>> conditions, string conjunction, bool negate)
+    {
+        ArgumentNullException.ThrowIfNull(conditions);
+        return AddNestedWhere("and", group =>
+        {
+            foreach (var condition in conditions)
+                group.AddNestedWhere(conjunction, condition);
+        }, negate);
+    }
+
     public SqliteQueryBuilder Where(IEnumerable<ValueComparison> conditions) => AddValueGroup("and", conditions);
 
     public SqliteQueryBuilder OrWhere(IEnumerable<ValueComparison> conditions) => AddValueGroup("or", conditions);
@@ -525,7 +559,7 @@ public sealed class SqliteQueryBuilder(string table)
 
     private static void ValidateComparison(string comparison)
     {
-        if (comparison is not ("=" or "==" or "!=" or "<>" or "<" or "<=" or ">" or ">="))
+        if (comparison is not ("=" or "==" or "!=" or "<>" or "<" or "<=" or ">" or ">=" or "like" or "not like"))
             throw new ArgumentException("Expected a comparison operator.", nameof(comparison));
     }
 
