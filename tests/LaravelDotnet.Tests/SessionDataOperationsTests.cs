@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using LaravelDotnet.Http;
 using Microsoft.AspNetCore.Http;
 using Xunit;
@@ -130,6 +131,6 @@ public sealed class SessionDataOperationsTests
         public Task LoadAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
         public void Remove(string key) => values.Remove(key);
         public void Set(string key, byte[] value) => values[key] = value;
-        public bool TryGetValue(string key, out byte[]? value) => values.TryGetValue(key, out value);
+        public bool TryGetValue(string key, [NotNullWhen(true)] out byte[]? value) => values.TryGetValue(key, out value);
     }
 }
