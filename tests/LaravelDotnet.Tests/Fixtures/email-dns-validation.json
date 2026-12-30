@@ -1,0 +1,5116 @@
+{
+    "cases": [
+        {
+            "source": "validEmailsProvider",
+            "email": "Abc@ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "Abc@fake.ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "ABC@ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "Abc.123@ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "user+mailbox/department=shipping@ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "!#$%&'*+-/=?^_`.{|}~@ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "\"Abc@def\"@ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "\"Fred\\ Bloggs\"@ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "\"Joe.\\Blow\"@ietf.org",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "ietf.org",
+                    "primary"
+                ],
+                [
+                    "ietf.org",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "info@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "validEmailsProvider",
+            "email": "ñandu@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "test",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.test",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "example",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.example",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "invalid",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.invalid",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "localhost",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.localhost",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "local",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.local",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "intranet",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.intranet",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "internal",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.internal",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "private",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.private",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "corp",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.corp",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "home",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.home",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "lan",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "localOrReservedEmailsProvider",
+            "email": "user@host.lan",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": []
+        },
+        {
+            "source": "mx-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "error-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-none",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-aaaa",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-error",
+            "email": "user@example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "error-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-none",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-aaaa",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-error",
+            "email": "user@sub.example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "error-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-none",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-aaaa",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-error",
+            "email": "user@ñandu.cl",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "xn--andu-fqa.cl",
+                    "primary"
+                ],
+                [
+                    "xn--andu-fqa.cl",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "error-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-none",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-aaaa",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-error",
+            "email": "user@example.NET",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "error-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-none",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-aaaa",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-error",
+            "email": "user@example.net.",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mx-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "none-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "error-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "error-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [],
+                "error": true
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "null-mx-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-target-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "mixed-mx-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "MX",
+                        "target": ""
+                    },
+                    {
+                        "type": "MX",
+                        "target": "mail.example.net"
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "a-null-mx-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    {
+                        "type": "A"
+                    },
+                    {
+                        "type": "MX",
+                        "target": "."
+                    }
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-none",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": []
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-aaaa",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [
+                    {
+                        "type": "AAAA"
+                    }
+                ]
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "missing-type-error",
+            "email": "not an email@example.net",
+            "primary": {
+                "records": [
+                    []
+                ]
+            },
+            "ipv6": {
+                "records": [],
+                "error": true
+            },
+            "valid": false,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ]
+            ]
+        },
+        {
+            "source": "parent-fails-child-succeeds",
+            "email": "x@sub.example.net",
+            "primary": {
+                "records": []
+            },
+            "ipv6": {
+                "records": []
+            },
+            "overrides": {
+                "sub.example.net": {
+                    "primary": {
+                        "records": [
+                            {
+                                "type": "MX",
+                                "target": "mail.example.net"
+                            }
+                        ]
+                    },
+                    "ipv6": {
+                        "records": []
+                    }
+                }
+            },
+            "valid": true,
+            "queries": [
+                [
+                    "example.net",
+                    "primary"
+                ],
+                [
+                    "example.net",
+                    "ipv6"
+                ],
+                [
+                    "sub.example.net",
+                    "primary"
+                ],
+                [
+                    "sub.example.net",
+                    "ipv6"
+                ]
+            ]
+        }
+    ]
+}

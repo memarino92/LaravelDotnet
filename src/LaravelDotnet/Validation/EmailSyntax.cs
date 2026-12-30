@@ -11,7 +11,8 @@ internal static class EmailSyntax
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
     private static readonly string[] DefaultModes = ["rfc"];
 
-    internal static bool Check(string value, IReadOnlyList<string> modes, IReadOnlyDictionary<string, Func<string, bool>>? custom = null)
+    internal static bool Check(string value, IReadOnlyList<string> modes, IReadOnlyDictionary<string, Func<string, bool>>? custom = null,
+        Func<string, EmailDnsQuery, EmailDnsResponse>? dnsResolver = null)
     {
         int bytes;
         try { bytes = StrictUtf8.GetByteCount(value); }
@@ -26,7 +27,8 @@ internal static class EmailSyntax
                 case "filter_unicode": valid = Parse(value, filter: true, unicode: true, strict: false); break;
                 case "strict": valid = Parse(value, filter: false, unicode: true, strict: true); break;
                 case "rfc": valid = Parse(value, filter: false, unicode: true, strict: false); break;
-                case "dns": case "spoof": throw new NotSupportedException($"Email mode [{mode}] is not implemented yet.");
+                case "dns": valid = EmailDnsValidation.Passes(value, dnsResolver ?? throw new InvalidOperationException("Configure an email DNS resolver before using DNS validation.")); break;
+                case "spoof": throw new NotSupportedException($"Email mode [{mode}] is not implemented yet.");
                 default: valid = custom is not null && custom.TryGetValue(mode, out var callback) ? callback(value) : Parse(value, false, true, false); break;
             }
             if (!valid) return false;
