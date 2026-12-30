@@ -13,6 +13,38 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task PrefixAndSuffixPoliciesPreserveAcceptedInvoiceLabelsAndFiles()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/invoices", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            Assert.Equal("INV-2026.txt", input.Input("label"));
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string>
+        { ["label"] = "required|starts_with:INV-|ends_with:.txt|doesnt_start_with:TMP-|doesnt_end_with:.exe", ["document"] = "required|file" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("TMP-2026.exe"), "label");
+        bad.Add(new StringContent("original content"), "document", "document.txt");
+        using var rejected = await client.PostAsync("/invoices", bad);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.Equal(new[] { "label" }, errors.Keys);
+        Assert.Equal(new[] { "The label field must start with one of the following: INV-.", "The label field must end with one of the following: .txt.", "The label field must not start with one of the following: TMP-.", "The label field must not end with one of the following: .exe." }, errors["label"]);
+        Assert.Equal(0, calls);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("INV-2026.txt"), "label");
+        good.Add(new StringContent("original content"), "document", "document.txt");
+        using var accepted = await client.PostAsync("/invoices", good);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task ConfirmedFieldsValidateBeforeHandlersAndPreserveUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
