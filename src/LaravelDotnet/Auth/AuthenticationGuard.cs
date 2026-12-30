@@ -9,6 +9,27 @@ public sealed class AuthenticationGuard(HttpContext context, string? scheme = nu
     private bool resolved;
     private ClaimsPrincipal? user;
 
+    public async Task<bool> AttemptAsync(ICredentialProvider provider, IReadOnlyDictionary<string, object?> credentials,
+        bool remember = false, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(provider);
+        ArgumentNullException.ThrowIfNull(credentials);
+        cancellationToken.ThrowIfCancellationRequested();
+        var principal = await provider.AuthenticateAsync(credentials, cancellationToken);
+        if (principal is null) return false;
+        await LoginAsync(principal, remember);
+        return true;
+    }
+
+    public async Task<bool> ValidateAsync(ICredentialProvider provider, IReadOnlyDictionary<string, object?> credentials,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(provider);
+        ArgumentNullException.ThrowIfNull(credentials);
+        cancellationToken.ThrowIfCancellationRequested();
+        return await provider.AuthenticateAsync(credentials, cancellationToken) is not null;
+    }
+
     public async Task<ClaimsPrincipal?> UserAsync()
     {
         if (resolved) return user;
