@@ -4,8 +4,8 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
-    private Dictionary<string, Action<ModelQuery<T>>> eagerRecipes = new(StringComparer.Ordinal);
-    private List<Action<ModelQuery<T>>> onCloneCallbacks = [];
+    private Dictionary<string, Action<ModelQuery<T>>> eagerRecipes { get => queryState.eagerRecipes; set => queryState.eagerRecipes = value; }
+    private List<Action<ModelQuery<T>>> onCloneCallbacks { get => queryState.onCloneCallbacks; set => queryState.onCloneCallbacks = value; }
 
     /// <summary>Copy query state while retaining the connection, transaction, and related parent.</summary>
     public virtual ModelQuery<T> Clone() => CopyQuery();
@@ -21,6 +21,7 @@ public partial class ModelQuery<T> where T : Model, new()
     private ModelQuery<T> CopyQuery(DbTransaction? transaction = null, bool rebind = false, bool notify = true)
     {
         var clone = (ModelQuery<T>)MemberwiseClone();
+        clone.queryState = queryState.Copy();
         if (rebind) clone.RebindTransaction(transaction!);
         clone.QueryBuilder = QueryBuilder.Clone();
         clone.queryCasts = new(queryCasts, StringComparer.Ordinal);

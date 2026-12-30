@@ -29,6 +29,18 @@ public abstract partial class HasOneOrManyRelation<T> : ModelRelationQuery<T> wh
         QueryBuilder.WhereNotNull(foreignKey);
     }
 
+    protected HasOneOrManyRelation(HasOneOrManyRelation<T> source) : base(source)
+    {
+        connection = source.connection;
+        transaction = source.transaction;
+        Parent = source.Parent;
+        ForeignKeyName = source.ForeignKeyName;
+        LocalKeyName = source.LocalKeyName;
+        inverseName = source.inverseName;
+    }
+
+    public virtual HasOneOrManyRelation<T> One() => this;
+
     public HasOneOrManyRelation<T> Inverse(string name)
     {
         ArgumentException.ThrowIfNullOrEmpty(name);

@@ -9,10 +9,10 @@ public partial class ModelQuery<T> where T : Model, new()
     private readonly string modelTable;
     private readonly string tableQualifier;
     private readonly string scopePath;
-    private int nextRelationshipScope;
-    private Dictionary<string, EagerLoad> eagerLoads = new(StringComparer.Ordinal);
-    private bool softDeleteScopeRemoved;
-    private string? eagerGroupColumn;
+    private int nextRelationshipScope { get => queryState.nextRelationshipScope; set => queryState.nextRelationshipScope = value; }
+    private Dictionary<string, EagerLoad> eagerLoads { get => queryState.eagerLoads; set => queryState.eagerLoads = value; }
+    private bool softDeleteScopeRemoved { get => queryState.softDeleteScopeRemoved; set => queryState.softDeleteScopeRemoved = value; }
+    private string? eagerGroupColumn { get => queryState.eagerGroupColumn; set => queryState.eagerGroupColumn = value; }
     internal ModelQuery<T> ForEagerGroup(string column) { eagerGroupColumn = column; return this; }
     public ModelQuery<T> WithTrashed() { softDeleteScopeRemoved = true; return this; }
     public ModelQuery<T> OnlyTrashed()
@@ -269,8 +269,8 @@ public partial class ModelQuery<T> where T : Model, new()
         return this;
     }
 
-    public SqliteQueryBuilder QueryBuilder { get; private set; }
-    public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get; set; }
+    public SqliteQueryBuilder QueryBuilder { get => queryState.Builder; private set => queryState.Builder = value; }
+    public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get => queryState.Events; set => queryState.Events = value; }
 
     public ModelQuery(DbConnection connection, DbTransaction? transaction = null) : this(connection, transaction, null, "r") { }
 

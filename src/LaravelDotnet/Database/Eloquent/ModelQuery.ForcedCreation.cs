@@ -2,7 +2,7 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
-    private int quietCreationDepth;
+    private int quietCreationDepth { get => queryState.quietCreationDepth; set => queryState.quietCreationDepth = value; }
 
     public virtual T ForceCreate(IReadOnlyDictionary<string, object?> attributes)
     {

@@ -2,7 +2,7 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
-    private Func<ModelQuery<T>, int>? onDelete;
+    private Func<ModelQuery<T>, int>? onDelete { get => queryState.onDelete; set => queryState.onDelete = value; }
 
     public int Update(IReadOnlyDictionary<string, object?> values)
     {

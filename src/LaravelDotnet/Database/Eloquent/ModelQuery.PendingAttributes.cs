@@ -2,7 +2,7 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
-    private Dictionary<string, object?> pendingAttributes = new(StringComparer.Ordinal);
+    private Dictionary<string, object?> pendingAttributes { get => queryState.pendingAttributes; set => queryState.pendingAttributes = value; }
 
     public virtual ModelQuery<T> WithAttributes(string attribute, object? value, bool asConditions = true) =>
         WithAttributes(new Dictionary<string, object?> { [attribute] = value }, asConditions);

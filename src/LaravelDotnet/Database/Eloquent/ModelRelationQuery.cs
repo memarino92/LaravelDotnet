@@ -7,6 +7,8 @@ public abstract class ModelRelationQuery<T> : ModelQuery<T>, IModelRelation wher
     protected ModelRelationQuery(DbConnection connection, DbTransaction? transaction = null,
         string? alias = null, string scopePath = "r") : base(connection, transaction, alias, scopePath) { }
 
+    protected ModelRelationQuery(ModelQuery<T> source) : base(source) { }
+
     public virtual object? GetResults() => Get();
     public override int? Touch() => TouchRelated();
 }

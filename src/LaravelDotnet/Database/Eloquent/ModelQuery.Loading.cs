@@ -2,8 +2,8 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public partial class ModelQuery<T> where T : Model, new()
 {
-    private bool deferNestedEagerLoads;
-    internal bool SkipEagerLoads { get; set; }
+    private bool deferNestedEagerLoads { get => queryState.deferNestedEagerLoads; set => queryState.deferNestedEagerLoads = value; }
+    internal bool SkipEagerLoads { get => queryState.SkipEagerLoads; set => queryState.SkipEagerLoads = value; }
     private sealed class EagerLoad(Action<IReadOnlyList<T>> load)
     {
         public Action<IReadOnlyList<T>> Load { get; } = load;
