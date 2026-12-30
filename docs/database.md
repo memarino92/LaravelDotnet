@@ -204,6 +204,8 @@ Derive from `Database.Eloquent.Model` to use attribute access, original snapshot
 
 `Model.Fill(values)` applies mass-assignment rules. Override protected `Fillable` and `Guarded` collections to configure attributes. Models are fully guarded by default and throw `MassAssignmentException` when filled. Explicit fillable entries take precedence. `ForceFill` bypasses guarding. Schema-based guardable-column discovery and JSON-path assignment remain pending.
 
+Override `Casts` with attribute-to-cast definitions for `integer`, `boolean`, `float`/`double`, `string`, and `decimal:places`. Reads and original-value access apply casts, and dirty tracking compares cast values. Null remains null. Decimal casts return fixed-precision strings. JSON, dates, and custom casts remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

@@ -6,6 +6,7 @@ public abstract class Model
 {
     protected virtual IReadOnlyCollection<string> Fillable => [];
     protected virtual IReadOnlyCollection<string> Guarded => ["*"];
+    protected virtual IReadOnlyDictionary<string, string> Casts => new Dictionary<string, string>();
 
     public bool IsFillable(string key)
     {
@@ -41,8 +42,9 @@ public abstract class Model
         set => SetAttribute(key, value);
     }
 
-    public object? GetAttribute(string key) => attributes.GetValueOrDefault(key);
-    public object? GetOriginal(string key, object? defaultValue = null) => original.GetValueOrDefault(key, defaultValue);
+    public object? GetAttribute(string key) => CastAttribute(key, attributes.GetValueOrDefault(key));
+    public object? GetOriginal(string key, object? defaultValue = null) =>
+        original.TryGetValue(key, out var value) ? CastAttribute(key, value) : defaultValue;
     public IReadOnlyDictionary<string, object?> GetAttributes() => Snapshot(attributes);
     public IReadOnlyDictionary<string, object?> GetOriginal() => Snapshot(original);
     public IReadOnlyDictionary<string, object?> GetChanges() => Snapshot(changes);
@@ -78,13 +80,36 @@ public abstract class Model
     }
 
     public IReadOnlyDictionary<string, object?> GetDirty() =>
-        attributes.Where(pair => !original.TryGetValue(pair.Key, out var value) || !Equivalent(pair.Value, value))
+        attributes.Where(pair => !original.TryGetValue(pair.Key, out var value) ||
+            !Equivalent(CastAttribute(pair.Key, pair.Value), CastAttribute(pair.Key, value)))
             .ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
 
     public bool IsDirty(params string[] keys) => ContainsChanges(GetDirty(), keys);
     public bool IsClean(params string[] keys) => !IsDirty(keys);
     public Model SyncChanges() { changes = new(GetDirty(), StringComparer.Ordinal); return this; }
     public bool WasChanged(params string[] keys) => ContainsChanges(changes, keys);
+
+    private object? CastAttribute(string key, object? value)
+    {
+        if (value is null || !Casts.TryGetValue(key, out var cast)) return value;
+        var definition = cast.Split(':', 2);
+        return definition[0] switch
+        {
+            "int" or "integer" => checked((long)decimal.Truncate(Convert.ToDecimal(value, CultureInfo.InvariantCulture))),
+            "real" or "float" or "double" => Convert.ToDouble(value, CultureInfo.InvariantCulture),
+            "bool" or "boolean" => value switch
+            {
+                string text => text.Length > 0 && text != "0",
+                bool boolean => boolean,
+                _ => Convert.ToDecimal(value, CultureInfo.InvariantCulture) != 0
+            },
+            "string" => value is bool boolean ? (boolean ? "1" : "") : Convert.ToString(value, CultureInfo.InvariantCulture),
+            "decimal" => Math.Round(Convert.ToDecimal(value, CultureInfo.InvariantCulture),
+                definition.Length == 2 ? int.Parse(definition[1], CultureInfo.InvariantCulture) : 2,
+                MidpointRounding.AwayFromZero).ToString("F" + (definition.Length == 2 ? definition[1] : "2"), CultureInfo.InvariantCulture),
+            _ => throw new InvalidOperationException($"Unsupported attribute cast [{cast}] for [{key}].")
+        };
+    }
 
     private static bool ContainsChanges(IReadOnlyDictionary<string, object?> values, string[] keys) =>
         keys.Length == 0 ? values.Count > 0 : keys.Any(values.ContainsKey);
