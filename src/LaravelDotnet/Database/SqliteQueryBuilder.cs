@@ -209,7 +209,13 @@ public sealed class SqliteQueryBuilder(string table)
 
     public SqliteQueryBuilder OrWhere(Action<SqliteQueryBuilder> configure) => AddNestedWhere("or", configure);
 
-    private SqliteQueryBuilder AddNestedWhere(string conjunction, Action<SqliteQueryBuilder> configure)
+    public SqliteQueryBuilder WhereNot(Action<SqliteQueryBuilder> configure) =>
+        AddNestedWhere("and", configure, true);
+
+    public SqliteQueryBuilder OrWhereNot(Action<SqliteQueryBuilder> configure) =>
+        AddNestedWhere("or", configure, true);
+
+    private SqliteQueryBuilder AddNestedWhere(string conjunction, Action<SqliteQueryBuilder> configure, bool negate = false)
     {
         ArgumentNullException.ThrowIfNull(configure);
         var nested = new SqliteQueryBuilder(table)
@@ -219,7 +225,8 @@ public sealed class SqliteQueryBuilder(string table)
         configure(nested);
         if (nested.predicates.Count == 0) return this;
         bindings.AddRange(nested.bindings);
-        AddPredicate(conjunction, $"({string.Join(" ", nested.predicates)})");
+        var predicate = $"({string.Join(" ", nested.predicates)})";
+        AddPredicate(conjunction, negate ? "not " + predicate : predicate);
         return this;
     }
 
