@@ -13,6 +13,39 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task PresencePoliciesRejectBeforeHandlersAndAcceptSelectedEmptyUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        void Map(string path, string rule) => app.MapLaravelPost(path, () => { calls++; return Results.Ok(); })
+            .WithFileValidation(new Dictionary<string, string> { ["photo"] = rule });
+        Map("/present", "present|nullable|file"); Map("/filled", "filled|file");
+        Map("/missing", "missing"); Map("/prohibited", "prohibited|file");
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var absent = new MultipartFormDataContent(); absent.Add(new StringContent("other"), "other");
+        using var missingKey = await client.PostAsync("/present", absent);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, missingKey.StatusCode);
+        Assert.Equal(new[] { "The photo field must be present." }, (await missingKey.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photo"]);
+        using var blank = new MultipartFormDataContent(); blank.Add(new StringContent(" "), "photo");
+        using var unfilled = await client.PostAsync("/filled", blank);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, unfilled.StatusCode);
+        Assert.Equal(new[] { "The photo field must have a value." }, (await unfilled.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photo"]);
+        using var emptyField = new MultipartFormDataContent(); emptyField.Add(new StringContent(""), "photo");
+        using var presentKey = await client.PostAsync("/missing", emptyField);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, presentKey.StatusCode);
+        Assert.Equal(new[] { "The photo field must be missing." }, (await presentKey.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photo"]);
+        using var denied = new MultipartFormDataContent(); denied.Add(new ByteArrayContent([]), "photo", "empty.txt");
+        using var prohibited = await client.PostAsync("/prohibited", denied);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, prohibited.StatusCode);
+        Assert.Equal(new[] { "The photo field is prohibited." }, (await prohibited.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photo"]);
+        Assert.Equal(0, calls);
+        using var allowed = new MultipartFormDataContent(); allowed.Add(new ByteArrayContent([]), "photo", "empty.txt");
+        using var accepted = await client.PostAsync("/filled", allowed);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task AvifDimensionsRejectBeforeHandlersAndAcceptedImagesRetainEncodedBytes()
     {
         using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "avif-dimensions.json")));

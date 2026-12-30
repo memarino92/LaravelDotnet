@@ -40,7 +40,23 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `nullable`, `sometimes` and `bail`. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `nullable`, `sometimes` and `bail`. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+
+## Presence policies
+
+`present` requires the field key, allowing null or blank values. `filled` permits a missing field but requires a supplied value to be nonempty. `missing` rejects any supplied key, including null and blank values. `prohibited` allows absent/empty values and rejects nonempty values. These rules use original typed values, so an actual zero-byte upload is nonempty even though its JSON projection is null. Presence checks never open file streams.
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, string>
+{
+    ["photo"] = "present|nullable|file",
+    ["attachments.*"] = "filled|file",
+    ["internalUpload"] = "prohibited"
+});
+var policy = new FileValidationRule().Nullable().Rules("present");
+```
+
+`present`, `filled` and `missing` are implicit: they run for null/blank/missing values as appropriate, and a failure stops later checks on that field. `nullable` does not suppress them. A failed `prohibited` rule continues unless `bail` stops it. `sometimes` skips the entire policy for missing fields. Literal declarations preserve rule order; put an implicit presence rule before `file` when its failure should prevent the type check. Builder `Rules(...)` appends after the base constraints. Explicit fields are evaluated before wildcard expansions, and all failures share the ordinary labels, messages, first-failure option and HTTP 422 response.
 
 ## Fluent policies and sizes
 
@@ -163,5 +179,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `dimensions-validation` replays all six pinned `ValidationDimensionsRuleTest` methods (14 builder assertions and two messages), all 52 assertions in `testValidateImageDimensions`, and the two failure/two message assertions in `testNestedAttributesAreReplacedInDimensions`. It adds 312 constraint/presence cases and 5,573 PHP-evaluated image-header/truncation observations. Regenerate it with `tools/fixtures.ps1 -Suite dimensions-validation -Check` and the locked PHP runtime. Native reader replacement, short reads, request-stream ownership, wildcard messages and multipart byte preservation have additional .NET coverage.
 
 `avif-dimensions` adds 592 samples: 80 owned encoded/constructed containers and 512 deterministic byte mutations. PHP evaluates 11,960 recorded prefixes and 1,184 Laravel dimension/image checks. Cases cover primary-property selection, alpha, gain maps, tiled inheritance, extended/open box sizes, unsupported versions, malformed inputs and parser limits. Encoded opaque/transparent samples are stored as fixed bytes; fixture regeneration requires no image encoder. Tests also exercise nonseekable short reads, I/O failures and multipart preservation. `tools/fixtures.ps1 -Suite avif-dimensions -Check` requires PHP 8.4.29; `avifinfo-notices` reproduces the packaged notices from pinned sources.
+
+`file-presence-validation` replays 27 validation assertions and six message assertions from four pinned presence-test methods, plus 443 native upload/presence/order cases. Its constructed Symfony empty-path filesystem-file case maps to a null upload; `IFormFile` represents an actual upload, including a selected zero-byte file. PHP Countable inputs use corresponding .NET collections. The fixture records this adaptation explicitly. Additional .NET tests cover callback stopping, metadata-only checks, wildcard labels, first-failure behavior and multipart rejection. Reproduce it with `tools/fixtures.ps1 -Suite file-presence-validation -Check` and the locked reference runtime.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

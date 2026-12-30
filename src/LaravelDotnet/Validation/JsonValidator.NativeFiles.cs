@@ -42,7 +42,7 @@ public sealed partial class JsonValidator
     private static string FormatNativeFailure(string name, string fallback, string?[] parameters, object? nativeValue,
         Field source, string[] path, JsonElement value, ValidationRun run)
     {
-        var kind = name switch { "required" => Rule.Required, "extensions" => Rule.Extensions, "mimes" => Rule.Mimes, "mimetypes" => Rule.Mimetypes, "image" => Rule.Image, "dimensions" => Rule.Dimensions, "encoding" => Rule.Encoding, "min" or "max" or "size" or "between" => Rule.SizeCheck, _ => Rule.File };
+        var kind = name switch { "required" => Rule.Required, "present" => Rule.Present, "filled" => Rule.Filled, "missing" => Rule.Missing, "prohibited" => Rule.Prohibited, "extensions" => Rule.Extensions, "mimes" => Rule.Mimes, "mimetypes" => Rule.Mimetypes, "image" => Rule.Image, "dimensions" => Rule.Dimensions, "encoding" => Rule.Encoding, "min" or "max" or "size" or "between" => Rule.SizeCheck, _ => Rule.File };
         var limit = kind == Rule.SizeCheck ? SizeLimit.Parse(name, string.Join(',', parameters)) : null;
         if (limit is not null) limit = limit with { LowerText = parameters[0]!, UpperText = parameters[^1]! };
         var check = new Check(kind, Size: limit,
