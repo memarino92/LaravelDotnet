@@ -44,6 +44,8 @@ var consent = new FileValidator(new Dictionary<string, string> { ["copy"] = "req
 var acceptance = new FileValidator(new Dictionary<string, string> { ["consent"] = "accepted_if:mode,publish", ["copy"] = "required_if_accepted:consent|file" });
 var scalar = new FileValidator(new Dictionary<string, string> { ["amount"] = "decimal:2|min:10", ["copy"] = "file" });
 var digits = new FileValidator(new Dictionary<string, string> { ["code"] = "digits:4", ["copy"] = "file" });
+var multiples = new FileValidator(new Dictionary<string, string> { ["quantity"] = "multiple_of:0.3", ["copy"] = "file" });
+if (multiples.Validate(new Dictionary<string, object?> { ["quantity"] = "0.9", ["copy"] = file }).Count != 0 || multiples.Validate(new Dictionary<string, object?> { ["quantity"] = "1", ["copy"] = file }).Count != 1) throw new Exception("Packaged native multiple validation failed.");
 if (digits.Validate(new Dictionary<string, object?> { ["code"] = "0012", ["copy"] = file }).Count != 0 || digits.Validate(new Dictionary<string, object?> { ["code"] = "12a4", ["copy"] = file }).Count != 1) throw new Exception("Packaged native digit validation failed.");
 if (scalar.Validate(new Dictionary<string, object?> { ["amount"] = "9.99", ["copy"] = file }).Count != 1 || scalar.Validate(new Dictionary<string, object?> { ["amount"] = "12.30", ["copy"] = file }).Count != 0) throw new Exception("Packaged scalar and file validation failed.");
 if (acceptance.Validate(new Dictionary<string, object?> { ["mode"] = "publish", ["copy"] = file }).Count != 1 || acceptance.Validate(new Dictionary<string, object?> { ["mode"] = "publish", ["consent"] = "yes", ["copy"] = file }).Count != 0) throw new Exception("Packaged mixed consent and file validation failed.");

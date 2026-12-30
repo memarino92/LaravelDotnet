@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `string`, `integer` (`int`), `numeric`, `decimal`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Presence policies
 
@@ -158,6 +158,20 @@ Digit rules require one parameter, or two for `digits_between`, when evaluated. 
 var documents = new FileValidator(new Dictionary<string, string>
 {
     ["code"] = "required|digits:4",
+    ["document"] = "required|file"
+});
+```
+
+## Exact multiples
+
+`multiple_of:0.3` accepts exact decimal multiples such as `0.9` and `10.5`, without floating-point remainder errors. Signed numbers, numeric strings and exponent notation follow Laravel's numeric parsing. Decimal strings retain arbitrary precision; native floating-point values use PHP's 14-digit string form. Zero passes for a nonzero numeric divisor; a zero or nonnumeric divisor fails. Booleans, collections and uploads fail without opening file streams.
+
+The rule requires a parameter when evaluated and uses only the first parameter. Missing/blank fields skip it, `nullable` skips null, and `bail` stops later checks after failure. Add `required` when needed. It does not make subsequent size rules numeric. Messages replace only lowercase `:value` with the raw divisor; `:Value` and `:VALUE` remain literal. Wildcard labels, application replacers and HTTP errors use the shared validation contracts.
+
+```csharp
+var quantities = new FileValidator(new Dictionary<string, string>
+{
+    ["quantity"] = "required|multiple_of:0.3",
     ["document"] = "required|file"
 });
 ```
@@ -299,5 +313,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `native-comparisons` replays all twelve original greater/less-than, inclusive comparison, placeholder and message methods: 73 validation assertions and 40 explicit message assertions. The reference adapter substitutes small Symfony subclasses for PHPUnit mocks and overrides only the configured `getSize`/`isValid` metadata. It preserves their exact sizes; irrelevant paths/client names normalize to `reference.txt`. C# metadata files throw if a rule opens their streams. Constructor-supplied labels and nested translator message variants are captured and verified. Reproduce it with `tools/fixtures.ps1 -Suite native-comparisons -Check`.
 
 `native-digits` contains 358 cases, including all 17 original assertions from `testValidateDigits`. Native matrices cover types, guards, bounds, parameter failures, size classification and wildcard messages. HTTP checks preserve leading zeroes and accepted upload content; application replacers retain unused parameters and obey `bail`. Reproduce it with `tools/fixtures.ps1 -Suite native-digits -Check`.
+
+`native-multiple-of` contains 356 cases, including all 60 original provider rows and 60 explicit message assertions from `testValidateMultipleOf`. It checks native types, decimal precision, zeroes, signs, exponents, guards, parameter behavior, size classification and wildcard messages. A shared JSON check verifies placeholder casing; HTTP tests accept an exact decimal quantity and preserve uploaded content. Reproduce it with `tools/fixtures.ps1 -Suite native-multiple-of -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

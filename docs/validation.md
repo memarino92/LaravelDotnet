@@ -362,6 +362,8 @@ Casing checks are culture-independent and combine .NET simple mappings with pinn
 
 `multiple_of:0.3` requires an exact decimal multiple, so `10.5` passes while `10.6` fails. Signed values and numeric strings are accepted; a zero or nonnumeric divisor fails. Decimal strings retain their precision, including values beyond the integer range. As with other nonimplicit rules, combine it with `required` to require a value.
 
+Its message replacer substitutes only lowercase `:value`; `:Value` and `:VALUE` remain literal, matching the pinned Laravel runtime.
+
 `contains:reader,writer` requires an array or object whose direct values contain every listed value, using Laravel loose comparisons. `doesnt_contain:admin,owner` rejects any listed scalar after string conversion; nested arrays and objects are skipped. The latter treats `1` and `"01"` as different. Quote choices containing commas. Neither rule requires a separate `array` rule.
 
 `date` requires a valid calendar date; a relative expression such as `today` or a time such as `17:44` alone fails this rule. `date_equals`, `before`, `before_or_equal`, `after`, and `after_or_equal` compare parsed dates. Their parameter is parsed as a date first, then resolved as an input-field reference if parsing fails. Wildcard references bind to the current row, escaped literal dots are preserved, and message templates support `:date` and reference display labels.

@@ -89,7 +89,7 @@ internal sealed partial class FilePolicy
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -168,6 +168,7 @@ internal sealed partial class FilePolicy
                 case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
                 case "string" or "integer" or "numeric" or "decimal": error = JsonValidator.NativeScalarError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "digits" or "digits_between" or "min_digits" or "max_digits": error = JsonValidator.NativeDigitsError(rule.Name, NativePlain(value), rule.Parameters); break;
+                case "multiple_of": error = JsonValidator.NativeMultipleOfError(NativePlain(value), rule.Parameters); break;
                 case "gt" or "gte" or "lt" or "lte":
                     if (!JsonValidator.NativeComparisonPasses(rule.Name, references!, NativePlain(value), context))
                     {
