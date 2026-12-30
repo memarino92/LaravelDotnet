@@ -6,6 +6,35 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class QueryUser : Model
+    {
+        public override string Table => "users";
+        public override bool Timestamps => false;
+        protected override IReadOnlyCollection<string> Fillable => ["name"];
+    }
+
+    [Fact]
+    public void QueriesHydratedModelsAndCreatesThroughMassAssignment()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("users", table => { table.Id(); table.String("name"); });
+        Model.Query<QueryUser>(db).Create(new Dictionary<string, object?> { ["name"] = "B" });
+        Model.Query<QueryUser>(db).Create(new Dictionary<string, object?> { ["name"] = "A" });
+        var dispatcher = new LaravelDotnet.Events.EventDispatcher();
+        var retrieved = 0;
+        dispatcher.Listen("eloquent.retrieved: " + typeof(QueryUser).FullName,
+            (Action<LaravelDotnet.Events.EventContext>)(_ => retrieved++));
+        var query = Model.Query<QueryUser>(db);
+        query.EventDispatcher = dispatcher;
+        var models = query.OrderBy("name").Get();
+        Assert.Equal(new object?[] { "A", "B" }, models.Select(model => model["name"]));
+        Assert.All(models, model => { Assert.True(model.Exists); Assert.True(model.IsClean()); });
+        Assert.Equal(2, retrieved);
+        Assert.Equal(1L, Model.Query<QueryUser>(db).Where("name", "A").Count());
+        Assert.Equal("B", Model.Query<QueryUser>(db).Find(1)!["name"]);
+        Assert.Null(Model.Query<QueryUser>(db).Find(99));
+    }
 
     [Fact]
     public void DispatchesLifecycleEventsAndHonorsCancellation()

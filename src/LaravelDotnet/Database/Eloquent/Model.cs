@@ -37,11 +37,17 @@ public abstract class Model
     }
     public object? GetKey() => GetAttribute(KeyName);
 
-    public static T Hydrate<T>(IReadOnlyDictionary<string, object?> values) where T : Model, new()
+    public static ModelQuery<T> Query<T>(DbConnection connection, DbTransaction? transaction = null) where T : Model, new() =>
+        new(connection, transaction);
+
+    public static T Hydrate<T>(IReadOnlyDictionary<string, object?> values,
+        LaravelDotnet.Events.EventDispatcher? events = null) where T : Model, new()
     {
         var model = new T();
         model.SetRawAttributes(values, sync: true);
         model.Exists = true;
+        model.EventDispatcher = events;
+        model.FireEvent("retrieved", false);
         return model;
     }
 

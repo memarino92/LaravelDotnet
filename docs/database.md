@@ -214,6 +214,8 @@ Models enable `Timestamps` by default. Inserts populate missing created/updated 
 
 Set a model’s `EventDispatcher` to observe `eloquent.saving: Full.Type.Name` and corresponding creating/created, updating/updated, saved, deleting/deleted events. Listeners receive the model as their first payload value. Returning false from a before-event cancels the operation. After-events run after the write, before any caller-owned transaction commits.
 
+`Model.Query<User>(connection).Where("active", true).OrderBy("name").Get()` returns typed hydrated models. Queries also support `First`, `Find`, `Count`, `Exists`, `Limit`, and guarded `Create`. Access `QueryBuilder` for the complete SQL builder API. Set the query’s `EventDispatcher` to propagate events to created/hydrated models, including retrieved events.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
