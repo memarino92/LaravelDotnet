@@ -81,7 +81,7 @@ public sealed class FileValidator
 
 internal sealed partial class FilePolicy
 {
-    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null);
+    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false);
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
@@ -105,7 +105,7 @@ internal sealed partial class FilePolicy
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
             if (name is "in" or "not_in") return new Constraint(name, parameters, Membership: new JsonValidator.MembershipRule(name == "not_in", colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])));
             if (name == "email") return new Constraint(name, parameters, Email: new JsonValidator.EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url" or "same" or "different" or "confirmed") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -113,7 +113,7 @@ internal sealed partial class FilePolicy
             }
             if (name is "min" or "max" or "size" or "between")
                 JsonValidator.ValidateNativeSizeBounds(name, parameters);
-            return new Constraint(name, parameters);
+            return new Constraint(name, parameters, DefaultConfirmation: name == "confirmed" && (colon < 0 || JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])[0] is null));
         })).ToArray();
         nullable = constraints.Any(rule => rule.Custom is null && rule.Name == "nullable");
         bail = constraints.Any(rule => rule.Custom is null && rule.Name == "bail");
@@ -157,7 +157,7 @@ internal sealed partial class FilePolicy
             if (rule.Name is "bail" or "nullable" or "sometimes") continue;
             var implicitPresence = IsImplicitPresence(rule.Name);
             if (!implicitPresence && (missing || blank || nullable && value is null)) continue;
-            var references = IsReferencePresence(rule.Name) || IsValuePresence(rule.Name) || IsSizeComparison(rule.Name) ? context.BindNativeReferences(rule.Parameters) : null;
+            var references = IsReferencePresence(rule.Name) || IsValuePresence(rule.Name) || IsSizeComparison(rule.Name) || rule.Name is "same" or "different" or "confirmed" ? context.BindNativeReferences(rule.Parameters) : null;
             var numeric = Numeric || IsSizeComparison(rule.Name) && JsonValidator.NativeNumeric(NativePlain(value));
             string? error = null;
             switch (rule.Name)
@@ -182,6 +182,9 @@ internal sealed partial class FilePolicy
                 case "accepted": if (!NativeAcceptance(value, true)) error = "The :attribute field must be accepted."; break;
                 case "declined": if (!NativeAcceptance(value, false)) error = "The :attribute field must be declined."; break;
                 case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
+                case "same" or "different" or "confirmed":
+                    error = NativeFieldEqualityError(rule.Name, value, references!, rule.DefaultConfirmation, context);
+                    break;
                 case "in" or "not_in":
                     if (!rule.Membership!.PassesNative(value, constraints.Any(constraint => constraint.Custom is null && constraint.Name == "array"))) error = "The selected :attribute is invalid.";
                     break;

@@ -470,7 +470,8 @@ public sealed partial class JsonValidator
                     (name, message, arguments) => FormatNativeFailure(name, message, arguments, nativeValue, field, path, value, run),
                     (arguments, dependent) => dependent ? arguments.Select(argument => (string?)string.Join('.', ResolveOtherPath(ParsePath(argument ?? ""), nativeBinding, path)
                         .Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : arguments,
-                    attribute => HasBooleanRule(ParsePath(attribute).Select(segment => segment.Name).ToArray(), run));
+                    attribute => HasBooleanRule(ParsePath(attribute).Select(segment => segment.Name).ToArray(), run),
+                    string.Join('.', path.Select(part => part.Replace(".", @"\.").Replace("*", @"\*"))));
                 var count = errors.Count;
                 custom.Apply(context);
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;
