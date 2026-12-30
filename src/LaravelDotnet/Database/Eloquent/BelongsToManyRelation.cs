@@ -10,6 +10,7 @@ public sealed class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, ne
     private readonly List<Action<SqliteQueryBuilder>> pivotConstraints = [];
     private readonly string relatedTable;
     private string pivotAccessor = "pivot";
+    internal string PivotAccessor => pivotAccessor;
     private string? createdAt;
     private string? updatedAt;
     public Model Parent { get; }
@@ -21,7 +22,8 @@ public sealed class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, ne
     public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
 
     internal BelongsToManyRelation(Model parent, DbConnection connection, string table, string foreignPivotKey,
-        string relatedPivotKey, string parentKey, string relatedKey, DbTransaction? transaction) : base(connection, transaction)
+        string relatedPivotKey, string parentKey, string relatedKey, DbTransaction? transaction,
+        bool constrainParent = true) : base(connection, transaction)
     {
         Parent = parent;
         PivotTable = table;
@@ -33,9 +35,21 @@ public sealed class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, ne
         this.transaction = transaction;
         relatedTable = new T().Table;
         QueryBuilder.Join(table, relatedTable + "." + relatedKey, table + "." + relatedPivotKey)
-            .Where(table + "." + foreignPivotKey, parent.GetAttribute(parentKey))
             .WhereNotNull(table + "." + foreignPivotKey).Select(relatedTable + ".*");
+        if (constrainParent) QueryBuilder.Where(table + "." + foreignPivotKey, parent.GetAttribute(parentKey));
         WithPivot(foreignPivotKey, relatedPivotKey);
+    }
+
+    internal static BelongsToManyRelation<T> CreateRelation(Model parent, DbConnection connection, string? table,
+        string? foreignPivotKey, string? relatedPivotKey, string? parentKey, string? relatedKey,
+        DbTransaction? transaction, bool constrainParent = true)
+    {
+        var related = new T();
+        table ??= string.Join("_", new[] { Model.SnakeName(parent.GetType().Name), Model.SnakeName(typeof(T).Name) }
+            .Order(StringComparer.Ordinal));
+        return new(parent, connection, table, foreignPivotKey ?? parent.GetForeignKey(),
+            relatedPivotKey ?? related.GetForeignKey(), parentKey ?? parent.KeyName, relatedKey ?? related.KeyName,
+            transaction, constrainParent) { EventDispatcher = parent.EventDispatcher };
     }
 
     public BelongsToManyRelation<T> WithPivot(params string[] columns)

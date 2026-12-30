@@ -130,12 +130,8 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
     public BelongsToManyRelation<T> BelongsToMany<T>(DbConnection connection, string? table = null,
         string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
         string? relatedKey = null, DbTransaction? transaction = null) where T : Model, new()
-    {
-        var related = new T();
-        table ??= string.Join("_", new[] { SnakeName(GetType().Name), SnakeName(typeof(T).Name) }.Order(StringComparer.Ordinal));
-        return new(this, connection, table, foreignPivotKey ?? GetForeignKey(), relatedPivotKey ?? related.GetForeignKey(),
-            parentKey ?? KeyName, relatedKey ?? related.KeyName, transaction) { EventDispatcher = EventDispatcher };
-    }
+        => BelongsToManyRelation<T>.CreateRelation(this, connection, table, foreignPivotKey, relatedPivotKey,
+            parentKey, relatedKey, transaction);
 
     public HasManyRelation<T> HasMany<T>(DbConnection connection, string? foreignKey = null, string? localKey = null,
         DbTransaction? transaction = null) where T : Model, new()
@@ -166,7 +162,7 @@ public abstract class Model : LaravelDotnet.Routing.IUrlRoutable, IReadOnlyDicti
             { EventDispatcher = EventDispatcher };
     }
 
-    private static string SnakeName(string name) =>
+    internal static string SnakeName(string name) =>
         Regex.Replace(Regex.Replace(name, "([A-Z]+)([A-Z][a-z])", "$1_$2"), "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant();
 
     public static ModelQuery<T> Query<T>(DbConnection connection, DbTransaction? transaction = null) where T : Model, new() =>

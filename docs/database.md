@@ -258,7 +258,11 @@ Each related model loads a `Pivot` in its `pivot` relation. `WithPivot("flag")` 
 
 `Toggle(idsOrModels)` removes requested existing links and attaches requested missing ones. `ToggleRecords` accepts per-ID attributes for new links. It returns attached/detached IDs. Sync and toggle honor pivot filters, preserve other parents' links, and use the supplied transaction. They do not create an implicit transaction: wrap the operation in a caller-owned transaction when a failure must roll back all changes. Change reports serialize with Laravel's lowercase keys.
 
-Many-to-many eager loading, custom pivot subclasses, and touching related timestamps remain pending.
+`Model.Query<User>(connection).WithBelongsToMany<Role>("roles").Get()` loads all parents' related rows with one additional joined query. Each parent caches an array, including an empty array when no links match. Shared related rows use separate model instances for each pivot association. This preserves per-parent pivot values and accessor names.
+
+Pass optional table and key overrides as with `BelongsToMany`. The `configure` callback receives a `BelongsToManyRelation<T>` for pivot columns, filters, ordering, accessor names, nested eager loads, and related soft-delete options. Eager loading also applies to `First` and paginated parent items, uses caller transactions, and skips the related query when no parent keys exist. Query-builder limits in the callback apply to the complete related query; per-parent limits remain pending.
+
+Custom pivot subclasses and touching related timestamps remain pending.
 
 Loaded models and model sequences are included recursively by `ToDictionary`/`ToJson`. Relation keys become snake case, and hidden/visible rules apply to the original relation names. Circular references serialize repeated models’ attributes without traversing their relations again.
 

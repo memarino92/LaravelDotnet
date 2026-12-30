@@ -45,6 +45,37 @@ public class ModelQuery<T> where T : Model, new()
 
     private static string? MatchKey(object? value) => Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
 
+    public ModelQuery<T> WithBelongsToMany<TRelated>(string name, string? table = null,
+        string? foreignPivotKey = null, string? relatedPivotKey = null, string? parentKey = null,
+        string? relatedKey = null, Action<BelongsToManyRelation<TRelated>>? configure = null) where TRelated : Model, new()
+    {
+        ArgumentException.ThrowIfNullOrEmpty(name);
+        eagerLoads.Add(models =>
+        {
+            foreach (var model in models) model.SetRelation(name, Array.Empty<TRelated>());
+            if (models.Count == 0) return;
+            var relation = BelongsToManyRelation<TRelated>.CreateRelation(new T(), connection, table,
+                foreignPivotKey, relatedPivotKey, parentKey, relatedKey, transaction, constrainParent: false);
+            relation.EventDispatcher = EventDispatcher;
+            var keys = models.Select(model => model.GetAttribute(relation.ParentKey))
+                .Where(key => key is not null).Distinct().ToArray();
+            if (keys.Length == 0) return;
+            relation.QueryBuilder.WhereIn(relation.PivotTable + "." + relation.ForeignPivotKey, keys);
+            configure?.Invoke(relation);
+            // The parent pivot key is required to match each joined row back to its parent.
+            relation.WithPivot(relation.ForeignPivotKey, relation.RelatedPivotKey);
+            var related = relation.Get();
+            var lookup = related.ToLookup(model => MatchKey(((Pivot)model.GetRelation(relation.PivotAccessor)!)
+                .GetAttribute(relation.ForeignPivotKey)), StringComparer.Ordinal);
+            foreach (var model in models)
+            {
+                var key = model.GetAttribute(relation.ParentKey);
+                if (key is not null) model.SetRelation(name, lookup[MatchKey(key)].ToArray());
+            }
+        });
+        return this;
+    }
+
     public ModelQuery<T> WithHasMany<TRelated>(string name, string? foreignKey = null, string? localKey = null,
         Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
         => WithHasOneOrMany(name, foreignKey, localKey, configure, false, null);
