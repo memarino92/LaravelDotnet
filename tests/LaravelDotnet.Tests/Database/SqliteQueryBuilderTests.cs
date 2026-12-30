@@ -132,6 +132,30 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CompilesRawHavingComparisons()
+    {
+        Assert.Equal("select * from \"users\" having user_foo < user_bar",
+            new SqliteQueryBuilder("users").HavingRaw("user_foo < user_bar").ToSql());
+        Assert.Equal("select * from \"users\" having \"baz\" = @h0 or user_foo < user_bar",
+            new SqliteQueryBuilder("users").Having("baz", 1).OrHavingRaw("user_foo < user_bar").ToSql());
+        Assert.Equal("select * from \"users\" having \"last_login_date\" between @h0 and @h1 or user_foo < user_bar",
+            new SqliteQueryBuilder("users").HavingBetween("last_login_date", "2018-11-16", "2018-12-16")
+                .OrHavingRaw("user_foo < user_bar").ToSql());
+    }
+
+    [Fact]
+    public void ExecutesRawAggregateHaving()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(team); insert into users values ('a'), ('a'), ('b')";
+        setup.ExecuteNonQuery();
+        Assert.Equal(1L, new SqliteQueryBuilder("users").Select("team").GroupBy("team")
+            .HavingRaw("count(*) > 1").Count(db));
+    }
+
+    [Fact]
     public void ExcludesInclusiveHavingRanges()
     {
         using var db = new SqliteConnection("Data Source=:memory:");

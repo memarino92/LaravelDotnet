@@ -513,6 +513,18 @@ public sealed class SqliteQueryBuilder(string table)
         return AddHavingCondition(conjunction, $"({string.Join(" ", nested.havings)})");
     }
 
+    public SqliteQueryBuilder HavingRaw(string sql)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(sql);
+        return AddHavingCondition("and", sql);
+    }
+
+    public SqliteQueryBuilder OrHavingRaw(string sql)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(sql);
+        return AddHavingCondition("or", sql);
+    }
+
     public SqliteQueryBuilder HavingNull(string column) =>
         AddHavingCondition("and", $"{Wrap(column)} is null");
 
