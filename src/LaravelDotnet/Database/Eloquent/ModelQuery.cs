@@ -8,6 +8,15 @@ public sealed class ModelQuery<T> where T : Model, new()
     private readonly DbTransaction? transaction;
     private readonly Dictionary<string, object?> creationAttributes = [];
     private readonly List<Action<IReadOnlyList<T>>> eagerLoads = [];
+    private int trashedMode;
+    public ModelQuery<T> WithTrashed() { trashedMode = 1; return this; }
+    public ModelQuery<T> OnlyTrashed() { trashedMode = 2; return this; }
+    public ModelQuery<T> WithoutTrashed() { trashedMode = 0; return this; }
+    private void ApplyScopes()
+    {
+        var model = new T();
+        QueryBuilder.SetModelNullScope(model.UsesSoftDeletes && trashedMode != 1 ? model.DeletedAtColumn : null, trashedMode == 2);
+    }
 
     public ModelQuery<T> WithBelongsTo<TRelated>(string name, string? foreignKey = null, string? ownerKey = null,
         Action<ModelQuery<TRelated>>? configure = null) where TRelated : Model, new()
@@ -82,6 +91,7 @@ public sealed class ModelQuery<T> where T : Model, new()
     public ModelQuery<T> Limit(long count) { QueryBuilder.Limit(count); return this; }
     public IReadOnlyList<T> Get()
     {
+        ApplyScopes();
         var models = QueryBuilder.Get(connection, transaction: transaction).Select(Hydrate).ToArray();
         foreach (var load in eagerLoads) load(models);
         return models;
@@ -90,13 +100,14 @@ public sealed class ModelQuery<T> where T : Model, new()
     public T? Find(object id) => Where(new T().KeyName, id).First();
     public T FirstOrFail() => First() ?? throw new ModelNotFoundException(typeof(T));
     public T FindOrFail(object id) => Find(id) ?? throw new ModelNotFoundException(typeof(T), [id]);
-    public long Count() => QueryBuilder.Count(connection, transaction: transaction);
-    public bool Exists() => QueryBuilder.Exists(connection, transaction);
+    public long Count() { ApplyScopes(); return QueryBuilder.Count(connection, transaction: transaction); }
+    public bool Exists() { ApplyScopes(); return QueryBuilder.Exists(connection, transaction); }
 
     public LaravelDotnet.Pagination.LengthAwarePaginator<T> Paginate(int perPage = 15, int page = 1)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(perPage);
         page = Math.Max(1, page);
+        ApplyScopes();
         var total = QueryBuilder.GetCountForPagination(connection, transaction: transaction);
         QueryBuilder.ForPage(page, perPage);
         var items = total == 0 ? Array.Empty<T>() : Get();

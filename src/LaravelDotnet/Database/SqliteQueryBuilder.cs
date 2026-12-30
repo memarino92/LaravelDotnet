@@ -93,7 +93,16 @@ public sealed class SqliteQueryBuilder(string table)
         return sql;
     }
 
-    private string CompileFilter() => predicates.Count == 0 ? "" : " where " + string.Join(" ", predicates);
+    private string? modelScope;
+    internal void SetModelNullScope(string? column, bool notNull = false) =>
+        modelScope = column is null ? null : Wrap(column) + (notNull ? " is not null" : " is null");
+
+    private string CompileFilter()
+    {
+        var filter = string.Join(" ", predicates);
+        if (modelScope is not null) filter = filter.Length == 0 ? modelScope : "(" + filter + ") and " + modelScope;
+        return filter.Length == 0 ? "" : " where " + filter;
+    }
 
     public SqliteQueryBuilder Join(string table, string first, string second) => Join(table, first, "=", second);
 

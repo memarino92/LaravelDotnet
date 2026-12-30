@@ -6,6 +6,37 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { public override bool Timestamps => false; }
+    private sealed class SoftUser : Model
+    {
+        public override string Table => "users";
+        public override bool Timestamps => false;
+        public override bool UsesSoftDeletes => true;
+    }
+
+    [Fact]
+    public void SoftDeletesRestoresAndPermanentlyDeletesModels()
+    {
+        using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+        db.Open();
+        new LaravelDotnet.Database.SqliteSchemaBuilder(db).Create("users", table => { table.Id(); table.SoftDeletes(); });
+        var user = new SoftUser();
+        user.Save(db);
+        user.Delete(db);
+        Assert.True(user.Exists);
+        Assert.True(user.Trashed());
+        Assert.Null(Model.Find<SoftUser>(db, user.GetKey()!));
+        var query = Model.Query<SoftUser>(db);
+        Assert.Equal(0L, query.Count());
+        Assert.Equal(1L, query.WithTrashed().Count());
+        Assert.Equal(1L, query.OnlyTrashed().Count());
+        Assert.Equal(0L, query.WithoutTrashed().Count());
+        Assert.True(user.Restore(db));
+        Assert.False(user.Trashed());
+        Assert.NotNull(Model.Find<SoftUser>(db, user.GetKey()!));
+        Assert.True(user.ForceDelete(db));
+        Assert.False(user.Exists);
+        Assert.Equal(0L, Model.Query<SoftUser>(db).WithTrashed().Count());
+    }
 
     [Fact]
     public void PaginatesTypedModelsWithEagerLoadedRelations()
