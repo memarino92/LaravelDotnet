@@ -77,7 +77,6 @@ public partial class ModelQuery<T> where T : Model, new()
     {
         EventDispatcher = EventDispatcher,
         // Carry removed global scopes, excluding explicit relationship filters.
-        trashedMode = softDeleteScopeRemoved ? 1 : 0,
         softDeleteScopeRemoved = softDeleteScopeRemoved,
         queryCasts = new(queryCasts, StringComparer.Ordinal)
     };
