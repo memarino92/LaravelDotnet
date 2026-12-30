@@ -132,6 +132,25 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void CombinesAlternativeMultiColumnFilters()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(first_name, last_name, email); insert into users values ('Taylor','other','other'), ('other','Otwell','Otwell'), ('other','Otwell','other'), ('other','other','other')";
+        setup.ExecuteNonQuery();
+        string[] columns = ["last_name", "email"];
+        SqliteQueryBuilder Users() => new SqliteQueryBuilder("users").Where("first_name", "Taylor");
+        Assert.Equal(2L, Users().OrWhereAll(columns, "like", "%Otwell%").Count(db));
+        Assert.Equal(3L, Users().OrWhereAny(columns, "Otwell").Count(db));
+        Assert.Equal(2L, Users().OrWhereNone(columns, "Otwell").Count(db));
+        Action<SqliteQueryBuilder>[] callbacks = [q => q.Where("last_name", "Otwell"), q => q.Where("email", "Otwell")];
+        Assert.Equal(2L, Users().OrWhereAll(callbacks).Count(db));
+        Assert.Equal(3L, Users().OrWhereAny(callbacks).Count(db));
+        Assert.Equal(2L, Users().OrWhereNone(callbacks).Count(db));
+    }
+
+    [Fact]
     public void FiltersAnyAllOrNoneOfMultipleColumns()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
