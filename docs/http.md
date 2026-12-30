@@ -1,5 +1,9 @@
 # HTTP requests
 
+## Sessions
+
+Configure ASP.NET Core session services/cache and call `UseSession()`. `HttpContext.LaravelSession()` exposes typed `Get`, `Put`, `Pull`, and `Push` operations, plus `Exists`, `Has`, `Missing`, `Forget`, `Flush`, and `All`. Values use JSON serialization. Exists includes stored null values, while Has excludes them. Flash data and dotted session paths remain pending.
+
 ## CSRF protection
 
 Unsafe requests may also submit the token in the `_token` form field. JavaScript clients may copy the URL-encoded XSRF-TOKEN cookie into X-XSRF-TOKEN. The endpoint filter decodes that header when X-CSRF-TOKEN is absent.
