@@ -10,6 +10,8 @@ public sealed class FileValidationOptions
 {
     public IFileMimeTypeGuesser MimeTypeGuesser { get; set; } = LibmagicFileMimeTypeGuesser.Instance;
     public IImageDimensionsReader ImageDimensionsReader { get; set; } = ImageHeaderDimensionsReader.Instance;
+    /// <summary>Resolves parsed active_url hosts, including their appended trailing dot.</summary>
+    public Func<string, bool>? ActiveUrlResolver { get; set; }
     public bool StopOnFirstFailure { get; set; }
     public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
     public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -35,10 +37,11 @@ public sealed class FileValidator
         ArgumentNullException.ThrowIfNull(options.ImageDimensionsReader);
         if (options.CustomRules.Values.Any(rule => rule is null)) throw new ArgumentException("Custom file rules must not be null.", nameof(configure));
         var customRules = options.CustomRules.ToDictionary(pair => JsonValidator.NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
-        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, options.ImageDimensionsReader, customRules))).ToArray();
+        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, options.ImageDimensionsReader, customRules, options.ActiveUrlResolver))).ToArray();
         validator = new JsonValidator(policies.ToDictionary(policy => policy.Key, policy => policy.Name), target =>
         {
             target.StopOnFirstFailure = options.StopOnFirstFailure;
+            target.ActiveUrlResolver = options.ActiveUrlResolver;
             foreach (var pair in options.Messages) target.Messages[pair.Key] = pair.Value;
             foreach (var pair in options.Attributes) target.Attributes[pair.Key] = pair.Value;
             foreach (var pair in options.Values) target.Values[pair.Key] = pair.Value;
@@ -73,12 +76,14 @@ internal sealed partial class FilePolicy
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
+    private readonly Func<string, bool>? activeUrlResolver;
     private readonly bool nullable, bail, sometimes;
     internal bool ConvertsBoolean { get; }
     internal bool Numeric => constraints.Any(rule => rule.Custom is null && rule.Name is "numeric" or "integer" or "decimal");
     internal bool Array => constraints.Any(rule => rule.Custom is null && rule.Name is "array" or "list");
-    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules)
+    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules, Func<string, bool>? activeUrlResolver)
     {
+        this.activeUrlResolver = activeUrlResolver;
         this.mimeTypeGuesser = mimeTypeGuesser;
         this.dimensionsReader = dimensionsReader;
         ConvertsBoolean = declarations.OfType<string>().SelectMany(declaration => declaration.Split('|')).Contains("boolean", StringComparer.Ordinal);
@@ -89,7 +94,7 @@ internal sealed partial class FilePolicy
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url") && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name))
             {
                 if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
                     return new Constraint(name, parameters, applicationRule, colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -166,6 +171,9 @@ internal sealed partial class FilePolicy
                 case "accepted": if (!NativeAcceptance(value, true)) error = "The :attribute field must be accepted."; break;
                 case "declined": if (!NativeAcceptance(value, false)) error = "The :attribute field must be declined."; break;
                 case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
+                case "active_url":
+                    if (NativePlain(value) is not string activeUrl || !ActiveUrlValidationRule.Check(activeUrl, activeUrlResolver)) error = "The :attribute field must be a valid URL.";
+                    break;
                 case "json":
                     var jsonValue = NativePlain(value);
                     var jsonText = jsonValue is IFormFile || Arr.Accessible(jsonValue) ? null : jsonValue is bool flag ? flag ? "1" : "" : DataString.Read(jsonValue, strict: true);

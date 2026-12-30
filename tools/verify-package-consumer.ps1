@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var activeUrls = new FileValidator(new Dictionary<string, string> { ["link"] = "active_url", ["copy"] = "file" }, options => options.ActiveUrlResolver = host => host == "Example.COM.");
+if (activeUrls.Validate(new Dictionary<string, object?> { ["link"] = "//Example.COM/path", ["copy"] = file }).Count != 0 || activeUrls.Validate(new Dictionary<string, object?> { ["link"] = "//other.test", ["copy"] = file }).Count != 1) throw new Exception("Packaged native active URL validation failed.");
 var urls = new FileValidator(new Dictionary<string, string> { ["link"] = "url:f.*", ["copy"] = "file" });
 if (urls.Validate(new Dictionary<string, object?> { ["link"] = "foo://bar", ["copy"] = file }).Count != 0 || urls.Validate(new Dictionary<string, object?> { ["link"] = "https://example.com", ["copy"] = file }).Count != 1) throw new Exception("Packaged native URL validation failed.");
 if (identifiers.Validate(new Dictionary<string, object?> { ["address"] = System.Net.IPAddress.Loopback, ["id"] = "a0a2a2d2-0b87-4a18-83f2-2529882be2de", ["copy"] = file }).Count != 0 || identifiers.Validate(new Dictionary<string, object?> { ["address"] = "127.1", ["id"] = "a0a2a2d2-0b87-4a18-83f2-2529882be2de", ["copy"] = file }).Count != 1) throw new Exception("Packaged native identifier validation failed.");
