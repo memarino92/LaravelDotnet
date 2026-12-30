@@ -4,6 +4,32 @@ namespace LaravelDotnet.Database;
 
 public sealed class SqliteSchemaBuilder(DbConnection connection, DbTransaction? transaction = null)
 {
+    public void Drop(string table) => Execute("drop table " + WrapTable(table));
+
+    public void DropIfExists(string table) => Execute("drop table if exists " + WrapTable(table));
+
+    public void Rename(string from, string to)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(to);
+        Execute("alter table " + WrapTable(from) + " rename to " + Quote(to));
+    }
+
+    private void Execute(string sql)
+    {
+        using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = sql;
+        command.ExecuteNonQuery();
+    }
+
+    private static string WrapTable(string table)
+    {
+        var (schema, name) = Parse(table);
+        return Quote(schema) + "." + Quote(name);
+    }
+
+    private static string Quote(string identifier) => "\"" + identifier.Replace("\"", "\"\"") + "\"";
+
     public bool HasTable(string table) => HasObject(table, "table");
     public bool HasView(string view) => HasObject(view, "view");
 

@@ -7,6 +7,32 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class SqliteSchemaBuilderTests
 {
     [Fact]
+    public void RenamesAndDropsQuotedTablesWithinTransactions()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        db.Open();
+        using var command = db.CreateCommand();
+        command.CommandText = "create table users(id); insert into users values (1); attach ':memory:' as other; create table other.posts(id)";
+        command.ExecuteNonQuery();
+        var schema = new SqliteSchemaBuilder(db);
+        schema.Rename("users", "new\"users");
+        Assert.False(schema.HasTable("users"));
+        Assert.True(schema.HasTable("new\"users"));
+        using (var transaction = db.BeginTransaction())
+        {
+            new SqliteSchemaBuilder(db, transaction).Drop("new\"users");
+            transaction.Rollback();
+        }
+        Assert.True(schema.HasTable("new\"users"));
+        schema.Drop("other.posts");
+        Assert.False(schema.HasTable("other.posts"));
+        schema.DropIfExists("missing");
+        Assert.Throws<SqliteException>(() => schema.Drop("missing"));
+        schema.Drop("new\"users");
+        Assert.False(schema.HasTable("new\"users"));
+    }
+
+    [Fact]
     public void InspectsCompositeForeignKeysAndReferentialActions()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
