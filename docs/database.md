@@ -142,6 +142,8 @@ Configure paginator links with `SetPath("/users")`, `SetPageName("page")`, `Appe
 
 `GetUrlRange(2, 4)` maps each page in an inclusive range to its URL and supports descending ranges. A paginator implements `IReadOnlyList<T>`, allowing indexing, counting, and enumeration of the current page’s items.
 
+`ToDictionary()` and `ToJson()` expose Laravel-style pagination metadata, items, and navigation links. `LinkCollection()` returns previous/next links and a sliding page window with ellipses. Configure nearby page counts with `OnEachSide(3)`.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
