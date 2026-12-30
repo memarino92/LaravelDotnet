@@ -7,6 +7,27 @@ namespace LaravelDotnet.Tests.Auth;
 public sealed class GateTests
 {
     [Fact]
+    public void RunsAfterHooksWithoutOverridingDecidedResults()
+    {
+        var user = new ClaimsPrincipal(new ClaimsIdentity());
+        var gate = new Gate(() => user);
+        gate.Define("denied", (_, _) => AuthorizationResponse.Deny("Keep this"));
+        var seen = new List<bool?>();
+        gate.After((_, _, result, _) => { seen.Add(result); return true; });
+        Assert.True(gate.Allows("missing"));
+        Assert.Equal("Keep this", gate.Inspect("denied").Message);
+        Assert.Equal(new bool?[] { null, false }, seen);
+        var isolated = gate.ForUser(null);
+        isolated.Define("guest", (_, _) => true, allowGuests: true);
+        Assert.False(gate.Has("guest"));
+        Assert.True(isolated.Check(["missing", "guest"]));
+        Assert.True(isolated.Any(["denied", "guest"]));
+        Assert.True(isolated.None(["denied"]));
+        Assert.True(isolated.Check([]));
+        Assert.False(isolated.Any([]));
+    }
+
+    [Fact]
     public void EvaluatesAbilitiesAndPreservesDenialResponses()
     {
         var principal = new ClaimsPrincipal(new ClaimsIdentity([new Claim("id", "1")], "test"));
