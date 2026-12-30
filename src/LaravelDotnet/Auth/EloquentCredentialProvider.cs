@@ -7,11 +7,25 @@ namespace LaravelDotnet.Auth;
 
 public sealed class EloquentCredentialProvider<T>(DbConnection connection, IPasswordHasher<T> passwordHasher,
     Func<T, ClaimsPrincipal> principalFactory, string passwordColumn = "password", DbTransaction? transaction = null,
-    string? identifierColumn = null) : ICredentialProvider, IUserIdentifierProvider
+    string? identifierColumn = null) : ICredentialProvider, IUserIdentifierProvider, IUserTokenProvider
     where T : Model, new()
 {
     public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get; set; }
     public Action<ModelQuery<T>>? QueryCallback { get; set; }
+
+    public Task<ClaimsPrincipal?> RetrieveByTokenAsync(string storageKey, string token, CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(storageKey);
+        ArgumentNullException.ThrowIfNull(token);
+        cancellationToken.ThrowIfCancellationRequested();
+        var query = NewQuery();
+        cancellationToken.ThrowIfCancellationRequested();
+        var model = query.Where(storageKey, token).First();
+        cancellationToken.ThrowIfCancellationRequested();
+        var principal = model is null ? null : principalFactory(model);
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(principal);
+    }
 
     public Task<ClaimsPrincipal?> RetrieveByIdAsync(object identifier, CancellationToken cancellationToken = default)
     {
