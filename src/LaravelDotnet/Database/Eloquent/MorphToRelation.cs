@@ -4,7 +4,7 @@ using LaravelDotnet.Events;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class MorphToRelation
+public sealed class MorphToRelation : IModelRelation
 {
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;
@@ -87,6 +87,25 @@ public sealed class MorphToRelation
         var owners = registration.Fetch(connection, transaction, [id], ownerKey, EventDispatcher, trashedMode,
             constraints.GetValueOrDefault(registration.ModelType), false);
         return owners.FirstOrDefault() ?? DefaultFor(Child, discriminator);
+    }
+
+    object? IModelRelation.GetResults() => GetResults();
+
+    public int? Touch()
+    {
+        var discriminator = TypeName(Child.GetAttribute(MorphType));
+        var id = Child.GetAttribute(ForeignKeyName);
+        if (string.IsNullOrEmpty(discriminator) || id is null) return null;
+        var registration = types.Resolve(discriminator);
+        var model = registration.NewModel();
+        if (Model.IsIgnoringTouch(model)) return null;
+        var query = BuildOwnerQuery(registration, null, "r");
+        query.ClearModelScopes();
+        query.Where(OwnerKeyName ?? registration.OwnerKey, id);
+        return query.Update(connection, new Dictionary<string, object?>
+        {
+            [model.UpdatedAtColumn!] = model.FreshTimestampString()
+        }, transaction);
     }
 
     internal void Load(IReadOnlyList<Model> children, bool skipEagerLoads = false)

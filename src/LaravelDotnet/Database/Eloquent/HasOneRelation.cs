@@ -20,6 +20,6 @@ public sealed class HasOneRelation<T> : HasOneOrManyRelation<T> where T : Model,
 
     public new HasOneRelation<T> Inverse(string name) { base.Inverse(name); return this; }
 
-    public T? GetResults() => (Parent.GetAttribute(LocalKeyName) is null ? null : First())
+    public override T? GetResults() => (Parent.GetAttribute(LocalKeyName) is null ? null : First())
         ?? defaultModel?.Create(Parent, EventDispatcher, PrepareForCreate);
 }

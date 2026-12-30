@@ -3,9 +3,20 @@ using System.Globalization;
 
 namespace LaravelDotnet.Database.Eloquent;
 
-public partial class BelongsToManyRelation<T> : ModelQuery<T> where T : Model, new()
+public partial class BelongsToManyRelation<T> : ModelRelationQuery<T> where T : Model, new()
 {
     public override BelongsToManyRelation<T> Clone() => (BelongsToManyRelation<T>)base.Clone();
+
+    public override int? Touch()
+    {
+        var model = new T();
+        if (Model.IsIgnoringTouch(model)) return null;
+        var ids = CurrentIds();
+        if (ids.Length == 0) return 0;
+        var query = new ModelQuery<T>(connection, transaction);
+        query.QueryBuilder.WhereIn(RelatedKey, ids);
+        return query.Update(new Dictionary<string, object?> { [model.UpdatedAtColumn!] = model.FreshTimestampString() });
+    }
 
     private readonly DbConnection connection;
     private readonly DbTransaction? transaction;
