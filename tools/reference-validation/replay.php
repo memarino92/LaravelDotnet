@@ -20,11 +20,15 @@ class RecordingValidator extends \Illuminate\Validation\Validator
     public static string $operation = '';
     public array $originalData;
     public array $originalRules;
+    public array $originalMessages;
+    public array $originalAttributes;
 
     public function __construct($translator, array $data, array $rules, array $messages = [], array $attributes = [])
     {
         $this->originalData = $data;
         $this->originalRules = $rules;
+        $this->originalMessages = $messages;
+        $this->originalAttributes = $attributes;
         parent::__construct($translator, $data, $rules, $messages, $attributes);
         self::$last = $this;
     }

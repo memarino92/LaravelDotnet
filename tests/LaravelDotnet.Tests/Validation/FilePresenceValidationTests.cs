@@ -13,6 +13,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> ConsentCases() => ReadCases("consent-file-presence.json");
     public static IEnumerable<object[]> AcceptanceCases() => ReadCases("native-acceptance.json");
     public static IEnumerable<object[]> ScalarCases() => ReadCases("native-scalar-validation.json");
+    public static IEnumerable<object[]> ComparisonCases() => ReadCases("native-comparisons.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -37,6 +38,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(ScalarCases))]
     public void NativeScalarRulesMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(ComparisonCases))]
+    public void NativeComparisonsMatchOriginalLaravelTests(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
@@ -46,13 +50,8 @@ public sealed class FilePresenceValidationTests
         var defaultMessages = row.TryGetProperty("useDefaultMessages", out var defaults) && defaults.GetBoolean();
         var validator = new FileValidator(rules, options =>
         {
-            if (!defaultMessages && row.TryGetProperty("templates", out var templates)) foreach (var template in templates.EnumerateObject()) options.Messages[template.Name] = template.Value.GetString()!;
-            if (!defaultMessages && row.TryGetProperty("customMessages", out var messages) && messages.ValueKind == JsonValueKind.Object) foreach (var message in messages.EnumerateObject())
-            {
-                if (message.Value.ValueKind == JsonValueKind.Object)
-                    foreach (var variant in message.Value.EnumerateObject()) options.Messages[message.Name + "." + variant.Name] = variant.Value.GetString()!;
-                else options.Messages[message.Name] = message.Value.GetString()!;
-            }
+            if (!defaultMessages && row.TryGetProperty("templates", out var templates)) ApplyMessages(options.Messages, templates);
+            if (!defaultMessages && row.TryGetProperty("customMessages", out var messages)) ApplyMessages(options.Messages, messages);
             if (row.TryGetProperty("attributes", out var attributes) && attributes.ValueKind == JsonValueKind.Object) foreach (var attribute in attributes.EnumerateObject()) options.Attributes[attribute.Name] = attribute.Value.GetString()!;
             if (row.TryGetProperty("values", out var values) && values.ValueKind == JsonValueKind.Object) foreach (var field in values.EnumerateObject()) options.Values[field.Name] = field.Value.ValueKind == JsonValueKind.Array
                 ? field.Value.EnumerateArray().Select((alias, index) => KeyValuePair.Create(index.ToString(System.Globalization.CultureInfo.InvariantCulture), alias.GetString()!)).ToDictionary()
@@ -74,6 +73,16 @@ public sealed class FilePresenceValidationTests
                 Assert.Equal(errorMap.EnumerateObject().Select(property => property.Name), errors.ToDictionary().Keys);
                 foreach (var property in errorMap.EnumerateObject()) Assert.Equal(property.Value.EnumerateArray().Select(message => message.GetString()), errors.ToDictionary()[property.Name]);
             }
+        }
+    }
+    private static void ApplyMessages(IDictionary<string, string> messages, JsonElement source, string prefix = "")
+    {
+        if (source.ValueKind != JsonValueKind.Object) return;
+        foreach (var entry in source.EnumerateObject())
+        {
+            var key = prefix + entry.Name;
+            if (entry.Value.ValueKind == JsonValueKind.Object) ApplyMessages(messages, entry.Value, key + ".");
+            else messages[key] = entry.Value.GetString()!;
         }
     }
     [Fact]

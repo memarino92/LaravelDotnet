@@ -1,0 +1,4031 @@
+{
+    "originalCount": 73,
+    "cases": [
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": 15,
+                "rhs": 10
+            },
+            "rules": {
+                "lhs": "numeric|gt:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": 15,
+                "rhs": "string"
+            },
+            "rules": {
+                "lhs": "numeric|gt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.gt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.gt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": {
+                    "$float": 15
+                },
+                "rhs": 10
+            },
+            "rules": {
+                "lhs": "numeric|gt:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": "15",
+                "rhs": 10
+            },
+            "rules": {
+                "lhs": "numeric|gt:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|gt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.gt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.gt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": {
+                    "$float": 15
+                }
+            },
+            "rules": {
+                "lhs": "numeric|gt:10"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": 5,
+                "10": 1
+            },
+            "rules": {
+                "lhs": "numeric|gt:10"
+            },
+            "valid": false,
+            "messages": [
+                "validation.gt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.gt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": "15"
+            },
+            "rules": {
+                "lhs": "numeric|gt:10"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": "longer string",
+                "rhs": "string"
+            },
+            "rules": {
+                "lhs": "gt:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": [
+                    "string"
+                ],
+                "rhs": [
+                    1,
+                    "string"
+                ]
+            },
+            "rules": {
+                "lhs": "gt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.gt.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.gt.string"
+                ]
+            }
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 5472
+                },
+                "rhs": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 3151
+                }
+            },
+            "rules": {
+                "lhs": "gt:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThan",
+            "input": {
+                "lhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|gt:10"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": 15,
+                "rhs": 10
+            },
+            "rules": {
+                "lhs": "numeric|lt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": 15,
+                "rhs": "string"
+            },
+            "rules": {
+                "lhs": "numeric|lt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": {
+                    "$float": 15
+                },
+                "rhs": 10
+            },
+            "rules": {
+                "lhs": "numeric|lt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": "15",
+                "rhs": 10
+            },
+            "rules": {
+                "lhs": "numeric|lt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|lt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": {
+                    "$float": 15
+                }
+            },
+            "rules": {
+                "lhs": "numeric|lt:10"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": "15"
+            },
+            "rules": {
+                "lhs": "numeric|lt:10"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": "longer string",
+                "rhs": "string"
+            },
+            "rules": {
+                "lhs": "lt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.string"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": [
+                    "string"
+                ],
+                "rhs": [
+                    1,
+                    "string"
+                ]
+            },
+            "rules": {
+                "lhs": "lt:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 5472
+                },
+                "rhs": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 3151
+                }
+            },
+            "rules": {
+                "lhs": "lt:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.file"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.file"
+                ]
+            }
+        },
+        {
+            "source": "testLessThan",
+            "input": {
+                "lhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|lt:10"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lt.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lt.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": 15,
+                "rhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|gte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": 15,
+                "rhs": "string"
+            },
+            "rules": {
+                "lhs": "numeric|gte:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.gte.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.gte.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": {
+                    "$float": 15
+                },
+                "rhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|gte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": "15",
+                "rhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|gte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|gte:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.gte.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.gte.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": {
+                    "$float": 15
+                }
+            },
+            "rules": {
+                "lhs": "numeric|gte:15"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": "15"
+            },
+            "rules": {
+                "lhs": "numeric|gte:15"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": "longer string",
+                "rhs": "string"
+            },
+            "rules": {
+                "lhs": "gte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": [
+                    "string"
+                ],
+                "rhs": [
+                    1,
+                    "string"
+                ]
+            },
+            "rules": {
+                "lhs": "gte:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.gte.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.gte.string"
+                ]
+            }
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 5472
+                },
+                "rhs": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 5472
+                }
+            },
+            "rules": {
+                "lhs": "gte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testGreaterThanOrEqual",
+            "input": {
+                "lhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|gte:15"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": 15,
+                "rhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|lte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": 15,
+                "rhs": "string"
+            },
+            "rules": {
+                "lhs": "numeric|lte:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lte.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lte.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": {
+                    "$float": 15
+                },
+                "rhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|lte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": "15",
+                "rhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|lte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|lte:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lte.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lte.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": {
+                    "$float": 15
+                }
+            },
+            "rules": {
+                "lhs": "numeric|lte:10"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lte.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lte.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": "15"
+            },
+            "rules": {
+                "lhs": "numeric|lte:10"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lte.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lte.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": "longer string",
+                "rhs": "string"
+            },
+            "rules": {
+                "lhs": "lte:rhs"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lte.string"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lte.string"
+                ]
+            }
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": [
+                    "string"
+                ],
+                "rhs": [
+                    1,
+                    "string"
+                ]
+            },
+            "rules": {
+                "lhs": "lte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 5472
+                },
+                "rhs": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 5472
+                }
+            },
+            "rules": {
+                "lhs": "lte:rhs"
+            },
+            "valid": true,
+            "messages": [],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": []
+        },
+        {
+            "source": "testLessThanOrEqual",
+            "input": {
+                "lhs": 15
+            },
+            "rules": {
+                "lhs": "numeric|lte:10"
+            },
+            "valid": false,
+            "messages": [
+                "validation.lte.numeric"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "lhs": [
+                    "validation.lte.numeric"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "input": {
+                "items": "3"
+            },
+            "rules": {
+                "items": "gt:4"
+            },
+            "valid": false,
+            "messages": [
+                "4"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gt.numeric": ":value",
+                "gt.string": ":value",
+                "gt.array": ":value",
+                "gt.file": ":value",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "4"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "input": {
+                "items": 3,
+                "more": 5
+            },
+            "rules": {
+                "items": "numeric|gt:more"
+            },
+            "valid": false,
+            "messages": [
+                "5"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gt.numeric": ":value",
+                "gt.string": ":value",
+                "gt.array": ":value",
+                "gt.file": ":value",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "5"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "input": {
+                "items": "abc",
+                "more": "abcde"
+            },
+            "rules": {
+                "items": "gt:more"
+            },
+            "valid": false,
+            "messages": [
+                "5"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gt.numeric": ":value",
+                "gt.string": ":value",
+                "gt.array": ":value",
+                "gt.file": ":value",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "5"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "input": {
+                "max": 10
+            },
+            "rules": {
+                "min": "numeric",
+                "max": "numeric|gt:min"
+            },
+            "valid": false,
+            "messages": [
+                "minimum value"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gt.numeric": ":value",
+                "gt.string": ":value",
+                "gt.array": ":value",
+                "gt.file": ":value",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "max": [
+                    "minimum value"
+                ]
+            },
+            "attributes": {
+                "min": "minimum value",
+                "max": "maximum value"
+            }
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "input": {
+                "photo": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 4072
+                },
+                "bigger": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 5120
+                }
+            },
+            "rules": {
+                "photo": "file|gt:bigger"
+            },
+            "valid": false,
+            "messages": [
+                "5"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gt.numeric": ":value",
+                "gt.string": ":value",
+                "gt.array": ":value",
+                "gt.file": ":value",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "photo": [
+                    "5"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "input": {
+                "items": [
+                    1,
+                    2,
+                    3
+                ],
+                "more": [
+                    0,
+                    1,
+                    2,
+                    3
+                ]
+            },
+            "rules": {
+                "items": "gt:more"
+            },
+            "valid": false,
+            "messages": [
+                "4"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gt.numeric": ":value",
+                "gt.string": ":value",
+                "gt.array": ":value",
+                "gt.file": ":value",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "4"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "input": {
+                "items": "3"
+            },
+            "rules": {
+                "items": "lt:2"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lt.numeric": ":value",
+                "lt.string": ":value",
+                "lt.array": ":value",
+                "lt.file": ":value",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "input": {
+                "items": 3,
+                "less": 2
+            },
+            "rules": {
+                "items": "numeric|lt:less"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lt.numeric": ":value",
+                "lt.string": ":value",
+                "lt.array": ":value",
+                "lt.file": ":value",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "input": {
+                "items": "abc",
+                "less": "ab"
+            },
+            "rules": {
+                "items": "lt:less"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lt.numeric": ":value",
+                "lt.string": ":value",
+                "lt.array": ":value",
+                "lt.file": ":value",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "input": {
+                "min": 1
+            },
+            "rules": {
+                "min": "numeric|lt:max",
+                "max": "numeric"
+            },
+            "valid": false,
+            "messages": [
+                "maximum value"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lt.numeric": ":value",
+                "lt.string": ":value",
+                "lt.array": ":value",
+                "lt.file": ":value",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "min": [
+                    "maximum value"
+                ]
+            },
+            "attributes": {
+                "min": "minimum value",
+                "max": "maximum value"
+            }
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "input": {
+                "photo": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 4072
+                },
+                "smaller": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 2048
+                }
+            },
+            "rules": {
+                "photo": "file|lt:smaller"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lt.numeric": ":value",
+                "lt.string": ":value",
+                "lt.array": ":value",
+                "lt.file": ":value",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "photo": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "input": {
+                "items": [
+                    1,
+                    2,
+                    3
+                ],
+                "less": [
+                    0,
+                    1
+                ]
+            },
+            "rules": {
+                "items": "lt:less"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lt.numeric": ":value",
+                "lt.string": ":value",
+                "lt.array": ":value",
+                "lt.file": ":value",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "input": {
+                "items": "3"
+            },
+            "rules": {
+                "items": "gte:4"
+            },
+            "valid": false,
+            "messages": [
+                "4"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gte.numeric": ":value",
+                "gte.string": ":value",
+                "gte.array": ":value",
+                "gte.file": ":value",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "4"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "input": {
+                "items": 3,
+                "more": 5
+            },
+            "rules": {
+                "items": "numeric|gte:more"
+            },
+            "valid": false,
+            "messages": [
+                "5"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gte.numeric": ":value",
+                "gte.string": ":value",
+                "gte.array": ":value",
+                "gte.file": ":value",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "5"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "input": {
+                "items": "abc",
+                "more": "abcde"
+            },
+            "rules": {
+                "items": "gte:more"
+            },
+            "valid": false,
+            "messages": [
+                "5"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gte.numeric": ":value",
+                "gte.string": ":value",
+                "gte.array": ":value",
+                "gte.file": ":value",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "5"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "input": {
+                "max": 10
+            },
+            "rules": {
+                "min": "numeric",
+                "max": "numeric|gte:min"
+            },
+            "valid": false,
+            "messages": [
+                "minimum value"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gte.numeric": ":value",
+                "gte.string": ":value",
+                "gte.array": ":value",
+                "gte.file": ":value",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "max": [
+                    "minimum value"
+                ]
+            },
+            "attributes": {
+                "min": "minimum value",
+                "max": "maximum value"
+            }
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "input": {
+                "photo": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 4072
+                },
+                "bigger": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 5120
+                }
+            },
+            "rules": {
+                "photo": "file|gte:bigger"
+            },
+            "valid": false,
+            "messages": [
+                "5"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gte.numeric": ":value",
+                "gte.string": ":value",
+                "gte.array": ":value",
+                "gte.file": ":value",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "photo": [
+                    "5"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "input": {
+                "items": [
+                    1,
+                    2,
+                    3
+                ],
+                "more": [
+                    0,
+                    1,
+                    2,
+                    3
+                ]
+            },
+            "rules": {
+                "items": "gte:more"
+            },
+            "valid": false,
+            "messages": [
+                "4"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "gte.numeric": ":value",
+                "gte.string": ":value",
+                "gte.array": ":value",
+                "gte.file": ":value",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "items": [
+                    "4"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "input": {
+                "items": "3"
+            },
+            "rules": {
+                "items": "lte:2"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lte.numeric": ":value",
+                "lte.string": ":value",
+                "lte.array": ":value",
+                "lte.file": ":value"
+            },
+            "errorMap": {
+                "items": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "input": {
+                "items": 3,
+                "less": 2
+            },
+            "rules": {
+                "items": "numeric|lte:less"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lte.numeric": ":value",
+                "lte.string": ":value",
+                "lte.array": ":value",
+                "lte.file": ":value"
+            },
+            "errorMap": {
+                "items": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "input": {
+                "items": "abc",
+                "less": "ab"
+            },
+            "rules": {
+                "items": "lte:less"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lte.numeric": ":value",
+                "lte.string": ":value",
+                "lte.array": ":value",
+                "lte.file": ":value"
+            },
+            "errorMap": {
+                "items": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "input": {
+                "min": 1
+            },
+            "rules": {
+                "min": "numeric|lte:max",
+                "max": "numeric"
+            },
+            "valid": false,
+            "messages": [
+                "maximum value"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lte.numeric": ":value",
+                "lte.string": ":value",
+                "lte.array": ":value",
+                "lte.file": ":value"
+            },
+            "errorMap": {
+                "min": [
+                    "maximum value"
+                ]
+            },
+            "attributes": {
+                "min": "minimum value",
+                "max": "maximum value"
+            }
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "input": {
+                "photo": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 4072
+                },
+                "smaller": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 2048
+                }
+            },
+            "rules": {
+                "photo": "file|lte:smaller"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lte.numeric": ":value",
+                "lte.string": ":value",
+                "lte.array": ":value",
+                "lte.file": ":value"
+            },
+            "errorMap": {
+                "photo": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "input": {
+                "items": [
+                    1,
+                    2,
+                    3
+                ],
+                "less": [
+                    0,
+                    1
+                ]
+            },
+            "rules": {
+                "items": "lte:less"
+            },
+            "valid": false,
+            "messages": [
+                "2"
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": {
+                    "numeric": ":value",
+                    "string": ":value",
+                    "file": ":value",
+                    "array": ":value"
+                },
+                "lte.numeric": ":value",
+                "lte.string": ":value",
+                "lte.array": ":value",
+                "lte.file": ":value"
+            },
+            "errorMap": {
+                "items": [
+                    "2"
+                ]
+            }
+        },
+        {
+            "source": "testValidateGtMessagesAreCorrect",
+            "input": {
+                "numeric": 7,
+                "string": "abcd",
+                "file": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 8919
+                },
+                "array": [
+                    1,
+                    2,
+                    3
+                ],
+                "other_numeric": 10,
+                "other_string": "abcde",
+                "other_file": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 9216
+                },
+                "other_array": [
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            },
+            "rules": {
+                "numeric": "gt:other_numeric",
+                "string": "gt:other_string",
+                "file": "gt:other_file",
+                "array": "array|gt:other_array"
+            },
+            "valid": false,
+            "messages": [
+                "The numeric field must be greater than 10.",
+                "The string field must be greater than 5 characters.",
+                "The file field must be greater than 9 kilobytes.",
+                "The array field must have more than 4 items."
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": {
+                    "numeric": "The :attribute field must be greater than :value.",
+                    "string": "The :attribute field must be greater than :value characters.",
+                    "file": "The :attribute field must be greater than :value kilobytes.",
+                    "array": "The :attribute field must have more than :value items."
+                },
+                "gt.numeric": "The :attribute field must be greater than :value.",
+                "gt.string": "The :attribute field must be greater than :value characters.",
+                "gt.array": "The :attribute field must have more than :value items.",
+                "gt.file": "The :attribute field must be greater than :value kilobytes.",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "numeric": [
+                    "The numeric field must be greater than 10."
+                ],
+                "string": [
+                    "The string field must be greater than 5 characters."
+                ],
+                "file": [
+                    "The file field must be greater than 9 kilobytes."
+                ],
+                "array": [
+                    "The array field must have more than 4 items."
+                ]
+            }
+        },
+        {
+            "source": "testValidateGteMessagesAreCorrect",
+            "input": {
+                "numeric": 7,
+                "string": "abcd",
+                "file": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 8919
+                },
+                "array": [
+                    1,
+                    2,
+                    3
+                ],
+                "other_numeric": 10,
+                "other_string": "abcde",
+                "other_file": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 9216
+                },
+                "other_array": [
+                    1,
+                    2,
+                    3,
+                    4
+                ]
+            },
+            "rules": {
+                "numeric": "gte:other_numeric",
+                "string": "gte:other_string",
+                "file": "gte:other_file",
+                "array": "array|gte:other_array"
+            },
+            "valid": false,
+            "messages": [
+                "The numeric field must be greater than or equal to 10.",
+                "The string field must be greater than or equal to 5 characters.",
+                "The file field must be greater than or equal to 9 kilobytes.",
+                "The array field must have 4 items or more."
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": {
+                    "numeric": "The :attribute field must be greater than or equal to :value.",
+                    "string": "The :attribute field must be greater than or equal to :value characters.",
+                    "file": "The :attribute field must be greater than or equal to :value kilobytes.",
+                    "array": "The :attribute field must have :value items or more."
+                },
+                "gte.numeric": "The :attribute field must be greater than or equal to :value.",
+                "gte.string": "The :attribute field must be greater than or equal to :value characters.",
+                "gte.array": "The :attribute field must have :value items or more.",
+                "gte.file": "The :attribute field must be greater than or equal to :value kilobytes.",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "numeric": [
+                    "The numeric field must be greater than or equal to 10."
+                ],
+                "string": [
+                    "The string field must be greater than or equal to 5 characters."
+                ],
+                "file": [
+                    "The file field must be greater than or equal to 9 kilobytes."
+                ],
+                "array": [
+                    "The array field must have 4 items or more."
+                ]
+            }
+        },
+        {
+            "source": "testValidateLtMessagesAreCorrect",
+            "input": {
+                "numeric": 7,
+                "string": "abcd",
+                "file": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 8919
+                },
+                "array": [
+                    1,
+                    2,
+                    3
+                ],
+                "other_numeric": 5,
+                "other_string": "abc",
+                "other_file": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 8192
+                },
+                "other_array": [
+                    1,
+                    2
+                ]
+            },
+            "rules": {
+                "numeric": "lt:other_numeric",
+                "string": "lt:other_string",
+                "file": "lt:other_file",
+                "array": "array|lt:other_array"
+            },
+            "valid": false,
+            "messages": [
+                "The numeric field must be less than 5.",
+                "The string field must be less than 3 characters.",
+                "The file field must be less than 8 kilobytes.",
+                "The array field must have less than 2 items."
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": {
+                    "numeric": "The :attribute field must be less than :value.",
+                    "string": "The :attribute field must be less than :value characters.",
+                    "file": "The :attribute field must be less than :value kilobytes.",
+                    "array": "The :attribute field must have less than :value items."
+                },
+                "lt.numeric": "The :attribute field must be less than :value.",
+                "lt.string": "The :attribute field must be less than :value characters.",
+                "lt.array": "The :attribute field must have less than :value items.",
+                "lt.file": "The :attribute field must be less than :value kilobytes.",
+                "lte": "validation.lte",
+                "lte.numeric": "validation.lte.numeric",
+                "lte.string": "validation.lte.string",
+                "lte.array": "validation.lte.array",
+                "lte.file": "validation.lte.file"
+            },
+            "errorMap": {
+                "numeric": [
+                    "The numeric field must be less than 5."
+                ],
+                "string": [
+                    "The string field must be less than 3 characters."
+                ],
+                "file": [
+                    "The file field must be less than 8 kilobytes."
+                ],
+                "array": [
+                    "The array field must have less than 2 items."
+                ]
+            }
+        },
+        {
+            "source": "testValidateLteMessagesAreCorrect",
+            "input": {
+                "numeric": 7,
+                "string": "abcd",
+                "file": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 8919
+                },
+                "array": [
+                    1,
+                    2,
+                    3
+                ],
+                "other_numeric": 5,
+                "other_string": "abc",
+                "other_file": {
+                    "$file": true,
+                    "name": "reference.txt",
+                    "length": 8192
+                },
+                "other_array": [
+                    1,
+                    2
+                ]
+            },
+            "rules": {
+                "numeric": "lte:other_numeric",
+                "string": "lte:other_string",
+                "file": "lte:other_file",
+                "array": "array|lte:other_array"
+            },
+            "valid": false,
+            "messages": [
+                "The numeric field must be less than or equal to 5.",
+                "The string field must be less than or equal to 3 characters.",
+                "The file field must be less than or equal to 8 kilobytes.",
+                "The array field must not have more than 2 items."
+            ],
+            "templates": {
+                "required": "validation.required",
+                "present": "validation.present",
+                "filled": "validation.filled",
+                "missing": "validation.missing",
+                "prohibited": "validation.prohibited",
+                "file": "validation.file",
+                "numeric": "validation.numeric",
+                "array": "validation.array",
+                "gt": "validation.gt",
+                "gt.numeric": "validation.gt.numeric",
+                "gt.string": "validation.gt.string",
+                "gt.array": "validation.gt.array",
+                "gt.file": "validation.gt.file",
+                "gte": "validation.gte",
+                "gte.numeric": "validation.gte.numeric",
+                "gte.string": "validation.gte.string",
+                "gte.array": "validation.gte.array",
+                "gte.file": "validation.gte.file",
+                "lt": "validation.lt",
+                "lt.numeric": "validation.lt.numeric",
+                "lt.string": "validation.lt.string",
+                "lt.array": "validation.lt.array",
+                "lt.file": "validation.lt.file",
+                "lte": {
+                    "numeric": "The :attribute field must be less than or equal to :value.",
+                    "string": "The :attribute field must be less than or equal to :value characters.",
+                    "file": "The :attribute field must be less than or equal to :value kilobytes.",
+                    "array": "The :attribute field must not have more than :value items."
+                },
+                "lte.numeric": "The :attribute field must be less than or equal to :value.",
+                "lte.string": "The :attribute field must be less than or equal to :value characters.",
+                "lte.array": "The :attribute field must not have more than :value items.",
+                "lte.file": "The :attribute field must be less than or equal to :value kilobytes."
+            },
+            "errorMap": {
+                "numeric": [
+                    "The numeric field must be less than or equal to 5."
+                ],
+                "string": [
+                    "The string field must be less than or equal to 3 characters."
+                ],
+                "file": [
+                    "The file field must be less than or equal to 8 kilobytes."
+                ],
+                "array": [
+                    "The array field must not have more than 2 items."
+                ]
+            }
+        }
+    ],
+    "originalMessageAssertions": [
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "message": "4"
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "message": "5"
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "message": "5"
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "message": "minimum value"
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "message": "5"
+        },
+        {
+            "source": "testValidateGtPlaceHolderIsReplacedProperly",
+            "message": "4"
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "message": "maximum value"
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateLtPlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "message": "4"
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "message": "5"
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "message": "5"
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "message": "minimum value"
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "message": "5"
+        },
+        {
+            "source": "testValidateGtePlaceHolderIsReplacedProperly",
+            "message": "4"
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "message": "maximum value"
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateLtePlaceHolderIsReplacedProperly",
+            "message": "2"
+        },
+        {
+            "source": "testValidateGtMessagesAreCorrect",
+            "message": "The numeric field must be greater than 10."
+        },
+        {
+            "source": "testValidateGtMessagesAreCorrect",
+            "message": "The string field must be greater than 5 characters."
+        },
+        {
+            "source": "testValidateGtMessagesAreCorrect",
+            "message": "The file field must be greater than 9 kilobytes."
+        },
+        {
+            "source": "testValidateGtMessagesAreCorrect",
+            "message": "The array field must have more than 4 items."
+        },
+        {
+            "source": "testValidateGteMessagesAreCorrect",
+            "message": "The numeric field must be greater than or equal to 10."
+        },
+        {
+            "source": "testValidateGteMessagesAreCorrect",
+            "message": "The string field must be greater than or equal to 5 characters."
+        },
+        {
+            "source": "testValidateGteMessagesAreCorrect",
+            "message": "The file field must be greater than or equal to 9 kilobytes."
+        },
+        {
+            "source": "testValidateGteMessagesAreCorrect",
+            "message": "The array field must have 4 items or more."
+        },
+        {
+            "source": "testValidateLtMessagesAreCorrect",
+            "message": "The numeric field must be less than 5."
+        },
+        {
+            "source": "testValidateLtMessagesAreCorrect",
+            "message": "The string field must be less than 3 characters."
+        },
+        {
+            "source": "testValidateLtMessagesAreCorrect",
+            "message": "The file field must be less than 8 kilobytes."
+        },
+        {
+            "source": "testValidateLtMessagesAreCorrect",
+            "message": "The array field must have less than 2 items."
+        },
+        {
+            "source": "testValidateLteMessagesAreCorrect",
+            "message": "The numeric field must be less than or equal to 5."
+        },
+        {
+            "source": "testValidateLteMessagesAreCorrect",
+            "message": "The string field must be less than or equal to 3 characters."
+        },
+        {
+            "source": "testValidateLteMessagesAreCorrect",
+            "message": "The file field must be less than or equal to 8 kilobytes."
+        },
+        {
+            "source": "testValidateLteMessagesAreCorrect",
+            "message": "The array field must not have more than 2 items."
+        }
+    ],
+    "adaptations": [
+        "Pinned PHPUnit file mocks use Symfony subclasses overriding only their configured metadata methods; C# uses IFormFile metadata without opening streams. Temporary paths and client names normalize to reference.txt."
+    ]
+}
