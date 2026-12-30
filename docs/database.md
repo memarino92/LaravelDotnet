@@ -122,6 +122,8 @@ Pass a callback to `Where` or `OrWhere` to group conditions with parentheses. Fo
 
 `Where`, `OrWhere`, `WhereNot`, and `OrWhereNot` also accept a dictionary of column values or a sequence of `ValueComparison` records. A record accepts a column and value for equality, or a column, operator, and value. Collections form one parenthesized group. OR variants join their entries using OR.
 
+`OrderByRaw("case when email = ? then 0 else 1 end", "priority@example.com")` appends ordering by a SQL expression with bound values. `Reorder()` and `Reorder("email")` clear raw ordering parameters along with the replaced expressions.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.

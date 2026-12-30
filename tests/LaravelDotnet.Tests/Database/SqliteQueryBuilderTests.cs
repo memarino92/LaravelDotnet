@@ -132,6 +132,27 @@ public class SqliteQueryBuilderTests
     }
 
     [Fact]
+    public void OrdersByRawExpressionsAndClearsReplacedBindings()
+    {
+        using var db = new SqliteConnection("Data Source=:memory:");
+        var query = new SqliteQueryBuilder("users").OrderBy("email").OrderByRaw("\"age\" ? desc", "foo");
+        using var command = query.CreateCommand(db);
+        Assert.Equal("select * from \"users\" order by \"email\" asc, \"age\" @o0 desc", command.CommandText);
+        Assert.Equal("foo", command.Parameters["@o0"].Value);
+        using var reordered = query.Reorder().CreateCommand(db);
+        Assert.Empty(reordered.Parameters.Cast<System.Data.Common.DbParameter>());
+        query.OrderByRaw("?", true).Reorder("email");
+        using var replaced = query.CreateCommand(db);
+        Assert.Empty(replaced.Parameters.Cast<System.Data.Common.DbParameter>());
+        db.Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "create table users(email); insert into users values ('a'), ('b')";
+        setup.ExecuteNonQuery();
+        var rows = new SqliteQueryBuilder("users").OrderByRaw("case when email = ? then 0 else 1 end", "b").Get(db);
+        Assert.Equal("b", rows[0]["email"]);
+    }
+
+    [Fact]
     public void GroupsConditionCollectionsAndNegatesTheWholeGroup()
     {
         using var db = new SqliteConnection("Data Source=:memory:");
