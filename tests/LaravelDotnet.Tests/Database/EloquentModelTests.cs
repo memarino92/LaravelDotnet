@@ -8,6 +8,31 @@ public sealed class EloquentModelTests
     private sealed class User : Model { public override bool Timestamps => false; }
 
     [Fact]
+    public void ReplicatesAttributesAndLoadedRelationsWithoutPersistedIdentity()
+    {
+        var user = Model.Hydrate<User>(new Dictionary<string, object?>
+        {
+            ["id"] = 5, ["name"] = "Taylor", ["secret"] = "omit",
+            ["created_at"] = "2020-01-01", ["updated_at"] = "2020-01-02"
+        });
+        var posts = new[] { new Post() };
+        user.SetRelation("posts", posts);
+        var copy = Assert.IsType<User>(user.Replicate(["secret"]));
+        Assert.False(copy.Exists);
+        Assert.False(copy.WasRecentlyCreated);
+        Assert.Null(copy.GetKey());
+        Assert.Null(copy["created_at"]);
+        Assert.Null(copy["secret"]);
+        Assert.Equal("Taylor", copy["name"]);
+        Assert.True(copy.IsDirty("name"));
+        Assert.True(copy.RelationLoaded("posts"));
+        Assert.Same(posts, copy["posts"]);
+        copy.UnsetRelation("posts");
+        Assert.True(user.RelationLoaded("posts"));
+        Assert.Throws<KeyNotFoundException>(() => copy.GetRelation("posts"));
+    }
+
+    [Fact]
     public void ReloadsFreshInstancesAndRefreshesExistingModels()
     {
         using var db = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");

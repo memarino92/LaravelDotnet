@@ -224,6 +224,8 @@ Date casts `date`/`immutable_date` return midnight UTC `DateTimeOffset` values. 
 
 `Fresh(connection)` returns a new clean model from current database values, leaving the original instance’s attributes intact. `Refresh(connection)` reloads the same instance and throws when its persisted row disappeared. Query methods `FirstOrFail` and `FindOrFail` throw `ModelNotFoundException` with model type and requested IDs.
 
+`Replicate(except)` creates an unsaved model copy, excluding its primary key, created/updated timestamps, and optional additional attributes. Loaded relation values are copied into an independent relation map, and a replicating event is emitted. Use `SetRelation`, `GetRelation`, `RelationLoaded`, and `UnsetRelation` to manage loaded state. Relation serialization and batch eager loading remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
