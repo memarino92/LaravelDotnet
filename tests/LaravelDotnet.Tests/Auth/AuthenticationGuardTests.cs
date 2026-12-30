@@ -20,6 +20,27 @@ public sealed class AuthenticationGuardTests
     }
 
     [Fact]
+    public async Task DispatchesAuthenticationLifecycleEvents()
+    {
+        var authentication = new AuthenticationService();
+        using var services = new ServiceCollection().AddSingleton<IAuthenticationService>(authentication).BuildServiceProvider();
+        var context = new DefaultHttpContext { RequestServices = services };
+        var events = new LaravelDotnet.Events.EventDispatcher();
+        var observed = new List<string>();
+        events.Listen<AuthenticationAttempting>(message => { Assert.Equal("web", message.Scheme); observed.Add("attempting"); });
+        events.Listen<AuthenticationValidated>(_ => { observed.Add("validated"); });
+        events.Listen<AuthenticationFailed>(_ => { observed.Add("failed"); });
+        events.Listen<AuthenticationLogin>(_ => { observed.Add("login"); });
+        events.Listen<AuthenticationLogout>(message => { Assert.NotNull(message.User); observed.Add("logout"); });
+        var guard = new AuthenticationGuard(context, "web", events);
+        var provider = new Credentials();
+        Assert.False(await guard.AttemptAsync(provider, new Dictionary<string, object?> { ["password"] = "wrong" }));
+        Assert.True(await guard.AttemptAsync(provider, new Dictionary<string, object?> { ["password"] = "correct" }));
+        await guard.LogoutAsync();
+        Assert.Equal(new[] { "attempting", "failed", "attempting", "validated", "login", "logout" }, observed);
+    }
+
+    [Fact]
     public async Task ValidatesWithoutLoginAndAttemptsThroughTheConfiguredHandler()
     {
         var authentication = new AuthenticationService();
