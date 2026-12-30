@@ -9,6 +9,7 @@ public sealed partial class JsonValidator
     {
         private sealed record Zone(bool Current, string Country);
         private static readonly FrozenDictionary<string, Zone> Zones = LoadZones();
+        private static readonly FrozenSet<string> Abbreviations = LoadAbbreviations();
         private static readonly HashSet<string> Regions = new(StringComparer.Ordinal)
         { "AFRICA", "AMERICA", "ANTARCTICA", "ARCTIC", "ASIA", "ATLANTIC", "AUSTRALIA", "EUROPE", "INDIAN", "PACIFIC", "UTC" };
 
@@ -34,6 +35,17 @@ public sealed partial class JsonValidator
             var slash = id.IndexOf('/');
             var region = (slash < 0 ? id : id[..slash]).ToUpperInvariant();
             return Group == "ALL" ? Regions.Contains(region) : region == Group;
+        }
+
+        public static bool ContainsIdentifier(string identifier) => Zones.Keys.Contains(identifier, StringComparer.OrdinalIgnoreCase);
+        public static bool ContainsAbbreviation(string abbreviation) => Abbreviations.Contains(abbreviation);
+
+        private static FrozenSet<string> LoadAbbreviations()
+        {
+            using var stream = typeof(JsonValidator).Assembly.GetManifestResourceStream("LaravelDotnet.Validation.TimezoneIdentifiers")
+                ?? throw new InvalidOperationException("Embedded timezone metadata is missing.");
+            using var document = JsonDocument.Parse(stream);
+            return document.RootElement.GetProperty("abbreviations").EnumerateArray().Select(value => value.GetString()!).ToFrozenSet(StringComparer.Ordinal);
         }
 
         private static FrozenDictionary<string, Zone> LoadZones()

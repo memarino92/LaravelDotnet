@@ -26,7 +26,11 @@ if destination.stem == "timezone-identifiers":
     version = re.search(r'timezonedb_builtin = \{ "([^"]+)"', text)
     if not version or len(set(zone["id"] for zone in zones)) != len(zones):
         raise ValueError("Missing version or duplicate timezone identifiers")
-    output = {"version": version[1], "zones": zones}
+    abbreviation_source = (source / "timezonemap.h").read_text(encoding="utf-8")
+    abbreviations = sorted({name.upper() for name in re.findall(r'\{ "([^"]+)"\s*,', abbreviation_source)})
+    if not abbreviations:
+        raise ValueError("Timezone abbreviation metadata is missing")
+    output = {"version": version[1], "zones": zones, "abbreviations": abbreviations}
 elif destination.stem == "timezone-validation":
     text = (source / "ValidationValidatorTest.php").read_text(encoding="utf-8")
     section = text[text.index("public function testValidateTimezone()"):text.index("public function testValidateRegex()")]
