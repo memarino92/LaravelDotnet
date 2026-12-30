@@ -2,6 +2,8 @@
 
 ## Authentication guards
 
+`EloquentCredentialProvider<User>` accepts an open connection, an ASP.NET Core Identity `IPasswordHasher<User>`, and a model-to-principal factory. It looks up non-password credentials through Eloquent and verifies the supplied password against the raw stored hash. Password-only credentials are rejected. Supply a custom password-column name when needed. Automatic password rehashing remains pending.
+
 `ICredentialProvider` validates credential dictionaries and returns a principal or null. `guard.AttemptAsync(provider, credentials, remember)` signs in on success. `ValidateAsync` checks credentials without establishing a session. Failed attempts preserve the current authenticated user. Providers receive cancellation tokens. Database-backed providers remain pending.
 
 Register `AddLaravelAuthentication()` alongside ASP.NET Core `AddAuthentication` and the desired handlers. Resolve the scoped `AuthenticationManager` and call `Guard("scheme")` for named guards or `Guard()` for defaults. Guards expose `UserAsync`, `CheckAsync`, `GuestAsync`, `IdAsync`, `LoginAsync`, and `LogoutAsync`. Login accepts a principal and an optional persistent-login flag. Cookie/token handling uses the configured ASP.NET Core handlers. Credential providers and password-based attempts remain pending.
