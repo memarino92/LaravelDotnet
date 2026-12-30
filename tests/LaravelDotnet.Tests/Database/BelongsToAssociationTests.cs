@@ -24,7 +24,7 @@ public sealed class BelongsToAssociationTests
         Assert.Equal("id", relation.OwnerKeyName);
         Assert.Equal("user", relation.RelationName);
         Assert.Same(child, relation.Associate(owner));
-        Assert.Equal(1, child["user_id"]);
+        Assert.Equal(1L, child["user_id"]);
         Assert.Same(owner, child.GetRelation("user"));
         Assert.False(child.Exists);
         Assert.True(child.IsDirty("user_id"));
