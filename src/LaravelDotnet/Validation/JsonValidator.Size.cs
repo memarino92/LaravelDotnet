@@ -10,7 +10,7 @@ public sealed partial class JsonValidator
     // Compare decimal strings without rounding them or expanding their exponents into zeroes.
     private sealed record DecimalSize(int Sign, long Order, string Digits) : IComparable<DecimalSize>
     {
-        public static DecimalSize? Parse(string text)
+        public static DecimalSize? Parse(string text, bool constrainExponent = true)
         {
             if (!NumericString().IsMatch(text))
                 return null;
@@ -20,7 +20,7 @@ public sealed partial class JsonValidator
             if (exponentAt >= 0)
             {
                 if (!int.TryParse(text.AsSpan(exponentAt + 1), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture,
-                        out exponent) || exponent is < -1000 or > 1000)
+                        out exponent) || (constrainExponent && exponent is < -1000 or > 1000))
                     return null;
                 text = text[..exponentAt];
             }
@@ -52,25 +52,25 @@ public sealed partial class JsonValidator
             return new(name, parts[0], parts[^1], lower, upper);
         }
 
-        public string? ErrorFor(Field field, JsonElement value)
+        public string? ErrorFor(Field field, JsonElement value, bool numeric)
         {
             var size = Name is "digits" or "min_digits" or "max_digits" or "digits_between"
-                ? CountDigits(value) : Measure(field.Numeric, value);
+                ? CountDigits(value) : Measure(numeric, value);
             if (size is not null && (Name is "max" or "max_digits" || size.CompareTo(Lower) >= 0)
                 && (Name is "min" or "min_digits" || size.CompareTo(Upper) <= 0))
                 return null;
 
-            var unit = field.Numeric ? "" : field.Array ? " items" : " characters";
+            var unit = numeric ? "" : field.Array ? " items" : " characters";
             return Name switch
             {
                 "digits" => $"must be {LowerText} digits.",
                 "min_digits" => $"must have at least {LowerText} digits.",
                 "max_digits" => $"must not have more than {UpperText} digits.",
                 "digits_between" => $"must be between {LowerText} and {UpperText} digits.",
-                "min" when field.Array && !field.Numeric => $"must have at least {LowerText} items.",
-                "max" when field.Array && !field.Numeric => $"must not have more than {UpperText} items.",
-                "size" when field.Array && !field.Numeric => $"must contain {LowerText} items.",
-                "between" when field.Array && !field.Numeric => $"must have between {LowerText} and {UpperText} items.",
+                "min" when field.Array && !numeric => $"must have at least {LowerText} items.",
+                "max" when field.Array && !numeric => $"must not have more than {UpperText} items.",
+                "size" when field.Array && !numeric => $"must contain {LowerText} items.",
+                "between" when field.Array && !numeric => $"must have between {LowerText} and {UpperText} items.",
                 "min" => $"must be at least {LowerText}{unit}.",
                 "max" => $"must not be greater than {UpperText}{unit}.",
                 "between" => $"must be between {LowerText} and {UpperText}{unit}.",
@@ -78,7 +78,7 @@ public sealed partial class JsonValidator
             };
         }
 
-        private static DecimalSize? Measure(bool numeric, JsonElement value)
+        public static DecimalSize? Measure(bool numeric, JsonElement value)
         {
             var text = value.ValueKind switch
             {
@@ -93,7 +93,7 @@ public sealed partial class JsonValidator
             var length = value.ValueKind switch
             {
                 JsonValueKind.Array => value.GetArrayLength(),
-                JsonValueKind.Object => value.EnumerateObject().Count(),
+                JsonValueKind.Object => Entries(value).Count(),
                 _ => text.EnumerateRunes().Count()
             };
             return DecimalSize.Parse(length.ToString(CultureInfo.InvariantCulture));
