@@ -11,6 +11,6 @@
     <EmbeddedResource Include="Support/url-protocols.json" LogicalName="LaravelDotnet.Support.UrlProtocols" />
     <EmbeddedResource Include="Support/unicode-case-exceptions.json" LogicalName="LaravelDotnet.Support.UnicodeCaseExceptions" />
     <EmbeddedResource Include="Validation/timezone-identifiers.json" LogicalName="LaravelDotnet.Validation.TimezoneIdentifiers" />
-    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 </Project>

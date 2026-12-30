@@ -27,6 +27,15 @@
       "release": "2026.03",
       "commit": "2032b729ae230a968f183328e2150724c7ff25dc",
       "timezoneVersion": "2026.6"
+    },
+    "email-validator": {
+      "repository": "egulias/EmailValidator",
+      "release": "4.0.7",
+      "commit": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+      "license": {
+        "spdx": "MIT",
+        "sha256": "2e56ccade3e89c00da1b1bb33f24faaed6704605e339b44f52b8c31ef9f04b82"
+      }
     }
   },
   "fixtures": {
@@ -139,6 +148,14 @@
     },
     "date-validation": {
       "exporter": "export-date-validation.php",
+      "reference": true,
+      "files": {
+        "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
+    },
+    "email-validation": {
+      "exporter": "export-email-validation.php",
       "reference": true,
       "files": {
         "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
