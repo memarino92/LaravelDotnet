@@ -40,7 +40,7 @@ var errors = validator.Validate(input.AllInput());
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `string`, `integer` (`int`), `numeric`, `decimal`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Presence policies
 
@@ -122,6 +122,29 @@ var publication = new FileValidator(new Dictionary<string, string>
 ```
 
 All four consent field rules are implicit: `nullable` does not suppress them for null, blank or missing fields, and failure stops later constraints. `sometimes` skips a missing field's entire policy. Conditional messages use the actual referenced value and support `:other`/`:value` case variants and value aliases. Use string declarations for standalone consent fields; fluent `FileValidationRule` starts with a separate `file` constraint.
+
+## Text, numbers and comparisons
+
+Typed validators can validate ordinary fields alongside uploads. `string` requires a string; `integer` follows PHP's integer filter, including true and whole-valued floats, while `integer:strict` accepts native integral values only. `numeric` accepts numbers and numeric strings; `numeric:strict` rejects strings. Numeric strings may have signs, exponents and ordinary ASCII whitespace, but vertical tab and form feed are rejected. The first parameter must be exactly `strict` to enable strict mode.
+
+`decimal:2` requires exactly two written fractional digits; `decimal:1,3` allows a range. Native floating-point values use PHP's 14-digit string precision. Scientific notation strings fail decimal-place validation even if `numeric` accepts them. A missing decimal parameter raises `ArgumentException` when evaluated; ordinary missing/blank/nullable guards can skip it.
+
+```csharp
+var invoice = new FileValidator(new Dictionary<string, string>
+{
+    ["title"] = "required|string|min:3",
+    ["quantity"] = "required|integer|min:1",
+    ["amount"] = "required|decimal:2|between:1,1000",
+    ["total"] = "numeric|gte:amount",
+    ["document"] = "required|file"
+});
+```
+
+Size rules measure numeric values when the field declares `numeric`, `integer` or `decimal`, collections by entry count, files in kilobytes, and other values by PHP-style string length in Unicode code points. Decimal strings retain arbitrary precision; bounds and values do not round through .NET `decimal`. Size messages choose `.numeric`, `.array`, `.file` or `.string` variants from the declared policy, with numeric declarations taking precedence.
+
+`gt`, `gte`, `lt` and `lte` compare against a referenced field or numeric literal. Numeric values compare numerically; other referenced values must have the same PHP-style type and compare by size. Dotted/escaped references and wildcards work for native uploads as well as scalar values. Only the first comparison parameter is used, and a missing parameter raises `ArgumentException` when evaluated. Comparison-induced numeric classification applies to that rule and resets before the next rule. Thus `gte:other|size:2` on the string `"10"` can pass by comparing numerically and then checking two characters when no numeric declaration exists.
+
+Comparison message replacers substitute only lowercase `:value`, using the referenced size or the reference label when missing/null. Other placeholders remain literal. Labels are looked up after Laravel restores escaped dots, matching the shared reference message behavior. File size comparisons use metadata and never open streams.
 
 ## Fluent policies and sizes
 
@@ -254,5 +277,7 @@ Literal encoding rules also retain Laravel's non-file behavior: scalar values ar
 `consent-file-presence` replays 22 original assertions from four methods within 736 cases covering strict accepted/declined values, native uploads, guards, parameter counts and wildcard messages. Reproduce it with `tools/fixtures.ps1 -Suite consent-file-presence -Check`.
 
 `native-acceptance` contains 3,162 cases, including 62 original assertions and eight explicit message assertions from four methods. It covers strict consent membership, conditional flags, boolean hints, native uploads, guards, parameter errors and message/wildcard binding. HTTP checks combine consent and document validation and verify that accepted uploads retain their content. Reproduce it with `tools/fixtures.ps1 -Suite native-acceptance -Check`.
+
+`native-scalar-validation` contains 1,216 cases, including 87 original assertions from seven methods. It retains the original decimal method's high-precision literal/reference comparisons and error-key assertions. Additional cases cover native type distinctions, numeric/string/collection/file sizing, strict modes, guards, wildcard references, parameter errors, rule order and message variants. PHP nested size-message maps flatten to the .NET options' dotted keys. HTTP tests combine invoice fields and uploaded content. Reproduce it with `tools/fixtures.ps1 -Suite native-scalar-validation -Check`.
 
 Run `tools/fixtures.ps1 -Suite file-validation -Check` with the locked reference runtime and PHP's fileinfo extension to reproduce the file cases. `encoding-validation` and `encoding-byte-validity` reproduce the encoding data with PHP 8.4.29. `mime-extensions` regenerates the preferred-extension table; `libgnurx-source` reproduces the dependency source archive with stable ZIP metadata. [Pinned Laravel file tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationFileRuleTest.php)

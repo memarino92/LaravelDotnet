@@ -13,6 +13,44 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ScalarFieldsAndUploadedContentValidateTogether()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/invoice", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("document"));
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, string>
+        {
+            ["title"] = "required|string|min:3", ["amount"] = "required|decimal:2|between:1,1000",
+            ["quantity"] = "required|integer|min:1", ["document"] = "required|file"
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent();
+        bad.Add(new StringContent("x"), "title"); bad.Add(new StringContent("0.123"), "amount");
+        bad.Add(new StringContent("0"), "quantity"); bad.Add(new StringContent("invoice bytes"), "document", "invoice.txt");
+        using var rejected = await client.PostAsync("/invoice", bad);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.Equal(new[] { "title", "amount", "quantity" }, errors.Keys);
+        Assert.Equal(new[] { "The title field must be at least 3 characters." }, errors["title"]);
+        Assert.Equal(new[] { "The amount field must have 2 decimal places.", "The amount field must be between 1 and 1000." }, errors["amount"]);
+        Assert.Equal(new[] { "The quantity field must be at least 1." }, errors["quantity"]);
+        Assert.Equal(0, calls);
+        using var good = new MultipartFormDataContent();
+        good.Add(new StringContent("Invoice"), "title"); good.Add(new StringContent("12.30"), "amount");
+        good.Add(new StringContent("2"), "quantity"); good.Add(new StringContent("invoice bytes"), "document", "invoice.txt");
+        using var accepted = await client.PostAsync("/invoice", good);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal("invoice bytes", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+    [Fact]
     public async Task ConditionalConsentAndUploadsShareValidationAndLeaveAcceptedBytesReadable()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

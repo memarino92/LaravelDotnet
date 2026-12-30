@@ -23,6 +23,10 @@ class FilePresenceCases
     }
     public function assertSame($expected,$actual) {
         if ($expected !== $actual) throw new \RuntimeException('Pinned presence message failed in '.$this->method);
+        if (is_array($expected)) {
+            $v=RecordingValidator::$last; $valid=$v->passes(); $this->record($valid,$valid);
+            return;
+        }
         $this->messages[] = ['source'=>$this->method,'message'=>$actual];
     }
     public function matrix(array $input,string $rule): void {

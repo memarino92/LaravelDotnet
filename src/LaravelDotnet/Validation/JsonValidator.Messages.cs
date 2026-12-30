@@ -214,17 +214,23 @@ public sealed partial class JsonValidator
             {
                 var paths = references.Select(reference => ResolveOtherPath(reference, field, path)).ToArray();
                 var labels = paths.Select(Display).ToArray();
-                message = Variants(message, "other", labels[0]);
-                if (check.Kind is Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate)
-                    message = message.Replace(":date", labels[0], StringComparison.Ordinal);
-                message = Variants(message, "values", string.Join(", ", labels), string.Join(", ", labels.Select(UpperFirst)));
+                if (check.Kind is not (Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte))
+                {
+                    message = Variants(message, "other", labels[0]);
+                    if (check.Kind is Rule.DateEquals or Rule.BeforeDate or Rule.BeforeOrEqualDate or Rule.AfterDate or Rule.AfterOrEqualDate)
+                        message = message.Replace(":date", labels[0], StringComparison.Ordinal);
+                    message = Variants(message, "values", string.Join(", ", labels), string.Join(", ", labels.Select(UpperFirst)));
+                }
                 if (check.Kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte)
                 {
-                    var other = ReadPath(run.Root, paths[0]);
-                    var measured = other.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined ? labels[0] :
+                    var messagePath = string.Join('.', paths[0]).Split('.');
+                    var other = ReadPath(run.Root, messagePath);
+                    var measured = other.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined ? ReferenceDisplay(messagePath, run) :
                         run.IsNumeric(field) && IsNumeric(other, strict: false) ? TextOrNumber(other)! :
                         (other.ValueKind is JsonValueKind.Array or JsonValueKind.Object ? Entries(other).Count() :
                             ScalarText(other).EnumerateRunes().Count()).ToString(CultureInfo.InvariantCulture);
+                    if (run.NativeRoot is not null && TryReadNativeValue(run.NativeRoot, messagePath, out var nativeOther) && nativeOther is not null)
+                        measured = NativeMeasureText(FilePolicy.NativePlain(nativeOther), run.IsNumeric(field));
                     message = message.Replace(":value", measured, StringComparison.Ordinal);
                 }
             }

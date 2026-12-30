@@ -7,6 +7,27 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
+    internal static bool NativeNumeric(object? value, bool strict = false) => value is byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal
+        || !strict && value is string text && NumericString().IsMatch(text);
+    internal static string NativeNumberText(object? value) => value switch
+    {
+        float or double or decimal => PhpNumber.FloatText(Convert.ToDouble(value, CultureInfo.InvariantCulture)),
+        _ => Convert.ToString(value, CultureInfo.InvariantCulture) ?? ""
+    };
+    internal static string? NativeScalarError(string name, object? value, string[] parameters)
+    {
+        var strict = parameters.FirstOrDefault() == "strict";
+        if (name == "string") return value is string ? null : "The :attribute field must be a string.";
+        if (name == "integer") return (strict ? Arr.Integral(value) : value is true || DataNumber.Integer(value, null, strict: true) is not null)
+            ? null : "The :attribute field must be an integer.";
+        if (name == "numeric") return NativeNumeric(value, strict) ? null : "The :attribute field must be a number.";
+        if (parameters.Length == 0) throw new ArgumentException("Validation rule decimal requires at least 1 parameters.");
+        var match = NativeNumeric(value) ? DecimalNotation().Match(NativeNumberText(value)) : null;
+        var count = match?.Groups["fraction"].Length ?? 0;
+        return match is { Success: true } && double.TryParse(parameters[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var minimum)
+            && (parameters.Length == 1 ? count == minimum : double.TryParse(parameters[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var maximum) && count >= minimum && count <= maximum)
+            ? null : "The :attribute field must have :decimal decimal places.";
+    }
     private sealed record DecimalPlaces(int Minimum, int Maximum, string Display)
     {
         public static DecimalPlaces Parse(string arguments)

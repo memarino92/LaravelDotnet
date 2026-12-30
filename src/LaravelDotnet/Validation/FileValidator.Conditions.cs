@@ -12,7 +12,7 @@ internal sealed partial class FilePolicy
     private static bool IsConsentPresence(string name) => name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined";
     private static string NativeRuleName(string name) => JsonValidator.NormalizeRuleName(name) switch
     {
-        "bool" => "boolean",
+        "bool" => "boolean", "int" => "integer",
         "acceptedif" => "accepted_if", "declinedif" => "declined_if",
         "requiredifaccepted" => "required_if_accepted", "requiredifdeclined" => "required_if_declined",
         "prohibitedifaccepted" => "prohibited_if_accepted", "prohibitedifdeclined" => "prohibited_if_declined",
@@ -25,7 +25,8 @@ internal sealed partial class FilePolicy
         "presentwith" => "present_with", "presentwithall" => "present_with_all",
         "missingwith" => "missing_with", "missingwithall" => "missing_with_all", _ => name
     };
-    private static object? NativePlain(object? value) => value is JsonElement json ? JsonData.ConvertJson(json) : value;
+    internal static object? NativePlain(object? value) => value is JsonElement json ? JsonData.ConvertJson(json) : value;
+    private static bool IsSizeComparison(string name) => name is "gt" or "gte" or "lt" or "lte";
     private static bool NativeAcceptance(object? value, bool accepted)
     {
         value = NativePlain(value);
