@@ -120,7 +120,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
 
     public Model UpdateTimestamps()
     {
-        var timestamp = FreshTimestamp().ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+        var timestamp = FreshTimestampString();
         if (UpdatedAtColumn is { } updated && !IsDirty(updated)) SetAttribute(updated, timestamp);
         if (!Exists && CreatedAtColumn is { } created && !IsDirty(created)) SetAttribute(created, timestamp);
         return this;
@@ -248,7 +248,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
         {
             if (UsesUniqueIds) SetUniqueIds();
             if (!FireEvent("creating")) return false;
-            if (Timestamps) UpdateTimestamps();
+            if (UsesTimestamps()) UpdateTimestamps();
             if (Incrementing && GetKey() is null)
                 SetAttribute(KeyName, query.InsertGetId(connection, GetAttributes(), transaction: transaction));
             else query.Insert(connection, GetAttributes(), transaction);
@@ -262,7 +262,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
             if (IsDirty())
             {
                 if (!FireEvent("updating")) return false;
-                if (Timestamps) UpdateTimestamps();
+                if (UsesTimestamps()) UpdateTimestamps();
                 var dirty = GetDirty();
                 if (dirty.Count > 0)
                 {
@@ -309,7 +309,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
         {
             var timestamp = FreshTimestamp().ToString(DateFormat, CultureInfo.InvariantCulture);
             var values = new Dictionary<string, object?> { [DeletedAtColumn] = timestamp };
-            if (Timestamps && UpdatedAtColumn is { } updated) values[updated] = timestamp;
+            if (UsesTimestamps() && UpdatedAtColumn is { } updated) values[updated] = timestamp;
             query.Update(connection, values, transaction);
             foreach (var (name, value) in values) { SetAttribute(name, value); original[name] = attributes[name]; }
             FireEvent("trashed", false);
@@ -613,12 +613,14 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
 
     private bool IsJsonCast(string key) => TryCast(key, out var cast) && cast is "array" or "json" or "object";
 
-    private static DateTimeOffset AsDateTime(object value) => value switch
+    private DateTimeOffset AsDateTime(object value) => value switch
     {
         DateTimeOffset timestamp => timestamp,
         DateTime date => new DateTimeOffset(DateTime.SpecifyKind(date, DateTimeKind.Utc)),
         DateOnly date => new DateTimeOffset(date.ToDateTime(TimeOnly.MinValue), TimeSpan.Zero),
         byte or short or int or long or uint => DateTimeOffset.FromUnixTimeSeconds(Convert.ToInt64(value, CultureInfo.InvariantCulture)),
+        string text when DateTimeOffset.TryParseExact(text, DateFormat, CultureInfo.InvariantCulture,
+            DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var parsed) => parsed,
         _ => DateTimeOffset.Parse(Convert.ToString(value, CultureInfo.InvariantCulture)!, CultureInfo.InvariantCulture,
             DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal)
     };

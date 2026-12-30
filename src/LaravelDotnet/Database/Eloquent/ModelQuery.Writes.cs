@@ -47,7 +47,7 @@ public partial class ModelQuery<T> where T : Model, new()
     public int? Touch()
     {
         var model = new T();
-        return model.Timestamps && model.UpdatedAtColumn is { } column ? TouchColumns([column], model) : null;
+        return model.UsesTimestamps() && model.UpdatedAtColumn is { } column ? TouchColumns([column], model) : null;
     }
 
     public int Touch(string column)
