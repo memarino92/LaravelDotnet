@@ -6,6 +6,24 @@ namespace LaravelDotnet.Tests.Pagination;
 public sealed class LengthAwarePaginatorTests
 {
     [Fact]
+    public void SerializesPageMetadataAndSlidingLinks()
+    {
+        var page = new LengthAwarePaginator<string>(["a"], 100, 1, 50).OnEachSide(1);
+        var links = page.LinkCollection();
+        Assert.Equal(new[] { "&laquo; Previous", "1", "2", "...", "49", "50", "51", "...", "99", "100", "Next &raquo;" },
+            links.Select(link => link["label"]));
+        Assert.True((bool)links[5]["active"]!);
+        using var json = System.Text.Json.JsonDocument.Parse(page.ToJson());
+        Assert.Equal(100, json.RootElement.GetProperty("total").GetInt64());
+        Assert.Equal("a", json.RootElement.GetProperty("data")[0].GetString());
+        Assert.Equal(50, json.RootElement.GetProperty("from").GetInt64());
+        Assert.Equal(11, json.RootElement.GetProperty("links").GetArrayLength());
+        var empty = new LengthAwarePaginator<string>([], 0, 15).ToDictionary();
+        Assert.Null(empty["from"]);
+        Assert.Null(empty["next_page_url"]);
+    }
+
+    [Fact]
     public void GeneratesInclusiveUrlRangesAndEnumeratesPageItems()
     {
         var page = new LengthAwarePaginator<string>(["a", "b"], 8, 2).SetPath("/users").SetPageName("p");

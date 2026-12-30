@@ -4,6 +4,73 @@ public sealed class LengthAwarePaginator<T> : IReadOnlyList<T>
 {
     private readonly Dictionary<string, string?> query = [];
     private string? fragment;
+    private int onEachSide = 3;
+
+    public LengthAwarePaginator<T> OnEachSide(int count)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+        onEachSide = count;
+        return this;
+    }
+
+    public IReadOnlyList<IReadOnlyDictionary<string, object?>> LinkCollection()
+    {
+        var ranges = new List<(long Start, long End)>();
+        var side = (long)onEachSide;
+        var window = side + 4;
+        if (LastPage < side * 2 + 8)
+            ranges.Add((1, LastPage));
+        else if (CurrentPage <= window)
+        {
+            ranges.Add((1, window + side));
+            ranges.Add((LastPage - 1, LastPage));
+        }
+        else if (CurrentPage > LastPage - window)
+        {
+            ranges.Add((1, 2));
+            ranges.Add((LastPage - (window + side - 1), LastPage));
+        }
+        else
+        {
+            ranges.Add((1, 2));
+            ranges.Add((CurrentPage - side, CurrentPage + side));
+            ranges.Add((LastPage - 1, LastPage));
+        }
+        var links = new List<IReadOnlyDictionary<string, object?>>();
+        void Add(string? url, string label, bool active) =>
+            links.Add(new Dictionary<string, object?> { ["url"] = url, ["label"] = label, ["active"] = active });
+        Add(PreviousPageUrl, "&laquo; Previous", false);
+        foreach (var (start, end) in ranges)
+        {
+            if (links.Count > 1) Add(null, "...", false);
+            for (var page = start; ; page++)
+            {
+                Add(Url(page), page.ToString(System.Globalization.CultureInfo.InvariantCulture), page == CurrentPage);
+                if (page == end) break;
+            }
+        }
+        Add(NextPageUrl, "Next &raquo;", false);
+        return links;
+    }
+
+    public IReadOnlyDictionary<string, object?> ToDictionary() => new Dictionary<string, object?>
+    {
+        ["current_page"] = CurrentPage,
+        ["data"] = Items,
+        ["first_page_url"] = Url(1),
+        ["from"] = FirstItem,
+        ["last_page"] = LastPage,
+        ["last_page_url"] = Url(LastPage),
+        ["links"] = LinkCollection(),
+        ["next_page_url"] = NextPageUrl,
+        ["path"] = Path,
+        ["per_page"] = PerPage,
+        ["prev_page_url"] = PreviousPageUrl,
+        ["to"] = LastItem,
+        ["total"] = Total
+    };
+
+    public string ToJson() => System.Text.Json.JsonSerializer.Serialize(ToDictionary());
     public string Path { get; private set; } = "/";
     public string PageName { get; private set; } = "page";
 
