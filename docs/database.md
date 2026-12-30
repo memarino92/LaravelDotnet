@@ -196,6 +196,8 @@ Column modifiers `VirtualAs("price * 2")` and `StoredAs("price * 3")` define gen
 
 Pass an `EventDispatcher` as the migrator’s `events` argument to receive typed `MigrationStarted` and `MigrationEnded` events for Up/Down callbacks. Events carry the migration, method, and name. Ended events include elapsed milliseconds and run inside the migration transaction before history is committed. Listener failures roll back that migration.
 
+`DatabaseTransactions(connection).Transaction(transaction => ...)` commits a callback’s result or rolls back on failure. Nested calls on the same manager use savepoints. `AfterCommit(action)` queues actions until the outermost commit and discards actions registered in rolled-back scopes. An after-commit callback failure propagates after the data is committed. Deadlock retry and async callbacks remain pending.
+
 ## Migration history
 
 `SqliteMigrationRepository` records applied migrations on an open SQLite `DbConnection`. The caller owns the connection. The default table is `migrations`. Supply a different table name or an active transaction in the constructor when needed.
