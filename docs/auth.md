@@ -2,6 +2,8 @@
 
 ## Authentication guards
 
+`ICredentialProvider` validates credential dictionaries and returns a principal or null. `guard.AttemptAsync(provider, credentials, remember)` signs in on success. `ValidateAsync` checks credentials without establishing a session. Failed attempts preserve the current authenticated user. Providers receive cancellation tokens. Database-backed providers remain pending.
+
 Register `AddLaravelAuthentication()` alongside ASP.NET Core `AddAuthentication` and the desired handlers. Resolve the scoped `AuthenticationManager` and call `Guard("scheme")` for named guards or `Guard()` for defaults. Guards expose `UserAsync`, `CheckAsync`, `GuestAsync`, `IdAsync`, `LoginAsync`, and `LogoutAsync`. Login accepts a principal and an optional persistent-login flag. Cookie/token handling uses the configured ASP.NET Core handlers. Credential providers and password-based attempts remain pending.
 
 Register request-scoped gates with `services.AddLaravelAuthorization((provider, gate) => ...)`. Authenticated `HttpContext.User` identities supply the user. Apply `WithAbility("edit", invocation => [invocation.GetArgument<Post>(0)])` to an endpoint to authorize bound arguments before its handler. Denials produce problem responses using the authorization status and message.

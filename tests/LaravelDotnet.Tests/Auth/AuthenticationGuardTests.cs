@@ -9,6 +9,37 @@ namespace LaravelDotnet.Tests.Auth;
 
 public sealed class AuthenticationGuardTests
 {
+    private sealed class Credentials : ICredentialProvider
+    {
+        public Task<ClaimsPrincipal?> AuthenticateAsync(IReadOnlyDictionary<string, object?> credentials, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(credentials.GetValueOrDefault("password") as string == "correct"
+                ? new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "42")], "test")) : null);
+        }
+    }
+
+    [Fact]
+    public async Task ValidatesWithoutLoginAndAttemptsThroughTheConfiguredHandler()
+    {
+        var authentication = new AuthenticationService();
+        using var services = new ServiceCollection().AddSingleton<IAuthenticationService>(authentication).BuildServiceProvider();
+        var context = new DefaultHttpContext { RequestServices = services };
+        var guard = new AuthenticationGuard(context, "web");
+        var provider = new Credentials();
+        var valid = new Dictionary<string, object?> { ["password"] = "correct" };
+        Assert.True(await guard.ValidateAsync(provider, valid));
+        Assert.Null(authentication.User);
+        Assert.True(await guard.AttemptAsync(provider, valid, remember: true));
+        Assert.Equal("42", await guard.IdAsync());
+        Assert.True(authentication.Remember);
+        Assert.False(await guard.AttemptAsync(provider, new Dictionary<string, object?> { ["password"] = "wrong" }));
+        Assert.Equal("42", await guard.IdAsync());
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+        await Assert.ThrowsAsync<OperationCanceledException>(() => guard.AttemptAsync(provider, valid, cancellationToken: cancelled.Token));
+    }
+
     private sealed class AuthenticationService : IAuthenticationService
     {
         public ClaimsPrincipal? User { get; private set; }
