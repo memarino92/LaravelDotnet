@@ -1861,6 +1861,1678 @@
             },
             "nativeDates": false,
             "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2018"
+            },
+            "rules": {
+                "x": "date_equals:2018-01-01 20:18:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2018"
+            },
+            "rules": {
+                "x": "before:2018-01-01 20:18:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2018"
+            },
+            "rules": {
+                "x": "before_or_equal:2018-01-01 20:18:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2018"
+            },
+            "rules": {
+                "x": "after:2018-01-01 20:18:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2018"
+            },
+            "rules": {
+                "x": "after_or_equal:2018-01-01 20:18:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2018"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1325376000"
+            },
+            "rules": {
+                "x": "date_equals:6000-01-01 13:25:37"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1325376000"
+            },
+            "rules": {
+                "x": "before:6000-01-01 13:25:37"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1325376000"
+            },
+            "rules": {
+                "x": "before_or_equal:6000-01-01 13:25:37"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1325376000"
+            },
+            "rules": {
+                "x": "after:6000-01-01 13:25:37"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1325376000"
+            },
+            "rules": {
+                "x": "after_or_equal:6000-01-01 13:25:37"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1325376000"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-30"
+            },
+            "rules": {
+                "x": "date_equals:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-30"
+            },
+            "rules": {
+                "x": "before:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-30"
+            },
+            "rules": {
+                "x": "before_or_equal:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-30"
+            },
+            "rules": {
+                "x": "after:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-30"
+            },
+            "rules": {
+                "x": "after_or_equal:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-30"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01-02-2024"
+            },
+            "rules": {
+                "x": "date_equals:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01-02-2024"
+            },
+            "rules": {
+                "x": "before:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01-02-2024"
+            },
+            "rules": {
+                "x": "before_or_equal:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01-02-2024"
+            },
+            "rules": {
+                "x": "after:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01-02-2024"
+            },
+            "rules": {
+                "x": "after_or_equal:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01-02-2024"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1.2.2024"
+            },
+            "rules": {
+                "x": "date_equals:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1.2.2024"
+            },
+            "rules": {
+                "x": "before:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1.2.2024"
+            },
+            "rules": {
+                "x": "before_or_equal:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1.2.2024"
+            },
+            "rules": {
+                "x": "after:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1.2.2024"
+            },
+            "rules": {
+                "x": "after_or_equal:2024-02-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1.2.2024"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 24:30:00"
+            },
+            "rules": {
+                "x": "date_equals:2000-01-02 00:30:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 24:30:00"
+            },
+            "rules": {
+                "x": "before:2000-01-02 00:30:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 24:30:00"
+            },
+            "rules": {
+                "x": "before_or_equal:2000-01-02 00:30:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 24:30:00"
+            },
+            "rules": {
+                "x": "after:2000-01-02 00:30:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 24:30:00"
+            },
+            "rules": {
+                "x": "after_or_equal:2000-01-02 00:30:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 24:30:00"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-00-01"
+            },
+            "rules": {
+                "x": "date_equals:2023-12-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-00-01"
+            },
+            "rules": {
+                "x": "before:2023-12-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-00-01"
+            },
+            "rules": {
+                "x": "before_or_equal:2023-12-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-00-01"
+            },
+            "rules": {
+                "x": "after:2023-12-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-00-01"
+            },
+            "rules": {
+                "x": "after_or_equal:2023-12-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-00-01"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:60"
+            },
+            "rules": {
+                "x": "date_equals:2000-01-01 00:01:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:60"
+            },
+            "rules": {
+                "x": "before:2000-01-01 00:01:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:60"
+            },
+            "rules": {
+                "x": "before_or_equal:2000-01-01 00:01:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:60"
+            },
+            "rules": {
+                "x": "after:2000-01-01 00:01:00"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:60"
+            },
+            "rules": {
+                "x": "after_or_equal:2000-01-01 00:01:00"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:60"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "February 30, 2024"
+            },
+            "rules": {
+                "x": "date_equals:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "February 30, 2024"
+            },
+            "rules": {
+                "x": "before:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "February 30, 2024"
+            },
+            "rules": {
+                "x": "before_or_equal:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "February 30, 2024"
+            },
+            "rules": {
+                "x": "after:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "February 30, 2024"
+            },
+            "rules": {
+                "x": "after_or_equal:2024-03-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "February 30, 2024"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "today"
+            },
+            "rules": {
+                "x": "date_equals:2018-01-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "today"
+            },
+            "rules": {
+                "x": "before:2018-01-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "today"
+            },
+            "rules": {
+                "x": "before_or_equal:2018-01-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "today"
+            },
+            "rules": {
+                "x": "after:2018-01-01"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "today"
+            },
+            "rules": {
+                "x": "after_or_equal:2018-01-01"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "today"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "tomorrow"
+            },
+            "rules": {
+                "x": "date_equals:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "tomorrow"
+            },
+            "rules": {
+                "x": "before:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "tomorrow"
+            },
+            "rules": {
+                "x": "before_or_equal:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "tomorrow"
+            },
+            "rules": {
+                "x": "after:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "tomorrow"
+            },
+            "rules": {
+                "x": "after_or_equal:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "tomorrow"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "+1 day"
+            },
+            "rules": {
+                "x": "date_equals:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "+1 day"
+            },
+            "rules": {
+                "x": "before:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "+1 day"
+            },
+            "rules": {
+                "x": "before_or_equal:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "+1 day"
+            },
+            "rules": {
+                "x": "after:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "+1 day"
+            },
+            "rules": {
+                "x": "after_or_equal:2018-01-02"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "+1 day"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1 day ago"
+            },
+            "rules": {
+                "x": "date_equals:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1 day ago"
+            },
+            "rules": {
+                "x": "before:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1 day ago"
+            },
+            "rules": {
+                "x": "before_or_equal:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1 day ago"
+            },
+            "rules": {
+                "x": "after:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1 day ago"
+            },
+            "rules": {
+                "x": "after_or_equal:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1 day ago"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "next monday"
+            },
+            "rules": {
+                "x": "date_equals:2018-01-08"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "next monday"
+            },
+            "rules": {
+                "x": "before:2018-01-08"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "next monday"
+            },
+            "rules": {
+                "x": "before_or_equal:2018-01-08"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "next monday"
+            },
+            "rules": {
+                "x": "after:2018-01-08"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "next monday"
+            },
+            "rules": {
+                "x": "after_or_equal:2018-01-08"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "next monday"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "last sunday"
+            },
+            "rules": {
+                "x": "date_equals:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "last sunday"
+            },
+            "rules": {
+                "x": "before:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "last sunday"
+            },
+            "rules": {
+                "x": "before_or_equal:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "last sunday"
+            },
+            "rules": {
+                "x": "after:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "last sunday"
+            },
+            "rules": {
+                "x": "after_or_equal:2017-12-31"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "last sunday"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 0
+            },
+            "rules": {
+                "x": "date_equals:@0"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 0
+            },
+            "rules": {
+                "x": "before:@0"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 0
+            },
+            "rules": {
+                "x": "before_or_equal:@0"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 0
+            },
+            "rules": {
+                "x": "after:@0"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 0
+            },
+            "rules": {
+                "x": "after_or_equal:@0"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 0
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 2018
+            },
+            "rules": {
+                "x": "date_equals:@2018"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 2018
+            },
+            "rules": {
+                "x": "before:@2018"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 2018
+            },
+            "rules": {
+                "x": "before_or_equal:@2018"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 2018
+            },
+            "rules": {
+                "x": "after:@2018"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 2018
+            },
+            "rules": {
+                "x": "after_or_equal:@2018"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 2018
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 1.5
+            },
+            "rules": {
+                "x": "date_equals:@1.5"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 1.5
+            },
+            "rules": {
+                "x": "before:@1.5"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 1.5
+            },
+            "rules": {
+                "x": "before_or_equal:@1.5"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 1.5
+            },
+            "rules": {
+                "x": "after:@1.5"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 1.5
+            },
+            "rules": {
+                "x": "after_or_equal:@1.5"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": 1.5
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1970-01-01 00:00:00"
+            },
+            "rules": {
+                "x": "date_equals:absent"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1970-01-01 00:00:00"
+            },
+            "rules": {
+                "x": "before:absent"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1970-01-01 00:00:00"
+            },
+            "rules": {
+                "x": "before_or_equal:absent"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1970-01-01 00:00:00"
+            },
+            "rules": {
+                "x": "after:absent"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1970-01-01 00:00:00"
+            },
+            "rules": {
+                "x": "after_or_equal:absent"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1970-01-01 00:00:00"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1969-12-31 23:59:59"
+            },
+            "rules": {
+                "x": "date_equals:absent"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1969-12-31 23:59:59"
+            },
+            "rules": {
+                "x": "before:absent"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1969-12-31 23:59:59"
+            },
+            "rules": {
+                "x": "before_or_equal:absent"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1969-12-31 23:59:59"
+            },
+            "rules": {
+                "x": "after:absent"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1969-12-31 23:59:59"
+            },
+            "rules": {
+                "x": "after_or_equal:absent"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "1969-12-31 23:59:59"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "invalid"
+            },
+            "rules": {
+                "x": "date_equals:also_invalid"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "invalid"
+            },
+            "rules": {
+                "x": "before:also_invalid"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "invalid"
+            },
+            "rules": {
+                "x": "before_or_equal:also_invalid"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "invalid"
+            },
+            "rules": {
+                "x": "after:also_invalid"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "invalid"
+            },
+            "rules": {
+                "x": "after_or_equal:also_invalid"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "invalid"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "date_equals:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "before:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "before_or_equal:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "after:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "after_or_equal:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "date"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-29"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d|date_equals:2024-02-30"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-29"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d|before:2024-02-30"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-29"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d|before_or_equal:2024-02-30"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-29"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d|after:2024-02-30"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2024-02-29"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d|after_or_equal:2024-02-30"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01/03/2024"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|date_equals:31/02/2024"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01/03/2024"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before:31/02/2024"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01/03/2024"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|before_or_equal:31/02/2024"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01/03/2024"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after:31/02/2024"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "01/03/2024"
+            },
+            "rules": {
+                "x": "date_format:d/m/Y|after_or_equal:31/02/2024"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 01:00+0100"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:iO|date_equals:2000-01-01 00:00+0000"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 01:00+0100"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:iO|before:2000-01-01 00:00+0000"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 01:00+0100"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:iO|before_or_equal:2000-01-01 00:00+0000"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 01:00+0100"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:iO|after:2000-01-01 00:00+0000"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 01:00+0100"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:iO|after_or_equal:2000-01-01 00:00+0000"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s.u|date_equals:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s.u|before:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s.u|before_or_equal:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": true
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s.u|after:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": false
+        },
+        {
+            "source": "additionalDateRegressions",
+            "input": {
+                "x": "2000-01-01 00:00:00.100000"
+            },
+            "rules": {
+                "x": "date_format:Y-m-d H:i:s.u|after_or_equal:2000-01-01 00:00:00.100001"
+            },
+            "nativeDates": false,
+            "valid": false
         }
     ]
 }

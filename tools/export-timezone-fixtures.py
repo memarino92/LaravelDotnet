@@ -30,7 +30,10 @@ if destination.stem == "timezone-identifiers":
     abbreviations = sorted({name.upper() for name in re.findall(r'\{ "([^"]+)"\s*,', abbreviation_source)})
     if not abbreviations:
         raise ValueError("Timezone abbreviation metadata is missing")
-    output = {"version": version[1], "zones": zones, "abbreviations": abbreviations}
+    offsets = {}
+    for name, offset in re.findall(r'\{ "([^"]+)"\s*,\s*[01],\s*(-?[0-9]+),', abbreviation_source):
+        offsets.setdefault(name.upper(), int(offset))
+    output = {"version": version[1], "zones": zones, "abbreviations": abbreviations, "abbreviationOffsets": offsets}
 elif destination.stem == "timezone-validation":
     text = (source / "ValidationValidatorTest.php").read_text(encoding="utf-8")
     section = text[text.index("public function testValidateTimezone()"):text.index("public function testValidateRegex()")]

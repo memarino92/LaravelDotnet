@@ -10,6 +10,7 @@ public sealed partial class JsonValidator
         private sealed record Zone(bool Current, string Country);
         private static readonly FrozenDictionary<string, Zone> Zones = LoadZones();
         private static readonly FrozenSet<string> Abbreviations = LoadAbbreviations();
+        private static readonly FrozenDictionary<string, int> AbbreviationOffsets = LoadAbbreviationOffsets();
         private static readonly HashSet<string> Regions = new(StringComparer.Ordinal)
         { "AFRICA", "AMERICA", "ANTARCTICA", "ARCTIC", "ASIA", "ATLANTIC", "AUSTRALIA", "EUROPE", "INDIAN", "PACIFIC", "UTC" };
 
@@ -39,6 +40,16 @@ public sealed partial class JsonValidator
 
         public static bool ContainsIdentifier(string identifier) => Zones.Keys.Contains(identifier, StringComparer.OrdinalIgnoreCase);
         public static bool ContainsAbbreviation(string abbreviation) => Abbreviations.Contains(abbreviation);
+        public static int? AbbreviationOffset(string abbreviation) => AbbreviationOffsets.TryGetValue(abbreviation, out var value) ? value : null;
+
+        private static FrozenDictionary<string, int> LoadAbbreviationOffsets()
+        {
+            using var stream = typeof(JsonValidator).Assembly.GetManifestResourceStream("LaravelDotnet.Validation.TimezoneIdentifiers")
+                ?? throw new InvalidOperationException("Embedded timezone metadata is missing.");
+            using var document = JsonDocument.Parse(stream);
+            return document.RootElement.GetProperty("abbreviationOffsets").EnumerateObject()
+                .ToFrozenDictionary(property => property.Name, property => property.Value.GetInt32(), StringComparer.Ordinal);
+        }
 
         private static FrozenSet<string> LoadAbbreviations()
         {

@@ -297,7 +297,7 @@ The 598-identifier catalog is pinned to timelib's database version 2026.6, makin
 
 `date_format:Y-m-d` validates exact PHP-style date formatting, including calendar validity and a formatting round trip. Supply multiple alternatives as `date_format:Y-m-d H:i:s,H:i:s`; quote a format containing a comma, such as `date_format:"D, d M Y"`. Escape literal letters with a backslash (`Y-m-d\TH:i:sP`). Missing date components start at the Unix epoch's date, while missing time components start at midnight, so `Y-m` uses day one. Two-digit years use PHP's 1970–2069 window. Strings and numeric scalars are supported, and ordinary presence/nullable rules apply. The failure message and `:format` placeholder list all alternatives. [Laravel date-format tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationValidatorTest.php#L6727)
 
-Supported tokens are `Y y m n d j H G h g i s u v a A M F D l e T O P`, with escaped literals and ordinary punctuation. Named zones and uppercase abbreviations use the pinned timelib catalog; `O` and `P` validate offset spelling. Formats support one timezone token and calendar years 1–9999. Other PHP tokens and parsing-control characters are rejected at construction. Named-zone DST normalization and cross-token offset conversion are not yet implemented; this API validates the written local calendar/time and zone metadata. General `date` parsing and date-comparison rules remain separate porting work.
+Supported tokens are `Y y m n d j H G h g i s u v a A M F D l e T O P`, with escaped literals and ordinary punctuation. Named zones and uppercase abbreviations use the pinned timelib catalog; `O` and `P` validate offset spelling. Formats support one timezone token and calendar years 1–9999. Other PHP tokens and parsing-control characters are rejected at construction. Named-zone DST normalization and cross-token offset conversion are not yet implemented; this API validates the written local calendar/time and zone metadata. General date parsing and comparisons are described below.
 
 `LaravelDotnet.Validation.JsonValidator` takes a dictionary of field names and Laravel rule strings. Build the validator once and call `Validate(JsonElement)` with each JSON object or array. The result is a fresh message bag. Field names support dotted paths, wildcard segments such as `people.*.name`, and escaped literal dots and asterisks.
 
@@ -361,3 +361,23 @@ Casing checks are culture-independent and combine .NET simple mappings with pinn
 `multiple_of:0.3` requires an exact decimal multiple, so `10.5` passes while `10.6` fails. Signed values and numeric strings are accepted; a zero or nonnumeric divisor fails. Decimal strings retain their precision, including values beyond the integer range. As with other nonimplicit rules, combine it with `required` to require a value.
 
 `contains:reader,writer` requires an array or object whose direct values contain every listed value, using Laravel loose comparisons. `doesnt_contain:admin,owner` rejects any listed scalar after string conversion; nested arrays and objects are skipped. The latter treats `1` and `"01"` as different. Quote choices containing commas. Neither rule requires a separate `array` rule.
+
+`date` requires a valid calendar date; a relative expression such as `today` or a time such as `17:44` alone fails this rule. `date_equals`, `before`, `before_or_equal`, `after`, and `after_or_equal` compare parsed dates. Their parameter is parsed as a date first, then resolved as an input-field reference if parsing fails. Wildcard references bind to the current row, escaped literal dots are preserved, and message templates support `:date` and reference display labels.
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["start"] = "required|date_format:Y-m-d|after_or_equal:today",
+    ["end"] = "required|date_format:Y-m-d|after:start"
+}, options =>
+{
+    options.Clock = TimeProvider.System;
+    options.TimeZone = TimeZoneInfo.Utc;
+});
+```
+
+Clock and timezone default to the system clock and UTC. Configuration is snapshotted at construction, and relative parsing reads the clock once per validation run. Supply a `TimeProvider` for deterministic tests. Supported relative forms include `now`, `today`, `midnight`, `noon`, `yesterday`, `tomorrow`, signed counts of years/months/weeks/days/hours/minutes/seconds (optionally `ago`), and `next`/`last` weekdays. Absolute parsing supports ISO dates/times and offsets, American slash dates, day-first dash/dot dates, English dates and compact numeric clocks. JSON numbers in comparisons are Unix seconds, while numeric strings retain date/time parsing; `@seconds` explicitly denotes a timestamp. Calendar and relative month/year overflows normalize during comparisons, while `date` and strict `date_format` reject invalid calendar dates.
+
+Without a `date_format` declaration, comparisons use whole-second Unix timestamps, including PHP's null ordering and equality behavior. With a format, comparisons use full precision, try the first declared format before general parsing, and use a referenced field's first format when available. A missing/null reference in this formatted branch is ignored, matching Laravel. Declare `required` on the reference when absence should fail. Multiple `date_format` alternatives validate against all formats, but comparisons initially parse only the first one. [Laravel date comparison implementation](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/src/Illuminate/Validation/Concerns/ValidatesAttributes.php#L276)
+
+The reference fixture now includes 293 JSON cases: all 141 representable assertions from seven pinned methods and 152 additional cases evaluated by the locked Laravel runtime. Its 20 native PHP DateTime cases remain recorded for a future typed-value API. Parsing currently uses .NET's year range 1–9999 and invariant Gregorian calendar; the complete Carbon/timelib natural-language grammar is not yet ported. Named-zone comparisons use the host's `TimeZoneInfo` offset rules; identifier/abbreviation metadata is pinned, and explicit numeric offsets do not depend on the host timezone database.

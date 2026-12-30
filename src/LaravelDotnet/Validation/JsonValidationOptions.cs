@@ -6,6 +6,12 @@ public sealed class JsonValidationOptions
     /// <summary>Stops processing further fields after the first field with errors.</summary>
     public bool StopOnFirstFailure { get; set; }
 
+    /// <summary>Clock used for relative dates. Each validation run reads it once on first date use.</summary>
+    public TimeProvider Clock { get; set; } = TimeProvider.System;
+
+    /// <summary>Default timezone for date parsing and relative calendar boundaries.</summary>
+    public TimeZoneInfo TimeZone { get; set; } = TimeZoneInfo.Utc;
+
     /// <summary>The database counter used by exists and unique. Endpoints can resolve a scoped verifier when omitted.</summary>
     public IPresenceVerifier? PresenceVerifier { get; set; }
 
