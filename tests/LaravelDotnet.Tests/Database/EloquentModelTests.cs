@@ -6,6 +6,40 @@ namespace LaravelDotnet.Tests.Database;
 public sealed class EloquentModelTests
 {
     private sealed class User : Model { }
+    private sealed class FillableUser : Model
+    {
+        protected override IReadOnlyCollection<string> Fillable => ["name", "options->enabled"];
+    }
+    private sealed class GuardedUser : Model
+    {
+        protected override IReadOnlyCollection<string> Guarded => ["admin"];
+    }
+    private sealed class OpenUser : Model
+    {
+        protected override IReadOnlyCollection<string> Guarded => [];
+    }
+
+    [Fact]
+    public void AppliesFillableAndGuardedMassAssignmentRules()
+    {
+        var values = new Dictionary<string, object?> { ["name"] = "Taylor", ["admin"] = true };
+        Assert.Throws<MassAssignmentException>(() => new User().Fill(values));
+        var fillable = new FillableUser();
+        fillable.Fill(values);
+        Assert.Equal("Taylor", fillable["name"]);
+        Assert.Null(fillable["admin"]);
+        Assert.True(fillable.IsFillable("options->enabled"));
+        var guarded = new GuardedUser();
+        guarded.Fill(values);
+        Assert.Null(guarded["admin"]);
+        Assert.False(guarded.IsFillable("ADMIN"));
+        var open = new OpenUser();
+        Assert.True(open.IsFillable("admin"));
+        Assert.False(open.IsFillable("_internal"));
+        Assert.False(open.IsFillable("nested.value"));
+        open.ForceFill(values);
+        Assert.Equal(true, open["admin"]);
+    }
 
     [Fact]
     public void TracksDirtyAttributesWithLaravelNumericEquivalence()

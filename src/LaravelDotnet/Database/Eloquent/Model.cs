@@ -4,6 +4,33 @@ namespace LaravelDotnet.Database.Eloquent;
 
 public abstract class Model
 {
+    protected virtual IReadOnlyCollection<string> Fillable => [];
+    protected virtual IReadOnlyCollection<string> Guarded => ["*"];
+
+    public bool IsFillable(string key)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(key);
+        if (Fillable.Contains(key, StringComparer.Ordinal)) return true;
+        if (IsGuarded(key)) return false;
+        return Fillable.Count == 0 && !key.Contains('.') && !key.StartsWith('_');
+    }
+
+    public bool IsGuarded(string key) => Guarded.Contains("*", StringComparer.Ordinal) ||
+        Guarded.Contains(key, StringComparer.OrdinalIgnoreCase);
+
+    public Model Fill(IReadOnlyDictionary<string, object?> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        var totallyGuarded = Fillable.Count == 0 && Guarded.Count == 1 && Guarded.Contains("*");
+        foreach (var (key, value) in values)
+        {
+            if (IsFillable(key)) SetAttribute(key, value);
+            else if (totallyGuarded)
+                throw new MassAssignmentException($"Add [{key}] to the fillable attributes of [{GetType().Name}].");
+        }
+        return this;
+    }
+
     private Dictionary<string, object?> attributes = new(StringComparer.Ordinal);
     private Dictionary<string, object?> original = new(StringComparer.Ordinal);
     private Dictionary<string, object?> changes = new(StringComparer.Ordinal);
