@@ -38,13 +38,13 @@ public static partial class Str
         {
             var text = runes[index].ToString();
             if (index + 1 < runes.Length && runes[index + 1].Value is >= 'A' and <= 'Z')
-                AppendNamingReplacement(result, "$1" + delimiter, text);
+                AppendPhpReplacement(result, "$1" + delimiter, text, text);
             else result.Append(text);
         }
         return Lower(result.ToString());
     }
 
-    private static void AppendNamingReplacement(StringBuilder output, string replacement, string capture)
+    private static void AppendPhpReplacement(StringBuilder output, string replacement, string fullMatch, string? firstCapture = null)
     {
         for (var index = 0; index < replacement.Length; index++)
         {
@@ -60,7 +60,7 @@ public static partial class Str
                     if (next < replacement.Length && char.IsAsciiDigit(replacement[next])) group = group * 10 + replacement[next++] - '0';
                     if (!braced || next < replacement.Length && replacement[next] == '}')
                     {
-                        if (group is 0 or 1) output.Append(capture);
+                        output.Append(group switch { 0 => fullMatch, 1 => firstCapture, _ => null });
                         index = braced ? next : next - 1;
                         continue;
                     }
