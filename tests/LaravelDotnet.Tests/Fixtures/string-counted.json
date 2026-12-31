@@ -1,0 +1,407 @@
+{
+    "originalMethods": [
+        "testCounted"
+    ],
+    "originalAssertions": 8,
+    "cases": [
+        {
+            "word": "order",
+            "count": 1,
+            "expected": "1 order"
+        },
+        {
+            "word": "order",
+            "count": 2,
+            "expected": "2 orders"
+        },
+        {
+            "word": "order",
+            "count": 0,
+            "expected": "0 orders"
+        },
+        {
+            "word": "child",
+            "count": 1,
+            "expected": "1 child"
+        },
+        {
+            "word": "child",
+            "count": 3,
+            "expected": "3 children"
+        },
+        {
+            "word": "order",
+            "count": 1000,
+            "expected": "1,000 orders"
+        },
+        {
+            "word": "order",
+            "count": [
+                "a"
+            ],
+            "expected": "1 order"
+        },
+        {
+            "word": "order",
+            "count": [
+                "a",
+                "b"
+            ],
+            "expected": "2 orders"
+        },
+        {
+            "word": "order",
+            "count": -2,
+            "expected": "-2 orders"
+        },
+        {
+            "word": "order",
+            "count": -1,
+            "expected": "-1 order"
+        },
+        {
+            "word": "order",
+            "count": 0,
+            "expected": "0 orders"
+        },
+        {
+            "word": "order",
+            "count": 1,
+            "expected": "1 order"
+        },
+        {
+            "word": "order",
+            "count": 2,
+            "expected": "2 orders"
+        },
+        {
+            "word": "order",
+            "count": 1000,
+            "expected": "1,000 orders"
+        },
+        {
+            "word": "order",
+            "count": [],
+            "expected": "0 orders"
+        },
+        {
+            "word": "order",
+            "count": [
+                "a"
+            ],
+            "expected": "1 order"
+        },
+        {
+            "word": "order",
+            "count": [
+                "a",
+                "b"
+            ],
+            "expected": "2 orders"
+        },
+        {
+            "word": "order",
+            "count": [
+                "a",
+                "b",
+                "c"
+            ],
+            "expected": "3 orders"
+        },
+        {
+            "word": "child",
+            "count": -2,
+            "expected": "-2 children"
+        },
+        {
+            "word": "child",
+            "count": -1,
+            "expected": "-1 child"
+        },
+        {
+            "word": "child",
+            "count": 0,
+            "expected": "0 children"
+        },
+        {
+            "word": "child",
+            "count": 1,
+            "expected": "1 child"
+        },
+        {
+            "word": "child",
+            "count": 2,
+            "expected": "2 children"
+        },
+        {
+            "word": "child",
+            "count": 1000,
+            "expected": "1,000 children"
+        },
+        {
+            "word": "child",
+            "count": [],
+            "expected": "0 children"
+        },
+        {
+            "word": "child",
+            "count": [
+                "a"
+            ],
+            "expected": "1 child"
+        },
+        {
+            "word": "child",
+            "count": [
+                "a",
+                "b"
+            ],
+            "expected": "2 children"
+        },
+        {
+            "word": "child",
+            "count": [
+                "a",
+                "b",
+                "c"
+            ],
+            "expected": "3 children"
+        },
+        {
+            "word": "fish",
+            "count": -2,
+            "expected": "-2 fish"
+        },
+        {
+            "word": "fish",
+            "count": -1,
+            "expected": "-1 fish"
+        },
+        {
+            "word": "fish",
+            "count": 0,
+            "expected": "0 fish"
+        },
+        {
+            "word": "fish",
+            "count": 1,
+            "expected": "1 fish"
+        },
+        {
+            "word": "fish",
+            "count": 2,
+            "expected": "2 fish"
+        },
+        {
+            "word": "fish",
+            "count": 1000,
+            "expected": "1,000 fish"
+        },
+        {
+            "word": "fish",
+            "count": [],
+            "expected": "0 fish"
+        },
+        {
+            "word": "fish",
+            "count": [
+                "a"
+            ],
+            "expected": "1 fish"
+        },
+        {
+            "word": "fish",
+            "count": [
+                "a",
+                "b"
+            ],
+            "expected": "2 fish"
+        },
+        {
+            "word": "fish",
+            "count": [
+                "a",
+                "b",
+                "c"
+            ],
+            "expected": "3 fish"
+        },
+        {
+            "word": "person",
+            "count": -2,
+            "expected": "-2 people"
+        },
+        {
+            "word": "person",
+            "count": -1,
+            "expected": "-1 person"
+        },
+        {
+            "word": "person",
+            "count": 0,
+            "expected": "0 people"
+        },
+        {
+            "word": "person",
+            "count": 1,
+            "expected": "1 person"
+        },
+        {
+            "word": "person",
+            "count": 2,
+            "expected": "2 people"
+        },
+        {
+            "word": "person",
+            "count": 1000,
+            "expected": "1,000 people"
+        },
+        {
+            "word": "person",
+            "count": [],
+            "expected": "0 people"
+        },
+        {
+            "word": "person",
+            "count": [
+                "a"
+            ],
+            "expected": "1 person"
+        },
+        {
+            "word": "person",
+            "count": [
+                "a",
+                "b"
+            ],
+            "expected": "2 people"
+        },
+        {
+            "word": "person",
+            "count": [
+                "a",
+                "b",
+                "c"
+            ],
+            "expected": "3 people"
+        },
+        {
+            "word": "goose",
+            "count": -2,
+            "expected": "-2 geese"
+        },
+        {
+            "word": "goose",
+            "count": -1,
+            "expected": "-1 goose"
+        },
+        {
+            "word": "goose",
+            "count": 0,
+            "expected": "0 geese"
+        },
+        {
+            "word": "goose",
+            "count": 1,
+            "expected": "1 goose"
+        },
+        {
+            "word": "goose",
+            "count": 2,
+            "expected": "2 geese"
+        },
+        {
+            "word": "goose",
+            "count": 1000,
+            "expected": "1,000 geese"
+        },
+        {
+            "word": "goose",
+            "count": [],
+            "expected": "0 geese"
+        },
+        {
+            "word": "goose",
+            "count": [
+                "a"
+            ],
+            "expected": "1 goose"
+        },
+        {
+            "word": "goose",
+            "count": [
+                "a",
+                "b"
+            ],
+            "expected": "2 geese"
+        },
+        {
+            "word": "goose",
+            "count": [
+                "a",
+                "b",
+                "c"
+            ],
+            "expected": "3 geese"
+        },
+        {
+            "word": "",
+            "count": -2,
+            "expected": "-2 "
+        },
+        {
+            "word": "",
+            "count": -1,
+            "expected": "-1 "
+        },
+        {
+            "word": "",
+            "count": 0,
+            "expected": "0 "
+        },
+        {
+            "word": "",
+            "count": 1,
+            "expected": "1 "
+        },
+        {
+            "word": "",
+            "count": 2,
+            "expected": "2 "
+        },
+        {
+            "word": "",
+            "count": 1000,
+            "expected": "1,000 "
+        },
+        {
+            "word": "",
+            "count": [],
+            "expected": "0 "
+        },
+        {
+            "word": "",
+            "count": [
+                "a"
+            ],
+            "expected": "1 "
+        },
+        {
+            "word": "",
+            "count": [
+                "a",
+                "b"
+            ],
+            "expected": "2 "
+        },
+        {
+            "word": "",
+            "count": [
+                "a",
+                "b",
+                "c"
+            ],
+            "expected": "3 "
+        }
+    ]
+}
