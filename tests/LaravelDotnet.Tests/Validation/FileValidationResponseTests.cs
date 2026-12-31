@@ -15,6 +15,25 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task FluentEmailObjectsApplyAdditionalRulesAndPreserveCompanionUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/fluent-email-object", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted); Assert.Equal("a@example.com", input.Input("address"));
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("photo")); using var output = new MemoryStream(); await file.CopyToAsync(output, context.RequestAborted); return Results.Bytes(output.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["address"] = ["required", new EmailValidationRule().RfcCompliant().Rules("ends_with:@example.com")], ["photo"] = ["file"] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("a@other.com"), "address"); bad.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var rejected = await client.PostAsync("/fluent-email-object", bad); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls);
+        Assert.Equal(new[] { "The address field must end with one of the following: @example.com." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["address"]);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("a@example.com"), "address"); good.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var accepted = await client.PostAsync("/fluent-email-object", good); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task ArrayKeyRuleObjectsRestrictMultipartGroupsAndKeepUploadIdentity()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

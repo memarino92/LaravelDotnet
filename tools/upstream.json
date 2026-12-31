@@ -814,6 +814,15 @@
         "src/Illuminate/Validation/Rules/ArrayKeys.php": "78577ad95616924deb930cd7a3908e4117b1d691f3968cd73e594f0f5e754032",
         "tests/Validation/ValidationArrayKeysRuleTest.php": "7dc179bde2ff3d75be09970823e8f8851921fdbc0beaa1cc5b85829a8642fb25"
       }
+    },
+    "native-fluent-email": {
+      "reference": true,
+      "exporter": "export-native-fluent-email.php",
+      "files": {
+        "tests/Validation/ValidationEmailRuleTest.php": "e6c574c8195413b470bcee89b7d42b0fbc47fcc52dbe6cf8b2c98725e9cde246",
+        "src/Illuminate/Validation/Rules/Email.php": "f5594e27e3e9cc60dd3c8c42e6ee952de62cf2929f992a2f9afc643b48975732",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
     }
   }
 }

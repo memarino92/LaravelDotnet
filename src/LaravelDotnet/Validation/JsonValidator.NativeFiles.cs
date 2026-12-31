@@ -84,6 +84,14 @@ public sealed partial class JsonValidator
         TryReadNativeValue(input, ParsePath(attribute).Select(segment => segment.Name).ToArray(), out _);
     private static bool HasPresenceReferences(Rule kind) => kind is Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
         or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll or Rule.Prohibits;
+    private static string? FormatNativeClassOverride(string name, string messageClass, object? nativeValue, Field source, string[] path, JsonElement value, ValidationRun run)
+    {
+        var field = new Field(source.Path, nativeValue is IFormFile ? [new Check(Rule.File)] : source.Rules, false, source.Numeric, source.Array);
+        var messages = run.Messages.WithNativeLiteralLabel(path);
+        if (messages.ClassTemplate(name, messageClass, field, path, run) is not { } template) return null;
+        return messages.Format(new Check(Rule.Custom, Name: messageClass), field, path, value, run, template,
+            expandFallback: true, messageClass: messageClass, classAlias: name);
+    }
     private static string FormatNativeFailure(string name, string fallback, string?[] parameters, object? nativeValue,
         Field source, string[] path, JsonElement value, ValidationRun run, string? messageClass = null)
     {

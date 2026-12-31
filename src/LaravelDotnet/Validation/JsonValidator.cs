@@ -51,6 +51,12 @@ public sealed partial class JsonValidator
     private readonly Action<JsonValidationContext>[] after;
     private readonly ValidationMessages messages;
     private readonly ConditionalRegistration[] conditions;
+    private readonly IReadOnlyDictionary<string, JsonValidationRule> nativeCustomRules;
+    private readonly IReadOnlyDictionary<string, DatabaseRuleSnapshot> nativeDatabaseRules;
+    private readonly IReadOnlyDictionary<string, Func<string, bool>> nativeEmailValidators;
+    private readonly Func<string, EmailDnsQuery, EmailDnsResponse>? nativeEmailDnsResolver;
+    private readonly JsonValidationOptions.ConditionalRegistration[] nativeConditions;
+    private readonly bool nativeEmailAttributes;
     private sealed record ConditionalRegistration(Field[] Fields, Func<JsonConditionalValidationContext, bool> Predicate);
     private sealed record ResolvedField(Field Field, string[] Path);
     private sealed class ValidationRun(JsonElement root, Field[] fields, ValidationMessages messages)
@@ -103,6 +109,11 @@ public sealed partial class JsonValidator
             throw new ArgumentException("Email validators require a name and implementation.", nameof(configure));
         var customRules = options.CustomRules.ToDictionary(pair => NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
         var databaseRules = options.DatabaseRules.ToDictionary(pair => NormalizeRuleName(pair.Key), pair => pair.Value.Snapshot(), StringComparer.Ordinal);
+        nativeCustomRules = customRules;
+        nativeDatabaseRules = databaseRules;
+        nativeEmailValidators = emailValidators;
+        nativeEmailDnsResolver = options.EmailDnsResolver;
+        nativeConditions = options.Conditions.Select(condition => condition with { Attributes = condition.Attributes.ToArray() }).ToArray();
         if (customRules.Any(pair => pair.Key.Length == 0 || pair.Value is null))
             throw new ArgumentException("Custom validation rules require a name and implementation.", nameof(configure));
         Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
@@ -136,7 +147,8 @@ public sealed partial class JsonValidator
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
             fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat, fields.Single().NativePrunableArray)];
-        var run = new ValidationRun(input, runFields, parent is null ? messages : parent.Messages.WithOverrides(messages))
+        var inheritedMessages = parent is not null && nativeEmailAttributes && nestedPath is not null ? parent.Messages.WithNativeLiteralLabel(nestedPath) : parent?.Messages;
+        var run = new ValidationRun(input, runFields, inheritedMessages is null ? messages : inheritedMessages.WithOverrides(messages))
         {
             NativeRoot = nativeInput ?? parent?.NativeRoot,
             NativeDatabaseStringValue = nativeDatabaseStringValue ?? parent?.NativeDatabaseStringValue,
@@ -501,7 +513,7 @@ public sealed partial class JsonValidator
                         return (bound.Passes(path, nativeValue, attribute => ReadNativeAttribute(run.NativeRoot, attribute),
                             () => run.PresenceVerifier ??= run.ResolvePresence?.Invoke(), run.WildcardAttributes.Contains(JsonSerializer.Serialize(path)),
                             run.NativeDatabaseStringValue), bound.Parameters);
-                    });
+                    }, (name, messageClass) => FormatNativeClassOverride(name, messageClass, nativeValue, field, path, value, run));
                 var count = errors.Count;
                 custom.Apply(context);
                 if (run.IsExcluded(path)) break;

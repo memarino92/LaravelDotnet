@@ -1,7 +1,7 @@
 namespace LaravelDotnet.Validation;
 
 /// <summary>Composes the supported Laravel email syntax validation modes.</summary>
-public sealed class EmailValidationRule
+public sealed class EmailValidationRule : INativeValidationRule
 {
     private static object? defaultPolicy;
     public static EmailValidationRule Default() => Volatile.Read(ref defaultPolicy) switch
@@ -70,23 +70,37 @@ public sealed class EmailValidationRule
         using var input = System.Text.Json.JsonDocument.Parse(System.Text.Json.JsonSerializer.Serialize(new { email = value }));
         return Compile().Validate(input.RootElement).Count == 0;
     }
-    private JsonValidator Compile(Action<JsonValidationOptions>? configure = null)
+    private JsonValidator Compile(Action<JsonValidationOptions>? configure = null, bool additional = true)
     {
         var resolver = dnsResolver;
-        return new JsonValidator(new Dictionary<string, string> { ["email"] = ToString() }, options =>
+        var declarations = new[] { EmailDeclaration() }.Concat(additionalRules).ToArray();
+        var child = new JsonValidator(new Dictionary<string, string> { ["email"] = declarations[0] }, options =>
         {
             options.EmailDnsResolver = resolver;
             configure?.Invoke(options);
         });
+        return additional ? child.WithRuleTokens(declarations) : child;
     }
     public JsonValidationRule ToJsonRule(Action<JsonValidationOptions>? configure = null)
     {
-        var child = Compile(configure);
-        return new JsonValidationRule(context => context.Forward(context.ValidateUsing(child))) { MessageName = "email" };
+        var declarations = new object[] { EmailDeclaration() }.Concat(additionalRules).ToArray();
+        var child = Compile(configure, additional: false);
+        var jsonChild = new Lazy<JsonValidator>(() => child.WithRuleTokens(declarations.Cast<string>().ToArray()));
+        return new JsonValidationRule(context => context.Forward(context.ValidateUsing(jsonChild.Value)))
+        {
+            MessageName = "email",
+            BindNative = compiler =>
+            {
+                var nativeChild = compiler(declarations, child).WithNativeEmailAttributes();
+                return new JsonValidationRule(context => context.ForwardNativeClass(context.ValidateUsing(nativeChild), "email", typeof(EmailValidationRule).FullName!)) { MessageName = "email" };
+            }
+        };
     }
+    JsonValidationRule INativeValidationRule.SnapshotNativeRule() => ToJsonRule();
+    private string EmailDeclaration() => Modes() is { Length: > 0 } modes ? "email:" + string.Join(',', modes) : "email";
     public override string ToString()
     {
-        var declaration = Modes() is { Length: > 0 } modes ? "email:" + string.Join(',', modes) : "email";
+        var declaration = EmailDeclaration();
         return string.Join('|', new[] { declaration }.Concat(additionalRules));
     }
 }
