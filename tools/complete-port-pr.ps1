@@ -26,7 +26,28 @@ try {
         }
         python ./tools/generate-conditional-rule-builders.py --check
         dotnet restore --locked-mode
-        dotnet test --no-restore -c Release
+        $testResults = Join-Path ([IO.Path]::GetTempPath()) ('laravel-tests-' + [guid]::NewGuid().ToString('N'))
+        try {
+            dotnet test --no-restore -c Release --logger 'trx;LogFileName=verification.trx' --results-directory $testResults
+            $reports = @(Get-ChildItem -LiteralPath $testResults -Filter '*.trx' -File)
+            if (!$reports.Count) { throw 'The test runner produced no verification report.' }
+            foreach ($report in $reports) {
+                [xml] $result = Get-Content -LiteralPath $report.FullName -Raw
+                $summary = $result.TestRun.ResultSummary
+                if (!$summary -or [int] $summary.Counters.executed -le 0 -or
+                    [int] $summary.Counters.failed -ne 0 -or
+                    $summary.outcome -ne 'Completed' -or
+                    @($summary.RunInfos.RunInfo | Where-Object { $_.outcome -eq 'Error' }).Count) {
+                    throw "Test verification did not complete successfully: $($report.FullName)"
+                }
+            }
+        } finally {
+            $resolvedResults = [IO.Path]::GetFullPath($testResults)
+            if ([IO.Path]::GetDirectoryName($resolvedResults) -ne [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar)) {
+                throw 'Refusing to remove test results outside the temporary directory.'
+            }
+            if (Test-Path -LiteralPath $resolvedResults) { Remove-Item -LiteralPath $resolvedResults -Recurse -Force }
+        }
         ./tools/verify-package.ps1
         if (git status --porcelain) { throw 'Verification changed the working tree.' }
         if ((git rev-parse HEAD) -ne $tip) { throw 'The checked-out commit changed during verification.' }
