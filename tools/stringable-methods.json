@@ -346,5 +346,89 @@
   {
     "method": "UcSplit",
     "php": "ucSplit"
+  },
+  {
+    "method": "Test",
+    "php": "test"
+  },
+  {
+    "method": "IsMatch",
+    "php": "isMatch"
+  },
+  {
+    "method": "Pipe",
+    "php": "pipe"
+  },
+  {
+    "method": "WhenContains",
+    "php": "whenContains"
+  },
+  {
+    "method": "WhenContainsAll",
+    "php": "whenContainsAll"
+  },
+  {
+    "method": "WhenEmpty",
+    "php": "whenEmpty"
+  },
+  {
+    "method": "WhenNotEmpty",
+    "php": "whenNotEmpty"
+  },
+  {
+    "method": "WhenEndsWith",
+    "php": "whenEndsWith"
+  },
+  {
+    "method": "WhenDoesntEndWith",
+    "php": "whenDoesntEndWith"
+  },
+  {
+    "method": "WhenExactly",
+    "php": "whenExactly"
+  },
+  {
+    "method": "WhenNotExactly",
+    "php": "whenNotExactly"
+  },
+  {
+    "method": "WhenIs",
+    "php": "whenIs"
+  },
+  {
+    "method": "WhenIsAscii",
+    "php": "whenIsAscii"
+  },
+  {
+    "method": "WhenIsUuid",
+    "php": "whenIsUuid"
+  },
+  {
+    "method": "WhenIsUlid",
+    "php": "whenIsUlid"
+  },
+  {
+    "method": "WhenStartsWith",
+    "php": "whenStartsWith"
+  },
+  {
+    "method": "WhenDoesntStartWith",
+    "php": "whenDoesntStartWith"
+  },
+  {
+    "method": "WhenTest",
+    "php": "whenTest"
+  },
+  {
+    "method": "When",
+    "php": "when"
+  },
+  {
+    "method": "Unless",
+    "php": "unless"
+  },
+  {
+    "method": "Tap",
+    "php": "tap"
   }
 ]

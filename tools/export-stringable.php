@@ -33,6 +33,31 @@ function observe($receiver, $name, $arguments, $invoke) {
     }
     return $result;
 }
+function observeCallbacks($receiver, $name, $arguments, $invoke) {
+    if ($GLOBALS['depth'] !== 0) return $invoke($arguments);
+    $encoded = [];
+    $wrapped = $arguments;
+    foreach ($arguments as $key => $argument) {
+        if (!$argument instanceof \Closure) { $encoded[$key] = native($argument); continue; }
+        $encoded[$key] = ['type' => 'callback', 'invocations' => []];
+        $wrapped[$key] = function (...$values) use ($argument, &$encoded, $key) {
+            $parentTrace = $GLOBALS['trace']; $parentDepth = $GLOBALS['depth'];
+            $GLOBALS['trace'] = []; $GLOBALS['depth'] = 0;
+            $inputs = array_map(__NAMESPACE__.'\\native', $values);
+            try {
+                $result = $argument(...$values);
+                $encoded[$key]['invocations'][] = ['arguments' => $inputs, 'events' => $GLOBALS['trace'], 'result' => native($result)];
+                return $result;
+            } finally { $GLOBALS['trace'] = $parentTrace; $GLOBALS['depth'] = $parentDepth; }
+        };
+    }
+    $GLOBALS['depth']++;
+    try { $result = $invoke($wrapped); } finally { $GLOBALS['depth']--; }
+    $args = [];
+    foreach ($encoded as $key => $value) $args[] = ['key' => (string) $key, 'value' => $value];
+    $GLOBALS['trace'][] = ['op' => 'call', 'id' => spl_object_id($receiver), 'method' => $name, 'arguments' => $args, 'result' => native($result)];
+    return $result;
+}
 $inventory = json_decode(file_get_contents(__DIR__.'/stringable-methods.json'), true, flags: JSON_THROW_ON_ERROR);
 $names = array_unique([...array_column($inventory, 'php'), '__toString', 'jsonSerialize', 'value', 'toString', 'exactly', 'isEmpty', 'isNotEmpty', 'isBlank', 'isNotBlank', 'append', 'prepend', 'newLine', 'offsetGet', 'offsetExists', 'offsetSet', 'offsetUnset']);
 $declaration = 'namespace LaravelDotnetReference; class ObservedStringable extends \\Illuminate\\Support\\Stringable { public function referenceBytes(){return $this->value;} public function __construct($value=""){parent::__construct($value);if($GLOBALS["depth"]===0)$GLOBALS["trace"][]=["op"=>"new","id"=>spl_object_id($this),"raw"=>base64_encode($this->value),"argument"=>native($value)];}';
@@ -43,6 +68,8 @@ foreach ($names as $name) {
     $arguments = $parameters === '' ? '[]' : '$arguments';
     $invoke = 'parent::'.$name.'(...'.$arguments.')';
     $body = $return === ': void' ? 'observe($this,"'.$name.'",'.$arguments.',function()use('.($parameters === '' ? '' : '$arguments').'){'.$invoke.';});' : 'return observe($this,"'.$name.'",'.$arguments.',fn()=>'.$invoke.');';
+    if (str_starts_with($name, 'when') || in_array($name, ['unless', 'pipe', 'tap'], true))
+        $body = 'return observeCallbacks($this,"'.$name.'",$arguments,fn($arguments)=>parent::'.$name.'(...$arguments));';
     $declaration .= 'public function '.$name.'('.$parameters.')'.$return.'{'.$body.'}';
 }
 $declaration .= '}';
@@ -66,6 +93,7 @@ $replay = $argv[1].'/ReplayStringableTest.php';
 file_put_contents($replay, str_replace('use Illuminate\\Support\\Stringable;', 'use LaravelDotnetReference\\ObservedStringable as Stringable;', file_get_contents($argv[1].'/SupportStringableTest.php')));
 require $replay;
 $methods = ['testIsAscii', 'testIsUrl', 'testIsUuid', 'testIsUlid', 'testIsJson', 'testIsEmpty', 'testIsNotEmpty', 'testCounted', 'testPluralStudly', 'testPluralPascal', 'testTake', 'testTrim', 'testLtrim', 'testRtrim', 'testCanBeLimitedByWords', 'testUcwords', 'testDedup', 'testUcsplitOnStringable', 'testTrimmedOnlyWhereNecessary', 'testTitle', 'testHeadline', 'testApa', 'testLcfirst', 'testUcfirst', 'testConvertCase', 'testWordWrap', 'testPlural', 'testSingular', 'testWithoutWordsDoesntProduceError', 'testNewLine', 'testStartsWith', 'testDoesntStartWith', 'testEndsWith', 'testDoesntEndWith', 'testExcerpt', 'testBefore', 'testBeforeLast', 'testBetween', 'testBetweenFirst', 'testAfter', 'testAfterLast', 'testContains', 'testContainsAll', 'testDoesntContain', 'testSquish', 'testStart', 'testFinish', 'testIs', 'testIsWithMultilineStrings', 'testKebab', 'testChopStart', 'testChopEnd', 'testLower', 'testUpper', 'testLimit', 'testLength', 'testReplace', 'testReplaceArray', 'testReplaceFirst', 'testReplaceStart', 'testReplaceLast', 'testReplaceEnd', 'testRemove', 'testReverse', 'testSnake', 'testStudly', 'testPascal', 'testCamel', 'testCharAt', 'testSubstr', 'testSwap', 'testSubstrCount', 'testPosition', 'testSubstrReplace', 'testPadBoth', 'testPadLeft', 'testPadRight', 'testJsonSerialize', 'testMask', 'testRepeat', 'testWordCount', 'testWrap', 'testUnwrap', 'testGet', 'testExactly', 'testInitials', 'testNumbers', 'testArrayAccess', 'testToBase64', 'testFromBase64'];
+$methods = [...$methods, 'testIsBlank', 'testIsNotBlank', 'testIsMatch', 'testTest', 'testUnless', 'testWhenContains', 'testWhenContainsAll', 'testWhenEndsWith', 'testWhenDoesntEndWith', 'testWhenExactly', 'testWhenNotExactly', 'testWhenIs', 'testWhenIsAscii', 'testWhenIsUuid', 'testWhenIsUlid', 'testWhenTest', 'testWhenStartsWith', 'testWhenDoesntStartWith', 'testWhenEmpty', 'testWhenNotEmpty', 'testWhenFalse', 'testWhenTrue', 'testUnlessTruthy', 'testUnlessFalsy', 'testPipe', 'testTap'];
 $cases = [];
 foreach ($methods as $name) {
     $trace = [];
@@ -89,6 +117,21 @@ $instance[0] = 'X'; $instance[5] = 'Z'; $instance[-1]; isset($instance[-1]); iss
 $copy = $instance->lower(); $instance[1] = 'Q'; (string) $copy; (string) $instance;
 $binary = new ObservedStringable("\xff"); (string) $binary->toBase64()->fromBase64(true);
 $cases[] = ['source' => 'byteOffsetsAndCopies', 'events' => $trace];
+$trace = [];
+$instance = new ObservedStringable('value');
+foreach ([null, false, 0, 1.25, '', [], ['key' => 'value'], $instance] as $result) {
+    $instance->whenExactly('value', fn($text, $condition) => $result);
+    $instance->whenExactly('missing', fn() => 'wrong', fn($text, $condition) => $result);
+}
+$instance->when(fn($text) => $text->contains('val'), fn($text, $condition) => $text->upper());
+$instance->whenContains('val', function ($text, $condition) { $text[0] = 'V'; });
+(string) $instance;
+$cases[] = ['source' => 'callbackResultMatrix', 'events' => $trace];
+$trace = [];
+foreach ([null, false, 0, 1.25, 'bar', new ObservedStringable('nested')] as $result) {
+    (string) (new ObservedStringable('foo'))->pipe(fn($text) => $result);
+}
+$cases[] = ['source' => 'pipeResultMatrix', 'events' => $trace];
 $declared = [];
 foreach ((new \ReflectionClass(\Illuminate\Support\Stringable::class))->getMethods(\ReflectionMethod::IS_PUBLIC) as $method)
     if (basename($method->getFileName()) === 'Stringable.php') $declared[] = $method->getName();

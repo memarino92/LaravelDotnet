@@ -23,6 +23,7 @@ public sealed class StringableTests
     {
         using var fixture = JsonDocument.Parse(json);
         var instances = new Dictionary<int, Stringable>();
+        var callbackChecks = new List<Action>();
         var referenceEol = Encoding.UTF8.GetString(Convert.FromBase64String(encodedEol));
         byte[] Bytes(JsonElement node, string field = "raw")
         {
@@ -40,6 +41,27 @@ public sealed class StringableTests
                 return node.GetDouble();
             }
             var type = node.GetProperty("type").GetString();
+            if (type == "callback")
+            {
+                var invocations = node.GetProperty("invocations").EnumerateArray().ToArray();
+                var count = 0;
+                callbackChecks.Add(() => Assert.Equal(invocations.Length, count));
+                return new ReferenceCallback(values =>
+                {
+                    Assert.True(count < invocations.Length, "A callback ran more often than in Laravel.");
+                    var invocation = invocations[count++];
+                    var arguments = invocation.GetProperty("arguments").EnumerateArray().ToArray();
+                    Assert.Equal(arguments.Length, values.Length);
+                    for (var index = 0; index < arguments.Length; index++)
+                    {
+                        Compare(arguments[index], values[index]);
+                        if (arguments[index].ValueKind == JsonValueKind.Object && arguments[index].GetProperty("type").GetString() == "stringable")
+                            Assert.Same(instances[arguments[index].GetProperty("id").GetInt32()], values[index]);
+                    }
+                    Replay(invocation.GetProperty("events"));
+                    return Decode(invocation.GetProperty("result"));
+                });
+            }
             if (type == "float") return node.GetProperty("value").GetDouble();
             if (type == "bytes")
             {
@@ -63,43 +85,63 @@ public sealed class StringableTests
             if (expected.ValueKind is JsonValueKind.True or JsonValueKind.False) { Assert.Equal(expected.GetBoolean(), actual); return; }
             if (expected.ValueKind == JsonValueKind.Number) { Assert.Equal(expected.GetInt64(), Convert.ToInt64(actual, CultureInfo.InvariantCulture)); return; }
             var type = expected.GetProperty("type").GetString();
+            if (type == "float") { Assert.Equal(expected.GetProperty("value").GetDouble(), Convert.ToDouble(actual, CultureInfo.InvariantCulture)); return; }
             if (type is "bytes" or "stringable")
             {
                 var bytes = actual switch { Stringable text => text.ToBytes(), string text => Encoding.UTF8.GetBytes(text), byte[] raw => raw, byte value => new[] { value }, _ => throw new InvalidOperationException("Unexpected byte result.") };
                 Assert.Equal(Bytes(expected), bytes);
                 return;
             }
-            var collection = Assert.IsType<Collection>(actual);
             var entries = expected.GetProperty("entries").EnumerateArray().ToArray();
-            Assert.Equal(entries.Select(entry => entry.GetProperty("key").GetString()), collection.All().Keys);
-            foreach (var entry in entries) Compare(entry.GetProperty("value"), collection.Get(entry.GetProperty("key").GetString()!));
+            if (type == "collection") Assert.IsType<Collection>(actual);
+            var items = Arr.IterableEntries(Assert.IsAssignableFrom<IEnumerable>(actual)).ToArray();
+            Assert.Equal(entries.Select(entry => entry.GetProperty("key").GetString()), items.Select(entry => Str.StringValue(entry.Key)));
+            for (var index = 0; index < entries.Length; index++) Compare(entries[index].GetProperty("value"), items[index].Value);
         }
-        foreach (var step in fixture.RootElement.GetProperty("events").EnumerateArray())
+        void Replay(JsonElement events)
         {
-            var id = step.GetProperty("id").GetInt32();
-            if (step.GetProperty("op").GetString() == "new")
+            foreach (var step in events.EnumerateArray())
             {
-                instances[id] = new Stringable(Decode(step.GetProperty("argument")));
-                Assert.Equal(Bytes(step), instances[id].ToBytes());
-                continue;
-            }
-            var receiver = instances[id];
-            var method = step.GetProperty("method").GetString()!;
-            var arguments = step.GetProperty("arguments").EnumerateArray().Select(argument => (argument.GetProperty("key").GetString()!, Decode(argument.GetProperty("value")))).ToArray();
-            var actual = method is "__toString" or "toString" ? receiver.ToBytes() : Invoke(receiver, method, arguments);
-            var result = step.GetProperty("result");
-            Compare(result, actual);
-            if (result.ValueKind == JsonValueKind.Object && result.GetProperty("type").GetString() == "stringable")
-            {
-                var resultId = result.GetProperty("id").GetInt32();
-                if (resultId == id) Assert.Same(receiver, actual);
-                instances[resultId] = Assert.IsAssignableFrom<Stringable>(actual);
+                var id = step.GetProperty("id").GetInt32();
+                if (step.GetProperty("op").GetString() == "new")
+                {
+                    instances[id] = new Stringable(Decode(step.GetProperty("argument")));
+                    Assert.Equal(Bytes(step), instances[id].ToBytes());
+                    continue;
+                }
+                var receiver = instances[id];
+                var method = step.GetProperty("method").GetString()!;
+                var arguments = step.GetProperty("arguments").EnumerateArray().Select(argument => (argument.GetProperty("key").GetString()!, Decode(argument.GetProperty("value")))).ToArray();
+                var actual = method is "__toString" or "toString" ? receiver.ToBytes() : Invoke(receiver, method, arguments);
+                var result = step.GetProperty("result");
+                Compare(result, actual);
+                if (result.ValueKind == JsonValueKind.Object && result.GetProperty("type").GetString() == "stringable")
+                {
+                    var resultId = result.GetProperty("id").GetInt32();
+                    if (resultId == id) Assert.Same(receiver, actual);
+                    else Assert.NotSame(receiver, actual);
+                    instances[resultId] = Assert.IsAssignableFrom<Stringable>(actual);
+                }
             }
         }
+        Replay(fixture.RootElement.GetProperty("events"));
+        foreach (var check in callbackChecks) check();
     }
 
     private static object? Invoke(Stringable receiver, string name, (string Key, object? Value)[] arguments)
     {
+        if (name == "tap") return receiver.Tap(text => ((ReferenceCallback)arguments[0].Value!).Body([text]));
+        if (name is "when" or "unless")
+        {
+            var condition = arguments[0].Value;
+            if (condition is ReferenceCallback resolve) condition = (Func<Stringable, object?>)(text => resolve.Body([text]));
+            var callback = (ReferenceCallback)arguments[1].Value!;
+            var otherwise = arguments.Length > 2 ? arguments[2].Value as ReferenceCallback : null;
+            return name == "when"
+                ? receiver.WhenResult(condition, (text, resolved) => callback.Body([text, resolved]), otherwise is null ? null : (text, resolved) => otherwise.Body([text, resolved]))
+                : receiver.UnlessResult(condition, (text, resolved) => callback.Body([text, resolved]), otherwise is null ? null : (text, resolved) => otherwise.Body([text, resolved]));
+        }
+        if (name.StartsWith("when", StringComparison.OrdinalIgnoreCase)) name += "Result";
         if (name.Equals("excerpt", StringComparison.OrdinalIgnoreCase) && arguments.Length > 1 && arguments[1].Value is Dictionary<string, object?> options)
             arguments = [("0", arguments[0].Value), ("1", options.GetValueOrDefault("radius", 100)), ("2", options.GetValueOrDefault("omission", "..."))];
         foreach (var declaration in typeof(Stringable).GetMethods(BindingFlags.Public | BindingFlags.Instance).Where(method => method.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
@@ -143,6 +185,11 @@ public sealed class StringableTests
         if (value is null) return null;
         target = Nullable.GetUnderlyingType(target) ?? target;
         if (target == typeof(object) || target.IsInstanceOfType(value)) return value;
+        if (value is ReferenceCallback callback)
+        {
+            if (target == typeof(Func<Stringable, bool, object?>)) return (Func<Stringable, bool, object?>)((text, condition) => callback.Body([text, condition]));
+            if (target == typeof(Func<Stringable, object?>)) return (Func<Stringable, object?>)(text => callback.Body([text]));
+        }
         if (target.IsEnum) return Enum.ToObject(target, value);
         if (target == typeof(Encoding)) return Encoding.GetEncoding((string)value);
         if (target == typeof(byte) && value is string single) return Encoding.UTF8.GetBytes(single).Single();
@@ -167,6 +214,58 @@ public sealed class StringableTests
     private sealed class DerivedStringable(ReadOnlySpan<byte> value) : Stringable(value)
     {
         protected override Stringable New(ReadOnlySpan<byte> bytes) => new DerivedStringable(bytes);
+    }
+    private sealed record ReferenceCallback(Func<object?[], object?> Body);
+    [Fact]
+    public void ConditionalHelpersKeepFluentResultsAndPropagateCallbackErrors()
+    {
+        var original = Str.Of("foo");
+        Assert.Equal("FOO!", original.WhenContains("oo", (text, matched) =>
+        {
+            Assert.True(matched);
+            Assert.Same(original, text);
+            return text.Upper();
+        }).Append("!").Value());
+        Assert.Equal("foo", original.Value());
+        Assert.Same(original, original.WhenContains("oo", (_, _) => null));
+        Assert.Same(original, original.WhenEmpty((_, _) => throw new InvalidOperationException("unselected")));
+        Assert.Equal("fallback", original.WhenEmpty((_, _) => null, (text, matched) =>
+        {
+            Assert.False(matched);
+            Assert.Same(original, text);
+            return Str.Of("fallback");
+        }).Value());
+        Assert.Equal(0, original.WhenExactlyResult("foo", (_, _) => 0));
+        Assert.Equal(false, original.WhenExactlyResult("foo", (_, _) => false));
+        Assert.Same(original, original.WhenExactlyResult("foo", (_, _) => null));
+        var failure = new InvalidOperationException("callback failure");
+        Assert.Same(failure, Assert.Throws<InvalidOperationException>(() => original.WhenIs("f*", (_, _) => throw failure)));
+        Assert.Same(failure, Assert.Throws<InvalidOperationException>(() => original.Pipe(_ => throw failure)));
+        Assert.Equal("FOO", original.WhenStartsWith(new Collection(new[] { "missing", "fo" }), (text, _) => text.Upper()).Value());
+        var derived = new DerivedStringable("source"u8);
+        var piped = Assert.IsType<DerivedStringable>(derived.Pipe(_ => original));
+        Assert.NotSame(original, piped);
+        Assert.Equal("foo", piped.Value());
+        original[0] = (byte)'X';
+        Assert.Equal("foo", piped.Value());
+    }
+
+    [Fact]
+    public void RegexPredicatesPreserveBytesAndDisposeShortCircuitedPatternSources()
+    {
+        Assert.True(Str.Of(new byte[] { 0xff }).Test("/./s"));
+        Assert.False(Str.Of(new byte[] { 0xff }).Test("/./u"));
+        Assert.True(Str.Of("é").WhenTest("/^\\p{L}$/u", (text, _) => text.Upper()).Exactly("É"));
+        var disposed = false;
+        IEnumerable<string> Patterns()
+        {
+            try { yield return "/foo/"; throw new InvalidOperationException("Enumeration should stop at a match."); }
+            finally { disposed = true; }
+        }
+        Assert.True(Str.Of("foo").IsMatch(Patterns()));
+        Assert.True(disposed);
+        Assert.False(Str.Of("foo").Test(Array.Empty<string>()));
+        Assert.True(Str.Of("foo").Test(new Collection(new Dictionary<string, string> { ["pattern"] = "/foo/" })));
     }
     [Fact]
     public void FluentOperationsKeepTheOriginalAndSubclassFactory()
