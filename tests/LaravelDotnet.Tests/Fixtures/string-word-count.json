@@ -1,0 +1,8510 @@
+{
+    "php": "8.4.29",
+    "ctype": "C",
+    "originalMethods": [
+        "testWordCount"
+    ],
+    "originalAssertions": 8,
+    "cases": [
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "SGksIHRoaXMgaXMgbXkgZmlyc3QgY29udHJpYnV0aW9uIHRvIHRoZSBMYXJhdmVsIGZyYW1ld29yay4=",
+            "characters": null,
+            "expected": 10
+        },
+        {
+            "text": "0LzQsNC80LA=",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LA=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP0JDQkdCS0JPQlNCV0IHQltCX0JjQmdCa0JvQnNCd0J7Qn9Cg0KHQotCj0KTQpdCm0KfQqNCp0KrQq9Cs0K3QrtCv",
+            "expected": 1
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP0JDQkdCS0JPQlNCV0IHQltCX0JjQmdCa0JvQnNCd0J7Qn9Cg0KHQotCj0KTQpdCm0KfQqNCp0KrQq9Cs0K3QrtCv",
+            "expected": 3
+        },
+        {
+            "text": "0JzQkNCc0JA=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP0JDQkdCS0JPQlNCV0IHQltCX0JjQmdCa0JvQnNCd0J7Qn9Cg0KHQotCj0KTQpdCm0KfQqNCp0KrQq9Cs0K3QrtCv",
+            "expected": 1
+        },
+        {
+            "text": "0JzQkNCc0JAg0JzQq9Cb0JAg0KDQkNCc0KM=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP0JDQkdCS0JPQlNCV0IHQltCX0JjQmdCa0JvQnNCd0J7Qn9Cg0KHQotCj0KTQpdCm0KfQqNCp0KrQq9Cs0K3QrtCv",
+            "expected": 3
+        },
+        {
+            "text": "",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "MC4uOQ==",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "Jw==",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "LQ==",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "AA==",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "AC4u/w==",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "Li4uLg==",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "Li4=",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "YS4u",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "ei4uYQ==",
+            "expected": 0
+        },
+        {
+            "text": "",
+            "characters": "YS4uYi4uYw==",
+            "expected": 0
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "",
+            "expected": 2
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "MC4uOQ==",
+            "expected": 2
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "Jw==",
+            "expected": 2
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "LQ==",
+            "expected": 2
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "AA==",
+            "expected": 2
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 2
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "Li4uLg==",
+            "expected": 2
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "SGVsbG8sIHdvcmxkIQ==",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "Jyc=",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "",
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "MC4uOQ==",
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "Jw==",
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "LQ==",
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "AA==",
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "Li4uLg==",
+            "expected": 1
+        },
+        {
+            "text": "Jyc=",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "Jyc=",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "Jyc=",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "Jyc=",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "LS0=",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "LS0=",
+            "characters": "",
+            "expected": 0
+        },
+        {
+            "text": "LS0=",
+            "characters": "MC4uOQ==",
+            "expected": 0
+        },
+        {
+            "text": "LS0=",
+            "characters": "Jw==",
+            "expected": 0
+        },
+        {
+            "text": "LS0=",
+            "characters": "LQ==",
+            "expected": 1
+        },
+        {
+            "text": "LS0=",
+            "characters": "AA==",
+            "expected": 0
+        },
+        {
+            "text": "LS0=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 0
+        },
+        {
+            "text": "LS0=",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "LS0=",
+            "characters": "Li4uLg==",
+            "expected": 0
+        },
+        {
+            "text": "LS0=",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "LS0=",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "LS0=",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "LS0=",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "LS0t",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "",
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "MC4uOQ==",
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "Jw==",
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "LQ==",
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "AA==",
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "Li4uLg==",
+            "expected": 1
+        },
+        {
+            "text": "LS0t",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "LS0t",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "LS0t",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "LS0t",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "",
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "MC4uOQ==",
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "Jw==",
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "LQ==",
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "AA==",
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "Li4uLg==",
+            "expected": 1
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "ZG9uJ3Q=",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "",
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "MC4uOQ==",
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "Jw==",
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "LQ==",
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "AA==",
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "Li4uLg==",
+            "expected": 1
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YS0tYg==",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YQBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "YQBi",
+            "characters": "",
+            "expected": 2
+        },
+        {
+            "text": "YQBi",
+            "characters": "MC4uOQ==",
+            "expected": 2
+        },
+        {
+            "text": "YQBi",
+            "characters": "Jw==",
+            "expected": 2
+        },
+        {
+            "text": "YQBi",
+            "characters": "LQ==",
+            "expected": 2
+        },
+        {
+            "text": "YQBi",
+            "characters": "AA==",
+            "expected": 1
+        },
+        {
+            "text": "YQBi",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 2
+        },
+        {
+            "text": "YQBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQBi",
+            "characters": "Li4uLg==",
+            "expected": 2
+        },
+        {
+            "text": "YQBi",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YQBi",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YQBi",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YQBi",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "",
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "MC4uOQ==",
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "Jw==",
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "LQ==",
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "AA==",
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 3
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "Li4uLg==",
+            "expected": 0
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "0LzQsNC80LAg0LzRi9C70LAg0YDQsNC80YM=",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "",
+            "expected": 2
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "MC4uOQ==",
+            "expected": 2
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "Jw==",
+            "expected": 2
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "LQ==",
+            "expected": 2
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "AA==",
+            "expected": 2
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 2
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "Li4uLg==",
+            "expected": 2
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "w6lBIMOpQg==",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": null,
+            "expected": 3
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "",
+            "expected": 3
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "MC4uOQ==",
+            "expected": 1
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "Jw==",
+            "expected": 3
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "LQ==",
+            "expected": 3
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "AA==",
+            "expected": 3
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 3
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "Li4uLg==",
+            "expected": 3
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "YTFiMmM=",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "",
+            "expected": 2
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "MC4uOQ==",
+            "expected": 2
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "Jw==",
+            "expected": 2
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "LQ==",
+            "expected": 2
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "AA==",
+            "expected": 2
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "0LDQsdCy0LPQtNC10ZHQttC30LjQudC60LvQvNC90L7Qv9GA0YHRgtGD0YTRhdGG0YfRiNGJ0YrRi9GM0Y3RjtGP",
+            "expected": 2
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "Li4uLg==",
+            "expected": 3
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "Li4=",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "YS4u",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "ei4uYQ==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "IC4gYS4uYiAuIA==",
+            "characters": "YS4uYi4uYw==",
+            "error": "InvalidCharacterRange"
+        },
+        {
+            "text": "AA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "AA==",
+            "characters": "AA==",
+            "expected": 1
+        },
+        {
+            "text": "YQBi",
+            "characters": "AA==",
+            "expected": 1
+        },
+        {
+            "text": "AA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "AQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "AQ==",
+            "characters": "AQ==",
+            "expected": 1
+        },
+        {
+            "text": "YQFi",
+            "characters": "AQ==",
+            "expected": 1
+        },
+        {
+            "text": "AQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ag==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Ag==",
+            "characters": "Ag==",
+            "expected": 1
+        },
+        {
+            "text": "YQJi",
+            "characters": "Ag==",
+            "expected": 1
+        },
+        {
+            "text": "Ag==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Aw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Aw==",
+            "characters": "Aw==",
+            "expected": 1
+        },
+        {
+            "text": "YQNi",
+            "characters": "Aw==",
+            "expected": 1
+        },
+        {
+            "text": "Aw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "BA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "BA==",
+            "characters": "BA==",
+            "expected": 1
+        },
+        {
+            "text": "YQRi",
+            "characters": "BA==",
+            "expected": 1
+        },
+        {
+            "text": "BA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "BQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "BQ==",
+            "characters": "BQ==",
+            "expected": 1
+        },
+        {
+            "text": "YQVi",
+            "characters": "BQ==",
+            "expected": 1
+        },
+        {
+            "text": "BQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Bg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Bg==",
+            "characters": "Bg==",
+            "expected": 1
+        },
+        {
+            "text": "YQZi",
+            "characters": "Bg==",
+            "expected": 1
+        },
+        {
+            "text": "Bg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Bw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQdi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Bw==",
+            "characters": "Bw==",
+            "expected": 1
+        },
+        {
+            "text": "YQdi",
+            "characters": "Bw==",
+            "expected": 1
+        },
+        {
+            "text": "Bw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "CA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQhi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "CA==",
+            "characters": "CA==",
+            "expected": 1
+        },
+        {
+            "text": "YQhi",
+            "characters": "CA==",
+            "expected": 1
+        },
+        {
+            "text": "CA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "CQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "CQ==",
+            "characters": "CQ==",
+            "expected": 1
+        },
+        {
+            "text": "YQli",
+            "characters": "CQ==",
+            "expected": 1
+        },
+        {
+            "text": "CQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Cg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Cg==",
+            "characters": "Cg==",
+            "expected": 1
+        },
+        {
+            "text": "YQpi",
+            "characters": "Cg==",
+            "expected": 1
+        },
+        {
+            "text": "Cg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Cw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Cw==",
+            "characters": "Cw==",
+            "expected": 1
+        },
+        {
+            "text": "YQti",
+            "characters": "Cw==",
+            "expected": 1
+        },
+        {
+            "text": "Cw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "DA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "DA==",
+            "characters": "DA==",
+            "expected": 1
+        },
+        {
+            "text": "YQxi",
+            "characters": "DA==",
+            "expected": 1
+        },
+        {
+            "text": "DA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "DQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQ1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "DQ==",
+            "characters": "DQ==",
+            "expected": 1
+        },
+        {
+            "text": "YQ1i",
+            "characters": "DQ==",
+            "expected": 1
+        },
+        {
+            "text": "DQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQ1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Dg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQ5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Dg==",
+            "characters": "Dg==",
+            "expected": 1
+        },
+        {
+            "text": "YQ5i",
+            "characters": "Dg==",
+            "expected": 1
+        },
+        {
+            "text": "Dg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQ5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Dw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YQ9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Dw==",
+            "characters": "Dw==",
+            "expected": 1
+        },
+        {
+            "text": "YQ9i",
+            "characters": "Dw==",
+            "expected": 1
+        },
+        {
+            "text": "Dw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQ9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "EA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "EA==",
+            "characters": "EA==",
+            "expected": 1
+        },
+        {
+            "text": "YRBi",
+            "characters": "EA==",
+            "expected": 1
+        },
+        {
+            "text": "EA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "EQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "EQ==",
+            "characters": "EQ==",
+            "expected": 1
+        },
+        {
+            "text": "YRFi",
+            "characters": "EQ==",
+            "expected": 1
+        },
+        {
+            "text": "EQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Eg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Eg==",
+            "characters": "Eg==",
+            "expected": 1
+        },
+        {
+            "text": "YRJi",
+            "characters": "Eg==",
+            "expected": 1
+        },
+        {
+            "text": "Eg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ew==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Ew==",
+            "characters": "Ew==",
+            "expected": 1
+        },
+        {
+            "text": "YRNi",
+            "characters": "Ew==",
+            "expected": 1
+        },
+        {
+            "text": "Ew==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "FA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "FA==",
+            "characters": "FA==",
+            "expected": 1
+        },
+        {
+            "text": "YRRi",
+            "characters": "FA==",
+            "expected": 1
+        },
+        {
+            "text": "FA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "FQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "FQ==",
+            "characters": "FQ==",
+            "expected": 1
+        },
+        {
+            "text": "YRVi",
+            "characters": "FQ==",
+            "expected": 1
+        },
+        {
+            "text": "FQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Fg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Fg==",
+            "characters": "Fg==",
+            "expected": 1
+        },
+        {
+            "text": "YRZi",
+            "characters": "Fg==",
+            "expected": 1
+        },
+        {
+            "text": "Fg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Fw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRdi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Fw==",
+            "characters": "Fw==",
+            "expected": 1
+        },
+        {
+            "text": "YRdi",
+            "characters": "Fw==",
+            "expected": 1
+        },
+        {
+            "text": "Fw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "GA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRhi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "GA==",
+            "characters": "GA==",
+            "expected": 1
+        },
+        {
+            "text": "YRhi",
+            "characters": "GA==",
+            "expected": 1
+        },
+        {
+            "text": "GA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "GQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "GQ==",
+            "characters": "GQ==",
+            "expected": 1
+        },
+        {
+            "text": "YRli",
+            "characters": "GQ==",
+            "expected": 1
+        },
+        {
+            "text": "GQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Gg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Gg==",
+            "characters": "Gg==",
+            "expected": 1
+        },
+        {
+            "text": "YRpi",
+            "characters": "Gg==",
+            "expected": 1
+        },
+        {
+            "text": "Gg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Gw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Gw==",
+            "characters": "Gw==",
+            "expected": 1
+        },
+        {
+            "text": "YRti",
+            "characters": "Gw==",
+            "expected": 1
+        },
+        {
+            "text": "Gw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "HA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YRxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "HA==",
+            "characters": "HA==",
+            "expected": 1
+        },
+        {
+            "text": "YRxi",
+            "characters": "HA==",
+            "expected": 1
+        },
+        {
+            "text": "HA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YRxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "HQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YR1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "HQ==",
+            "characters": "HQ==",
+            "expected": 1
+        },
+        {
+            "text": "YR1i",
+            "characters": "HQ==",
+            "expected": 1
+        },
+        {
+            "text": "HQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YR1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Hg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YR5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Hg==",
+            "characters": "Hg==",
+            "expected": 1
+        },
+        {
+            "text": "YR5i",
+            "characters": "Hg==",
+            "expected": 1
+        },
+        {
+            "text": "Hg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YR5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Hw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YR9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Hw==",
+            "characters": "Hw==",
+            "expected": 1
+        },
+        {
+            "text": "YR9i",
+            "characters": "Hw==",
+            "expected": 1
+        },
+        {
+            "text": "Hw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YR9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "IA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "IA==",
+            "characters": "IA==",
+            "expected": 1
+        },
+        {
+            "text": "YSBi",
+            "characters": "IA==",
+            "expected": 1
+        },
+        {
+            "text": "IA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "IQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "IQ==",
+            "characters": "IQ==",
+            "expected": 1
+        },
+        {
+            "text": "YSFi",
+            "characters": "IQ==",
+            "expected": 1
+        },
+        {
+            "text": "IQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ig==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Ig==",
+            "characters": "Ig==",
+            "expected": 1
+        },
+        {
+            "text": "YSJi",
+            "characters": "Ig==",
+            "expected": 1
+        },
+        {
+            "text": "Ig==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Iw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Iw==",
+            "characters": "Iw==",
+            "expected": 1
+        },
+        {
+            "text": "YSNi",
+            "characters": "Iw==",
+            "expected": 1
+        },
+        {
+            "text": "Iw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "JA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "JA==",
+            "characters": "JA==",
+            "expected": 1
+        },
+        {
+            "text": "YSRi",
+            "characters": "JA==",
+            "expected": 1
+        },
+        {
+            "text": "JA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "JQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "JQ==",
+            "characters": "JQ==",
+            "expected": 1
+        },
+        {
+            "text": "YSVi",
+            "characters": "JQ==",
+            "expected": 1
+        },
+        {
+            "text": "JQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Jg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Jg==",
+            "characters": "Jg==",
+            "expected": 1
+        },
+        {
+            "text": "YSZi",
+            "characters": "Jg==",
+            "expected": 1
+        },
+        {
+            "text": "Jg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Jw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSdi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Jw==",
+            "characters": "Jw==",
+            "expected": 1
+        },
+        {
+            "text": "YSdi",
+            "characters": "Jw==",
+            "expected": 1
+        },
+        {
+            "text": "Jw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "KA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YShi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "KA==",
+            "characters": "KA==",
+            "expected": 1
+        },
+        {
+            "text": "YShi",
+            "characters": "KA==",
+            "expected": 1
+        },
+        {
+            "text": "KA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YShi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "KQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "KQ==",
+            "characters": "KQ==",
+            "expected": 1
+        },
+        {
+            "text": "YSli",
+            "characters": "KQ==",
+            "expected": 1
+        },
+        {
+            "text": "KQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Kg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Kg==",
+            "characters": "Kg==",
+            "expected": 1
+        },
+        {
+            "text": "YSpi",
+            "characters": "Kg==",
+            "expected": 1
+        },
+        {
+            "text": "Kg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Kw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Kw==",
+            "characters": "Kw==",
+            "expected": 1
+        },
+        {
+            "text": "YSti",
+            "characters": "Kw==",
+            "expected": 1
+        },
+        {
+            "text": "Kw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "LA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YSxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "LA==",
+            "characters": "LA==",
+            "expected": 1
+        },
+        {
+            "text": "YSxi",
+            "characters": "LA==",
+            "expected": 1
+        },
+        {
+            "text": "LA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YSxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "LQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YS1i",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "LQ==",
+            "characters": "LQ==",
+            "expected": 1
+        },
+        {
+            "text": "YS1i",
+            "characters": "LQ==",
+            "expected": 1
+        },
+        {
+            "text": "LQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YS1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Lg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YS5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Lg==",
+            "characters": "Lg==",
+            "expected": 1
+        },
+        {
+            "text": "YS5i",
+            "characters": "Lg==",
+            "expected": 1
+        },
+        {
+            "text": "Lg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YS5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Lw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YS9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Lw==",
+            "characters": "Lw==",
+            "expected": 1
+        },
+        {
+            "text": "YS9i",
+            "characters": "Lw==",
+            "expected": 1
+        },
+        {
+            "text": "Lw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YS9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "MA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "MA==",
+            "characters": "MA==",
+            "expected": 1
+        },
+        {
+            "text": "YTBi",
+            "characters": "MA==",
+            "expected": 1
+        },
+        {
+            "text": "MA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "MQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "MQ==",
+            "characters": "MQ==",
+            "expected": 1
+        },
+        {
+            "text": "YTFi",
+            "characters": "MQ==",
+            "expected": 1
+        },
+        {
+            "text": "MQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Mg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Mg==",
+            "characters": "Mg==",
+            "expected": 1
+        },
+        {
+            "text": "YTJi",
+            "characters": "Mg==",
+            "expected": 1
+        },
+        {
+            "text": "Mg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Mw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Mw==",
+            "characters": "Mw==",
+            "expected": 1
+        },
+        {
+            "text": "YTNi",
+            "characters": "Mw==",
+            "expected": 1
+        },
+        {
+            "text": "Mw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "NA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "NA==",
+            "characters": "NA==",
+            "expected": 1
+        },
+        {
+            "text": "YTRi",
+            "characters": "NA==",
+            "expected": 1
+        },
+        {
+            "text": "NA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "NQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "NQ==",
+            "characters": "NQ==",
+            "expected": 1
+        },
+        {
+            "text": "YTVi",
+            "characters": "NQ==",
+            "expected": 1
+        },
+        {
+            "text": "NQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ng==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Ng==",
+            "characters": "Ng==",
+            "expected": 1
+        },
+        {
+            "text": "YTZi",
+            "characters": "Ng==",
+            "expected": 1
+        },
+        {
+            "text": "Ng==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Nw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTdi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Nw==",
+            "characters": "Nw==",
+            "expected": 1
+        },
+        {
+            "text": "YTdi",
+            "characters": "Nw==",
+            "expected": 1
+        },
+        {
+            "text": "Nw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "OA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YThi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "OA==",
+            "characters": "OA==",
+            "expected": 1
+        },
+        {
+            "text": "YThi",
+            "characters": "OA==",
+            "expected": 1
+        },
+        {
+            "text": "OA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YThi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "OQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "OQ==",
+            "characters": "OQ==",
+            "expected": 1
+        },
+        {
+            "text": "YTli",
+            "characters": "OQ==",
+            "expected": 1
+        },
+        {
+            "text": "OQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Og==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Og==",
+            "characters": "Og==",
+            "expected": 1
+        },
+        {
+            "text": "YTpi",
+            "characters": "Og==",
+            "expected": 1
+        },
+        {
+            "text": "Og==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ow==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Ow==",
+            "characters": "Ow==",
+            "expected": 1
+        },
+        {
+            "text": "YTti",
+            "characters": "Ow==",
+            "expected": 1
+        },
+        {
+            "text": "Ow==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "PA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YTxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "PA==",
+            "characters": "PA==",
+            "expected": 1
+        },
+        {
+            "text": "YTxi",
+            "characters": "PA==",
+            "expected": 1
+        },
+        {
+            "text": "PA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YTxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "PQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YT1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "PQ==",
+            "characters": "PQ==",
+            "expected": 1
+        },
+        {
+            "text": "YT1i",
+            "characters": "PQ==",
+            "expected": 1
+        },
+        {
+            "text": "PQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YT1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Pg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YT5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Pg==",
+            "characters": "Pg==",
+            "expected": 1
+        },
+        {
+            "text": "YT5i",
+            "characters": "Pg==",
+            "expected": 1
+        },
+        {
+            "text": "Pg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YT5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Pw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YT9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Pw==",
+            "characters": "Pw==",
+            "expected": 1
+        },
+        {
+            "text": "YT9i",
+            "characters": "Pw==",
+            "expected": 1
+        },
+        {
+            "text": "Pw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YT9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "QA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YUBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "QA==",
+            "characters": "QA==",
+            "expected": 1
+        },
+        {
+            "text": "YUBi",
+            "characters": "QA==",
+            "expected": 1
+        },
+        {
+            "text": "QA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "QQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUFi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "QQ==",
+            "characters": "QQ==",
+            "expected": 1
+        },
+        {
+            "text": "YUFi",
+            "characters": "QQ==",
+            "expected": 1
+        },
+        {
+            "text": "QQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Qg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUJi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Qg==",
+            "characters": "Qg==",
+            "expected": 1
+        },
+        {
+            "text": "YUJi",
+            "characters": "Qg==",
+            "expected": 1
+        },
+        {
+            "text": "Qg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Qw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUNi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Qw==",
+            "characters": "Qw==",
+            "expected": 1
+        },
+        {
+            "text": "YUNi",
+            "characters": "Qw==",
+            "expected": 1
+        },
+        {
+            "text": "Qw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "RA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YURi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "RA==",
+            "characters": "RA==",
+            "expected": 1
+        },
+        {
+            "text": "YURi",
+            "characters": "RA==",
+            "expected": 1
+        },
+        {
+            "text": "RA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YURi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "RQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUVi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "RQ==",
+            "characters": "RQ==",
+            "expected": 1
+        },
+        {
+            "text": "YUVi",
+            "characters": "RQ==",
+            "expected": 1
+        },
+        {
+            "text": "RQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Rg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUZi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Rg==",
+            "characters": "Rg==",
+            "expected": 1
+        },
+        {
+            "text": "YUZi",
+            "characters": "Rg==",
+            "expected": 1
+        },
+        {
+            "text": "Rg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Rw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUdi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Rw==",
+            "characters": "Rw==",
+            "expected": 1
+        },
+        {
+            "text": "YUdi",
+            "characters": "Rw==",
+            "expected": 1
+        },
+        {
+            "text": "Rw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "SA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUhi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "SA==",
+            "characters": "SA==",
+            "expected": 1
+        },
+        {
+            "text": "YUhi",
+            "characters": "SA==",
+            "expected": 1
+        },
+        {
+            "text": "SA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "SQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUli",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "SQ==",
+            "characters": "SQ==",
+            "expected": 1
+        },
+        {
+            "text": "YUli",
+            "characters": "SQ==",
+            "expected": 1
+        },
+        {
+            "text": "SQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Sg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUpi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Sg==",
+            "characters": "Sg==",
+            "expected": 1
+        },
+        {
+            "text": "YUpi",
+            "characters": "Sg==",
+            "expected": 1
+        },
+        {
+            "text": "Sg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Sw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUti",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Sw==",
+            "characters": "Sw==",
+            "expected": 1
+        },
+        {
+            "text": "YUti",
+            "characters": "Sw==",
+            "expected": 1
+        },
+        {
+            "text": "Sw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "TA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YUxi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "TA==",
+            "characters": "TA==",
+            "expected": 1
+        },
+        {
+            "text": "YUxi",
+            "characters": "TA==",
+            "expected": 1
+        },
+        {
+            "text": "TA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YUxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "TQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YU1i",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "TQ==",
+            "characters": "TQ==",
+            "expected": 1
+        },
+        {
+            "text": "YU1i",
+            "characters": "TQ==",
+            "expected": 1
+        },
+        {
+            "text": "TQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YU1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Tg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YU5i",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Tg==",
+            "characters": "Tg==",
+            "expected": 1
+        },
+        {
+            "text": "YU5i",
+            "characters": "Tg==",
+            "expected": 1
+        },
+        {
+            "text": "Tg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YU5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Tw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YU9i",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Tw==",
+            "characters": "Tw==",
+            "expected": 1
+        },
+        {
+            "text": "YU9i",
+            "characters": "Tw==",
+            "expected": 1
+        },
+        {
+            "text": "Tw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YU9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "UA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVBi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "UA==",
+            "characters": "UA==",
+            "expected": 1
+        },
+        {
+            "text": "YVBi",
+            "characters": "UA==",
+            "expected": 1
+        },
+        {
+            "text": "UA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "UQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVFi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "UQ==",
+            "characters": "UQ==",
+            "expected": 1
+        },
+        {
+            "text": "YVFi",
+            "characters": "UQ==",
+            "expected": 1
+        },
+        {
+            "text": "UQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ug==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVJi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Ug==",
+            "characters": "Ug==",
+            "expected": 1
+        },
+        {
+            "text": "YVJi",
+            "characters": "Ug==",
+            "expected": 1
+        },
+        {
+            "text": "Ug==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Uw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVNi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Uw==",
+            "characters": "Uw==",
+            "expected": 1
+        },
+        {
+            "text": "YVNi",
+            "characters": "Uw==",
+            "expected": 1
+        },
+        {
+            "text": "Uw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "VA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVRi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "VA==",
+            "characters": "VA==",
+            "expected": 1
+        },
+        {
+            "text": "YVRi",
+            "characters": "VA==",
+            "expected": 1
+        },
+        {
+            "text": "VA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "VQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVVi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "VQ==",
+            "characters": "VQ==",
+            "expected": 1
+        },
+        {
+            "text": "YVVi",
+            "characters": "VQ==",
+            "expected": 1
+        },
+        {
+            "text": "VQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Vg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVZi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Vg==",
+            "characters": "Vg==",
+            "expected": 1
+        },
+        {
+            "text": "YVZi",
+            "characters": "Vg==",
+            "expected": 1
+        },
+        {
+            "text": "Vg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Vw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVdi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Vw==",
+            "characters": "Vw==",
+            "expected": 1
+        },
+        {
+            "text": "YVdi",
+            "characters": "Vw==",
+            "expected": 1
+        },
+        {
+            "text": "Vw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "WA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVhi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "WA==",
+            "characters": "WA==",
+            "expected": 1
+        },
+        {
+            "text": "YVhi",
+            "characters": "WA==",
+            "expected": 1
+        },
+        {
+            "text": "WA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "WQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVli",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "WQ==",
+            "characters": "WQ==",
+            "expected": 1
+        },
+        {
+            "text": "YVli",
+            "characters": "WQ==",
+            "expected": 1
+        },
+        {
+            "text": "WQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Wg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YVpi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Wg==",
+            "characters": "Wg==",
+            "expected": 1
+        },
+        {
+            "text": "YVpi",
+            "characters": "Wg==",
+            "expected": 1
+        },
+        {
+            "text": "Wg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ww==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YVti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Ww==",
+            "characters": "Ww==",
+            "expected": 1
+        },
+        {
+            "text": "YVti",
+            "characters": "Ww==",
+            "expected": 1
+        },
+        {
+            "text": "Ww==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "XA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YVxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "XA==",
+            "characters": "XA==",
+            "expected": 1
+        },
+        {
+            "text": "YVxi",
+            "characters": "XA==",
+            "expected": 1
+        },
+        {
+            "text": "XA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YVxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "XQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YV1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "XQ==",
+            "characters": "XQ==",
+            "expected": 1
+        },
+        {
+            "text": "YV1i",
+            "characters": "XQ==",
+            "expected": 1
+        },
+        {
+            "text": "XQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YV1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Xg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YV5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Xg==",
+            "characters": "Xg==",
+            "expected": 1
+        },
+        {
+            "text": "YV5i",
+            "characters": "Xg==",
+            "expected": 1
+        },
+        {
+            "text": "Xg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YV5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Xw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YV9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "Xw==",
+            "characters": "Xw==",
+            "expected": 1
+        },
+        {
+            "text": "YV9i",
+            "characters": "Xw==",
+            "expected": 1
+        },
+        {
+            "text": "Xw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YV9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YWBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "YA==",
+            "characters": "YA==",
+            "expected": 1
+        },
+        {
+            "text": "YWBi",
+            "characters": "YA==",
+            "expected": 1
+        },
+        {
+            "text": "YA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWFi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YQ==",
+            "characters": "YQ==",
+            "expected": 1
+        },
+        {
+            "text": "YWFi",
+            "characters": "YQ==",
+            "expected": 1
+        },
+        {
+            "text": "YQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWJi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Yg==",
+            "characters": "Yg==",
+            "expected": 1
+        },
+        {
+            "text": "YWJi",
+            "characters": "Yg==",
+            "expected": 1
+        },
+        {
+            "text": "Yg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWNi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Yw==",
+            "characters": "Yw==",
+            "expected": 1
+        },
+        {
+            "text": "YWNi",
+            "characters": "Yw==",
+            "expected": 1
+        },
+        {
+            "text": "Yw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ZA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWRi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "ZA==",
+            "characters": "ZA==",
+            "expected": 1
+        },
+        {
+            "text": "YWRi",
+            "characters": "ZA==",
+            "expected": 1
+        },
+        {
+            "text": "ZA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ZQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWVi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "ZQ==",
+            "characters": "ZQ==",
+            "expected": 1
+        },
+        {
+            "text": "YWVi",
+            "characters": "ZQ==",
+            "expected": 1
+        },
+        {
+            "text": "ZQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Zg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWZi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Zg==",
+            "characters": "Zg==",
+            "expected": 1
+        },
+        {
+            "text": "YWZi",
+            "characters": "Zg==",
+            "expected": 1
+        },
+        {
+            "text": "Zg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Zw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWdi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "Zw==",
+            "characters": "Zw==",
+            "expected": 1
+        },
+        {
+            "text": "YWdi",
+            "characters": "Zw==",
+            "expected": 1
+        },
+        {
+            "text": "Zw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "aA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWhi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "aA==",
+            "characters": "aA==",
+            "expected": 1
+        },
+        {
+            "text": "YWhi",
+            "characters": "aA==",
+            "expected": 1
+        },
+        {
+            "text": "aA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "aQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWli",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "aQ==",
+            "characters": "aQ==",
+            "expected": 1
+        },
+        {
+            "text": "YWli",
+            "characters": "aQ==",
+            "expected": 1
+        },
+        {
+            "text": "aQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ag==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWpi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "ag==",
+            "characters": "ag==",
+            "expected": 1
+        },
+        {
+            "text": "YWpi",
+            "characters": "ag==",
+            "expected": 1
+        },
+        {
+            "text": "ag==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "aw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWti",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "aw==",
+            "characters": "aw==",
+            "expected": 1
+        },
+        {
+            "text": "YWti",
+            "characters": "aw==",
+            "expected": 1
+        },
+        {
+            "text": "aw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "bA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YWxi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "bA==",
+            "characters": "bA==",
+            "expected": 1
+        },
+        {
+            "text": "YWxi",
+            "characters": "bA==",
+            "expected": 1
+        },
+        {
+            "text": "bA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YWxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "bQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YW1i",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "bQ==",
+            "characters": "bQ==",
+            "expected": 1
+        },
+        {
+            "text": "YW1i",
+            "characters": "bQ==",
+            "expected": 1
+        },
+        {
+            "text": "bQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YW1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "bg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YW5i",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "bg==",
+            "characters": "bg==",
+            "expected": 1
+        },
+        {
+            "text": "YW5i",
+            "characters": "bg==",
+            "expected": 1
+        },
+        {
+            "text": "bg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YW5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "bw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YW9i",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "bw==",
+            "characters": "bw==",
+            "expected": 1
+        },
+        {
+            "text": "YW9i",
+            "characters": "bw==",
+            "expected": 1
+        },
+        {
+            "text": "bw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YW9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "cA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXBi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "cA==",
+            "characters": "cA==",
+            "expected": 1
+        },
+        {
+            "text": "YXBi",
+            "characters": "cA==",
+            "expected": 1
+        },
+        {
+            "text": "cA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "cQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXFi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "cQ==",
+            "characters": "cQ==",
+            "expected": 1
+        },
+        {
+            "text": "YXFi",
+            "characters": "cQ==",
+            "expected": 1
+        },
+        {
+            "text": "cQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "cg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXJi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "cg==",
+            "characters": "cg==",
+            "expected": 1
+        },
+        {
+            "text": "YXJi",
+            "characters": "cg==",
+            "expected": 1
+        },
+        {
+            "text": "cg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "cw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXNi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "cw==",
+            "characters": "cw==",
+            "expected": 1
+        },
+        {
+            "text": "YXNi",
+            "characters": "cw==",
+            "expected": 1
+        },
+        {
+            "text": "cw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "dA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXRi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "dA==",
+            "characters": "dA==",
+            "expected": 1
+        },
+        {
+            "text": "YXRi",
+            "characters": "dA==",
+            "expected": 1
+        },
+        {
+            "text": "dA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "dQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXVi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "dQ==",
+            "characters": "dQ==",
+            "expected": 1
+        },
+        {
+            "text": "YXVi",
+            "characters": "dQ==",
+            "expected": 1
+        },
+        {
+            "text": "dQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "dg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXZi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "dg==",
+            "characters": "dg==",
+            "expected": 1
+        },
+        {
+            "text": "YXZi",
+            "characters": "dg==",
+            "expected": 1
+        },
+        {
+            "text": "dg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "dw==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXdi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "dw==",
+            "characters": "dw==",
+            "expected": 1
+        },
+        {
+            "text": "YXdi",
+            "characters": "dw==",
+            "expected": 1
+        },
+        {
+            "text": "dw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "eA==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXhi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "eA==",
+            "characters": "eA==",
+            "expected": 1
+        },
+        {
+            "text": "YXhi",
+            "characters": "eA==",
+            "expected": 1
+        },
+        {
+            "text": "eA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "eQ==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXli",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "eQ==",
+            "characters": "eQ==",
+            "expected": 1
+        },
+        {
+            "text": "YXli",
+            "characters": "eQ==",
+            "expected": 1
+        },
+        {
+            "text": "eQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "eg==",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "YXpi",
+            "characters": null,
+            "expected": 1
+        },
+        {
+            "text": "eg==",
+            "characters": "eg==",
+            "expected": 1
+        },
+        {
+            "text": "YXpi",
+            "characters": "eg==",
+            "expected": 1
+        },
+        {
+            "text": "eg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ew==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YXti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "ew==",
+            "characters": "ew==",
+            "expected": 1
+        },
+        {
+            "text": "YXti",
+            "characters": "ew==",
+            "expected": 1
+        },
+        {
+            "text": "ew==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "fA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YXxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "fA==",
+            "characters": "fA==",
+            "expected": 1
+        },
+        {
+            "text": "YXxi",
+            "characters": "fA==",
+            "expected": 1
+        },
+        {
+            "text": "fA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YXxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "fQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YX1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "fQ==",
+            "characters": "fQ==",
+            "expected": 1
+        },
+        {
+            "text": "YX1i",
+            "characters": "fQ==",
+            "expected": 1
+        },
+        {
+            "text": "fQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YX1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "fg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YX5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "fg==",
+            "characters": "fg==",
+            "expected": 1
+        },
+        {
+            "text": "YX5i",
+            "characters": "fg==",
+            "expected": 1
+        },
+        {
+            "text": "fg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YX5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "fw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YX9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "fw==",
+            "characters": "fw==",
+            "expected": 1
+        },
+        {
+            "text": "YX9i",
+            "characters": "fw==",
+            "expected": 1
+        },
+        {
+            "text": "fw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YX9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "gA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "gA==",
+            "characters": "gA==",
+            "expected": 1
+        },
+        {
+            "text": "YYBi",
+            "characters": "gA==",
+            "expected": 1
+        },
+        {
+            "text": "gA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "gQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "gQ==",
+            "characters": "gQ==",
+            "expected": 1
+        },
+        {
+            "text": "YYFi",
+            "characters": "gQ==",
+            "expected": 1
+        },
+        {
+            "text": "gQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "gg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "gg==",
+            "characters": "gg==",
+            "expected": 1
+        },
+        {
+            "text": "YYJi",
+            "characters": "gg==",
+            "expected": 1
+        },
+        {
+            "text": "gg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "gw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "gw==",
+            "characters": "gw==",
+            "expected": 1
+        },
+        {
+            "text": "YYNi",
+            "characters": "gw==",
+            "expected": 1
+        },
+        {
+            "text": "gw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "hA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "hA==",
+            "characters": "hA==",
+            "expected": 1
+        },
+        {
+            "text": "YYRi",
+            "characters": "hA==",
+            "expected": 1
+        },
+        {
+            "text": "hA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "hQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "hQ==",
+            "characters": "hQ==",
+            "expected": 1
+        },
+        {
+            "text": "YYVi",
+            "characters": "hQ==",
+            "expected": 1
+        },
+        {
+            "text": "hQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "hg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "hg==",
+            "characters": "hg==",
+            "expected": 1
+        },
+        {
+            "text": "YYZi",
+            "characters": "hg==",
+            "expected": 1
+        },
+        {
+            "text": "hg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "hw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYdi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "hw==",
+            "characters": "hw==",
+            "expected": 1
+        },
+        {
+            "text": "YYdi",
+            "characters": "hw==",
+            "expected": 1
+        },
+        {
+            "text": "hw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "iA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYhi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "iA==",
+            "characters": "iA==",
+            "expected": 1
+        },
+        {
+            "text": "YYhi",
+            "characters": "iA==",
+            "expected": 1
+        },
+        {
+            "text": "iA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "iQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "iQ==",
+            "characters": "iQ==",
+            "expected": 1
+        },
+        {
+            "text": "YYli",
+            "characters": "iQ==",
+            "expected": 1
+        },
+        {
+            "text": "iQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ig==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "ig==",
+            "characters": "ig==",
+            "expected": 1
+        },
+        {
+            "text": "YYpi",
+            "characters": "ig==",
+            "expected": 1
+        },
+        {
+            "text": "ig==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "iw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "iw==",
+            "characters": "iw==",
+            "expected": 1
+        },
+        {
+            "text": "YYti",
+            "characters": "iw==",
+            "expected": 1
+        },
+        {
+            "text": "iw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "jA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YYxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "jA==",
+            "characters": "jA==",
+            "expected": 1
+        },
+        {
+            "text": "YYxi",
+            "characters": "jA==",
+            "expected": 1
+        },
+        {
+            "text": "jA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YYxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "jQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YY1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "jQ==",
+            "characters": "jQ==",
+            "expected": 1
+        },
+        {
+            "text": "YY1i",
+            "characters": "jQ==",
+            "expected": 1
+        },
+        {
+            "text": "jQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YY1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "jg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YY5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "jg==",
+            "characters": "jg==",
+            "expected": 1
+        },
+        {
+            "text": "YY5i",
+            "characters": "jg==",
+            "expected": 1
+        },
+        {
+            "text": "jg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YY5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "jw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YY9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "jw==",
+            "characters": "jw==",
+            "expected": 1
+        },
+        {
+            "text": "YY9i",
+            "characters": "jw==",
+            "expected": 1
+        },
+        {
+            "text": "jw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YY9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "kA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "kA==",
+            "characters": "kA==",
+            "expected": 1
+        },
+        {
+            "text": "YZBi",
+            "characters": "kA==",
+            "expected": 1
+        },
+        {
+            "text": "kA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "kQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "kQ==",
+            "characters": "kQ==",
+            "expected": 1
+        },
+        {
+            "text": "YZFi",
+            "characters": "kQ==",
+            "expected": 1
+        },
+        {
+            "text": "kQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "kg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "kg==",
+            "characters": "kg==",
+            "expected": 1
+        },
+        {
+            "text": "YZJi",
+            "characters": "kg==",
+            "expected": 1
+        },
+        {
+            "text": "kg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "kw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "kw==",
+            "characters": "kw==",
+            "expected": 1
+        },
+        {
+            "text": "YZNi",
+            "characters": "kw==",
+            "expected": 1
+        },
+        {
+            "text": "kw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "lA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "lA==",
+            "characters": "lA==",
+            "expected": 1
+        },
+        {
+            "text": "YZRi",
+            "characters": "lA==",
+            "expected": 1
+        },
+        {
+            "text": "lA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "lQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "lQ==",
+            "characters": "lQ==",
+            "expected": 1
+        },
+        {
+            "text": "YZVi",
+            "characters": "lQ==",
+            "expected": 1
+        },
+        {
+            "text": "lQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "lg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "lg==",
+            "characters": "lg==",
+            "expected": 1
+        },
+        {
+            "text": "YZZi",
+            "characters": "lg==",
+            "expected": 1
+        },
+        {
+            "text": "lg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "lw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZdi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "lw==",
+            "characters": "lw==",
+            "expected": 1
+        },
+        {
+            "text": "YZdi",
+            "characters": "lw==",
+            "expected": 1
+        },
+        {
+            "text": "lw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "mA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZhi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "mA==",
+            "characters": "mA==",
+            "expected": 1
+        },
+        {
+            "text": "YZhi",
+            "characters": "mA==",
+            "expected": 1
+        },
+        {
+            "text": "mA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "mQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "mQ==",
+            "characters": "mQ==",
+            "expected": 1
+        },
+        {
+            "text": "YZli",
+            "characters": "mQ==",
+            "expected": 1
+        },
+        {
+            "text": "mQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "mg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "mg==",
+            "characters": "mg==",
+            "expected": 1
+        },
+        {
+            "text": "YZpi",
+            "characters": "mg==",
+            "expected": 1
+        },
+        {
+            "text": "mg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "mw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "mw==",
+            "characters": "mw==",
+            "expected": 1
+        },
+        {
+            "text": "YZti",
+            "characters": "mw==",
+            "expected": 1
+        },
+        {
+            "text": "mw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "nA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "nA==",
+            "characters": "nA==",
+            "expected": 1
+        },
+        {
+            "text": "YZxi",
+            "characters": "nA==",
+            "expected": 1
+        },
+        {
+            "text": "nA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "nQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZ1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "nQ==",
+            "characters": "nQ==",
+            "expected": 1
+        },
+        {
+            "text": "YZ1i",
+            "characters": "nQ==",
+            "expected": 1
+        },
+        {
+            "text": "nQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZ1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ng==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZ5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "ng==",
+            "characters": "ng==",
+            "expected": 1
+        },
+        {
+            "text": "YZ5i",
+            "characters": "ng==",
+            "expected": 1
+        },
+        {
+            "text": "ng==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZ5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "nw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YZ9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "nw==",
+            "characters": "nw==",
+            "expected": 1
+        },
+        {
+            "text": "YZ9i",
+            "characters": "nw==",
+            "expected": 1
+        },
+        {
+            "text": "nw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YZ9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "oA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YaBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "oA==",
+            "characters": "oA==",
+            "expected": 1
+        },
+        {
+            "text": "YaBi",
+            "characters": "oA==",
+            "expected": 1
+        },
+        {
+            "text": "oA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YaBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "oQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YaFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "oQ==",
+            "characters": "oQ==",
+            "expected": 1
+        },
+        {
+            "text": "YaFi",
+            "characters": "oQ==",
+            "expected": 1
+        },
+        {
+            "text": "oQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YaFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "og==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YaJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "og==",
+            "characters": "og==",
+            "expected": 1
+        },
+        {
+            "text": "YaJi",
+            "characters": "og==",
+            "expected": 1
+        },
+        {
+            "text": "og==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YaJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ow==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YaNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "ow==",
+            "characters": "ow==",
+            "expected": 1
+        },
+        {
+            "text": "YaNi",
+            "characters": "ow==",
+            "expected": 1
+        },
+        {
+            "text": "ow==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YaNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "pA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YaRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "pA==",
+            "characters": "pA==",
+            "expected": 1
+        },
+        {
+            "text": "YaRi",
+            "characters": "pA==",
+            "expected": 1
+        },
+        {
+            "text": "pA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YaRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "pQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YaVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "pQ==",
+            "characters": "pQ==",
+            "expected": 1
+        },
+        {
+            "text": "YaVi",
+            "characters": "pQ==",
+            "expected": 1
+        },
+        {
+            "text": "pQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YaVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "pg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YaZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "pg==",
+            "characters": "pg==",
+            "expected": 1
+        },
+        {
+            "text": "YaZi",
+            "characters": "pg==",
+            "expected": 1
+        },
+        {
+            "text": "pg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YaZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "pw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yadi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "pw==",
+            "characters": "pw==",
+            "expected": 1
+        },
+        {
+            "text": "Yadi",
+            "characters": "pw==",
+            "expected": 1
+        },
+        {
+            "text": "pw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yadi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "qA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yahi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "qA==",
+            "characters": "qA==",
+            "expected": 1
+        },
+        {
+            "text": "Yahi",
+            "characters": "qA==",
+            "expected": 1
+        },
+        {
+            "text": "qA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yahi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "qQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yali",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "qQ==",
+            "characters": "qQ==",
+            "expected": 1
+        },
+        {
+            "text": "Yali",
+            "characters": "qQ==",
+            "expected": 1
+        },
+        {
+            "text": "qQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yali",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "qg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yapi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "qg==",
+            "characters": "qg==",
+            "expected": 1
+        },
+        {
+            "text": "Yapi",
+            "characters": "qg==",
+            "expected": 1
+        },
+        {
+            "text": "qg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yapi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "qw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yati",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "qw==",
+            "characters": "qw==",
+            "expected": 1
+        },
+        {
+            "text": "Yati",
+            "characters": "qw==",
+            "expected": 1
+        },
+        {
+            "text": "qw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yati",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "rA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yaxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "rA==",
+            "characters": "rA==",
+            "expected": 1
+        },
+        {
+            "text": "Yaxi",
+            "characters": "rA==",
+            "expected": 1
+        },
+        {
+            "text": "rA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yaxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "rQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ya1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "rQ==",
+            "characters": "rQ==",
+            "expected": 1
+        },
+        {
+            "text": "Ya1i",
+            "characters": "rQ==",
+            "expected": 1
+        },
+        {
+            "text": "rQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ya1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "rg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ya5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "rg==",
+            "characters": "rg==",
+            "expected": 1
+        },
+        {
+            "text": "Ya5i",
+            "characters": "rg==",
+            "expected": 1
+        },
+        {
+            "text": "rg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ya5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "rw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ya9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "rw==",
+            "characters": "rw==",
+            "expected": 1
+        },
+        {
+            "text": "Ya9i",
+            "characters": "rw==",
+            "expected": 1
+        },
+        {
+            "text": "rw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ya9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "sA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YbBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "sA==",
+            "characters": "sA==",
+            "expected": 1
+        },
+        {
+            "text": "YbBi",
+            "characters": "sA==",
+            "expected": 1
+        },
+        {
+            "text": "sA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YbBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "sQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YbFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "sQ==",
+            "characters": "sQ==",
+            "expected": 1
+        },
+        {
+            "text": "YbFi",
+            "characters": "sQ==",
+            "expected": 1
+        },
+        {
+            "text": "sQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YbFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "sg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YbJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "sg==",
+            "characters": "sg==",
+            "expected": 1
+        },
+        {
+            "text": "YbJi",
+            "characters": "sg==",
+            "expected": 1
+        },
+        {
+            "text": "sg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YbJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "sw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YbNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "sw==",
+            "characters": "sw==",
+            "expected": 1
+        },
+        {
+            "text": "YbNi",
+            "characters": "sw==",
+            "expected": 1
+        },
+        {
+            "text": "sw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YbNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "tA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YbRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "tA==",
+            "characters": "tA==",
+            "expected": 1
+        },
+        {
+            "text": "YbRi",
+            "characters": "tA==",
+            "expected": 1
+        },
+        {
+            "text": "tA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YbRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "tQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YbVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "tQ==",
+            "characters": "tQ==",
+            "expected": 1
+        },
+        {
+            "text": "YbVi",
+            "characters": "tQ==",
+            "expected": 1
+        },
+        {
+            "text": "tQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YbVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "tg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YbZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "tg==",
+            "characters": "tg==",
+            "expected": 1
+        },
+        {
+            "text": "YbZi",
+            "characters": "tg==",
+            "expected": 1
+        },
+        {
+            "text": "tg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YbZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "tw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ybdi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "tw==",
+            "characters": "tw==",
+            "expected": 1
+        },
+        {
+            "text": "Ybdi",
+            "characters": "tw==",
+            "expected": 1
+        },
+        {
+            "text": "tw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ybdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "uA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ybhi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "uA==",
+            "characters": "uA==",
+            "expected": 1
+        },
+        {
+            "text": "Ybhi",
+            "characters": "uA==",
+            "expected": 1
+        },
+        {
+            "text": "uA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ybhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "uQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ybli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "uQ==",
+            "characters": "uQ==",
+            "expected": 1
+        },
+        {
+            "text": "Ybli",
+            "characters": "uQ==",
+            "expected": 1
+        },
+        {
+            "text": "uQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ybli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ug==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ybpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "ug==",
+            "characters": "ug==",
+            "expected": 1
+        },
+        {
+            "text": "Ybpi",
+            "characters": "ug==",
+            "expected": 1
+        },
+        {
+            "text": "ug==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ybpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "uw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ybti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "uw==",
+            "characters": "uw==",
+            "expected": 1
+        },
+        {
+            "text": "Ybti",
+            "characters": "uw==",
+            "expected": 1
+        },
+        {
+            "text": "uw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ybti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "vA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ybxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "vA==",
+            "characters": "vA==",
+            "expected": 1
+        },
+        {
+            "text": "Ybxi",
+            "characters": "vA==",
+            "expected": 1
+        },
+        {
+            "text": "vA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ybxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "vQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yb1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "vQ==",
+            "characters": "vQ==",
+            "expected": 1
+        },
+        {
+            "text": "Yb1i",
+            "characters": "vQ==",
+            "expected": 1
+        },
+        {
+            "text": "vQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yb1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "vg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yb5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "vg==",
+            "characters": "vg==",
+            "expected": 1
+        },
+        {
+            "text": "Yb5i",
+            "characters": "vg==",
+            "expected": 1
+        },
+        {
+            "text": "vg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yb5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "vw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yb9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "vw==",
+            "characters": "vw==",
+            "expected": 1
+        },
+        {
+            "text": "Yb9i",
+            "characters": "vw==",
+            "expected": 1
+        },
+        {
+            "text": "vw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yb9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "wA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YcBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "wA==",
+            "characters": "wA==",
+            "expected": 1
+        },
+        {
+            "text": "YcBi",
+            "characters": "wA==",
+            "expected": 1
+        },
+        {
+            "text": "wA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YcBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "wQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YcFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "wQ==",
+            "characters": "wQ==",
+            "expected": 1
+        },
+        {
+            "text": "YcFi",
+            "characters": "wQ==",
+            "expected": 1
+        },
+        {
+            "text": "wQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YcFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "wg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YcJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "wg==",
+            "characters": "wg==",
+            "expected": 1
+        },
+        {
+            "text": "YcJi",
+            "characters": "wg==",
+            "expected": 1
+        },
+        {
+            "text": "wg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YcJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "ww==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YcNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "ww==",
+            "characters": "ww==",
+            "expected": 1
+        },
+        {
+            "text": "YcNi",
+            "characters": "ww==",
+            "expected": 1
+        },
+        {
+            "text": "ww==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YcNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "xA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YcRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "xA==",
+            "characters": "xA==",
+            "expected": 1
+        },
+        {
+            "text": "YcRi",
+            "characters": "xA==",
+            "expected": 1
+        },
+        {
+            "text": "xA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YcRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "xQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YcVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "xQ==",
+            "characters": "xQ==",
+            "expected": 1
+        },
+        {
+            "text": "YcVi",
+            "characters": "xQ==",
+            "expected": 1
+        },
+        {
+            "text": "xQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YcVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "xg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YcZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "xg==",
+            "characters": "xg==",
+            "expected": 1
+        },
+        {
+            "text": "YcZi",
+            "characters": "xg==",
+            "expected": 1
+        },
+        {
+            "text": "xg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YcZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "xw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ycdi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "xw==",
+            "characters": "xw==",
+            "expected": 1
+        },
+        {
+            "text": "Ycdi",
+            "characters": "xw==",
+            "expected": 1
+        },
+        {
+            "text": "xw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ycdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "yA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ychi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "yA==",
+            "characters": "yA==",
+            "expected": 1
+        },
+        {
+            "text": "Ychi",
+            "characters": "yA==",
+            "expected": 1
+        },
+        {
+            "text": "yA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ychi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "yQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ycli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "yQ==",
+            "characters": "yQ==",
+            "expected": 1
+        },
+        {
+            "text": "Ycli",
+            "characters": "yQ==",
+            "expected": 1
+        },
+        {
+            "text": "yQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ycli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "yg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ycpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "yg==",
+            "characters": "yg==",
+            "expected": 1
+        },
+        {
+            "text": "Ycpi",
+            "characters": "yg==",
+            "expected": 1
+        },
+        {
+            "text": "yg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ycpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "yw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ycti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "yw==",
+            "characters": "yw==",
+            "expected": 1
+        },
+        {
+            "text": "Ycti",
+            "characters": "yw==",
+            "expected": 1
+        },
+        {
+            "text": "yw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ycti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "zA==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ycxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "zA==",
+            "characters": "zA==",
+            "expected": 1
+        },
+        {
+            "text": "Ycxi",
+            "characters": "zA==",
+            "expected": 1
+        },
+        {
+            "text": "zA==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ycxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "zQ==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yc1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "zQ==",
+            "characters": "zQ==",
+            "expected": 1
+        },
+        {
+            "text": "Yc1i",
+            "characters": "zQ==",
+            "expected": 1
+        },
+        {
+            "text": "zQ==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yc1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "zg==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yc5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "zg==",
+            "characters": "zg==",
+            "expected": 1
+        },
+        {
+            "text": "Yc5i",
+            "characters": "zg==",
+            "expected": 1
+        },
+        {
+            "text": "zg==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yc5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "zw==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yc9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "zw==",
+            "characters": "zw==",
+            "expected": 1
+        },
+        {
+            "text": "Yc9i",
+            "characters": "zw==",
+            "expected": 1
+        },
+        {
+            "text": "zw==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yc9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "0A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YdBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "0A==",
+            "characters": "0A==",
+            "expected": 1
+        },
+        {
+            "text": "YdBi",
+            "characters": "0A==",
+            "expected": 1
+        },
+        {
+            "text": "0A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YdBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "0Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YdFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "0Q==",
+            "characters": "0Q==",
+            "expected": 1
+        },
+        {
+            "text": "YdFi",
+            "characters": "0Q==",
+            "expected": 1
+        },
+        {
+            "text": "0Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YdFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "0g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YdJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "0g==",
+            "characters": "0g==",
+            "expected": 1
+        },
+        {
+            "text": "YdJi",
+            "characters": "0g==",
+            "expected": 1
+        },
+        {
+            "text": "0g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YdJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "0w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YdNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "0w==",
+            "characters": "0w==",
+            "expected": 1
+        },
+        {
+            "text": "YdNi",
+            "characters": "0w==",
+            "expected": 1
+        },
+        {
+            "text": "0w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YdNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "1A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YdRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "1A==",
+            "characters": "1A==",
+            "expected": 1
+        },
+        {
+            "text": "YdRi",
+            "characters": "1A==",
+            "expected": 1
+        },
+        {
+            "text": "1A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YdRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "1Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YdVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "1Q==",
+            "characters": "1Q==",
+            "expected": 1
+        },
+        {
+            "text": "YdVi",
+            "characters": "1Q==",
+            "expected": 1
+        },
+        {
+            "text": "1Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YdVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "1g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YdZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "1g==",
+            "characters": "1g==",
+            "expected": 1
+        },
+        {
+            "text": "YdZi",
+            "characters": "1g==",
+            "expected": 1
+        },
+        {
+            "text": "1g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YdZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "1w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yddi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "1w==",
+            "characters": "1w==",
+            "expected": 1
+        },
+        {
+            "text": "Yddi",
+            "characters": "1w==",
+            "expected": 1
+        },
+        {
+            "text": "1w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yddi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "2A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ydhi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "2A==",
+            "characters": "2A==",
+            "expected": 1
+        },
+        {
+            "text": "Ydhi",
+            "characters": "2A==",
+            "expected": 1
+        },
+        {
+            "text": "2A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ydhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "2Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ydli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "2Q==",
+            "characters": "2Q==",
+            "expected": 1
+        },
+        {
+            "text": "Ydli",
+            "characters": "2Q==",
+            "expected": 1
+        },
+        {
+            "text": "2Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ydli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "2g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ydpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "2g==",
+            "characters": "2g==",
+            "expected": 1
+        },
+        {
+            "text": "Ydpi",
+            "characters": "2g==",
+            "expected": 1
+        },
+        {
+            "text": "2g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ydpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "2w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ydti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "2w==",
+            "characters": "2w==",
+            "expected": 1
+        },
+        {
+            "text": "Ydti",
+            "characters": "2w==",
+            "expected": 1
+        },
+        {
+            "text": "2w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ydti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "3A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ydxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "3A==",
+            "characters": "3A==",
+            "expected": 1
+        },
+        {
+            "text": "Ydxi",
+            "characters": "3A==",
+            "expected": 1
+        },
+        {
+            "text": "3A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ydxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "3Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yd1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "3Q==",
+            "characters": "3Q==",
+            "expected": 1
+        },
+        {
+            "text": "Yd1i",
+            "characters": "3Q==",
+            "expected": 1
+        },
+        {
+            "text": "3Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yd1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "3g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yd5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "3g==",
+            "characters": "3g==",
+            "expected": 1
+        },
+        {
+            "text": "Yd5i",
+            "characters": "3g==",
+            "expected": 1
+        },
+        {
+            "text": "3g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yd5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "3w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yd9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "3w==",
+            "characters": "3w==",
+            "expected": 1
+        },
+        {
+            "text": "Yd9i",
+            "characters": "3w==",
+            "expected": 1
+        },
+        {
+            "text": "3w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yd9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "4A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YeBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "4A==",
+            "characters": "4A==",
+            "expected": 1
+        },
+        {
+            "text": "YeBi",
+            "characters": "4A==",
+            "expected": 1
+        },
+        {
+            "text": "4A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YeBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "4Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YeFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "4Q==",
+            "characters": "4Q==",
+            "expected": 1
+        },
+        {
+            "text": "YeFi",
+            "characters": "4Q==",
+            "expected": 1
+        },
+        {
+            "text": "4Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YeFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "4g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YeJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "4g==",
+            "characters": "4g==",
+            "expected": 1
+        },
+        {
+            "text": "YeJi",
+            "characters": "4g==",
+            "expected": 1
+        },
+        {
+            "text": "4g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YeJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "4w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YeNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "4w==",
+            "characters": "4w==",
+            "expected": 1
+        },
+        {
+            "text": "YeNi",
+            "characters": "4w==",
+            "expected": 1
+        },
+        {
+            "text": "4w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YeNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "5A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YeRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "5A==",
+            "characters": "5A==",
+            "expected": 1
+        },
+        {
+            "text": "YeRi",
+            "characters": "5A==",
+            "expected": 1
+        },
+        {
+            "text": "5A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YeRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "5Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YeVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "5Q==",
+            "characters": "5Q==",
+            "expected": 1
+        },
+        {
+            "text": "YeVi",
+            "characters": "5Q==",
+            "expected": 1
+        },
+        {
+            "text": "5Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YeVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "5g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YeZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "5g==",
+            "characters": "5g==",
+            "expected": 1
+        },
+        {
+            "text": "YeZi",
+            "characters": "5g==",
+            "expected": 1
+        },
+        {
+            "text": "5g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YeZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "5w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yedi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "5w==",
+            "characters": "5w==",
+            "expected": 1
+        },
+        {
+            "text": "Yedi",
+            "characters": "5w==",
+            "expected": 1
+        },
+        {
+            "text": "5w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yedi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "6A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yehi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "6A==",
+            "characters": "6A==",
+            "expected": 1
+        },
+        {
+            "text": "Yehi",
+            "characters": "6A==",
+            "expected": 1
+        },
+        {
+            "text": "6A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yehi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "6Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yeli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "6Q==",
+            "characters": "6Q==",
+            "expected": 1
+        },
+        {
+            "text": "Yeli",
+            "characters": "6Q==",
+            "expected": 1
+        },
+        {
+            "text": "6Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yeli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "6g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yepi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "6g==",
+            "characters": "6g==",
+            "expected": 1
+        },
+        {
+            "text": "Yepi",
+            "characters": "6g==",
+            "expected": 1
+        },
+        {
+            "text": "6g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yepi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "6w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yeti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "6w==",
+            "characters": "6w==",
+            "expected": 1
+        },
+        {
+            "text": "Yeti",
+            "characters": "6w==",
+            "expected": 1
+        },
+        {
+            "text": "6w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yeti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "7A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yexi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "7A==",
+            "characters": "7A==",
+            "expected": 1
+        },
+        {
+            "text": "Yexi",
+            "characters": "7A==",
+            "expected": 1
+        },
+        {
+            "text": "7A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yexi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "7Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ye1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "7Q==",
+            "characters": "7Q==",
+            "expected": 1
+        },
+        {
+            "text": "Ye1i",
+            "characters": "7Q==",
+            "expected": 1
+        },
+        {
+            "text": "7Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ye1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "7g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ye5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "7g==",
+            "characters": "7g==",
+            "expected": 1
+        },
+        {
+            "text": "Ye5i",
+            "characters": "7g==",
+            "expected": 1
+        },
+        {
+            "text": "7g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ye5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "7w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Ye9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "7w==",
+            "characters": "7w==",
+            "expected": 1
+        },
+        {
+            "text": "Ye9i",
+            "characters": "7w==",
+            "expected": 1
+        },
+        {
+            "text": "7w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Ye9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "8A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YfBi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "8A==",
+            "characters": "8A==",
+            "expected": 1
+        },
+        {
+            "text": "YfBi",
+            "characters": "8A==",
+            "expected": 1
+        },
+        {
+            "text": "8A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YfBi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "8Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YfFi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "8Q==",
+            "characters": "8Q==",
+            "expected": 1
+        },
+        {
+            "text": "YfFi",
+            "characters": "8Q==",
+            "expected": 1
+        },
+        {
+            "text": "8Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YfFi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "8g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YfJi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "8g==",
+            "characters": "8g==",
+            "expected": 1
+        },
+        {
+            "text": "YfJi",
+            "characters": "8g==",
+            "expected": 1
+        },
+        {
+            "text": "8g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YfJi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "8w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YfNi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "8w==",
+            "characters": "8w==",
+            "expected": 1
+        },
+        {
+            "text": "YfNi",
+            "characters": "8w==",
+            "expected": 1
+        },
+        {
+            "text": "8w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YfNi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "9A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YfRi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "9A==",
+            "characters": "9A==",
+            "expected": 1
+        },
+        {
+            "text": "YfRi",
+            "characters": "9A==",
+            "expected": 1
+        },
+        {
+            "text": "9A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YfRi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "9Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YfVi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "9Q==",
+            "characters": "9Q==",
+            "expected": 1
+        },
+        {
+            "text": "YfVi",
+            "characters": "9Q==",
+            "expected": 1
+        },
+        {
+            "text": "9Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YfVi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "9g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "YfZi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "9g==",
+            "characters": "9g==",
+            "expected": 1
+        },
+        {
+            "text": "YfZi",
+            "characters": "9g==",
+            "expected": 1
+        },
+        {
+            "text": "9g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "YfZi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "9w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yfdi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "9w==",
+            "characters": "9w==",
+            "expected": 1
+        },
+        {
+            "text": "Yfdi",
+            "characters": "9w==",
+            "expected": 1
+        },
+        {
+            "text": "9w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yfdi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "+A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yfhi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "+A==",
+            "characters": "+A==",
+            "expected": 1
+        },
+        {
+            "text": "Yfhi",
+            "characters": "+A==",
+            "expected": 1
+        },
+        {
+            "text": "+A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yfhi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "+Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yfli",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "+Q==",
+            "characters": "+Q==",
+            "expected": 1
+        },
+        {
+            "text": "Yfli",
+            "characters": "+Q==",
+            "expected": 1
+        },
+        {
+            "text": "+Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yfli",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "+g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yfpi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "+g==",
+            "characters": "+g==",
+            "expected": 1
+        },
+        {
+            "text": "Yfpi",
+            "characters": "+g==",
+            "expected": 1
+        },
+        {
+            "text": "+g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yfpi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "+w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yfti",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "+w==",
+            "characters": "+w==",
+            "expected": 1
+        },
+        {
+            "text": "Yfti",
+            "characters": "+w==",
+            "expected": 1
+        },
+        {
+            "text": "+w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yfti",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "/A==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yfxi",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "/A==",
+            "characters": "/A==",
+            "expected": 1
+        },
+        {
+            "text": "Yfxi",
+            "characters": "/A==",
+            "expected": 1
+        },
+        {
+            "text": "/A==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yfxi",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "/Q==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yf1i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "/Q==",
+            "characters": "/Q==",
+            "expected": 1
+        },
+        {
+            "text": "Yf1i",
+            "characters": "/Q==",
+            "expected": 1
+        },
+        {
+            "text": "/Q==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yf1i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "/g==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yf5i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "/g==",
+            "characters": "/g==",
+            "expected": 1
+        },
+        {
+            "text": "Yf5i",
+            "characters": "/g==",
+            "expected": 1
+        },
+        {
+            "text": "/g==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yf5i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "/w==",
+            "characters": null,
+            "expected": 0
+        },
+        {
+            "text": "Yf9i",
+            "characters": null,
+            "expected": 2
+        },
+        {
+            "text": "/w==",
+            "characters": "/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yf9i",
+            "characters": "/w==",
+            "expected": 1
+        },
+        {
+            "text": "/w==",
+            "characters": "AC4u/w==",
+            "expected": 1
+        },
+        {
+            "text": "Yf9i",
+            "characters": "AC4u/w==",
+            "expected": 1
+        }
+    ]
+}

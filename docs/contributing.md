@@ -48,6 +48,8 @@ String casing uses `unicode-casing` for the embedded runtime mappings and `strin
 
 `string-counted` replays the original Counted method and adds count/noun combinations. CLR tests also ensure collection count metadata avoids enumeration and deferred sequences are counted once.
 
+`string-word-count` fixes the reference process character locale to C, replays the complete original method and checks all byte values with character masks/ranges. Inputs use Base64 containers to preserve raw bytes. Invalid-range warnings become explicit argument-error rows; other diagnostics fail the exporter.
+
 `tools/fixtures.ps1 -Suite tappable [-Check]` and `-Suite conditionable` replay the pinned shared-helper test methods. Conditionable also exports the callback truthiness and return-value matrix. The typed proxy adaptations and CLR callable constraints are documented in [Tappable](tappable.md) and [Conditionable](conditionable.md).
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
