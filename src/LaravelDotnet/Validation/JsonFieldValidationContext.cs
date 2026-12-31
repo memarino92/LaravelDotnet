@@ -11,16 +11,18 @@ public sealed class JsonFieldValidationContext
     private readonly Func<string, string, string?[], string> formatNative;
     private readonly Func<string?[], bool, string?[]> bindNativeParameters;
     private readonly Func<string, bool> hasBooleanRule;
+    internal Func<bool> ExcludeNative { get; }
     internal Func<string[], bool> NativeDistinct { get; }
     internal Func<string, string?[], bool> NativeDateComparison { get; }
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
         Func<string, string> format, Func<JsonValidator, MessageBag> validateNested, bool nullable, object? nativeValue, object? nativeInput,
-        Func<string, string, string?[], string> formatNative, Func<string?[], bool, string?[]> bindNativeParameters, Func<string, bool> hasBooleanRule, string nativeAttribute, Func<string, string?[], bool> nativeDateComparison, Func<string[], bool> nativeDistinct)
+        Func<string, string, string?[], string> formatNative, Func<string?[], bool, string?[]> bindNativeParameters, Func<string, bool> hasBooleanRule, string nativeAttribute, Func<string, string?[], bool> nativeDateComparison, Func<string[], bool> nativeDistinct, Func<bool> excludeNative)
     {
         Attribute = attribute;
         NativeAttribute = nativeAttribute;
         NativeDateComparison = nativeDateComparison;
         NativeDistinct = nativeDistinct;
+        ExcludeNative = excludeNative;
         Value = value.ValueKind == JsonValueKind.Undefined ? default : value.Clone();
         Input = input.Clone();
         Parameters = Array.AsReadOnly(parameters);
@@ -43,12 +45,12 @@ public sealed class JsonFieldValidationContext
     public MessageBag Errors { get; }
     /// <summary>Original typed value in file validation. JSON-only validation leaves this null.</summary>
     public object? NativeValue { get; }
-    /// <summary>Original typed file-validation input, including uploaded files; null for JSON-only validation.</summary>
+    /// <summary>Current typed validation input, retaining original upload/native leaf objects; null for JSON-only validation.</summary>
     public IReadOnlyDictionary<string, object?>? NativeInput { get; }
-    /// <summary>Reads a dotted or escaped literal path from the original typed input.</summary>
+    /// <summary>Reads a dotted or escaped literal path from the current typed input.</summary>
     public object? GetNativeValue(string attribute)
     { ArgumentNullException.ThrowIfNull(attribute); return JsonValidator.ReadNativeAttribute(NativeInput, attribute); }
-    /// <summary>Whether a dotted or escaped literal path exists in the typed input, including null values.</summary>
+    /// <summary>Whether a dotted or escaped literal path exists in the current typed input, including null values.</summary>
     public bool HasNativeValue(string attribute)
     { ArgumentNullException.ThrowIfNull(attribute); return JsonValidator.HasNativeAttribute(NativeInput, attribute); }
     internal string[] BindNativeReferences(string[] references) => bindNativeParameters(references, true).Select(reference => reference ?? "").ToArray();
@@ -57,7 +59,7 @@ public sealed class JsonFieldValidationContext
     {
         var bound = bindNativeParameters(parameters, rule.IsDependent);
         return new JsonFieldValidationContext(Attribute, Value, Input, bound, Errors, message => formatNative(name, message, bound),
-            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule, NativeAttribute, NativeDateComparison, NativeDistinct);
+            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule, NativeAttribute, NativeDateComparison, NativeDistinct, ExcludeNative);
     }
     internal void FailNative(string name, string message, params string?[] parameters)
     {

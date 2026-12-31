@@ -18,6 +18,9 @@ public sealed class NativeValidatedOutputTests
     [Theory]
     [MemberData(nameof(ReferenceCases))]
     public void MatchesPinnedLaravelSelectionAndPruning(int number, string json)
+    => VerifyCase(number, json);
+
+    internal static void VerifyCase(int number, string json)
     {
         using var document = JsonDocument.Parse(json);
         var row = document.RootElement;
@@ -25,7 +28,16 @@ public sealed class NativeValidatedOutputTests
         var input = inputValue is Dictionary<string, object?> map ? map : new Dictionary<string, object?>();
         var rules = row.GetProperty("rules").ValueKind == JsonValueKind.Array ? new Dictionary<string, object[]>() : row.GetProperty("rules").EnumerateObject().ToDictionary(property => property.Name,
             property => property.Value.ValueKind == JsonValueKind.Array ? property.Value.EnumerateArray().Select(item => (object)item.GetString()!).ToArray() : property.Value.GetString()!.Split('|').Cast<object>().ToArray());
-        var validator = new FileValidator(rules);
+        var validator = new FileValidator(rules, options =>
+        {
+            if (row.TryGetProperty("templates", out var templates))
+                foreach (var property in templates.EnumerateObject()) options.Messages[property.Name] = property.Value.GetString()!;
+        });
+        if (row.TryGetProperty("exception", out var exception))
+        {
+            Assert.Equal(exception.GetString(), Assert.Throws<ArgumentException>(() => validator.Validated(input)).Message);
+            return;
+        }
         if (row.TryGetProperty("errors", out var expectedErrors))
         {
             var errors = Assert.Throws<ValidationException>(() => validator.Validated(input, row.GetProperty("prune").GetBoolean())).Errors;

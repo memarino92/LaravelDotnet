@@ -60,7 +60,7 @@ public sealed partial class JsonValidator
         public TimeZoneInfo TimeZone { get; init; } = TimeZoneInfo.Utc;
         public Func<DateTimeOffset>? ResolveNow { get; init; }
         public DateTimeOffset Now => now ??= ResolveNow?.Invoke() ?? Clock.GetUtcNow();
-        public object? NativeRoot { get; init; }
+        public object? NativeRoot { get; set; }
         public JsonElement Root { get; set; } = root;
         public Field[] Fields { get; set; } = fields;
         public ValidationMessages Messages { get; } = messages;
@@ -151,14 +151,15 @@ public sealed partial class JsonValidator
         {
             if (run.IsExcluded(resolved.Path))
             {
-                run.Root = RemoveJsonPaths(run.Root, [resolved.Path]);
+                RemoveExcludedPaths(run, [resolved.Path]);
                 run.RemovedRules.Add(JsonSerializer.Serialize(resolved.Path));
                 continue;
             }
             if (stopOnFirstFailure && run.Errors.Count > 0) break;
             ValidateField(resolved.Field, resolved.Path, ReadPath(run.Root, resolved.Path), run);
         }
-        if (run.Exclusions.Count > 0) run.Root = RemoveJsonPaths(run.Root, run.Exclusions);
+        if (run.Exclusions.Count > 0) RemoveExcludedPaths(run, run.NativeRoot is null ? run.Exclusions :
+            run.Resolved.Where(resolved => run.IsExcluded(resolved.Path)).Select(resolved => resolved.Path).ToArray());
         if (after.Length > 0)
         {
             var context = new JsonValidationContext(run.Root, run.Errors, rule =>
@@ -480,9 +481,11 @@ public sealed partial class JsonValidator
                     attribute => HasBooleanRule(ParsePath(attribute).Select(segment => segment.Name).ToArray(), run),
                     string.Join('.', path.Select(part => part.Replace(".", @"\.").Replace("*", @"\*"))),
                     (name, arguments) => DateComparisonError(new Check(DateComparisonKind(name), Others: [DateComparisonPath(DateComparisonKind(name), arguments[0] ?? "")], MessageParameters: arguments), field, path, value, run) is null,
-                    arguments => NativeDistinctPasses(nativeBinding.Path, key, nativeValue, run.NativeRoot, arguments, run.NativeDistinctValues));
+                    arguments => NativeDistinctPasses(nativeBinding.Path, key, nativeValue, run.NativeRoot, arguments, run.NativeDistinctValues),
+                    () => MarkNativeExclusion(path, run));
                 var count = errors.Count;
                 custom.Apply(context);
+                if (run.IsExcluded(path)) break;
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;
                 continue;
             }

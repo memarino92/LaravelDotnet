@@ -13,6 +13,34 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ExclusionFiltersPermitDisabledUploadsAndRejectMissingEnabledUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/optional-upload", async (HttpContext context) =>
+        {
+            calls++;
+            var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            if (input.File("photo") is not IFormFile file) return Results.Text("skipped");
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["enabled"] = ["required", "boolean"], ["photo"] = ["exclude_if:enabled,0", "required", "file"] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var disabled = new MultipartFormDataContent(); disabled.Add(new StringContent("0"), "enabled");
+        using var skipped = await client.PostAsync("/optional-upload", disabled);
+        Assert.Equal(HttpStatusCode.OK, skipped.StatusCode); Assert.Equal("skipped", await skipped.Content.ReadAsStringAsync());
+        using var missing = new MultipartFormDataContent(); missing.Add(new StringContent("1"), "enabled");
+        using var rejected = await client.PostAsync("/optional-upload", missing);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The photo field is required." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photo"]);
+        using var supplied = new MultipartFormDataContent(); supplied.Add(new StringContent("1"), "enabled"); supplied.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var accepted = await client.PostAsync("/optional-upload", supplied);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(2, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task NativeRegexRejectsInvalidCodesAndPreservesAcceptedUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

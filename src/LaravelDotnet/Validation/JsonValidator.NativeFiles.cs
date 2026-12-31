@@ -46,7 +46,7 @@ public sealed partial class JsonValidator
         var result = new Dictionary<string, object?>(StringComparer.Ordinal);
         foreach (var resolved in run.Resolved)
         {
-            if (run.IsExcluded(resolved.Path) || !TryReadNativeValue(input, resolved.Path, out var value)) continue;
+            if (run.IsExcluded(resolved.Path) || !TryReadNativeValue(run.NativeRoot, resolved.Path, out var value)) continue;
             if (value is JsonElement json) value = JsonData.ConvertJson(json);
             if (excludeUnvalidatedArrayKeys && value is not null && resolved.Field.NativePrunableArray &&
                 parents.Contains(JsonSerializer.Serialize(resolved.Path))) continue;

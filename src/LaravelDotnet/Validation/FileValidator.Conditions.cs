@@ -12,6 +12,8 @@ internal sealed partial class FilePolicy
     private static bool IsConsentPresence(string name) => name is "required_if_accepted" or "required_if_declined" or "prohibited_if_accepted" or "prohibited_if_declined";
     private static string NativeRuleName(string name) => JsonValidator.NormalizeRuleName(name) switch
     {
+        "excludeif" => "exclude_if", "excludeunless" => "exclude_unless",
+        "excludewith" => "exclude_with", "excludewithout" => "exclude_without",
         "bool" => "boolean", "int" => "integer",
         "dateformat" => "date_format", "dateequals" => "date_equals",
         "beforeorequal" => "before_or_equal", "afterorequal" => "after_or_equal",
