@@ -7,6 +7,8 @@ public sealed partial class JsonValidator
     internal JsonValidator WithNativeProtectedAttributes() => new(this, nativeProtectedAttributes: true);
     internal JsonValidator CombineNativeFields(IEnumerable<JsonValidator> parts) => new(this, parts);
     internal JsonValidator SelectField(int index) => new(this, index);
+    internal JsonValidator WithFieldPath(string attribute) => new(this, attribute);
+    private JsonValidator(JsonValidator source, string attribute) : this(source) { fields = [source.fields.Single() with { Path = ParsePath(attribute) }]; }
     private JsonValidator(JsonValidator source, int index) : this(source) { fields = [source.fields[index]]; }
     private JsonValidator(JsonValidator source, IEnumerable<JsonValidator> parts) : this(source) { fields = parts.SelectMany(part => part.fields).ToArray(); }
     private JsonValidator(JsonValidator source, bool nativeProtectedAttributes) : this(source) { this.nativeProtectedAttributes = nativeProtectedAttributes; }

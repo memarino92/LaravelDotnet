@@ -4,7 +4,7 @@ using LaravelDotnet.Support;
 namespace LaravelDotnet.Validation;
 
 /// <summary>Composes content and metadata checks for ASP.NET Core uploaded files.</summary>
-public sealed class FileValidationRule
+public sealed class FileValidationRule : INativeValidationRule
 {
     private static object? defaultPolicy;
     public static FileValidationRule Default() => Volatile.Read(ref defaultPolicy) switch
@@ -96,6 +96,32 @@ public sealed class FileValidationRule
         return rules.ToArray();
     }
     public bool Passes(object? value) => new FileValidator(new Dictionary<string, FileValidationRule> { ["file"] = this }).Validate(new Dictionary<string, object?> { ["file"] = value }).Count == 0;
+    /// <summary>Snapshots this policy for registration in a mixed native rule array or nested alternative.</summary>
+    public JsonValidationRule ToJsonRule(Action<JsonValidationOptions>? configure = null)
+    {
+        var declarations = NativeValidationDeclarations.Capture(BuildRules());
+        var isRequired = required; var isSometimes = sometimes; var name = image ? "image_file" : "file";
+        var configuration = new JsonValidator(new Dictionary<string, string> { ["file"] = "string" }, configure);
+        var jsonChild = new Lazy<JsonValidator>(() => configuration.WithNativePolicy(declarations, NativeValidationServices.Default).WithNativeProtectedAttributes());
+        void Validate(JsonFieldValidationContext context, JsonValidator child)
+        {
+            var missing = context.NativeInput is null ? context.Value.ValueKind == System.Text.Json.JsonValueKind.Undefined : !context.HasNativeValue(context.NativeAttribute);
+            if (isSometimes && missing) return;
+            var errors = context.NativeInput is not null ? context.ValidateUsing(child) : context.ValidateNativeBranch!(child.WithFieldPath(context.NativeAttribute),
+                Arr.Entries(JsonData.ConvertJson(context.Input)!).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal));
+            context.ForwardNativeClass(errors, name, typeof(FileValidationRule).FullName!);
+        }
+        return new JsonValidationRule(context => Validate(context, jsonChild.Value), implicitRule: isRequired)
+        {
+            MessageName = "file",
+            BindNative = compiler =>
+            {
+                var child = compiler(declarations, configuration).WithNativeProtectedAttributes();
+                return new JsonValidationRule(context => Validate(context, child), implicitRule: isRequired) { MessageName = "file" };
+            }
+        };
+    }
+    JsonValidationRule INativeValidationRule.SnapshotNativeRule() => ToJsonRule();
     private static string Text(Bound bound) => bound.Value == 0 && decimal.GetBits(bound.Value)[3] < 0 ? "-0" : bound.Value.ToString("G29", CultureInfo.InvariantCulture);
     private static Bound ConvertSize(string size)
     {

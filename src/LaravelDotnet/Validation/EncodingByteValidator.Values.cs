@@ -38,6 +38,8 @@ internal sealed partial class EncodingByteValidator
             }
             return true;
         }
+        if (!value.GetType().IsValueType && value is not string && value.GetType().GetMethod(nameof(ToString), Type.EmptyTypes)?.DeclaringType != typeof(object))
+            return CheckText(value.ToString() ?? "");
         return value switch
         {
             string text => CheckText(text),

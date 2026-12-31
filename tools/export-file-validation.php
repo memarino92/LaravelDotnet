@@ -100,6 +100,7 @@ class FileCases
     }
     private function record($value, string $declaration, RecordingValidator $validator, bool $missing = false, ?\Throwable $exception = null): void
     {
+        if (function_exists(__NAMESPACE__.'\\observeNativeFilePolicy')) observeNativeFilePolicy($this->method, $validator, $exception);
         $isFile = $value instanceof \Symfony\Component\HttpFoundation\File\File;
         $this->rows[] = ['source' => $this->method, 'file' => $isFile,
             'value' => $isFile ? ['name' => $value instanceof SymfonyUpload ? $value->getClientOriginalName() : $value->getFilename(), 'bytes' => $value->getSize()] : $value,

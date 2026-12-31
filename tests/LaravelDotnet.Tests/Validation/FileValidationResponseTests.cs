@@ -1244,6 +1244,28 @@ public sealed class FileValidationResponseTests
     }
 
     [Fact]
+    public async Task NativeFilePolicyObjectsEnforceMetadataAndPreserveContent()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/policy-upload", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            using var reader = new StreamReader(Assert.IsAssignableFrom<IFormFile>(input.File("document")).OpenReadStream());
+            return Results.Text(await reader.ReadToEndAsync(context.RequestAborted));
+        }).WithFileValidation(new Dictionary<string, object[]> { ["document"] = [new FileValidationRule().Required().Extensions("txt").Encoding("UTF-8").Max(1)] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = new MultipartFormDataContent(); invalid.Add(new StringContent("original"), "document", "bad.jpg");
+        using var rejected = await client.PostAsync("/policy-upload", invalid);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls);
+        Assert.Equal(new[] { "The document field must have one of the following extensions: txt." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["document"]);
+        using var valid = new MultipartFormDataContent(); valid.Add(new StringContent("original"), "document", "good.txt");
+        using var accepted = await client.PostAsync("/policy-upload", valid);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task NativeAlternativesRetainUploadsAndRejectBeforeHandlers()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
