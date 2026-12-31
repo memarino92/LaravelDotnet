@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   routing:
-    runs-on: ubuntu-24.04
+    runs-on: windows-2025
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -24,7 +24,10 @@ jobs:
         run: composer install --working-dir=tools/reference-validation --no-interaction --no-progress --prefer-dist --no-scripts
       - name: Verify Laravel fixtures
         shell: pwsh
-        run: ./tools/fixtures.ps1 -Check
+        run: |
+          clang --version
+          node --version
+          ./tools/fixtures.ps1 -Check
       - run: dotnet restore --locked-mode
       - run: dotnet test --no-restore -c Release
       - name: Verify package contents

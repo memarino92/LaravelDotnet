@@ -37,12 +37,12 @@ public sealed class StringableTests
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "stringable.json")));
         var eol = fixture.RootElement.GetProperty("phpEol").GetString()!;
-        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetRawText(), eol];
+        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetRawText(), eol, fixture.RootElement.GetProperty("phpPathStyle").GetString()!];
     }
 
     [Theory]
     [MemberData(nameof(ReferenceCases))]
-    public void PinnedStringableMethods(string source, string json, string encodedEol)
+    public void PinnedStringableMethods(string source, string json, string encodedEol, string pathStyle)
     {
         using var fixture = JsonDocument.Parse(json);
         var instances = new Dictionary<int, Stringable>();
@@ -108,6 +108,7 @@ public sealed class StringableTests
             if (expected.ValueKind is JsonValueKind.True or JsonValueKind.False) { Assert.Equal(expected.GetBoolean(), actual); return; }
             if (expected.ValueKind == JsonValueKind.Number) { Assert.Equal(expected.GetInt64(), Convert.ToInt64(actual, CultureInfo.InvariantCulture)); return; }
             var type = expected.GetProperty("type").GetString();
+            if (actual is System.Runtime.CompilerServices.ITuple tuple) actual = Enumerable.Range(0, tuple.Length).Select(index => tuple[index]).ToArray();
             if (type == "float") { Assert.Equal(System.Buffers.Binary.BinaryPrimitives.ReadInt64LittleEndian(Convert.FromBase64String(expected.GetProperty("bits").GetString()!)), BitConverter.DoubleToInt64Bits(Assert.IsType<double>(actual))); return; }
             if (type is "bytes" or "stringable")
             {
@@ -135,6 +136,7 @@ public sealed class StringableTests
                 var receiver = instances[id];
                 var method = step.GetProperty("method").GetString()!;
                 var arguments = step.GetProperty("arguments").EnumerateArray().Select(argument => (argument.GetProperty("key").GetString()!, Decode(argument.GetProperty("value")))).ToArray();
+                if (method is "basename" or "dirname" or "classBasename") arguments = [..arguments, ("style", Enum.Parse<StringPathStyle>(pathStyle))];
                 var actual = method is "__toString" or "toString" ? receiver.ToBytes() : Invoke(receiver, method, arguments);
                 var result = step.GetProperty("result");
                 Compare(result, actual);

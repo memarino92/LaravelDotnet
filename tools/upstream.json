@@ -1185,6 +1185,20 @@
         "src/Illuminate/Support/Str.php": "4b66dbc1fa0f7dbf44a452e31c0433e10ac731df3a190d45c5dd28fa8b827c79",
         "tests/Support/SupportStrTest.php": "0f98e271a84e3f94ecfecd666c75a79fd3fa99ece23dfaff1827ea6a37615655"
       }
+    },
+    "windows-path-letters": {
+      "exporter": "export-windows-path-letters.php",
+      "destination": "../src/LaravelDotnet/Support/windows-path-letters.json",
+      "files": {}
+    },
+    "stringable-paths": {
+      "reference": true,
+      "dependency": "mbstring",
+      "exporter": "export-stringable-paths.php",
+      "files": {
+        "ext/standard/string.c": "96a15293eaa1237e175616623a99a263b79128e55131a88d9c32b4a29cc15c29",
+        "Zend/zend_compile.c": "a3caeefebc6321ebe8241928ec5786255138127b0946d193db60a20aa43c9fe5"
+      }
     }
   }
 }

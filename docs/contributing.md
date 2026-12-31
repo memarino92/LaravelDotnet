@@ -18,13 +18,15 @@ The same generator emits the 24 `Rule` factory methods in `Rule.Parameterized.cs
 
 The six macro host APIs come from `tools/generate-macro-hosts.py`; generate after changing its template and use `--check` to detect stale output. The local completion gate runs this check. `tools/fixtures.ps1 -Suite macroable [-Check]` replays all original Macroable tests while observing the actual trait, including protected mixins, default arguments and the checked static-closure binding fallback. C# receiver scope uses the explicit `MacroContext` adapter documented in [macros](macros.md).
 
-Stringable forwarding methods and the PHP observation inventory come from `tools/generate-stringable.py`. Generate after changing its definitions and use `--check` to verify deterministic output. The local completion gate checks this generator. The `stringable` fixture replays 123 complete original test methods plus callback, scalar-conversion and byte-offset scenarios; see [fluent strings](stringable.md) for the current scope and CLR adaptations.
+Stringable forwarding methods and the PHP observation inventory come from `tools/generate-stringable.py`. Generate after changing its definitions and use `--check` to verify deterministic output. The local completion gate checks this generator. The `stringable` fixture replays 127 complete original test methods plus callback, scalar-conversion and byte-offset scenarios; see [fluent strings](stringable.md) for the current scope and CLR adaptations.
 
 The `stringable-splitting` fixture checks literal, chunk and regex splitting through the actual pinned facade, including every leading byte, capture/offset flags, empty matches, limits and diagnostic cases. Its exporter writes one compact case per line for review. Regenerate or check it with `tools/fixtures.ps1 -Suite stringable-splitting [-Check]`.
 
 The `string-regex` fixture executes both original static Match and IsMatch methods, then adds capture-column, byte, modifier and partial-error matrices. Check it with `tools/fixtures.ps1 -Suite string-regex -Check`; the shared Stringable fixture also replays its complete Match method. See [regex extraction](string-regex.md) for API return types and nullable/raw-byte adaptations.
 
 The `string-regex-replacement` fixture replays the original static replacement method and captures delegate arguments/results across template, limit, array and byte matrices. Regenerate or check it with `tools/fixtures.ps1 -Suite string-regex-replacement [-Check]`. Stringable also replays its full original replacement method through the shared callback observer.
+
+Path fixtures use native Windows PHP observations and pinned Unix C routines compiled to WebAssembly. Generate/check `windows-path-letters`, then `stringable-paths`, with the pinned Windows PHP runtime, LLVM clang and Node.js. The manual workflow uses Windows for these observations; the checked-in .NET tests cover both styles on any host. See [path names](string-paths.md) for the exact contract and dependencies.
 
 ## Verify the distributable package
 
