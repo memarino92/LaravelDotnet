@@ -21,6 +21,7 @@ function queryArguments($arguments) {
     return $arguments;
 }
 $queryNames=['all','get','decode','value','toArray','__toString','has','exists','missing','hasAny','filled','isNotFilled','anyFilled','string','str','integer','float','boolean','clamp','only','except','array','collect','whenHas','whenFilled','whenMissing'];
+if ($uriIdentifierReplay ?? false) $queryNames=[...$queryNames,'uuid','ulid','enum','enums','whenEnum'];
 $declaration='namespace LaravelDotnetReference; class ObservedQuery extends \\Illuminate\\Support\\UriQueryString {';
 foreach ($queryNames as $name) {
     $reflection=new \ReflectionMethod(\Illuminate\Support\UriQueryString::class,$name); $return='';
@@ -30,6 +31,7 @@ foreach ($queryNames as $name) {
     $declaration.='public function '.$name.'('.$args.')'.$return.' { '.$prepare.'return observe($this,"'.$name.'",'.$invoke.',fn()=>parent::'.$name.'(...'.$invoke.')); }';
 }
 $declaration.='}'; eval($declaration);
+if ($uriIdentifierReplay ?? false) return;
 $methods=['test_basic_uri_interactions','test_complicated_query_string_parsing','test_uri_building','test_complicated_query_string_manipulation','test_query_strings_with_dots_can_be_replaced_or_merged_consistently','test_query_strings_with_asterisks_are_treated_as_literal_keys','test_with_query_if_missing_treats_asterisks_as_literal_keys','test_decoding_the_entire_uri','test_decoding_the_entire_uri_preserves_the_fragment','test_with_query_if_missing','test_with_query_prevents_empty_query_string','test_exists_method','test_has_method','test_has_any_method','test_filled_method','test_is_not_filled_method','test_any_filled_method','test_missing_method','test_array_method','test_collect_method','test_only_method','test_except_method','test_str_method','test_string_method','test_boolean_method','test_integer_method','test_float_method','test_clamp_method','test_when_has_method','test_when_filled_method','test_when_missing_method'];
 $cases=[];
 foreach ($methods as $method) {

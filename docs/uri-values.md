@@ -41,10 +41,24 @@ source.PushOntoQuery("tags", new[] { "first", "second" })
 
 Query data access includes `All`, `Get`, `Has`, `Exists`, `Missing`, `HasAny`, `Filled`, `IsNotFilled`, `AnyFilled`, `Only`, `Except`, `Array` and `Collect`. `Get` expands wildcard paths and `{first}`/`{last}`; prefix those special segments with `\` to read a literal key. Existence checks use literal asterisks and prioritize exact dotted keys, while `Get` traverses dotted paths. `Only` follows `Get`; `All(keys)` follows Laravel's exact-key selection. `String`/`Str` return fluent strings. `Integer`, `Float`, `Boolean` and `Clamp` share the framework's PHP conversions and strict validation. Numeric and boolean `OrElse` overloads accept lazy fallbacks; `String`/`Get` accept `Func<object?>` fallbacks. `WhenHas`, `WhenFilled` and `WhenMissing` return the callback result or the query receiver according to Laravel's truthiness rules. Parsed arrays are fresh snapshots, including binary values.
 
-Date/interval and identifier/enum query accessors, URL-generator factories, redirect response integration and URI trait hooks remain subsequent porting work. `RawQuery` exposes the encoded query component directly.
+`Uuid(key)` returns a nullable `Guid`; `Ulid(key)` returns the framework's nullable `Ulid` value. Missing or empty values return null. Malformed nonempty identifiers throw `FormatException`. Nested keys use the same traversal rules as other query accessors.
+
+`Enum<T>(key, fallback)` and `Enums<T>(key)` read declared enum members. String-backed members use `JsonStringEnumMemberName` attributes, following the framework's existing enum convention; other CLR enums use their integer backing values. `Enums` retains the keys of valid members, including members backed by zero. `Enum` accepts a lazy fallback overload. `WhenEnum<T>` passes the matched member to a callback and follows the other conditional accessors' return rules. Runtime `Type` overloads provide the same behavior; non-enum types return the fallback or an empty result, without converting the input. CLR enums always have an integer backing type, so PHP unit enums are represented as unsupported types in the reference replay. Unmatched backing values return the fallback; an incompatible backing type throws `ArgumentException`, matching PHP's type-error path. Integer-backed lookups accept numeric strings with PHP's integer/float-string coercion and signed 64-bit bounds. Empty values use the fallback even for an enum member backed by an empty string.
+
+```csharp
+var query = UriValue.Of("/?state=active&days[work]=1&days[rest]=0").Query();
+query.Enum<State>("state");
+query.Enums<DayOfWeek>("days"); // work: Monday, rest: Sunday
+
+enum State { [JsonStringEnumMemberName("active")] Active, [JsonStringEnumMemberName("closed")] Closed }
+```
+
+Date/interval query accessors, URL-generator factories, redirect response integration and URI trait hooks remain subsequent porting work. `RawQuery` exposes the encoded query component directly.
 
 The `uri-values` suite records complete original methods for empty values, origins, fragments, fluent conversion, segments and authority backslashes, plus constructor/component matrices. The `stringable` suite replays the complete original `testToUri`. Coverage includes all byte values, all registered schemes, immutable component changes, URI state validation, encoded hosts, Unicode, IPvFuture/IPv6 zones and special-scheme inputs. CLR checks cover subclass/copy semantics, JSON, HTML, strict text boundaries and raw query decoding.
 
 `uri-schemes` generates the embedded default-port/type/origin table from pinned League URI source. Regenerate or verify with `./tools/fixtures.ps1 -Suite <name> -Php <pinned-php> [-Check]`. The URI exporter requires PHP 8.4.29, verifies the installed Laravel source and League URI commit, and runs the original assertions. Host IDN conversion uses .NET's `IdnMapping`. League URI 7.10.1 and its URI interfaces retain their [MIT notices](../LICENSE.uri.md); Laravel's notice is also included in the package.
 
 `uri-query` covers 804 parsing cases, including every byte in scalar values and root/nested keys. `uri-query-interactions` runs 31 complete original Laravel methods and additional lookup/update/push matrices, with all-byte scalar access, lazy fallback calls and conditional callback inputs. It checks installed URI/query/trait/parser sources against their pins. CLR checks also cover binary-key updates, route models, independent snapshots and subclass factories. PHP's array-to-string warnings in nested-list uniqueness cases are recorded with the reference observations; the resulting string-comparison behavior is preserved.
+
+`uri-query-identifiers` adds all five original UUID/ULID/enum methods, plus nested identifiers, enum byte values, numeric coercion/overflow and keyed enum arrays. Its 376 scenarios record PHP's float-string precision notices while checking the resulting enum value or type error. CLR tests cover the generic APIs, zero-valued members, lazy fallbacks and runtime types.

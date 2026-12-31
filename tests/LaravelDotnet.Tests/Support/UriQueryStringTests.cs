@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using LaravelDotnet.Support;
 using LaravelDotnet.Routing;
 using Xunit;
@@ -9,6 +10,22 @@ namespace LaravelDotnet.Tests.Support;
 
 public sealed class UriQueryStringTests
 {
+    [Fact]
+    public void GenericEnumsPreserveZeroMembersAndEvaluateFallbacksLazily()
+    {
+        var query = new UriValue("/?value=A&values[one]=A&values[two]=invalid&zero=0&bad=word").Query();
+        Assert.Equal(TestStringBackedEnum.A, query.Enum<TestStringBackedEnum>("value", () => throw new InvalidOperationException()));
+        Assert.Equal(TestIntegerBackedEnum.zero, query.Enum<TestIntegerBackedEnum>("zero"));
+        Assert.Equal(new Dictionary<string, TestStringBackedEnum> { ["one"] = TestStringBackedEnum.A }, query.Enums<TestStringBackedEnum>("values"));
+        var calls = 0;
+        Assert.Equal(TestStringBackedEnum.B, query.Enum<TestStringBackedEnum>("missing", () => { calls++; return TestStringBackedEnum.B; }));
+        Assert.Equal(1, calls);
+        Assert.Equal("zero", query.WhenEnum<TestIntegerBackedEnum>("zero", value => value.ToString()));
+        Assert.Same(query, query.WhenEnum<TestIntegerBackedEnum>("zero", _ => false));
+        Assert.Throws<ArgumentException>(() => query.Enum<TestIntegerBackedEnum>("bad"));
+        Assert.Equal("unsupported", query.Enum("value", typeof(object), "unsupported"));
+        Assert.Empty(query.Enums("values", typeof(object)));
+    }
     [Fact]
     public void UpdatesPreserveRawKeysModelsAndTheSubclassFactory()
     {
@@ -43,8 +60,11 @@ public sealed class UriQueryStringTests
     }
     public static IEnumerable<object[]> Interactions()
     {
-        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "uri-query-interactions.json")));
-        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
+        foreach (var name in new[] { "uri-query-interactions", "uri-query-identifiers" })
+        {
+            using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name + ".json")));
+            foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
+        }
     }
     [Theory]
     [MemberData(nameof(Interactions))]
@@ -67,8 +87,16 @@ public sealed class UriQueryStringTests
             var receiver = instances[id];
             if (step.TryGetProperty("error", out var error))
             {
-                Assert.Equal("InvalidArgumentException", error.GetString());
-                Assert.Throws<ArgumentException>(() => Invoke((UriQueryString)receiver, method, arguments));
+                if (method is "uuid" or "ulid")
+                {
+                    Assert.Contains(error.GetString(), new[] { "InvalidArgumentException", "Ramsey\\Uuid\\Exception\\InvalidUuidStringException", "Symfony\\Component\\Uid\\Exception\\InvalidArgumentException" });
+                    Assert.Throws<FormatException>(() => Invoke((UriQueryString)receiver, method, arguments));
+                }
+                else
+                {
+                    Assert.Contains(error.GetString(), new[] { "InvalidArgumentException", "TypeError" });
+                    Assert.Throws<ArgumentException>(() => Invoke((UriQueryString)receiver, method, arguments));
+                }
                 continue;
             }
             var result = receiver is UriValue value ? UriValueTests.Invoke(value, method, arguments) : Invoke((UriQueryString)receiver, method, arguments);
@@ -104,9 +132,25 @@ public sealed class UriQueryStringTests
             "whenHas" => query.WhenHas((string)arguments[0]!, value => ((CallbackProbe)arguments[1]!).Call(value), arguments.Length > 2 ? () => ((CallbackProbe)arguments[2]!).Call() : null),
             "whenFilled" => query.WhenFilled((string)arguments[0]!, value => ((CallbackProbe)arguments[1]!).Call(value), arguments.Length > 2 ? () => ((CallbackProbe)arguments[2]!).Call() : null),
             "whenMissing" => query.WhenMissing((string)arguments[0]!, value => ((CallbackProbe)arguments[1]!).Call(value), arguments.Length > 2 ? () => ((CallbackProbe)arguments[2]!).Call() : null),
+            "uuid" => query.Uuid((string)arguments[0]!), "ulid" => query.Ulid((string)arguments[0]!),
+            "enum" => query.Enum((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!), arguments.Length > 2 ? arguments[2] is CallbackProbe enumFallback ? new Func<object?>(() => enumFallback.Call()) : arguments[2] : null),
+            "enums" => query.Enums((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!)),
+            "whenEnum" => query.WhenEnum((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!), value => ((CallbackProbe)arguments[2]!).Call(value), arguments.Length > 3 ? () => ((CallbackProbe)arguments[3]!).Call() : null),
             _ => throw new InvalidOperationException("Unknown query operation: " + method)
         };
     }
+    internal static Type ReferenceEnumType(string name) => name.Split('\\')[^1] switch
+    {
+        "TestStringBackedEnum" => typeof(TestStringBackedEnum),
+        "TestIntegerBackedEnum" => typeof(TestIntegerBackedEnum),
+        "TestEmptyStringBackedEnum" => typeof(TestEmptyStringBackedEnum),
+        // CLR enums all have an underlying integer. A non-enum type represents PHP's unsupported unit enum.
+        "TestEnum" => typeof(object),
+        _ => throw new InvalidOperationException("Unknown reference enum type: " + name)
+    };
+    private enum TestStringBackedEnum { [JsonStringEnumMemberName("A")] A, [JsonStringEnumMemberName("B")] B }
+    private enum TestIntegerBackedEnum { minus_1 = -1, zero = 0, plus_1 = 1 }
+    private enum TestEmptyStringBackedEnum { [JsonStringEnumMemberName("")] Empty }
     private sealed class CallbackProbe(JsonElement observation)
     {
         private int calls;
