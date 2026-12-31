@@ -4,7 +4,7 @@ Copyright (c) 2020-present Fabien Potencier
 Includes handler/label conventions from Symfony VarDumper v8.2.3,
 commit ed72342217888314fc29dd200b119a49cc9be73e.
 
-Includes the default redirect response template and header conventions from
+Includes query normalization, the default redirect response template and header conventions from
 Symfony HttpFoundation v8.2.3, commit 05abdb74eecea2528f001bcd8fb710f6de8483b5.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

@@ -190,3 +190,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `request-temporal` replays the complete original HTTP request date and interval methods with the shared temporal value matrix. Installed request/input trait sources are hash-checked alongside Carbon sources; integration tests exercise body/query precedence through the public request reader.
 
 `request-enums` ports the complete original request enum/list/conditional methods and a native backing-value matrix. Conversion errors are checked independently of unmatched enum values. Public reader integration verifies lazy defaults, nested input, query/body precedence and updates.
+
+`request-uri` replays the complete original HTTP full-URL methods and records immutable URI creation from the same requests. Its matrices include every byte, malformed brackets, binary names, query collisions, PHP array append boundaries and input limits. Symfony Request/HeaderUtils sources are pinned and hash-checked, and their MIT notice remains packaged.
