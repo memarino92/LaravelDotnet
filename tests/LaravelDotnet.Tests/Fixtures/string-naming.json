@@ -1,0 +1,3232 @@
+{
+    "originalMethods": [
+        "testStudly",
+        "testPascal",
+        "testCamel",
+        "testSnake",
+        "testKebab"
+    ],
+    "originalAssertions": 61,
+    "cases": [
+        {
+            "method": "studly",
+            "text": "laravel_p_h_p_framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "LaravelPHPFramework"
+        },
+        {
+            "method": "studly",
+            "text": "laravel_php_framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "LaravelPhpFramework"
+        },
+        {
+            "method": "studly",
+            "text": "laravel-phP-framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "LaravelPhPFramework"
+        },
+        {
+            "method": "studly",
+            "text": "laravel  -_-  php   -_-   framework   ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "LaravelPhpFramework"
+        },
+        {
+            "method": "studly",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "studly",
+            "text": "foo_bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "studly",
+            "text": "foo_bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "studly",
+            "text": "foo-barBaz",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBarBaz"
+        },
+        {
+            "method": "studly",
+            "text": "foo-bar_baz",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBarBaz"
+        },
+        {
+            "method": "studly",
+            "text": "\u00f6ffentliche-\u00fcberraschungen",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u00d6ffentliche\u00dcberraschungen"
+        },
+        {
+            "method": "studly",
+            "text": "\u2764 multi-byte\u2606",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u2764MultiByte\u2606"
+        },
+        {
+            "method": "studly",
+            "text": "laravel\u00a0rocks!",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "LaravelRocks!"
+        },
+        {
+            "method": "studly",
+            "text": "CBOR",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "Cbor"
+        },
+        {
+            "method": "studly",
+            "text": "FMLS",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "Fmls"
+        },
+        {
+            "method": "studly",
+            "text": "ALL_CAPS",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "AllCaps"
+        },
+        {
+            "method": "studly",
+            "text": "AllJersey",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "AllJersey"
+        },
+        {
+            "method": "studly",
+            "text": "all_jersey",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "AllJersey"
+        },
+        {
+            "method": "studly",
+            "text": "foo_bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "laravel_php_framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "LaravelPhpFramework"
+        },
+        {
+            "method": "pascal",
+            "text": "laravel-php-framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "LaravelPhpFramework"
+        },
+        {
+            "method": "pascal",
+            "text": "laravel  -_-  php   -_-   framework   ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "LaravelPhpFramework"
+        },
+        {
+            "method": "pascal",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo_bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo_bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo-barBaz",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBarBaz"
+        },
+        {
+            "method": "pascal",
+            "text": "foo-bar_baz",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBarBaz"
+        },
+        {
+            "method": "pascal",
+            "text": "\u00f6ffentliche-\u00fcberraschungen",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u00d6ffentliche\u00dcberraschungen"
+        },
+        {
+            "method": "camel",
+            "text": "Laravel_p_h_p_framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravelPHPFramework"
+        },
+        {
+            "method": "camel",
+            "text": "Laravel_php_framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravelPhpFramework"
+        },
+        {
+            "method": "camel",
+            "text": "Laravel-phP-framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravelPhPFramework"
+        },
+        {
+            "method": "camel",
+            "text": "Laravel  -_-  php   -_-   framework   ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravelPhpFramework"
+        },
+        {
+            "method": "camel",
+            "text": "FooBar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBar"
+        },
+        {
+            "method": "camel",
+            "text": "foo_bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBar"
+        },
+        {
+            "method": "camel",
+            "text": "foo_bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBar"
+        },
+        {
+            "method": "camel",
+            "text": "Foo-barBaz",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBarBaz"
+        },
+        {
+            "method": "camel",
+            "text": "foo-bar_baz",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBarBaz"
+        },
+        {
+            "method": "camel",
+            "text": "",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "camel",
+            "text": "LARAVEL_PHP_FRAMEWORK",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "lARAVELPHPFRAMEWORK"
+        },
+        {
+            "method": "camel",
+            "text": "   laravel   php   framework   ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravelPhpFramework"
+        },
+        {
+            "method": "camel",
+            "text": "foo1_bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo1Bar"
+        },
+        {
+            "method": "camel",
+            "text": "1 foo bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "1FooBar"
+        },
+        {
+            "method": "camel",
+            "text": "\u00dcber uns",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u00fcberUns"
+        },
+        {
+            "method": "camel",
+            "text": "\u00e9mile_zola",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u00e9mileZola"
+        },
+        {
+            "method": "camel",
+            "text": "\u00c9lan-vital",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u00e9lanVital"
+        },
+        {
+            "method": "snake",
+            "text": "LaravelPHPFramework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel_p_h_p_framework"
+        },
+        {
+            "method": "snake",
+            "text": "LaravelPhpFramework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel_php_framework"
+        },
+        {
+            "method": "snake",
+            "text": "LaravelPhpFramework",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "laravel php framework"
+        },
+        {
+            "method": "snake",
+            "text": "Laravel Php Framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel_php_framework"
+        },
+        {
+            "method": "snake",
+            "text": "Laravel    Php      Framework   ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel_php_framework"
+        },
+        {
+            "method": "snake",
+            "text": "LaravelPhpFramework",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "laravel__php__framework"
+        },
+        {
+            "method": "snake",
+            "text": "LaravelPhpFramework_",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel_php_framework_"
+        },
+        {
+            "method": "snake",
+            "text": "laravel php Framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel_php_framework"
+        },
+        {
+            "method": "snake",
+            "text": "laravel php FrameWork",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel_php_frame_work"
+        },
+        {
+            "method": "snake",
+            "text": "foo-bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo-bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo-Bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo-_bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo_Bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo__bar"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "kebab",
+            "text": "LaravelPhpFramework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel-php-framework"
+        },
+        {
+            "method": "kebab",
+            "text": "Laravel Php Framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel-php-framework"
+        },
+        {
+            "method": "kebab",
+            "text": "Laravel \u2764 Php Framework",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "laravel\u2764-php-framework"
+        },
+        {
+            "method": "kebab",
+            "text": "",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "studly",
+            "text": "",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "studly",
+            "text": "",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "pascal",
+            "text": "",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "pascal",
+            "text": "",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "camel",
+            "text": "",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "kebab",
+            "text": "",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": ""
+        },
+        {
+            "method": "snake",
+            "text": "",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": ""
+        },
+        {
+            "method": "studly",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "studly",
+            "text": "fooBar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "fooBar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "camel",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBar"
+        },
+        {
+            "method": "kebab",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo-bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo_bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "foo__bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "foo-bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "foo bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "fooobar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "fooobar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "fooobar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "foo\\bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "fobar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "fo2bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "foo\ud83d\ude00bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "foo$bar"
+        },
+        {
+            "method": "snake",
+            "text": "fooBar",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "fooobar"
+        },
+        {
+            "method": "studly",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "XMLHTTPREQUEST"
+        },
+        {
+            "method": "studly",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "XmlHttpRequest"
+        },
+        {
+            "method": "pascal",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "XMLHTTPREQUEST"
+        },
+        {
+            "method": "pascal",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "XmlHttpRequest"
+        },
+        {
+            "method": "camel",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "xMLHTTPREQUEST"
+        },
+        {
+            "method": "kebab",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "x-m-l_-h-t-t-p_-r-e-q-u-e-s-t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "x_m_l__h_t_t_p__r_e_q_u_e_s_t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "x__m__l___h__t__t__p___r__e__q__u__e__s__t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "x-m-l_-h-t-t-p_-r-e-q-u-e-s-t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "x m l_ h t t p_ r e q u e s t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "xml_http_request"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "xxmml__hhttttp__rreeqquueesst"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "xml_http_request"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "xxmml__hhttttp__rreeqquueesst"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "xxmml__hhttttp__rreeqquueesst"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "x\\m\\l_\\h\\t\\t\\p_\\r\\e\\q\\u\\e\\s\\t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "lpt"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "22l2222p2222222t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "x\ud83d\ude00m\ud83d\ude00l_\ud83d\ude00h\ud83d\ude00t\ud83d\ude00t\ud83d\ude00p_\ud83d\ude00r\ud83d\ude00e\ud83d\ude00q\ud83d\ude00u\ud83d\ude00e\ud83d\ude00s\ud83d\ude00t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "x$m$l_$h$t$t$p_$r$e$q$u$e$s$t"
+        },
+        {
+            "method": "snake",
+            "text": "XML_HTTP_REQUEST",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "xxmml__hhttttp__rreeqquueesst"
+        },
+        {
+            "method": "studly",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "SsetaValue"
+        },
+        {
+            "method": "studly",
+            "text": "\u00dfeta_value",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "SsetaValue"
+        },
+        {
+            "method": "pascal",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "SsetaValue"
+        },
+        {
+            "method": "pascal",
+            "text": "\u00dfeta_value",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "SsetaValue"
+        },
+        {
+            "method": "camel",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "ssetaValue"
+        },
+        {
+            "method": "kebab",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "snake",
+            "text": "\u00dfeta_value",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "\u00dfeta_value"
+        },
+        {
+            "method": "studly",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FfirstWord"
+        },
+        {
+            "method": "studly",
+            "text": "\ufb03rst_word",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FfirstWord"
+        },
+        {
+            "method": "pascal",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FfirstWord"
+        },
+        {
+            "method": "pascal",
+            "text": "\ufb03rst_word",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FfirstWord"
+        },
+        {
+            "method": "camel",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "ffirstWord"
+        },
+        {
+            "method": "kebab",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ufb03rst_word",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "\ufb03rst_word"
+        },
+        {
+            "method": "studly",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u0130STANBULTEST"
+        },
+        {
+            "method": "studly",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "\u0130STANBULTest"
+        },
+        {
+            "method": "pascal",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u0130STANBULTEST"
+        },
+        {
+            "method": "pascal",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "\u0130STANBULTest"
+        },
+        {
+            "method": "camel",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "i\u0307STANBULTEST"
+        },
+        {
+            "method": "kebab",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "i\u0307-s-t-a-n-b-u-l_-t-e-s-t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "i\u0307_s_t_a_n_b_u_l__t_e_s_t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "i\u0307__s__t__a__n__b__u__l___t__e__s__t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "i\u0307-s-t-a-n-b-u-l_-t-e-s-t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "i\u0307 s t a n b u l_ t e s t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "i\u0307stanbul_test"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "i\u0307i\u0307ssttaannbbuul__tteesst"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "i\u0307stanbul_test"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "i\u0307i\u0307ssttaannbbuul__tteesst"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "i\u0307i\u0307ssttaannbbuul__tteesst"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "i\u0307\\s\\t\\a\\n\\b\\u\\l_\\t\\e\\s\\t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "lt"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "2222222l2222t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "i\u0307\ud83d\ude00s\ud83d\ude00t\ud83d\ude00a\ud83d\ude00n\ud83d\ude00b\ud83d\ude00u\ud83d\ude00l_\ud83d\ude00t\ud83d\ude00e\ud83d\ude00s\ud83d\ude00t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "i\u0307$s$t$a$n$b$u$l_$t$e$s$t"
+        },
+        {
+            "method": "snake",
+            "text": "\u0130STANBUL_TEST",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "i\u0307i\u0307ssttaannbbuul__tteesst"
+        },
+        {
+            "method": "studly",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "A\u03a3ATest"
+        },
+        {
+            "method": "studly",
+            "text": "A\u03a3A Test",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "A\u03a3ATest"
+        },
+        {
+            "method": "pascal",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "A\u03a3ATest"
+        },
+        {
+            "method": "pascal",
+            "text": "A\u03a3A Test",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "A\u03a3ATest"
+        },
+        {
+            "method": "camel",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a\u03a3ATest"
+        },
+        {
+            "method": "kebab",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a\u03c2-a-test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a\u03c2_a_test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "a\u03c2__a__test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "a\u03c2-a-test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "a\u03c2 a test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "a\u03c3atest"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "a\u03c3\u03c3aatest"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "a\u03c3atest"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "a\u03c3\u03c3aatest"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "a\u03c3\u03c3aatest"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "a\u03c2\\a\\test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "atest"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "a22test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "a\u03c2\ud83d\ude00a\ud83d\ude00test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "a\u03c2$a$test"
+        },
+        {
+            "method": "snake",
+            "text": "A\u03a3A Test",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "a\u03c3\u03c3aatest"
+        },
+        {
+            "method": "studly",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u017b\u00f3\u0142ta\u0141\u00f3dka"
+        },
+        {
+            "method": "studly",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "\u017b\u00f3\u0142ta\u0141\u00f3dka"
+        },
+        {
+            "method": "pascal",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u017b\u00f3\u0142ta\u0141\u00f3dka"
+        },
+        {
+            "method": "pascal",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "\u017b\u00f3\u0142ta\u0141\u00f3dka"
+        },
+        {
+            "method": "camel",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u017c\u00f3\u0142ta\u0141\u00f3dka"
+        },
+        {
+            "method": "kebab",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "snake",
+            "text": "\u017b\u00f3\u0142ta\u0141\u00f3dka",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "\u017c\u00f3\u0142ta\u0142\u00f3dka"
+        },
+        {
+            "method": "studly",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\ud83d\ude00NextWord"
+        },
+        {
+            "method": "studly",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "\ud83d\ude00NextWord"
+        },
+        {
+            "method": "pascal",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\ud83d\ude00NextWord"
+        },
+        {
+            "method": "pascal",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "\ud83d\ude00NextWord"
+        },
+        {
+            "method": "camel",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\ud83d\ude00NextWord"
+        },
+        {
+            "method": "kebab",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\ud83d\ude00-next-word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "\ud83d\ude00_next_word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "\ud83d\ude00__next__word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "\ud83d\ude00-next-word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "\ud83d\ude00 next word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "\ud83d\ude00nextword"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "\ud83d\ude00\ud83d\ude00nexttword"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "\ud83d\ude00nextword"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "\ud83d\ude00\ud83d\ude00nexttword"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "\ud83d\ude00\ud83d\ude00nexttword"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "\ud83d\ude00\\next\\word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "nexword"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "2nex2word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "\ud83d\ude00\ud83d\ude00next\ud83d\ude00word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "\ud83d\ude00$next$word"
+        },
+        {
+            "method": "snake",
+            "text": "\ud83d\ude00NextWord",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "\ud83d\ude00\ud83d\ude00nexttword"
+        },
+        {
+            "method": "studly",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBarBAZ"
+        },
+        {
+            "method": "studly",
+            "text": "foo\tbar\nBAZ",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBarBaz"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBarBAZ"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\tbar\nBAZ",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBarBaz"
+        },
+        {
+            "method": "camel",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBarBAZ"
+        },
+        {
+            "method": "kebab",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo-bar-b-a-z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo_bar_b_a_z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "foo__bar__b__a__z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "foo-bar-b-a-z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "foo bar b a z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "foobarbaz"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "fooobarrbbaaz"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "foobarbaz"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "fooobarrbbaaz"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "fooobarrbbaaz"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "foo\\bar\\b\\a\\z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "fobaz"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "fo2ba222z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "foo\ud83d\ude00bar\ud83d\ude00b\ud83d\ude00a\ud83d\ude00z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "foo$bar$b$a$z"
+        },
+        {
+            "method": "snake",
+            "text": "foo\tbar\nBAZ",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "fooobarrbbaaz"
+        },
+        {
+            "method": "studly",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "studly",
+            "text": "foo\u00a0bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\u00a0bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "camel",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBar"
+        },
+        {
+            "method": "kebab",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u00a0bar",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "foobar"
+        },
+        {
+            "method": "studly",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "studly",
+            "text": "foo\u2028bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\u2028bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "camel",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBar"
+        },
+        {
+            "method": "kebab",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u2028bar",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "foobar"
+        },
+        {
+            "method": "studly",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "studly",
+            "text": "foo\u0085bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\u0085bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "FooBar"
+        },
+        {
+            "method": "camel",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "fooBar"
+        },
+        {
+            "method": "kebab",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u0085bar",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "foobar"
+        },
+        {
+            "method": "studly",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "Foo\u001cbar"
+        },
+        {
+            "method": "studly",
+            "text": "foo\u001cbar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "Foo\u001cbar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "Foo\u001cbar"
+        },
+        {
+            "method": "pascal",
+            "text": "foo\u001cbar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "Foo\u001cbar"
+        },
+        {
+            "method": "camel",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "kebab",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "snake",
+            "text": "foo\u001cbar",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "foo\u001cbar"
+        },
+        {
+            "method": "studly",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "TwoWords"
+        },
+        {
+            "method": "studly",
+            "text": "two--words",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "TwoWords"
+        },
+        {
+            "method": "pascal",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "TwoWords"
+        },
+        {
+            "method": "pascal",
+            "text": "two--words",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "TwoWords"
+        },
+        {
+            "method": "camel",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "twoWords"
+        },
+        {
+            "method": "kebab",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "two--words"
+        },
+        {
+            "method": "snake",
+            "text": "two--words",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "two--words"
+        },
+        {
+            "method": "studly",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "Foo1Bar"
+        },
+        {
+            "method": "studly",
+            "text": "Foo1Bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "Foo1Bar"
+        },
+        {
+            "method": "pascal",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "Foo1Bar"
+        },
+        {
+            "method": "pascal",
+            "text": "Foo1Bar",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "Foo1Bar"
+        },
+        {
+            "method": "camel",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo1Bar"
+        },
+        {
+            "method": "kebab",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo1-bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "foo1_bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "foo1__bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "foo1-bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "foo1 bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "foo1bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "foo11bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "foo1bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "foo11bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "foo11bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "foo1\\bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "foobar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "foo2bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "foo1\ud83d\ude00bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "foo1$bar"
+        },
+        {
+            "method": "snake",
+            "text": "Foo1Bar",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "foo11bar"
+        },
+        {
+            "method": "studly",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "ALLCAPS"
+        },
+        {
+            "method": "studly",
+            "text": "ALL_CAPS",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "AllCaps"
+        },
+        {
+            "method": "pascal",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "ALLCAPS"
+        },
+        {
+            "method": "pascal",
+            "text": "ALL_CAPS",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "AllCaps"
+        },
+        {
+            "method": "camel",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "aLLCAPS"
+        },
+        {
+            "method": "kebab",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a-l-l_-c-a-p-s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a_l_l__c_a_p_s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "a__l__l___c__a__p__s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "a-l-l_-c-a-p-s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "a l l_ c a p s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "all_caps"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "aalll__ccaapps"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "all_caps"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "aalll__ccaapps"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "aalll__ccaapps"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "a\\l\\l_\\c\\a\\p\\s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "ls"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "22l2222s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "a\ud83d\ude00l\ud83d\ude00l_\ud83d\ude00c\ud83d\ude00a\ud83d\ude00p\ud83d\ude00s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "a$l$l_$c$a$p$s"
+        },
+        {
+            "method": "snake",
+            "text": "ALL_CAPS",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "aalll__ccaapps"
+        },
+        {
+            "method": "studly",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "ALLCAPSMixedWord"
+        },
+        {
+            "method": "studly",
+            "text": "ALLCAPS mixedWord",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "AllcapsMixedWord"
+        },
+        {
+            "method": "pascal",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "ALLCAPSMixedWord"
+        },
+        {
+            "method": "pascal",
+            "text": "ALLCAPS mixedWord",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "AllcapsMixedWord"
+        },
+        {
+            "method": "camel",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "aLLCAPSMixedWord"
+        },
+        {
+            "method": "kebab",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a-l-l-c-a-p-s-mixed-word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a_l_l_c_a_p_s_mixed_word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "a__l__l__c__a__p__s__mixed__word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "a-l-l-c-a-p-s-mixed-word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "a l l c a p s mixed word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "allcapsmixedword"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "aallllccaappssmixeddword"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "allcapsmixedword"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "aallllccaappssmixeddword"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "aallllccaappssmixeddword"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "a\\l\\l\\c\\a\\p\\s\\mixed\\word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "mixeword"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "2222222mixe2word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "a\ud83d\ude00l\ud83d\ude00l\ud83d\ude00c\ud83d\ude00a\ud83d\ude00p\ud83d\ude00s\ud83d\ude00mixed\ud83d\ude00word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "a$l$l$c$a$p$s$mixed$word"
+        },
+        {
+            "method": "snake",
+            "text": "ALLCAPS mixedWord",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "aallllccaappssmixeddword"
+        },
+        {
+            "method": "studly",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "ABC"
+        },
+        {
+            "method": "studly",
+            "text": "aBC",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "ABC"
+        },
+        {
+            "method": "pascal",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "ABC"
+        },
+        {
+            "method": "pascal",
+            "text": "aBC",
+            "normalize": true,
+            "delimiter": "_",
+            "expected": "ABC"
+        },
+        {
+            "method": "camel",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "aBC"
+        },
+        {
+            "method": "kebab",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a-b-c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "_",
+            "expected": "a_b_c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "__",
+            "expected": "a__b__c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "-",
+            "expected": "a-b-c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": " ",
+            "expected": "a b c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "",
+            "expected": "abc"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "$1",
+            "expected": "aabbc"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "$2",
+            "expected": "abc"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "${1}",
+            "expected": "aabbc"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "\\1",
+            "expected": "aabbc"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "\\",
+            "expected": "a\\b\\c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "2",
+            "expected": "c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "12",
+            "expected": "22c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "\ud83d\ude00",
+            "expected": "a\ud83d\ude00b\ud83d\ude00c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "\\$",
+            "expected": "a$b$c"
+        },
+        {
+            "method": "snake",
+            "text": "aBC",
+            "normalize": false,
+            "delimiter": "$0",
+            "expected": "aabbc"
+        }
+    ]
+}

@@ -40,6 +40,7 @@ var conditionCalls = 0;
 var conditionReturned = tapTarget.When(value => { conditionCalls++; return value.Count > 0; }).Apply(value => value.Add("selected"));
 if (!ReferenceEquals(tapTarget, conditionReturned) || conditionCalls != 1 || tapTarget.Count != 2 || !Equals(tapTarget.UnlessResult(false, (_, _) => 0), 0)) throw new Exception("Packaged conditional callbacks lost selection or falsy results.");
 if (Str.Upper("Straße") != "STRASSE" || Str.Lower("ΟΣ") != "ος" || Str.Ucfirst("ßeta") != "Sseta" || Str.Lcfirst("İTAIL") != "i\u0307TAIL") throw new Exception("Packaged Unicode casing lost expansions or contextual behavior.");
+if (Str.Studly("laravel_php") != "LaravelPhp" || Str.Pascal("ALL_CAPS", normalize: true) != "AllCaps" || Str.Camel("Laravel_php") != "laravelPhp" || Str.Snake("LaravelPhp", "__") != "laravel__php" || Str.Kebab("LaravelPhp") != "laravel-php") throw new Exception("Packaged string naming conversions changed their boundaries or normalization.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
