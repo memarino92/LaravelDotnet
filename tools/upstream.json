@@ -224,6 +224,11 @@
       "commit": "4007498b13582d90ee1eda5d9920c324428b98b3",
       "packageNotice": "LICENSE.md",
       "packageNoticeSha256": "be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311"
+    },
+    "symfony-var-dumper": {
+      "repository": "symfony/var-dumper",
+      "release": "v8.2.3",
+      "commit": "ed72342217888314fc29dd200b119a49cc9be73e"
     }
   },
   "fixtures": {
@@ -1538,6 +1543,14 @@
     "string-hashing": {
       "reference": true,
       "exporter": "export-string-hashing.php",
+      "files": {
+        "tests/Support/SupportStringableTest.php": "e42cf0ac2d853049b52e701523f4007835723cd811ad5ed25d8cafc51e525012",
+        "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114"
+      }
+    },
+    "string-dumping": {
+      "reference": true,
+      "exporter": "export-string-dumping.php",
       "files": {
         "tests/Support/SupportStringableTest.php": "e42cf0ac2d853049b52e701523f4007835723cd811ad5ed25d8cafc51e525012",
         "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114"
