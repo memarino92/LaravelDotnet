@@ -140,6 +140,10 @@ using var flash = new MemoryStream(flashBytes);
 if (ImageHeaderDimensionsReader.Instance.ReadDimensions(flash) != new ImageDimensions(31, 17)) throw new Exception("Packaged Flash dimensions failed.");
 using var avif = new MemoryStream(Convert.FromBase64String("AAAAFGZ0eXBhdmlmAAAAAG1pZjEAAABsbWV0YQAAAAAAAAAOcGl0bQAAAAAAAQAAAA5paW5mAAAAAAAAAAAARGlwcnAAAAAnaXBjbwAAABRpc3BlAAAAAAAAAB8AAAARAAAAC2F2MUOBAAAAAAAVaXBtYQAAAAAAAAABAAECAQI="));
 if (!new FileValidationRule().Image().Dimensions(new DimensionsValidationRule().Width(31).Height(17)).Passes(new FormFile(avif, 0, avif.Length, "x", "image.avif"))) throw new Exception("Packaged AVIF metadata validation failed.");
+var nativeDimension = new DimensionsValidationRule().Width(32).Height(17); var dimensionFile = new FormFile(avif, 0, avif.Length, "x", "image.avif");
+var dimensionObjects = new FileValidator(new Dictionary<string, object[]> { ["x"] = ["image", nativeDimension] }); var dimensionInput = new Dictionary<string, object?> { ["x"] = dimensionFile };
+if (dimensionObjects.Validate(dimensionInput).Count != 1) throw new Exception("Packaged native dimensions did not enforce the width."); nativeDimension.Width(31);
+if (!ReferenceEquals(dimensionObjects.Safe(dimensionInput).Input("x"), dimensionFile) || !avif.CanRead || avif.Position != 0) throw new Exception("Packaged native dimensions did not refresh or preserve the upload.");
 if (new DimensionsValidationRule().RatioBetween(0.5, 1.5).ToString() != "dimensions:min_ratio=0.5,max_ratio=1.5") throw new Exception("Packaged dimensions builder failed.");
 var callbackRan = false;
 if (!new FileValidationRule().Rules(new JsonValidationRule(context =>

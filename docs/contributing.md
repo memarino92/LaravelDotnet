@@ -57,6 +57,11 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `native-identifiers` | 548 identifier/address/color cases, including 96 original assertions from nine methods and all three UUID providers |
 | `native-urls` | 402 native URL cases, including all 255 original protocol/provider assertions |
 | `dimensions-validation` | Replays six dimension-builder methods, 52 original raster/SVG assertions and the original dimension-message method, plus 312 constraint/presence cases and 5,573 PHP image-header observations |
+| `native-dimensions` | 2,023 native dimension-object validation/conversion-error cases, 42 string observations and mutable parameter preparation traces |
+| `native-can` | 4,275 native authorization cases using pinned Laravel Access Gate sources, including argument traces, guests, guards and class-message precedence |
+| `array-builder` | 5,117 array-builder validation/conversion-error cases, 36 validated-output cases and 77 string observations |
+| `native-scalar-builders` | 3,152 numeric/string/date builder cases and 107 string observations with a frozen relative-date clock |
+| `native-membership-builders` | 1,987 In/NotIn builder cases, 43 string observations and deferred parameter conversion traces |
 | `avif-dimensions` | Records 11,960 prefix observations and 1,184 Laravel dimension/image checks across 80 owned AVIF samples and 512 deterministic mutations |
 | `avifinfo-notices` | Reproduces libavifinfo BSD and AOM patent notices from the hash-pinned PHP 8.4.29 sources |
 | `mime-extensions` | Imports all 1,848 preferred extensions from pinned Symfony Mime v8.2.3 |

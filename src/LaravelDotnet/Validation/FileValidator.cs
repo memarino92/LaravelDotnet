@@ -208,6 +208,7 @@ internal sealed partial class FilePolicy
             var parameters = JsonValidator.ParseNativeCustomParameters(declaration[(colon + 1)..]);
             yield return new Constraint(name, parameters.Select(value => value ?? "").ToArray(), Membership: new JsonValidator.MembershipRule(name == "not_in", parameters));
         }
+        else if (name == "dimensions") yield return new Constraint(name, colon < 0 ? [] : JsonValidator.ParseFileParameters(declaration[(colon + 1)..]));
         else yield return new Constraint(name, []);
     }
 

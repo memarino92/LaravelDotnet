@@ -3,9 +3,9 @@ using LaravelDotnet.Support;
 namespace LaravelDotnet.Validation;
 
 /// <summary>Composes ordered Laravel image-dimension constraints.</summary>
-public sealed class DimensionsValidationRule
+public sealed class DimensionsValidationRule : INativeStringRule
 {
-    private readonly Dictionary<string, string> constraints = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, object?> constraints = new(StringComparer.Ordinal);
     public DimensionsValidationRule(IReadOnlyDictionary<string, object?>? constraints = null)
     {
         if (constraints is not null)
@@ -13,7 +13,7 @@ public sealed class DimensionsValidationRule
     }
     private DimensionsValidationRule Set(string name, object? value)
     {
-        constraints[name] = value is double number ? PhpNumber.FloatText(number) : value is float single ? PhpNumber.FloatText(single) : Str.StringValue(value);
+        constraints[name] = Arr.Copy(value);
         return this;
     }
     public DimensionsValidationRule Width(object? value) => Set("width", value);
@@ -29,5 +29,11 @@ public sealed class DimensionsValidationRule
     public DimensionsValidationRule When(bool condition, Action<DimensionsValidationRule> callback, Action<DimensionsValidationRule>? fallback = null)
     { ArgumentNullException.ThrowIfNull(callback); if (condition) callback(this); else fallback?.Invoke(this); return this; }
     public DimensionsValidationRule Unless(bool condition, Action<DimensionsValidationRule> callback, Action<DimensionsValidationRule>? fallback = null) => When(!condition, callback, fallback);
-    public override string ToString() => "dimensions:" + string.Join(',', constraints.Select(pair => pair.Key + "=" + pair.Value));
+    public override string ToString() => "dimensions:" + string.Join(',', constraints.Select(pair => pair.Key + "=" + ParameterText(pair.Value)));
+    private static string ParameterText(object? value) => value switch
+    {
+        Enum => throw new InvalidOperationException("Dimension parameters cannot convert an enum object to a string."),
+        decimal number => Str.StringValue(number),
+        _ => NativeRuleDeclaration.ParameterText(value)
+    };
 }

@@ -15,6 +15,27 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task DimensionRuleObjectsRejectMismatchedImagesAndPreserveAcceptedBytes()
+    {
+        using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "native-dimensions.json")));
+        var bytes = NativeDimensionsValidationTests.Png(fixture); var rule = new DimensionsValidationRule().Width(4).Height(2);
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/dimension-object", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("photo")); using var output = new MemoryStream(); await file.CopyToAsync(output, context.RequestAborted); return Results.Bytes(output.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["photo"] = ["required", "image", rule] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new ByteArrayContent(bytes), "photo", "image.png");
+        using var rejected = await client.PostAsync("/dimension-object", bad); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls);
+        Assert.Equal(new[] { "The photo field has invalid image dimensions." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photo"]);
+        rule.Width(3); using var good = new MultipartFormDataContent(); good.Add(new ByteArrayContent(bytes), "photo", "image.png");
+        using var accepted = await client.PostAsync("/dimension-object", good); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal(bytes, await accepted.Content.ReadAsByteArrayAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task AuthorizationRuleFiltersPassOriginalUploadsToGateAndRefreshEachRequest()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
