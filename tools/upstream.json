@@ -1952,6 +1952,23 @@
         "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
         "illuminate/support/Testing/Fakes/EventFake.php": "db59bf9d0edb164ed1f2422264fe41360d31ff2ad247fa153d66dbe4943401b1"
       }
+    },
+    "queue-control-middleware": {
+      "reference": true,
+      "exporter": "export-queue-control-middleware.php",
+      "files": {
+        "tests/Integration/Queue/SkipMiddlewareTest.php": "42d0d4b010747bf42d0d894fe52b836c073b8316e65fdc9b74853f46601d56a5",
+        "tests/Integration/Queue/ReleaseMiddlewareTest.php": "5d05337bae66049d314a77182936d20f8e38ef9e4a0844de30dc6b2568f798c9",
+        "tests/Integration/Queue/FailOnExceptionMiddlewareTest.php": "2b7b21fed494e9cdcea136bf43474c4519d585a66351f46114c28e3899a0b513",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b"
+      },
+      "installedFiles": {
+        "illuminate/queue/Middleware/Skip.php": "b9a67cef304bcb020d12c39f1e1b83390a3752cfd886269c0efe119269737cea",
+        "illuminate/queue/Middleware/Release.php": "b8db6a747b25b2d31541e1c4172c003a0b9fb65a4126783dc71f15eeac477117",
+        "illuminate/queue/Middleware/FailOnException.php": "b4c33cb1d57f96ac1271d5c9ac510310c128db208eb7be156cf7f8b83fa5fcf1",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/queue/InteractsWithQueue.php": "a42dd086413edf7f9dc19df62c4c60a99902a27ac39f6e55c15773500c6c9615"
+      }
     }
   }
 }

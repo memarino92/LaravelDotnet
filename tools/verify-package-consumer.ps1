@@ -92,6 +92,12 @@ var syncDriver = syncScope.ServiceProvider.GetRequiredService<SyncQueue>();
 var syncCommand = new PackagedSyncCommand { Value = 42 };
 syncCommand.Through(typeof(PackagedSyncMiddleware));
 if (!Equals(syncDriver.Push(syncCommand), 0) || syncTrace.Value != 42 || syncCommand.Value != 42 || syncDriver.Size() != 0 || !syncTrace.Steps.SequenceEqual(new[] { "before", "handled", "after" })) throw new Exception("Packaged synchronous command execution failed.");
+var packagedControl = new PackagedInteractionCommand().WithFakeQueueInteractions();
+if (!Equals(await LaravelDotnet.Queue.Middleware.Skip.When(true).HandleAsync(packagedControl, _ => throw new Exception("skip next")), false)) throw new Exception("Packaged skip middleware failed.");
+await LaravelDotnet.Queue.Middleware.Release.When(true, 7).HandleAsync(packagedControl, _ => throw new Exception("release next")); packagedControl.AssertReleased(7);
+var controlError = new InvalidOperationException("control");
+try { await new LaravelDotnet.Queue.Middleware.FailOnException(typeof(InvalidOperationException)).HandleAsync(packagedControl, _ => throw controlError); throw new Exception("Missing filter rethrow."); }
+catch (InvalidOperationException error) when (ReferenceEquals(error, controlError)) { packagedControl.AssertFailedWith(controlError); }
 var missingModelJob = new PackagedMissingModelJob();
 await new CallQueuedHandler(syncScope.ServiceProvider).CallAsync(missingModelJob, new PackagedMissingModelSnapshot());
 if (!missingModelJob.IsDeleted || missingModelJob.HasFailed) throw new Exception("Packaged missing-model restoration policy failed.");
