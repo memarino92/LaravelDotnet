@@ -13,8 +13,8 @@ public static partial class Str
         var match = FindExcerptPhrase(text, phrase);
         if (match is null) return null;
         var (start, end, tailEnd) = match.Value;
-        var prefix = text[..start].AsSpan().TrimStart(LimitTrimCharacters).ToString();
-        var suffix = text[end..tailEnd].AsSpan().TrimEnd(LimitTrimCharacters).ToString();
+        var prefix = text[..start].AsSpan().TrimStart(PhpAsciiTrimCharacters).ToString();
+        var suffix = text[end..tailEnd].AsSpan().TrimEnd(PhpAsciiTrimCharacters).ToString();
         var prefixSlice = radius < 0 ? "" : Substr(prefix, Math.Max(Length(prefix) - radius, 0), radius);
         var before = TrimExcerptSide(prefixSlice, leading: true);
         if (before != prefix) before = omission + before;
@@ -45,18 +45,5 @@ public static partial class Str
         return null;
     }
 
-    private static string TrimExcerptSide(string value, bool leading)
-    {
-        var text = value.AsSpan();
-        while (!text.IsEmpty)
-        {
-            Rune rune;
-            int size;
-            if (leading) Rune.DecodeFromUtf16(text, out rune, out size);
-            else Rune.DecodeLastFromUtf16(text, out rune, out size);
-            if (!IsTrimCharacter(rune)) break;
-            text = leading ? text[size..] : text[..^size];
-        }
-        return text.ToString();
-    }
+    private static string TrimExcerptSide(string value, bool leading) => TrimUnicodeEdges(value, leading, !leading);
 }

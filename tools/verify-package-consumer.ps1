@@ -56,6 +56,7 @@ if (Str.Excerpt("This is a beautiful morning", "beautiful", radius: 5) != "...is
 if (Str.WordWrap("Hello World", 3, "<br />") != "Hello<br />World" || Str.WordWrap("😀😀😀😀", 2, cutLongWords: true) != "😀😀\n😀😀" || Str.WordWrap("é é", 1, "A\u001aB") != "éA\u001aBé") throw new Exception("Packaged word wrapping lost scalar widths or literal break markers.");
 if (Str.Counted("order", 1000) != "1,000 orders" || Str.Counted("child", new Collection(new[] { 1, 2, 3 })) != "3 children") throw new Exception("Packaged counted labels lost inflection or collection counts.");
 if (Str.WordCount("Hello, world!") != 2 || Str.WordCount("a1b2c", "0..9") != 1 || Str.WordCount("мама", "абвгдеёжзийклмнопрстуфхцчшщъыьэюя") != 1 || Str.WordCount(new byte[] { 0x61, 0xff, 0x62 }, new byte[] { 0xff }) != 1) throw new Exception("Packaged word counts lost character ranges or raw byte masks.");
+if (Str.Trim("\u200b foo \ufeff") != "foo" || Str.Ltrim(" foo ") != "foo " || Str.Rtrim(" foo ") != " foo" || Str.Trim("abc123abc", "a..z") != "123" || !Str.TrimUtf8(new byte[] { 0x20, 0xe9, 0x20 }).SequenceEqual(new byte[] { 0xe9 }) || !Str.TrimUtf8("é"u8, "©"u8).SequenceEqual(new byte[] { 0xc3 })) throw new Exception("Packaged trimming lost Unicode defaults, ranges or malformed bytes.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
