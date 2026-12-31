@@ -58,6 +58,26 @@ var validator = new FileValidator(new Dictionary<string, object[]>
 
 Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `in`, `not_in`, `distinct`, `contains`, `doesnt_contain`, `in_array`, `same`, `different`, `confirmed`, `email`, `regex`, `not_regex`, `active_url`, `url`, `ip`, `ipv4`, `ipv6`, `mac_address`, `hex_color`, `uuid`, `ulid`, `json`, `ascii`, `alpha`, `alpha_num`, `alpha_dash`, `lowercase`, `uppercase`, `base64`, `starts_with`, `ends_with`, `doesnt_start_with`, `doesnt_end_with`, `timezone`, `date`, `date_format`, `date_equals`, `before`, `before_or_equal`, `after`, `after_or_equal`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
+## Select validated native values
+
+`Validated(input)` validates once, throws `ValidationException` on failure, and returns only values addressed by the declarations. `Safe(input)` wraps the result in `ValidatedInput` with `Only`, `Except`, `Input` and typed access helpers. `Safe(input, keys)` selects named validated fields. These APIs retain upload and native object instances and copy collection containers so callers can edit the returned structure independently of the request map.
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["profile"] = ["array"],
+    ["profile.name"] = ["required", "string"],
+    ["profile.photo"] = ["nullable", "file"]
+});
+var selected = validator.Safe(input.AllInput(), excludeUnvalidatedArrayKeys: true);
+var name = selected.String("profile.name");
+var photo = selected.Input("profile.photo") as IFormFile;
+```
+
+By default an addressed parent includes its full value, including children without individual rules, following Laravel's raw validator default. Set `excludeUnvalidatedArrayKeys: true` to select only addressed children beneath a parent with a literal `array` or `list` rule. An `array:name,photo` allowlist already validates the parent keys and retains that parent. Null parents remain present; optional missing values are omitted. Wildcard expansion preserves numeric keys and escaped literal keys. Native objects remain opaque beneath wildcard paths, so validation does not invent missing child fields inside an upload.
+
+Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
+
 ## Native regular expressions
 
 `regex` and `not_regex` accept PHP-delimited PCRE2 patterns, including modifiers. A pattern containing `|` must use a rule array so the pipe remains part of the pattern:
@@ -526,3 +546,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `native-distinct` contains 772 cases, including 50 recorded validation/error-key assertions from both original methods, two count assertions and six explicit messages. Fixture reference markers retain shared object identity. Invalid PHP UTF-8 values use lossless surrogate escapes; the original test's two invalid byte keys use recorded ASCII aliases so their paths cross the PHP/.NET string boundary without changing grouping. A small owned file stands in for the source's `__FILE__` upload. Native matrices cover scalar types, stringables, infinities/NaN, guards, modes, scopes and messages. Additional checks verify cache refresh, deferred conversion, JSON parity, multipart responses and package consumption. Regenerate with `tools/fixtures.ps1 -Suite native-distinct -Check`.
 
 `native-regex` contains 2,679 cases, including all ten original assertions from `testValidateRegex` and `testValidateNotRegex`. It retains whole rule-array tokens, commas, pipe alternation and malformed UTF-8 values. Matrices cover native types, delimiters, modifiers, PCRE syntax, invalid patterns, missing parameters, guard ordering and wildcard messages. Expected PHP pattern warnings are captured only during reference generation; both validation outcomes remain recorded. Additional checks cover concurrent reuse, HTTP responses, original upload bytes and native engine loading through the packaged consumer. Regenerate with `tools/fixtures.ps1 -Suite native-regex -Check` using the pinned PHP runtime.
+
+`native-validated` contains 402 output/failure cases, including six output assertions from five original Laravel methods. It checks selection, nesting, pruning, allowed parent keys, case-sensitive rule tokens, literal paths, sparse numeric groups and native files/dates/stringables/nonfinite numbers. Matrix inputs are cloned per case to isolate Laravel object mutations; the generator captures only the known PHP upload dynamic-property deprecation while retaining the recorded output. Additional API checks verify detached containers, original upload identity, one callback execution per extraction, JSON null parents and throwing on failure. Regenerate with `tools/fixtures.ps1 -Suite native-validated -Check` and the pinned runtime.

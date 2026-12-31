@@ -69,6 +69,7 @@ public sealed class FileValidator
             foreach (var pair in options.Replacers) target.Replacers[pair.Key] = pair.Value;
             foreach (var policy in policies.Where(policy => policy.Policy.ConvertsBoolean)) target.NativeBooleanAttributes.Add(policy.Key);
             foreach (var policy in policies.Where(policy => policy.Policy.Numeric)) target.NativeNumericAttributes.Add(policy.Key);
+            foreach (var policy in policies.Where(policy => policy.Policy.PrunesUnvalidatedArrayKeys)) target.NativePrunableArrayAttributes.Add(policy.Key);
             foreach (var policy in policies.Where(policy => policy.Policy.Array)) target.NativeArrayAttributes.Add(policy.Key);
             foreach (var policy in policies) target.CustomRules[policy.Name] = new JsonValidationRule(policy.Policy.Validate, implicitRule: true);
         });
@@ -87,6 +88,14 @@ public sealed class FileValidator
     }
     public MessageBag Validate(IReadOnlyDictionary<string, object?> input)
     { ArgumentNullException.ThrowIfNull(input); return validator.ValidateFiles(input); }
+    /// <summary>Validates once and selects rule-addressed values while retaining native objects and uploads.</summary>
+    public Dictionary<string, object?> Validated(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys = false)
+    { ArgumentNullException.ThrowIfNull(input); return validator.ValidatedFiles(input, excludeUnvalidatedArrayKeys); }
+    /// <summary>Validates once and returns a detached container with selection and typed access helpers.</summary>
+    public ValidatedInput Safe(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys = false) =>
+        new(Validated(input, excludeUnvalidatedArrayKeys));
+    public Dictionary<string, object?> Safe(IReadOnlyDictionary<string, object?> input, string[] keys, bool excludeUnvalidatedArrayKeys = false) =>
+        Safe(input, excludeUnvalidatedArrayKeys).Only(keys);
     public void ValidateOrThrow(IReadOnlyDictionary<string, object?> input)
     { var errors = Validate(input); if (errors.Count > 0) throw new ValidationException(errors); }
 }
@@ -100,6 +109,7 @@ internal sealed partial class FilePolicy
     private readonly Func<string, bool>? activeUrlResolver;
     private readonly bool nullable, bail, sometimes;
     internal bool ConvertsBoolean { get; }
+    internal bool PrunesUnvalidatedArrayKeys { get; }
     internal string? DateFormatDeclaration => constraints.FirstOrDefault(rule => rule.DateFormat is not null)?.DateFormatArguments;
     internal bool Numeric => constraints.Any(rule => rule.Custom is null && rule.Name is "numeric" or "integer" or "decimal");
     internal bool Array => constraints.Any(rule => rule.Custom is null && rule.Name is "array" or "list");
@@ -109,6 +119,7 @@ internal sealed partial class FilePolicy
         this.mimeTypeGuesser = mimeTypeGuesser;
         this.dimensionsReader = dimensionsReader;
         IEnumerable<string> Tokens(string declaration) => splitStrings ? declaration.Split('|', StringSplitOptions.RemoveEmptyEntries) : [declaration];
+        PrunesUnvalidatedArrayKeys = declarations.OfType<string>().SelectMany(Tokens).Any(token => token is "array" or "list");
         ConvertsBoolean = declarations.OfType<string>().SelectMany(Tokens).Contains("boolean", StringComparer.Ordinal);
         constraints = declarations.SelectMany(declaration => declaration is JsonValidationRule custom
             ? new[] { new Constraint(custom.MessageName ?? "custom", [], custom, []) }

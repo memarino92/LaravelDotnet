@@ -53,6 +53,9 @@ var regex = new FileValidator(new Dictionary<string, object[]> { ["code"] = ["re
 if (regex.Validate(new Dictionary<string, object?> { ["code"] = "FOO", ["copy"] = file }).Count != 0 || regex.Validate(new Dictionary<string, object?> { ["code"] = "bad", ["copy"] = file }).Count != 2) throw new Exception("Packaged PCRE2 regex validation failed.");
 var regexBytes = new FileValidator(new Dictionary<string, object[]> { ["code"] = ["not_regex:/foo/u"] });
 if (regexBytes.Validate(new Dictionary<string, object?> { ["code"] = "foo\udcff" }).Count != 1) throw new Exception("Packaged PCRE2 UTF-8 error handling failed.");
+var validatedNative = new FileValidator(new Dictionary<string, object[]> { ["profile"] = ["array"], ["profile.photo"] = ["file"] });
+var selectedNative = validatedNative.Safe(new Dictionary<string, object?> { ["profile"] = new Dictionary<string, object?> { ["photo"] = file, ["secret"] = "private" }, ["unvalidated"] = "private" }, excludeUnvalidatedArrayKeys: true);
+if (!ReferenceEquals(selectedNative.Input("profile.photo"), file) || selectedNative.Has("profile.secret") || selectedNative.Has("unvalidated")) throw new Exception("Packaged native validated output failed.");
 var nativeDistinct = new FileValidator(new Dictionary<string, string> { ["codes.*"] = "distinct", ["copy"] = "file" });
 if (nativeDistinct.Validate(new Dictionary<string, object?> { ["codes"] = new[] { "01", "2" }, ["copy"] = file }).Count != 0 || nativeDistinct.Validate(new Dictionary<string, object?> { ["codes"] = new[] { "01", "1" }, ["copy"] = file }).Count != 2) throw new Exception("Packaged native distinct validation failed.");
 var distinctUnicode = new JsonValidator(new Dictionary<string, string> { ["items.*"] = "distinct:ignore_case" });

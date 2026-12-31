@@ -1,0 +1,6978 @@
+{
+    "originalCount": 6,
+    "cases": [
+        {
+            "source": "testValidateReturnsValidatedData",
+            "input": {
+                "first": "john",
+                "preferred": "john",
+                "last": "doe",
+                "type": "admin"
+            },
+            "rules": {
+                "first": "required",
+                "preferred": "required"
+            },
+            "expected": {
+                "first": "john",
+                "preferred": "john"
+            },
+            "prune": false
+        },
+        {
+            "source": "testValidateReturnsValidatedDataNestedRules",
+            "input": {
+                "nested": {
+                    "foo": "bar",
+                    "baz": ""
+                },
+                "array": [
+                    1,
+                    2
+                ]
+            },
+            "rules": {
+                "nested.foo": "required",
+                "array.*": "integer"
+            },
+            "expected": {
+                "nested": {
+                    "foo": "bar"
+                },
+                "array": [
+                    1,
+                    2
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "testValidateReturnsValidatedDataNestedChildRules",
+            "input": {
+                "nested": {
+                    "foo": "bar",
+                    "with": "extras",
+                    "type": "admin"
+                }
+            },
+            "rules": {
+                "nested.foo": "required"
+            },
+            "expected": {
+                "nested": {
+                    "foo": "bar"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "testValidateReturnsValidatedDataNestedArrayRules",
+            "input": {
+                "nested": [
+                    {
+                        "bar": "baz",
+                        "with": "extras",
+                        "type": "admin"
+                    },
+                    {
+                        "bar": "baz2",
+                        "with": "extras",
+                        "type": "admin"
+                    }
+                ]
+            },
+            "rules": {
+                "nested.*.bar": "required"
+            },
+            "expected": {
+                "nested": [
+                    {
+                        "bar": "baz"
+                    },
+                    {
+                        "bar": "baz2"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "testValidateAndValidatedData",
+            "input": {
+                "first": "john",
+                "preferred": "john",
+                "last": "doe",
+                "type": "admin"
+            },
+            "rules": {
+                "first": "required",
+                "preferred": "required"
+            },
+            "expected": {
+                "first": "john",
+                "preferred": "john"
+            },
+            "prune": false
+        },
+        {
+            "source": "testValidateAndValidatedData",
+            "input": {
+                "first": "john",
+                "preferred": "john",
+                "last": "doe",
+                "type": "admin"
+            },
+            "rules": {
+                "first": "required",
+                "preferred": "required"
+            },
+            "expected": {
+                "first": "john",
+                "preferred": "john"
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": ""
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": ""
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "present"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be present."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "present"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be present."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field is required."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field is required."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "string"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "string"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "array"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "array"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "list"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "list"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "array:name"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "array:name"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": [],
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": null
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": null
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": null
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": null
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": null
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": null
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field is required."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field is required."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": null,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "string"
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "string"
+            },
+            "expected": {
+                "x": "foo"
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": "foo",
+                "secret": "private"
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": 12
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": 12
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": 12
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": 12
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": 12
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": 12
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": 12
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": 12
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": 12,
+                "secret": "private"
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field is required."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field is required."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "array"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "array"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "list"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "list"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": []
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": []
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ],
+                "x.name.name": [
+                    "The x.name.name field is required."
+                ],
+                "x.secret.name": [
+                    "The x.secret.name field is required."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ],
+                "x.name.name": [
+                    "The x.name.name field is required."
+                ],
+                "x.secret.name": [
+                    "The x.secret.name field is required."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": "foo",
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "array"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "array"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "list"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "list"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo"
+                    },
+                    {
+                        "name": "bar"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo"
+                    },
+                    {
+                        "name": "bar"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo"
+                    },
+                    {
+                        "name": "bar"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": [
+                    {
+                        "name": "foo",
+                        "secret": "private"
+                    },
+                    {
+                        "name": "bar",
+                        "secret": "private"
+                    }
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    }
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    }
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    }
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ],
+                "x.secret.name": [
+                    "The x.secret.name field is required."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ],
+                "x.secret.name": [
+                    "The x.secret.name field is required."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "name": {
+                        "$file": true,
+                        "name": "photo.png",
+                        "length": 0
+                    },
+                    "secret": "private"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$stringable": "foo"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$date": "2024-02-29T12:34:56.000000+00:00"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "NAN"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": [],
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": ""
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "nullable"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "present"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "required"
+            },
+            "expected": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "string"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a string."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "array"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "list"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "array:name"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "array:name",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "list",
+                "x.*.name": "required"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be a list."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x.*.name": "nullable"
+            },
+            "expected": [],
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedSelectionAndPruning",
+            "input": {
+                "x": {
+                    "$nonFinite": "INF"
+                }
+            },
+            "rules": {
+                "x": "Array",
+                "x.name": "nullable"
+            },
+            "errors": {
+                "x": [
+                    "The x field must be an array."
+                ]
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedLiteralKeysAndNulls",
+            "input": {
+                "profile.photo": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                },
+                "profile": {
+                    "photo": "nested",
+                    "other": "private"
+                },
+                "nil": null
+            },
+            "rules": {
+                "profile\\.photo": "file",
+                "profile.photo": "string",
+                "nil": "nullable"
+            },
+            "expected": {
+                "profile.photo": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                },
+                "profile": {
+                    "photo": "nested"
+                },
+                "nil": null
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedLiteralKeysAndNulls",
+            "input": {
+                "rows": {
+                    "2": {
+                        "value": {
+                            "$file": true,
+                            "name": "photo.png",
+                            "length": 0
+                        },
+                        "other": "private"
+                    },
+                    "5": {
+                        "value": null
+                    }
+                }
+            },
+            "rules": {
+                "rows": "array",
+                "rows.*.value": "nullable"
+            },
+            "expected": {
+                "rows": {
+                    "2": {
+                        "value": {
+                            "$file": true,
+                            "name": "photo.png",
+                            "length": 0
+                        },
+                        "other": "private"
+                    },
+                    "5": {
+                        "value": null
+                    }
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedLiteralKeysAndNulls",
+            "input": {
+                "parent": {
+                    "child": {
+                        "name": "foo",
+                        "extra": "private"
+                    },
+                    "extra": "private"
+                }
+            },
+            "rules": {
+                "parent": "array",
+                "parent.child": "array",
+                "parent.child.name": "string"
+            },
+            "expected": {
+                "parent": {
+                    "child": {
+                        "name": "foo",
+                        "extra": "private"
+                    },
+                    "extra": "private"
+                }
+            },
+            "prune": false
+        },
+        {
+            "source": "nativeValidatedLiteralKeysAndNulls",
+            "input": {
+                "profile.photo": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                },
+                "profile": {
+                    "photo": "nested",
+                    "other": "private"
+                },
+                "nil": null
+            },
+            "rules": {
+                "profile\\.photo": "file",
+                "profile.photo": "string",
+                "nil": "nullable"
+            },
+            "expected": {
+                "profile.photo": {
+                    "$file": true,
+                    "name": "photo.png",
+                    "length": 0
+                },
+                "profile": {
+                    "photo": "nested"
+                },
+                "nil": null
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedLiteralKeysAndNulls",
+            "input": {
+                "rows": {
+                    "2": {
+                        "value": {
+                            "$file": true,
+                            "name": "photo.png",
+                            "length": 0
+                        },
+                        "other": "private"
+                    },
+                    "5": {
+                        "value": null
+                    }
+                }
+            },
+            "rules": {
+                "rows": "array",
+                "rows.*.value": "nullable"
+            },
+            "expected": {
+                "rows": {
+                    "2": {
+                        "value": {
+                            "$file": true,
+                            "name": "photo.png",
+                            "length": 0
+                        }
+                    },
+                    "5": {
+                        "value": null
+                    }
+                }
+            },
+            "prune": true
+        },
+        {
+            "source": "nativeValidatedLiteralKeysAndNulls",
+            "input": {
+                "parent": {
+                    "child": {
+                        "name": "foo",
+                        "extra": "private"
+                    },
+                    "extra": "private"
+                }
+            },
+            "rules": {
+                "parent": "array",
+                "parent.child": "array",
+                "parent.child.name": "string"
+            },
+            "expected": {
+                "parent": {
+                    "child": {
+                        "name": "foo"
+                    }
+                }
+            },
+            "prune": true
+        }
+    ]
+}

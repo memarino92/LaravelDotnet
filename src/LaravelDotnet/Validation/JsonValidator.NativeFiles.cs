@@ -33,6 +33,27 @@ public sealed partial class JsonValidator
         var projection = JsonSerializer.SerializeToElement(input, FileProjectionOptions);
         return RunValidation(projection, nativeInput: input).Errors;
     }
+    internal Dictionary<string, object?> ValidatedFiles(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys)
+    {
+        var projection = JsonSerializer.SerializeToElement(input, FileProjectionOptions);
+        var run = RunValidation(projection, nativeInput: input);
+        if (run.Errors.Count > 0) throw new ValidationException(run.Errors);
+        var parents = new HashSet<string>(StringComparer.Ordinal);
+        if (excludeUnvalidatedArrayKeys)
+            foreach (var resolved in run.Resolved.Where(resolved => !run.IsExcluded(resolved.Path)))
+                for (var length = 1; length < resolved.Path.Length; length++)
+                    parents.Add(JsonSerializer.Serialize(resolved.Path[..length]));
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var resolved in run.Resolved)
+        {
+            if (run.IsExcluded(resolved.Path) || !TryReadNativeValue(input, resolved.Path, out var value)) continue;
+            if (value is JsonElement json) value = JsonData.ConvertJson(json);
+            if (excludeUnvalidatedArrayKeys && value is not null && resolved.Field.NativePrunableArray &&
+                parents.Contains(JsonSerializer.Serialize(resolved.Path))) continue;
+            SetValidatedValue(result, resolved.Path, Arr.Copy(value));
+        }
+        return result;
+    }
     private static object? ReadNativeValue(object? root, string[] path)
     {
         TryReadNativeValue(root, path, out var value);
