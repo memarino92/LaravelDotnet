@@ -28,11 +28,13 @@ public static class RequestUrlExtensions
         return request.SchemeAndHttpHost() + path.TrimEnd('/');
     }
 
+    public static UriValue Uri(this HttpRequest request) => UriValue.Of(request.FullUrl());
+
     public static string FullUrl(this HttpRequest request)
     {
-        var query = ParseQuery(request, preserveDots: true);
-        var sorted = query.OrderBy(p => p.Key, QueryKeyOrder).ToDictionary();
-        return WithQuery(request, sorted);
+        var query = RequestQueryNormalizer.Normalize(request.QueryString.HasValue ? request.QueryString.Value[1..] : "");
+        var url = request.LaravelUrl();
+        return query.Length == 0 ? url : url + (!request.PathBase.HasValue && request.Path.Value is null or "" or "/" ? "/?" : "?") + query;
     }
 
     public static bool FullUrlIs(this HttpRequest request, params string[] patterns) => Str.IsAny(patterns, request.FullUrl());
@@ -65,22 +67,19 @@ public static class RequestUrlExtensions
         long.TryParse(key, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out number) &&
         number.ToString(CultureInfo.InvariantCulture) == key;
 
-    private static readonly IComparer<string> QueryKeyOrder = Comparer<string>.Create((left, right) =>
-        decimal.TryParse(left, NumberStyles.Float, CultureInfo.InvariantCulture, out var a) &&
-        decimal.TryParse(right, NumberStyles.Float, CultureInfo.InvariantCulture, out var b)
-            ? a.CompareTo(b) : string.CompareOrdinal(left, right));
+    internal static readonly IComparer<string> QueryKeyOrder = Comparer<string>.Create(Arr.CompareKeys);
 
     private sealed class QueryMap : Dictionary<string, object?>
     {
-        private long nextIndex;
+        private long? nextIndex;
         public string? Key(string segment)
         {
             if (segment.Length == 0)
             {
-                if (nextIndex == long.MaxValue && ContainsKey(nextIndex.ToString(CultureInfo.InvariantCulture))) return null;
-                segment = nextIndex.ToString(CultureInfo.InvariantCulture);
+                if (nextIndex == long.MaxValue && ContainsKey(nextIndex.Value.ToString(CultureInfo.InvariantCulture))) return null;
+                segment = (nextIndex ?? 0).ToString(CultureInfo.InvariantCulture);
             }
-            if (IsNumericKey(segment, out var index) && index >= nextIndex)
+            if (IsNumericKey(segment, out var index) && (nextIndex is null || index >= nextIndex))
                 nextIndex = index == long.MaxValue ? index : index + 1;
             return segment;
         }
@@ -112,7 +111,8 @@ public static class RequestUrlExtensions
             {
                 var close = key.IndexOf(']', bracket + 1);
                 if (close < 0) break;
-                parts.Add(key[(bracket + 1)..close]);
+                var inside = key[(bracket + 1)..close];
+                parts.Add(inside.Length == 1 && inside[0] is ' ' or '\t' or '\n' or '\r' or '\v' or '\f' ? "" : inside);
                 bracket = close + 1;
             }
             // PHP's default max_input_nesting_level allows 64 bracket levels below the root.

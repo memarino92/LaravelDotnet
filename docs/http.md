@@ -103,3 +103,9 @@ An HTML authentication failure redirects to the named `login` endpoint when avai
 The `request-temporal` fixture replays both complete original HTTP request temporal methods and native scalar/object matrices under a frozen clock. CLR integration cases exercise JSON and form bodies, query fallback, nested paths and empty-field precedence through `ReadLaravelInputAsync`.
 
 `request-enums` replays the three complete original HTTP request enum methods and native scalar/list matrices. These include invalid backing types, integer bounds, string-backed numeric members, null list elements and byte strings. Known PHP lossy/null conversion deprecations are recorded; other diagnostics fail fixture generation.
+
+## Request URI values
+
+`request.Uri()` creates an immutable [UriValue](uri-values.md) from the request's full URL. It retains the application mount path, uses the normalized query string, and exposes the existing component/query transformation APIs. Each call creates a value from the current request; changing that value or the request leaves earlier values unchanged.
+
+`FullUrl()` follows the pinned Symfony query normalizer: top-level keys sort using PHP comparison rules, binary query bytes retain percent escaping, and colliding dotted/underscored/bracketed names retain their original pair order. Bracket parsing follows PHP's array append, nesting and input-variable limits. The `request-uri` fixture replays all three original full-URL methods and checks URI creation against byte, malformed-key, duplicate/collision and numeric-key matrices.

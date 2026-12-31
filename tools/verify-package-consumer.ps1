@@ -71,6 +71,10 @@ if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 ||
 var packagedEnumData = new Fluent(new Dictionary<string, object?> { ["day"] = 0, ["days"] = new object?[] { null, false, 1 }, ["invalid"] = "wrong" });
 if (packagedEnumData.Enum<DayOfWeek>("day") != DayOfWeek.Sunday || !Equals(packagedEnumData.Enum("day", typeof(DayOfWeek)), DayOfWeek.Sunday) || packagedEnumData.Enums<DayOfWeek>("days").Count != 3 || !Equals(packagedEnumData.WhenEnum("day", typeof(DayOfWeek), value => value.ToString()), "Sunday")) throw new Exception("Packaged Fluent native enum accessors failed.");
 try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged invalid enum input was silently ignored."); } catch (ArgumentException) { }
+var uriRequest = new DefaultHttpContext().Request;
+uriRequest.Scheme = "https"; uriRequest.Host = new HostString("example.com"); uriRequest.Path = "/";
+uriRequest.QueryString = new QueryString("?a=%FF&z=last");
+if (uriRequest.FullUrl() != "https://example.com/?a=%FF&z=last" || !((byte[])uriRequest.Uri().Query().GetUtf8("a")!).SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged request URI normalization failed.");
 var temporalRequest = new DefaultHttpContext().Request;
 temporalRequest.Method = "POST"; temporalRequest.ContentType = "application/json";
 temporalRequest.Body = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("{\"date\":-1.5,\"duration\":\"P1Y2M\"}"));
