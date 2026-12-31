@@ -44,6 +44,8 @@ String casing uses `unicode-casing` for the embedded runtime mappings and `strin
 
 `string-excerpts` replays the complete original method and exports phrase/radius/marker combinations, including null, Unicode, newlines and invisible edge characters. The CLR API uses typed radius and omission parameters; literal phrase matching follows the pinned PCRE case-equivalence data.
 
+`string-word-wrap` replays the complete upstream method and checks break strings, cutting options, widths and mixed ASCII/Unicode/control-character sequences. The implementation preserves the Unicode skeleton and native NUL break-prefix behavior observed by the reference fixture.
+
 `tools/fixtures.ps1 -Suite tappable [-Check]` and `-Suite conditionable` replay the pinned shared-helper test methods. Conditionable also exports the callback truthiness and return-value matrix. The typed proxy adaptations and CLR callable constraints are documented in [Tappable](tappable.md) and [Conditionable](conditionable.md).
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).

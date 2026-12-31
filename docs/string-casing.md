@@ -185,3 +185,18 @@ Null text and phrases behave like empty strings. A null omission marker selects 
 The implementation preserves the reference expression's newline behavior: prefix and suffix cannot span interior LF characters, but the phrase itself can. A final LF outside the phrase is excluded from captured context. Initial context uses PHP's ASCII edge trimming, while clipped sides use Laravel's Unicode/invisible-character trimming.
 
 `string-excerpts` replays the complete original method and adds phrase/radius/marker combinations over Unicode, whitespace, null, newline and literal-punctuation inputs. The .NET API exposes typed radius and omission parameters in place of PHP's options array.
+
+## Word wrapping
+
+`Str.WordWrap(value, characters: 75, lineBreak: "\n", cutLongWords: false)` wraps at ASCII spaces and leaves long words intact unless cutting is enabled:
+
+```csharp
+Str.WordWrap("Hello World", 3, "<br />"); // "Hello<br />World"
+Str.WordWrap("😀😀😀😀", 2, cutLongWords: true); // "😀😀\n😀😀"
+```
+
+Unicode text counts one unit per scalar rather than UTF-8 byte. Break strings are inserted literally, including Unicode and control characters. Tabs are not word separators. Existing break handling follows Laravel's separate ASCII and Unicode paths; the Unicode path wraps an intermediate scalar skeleton before inserting the requested break string. This preserves behavior with embedded LF, NUL and literal U+001A characters.
+
+For nonempty input, an empty break or cutting at width zero throws `ArgumentException`. Non-cutting zero widths and negative widths retain PHP's behavior. Empty input returns an empty string before these combination checks. Null input or break strings throw `ArgumentNullException`.
+
+`string-word-wrap` replays the complete original method and exports width/break/cutting combinations, repeated control-character runs and deterministic mixed ASCII/Unicode sequences. The API uses the C# parameter name `lineBreak` for PHP's `$break` argument.

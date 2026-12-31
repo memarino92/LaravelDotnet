@@ -53,6 +53,7 @@ var base64Bytes = Str.FromBase64("AP8=", strict: true);
 if (Str.ToBase64("foo") != "Zm9v" || base64Bytes is null || !base64Bytes.SequenceEqual(new byte[] { 0, 255 }) || Str.FromBase64("A", strict: true) is not null || Str.FromBase64("Zg", strict: true) is not [0x66]) throw new Exception("Packaged Base64 helpers lost raw bytes or strict decoding semantics.");
 if (Str.Limit("这是一段中文", 6) != "这是一..." || Str.Limit("<b>foo</b> bar baz", 7, preserveWords: true) != "foo bar..." || Str.Limit("abc", -1) != "ab...") throw new Exception("Packaged width limits lost wide characters, markup cleanup or negative budgets.");
 if (Str.Excerpt("This is a beautiful morning", "beautiful", radius: 5) != "...is a beautiful morn..." || Str.Excerpt("prefix[/]suffix", "[/]", radius: 0) != "...[/]..." || Str.Excerpt("value", "missing") is not null || Str.Excerpt(null) != "") throw new Exception("Packaged excerpts lost literal matching, Unicode context or null behavior.");
+if (Str.WordWrap("Hello World", 3, "<br />") != "Hello<br />World" || Str.WordWrap("😀😀😀😀", 2, cutLongWords: true) != "😀😀\n😀😀" || Str.WordWrap("é é", 1, "A\u001aB") != "éA\u001aBé") throw new Exception("Packaged word wrapping lost scalar widths or literal break markers.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
