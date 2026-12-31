@@ -73,6 +73,7 @@ public sealed partial class JsonValidator
         public HashSet<string> RemovedRules { get; } = new(StringComparer.Ordinal);
         public bool IsExcluded(string[] path) => Exclusions.Any(excluded =>
             path.Length >= excluded.Length && path.AsSpan(0, excluded.Length).SequenceEqual(excluded));
+        public Dictionary<string, List<NativeDistinctValue>> NativeDistinctValues { get; } = new(StringComparer.Ordinal);
         public Dictionary<string, List<DistinctValue>> DistinctValues { get; } = new(StringComparer.Ordinal);
         public HashSet<Rule> NumericComparisons { get; } = [];
         public bool IsNumeric(Field field) => field.Numeric || field.Rules.Any(check => NumericComparisons.Contains(check.Kind));
@@ -472,7 +473,8 @@ public sealed partial class JsonValidator
                         .Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : arguments,
                     attribute => HasBooleanRule(ParsePath(attribute).Select(segment => segment.Name).ToArray(), run),
                     string.Join('.', path.Select(part => part.Replace(".", @"\.").Replace("*", @"\*"))),
-                    (name, arguments) => DateComparisonError(new Check(DateComparisonKind(name), Others: [DateComparisonPath(DateComparisonKind(name), arguments[0] ?? "")], MessageParameters: arguments), field, path, value, run) is null);
+                    (name, arguments) => DateComparisonError(new Check(DateComparisonKind(name), Others: [DateComparisonPath(DateComparisonKind(name), arguments[0] ?? "")], MessageParameters: arguments), field, path, value, run) is null,
+                    arguments => NativeDistinctPasses(nativeBinding.Path, key, nativeValue, run.NativeRoot, arguments, run.NativeDistinctValues));
                 var count = errors.Count;
                 custom.Apply(context);
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;
