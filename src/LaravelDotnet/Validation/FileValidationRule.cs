@@ -25,7 +25,7 @@ public sealed class FileValidationRule : INativeValidationRule
     public FileValidationRule Rules(params object[] rules)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or INativeRuleBundle)))
+        if (rules.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or IParameterizedValidationRule or INativeRuleBundle)))
             throw new ArgumentException("File constraints must be declarations, supported rule builders or JSON validation rules.", nameof(rules));
         additionalRules.AddRange(rules);
         return this;

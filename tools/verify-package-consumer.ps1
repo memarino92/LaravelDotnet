@@ -32,6 +32,8 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 @'
 using LaravelDotnet.Validation;
 using Microsoft.AspNetCore.Http;
+var escapedConditional = new FileValidator(new Dictionary<string, object[]> { ["terms"] = [new AcceptedIfValidationRule("mode", "foo\\\",bar")] });
+if (escapedConditional.Validate(new Dictionary<string, object?> { ["mode"] = "foo\\\",bar", ["terms"] = false }).Count != 1 || escapedConditional.Validate(new Dictionary<string, object?> { ["mode"] = "different", ["terms"] = false }).Count != 0) throw new Exception("Packaged conditional parameters lost their literal values.");
 using var stream = new MemoryStream("Hello World!"u8.ToArray());
 var file = new FormFile(stream, 0, stream.Length, "x", "misleading.png") { Headers = new HeaderDictionary(), ContentType = "image/png" };
 var forEachCalls = 0;

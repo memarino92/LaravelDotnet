@@ -10,6 +10,8 @@ The local gate requires a completed TRX report with executed tests and no failur
 
 The boolean/callback conditional validation builders are generated deterministically from `tools/generate-conditional-rule-builders.py`, using the Laravel commit in the upstream manifest for provenance. Run `python tools/generate-conditional-rule-builders.py` after changing their shared template; run it with `--check` to detect stale output. The local PR completion gate checks these files before restore, so Python 3 must be on PATH. This check runs offline and does not schedule or enable automatic CI.
 
+The 24 parameterized conditional and field-list builders use `tools/generate-parameterized-rule-builders.py` with the same generation and `--check` workflow. The gate checks both generators. Their `parameterized-rule-builders` fixture replays ten original Laravel builder-test methods and adds escaping, scalar-formatting and field-list matrices; regenerate and check it with `tools/fixtures.ps1 -Suite parameterized-rule-builders [-Check]` using the reference PHP runtime.
+
 ## Verify the distributable package
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).

@@ -53,7 +53,7 @@ public sealed class FileValidator
     private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure, bool splitStrings, IReadOnlyDictionary<string, object?>? compilationSchema = null)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or INativeRuleBundle or ForEachValidationRule or ConditionalValidationRules))))
+        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or IParameterizedValidationRule or INativeRuleBundle or ForEachValidationRule or ConditionalValidationRules))))
             throw new ArgumentException("Rule arrays must contain only strings, supported rule builders or JsonValidationRule callbacks.", nameof(rules));
         if (compilationSchema is null && rules.Values.SelectMany(value => value).Any(rule => rule is ForEachValidationRule or ConditionalValidationRules))
         {
@@ -138,6 +138,7 @@ internal sealed partial class FilePolicy
 {
     private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null, string? DateFormatArguments = null, NativeRegexRule? Regex = null, INativeDatabaseRule? Database = null, INativeStringRule? StringRule = null, string? MessageAlias = null);
     private readonly Constraint[] constraints;
+    private readonly Func<IReadOnlyList<object?>, Constraint> parameterCompiler;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
     private readonly Func<string, bool>? activeUrlResolver;
@@ -159,9 +160,44 @@ internal sealed partial class FilePolicy
         nativeCompiler = (values, configuration) => configuration.WithNativePolicy(values, services);
         declarations = declarations.SelectMany(declaration => declaration is INativeRuleBundle bundle
             ? bundle.ToString().Split('|').Cast<object>() : [declaration]).ToArray();
+        declarations = declarations.Select(declaration => declaration is IParameterizedValidationRule parameterized
+            ? new ParameterizedRuleSnapshot(parameterized.ToArray()) : declaration).ToArray();
         IEnumerable<string> Tokens(string declaration) => splitStrings ? declaration.Split('|', StringSplitOptions.RemoveEmptyEntries) : [declaration];
         PrunesUnvalidatedArrayKeys = declarations.OfType<string>().SelectMany(Tokens).Any(token => token is "array" or "list");
         ConvertsBoolean = declarations.OfType<string>().SelectMany(Tokens).Contains("boolean", StringComparer.Ordinal);
+        Constraint CompileDeclaration(string token, IReadOnlyList<object?>? supplied = null)
+        {
+            var colon = token.IndexOf(':');
+            var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
+            if (databaseRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var databaseDefinition)) return DatabaseConstraint(databaseDefinition);
+            if (name is "exists" or "unique") return new Constraint(name, [], Database: JsonValidator.CompileNativeDatabase(name == "unique", colon < 0 ? null : token[(colon + 1)..]));
+            if (name is "regex" or "not_regex") return new Constraint(name, colon < 0 ? [] : [token[(colon + 1)..]], Regex: new NativeRegexRule(name, colon < 0 ? null : token[(colon + 1)..]), MessageAlias: RegexMessageAlias((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
+            string?[] NativeParameters() => supplied is not null
+                ? supplied.Select(value => value is null ? null : NativeRuleDeclaration.ParameterText(value)).ToArray()
+                : colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]);
+            var parameters = supplied is not null ? NativeParameters().Select(value => value ?? "").ToArray()
+                : colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
+            if (name == "array_keys") return new Constraint(name, parameters, MessageParameters: NativeParameters());
+            if (IsDateComparison(name)) return new Constraint(name, parameters, MessageParameters: name == "date_equals" && (colon >= 0 || supplied is not null) && NativeParameters() is [null] ? [null] : null);
+            if (name == "date_format") return new Constraint(name, parameters, DateFormat: JsonValidator.CompileNativeDateFormat(colon < 0 ? null : token[(colon + 1)..]), DateFormatArguments: colon < 0 ? null : token[(colon + 1)..], MessageParameters: NativeParameters());
+            if (name == "timezone") return new Constraint(name, parameters, Timezone: JsonValidator.TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]), MessageParameters: NativeParameters());
+            if (name is "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with") return new Constraint(name, parameters, Affix: new JsonValidator.AffixRule(name, parameters), MessageParameters: NativeParameters());
+            if (name is "contains" or "doesnt_contain") return new Constraint(name, parameters, Content: new JsonValidator.ArrayContentRule(name == "doesnt_contain", NativeParameters()));
+            if (name is "in" or "not_in") return new Constraint(name, parameters, Membership: new JsonValidator.MembershipRule(name == "not_in", NativeParameters()));
+            if (name == "email") return new Constraint(name, parameters, Email: new JsonValidator.EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
+            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url" or "same" or "different" or "confirmed" or "in_array" or "date" or "distinct") && !IsNativeExclusion(name) && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name) && !IsDateComparison(name))
+            {
+                if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
+                    return new Constraint(name, parameters, Bind(applicationRule), NativeParameters());
+                throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declarations));
+            }
+            if (name is "min" or "max" or "size" or "between")
+                JsonValidator.ValidateNativeSizeBounds(name, parameters);
+            return new Constraint(name, parameters, DefaultConfirmation: name == "confirmed" && (NativeParameters().Length == 0 || NativeParameters()[0] is null));
+        }
+        parameterCompiler = values => values.Count == 0
+            ? throw new ArgumentException("Parameterized rules require a rule name.")
+            : CompileDeclaration(NativeRuleDeclaration.ParameterText(values[0]), values.Skip(1).ToArray());
         constraints = declarations.SelectMany(declaration => declaration is INativeStringRule stringRule
             ? new[] { new Constraint("", [], StringRule: stringRule) }
             : declaration is DatabaseValidationRule database
@@ -170,32 +206,8 @@ internal sealed partial class FilePolicy
             ? new[] { CustomConstraint(nativeRule.SnapshotNativeRule()) }
             : declaration is JsonValidationRule custom
             ? new[] { CustomConstraint(custom) }
-            : Tokens((string)declaration).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
-        {
-            var colon = token.IndexOf(':');
-            var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
-            if (databaseRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var databaseDefinition)) return DatabaseConstraint(databaseDefinition);
-            if (name is "exists" or "unique") return new Constraint(name, [], Database: JsonValidator.CompileNativeDatabase(name == "unique", colon < 0 ? null : token[(colon + 1)..]));
-            if (name is "regex" or "not_regex") return new Constraint(name, colon < 0 ? [] : [token[(colon + 1)..]], Regex: new NativeRegexRule(name, colon < 0 ? null : token[(colon + 1)..]), MessageAlias: RegexMessageAlias((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
-            var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
-            if (name == "array_keys") return new Constraint(name, parameters, MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
-            if (IsDateComparison(name)) return new Constraint(name, parameters, MessageParameters: name == "date_equals" && colon >= 0 && JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]) is [null] ? [null] : null);
-            if (name == "date_format") return new Constraint(name, parameters, DateFormat: JsonValidator.CompileNativeDateFormat(colon < 0 ? null : token[(colon + 1)..]), DateFormatArguments: colon < 0 ? null : token[(colon + 1)..], MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
-            if (name == "timezone") return new Constraint(name, parameters, Timezone: JsonValidator.TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]), MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
-            if (name is "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with") return new Constraint(name, parameters, Affix: new JsonValidator.AffixRule(name, parameters), MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
-            if (name is "contains" or "doesnt_contain") return new Constraint(name, parameters, Content: new JsonValidator.ArrayContentRule(name == "doesnt_contain", colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])));
-            if (name is "in" or "not_in") return new Constraint(name, parameters, Membership: new JsonValidator.MembershipRule(name == "not_in", colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])));
-            if (name == "email") return new Constraint(name, parameters, Email: new JsonValidator.EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
-            if (name is not ("file" or "extensions" or "mimes" or "mimetypes" or "image" or "dimensions" or "encoding" or "min" or "max" or "size" or "between" or "required" or "present" or "filled" or "missing" or "prohibited" or "nullable" or "bail" or "sometimes" or "boolean" or "array" or "accepted" or "declined" or "string" or "integer" or "numeric" or "decimal" or "multiple_of" or "json" or "active_url" or "same" or "different" or "confirmed" or "in_array" or "date" or "distinct") && !IsNativeExclusion(name) && !IsReferencePresence(name) && !IsValuePresence(name) && !IsSizeComparison(name) && !IsDigitRule(name) && !IsArrayShape(name) && !IsTextRule(name) && !IsIdentifierRule(name) && !IsDateComparison(name))
-            {
-                if (customRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var applicationRule))
-                    return new Constraint(name, parameters, Bind(applicationRule), colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
-                throw new ArgumentException($"Unsupported uploaded-file rule [{token}].", nameof(declarations));
-            }
-            if (name is "min" or "max" or "size" or "between")
-                JsonValidator.ValidateNativeSizeBounds(name, parameters);
-            return new Constraint(name, parameters, DefaultConfirmation: name == "confirmed" && (colon < 0 || JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..])[0] is null));
-        })).ToArray();
+            : Tokens((string)declaration).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token => CompileDeclaration(token))).ToArray();
+
         nullable = constraints.Any(rule => rule.Custom is null && rule.Name == "nullable");
         bail = constraints.Any(rule => rule.Custom is null && rule.Name == "bail");
         sometimes = constraints.Any(rule => rule.Custom is null && rule.Name == "sometimes");
@@ -215,9 +227,10 @@ internal sealed partial class FilePolicy
         } : null
     };
 
-    private static IEnumerable<Constraint> PrepareConstraint(Constraint rule)
+    private IEnumerable<Constraint> PrepareConstraint(Constraint rule)
     {
         if (rule.StringRule is not { } stringRule) { yield return rule; yield break; }
+        if (stringRule is IParameterizedValidationRule parameterized) { yield return parameterCompiler(parameterized.ToArray()); yield break; }
         var declaration = stringRule.ToString();
         if (declaration.Length == 0) yield break;
         var colon = declaration.IndexOf(':');

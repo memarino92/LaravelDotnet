@@ -14,6 +14,22 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task EscapedConditionalParametersRejectBeforeHandlersRun()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var handlers = 0;
+        app.MapLaravelPost("/literal-conditional", (JsonElement input) => { handlers++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, object?> { ["terms"] = new object[] { new AcceptedIfValidationRule("mode", "foo\\\",bar") } });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var rejected = await client.PostAsJsonAsync("/literal-conditional", new { mode = "foo\\\",bar", terms = false });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, handlers);
+        Assert.True((await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors.ContainsKey("terms"));
+        using var accepted = await client.PostAsJsonAsync("/literal-conditional", new { mode = "different", terms = false });
+        Assert.Equal(HttpStatusCode.NoContent, accepted.StatusCode); Assert.Equal(1, handlers);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task PerItemJsonFactoriesRefreshBeforeHandlersRun()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

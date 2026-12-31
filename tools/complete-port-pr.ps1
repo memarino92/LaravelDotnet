@@ -25,6 +25,7 @@ try {
             throw "The open PR must be ready for review and checked out at its published head."
         }
         python ./tools/generate-conditional-rule-builders.py --check
+        python ./tools/generate-parameterized-rule-builders.py --check
         dotnet restore --locked-mode
         $testResults = Join-Path ([IO.Path]::GetTempPath()) ('laravel-tests-' + [guid]::NewGuid().ToString('N'))
         try {
