@@ -30,3 +30,17 @@ Str.Kebab("LaravelPhpFramework");       // "laravel-php-framework"
 Custom Snake delimiters preserve PHP replacement-string behavior, including `$1`, `${1}`, `\1` and numeric text adjacent to the source capture reference. For example, a delimiter of `2` combines with PHP's `$1` prefix into a reference to nonexistent group 12, which removes the preceding character. Normal delimiters such as `_`, `__`, spaces and hyphens are inserted as expected. Null inputs or delimiters throw `ArgumentNullException`.
 
 `tools/fixtures.ps1 -Suite string-naming [-Check]` replays the five original Laravel naming methods and a matrix of Unicode text, normalization flags and replacement delimiters. Repeated calls are independent; the .NET implementation does not retain an unbounded input cache.
+
+## Containment
+
+```csharp
+Str.Contains("Taylor Otwell", new[] { "missing", "Otwell" }); // true
+Str.ContainsAll("Taylor Otwell", new[] { "taylor", "otwell" }, ignoreCase: true); // true
+Str.DoesntContain("Taylor", "missing"); // true
+```
+
+`Contains` accepts one string or an iterable of strings and returns true when any nonempty needle matches. `ContainsAll` requires a nonempty iterable and succeeds only when every needle matches. Empty strings never match, and an empty iterable returns false for both methods. `DoesntContain` negates `Contains`.
+
+Arrays, dictionaries (values), collections and lazy iterables are supported. Enumeration stops at the first decisive result and disposes the enumerator. A null haystack returns false for containment; `Contains` does not enumerate its needles in that case. `ContainsAll` still visits its first needle before returning false, matching Laravel. Null scalar needles mean an empty needle set for `Contains`; `ContainsAll` rejects null or scalar needle inputs.
+
+Case-insensitive matching lowercases the complete haystack and each needle with pinned mbstring behavior, then compares ordinally. This preserves PHP's contextual casing behavior; it does not equate every pair of Unicode case-fold variants. `tools/fixtures.ps1 -Suite string-containment [-Check]` replays all three original methods and their data providers, then checks null/empty, Unicode and generator cases.
