@@ -33,6 +33,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> TimezoneCases() => ReadCases("native-timezones.json");
     public static IEnumerable<object[]> DateCases() => ReadCases("native-dates.json");
     public static IEnumerable<object[]> DateComparisonCases() => ReadCases("native-date-comparisons.json");
+    public static IEnumerable<object[]> RegexCases() => ReadCases("native-regex.json");
     public static IEnumerable<object[]> DistinctCases() => ReadCases("native-distinct.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
@@ -112,6 +113,9 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(DistinctCases))]
     public void NativeDistinctMatchesPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(RegexCases))]
+    public void NativeRegexMatchesPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);

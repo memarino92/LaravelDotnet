@@ -93,7 +93,7 @@ public sealed class FileValidator
 
 internal sealed partial class FilePolicy
 {
-    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null, string? DateFormatArguments = null);
+    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null, string? DateFormatArguments = null, NativeRegexRule? Regex = null);
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
@@ -116,6 +116,7 @@ internal sealed partial class FilePolicy
         {
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
+            if (name is "regex" or "not_regex") return new Constraint(name, colon < 0 ? [] : [token[(colon + 1)..]], Regex: new NativeRegexRule(name, colon < 0 ? null : token[(colon + 1)..]));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
             if (IsDateComparison(name)) return new Constraint(name, parameters, MessageParameters: name == "date_equals" && colon >= 0 && JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]) is [null] ? [null] : null);
             if (name == "date_format") return new Constraint(name, parameters, DateFormat: JsonValidator.CompileNativeDateFormat(colon < 0 ? null : token[(colon + 1)..]), DateFormatArguments: colon < 0 ? null : token[(colon + 1)..], MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -201,6 +202,9 @@ internal sealed partial class FilePolicy
                 case "accepted": if (!NativeAcceptance(value, true)) error = "The :attribute field must be accepted."; break;
                 case "declined": if (!NativeAcceptance(value, false)) error = "The :attribute field must be declined."; break;
                 case "array": if (!NativeArray(value, rule.Parameters)) error = "The :attribute field must be an array."; break;
+                case "regex" or "not_regex":
+                    if (!rule.Regex!.Passes(value)) error = "The :attribute field format is invalid.";
+                    break;
                 case "distinct":
                     if (!context.NativeDistinct(rule.Parameters)) error = "The :attribute field has a duplicate value.";
                     break;

@@ -20,6 +20,12 @@
           "SQLitePCLRaw.core": "2.1.13"
         }
       },
+      "PCRE.NET": {
+        "type": "Direct",
+        "requested": "[1.4.1, )",
+        "resolved": "1.4.1",
+        "contentHash": "peMAp7R2R+ze1oDiYSEMEbLxl+pVymfbce7OzZQDIafH2WLoAXsWS3y6EyIma4jUH2Bs4C/pkfpaPF+AwZy5gg=="
+      },
       "Joveler.DynLoader": {
         "type": "Transitive",
         "resolved": "2.1.1",

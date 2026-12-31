@@ -18,7 +18,7 @@ internal sealed partial class FilePolicy
         "startswith" => "starts_with", "endswith" => "ends_with",
         "doesntstartwith" => "doesnt_start_with", "doesntendwith" => "doesnt_end_with",
         "doesntcontain" => "doesnt_contain",
-        "notin" => "not_in", "inarray" => "in_array",
+        "notregex" => "not_regex", "notin" => "not_in", "inarray" => "in_array",
         "multipleof" => "multiple_of", "activeurl" => "active_url",
         "alphanum" => "alpha_num", "alphadash" => "alpha_dash",
         "macaddress" => "mac_address", "hexcolor" => "hex_color",
