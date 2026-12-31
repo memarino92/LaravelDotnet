@@ -53,6 +53,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Path and callback names](docs/string-paths.md) | Explicit Unix/Windows parsing, suffixes, drive prefixes and callback tuples |
 | [HTML values](docs/string-html.md) | ASP.NET Core HTML rendering, nullable values and PHP tag removal |
 | [String scanning](docs/string-scanning.md) | Typed formatted fields, byte captures, widths and numbered destinations |
+| [ASCII conversion](docs/string-ascii.md) | Language-aware mappings, transliteration fallback and malformed-byte cleanup |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
@@ -81,5 +82,7 @@ Regex splitting adapts PHP's matching loop and retains its [PHP License 3.01 not
 Path parsing retains the [Zend Engine notice](LICENSE.zend.md). This product includes the Zend Engine, freely available at http://www.zend.com. The Zend Engine is freely available at http://www.zend.com.
 
 String scanning retains the [Tcl scanner license](LICENSE.tcl.md) alongside the PHP notice. The SPDX identifier is [TCL](https://spdx.org/licenses/TCL.html).
+
+ASCII conversion retains the [portable-ascii MIT notice](LICENSE.portable-ascii.md) for its language and transliteration tables.
 
 Native regex validation uses PCRE.NET and PCRE2, with their BSD and sljit notices in [LICENSE.pcre.md](LICENSE.pcre.md).

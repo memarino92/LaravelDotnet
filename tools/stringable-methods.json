@@ -1,5 +1,9 @@
 [
   {
+    "method": "Ascii",
+    "php": "ascii"
+  },
+  {
     "method": "Lower",
     "php": "lower"
   },

@@ -80,6 +80,10 @@ var piped = Str.Of("foo").Pipe(text => text.Upper().Append("!"));
 
 Subclasses can override `protected virtual Stringable New(ReadOnlySpan<byte> bytes)` to preserve their type through fluent transformations. The default factory creates a base Stringable. Converter attributes are not inherited by System.Text.Json: direct serialization of a derived static type requires registering `new StringableJsonConverter()` in `JsonSerializerOptions.Converters`, or annotating the derived class. `ToJson()` already serializes through the base type. Deserializing a derived type requires its own converter.
 
+## ASCII conversion
+
+`Ascii(language)` returns a new facade using language-specific mappings and the upstream transliteration fallback. See [ASCII conversion](string-ascii.md) for raw-byte APIs and locale behavior.
+
 ## Scanning
 
 `Scan` parses formatted fields into a Collection; `ScanUtf8` preserves raw captures. See [string scanning](string-scanning.md) for conversions, partial results, widths and numbered destinations.
@@ -90,7 +94,7 @@ Subclasses can override `protected virtual Stringable New(ReadOnlySpan<byte> byt
 
 ## Reference coverage and generation
 
-The `stringable` fixture replays 130 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. Scalar conversion matrices cover bases, integer boundaries, floating-point bit patterns and every possible byte. Floating-point traces preserve the IEEE 754 bits, including signed zero and infinities. The `stringable-splitting` suite adds literal/chunk/regex matrices for limits, capture flags, zero-length matches, offsets, invalid patterns and every possible leading byte. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
+The `stringable` fixture replays 132 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. Scalar conversion matrices cover bases, integer boundaries, floating-point bit patterns and every possible byte. Floating-point traces preserve the IEEE 754 bits, including signed zero and infinities. The `stringable-splitting` suite adds literal/chunk/regex matrices for limits, capture flags, zero-length matches, offsets, invalid patterns and every possible leading byte. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
 
 Run `python tools/generate-stringable.py` to regenerate the typed forwarding methods and PHP observation inventory; `--check` verifies both without editing. The local PR completion gate runs this deterministic check. Regenerate or verify reference traces with `./tools/fixtures.ps1 -Suite stringable [-Check]` using the pinned reference runtime.
 
