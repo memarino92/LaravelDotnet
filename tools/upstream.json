@@ -1208,6 +1208,13 @@
         "tests/Support/SupportHtmlStringTest.php": "1198074e1c8a05316ce19fc36d3921825d99f01b4508237abe701750902c78e2",
         "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114"
       }
+    },
+    "stringable-scan": {
+      "reference": true,
+      "exporter": "export-stringable-scan.php",
+      "files": {
+        "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114"
+      }
     }
   }
 }

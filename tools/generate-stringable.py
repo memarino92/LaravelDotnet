@@ -139,7 +139,7 @@ def main():
             code += f"    public {returns} {name}({prefix}Func<Stringable, bool, {callback}> callback, Func<Stringable, bool, {callback}>? otherwise = null) => Select{'Result' if result else ''}({predicate}, callback, otherwise);\n"
             if not result:
                 methods.append({"method": name, "php": "when" + suffix})
-    methods.extend({"method": name, "php": name[0].lower() + name[1:]} for name in ["When", "Unless", "Tap", "ToInteger", "ToFloat", "ToBoolean", "Explode", "Split", "ReplaceMatches", "Basename", "ClassBasename", "Dirname", "ParseCallback", "StripTags", "ToHtmlString"])
+    methods.extend({"method": name, "php": name[0].lower() + name[1:]} for name in ["When", "Unless", "Tap", "ToInteger", "ToFloat", "ToBoolean", "Explode", "Split", "ReplaceMatches", "Basename", "ClassBasename", "Dirname", "ParseCallback", "StripTags", "ToHtmlString", "Scan"])
     code += "}\n"
     outputs = {ROOT / "src/LaravelDotnet/Support/Stringable.Generated.cs": code,
                ROOT / "tools/stringable-methods.json": json.dumps(methods, indent=2) + "\n"}
