@@ -20,7 +20,14 @@ public sealed partial class JsonValidator
         Microsoft.AspNetCore.Http.IFormFile file => (file.Length / 1024m).ToString(CultureInfo.InvariantCulture),
         _ when numeric && NativeNumeric(native) => NativeNumberText(native),
         _ when Arr.Accessible(native) => Arr.Entries(native!).Count().ToString(CultureInfo.InvariantCulture),
-        _ => (native is false or null ? "" : native is true ? "1" : NativeNumberText(native)).EnumerateRunes().Count().ToString(CultureInfo.InvariantCulture)
+        _ => NativeSizeString(native).EnumerateRunes().Count().ToString(CultureInfo.InvariantCulture)
+    };
+    private static string NativeSizeString(object? value) => value switch
+    {
+        false or null => "", true => "1",
+        _ when NativeNumeric(value) => NativeNumberText(value),
+        DateTime or DateTimeOffset or DateOnly or Enum => throw new InvalidOperationException("Size validation cannot convert a date or enum object to a string."),
+        _ => DataString.Read(value, strict: true) ?? throw new InvalidOperationException("Size validation requires a string-convertible value.")
     };
     internal static bool NativeComparisonPasses(string name, string[] parameters, object? value, JsonFieldValidationContext context, bool numeric)
     {

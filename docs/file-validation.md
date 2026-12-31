@@ -78,6 +78,24 @@ By default an addressed parent includes its full value, including children witho
 
 Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
 
+## Array rule objects
+
+Use `ArrayValidationRule` directly in native declaration arrays to allow particular keys and constrain the number of items:
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["profile"] = [new ArrayValidationRule("name", "photo").Between(1, 2)],
+    ["profile.photo"] = ["sometimes", "file"],
+    ["photos"] = [new ArrayValidationRule().Max(5)],
+    ["photos.*"] = ["file"]
+});
+```
+
+`Min`, `Max`, `Between` and `Exactly` constrain item counts. No keys means a plain `array` declaration; an allowlist emits `array:key1,key2`. Key collections and `IArrayable` inputs are captured by value at construction, retaining native leaf objects. Keys render when `ToString()` or validator construction expands the bundle; a constructed validator keeps its snapshot. Enum keys use backing values or configured string-name attributes. Duplicate key names remain, while identical constraints are removed in insertion order.
+
+Keys use Laravel's comma-joined serialization, including CSV and pipe-splitting quirks. Plain array builders participate in validated-output pruning; key-restricted builders retain their allowed container according to Laravel's extraction rules. Original upload objects remain intact. Fluent file policies also accept the builder through `Rules(...)`. Size constraints on non-stringable objects raise `InvalidOperationException`, matching the reference's conversion error. Size messages choose declared numeric rules first, then declared array/list rules, then upload type.
+
 ## Fluent scalar rule objects
 
 Native declaration arrays accept `NumericValidationRule`, `StringValidationRule` and `DateValidationRule` directly:
@@ -680,3 +698,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `native-membership-builders` contains 1,987 validation/conversion-error cases and 43 string observations, including all 53 validation assertions/provider rows and all 27 string assertions from the original In/NotIn builder tests. Matrices cover quoted choices, keyed collections, weak numeric exclusion, non-finite numbers, array mode, guards and exact mutable-parameter conversion traces. Source conversion errors map to native `InvalidOperationException`; only intentional PHP array-to-string warnings are captured. API/HTTP/package checks verify deferred rendering, container snapshots, per-run refresh, choice parameters and original upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-membership-builders -Check` using the pinned runtime.
 
 `native-scalar-builders` contains 3,152 native validation cases and 107 string observations. It executes every method in the pinned numeric, string and date builder tests, retaining their 30 validation assertions and 98 string conversions, then validates distinct observed fluent call chains against native values, uploads, guards and wildcard groups. A frozen reference clock makes relative helpers deterministic. The exporter verifies the installed builders and rule parser against their pinned hashes. API/HTTP/package checks cover construction snapshots, numeric size metadata, formatted date references, pipe expansion and retained upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-scalar-builders -Check` using the pinned runtime.
+
+`array-builder` contains 5,117 validation/conversion-error cases, 36 validated-output cases and 77 string observations. It replays every pinned array builder method, retaining all 17 validation assertions and 17 string conversions. Matrices cover allowed keys, keyed collections, enums, scalar/array/upload values, guards, wildcard groups, count constraints and pruning. PHP non-stringable size errors map to `InvalidOperationException`; intentional array-to-string key warnings are captured. API/HTTP/package checks verify snapshots, multipart group limits, upload identity and size-message type precedence. Regenerate with `tools/fixtures.ps1 -Suite array-builder -Check` using the pinned runtime.

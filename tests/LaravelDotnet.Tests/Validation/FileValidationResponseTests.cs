@@ -15,6 +15,25 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ArrayBuilderFiltersBoundMultipartFileGroupsAndPreserveContent()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/array-object", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("photos.0")); using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted); return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["photos"] = ["required", new ArrayValidationRule().Between(1, 2)], ["photos.*"] = ["file"] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); for (var index = 0; index < 3; index++) bad.Add(new StringContent("original content"), $"photos[{index}]", "photo.txt");
+        using var rejected = await client.PostAsync("/array-object", bad); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls);
+        Assert.Equal(new[] { "The photos field must have between 1 and 2 items." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photos"]);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("original content"), "photos[0]", "photo.txt");
+        using var accepted = await client.PostAsync("/array-object", good); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task ScalarBuilderFiltersUseNumericSizesAndFormattedDateReferences()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
