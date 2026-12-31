@@ -990,6 +990,15 @@
         "src/Illuminate/Support/Traits/Tappable.php": "1b70baff99bcb36dc7c06a1ce0d8c4f94a7919a4a982700f390a33b0bc995249",
         "src/Illuminate/Support/HigherOrderTapProxy.php": "6be1e7806bffb1b6fb7030a45b88c949549d8312f578276ffeef3c5882f0bb4e"
       }
+    },
+    "conditionable": {
+      "reference": true,
+      "exporter": "export-conditionable.php",
+      "files": {
+        "tests/Support/SupportConditionableTest.php": "c807871ffb1642a70a53bdc7b72d151dd315ec5fd2958e68b230fb89a4078ca9",
+        "src/Illuminate/Conditionable/Traits/Conditionable.php": "5697fdba0acb78ca0b4e122e5c459cd5d97d000ed9b14fed31271cb7ffd44225",
+        "src/Illuminate/Conditionable/HigherOrderWhenProxy.php": "acfe320b71dc4751415587eac616e5851f35214a40b5867e5cb387fd6dfa7e81"
+      }
     }
   }
 }
