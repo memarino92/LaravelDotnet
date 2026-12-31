@@ -1,6 +1,6 @@
 # Date values
 
-`Stringable.ToDate(format: null, timezone: null)` and `UriQueryString.Date(key, format, timezone)` create immutable CLR `DateTimeOffset` values. The query accessor returns null for missing or empty scalar values. Nonempty malformed dates, formats or timezones throw `FormatException`.
+`Stringable.ToDate(format: null, timezone: null)`, `Fluent.Date(path, format, timezone)` and `UriQueryString.Date(key, format, timezone)` create immutable CLR `DateTimeOffset` values. The query accessor returns null for missing or empty scalar values. Nonempty malformed dates, formats or timezones throw `FormatException`.
 
 ```csharp
 var date = Str.Of("20-01-01 13:30:25").ToDate(timezone: "America/Santiago");
@@ -22,3 +22,9 @@ The CLR representation supports years 1–9999 and whole-minute UTC offsets with
 `date-values` replays the complete original `testToDate`, `testToDateThrowsException` and URI `test_date_method` methods, plus date/format/timezone/byte/relative/DST matrices. It freezes the PHP clock explicitly and checks installed Carbon source hashes. `date-timezones` reproducibly generates the embedded transitions using the pinned PHP and tzdb versions. CLR checks cover immutable values, microseconds, missing fields and concurrent clock/timezone scopes. Regenerate or verify with `./tools/fixtures.ps1 -Suite <name> -Php <pinned-php> [-Check]`.
 
 Date creation uses the existing managed validation calendar parser and retains [Carbon's MIT notice](../LICENSE.carbon.md). The reference PHP runtime is required only for regenerating observations.
+
+`Fluent.Date` uses the same dot-path lookup as other Fluent accessors. Missing, null and ASCII-trimmed empty scalar fields return null; booleans and arrays are not empty strings. Numeric CLR values become UTC Unix timestamps with microsecond rounding. Numeric strings with signs, decimal points, exponent notation or surrounding whitespace also become timestamps; unsigned strings of 1–14 digits retain calendar/clock parsing. Prefix `@` forces Unix parsing. Formatted numeric fields use PHP scalar string conversion instead.
+
+The object overload of `Date.Parse` accepts immutable CLR dates, numeric values, byte arrays, Stringable values and calendar intervals. CLR dates preserve their offset unless a timezone is supplied. Intervals use Carbon's default English human description (whole seconds and larger components, without the invert sign). Fluent first applies Laravel's scalar emptiness check: a CLR date object in a Fluent field throws `FormatException`, matching a native non-stringable DateTime object; call `Date.Parse` directly to preserve a date object.
+
+The `fluent-temporal` fixture replays both complete original Fluent temporal methods and checks numeric, object, format, timezone, raw timestamp and rounding cases. It records the known PHP scalar-format deprecation and array/object conversion warnings while rejecting unrelated diagnostics.

@@ -67,6 +67,8 @@ finally { VarDumper.SetHandler(oldDumpHandler); }
 }
 var packagedDate = Str.Of("1970-01-01 12:00:00").ToDate(timezone: "Asia/Kathmandu");
 if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 || Str.Of("2020-01-01").ToDate("!Y-m-d").Hour != 0 || new UriValue("/?date=2020-01-01").Query().Date("date")?.Year != 2020) throw new Exception("Packaged date parsing or pinned timezone history failed.");
+var packagedTemporal = new Fluent(new Dictionary<string, object?> { ["created"] = -1.5, ["duration"] = "P1Y2M", ["minutes"] = 90 });
+if (packagedTemporal.Date("created") != DateTimeOffset.UnixEpoch.AddSeconds(-1.5) || packagedTemporal.Interval("duration")?.Years != 1 || packagedTemporal.Interval("minutes", IntervalUnit.Minute)?.Minutes != 90) throw new Exception("Packaged Fluent temporal accessors failed.");
 var packagedInterval = new UriValue("/?duration=P1Y2M3DT4H5M6S&minutes=90").Query();
 if (packagedInterval.Interval("duration")?.Months != 2 || packagedInterval.Interval("minutes", IntervalUnit.Minute)?.Minutes != 90 || CalendarInterval.Make("1.5 hours")?.ToTimeSpan() != TimeSpan.FromMinutes(90)) throw new Exception("Packaged interval parsing, units or duration conversion failed.");
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");

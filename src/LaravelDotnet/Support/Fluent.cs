@@ -62,6 +62,8 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>,
     public Dictionary<string, object?> Array(string[] paths) => Only(paths);
 
     public Guid? Uuid(string path) => DataIdentifiers.ReadUuid(Get(path), path);
+    public DateTimeOffset? Date(string path, string? format = null, object? timezone = null) => DataTemporal.Date(Get(path), format, timezone);
+    public CalendarInterval? Interval(string path, object? unit = null) => DataTemporal.Interval(Get(path), unit);
 
     public long? Integer(string path, long? fallback = 0, bool strict = false) =>
         DataNumber.Integer(Get(path, fallback), fallback, strict);

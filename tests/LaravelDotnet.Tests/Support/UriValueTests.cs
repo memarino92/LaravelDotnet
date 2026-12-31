@@ -24,6 +24,8 @@ public sealed class UriValueTests
         JsonValueKind.Number => value.TryGetInt64(out var integer) ? (object)integer : value.GetDouble(),
         JsonValueKind.Object when value.GetProperty("type").GetString() == "array" => value.GetProperty("entries").EnumerateArray().ToDictionary(entry => entry.GetProperty("key").GetString()!, entry => Decode(entry.GetProperty("value")), StringComparer.Ordinal),
         JsonValueKind.Object when value.GetProperty("type").GetString() == "enum" => System.Enum.Parse(UriQueryStringTests.ReferenceEnumType(value.GetProperty("class").GetString()!), value.GetProperty("name").GetString()!),
+        JsonValueKind.Object when value.GetProperty("type").GetString() == "date" => DateTimeOffset.Parse(value.GetProperty("value").GetString()!, CultureInfo.InvariantCulture),
+        JsonValueKind.Object when value.GetProperty("type").GetString() == "interval" => new CalendarInterval(value.GetProperty("years").GetInt64(), value.GetProperty("months").GetInt64(), value.GetProperty("days").GetInt64(), value.GetProperty("hours").GetInt64(), value.GetProperty("minutes").GetInt64(), value.GetProperty("seconds").GetInt64(), value.GetProperty("microseconds").GetInt64(), value.GetProperty("invert").GetInt32() != 0),
         _ => DecodeBytes(Convert.FromBase64String(value.GetProperty("raw").GetString()!)),
     };
     private static object DecodeBytes(byte[] value) { try { return new UTF8Encoding(false, true).GetString(value); } catch (DecoderFallbackException) { return value; } }
