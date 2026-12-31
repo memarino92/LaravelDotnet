@@ -3,6 +3,7 @@ namespace LaravelDotnet.Validation;
 /// <summary>Configures validation execution. A validator snapshots these options at construction.</summary>
 public sealed class JsonValidationOptions
 {
+    internal Func<object, string>? NativeDatabaseStringValue { get; set; }
     internal IDictionary<string, string> NativeDateFormats { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
     internal ISet<string> NativeBooleanAttributes { get; } = new HashSet<string>(StringComparer.Ordinal);
     internal ISet<string> NativeNumericAttributes { get; } = new HashSet<string>(StringComparer.Ordinal);

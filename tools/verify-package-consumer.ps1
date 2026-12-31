@@ -54,6 +54,8 @@ if (regex.Validate(new Dictionary<string, object?> { ["code"] = "FOO", ["copy"] 
 var regexBytes = new FileValidator(new Dictionary<string, object[]> { ["code"] = ["not_regex:/foo/u"] });
 if (regexBytes.Validate(new Dictionary<string, object?> { ["code"] = "foo\udcff" }).Count != 1) throw new Exception("Packaged PCRE2 UTF-8 error handling failed.");
 var exclusionInput = new Dictionary<string, object?> { ["profile"] = new Dictionary<string, object?> { ["photo"] = file, ["secret"] = file } };
+var nativeDatabase = new FileValidator(new Dictionary<string, object[]> { ["email"] = [new UniqueRule("users", "email")], ["copy"] = ["file"] }, options => options.PresenceVerifier = new PackagedPresenceVerifier());
+if (nativeDatabase.Validate(new Dictionary<string, object?> { ["email"] = "taken", ["copy"] = file }).Count != 1 || !ReferenceEquals(nativeDatabase.Safe(new Dictionary<string, object?> { ["email"] = "new", ["copy"] = file }).Input("copy"), file)) throw new Exception("Packaged native database validation failed.");
 var exclusions = new FileValidator(new Dictionary<string, object[]> { ["profile"] = ["array"], ["profile.secret"] = ["exclude"], ["profile.photo"] = ["file"] });
 var excludedOutput = exclusions.Safe(exclusionInput);
 if (excludedOutput.Has("profile.secret") || !ReferenceEquals(excludedOutput.Input("profile.photo"), file) || !((Dictionary<string, object?>)exclusionInput["profile"]!).ContainsKey("secret")) throw new Exception("Packaged native exclusion failed.");
@@ -127,6 +129,11 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedPresenceVerifier : IPresenceVerifier
+{
+    public long GetCount(string collection, string column, object? value, object? excludeId = null, string? idColumn = null, IReadOnlyDictionary<string, object?>? extra = null, string? connectionName = null) => Equals(value, "taken") ? 1 : 0;
+    public long GetMultiCount<T>(string collection, string column, IEnumerable<T> values, IReadOnlyDictionary<string, object?>? extra = null, string? connectionName = null) => 0;
+}
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')
 dotnet restore $project --configfile (Join-Path $projectDirectory 'NuGet.config') --packages (Join-Path $PackageDirectory 'packages')
 dotnet run --project $project --configuration Release --no-restore

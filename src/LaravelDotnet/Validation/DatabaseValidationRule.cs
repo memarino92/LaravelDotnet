@@ -6,7 +6,7 @@ using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Validation;
 
-/// <summary>A fluent database rule registered by name through JsonValidationOptions.DatabaseRules.</summary>
+/// <summary>A fluent database rule usable in native declaration arrays or registered through JSON/native DatabaseRules options.</summary>
 public abstract class DatabaseValidationRule
 {
     internal abstract DatabaseRuleSnapshot Snapshot();

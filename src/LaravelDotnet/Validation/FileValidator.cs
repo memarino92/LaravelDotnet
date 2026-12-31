@@ -20,6 +20,12 @@ public sealed class FileValidationOptions
     public TimeProvider Clock { get; set; } = TimeProvider.System;
     /// <summary>Timezone for date text and unspecified native dates.</summary>
     public TimeZoneInfo TimeZone { get; set; } = TimeZoneInfo.Utc;
+    /// <summary>Counts database values for native exists/unique rules.</summary>
+    public IPresenceVerifier? PresenceVerifier { get; set; }
+    /// <summary>Supplies the server-side string identity of uploads for database array comparison and bracketed ignore IDs.</summary>
+    public Func<object, string>? DatabaseStringValue { get; set; }
+    /// <summary>Named database builders, snapshotted when the validator is constructed.</summary>
+    public IDictionary<string, DatabaseValidationRule> DatabaseRules { get; } = new Dictionary<string, DatabaseValidationRule>(StringComparer.OrdinalIgnoreCase);
     public bool StopOnFirstFailure { get; set; }
     public IDictionary<string, string> Messages { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
     public IDictionary<string, string> Attributes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -36,14 +42,14 @@ public sealed class FileValidator
         : this(Declarations(rules), configure, splitStrings: true) { }
     public FileValidator(IReadOnlyDictionary<string, string> rules, Action<FileValidationOptions>? configure = null)
         : this(Declarations(rules), configure, splitStrings: true) { }
-    /// <summary>Each string entry is one complete rule; entries may also be JsonValidationRule callbacks.</summary>
+    /// <summary>Each string entry is one complete rule; entries may also be database builders or JsonValidationRule callbacks.</summary>
     public FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure = null)
         : this(rules, configure, splitStrings: false) { }
     private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure, bool splitStrings)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule))))
-            throw new ArgumentException("Rule arrays must contain only strings or JsonValidationRule callbacks.", nameof(rules));
+        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule))))
+            throw new ArgumentException("Rule arrays must contain only strings, database builders or JsonValidationRule callbacks.", nameof(rules));
         var options = new FileValidationOptions();
         configure?.Invoke(options);
         ArgumentNullException.ThrowIfNull(options.MimeTypeGuesser);
@@ -53,10 +59,15 @@ public sealed class FileValidator
         if (emailValidators.Any(pair => pair.Key.Length == 0 || pair.Value is null))
             throw new ArgumentException("Email validators require a name and implementation.", nameof(configure));
         var customRules = options.CustomRules.ToDictionary(pair => JsonValidator.NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
-        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, options.ImageDimensionsReader, customRules, options.ActiveUrlResolver, emailValidators, options.EmailDnsResolver, splitStrings))).ToArray();
+        if (options.DatabaseRules.Any(pair => string.IsNullOrEmpty(JsonValidator.NormalizeRuleName(pair.Key)) || pair.Value is null))
+            throw new ArgumentException("Database rules require a name and implementation.", nameof(configure));
+        var databaseRules = options.DatabaseRules.ToDictionary(pair => JsonValidator.NormalizeRuleName(pair.Key), pair => pair.Value.Snapshot(), StringComparer.Ordinal);
+        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, options.ImageDimensionsReader, customRules, options.ActiveUrlResolver, emailValidators, options.EmailDnsResolver, splitStrings, databaseRules))).ToArray();
         validator = new JsonValidator(policies.ToDictionary(policy => policy.Key, policy => policy.Name), target =>
         {
             target.StopOnFirstFailure = options.StopOnFirstFailure;
+            target.PresenceVerifier = options.PresenceVerifier;
+            target.NativeDatabaseStringValue = options.DatabaseStringValue;
             target.Clock = options.Clock;
             target.TimeZone = options.TimeZone;
             foreach (var policy in policies.Where(policy => policy.Policy.DateFormatDeclaration is not null)) target.NativeDateFormats[policy.Key] = policy.Policy.DateFormatDeclaration!;
@@ -88,21 +99,32 @@ public sealed class FileValidator
     }
     public MessageBag Validate(IReadOnlyDictionary<string, object?> input)
     { ArgumentNullException.ThrowIfNull(input); return validator.ValidateFiles(input); }
+    public MessageBag Validate(IReadOnlyDictionary<string, object?> input, IPresenceVerifier verifier)
+    { ArgumentNullException.ThrowIfNull(input); ArgumentNullException.ThrowIfNull(verifier); return validator.ValidateFiles(input, verifier: verifier); }
+    internal MessageBag Validate(IReadOnlyDictionary<string, object?> input, Func<IPresenceVerifier?> resolvePresence) => validator.ValidateFiles(input, resolvePresence: resolvePresence);
     /// <summary>Validates once and selects rule-addressed values while retaining native objects and uploads.</summary>
     public Dictionary<string, object?> Validated(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys = false)
     { ArgumentNullException.ThrowIfNull(input); return validator.ValidatedFiles(input, excludeUnvalidatedArrayKeys); }
+    public Dictionary<string, object?> Validated(IReadOnlyDictionary<string, object?> input, IPresenceVerifier verifier, bool excludeUnvalidatedArrayKeys = false)
+    { ArgumentNullException.ThrowIfNull(input); ArgumentNullException.ThrowIfNull(verifier); return validator.ValidatedFiles(input, excludeUnvalidatedArrayKeys, verifier); }
     /// <summary>Validates once and returns a detached container with selection and typed access helpers.</summary>
     public ValidatedInput Safe(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys = false) =>
         new(Validated(input, excludeUnvalidatedArrayKeys));
     public Dictionary<string, object?> Safe(IReadOnlyDictionary<string, object?> input, string[] keys, bool excludeUnvalidatedArrayKeys = false) =>
         Safe(input, excludeUnvalidatedArrayKeys).Only(keys);
+    public ValidatedInput Safe(IReadOnlyDictionary<string, object?> input, IPresenceVerifier verifier, bool excludeUnvalidatedArrayKeys = false) =>
+        new(Validated(input, verifier, excludeUnvalidatedArrayKeys));
+    public Dictionary<string, object?> Safe(IReadOnlyDictionary<string, object?> input, string[] keys, IPresenceVerifier verifier, bool excludeUnvalidatedArrayKeys = false) =>
+        Safe(input, verifier, excludeUnvalidatedArrayKeys).Only(keys);
+    public void ValidateOrThrow(IReadOnlyDictionary<string, object?> input, IPresenceVerifier verifier)
+    { var errors = Validate(input, verifier); if (errors.Count > 0) throw new ValidationException(errors); }
     public void ValidateOrThrow(IReadOnlyDictionary<string, object?> input)
     { var errors = Validate(input); if (errors.Count > 0) throw new ValidationException(errors); }
 }
 
 internal sealed partial class FilePolicy
 {
-    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null, string? DateFormatArguments = null, NativeRegexRule? Regex = null);
+    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null, string? DateFormatArguments = null, NativeRegexRule? Regex = null, INativeDatabaseRule? Database = null);
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
@@ -113,7 +135,7 @@ internal sealed partial class FilePolicy
     internal string? DateFormatDeclaration => constraints.FirstOrDefault(rule => rule.DateFormat is not null)?.DateFormatArguments;
     internal bool Numeric => constraints.Any(rule => rule.Custom is null && rule.Name is "numeric" or "integer" or "decimal");
     internal bool Array => constraints.Any(rule => rule.Custom is null && rule.Name is "array" or "list");
-    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules, Func<string, bool>? activeUrlResolver, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver, bool splitStrings)
+    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules, Func<string, bool>? activeUrlResolver, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver, bool splitStrings, IReadOnlyDictionary<string, DatabaseRuleSnapshot> databaseRules)
     {
         this.activeUrlResolver = activeUrlResolver;
         this.mimeTypeGuesser = mimeTypeGuesser;
@@ -121,12 +143,16 @@ internal sealed partial class FilePolicy
         IEnumerable<string> Tokens(string declaration) => splitStrings ? declaration.Split('|', StringSplitOptions.RemoveEmptyEntries) : [declaration];
         PrunesUnvalidatedArrayKeys = declarations.OfType<string>().SelectMany(Tokens).Any(token => token is "array" or "list");
         ConvertsBoolean = declarations.OfType<string>().SelectMany(Tokens).Contains("boolean", StringComparer.Ordinal);
-        constraints = declarations.SelectMany(declaration => declaration is JsonValidationRule custom
+        constraints = declarations.SelectMany(declaration => declaration is DatabaseValidationRule database
+            ? new[] { DatabaseConstraint(database.Snapshot()) }
+            : declaration is JsonValidationRule custom
             ? new[] { new Constraint(custom.MessageName ?? "custom", [], custom, []) }
             : Tokens((string)declaration).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
         {
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
+            if (databaseRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var databaseDefinition)) return DatabaseConstraint(databaseDefinition);
+            if (name is "exists" or "unique") return new Constraint(name, [], Database: JsonValidator.CompileNativeDatabase(name == "unique", colon < 0 ? null : token[(colon + 1)..]));
             if (name is "regex" or "not_regex") return new Constraint(name, colon < 0 ? [] : [token[(colon + 1)..]], Regex: new NativeRegexRule(name, colon < 0 ? null : token[(colon + 1)..]));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
             if (IsDateComparison(name)) return new Constraint(name, parameters, MessageParameters: name == "date_equals" && colon >= 0 && JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]) is [null] ? [null] : null);
@@ -150,6 +176,9 @@ internal sealed partial class FilePolicy
         bail = constraints.Any(rule => rule.Custom is null && rule.Name == "bail");
         sometimes = constraints.Any(rule => rule.Custom is null && rule.Name == "sometimes");
     }
+    private static Constraint DatabaseConstraint(DatabaseRuleSnapshot snapshot) =>
+        new(snapshot.Unique ? "unique" : "exists", [], Database: JsonValidator.CompileNativeDatabase(snapshot));
+
     public void Validate(JsonFieldValidationContext context)
     {
         var value = context.NativeValue;
@@ -183,6 +212,14 @@ internal sealed partial class FilePolicy
                 continue;
             }
             if (missing && sometimes) continue;
+            if (rule.Database is { } database)
+            {
+                if (missing || blank || nullable && value is null || context.Errors.Has(context.Attribute)) continue;
+                var result = context.NativeDatabase(database);
+                if (!result.Passed) context.FailNative(rule.Name, database.Unique ? "The :attribute has already been taken." : "The selected :attribute is invalid.", result.Parameters);
+                if (bail && context.HasFailed) break;
+                continue;
+            }
             if (rule.Custom is { } custom)
             {
                 if (!custom.IsImplicit && (missing || blank || nullable && value is null)) continue;

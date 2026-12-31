@@ -47,6 +47,7 @@ public sealed partial class JsonValidator
     private readonly TimeProvider clock;
     private readonly TimeZoneInfo timeZone;
     private readonly IPresenceVerifier? presenceVerifier;
+    private readonly Func<object, string>? nativeDatabaseStringValue;
     private readonly Action<JsonValidationContext>[] after;
     private readonly ValidationMessages messages;
     private readonly ConditionalRegistration[] conditions;
@@ -61,6 +62,7 @@ public sealed partial class JsonValidator
         public Func<DateTimeOffset>? ResolveNow { get; init; }
         public DateTimeOffset Now => now ??= ResolveNow?.Invoke() ?? Clock.GetUtcNow();
         public object? NativeRoot { get; set; }
+        public Func<object, string>? NativeDatabaseStringValue { get; init; }
         public JsonElement Root { get; set; } = root;
         public Field[] Fields { get; set; } = fields;
         public ValidationMessages Messages { get; } = messages;
@@ -86,6 +88,7 @@ public sealed partial class JsonValidator
         var options = new JsonValidationOptions();
         configure?.Invoke(options);
         presenceVerifier = options.PresenceVerifier;
+        nativeDatabaseStringValue = options.NativeDatabaseStringValue;
         clockConfigured = options.ClockConfigured;
         timeZoneConfigured = options.TimeZoneConfigured;
         clock = options.Clock ?? throw new ArgumentException("A validation clock is required.", nameof(configure));
@@ -136,6 +139,7 @@ public sealed partial class JsonValidator
         var run = new ValidationRun(input, runFields, parent is null ? messages : parent.Messages.WithOverrides(messages))
         {
             NativeRoot = nativeInput ?? parent?.NativeRoot,
+            NativeDatabaseStringValue = nativeDatabaseStringValue ?? parent?.NativeDatabaseStringValue,
             PresenceVerifier = verifier ?? presenceVerifier ?? parent?.PresenceVerifier,
             ResolvePresence = resolvePresence ?? (parent is null ? null : () => parent.PresenceVerifier ??= parent.ResolvePresence?.Invoke()),
             Clock = parent is null || clockConfigured ? clock : parent.Clock,
@@ -482,7 +486,14 @@ public sealed partial class JsonValidator
                     string.Join('.', path.Select(part => part.Replace(".", @"\.").Replace("*", @"\*"))),
                     (name, arguments) => DateComparisonError(new Check(DateComparisonKind(name), Others: [DateComparisonPath(DateComparisonKind(name), arguments[0] ?? "")], MessageParameters: arguments), field, path, value, run) is null,
                     arguments => NativeDistinctPasses(nativeBinding.Path, key, nativeValue, run.NativeRoot, arguments, run.NativeDistinctValues),
-                    () => MarkNativeExclusion(path, run));
+                    () => MarkNativeExclusion(path, run),
+                    database =>
+                    {
+                        var bound = database.Bind(nativeBinding.Path.Select((segment, index) => segment.Wildcard ? path[index] : null).OfType<string>().ToArray());
+                        return (bound.Passes(path, nativeValue, attribute => ReadNativeAttribute(run.NativeRoot, attribute),
+                            () => run.PresenceVerifier ??= run.ResolvePresence?.Invoke(), run.WildcardAttributes.Contains(JsonSerializer.Serialize(path)),
+                            run.NativeDatabaseStringValue), bound.Parameters);
+                    });
                 var count = errors.Count;
                 custom.Apply(context);
                 if (run.IsExcluded(path)) break;

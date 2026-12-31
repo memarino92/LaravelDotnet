@@ -28,15 +28,15 @@ public sealed partial class JsonValidator
     };
 
     // The projection supplies container paths only. File policies receive original native values; streams are never serialized.
-    internal MessageBag ValidateFiles(IReadOnlyDictionary<string, object?> input)
+    internal MessageBag ValidateFiles(IReadOnlyDictionary<string, object?> input, IPresenceVerifier? verifier = null, Func<IPresenceVerifier?>? resolvePresence = null)
     {
         var projection = JsonSerializer.SerializeToElement(input, FileProjectionOptions);
-        return RunValidation(projection, nativeInput: input).Errors;
+        return RunValidation(projection, verifier, resolvePresence, nativeInput: input).Errors;
     }
-    internal Dictionary<string, object?> ValidatedFiles(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys)
+    internal Dictionary<string, object?> ValidatedFiles(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys, IPresenceVerifier? verifier = null)
     {
         var projection = JsonSerializer.SerializeToElement(input, FileProjectionOptions);
-        var run = RunValidation(projection, nativeInput: input);
+        var run = RunValidation(projection, verifier, nativeInput: input);
         if (run.Errors.Count > 0) throw new ValidationException(run.Errors);
         var parents = new HashSet<string>(StringComparer.Ordinal);
         if (excludeUnvalidatedArrayKeys)
@@ -117,7 +117,7 @@ public sealed partial class JsonValidator
         kind = name switch
         {
             "ip" => Rule.Ip, "ipv4" => Rule.Ipv4, "ipv6" => Rule.Ipv6, "mac_address" => Rule.MacAddress,
-            "hex_color" => Rule.HexColor, "uuid" => Rule.Uuid, "ulid" => Rule.Ulid, "url" => Rule.Url, "active_url" => Rule.ActiveUrl, "email" => Rule.Email, "in" or "not_in" => Rule.Membership, "same" => Rule.Same, "different" => Rule.Different, "confirmed" => Rule.Confirmed, "in_array" => Rule.InArray, "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with" => Rule.Affix, "distinct" => Rule.Distinct, "date" => Rule.Date, "date_format" => Rule.DateFormat, "timezone" => Rule.Timezone, "contains" => Rule.Contains, "doesnt_contain" => Rule.DoesntContain, _ => kind
+            "hex_color" => Rule.HexColor, "uuid" => Rule.Uuid, "ulid" => Rule.Ulid, "url" => Rule.Url, "active_url" => Rule.ActiveUrl, "email" => Rule.Email, "exists" => Rule.Exists, "unique" => Rule.Unique, "in" or "not_in" => Rule.Membership, "same" => Rule.Same, "different" => Rule.Different, "confirmed" => Rule.Confirmed, "in_array" => Rule.InArray, "starts_with" or "ends_with" or "doesnt_start_with" or "doesnt_end_with" => Rule.Affix, "distinct" => Rule.Distinct, "date" => Rule.Date, "date_format" => Rule.DateFormat, "timezone" => Rule.Timezone, "contains" => Rule.Contains, "doesnt_contain" => Rule.DoesntContain, _ => kind
         };
         var references = HasPresenceReferences(kind)
             ? parameters.Select(parameter => ParsePath(parameter ?? "")).ToArray() : null;

@@ -48,7 +48,7 @@ public sealed class NativeValidatedOutputTests
         Compare(FilePresenceValidationTests.Native(row.GetProperty("expected")), actual, $"Reference case {number}");
     }
 
-    private static void Compare(object? expected, object? actual, string context = "Value")
+    internal static void Compare(object? expected, object? actual, string context = "Value")
     {
         if (expected is IFormFile file)
         {

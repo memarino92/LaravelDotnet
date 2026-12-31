@@ -6,12 +6,42 @@ using LaravelDotnet.Validation;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace LaravelDotnet.Tests.Validation;
 
 public sealed class FileValidationResponseTests
 {
+    [Fact]
+    public async Task NativeDatabaseFiltersResolveScopedVerifiersLazilyAndPreserveUploads()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:"); connection.Open();
+        using (var command = connection.CreateCommand()) { command.CommandText = "create table users (id integer primary key, email text); insert into users values (1, 'taken@example.test');"; command.ExecuteNonQuery(); }
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0"); var resolutions = 0;
+        builder.Services.AddScoped<IPresenceVerifier>(_ => { resolutions++; return new SqlitePresenceVerifier(connection); });
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/database-upload", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("photo")); using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["email"] = ["required", "string", new UniqueRule("users", "email")], ["photo"] = ["required", "file"] });
+        app.MapLaravelPost("/database-empty", () => Results.Ok()).WithFileValidation(new Dictionary<string, string> { ["ids"] = "exists:users,id" });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var missing = new MultipartFormDataContent(); missing.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var missingResponse = await client.PostAsync("/database-upload", missing); Assert.Equal(HttpStatusCode.UnprocessableEntity, missingResponse.StatusCode); Assert.Equal(0, resolutions);
+        using var taken = new MultipartFormDataContent(); taken.Add(new StringContent("taken@example.test"), "email"); taken.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var rejected = await client.PostAsync("/database-upload", taken); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The email has already been taken." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["email"]);
+        using var free = new MultipartFormDataContent(); free.Add(new StringContent("new@example.test"), "email"); free.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var accepted = await client.PostAsync("/database-upload", free); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(2, resolutions); Assert.Equal(1, calls);
+        using var empty = await client.PostAsJsonAsync("/database-empty", new { ids = Array.Empty<int>() }); Assert.Equal(HttpStatusCode.OK, empty.StatusCode); Assert.Equal(2, resolutions);
+        await app.StopAsync();
+    }
+
     [Fact]
     public async Task ExclusionFiltersPermitDisabledUploadsAndRejectMissingEnabledUploads()
     {
