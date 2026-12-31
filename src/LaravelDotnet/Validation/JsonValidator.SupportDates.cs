@@ -14,6 +14,8 @@ public sealed partial class JsonValidator
             clock = new SupportDateClock(now);
             if (format is not null)
                 return new DateFormatRule(format, creation: true).Create(text, now, timezone) ?? throw new FormatException("The date does not match the requested PHP format.");
+            if (text.StartsWith('@')) return Support.Date.Timestamp(text[1..]);
+            if (Support.Date.NumericTimestamp(text)) return Support.Date.Timestamp(text);
             text = text.Replace('\0', ' ');
             if (text.Any(character => char.IsWhiteSpace(character) && character is not (' ' or '\t' or '\r' or '\n' or '\f' or '\v' or '\u00a0' or '\u202f')))
                 throw new FormatException("The date contains an unsupported whitespace character.");

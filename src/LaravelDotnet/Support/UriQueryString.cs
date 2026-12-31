@@ -116,16 +116,11 @@ public sealed class UriQueryString : IArrayable
     public Guid? Uuid(string key) => DataIdentifiers.ReadUuid(Scalar(Get(key)), key);
     public CalendarInterval? Interval(string key, object? unit = null)
     {
-        if (IsNotFilled(key)) return null;
-        var value = Scalar(Get(key));
-        if (unit is null) return GetUtf8(key) is byte[] bytes ? CalendarInterval.Make(bytes.AsSpan()) : value is string text ? CalendarInterval.Make(text) : null;
-        return CalendarInterval.FromNumber(DataNumber.Float(value, 0, false) ?? 0, CalendarInterval.ReadUnit(unit));
+        return DataTemporal.Interval(GetUtf8(key), unit);
     }
     public DateTimeOffset? Date(string key, string? format = null, object? timezone = null)
     {
-        if (IsNotFilled(key)) return null;
-        var value = Get(key);
-        return value is byte[] bytes ? Support.Date.Parse(bytes.AsSpan(), format, timezone) : Support.Date.Parse(DataString.Read(value, false), format, timezone);
+        return DataTemporal.Date(GetUtf8(key), format, timezone);
     }
     public Ulid? Ulid(string key) => DataIdentifiers.ReadUlid(Scalar(Get(key)), key);
     public T? Enum<T>(string key, T? fallback = null) where T : struct, Enum
