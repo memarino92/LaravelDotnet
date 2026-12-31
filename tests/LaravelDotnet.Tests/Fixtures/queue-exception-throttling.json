@@ -1,0 +1,1947 @@
+{
+    "originalMethods": [
+        "testCircuitIsOpenedForJobErrors",
+        "testCircuitStaysClosedForSuccessfulJobs",
+        "testCircuitResetsAfterSuccess",
+        "testCircuitCanSkipJob",
+        "testCircuitCanFailJob",
+        "testItCanLimitPerMinute",
+        "testItCanLimitPerSecond",
+        "testLimitingWithDefaultValues",
+        "testItCanBackoffUsingException",
+        "testReportingExceptions",
+        "testUsesJobClassNameForCacheKey",
+        "testUsesDisplayNameForCacheKeyWhenAvailable"
+    ],
+    "cases": [
+        {
+            "source": "testCircuitIsOpenedForJobErrors",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 603,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 603,
+                        "failedWith": null
+                    },
+                    "handled": false
+                }
+            ]
+        },
+        {
+            "source": "testCircuitStaysClosedForSuccessfulJobs",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerSuccessfulJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerSuccessfulJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerSuccessfulJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerSuccessfulJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerSuccessfulJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerSuccessfulJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true
+                }
+            ]
+        },
+        {
+            "source": "testCircuitResetsAfterSuccess",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerSuccessfulJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerSuccessfulJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0,
+                        "failedWith": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": "test",
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "explicit",
+                        "value": "test"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 603,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 603,
+                        "failedWith": null
+                    },
+                    "handled": false
+                }
+            ]
+        },
+        {
+            "source": "testCircuitCanSkipJob",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerSkipJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 1,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "CircuitBreakerSkipJob"
+                    },
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerSkipJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true
+                }
+            ]
+        },
+        {
+            "source": "testCircuitCanFailJob",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "stage",
+                    "class": "CircuitBreakerFailedJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "maxAttempts": 2,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 1
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "CircuitBreakerFailedJob"
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "Exception"
+                    },
+                    "handled": true,
+                    "result": null,
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "job",
+                    "class": "CircuitBreakerFailedJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "Exception"
+                    },
+                    "handled": true
+                }
+            ]
+        },
+        {
+            "source": "testItCanLimitPerMinute",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:139",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 60,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:139"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:01.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:139",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 60,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:139"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:02.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:139",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 60,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:139"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:03.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:139",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 60,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:139"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:59.999000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:139",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 60,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:139"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:01:00.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:139",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 60,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:139"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                }
+            ]
+        },
+        {
+            "source": "testItCanLimitPerSecond",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:193",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 1,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:193"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.100000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:193",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 1,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:193"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.200000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:193",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 1,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:193"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.300000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:193",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 1,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:193"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.999000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:193",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 1,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:193"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:01.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:193",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 3,
+                        "decaySeconds": 1,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:193"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                }
+            ]
+        },
+        {
+            "source": "testLimitingWithDefaultValues",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:01.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:02.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:03.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:04.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:05.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:06.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:07.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:08.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:09.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:10.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:09:59.999000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:10:00.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:247",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:247"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                }
+            ]
+        },
+        {
+            "source": "testItCanBackoffUsingException",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:301",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": "callback",
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:301"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": null,
+                        "failed": null,
+                        "delay": 300,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": true
+                }
+            ]
+        },
+        {
+            "source": "testReportingExceptions",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "fake-reports"
+                },
+                {
+                    "op": "report",
+                    "class": "RuntimeException"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:335",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": true,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:335"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": null,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": true,
+                    "backoffSame": null
+                },
+                {
+                    "op": "report",
+                    "class": "RuntimeException"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:335",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": true,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:335"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": null,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": true,
+                    "backoffSame": null
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:335",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": true,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:335"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": null,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": false,
+                    "backoffSame": null
+                }
+            ]
+        },
+        {
+            "source": "testUsesJobClassNameForCacheKey",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:365",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:365"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "attempts",
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "class",
+                        "value": "anonymous:365"
+                    },
+                    "result": 1
+                }
+            ]
+        },
+        {
+            "source": "testUsesDisplayNameForCacheKeyWhenAvailable",
+            "events": [
+                {
+                    "op": "new-limiter"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous:394",
+                    "viaHandler": false,
+                    "settings": {
+                        "maxAttempts": 10,
+                        "decaySeconds": 600,
+                        "key": null,
+                        "prefix": "laravel_throttles_exceptions:",
+                        "byJob": false,
+                        "backoff": 0,
+                        "when": false,
+                        "report": false,
+                        "deleteRules": 0,
+                        "failRules": 0
+                    },
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "display",
+                        "value": "App\\Actions\\ThrottlesExceptionsTestAction"
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "result": "self",
+                    "error": null,
+                    "reportDecision": null,
+                    "backoffSame": null
+                },
+                {
+                    "op": "attempts",
+                    "descriptor": {
+                        "prefix": "laravel_throttles_exceptions:",
+                        "mode": "display",
+                        "value": "App\\Actions\\ThrottlesExceptionsTestAction"
+                    },
+                    "result": 1
+                }
+            ]
+        },
+        {
+            "source": "portable-class-key",
+            "result": "laravel_throttles_exceptions:61ff5f1b7b13665d89acea7dfd014299"
+        },
+        {
+            "source": "key-option-values",
+            "key": null,
+            "byJob": false,
+            "result": "custom:8315157e1de61b3fe2520bbee0a7651c"
+        },
+        {
+            "source": "key-option-values",
+            "key": null,
+            "byJob": true,
+            "result": "custom:job-id"
+        },
+        {
+            "source": "key-option-values",
+            "key": "",
+            "byJob": false,
+            "result": "custom:8315157e1de61b3fe2520bbee0a7651c"
+        },
+        {
+            "source": "key-option-values",
+            "key": "",
+            "byJob": true,
+            "result": "custom:job-id"
+        },
+        {
+            "source": "key-option-values",
+            "key": "0",
+            "byJob": false,
+            "result": "custom:8315157e1de61b3fe2520bbee0a7651c"
+        },
+        {
+            "source": "key-option-values",
+            "key": "0",
+            "byJob": true,
+            "result": "custom:job-id"
+        },
+        {
+            "source": "key-option-values",
+            "key": "explicit",
+            "byJob": false,
+            "result": "custom:explicit"
+        },
+        {
+            "source": "key-option-values",
+            "key": "explicit",
+            "byJob": true,
+            "result": "custom:explicit"
+        }
+    ]
+}

@@ -86,7 +86,8 @@ interactionCommand.Release(30);
 interactionCommand.AssertReleased(30).AssertNotDeleted().AssertNotFailed();
 interactionCommand.Fail("package failure"); interactionCommand.AssertFailedWith("package failure");
 var syncTrace = new PackagedSyncTrace();
-using var syncServices = new ServiceCollection().AddSingleton(syncTrace).AddLaravelSyncQueue().BuildServiceProvider(validateScopes: true);
+var packagedQueueReports = new PackagedQueueReports();
+using var syncServices = new ServiceCollection().AddSingleton(syncTrace).AddSingleton<IQueueExceptionReporter>(packagedQueueReports).AddLaravelSyncQueue().BuildServiceProvider(validateScopes: true);
 using var syncScope = syncServices.CreateScope();
 var syncDriver = syncScope.ServiceProvider.GetRequiredService<SyncQueue>();
 var syncCommand = new PackagedSyncCommand { Value = 42 };
@@ -111,6 +112,10 @@ var admittedCommand = new PackagedSyncCommand { Value = 43 }; admittedCommand.Th
 var limitedCommand = new PackagedSyncCommand { Value = 99 }; limitedCommand.Through(new LaravelDotnet.Queue.Middleware.RateLimited("package-queue-rate").ReleaseAfter(13));
 syncDriver.Push(admittedCommand); syncDriver.Push(limitedCommand);
 if (syncTrace.Value != 43 || rateJobs.Count != 2 || !rateJobs[1].IsReleased || rateJobs[1].IsDeleted) throw new Exception("Packaged queued rate limiting failed.");
+var throttledCommand = new PackagedThrottledCommand();
+throttledCommand.Through(new LaravelDotnet.Queue.Middleware.ThrottlesExceptions(1, 60).By("package-throttle").Backoff(1).Report());
+syncDriver.Push(throttledCommand); syncDriver.Push(throttledCommand);
+if (packagedQueueReports.Count != 1 || !rateJobs[^1].IsReleased || rateJobs[^1].HasFailed) throw new Exception("Packaged exception throttling failed.");
 var overlapStore = syncScope.ServiceProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>();
 var overlapMiddleware = new LaravelDotnet.Queue.Middleware.WithoutOverlapping("package").Shared().ReleaseAfter(9);
 var overlapCommand = new PackagedInteractionCommand().WithFakeQueueInteractions(); var overlapLease = overlapStore.Lock(overlapMiddleware.GetLockKey(overlapCommand));
@@ -363,6 +368,8 @@ finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
+sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
+sealed class PackagedThrottledCommand : Queueable, IShouldQueue, IInteractsWithQueue { public QueueJob? Job { get; set; } public void Handle() => throw new InvalidOperationException("throttled"); }
 sealed class PackagedSyncTrace { public int Value; public List<string> Steps = []; }
 sealed class PackagedSyncCommand : Queueable, IShouldQueue, IInteractsWithQueue
 {

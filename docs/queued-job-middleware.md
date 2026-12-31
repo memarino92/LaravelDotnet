@@ -30,6 +30,8 @@ The shared pipeline's synchronous `Pipe<object?>` and `IPipe<object?>` stages ar
 
 A successful short-circuit still allows automatic deletion. A stage that releases a job preserves its release state; a stage that fails it preserves the driver's failure behavior. The fake job records a failure without deletion, while a live synchronous failure invokes the failure callback and deletes the job.
 
+Use [exception throttling](queue-exception-throttling.md) to back off repeated failures and reset their budget after success.
+
 Use [queue rate limiting](queue-rate-limits.md) to apply named policies to restored commands.
 
 Use the [built-in queue control stages](queue-control-middleware.md) for conditional skipping, release and manual failure on selected exceptions.

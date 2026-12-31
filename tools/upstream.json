@@ -2012,6 +2012,20 @@
         "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
         "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9"
       }
+    },
+    "queue-exception-throttling": {
+      "reference": true,
+      "exporter": "export-queue-exception-throttling.php",
+      "files": {
+        "tests/Integration/Queue/ThrottlesExceptionsTest.php": "71f3cd3c20184de2ab4c1274e4671306483fc6910545ed2d868eb3d0df2a8f50"
+      },
+      "installedFiles": {
+        "illuminate/queue/Middleware/ThrottlesExceptions.php": "0057a781c3cccc5fd18026fbc08615d6a07e9f2fb3508868faac12121730a695",
+        "illuminate/cache/RateLimiter.php": "254712e9339fa17a68d0ffd09af53ffef4bf1c27b02c7f339e32d1afdabddca9",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/queue/InteractsWithQueue.php": "a42dd086413edf7f9dc19df62c4c60a99902a27ac39f6e55c15773500c6c9615"
+      }
     }
   }
 }

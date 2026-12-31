@@ -218,3 +218,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `named-rate-limits` runs the complete original LimitTest and RateLimiterTest methods with all registration provider rows. Native matrices check weak fallback key coercion, shared-object duplicate mutation, unlimited/callback definitions and 64-bit decay. The RateLimiter macro wrapper is generated with the common macro hosts.
 
 `queue-rate-limits` runs all fifteen original RateLimitedTest methods, validating every JMac cache expectation at the native boundary. Replays inspect both middleware and final queue job state, serialize/restore settings, and explicit subsecond clocks. The mocked missing-timer case preserves its original nonnegative-delay assertion; real-cache delays are compared exactly.
+
+`queue-exception-throttling` executes all twelve original throttling methods against the real limiter, retaining reporting/backoff/key assertions. A reporter boundary records reports; anonymous-class key metadata uses stable identities without changing native decisions. Portable key cases and CLR tests cover precedence, async identity, terminal-rule order, capture and logging.

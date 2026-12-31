@@ -19,6 +19,7 @@ public class QueueJob
     protected QueueJob() : this(new(), "", null, _ => { }, _ => { }) { }
     public virtual object? Backoff => payload.GetValueOrDefault("backoff") ?? payload.GetValueOrDefault("delay");
     public virtual string Id => "";
+    public virtual string? Uuid => Payload.GetValueOrDefault("uuid") is { } value ? DataString.Read(value, false) : null;
     public virtual string? Queue => "sync";
     public string? ConnectionName { get; }
     public virtual int Attempts => 1;
