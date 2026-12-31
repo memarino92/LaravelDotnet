@@ -27,7 +27,11 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         try { command = snapshot.Restore(); }
         catch (ModelNotFoundException error)
         {
-            if (Arr.Truthy(job.Payload.GetValueOrDefault("deleteWhenMissingModels"))) job.Delete();
+            if (Arr.Truthy(job.Payload.GetValueOrDefault("deleteWhenMissingModels")))
+            {
+                RecordMissingModelSuccess(job, snapshot.CommandType);
+                job.Delete();
+            }
             else job.Fail(error);
             return;
         }
@@ -60,10 +64,16 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         }
         if (!job.IsDeletedOrReleased) job.Delete();
     }
-    public async ValueTask FailedAsync(IQueueCommandSnapshot snapshot, Exception? error, QueueJob? job = null)
+    public async ValueTask FailedAsync(IQueueCommandSnapshot snapshot, Exception? error, QueueJob? job = null, IReadOnlyDictionary<string, object?>? data = null, string? uuid = null)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
-        var command = snapshot.Restore();
+        object command;
+        try { command = snapshot.Restore(); }
+        catch (ModelNotFoundException)
+        {
+            RecordMissingModelFailure(data ?? PayloadData(job), uuid ?? job?.Uuid ?? "", error);
+            throw;
+        }
         if (job is not null)
         {
             job.ResolvedJob = command;
@@ -71,7 +81,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         }
         if (command is IShouldBeUnique and not IShouldBeUniqueUntilProcessing)
             services.GetRequiredService<IUniqueJobLock>().Release(command);
-        if (command is IBatchable batchable && batchable.Batch(services) is { } batch) batch.RecordFailedJob(job?.Uuid ?? "", error);
+        if (command is IBatchable batchable && batchable.Batch(services) is { } batch) batch.RecordFailedJob(uuid ?? job?.Uuid ?? "", error);
         if (command is Queueable chained) chained.InvokeChainCatchCallbacks(error);
         if (command.GetType().GetMethod("Failed", BindingFlags.Public | BindingFlags.Instance) is { } method)
         {
@@ -79,6 +89,19 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
             for (var index = 0; index < arguments.Length; index++) arguments[index] = index == 0 ? error : parameters[index].HasDefaultValue ? parameters[index].DefaultValue : throw new InvalidOperationException("Not enough queue handler arguments.");
             await AwaitResult(Invoke(command, method, arguments)).ConfigureAwait(false);
         }
+    }
+    private static IReadOnlyDictionary<string, object?>? PayloadData(QueueJob? job) => job?.Payload.GetValueOrDefault("data") as IReadOnlyDictionary<string, object?>;
+    private bool BatchRepositoryIsRegistered() => services.GetService<IServiceProviderIsService>()?.IsService(typeof(IBatchRepository)) ?? true;
+    private void RecordMissingModelSuccess(QueueJob job, Type commandType)
+    {
+        if (!typeof(IBatchable).IsAssignableFrom(commandType) || !BatchRepositoryIsRegistered()) return;
+        if (PayloadData(job)?.GetValueOrDefault("batchId") is not string { Length: > 0 } id || job.Uuid is null || job.Uuid.Length == 0) return;
+        services.GetService<IBatchRepository>()?.Find(id)?.RecordSuccessfulJob(job.Uuid!);
+    }
+    private void RecordMissingModelFailure(IReadOnlyDictionary<string, object?>? data, string uuid, Exception? error)
+    {
+        if (!BatchRepositoryIsRegistered() || data?.GetValueOrDefault("batchId") is not string { Length: > 0 } id || uuid.Length == 0) return;
+        services.GetService<IBatchRepository>()?.Find(id)?.RecordFailedJob(uuid, error);
     }
     private static IEnumerable<object?> Middleware(object command)
     {

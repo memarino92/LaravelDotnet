@@ -1,0 +1,914 @@
+{
+    "originalMethods": [
+        "testBatchJobIsRecordedWhenDeletedDueToMissingModel",
+        "testBatchJobIsRecordedAsFailedWhenModelIsMissing"
+    ],
+    "cases": [
+        {
+            "source": "testBatchJobIsRecordedWhenDeletedDueToMissingModel",
+            "finds": [
+                "test-batch-id"
+            ],
+            "batchCalls": [
+                [
+                    "success",
+                    "job-uuid",
+                    null
+                ]
+            ],
+            "error": null,
+            "job": {
+                "deleted": true,
+                "released": false,
+                "failed": false
+            }
+        },
+        {
+            "source": "testBatchJobIsRecordedAsFailedWhenModelIsMissing",
+            "finds": [
+                "test-batch-id"
+            ],
+            "batchCalls": [
+                [
+                    "failure",
+                    "job-uuid",
+                    "Foo"
+                ]
+            ],
+            "error": "ModelNotFoundException",
+            "job": null
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": null,
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": null,
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": null,
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": null,
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": "",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": "",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": "",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": "",
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": null,
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": null,
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": null,
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": null,
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": null,
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": "",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": "",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": "",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": "",
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "",
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": null,
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": null,
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": null,
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": null,
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": "",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": "",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": "",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": "",
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "0",
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": true,
+            "finds": [
+                "0"
+            ],
+            "batchCalls": [
+                [
+                    "success",
+                    "uuid",
+                    null
+                ]
+            ],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": null,
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": null,
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": null,
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": null,
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": "",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": "",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": "",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": "",
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": "batch",
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": true,
+            "finds": [
+                "batch"
+            ],
+            "batchCalls": [
+                [
+                    "success",
+                    "uuid",
+                    null
+                ]
+            ],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": null,
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": null,
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": null,
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": null,
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": "",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": "",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": "",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": "",
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": "uuid",
+            "bound": false,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": false,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-success-values",
+            "batchId": 42,
+            "uuid": "uuid",
+            "bound": true,
+            "batchable": true,
+            "finds": [],
+            "batchCalls": [],
+            "deleted": true,
+            "failed": false
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": null,
+            "uuid": "",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": null,
+            "uuid": "",
+            "bound": true,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": null,
+            "uuid": "uuid",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": null,
+            "uuid": "uuid",
+            "bound": true,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "",
+            "uuid": "",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "",
+            "uuid": "",
+            "bound": true,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "",
+            "uuid": "uuid",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "",
+            "uuid": "uuid",
+            "bound": true,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "0",
+            "uuid": "",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "0",
+            "uuid": "",
+            "bound": true,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "0",
+            "uuid": "uuid",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "0",
+            "uuid": "uuid",
+            "bound": true,
+            "finds": [
+                "0"
+            ],
+            "batchCalls": [
+                [
+                    "failure",
+                    "uuid",
+                    "original"
+                ]
+            ],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "batch",
+            "uuid": "",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "batch",
+            "uuid": "",
+            "bound": true,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "batch",
+            "uuid": "uuid",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": "batch",
+            "uuid": "uuid",
+            "bound": true,
+            "finds": [
+                "batch"
+            ],
+            "batchCalls": [
+                [
+                    "failure",
+                    "uuid",
+                    "original"
+                ]
+            ],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": 42,
+            "uuid": "",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": 42,
+            "uuid": "",
+            "bound": true,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": 42,
+            "uuid": "uuid",
+            "bound": false,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        },
+        {
+            "source": "missing-failure-values",
+            "batchId": 42,
+            "uuid": "uuid",
+            "bound": true,
+            "finds": [],
+            "batchCalls": [],
+            "restorationError": "restore"
+        }
+    ]
+}
