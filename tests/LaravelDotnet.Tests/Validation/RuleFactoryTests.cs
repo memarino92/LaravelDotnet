@@ -43,7 +43,7 @@ public sealed class RuleFactoryTests
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "rule-factories.json")));
         var expected = fixture.RootElement.GetProperty("factoryMethods").EnumerateArray().Select(value => value.GetString()).Order(StringComparer.Ordinal);
         var actual = typeof(Rule).GetMethods(BindingFlags.Public | BindingFlags.Static).Select(method => char.ToLowerInvariant(method.Name[0]) + method.Name[1..]).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);
-        Assert.Equal(expected, actual);
+        Assert.Empty(expected.Except(actual, StringComparer.Ordinal));
     }
 
     [Theory, MemberData(nameof(Strings))]

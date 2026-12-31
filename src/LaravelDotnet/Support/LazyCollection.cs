@@ -4,7 +4,7 @@ using System.Runtime.ExceptionServices;
 
 namespace LaravelDotnet.Support;
 
-public sealed class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
+public sealed partial class LazyCollection : IEnumerable<KeyValuePair<string, object?>>
 {
     private readonly Func<IEnumerable<KeyValuePair<string, object?>>> entries;
 

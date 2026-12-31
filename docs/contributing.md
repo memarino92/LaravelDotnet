@@ -16,6 +16,8 @@ The same generator emits the 24 `Rule` factory methods in `Rule.Parameterized.cs
 
 `tools/fixtures.ps1 -Suite rule-factories [-Check]` exports the declared `Rule.php` method inventory, complete Contains/DoesntContain methods with inline providers, and public compilation maps/groups/callback traces. Tests compare the inventory to the public .NET factory methods so a newly declared upstream factory cannot be silently omitted.
 
+The five macro host APIs come from `tools/generate-macro-hosts.py`; generate after changing its template and use `--check` to detect stale output. The local completion gate runs this check. `tools/fixtures.ps1 -Suite macroable [-Check]` replays all original Macroable tests while observing the actual trait, including protected mixins, default arguments and the checked static-closure binding fallback. C# receiver scope uses the explicit `MacroContext` adapter documented in [macros](macros.md).
+
 ## Verify the distributable package
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).

@@ -973,6 +973,14 @@
         "src/Illuminate/Validation/ConditionalRules.php": "abe02e76a97ff79c5a50f7f4b84d83818ff7263c5597c2d9660cb021b4d05f8e",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
+    },
+    "macroable": {
+      "reference": true,
+      "exporter": "export-macroable.php",
+      "files": {
+        "tests/Support/SupportMacroableTest.php": "1eb0a6b675f1cd8298723ceb5130f7ea4a8247d7fa79e9228cec85b833887aa4",
+        "src/Illuminate/Macroable/Traits/Macroable.php": "6dd85b1e28b55ebeee678f9ca423dfb8375e1342bc42d8658da6321bdf97b3c0"
+      }
     }
   }
 }
