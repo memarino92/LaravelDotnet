@@ -21,8 +21,9 @@
     <EmbeddedResource Include="Validation/mime-extensions.json" LogicalName="LaravelDotnet.Validation.MimeExtensions" />
     <EmbeddedResource Include="Validation/encoding-byte-validity.json" LogicalName="LaravelDotnet.Validation.EncodingByteValidity" />
     <EmbeddedResource Include="Support/windows-path-letters.json" LogicalName="LaravelDotnet.Support.WindowsPathLetters" />
+    <EmbeddedResource Include="Support/ascii-data.json" LogicalName="LaravelDotnet.Support.AsciiData" />
     <InternalsVisibleTo Include="LaravelDotnet.Tests" />
-    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../LICENSE.portable-ascii.md;../../README.md" Pack="true" PackagePath="" />
     <None Include="../../third-party/libgnurx-source.zip" Pack="true" PackagePath="third-party/" />
   </ItemGroup>
 </Project>

@@ -24,6 +24,7 @@ CONDITIONALS = [
     ("Test", "object? pattern", "Test(pattern)"),
 ]
 METHODS = [
+    ('Stringable Ascii(string language = "en")', "New(Str.AsciiUtf8(value, language))"),
     ("Stringable Lower()", "New(Str.ConvertCase(value, StringCaseMode.Lower))"),
     ("Stringable Upper()", "New(Str.ConvertCase(value, StringCaseMode.Upper))"),
     ("Stringable Title()", "New(Str.ConvertCase(value, StringCaseMode.Title))"),

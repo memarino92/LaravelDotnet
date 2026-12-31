@@ -8,6 +8,7 @@ namespace LaravelDotnet.Support;
 
 public partial class Stringable
 {
+    public Stringable Ascii(string language = "en") => New(Str.AsciiUtf8(value, language));
     public Stringable Lower() => New(Str.ConvertCase(value, StringCaseMode.Lower));
     public Stringable Upper() => New(Str.ConvertCase(value, StringCaseMode.Upper));
     public Stringable Title() => New(Str.ConvertCase(value, StringCaseMode.Title));
