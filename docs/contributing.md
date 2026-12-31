@@ -216,3 +216,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `queue-overlap-middleware` executes all seven original overlap methods through the native array cache and handler. Wrappers record external acquisitions and key generation without replacing lease logic. Expiry values freeze Carbon at a fractional month-end clock; CLR tests verify asynchronous ownership, replacement leases, runtime dates and service resolution after command capture.
 
 `named-rate-limits` runs the complete original LimitTest and RateLimiterTest methods with all registration provider rows. Native matrices check weak fallback key coercion, shared-object duplicate mutation, unlimited/callback definitions and 64-bit decay. The RateLimiter macro wrapper is generated with the common macro hosts.
+
+`queue-rate-limits` runs all fifteen original RateLimitedTest methods, validating every JMac cache expectation at the native boundary. Replays inspect both middleware and final queue job state, serialize/restore settings, and explicit subsecond clocks. The mocked missing-timer case preserves its original nonnegative-delay assertion; real-cache delays are compared exactly.

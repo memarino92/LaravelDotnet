@@ -1998,6 +1998,20 @@
         "illuminate/cache/RateLimiting/Unlimited.php": "b13d599cfb9fa46f52fef07004983ac703e4aba8a2dbd90320abd196d4af48a9",
         "illuminate/macroable/Traits/Macroable.php": "6dd85b1e28b55ebeee678f9ca423dfb8375e1342bc42d8658da6321bdf97b3c0"
       }
+    },
+    "queue-rate-limits": {
+      "reference": true,
+      "exporter": "export-queue-rate-limits.php",
+      "files": {
+        "tests/Integration/Queue/RateLimitedTest.php": "975311e969e0a1bc6cefce4593478d74c1e2300721555b30dc95defaba24dc1b"
+      },
+      "installedFiles": {
+        "illuminate/queue/Middleware/RateLimited.php": "f3291ac68307eb02ba6259d4ea83a84c7a0f12e360d91f0dca69f4e978ff5871",
+        "illuminate/cache/RateLimiter.php": "254712e9339fa17a68d0ffd09af53ffef4bf1c27b02c7f339e32d1afdabddca9",
+        "illuminate/cache/RateLimiting/Limit.php": "2a21fff9e8aaaee7fdf8cd290779737da0037dceac975003f96d684639198c9c",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9"
+      }
     }
   }
 }

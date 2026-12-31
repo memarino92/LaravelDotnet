@@ -67,6 +67,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Synchronous queue](docs/synchronous-queue.md) | Immediate job execution, snapshots, lifecycle events, failure hooks and transaction callbacks |
 | [Missing queued models](docs/queue-model-restoration.md) | Restoration delete/fail policy and inherited queue attributes |
+| [Queued job rate limits](docs/queue-rate-limits.md) | Named policies, multiple windows, retry delays and captured settings |
 | [Named rate-limit policies](docs/named-rate-limits.md) | Enum policy names, limit definitions, duplicate windows and macros |
 | [Prevent overlapping jobs](docs/queue-overlap-middleware.md) | Runtime cache leases, contention delays, shared keys and async cleanup |
 | [Queue control middleware](docs/queue-control-middleware.md) | Conditional skip/release and exception-filtered manual failure |

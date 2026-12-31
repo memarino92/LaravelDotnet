@@ -1,0 +1,1334 @@
+{
+    "originalMethods": [
+        "testUnlimitedJobsAreExecuted",
+        "testUnlimitedJobsAreExecutedUsingBackedEnum",
+        "testUnlimitedJobsAreExecutedUsingUnitEnum",
+        "testRateLimitedJobsAreNotExecutedOnLimitReached2",
+        "testRateLimitedJobsAreNotExecutedOnLimitReached",
+        "testRateLimitedJobsCanBeSkippedOnLimitReached",
+        "testJobsCanHaveConditionalRateLimits",
+        "testRateLimitedJobsCanBeSkippedOnLimitReachedAndReleasedAfter",
+        "testLimitsAreNotHitWhenAnotherLimitIsReached",
+        "testLimitsAreNotHitWhenAnotherLimitIsReachedAndJobIsSkipped",
+        "testMiddlewareSerialization",
+        "testReleaseAfterIsSurvivedThroughSerialization",
+        "testCustomReleaseAfterIsRespectedWhenMiddlewareIsStoredAsJobProperty",
+        "testItCanLimitPerMinute",
+        "testItCanLimitPerSecond"
+    ],
+    "cases": [
+        {
+            "source": "testUnlimitedJobsAreExecuted",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                }
+            ]
+        },
+        {
+            "source": "testUnlimitedJobsAreExecutedUsingBackedEnum",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": {
+                        "type": "enum",
+                        "class": "BackedEnumNamedRateLimited",
+                        "name": "FOO"
+                    }
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJobUsingBackedEnum",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "bar",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJobUsingBackedEnum",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJobUsingBackedEnum",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "bar",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJobUsingBackedEnum",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                }
+            ]
+        },
+        {
+            "source": "testUnlimitedJobsAreExecutedUsingUnitEnum",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": {
+                        "type": "enum",
+                        "class": "UnitEnumNamedRateLimited",
+                        "name": "LARAVEL"
+                    }
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJobUsingUnitEnum",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "LARAVEL",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJobUsingUnitEnum",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJobUsingUnitEnum",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "LARAVEL",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJobUsingUnitEnum",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                }
+            ]
+        },
+        {
+            "source": "testRateLimitedJobsAreNotExecutedOnLimitReached2",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "new-limiter",
+                    "mock": true
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3
+                    },
+                    "handled": false,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3
+                    },
+                    "handled": false
+                }
+            ]
+        },
+        {
+            "source": "testRateLimitedJobsAreNotExecutedOnLimitReached",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3603
+                    },
+                    "handled": false,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3603
+                    },
+                    "handled": false
+                }
+            ]
+        },
+        {
+            "source": "testRateLimitedJobsCanBeSkippedOnLimitReached",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": false
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": false
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": false,
+                    "result": false
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": false
+                }
+            ]
+        },
+        {
+            "source": "testJobsCanHaveConditionalRateLimits",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "stage",
+                    "class": "AdminTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "AdminTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "AdminTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "AdminTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "NonAdminTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "NonAdminTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "NonAdminTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3603
+                    },
+                    "handled": false,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "NonAdminTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3603
+                    },
+                    "handled": false
+                }
+            ]
+        },
+        {
+            "source": "testRateLimitedJobsCanBeSkippedOnLimitReachedAndReleasedAfter",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedReleaseAfterTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": 60,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedReleaseAfterTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedReleaseAfterTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": 60,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 60
+                    },
+                    "handled": false,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedReleaseAfterTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 60
+                    },
+                    "handled": false
+                }
+            ]
+        },
+        {
+            "source": "testLimitsAreNotHitWhenAnotherLimitIsReached",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3603
+                    },
+                    "handled": false,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3603
+                    },
+                    "handled": false
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3603
+                    },
+                    "handled": false,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 3603
+                    },
+                    "handled": false
+                },
+                {
+                    "op": "attempts",
+                    "key": "c7382d1bc9e65804fe2849fad3daaf87",
+                    "result": 1
+                },
+                {
+                    "op": "attempts",
+                    "key": "3f9a124ed3bec46a6618b5854790a4ac",
+                    "result": 1
+                }
+            ]
+        },
+        {
+            "source": "testLimitsAreNotHitWhenAnotherLimitIsReachedAndJobIsSkipped",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": false
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": false
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": false,
+                    "result": false
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": false
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": false
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": false,
+                    "result": false
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedDontReleaseTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": false
+                },
+                {
+                    "op": "attempts",
+                    "key": "c7382d1bc9e65804fe2849fad3daaf87",
+                    "result": 1
+                },
+                {
+                    "op": "attempts",
+                    "key": "3f9a124ed3bec46a6618b5854790a4ac",
+                    "result": 1
+                }
+            ]
+        },
+        {
+            "source": "testMiddlewareSerialization",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "serialize",
+                    "settings": {
+                        "name": "limiterName",
+                        "releaseAfter": null,
+                        "shouldRelease": false
+                    }
+                },
+                {
+                    "op": "restore",
+                    "settings": {
+                        "name": "limiterName",
+                        "releaseAfter": null,
+                        "shouldRelease": false
+                    },
+                    "bound": true
+                }
+            ]
+        },
+        {
+            "source": "testReleaseAfterIsSurvivedThroughSerialization",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "serialize",
+                    "settings": {
+                        "name": "limiterName",
+                        "releaseAfter": 120,
+                        "shouldRelease": true
+                    }
+                },
+                {
+                    "op": "restore",
+                    "settings": {
+                        "name": "limiterName",
+                        "releaseAfter": 120,
+                        "shouldRelease": true
+                    },
+                    "bound": true
+                }
+            ]
+        },
+        {
+            "source": "testCustomReleaseAfterIsRespectedWhenMiddlewareIsStoredAsJobProperty",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "serialize",
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": 60,
+                        "shouldRelease": true
+                    }
+                },
+                {
+                    "op": "restore",
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": 60,
+                        "shouldRelease": true
+                    },
+                    "bound": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedSerializedPropertyTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": 60,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedSerializedPropertyTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true
+                },
+                {
+                    "op": "serialize",
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": 60,
+                        "shouldRelease": true
+                    }
+                },
+                {
+                    "op": "restore",
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": 60,
+                        "shouldRelease": true
+                    },
+                    "bound": true
+                },
+                {
+                    "op": "stage",
+                    "class": "RateLimitedSerializedPropertyTestJob",
+                    "viaHandler": true,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": 60,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 60
+                    },
+                    "handled": false,
+                    "result": null
+                },
+                {
+                    "op": "job",
+                    "class": "RateLimitedSerializedPropertyTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 60
+                    },
+                    "handled": false
+                }
+            ]
+        },
+        {
+            "source": "testItCanLimitPerMinute",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": false,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": "self"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:01.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": false,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": "self"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:02.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": false,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": "self"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:03.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:59.999000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:01:00.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": false,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": "self"
+                }
+            ]
+        },
+        {
+            "source": "testItCanLimitPerSecond",
+            "events": [
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "new-limiter",
+                    "mock": false
+                },
+                {
+                    "op": "register",
+                    "name": "test"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": false,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": "self"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.100000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": false,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": "self"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.200000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": false,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": "self"
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.300000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:00.999000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": true,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": null
+                },
+                {
+                    "op": "clock",
+                    "now": "1999-11-30T00:00:01.000000+00:00"
+                },
+                {
+                    "op": "stage",
+                    "class": "anonymous",
+                    "viaHandler": false,
+                    "settings": {
+                        "name": "test",
+                        "releaseAfter": null,
+                        "shouldRelease": true
+                    },
+                    "state": {
+                        "deleted": null,
+                        "released": false,
+                        "failed": null,
+                        "delay": null
+                    },
+                    "handled": null,
+                    "result": "self"
+                }
+            ]
+        }
+    ]
+}

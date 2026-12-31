@@ -105,6 +105,12 @@ if (!Equals(namedLimits[0].Key, "user:attempts:3:decay:1") || !Equals(namedLimit
 LaravelDotnet.Cache.RateLimiter.Macro("package-macro", (Func<string>)(() => "macro"));
 try { if (!Equals(namedLimiter.InvokeMacro("package-macro"), "macro")) throw new Exception("Packaged limiter macro failed."); }
 finally { LaravelDotnet.Cache.RateLimiter.FlushMacros(); }
+namedLimiter.For("package-queue-rate", () => LaravelDotnet.Cache.RateLimiting.Limit.PerHour(1));
+var rateJobs = new List<QueueJob>(); syncScope.ServiceProvider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>().Listen<LaravelDotnet.Queue.Events.JobProcessed>(value => rateJobs.Add(value.Job));
+var admittedCommand = new PackagedSyncCommand { Value = 43 }; admittedCommand.Through(new LaravelDotnet.Queue.Middleware.RateLimited("package-queue-rate").ReleaseAfter(13));
+var limitedCommand = new PackagedSyncCommand { Value = 99 }; limitedCommand.Through(new LaravelDotnet.Queue.Middleware.RateLimited("package-queue-rate").ReleaseAfter(13));
+syncDriver.Push(admittedCommand); syncDriver.Push(limitedCommand);
+if (syncTrace.Value != 43 || rateJobs.Count != 2 || !rateJobs[1].IsReleased || rateJobs[1].IsDeleted) throw new Exception("Packaged queued rate limiting failed.");
 var overlapStore = syncScope.ServiceProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>();
 var overlapMiddleware = new LaravelDotnet.Queue.Middleware.WithoutOverlapping("package").Shared().ReleaseAfter(9);
 var overlapCommand = new PackagedInteractionCommand().WithFakeQueueInteractions(); var overlapLease = overlapStore.Lock(overlapMiddleware.GetLockKey(overlapCommand));
