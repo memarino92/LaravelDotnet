@@ -92,15 +92,15 @@ public sealed class NativeFilePolicyTests
 
     private static FileValidationRule Builder(JsonElement descriptor, Func<JsonElement, object> rule)
     {
-        var state = descriptor.GetProperty("$filePolicy"); var policy = new FileValidationRule().Types(state.GetProperty("allowedMimetypes").EnumerateArray().Select(value => value.GetString()!).ToArray()).Extensions(state.GetProperty("allowedExtensions").EnumerateArray().Select(value => value.GetString()!).ToArray()).Encoding(state.GetProperty("encoding").GetString());
+        var state = descriptor.GetProperty("$filePolicy"); var additional = state.GetProperty("customRules").EnumerateArray().ToArray();
+        var policy = (state.GetProperty("image").GetBoolean() ? Rule.ImageFile(additional[0].GetString() == "image:allow_svg") : Rule.File()).Types(state.GetProperty("allowedMimetypes").EnumerateArray().Select(value => value.GetString()!).ToArray()).Extensions(state.GetProperty("allowedExtensions").EnumerateArray().Select(value => value.GetString()!).ToArray()).Encoding(state.GetProperty("encoding").GetString());
         foreach (var (name, flag) in new[] { ("minimumFileSize", "minimumFloat"), ("maximumFileSize", "maximumFloat") }) if (state.GetProperty(name).ValueKind != JsonValueKind.Null)
         {
             var value = state.GetProperty(name).GetDecimal(); var text = state.GetProperty(flag).GetBoolean() && value == decimal.Truncate(value) ? value.ToString(CultureInfo.InvariantCulture) + "kb" : null;
             if (name == "minimumFileSize") { if (text is null) policy.Min(value); else policy.Min(text); }
             else { if (text is null) policy.Max(value); else policy.Max(text); }
         }
-        var additional = state.GetProperty("customRules").EnumerateArray().ToArray();
-        if (state.GetProperty("image").GetBoolean()) { policy.Image(additional[0].GetString() == "image:allow_svg"); additional = additional.Skip(1).ToArray(); }
+        if (state.GetProperty("image").GetBoolean()) additional = additional.Skip(1).ToArray();
         return policy.Rules(additional.Select(rule).ToArray());
     }
 

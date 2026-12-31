@@ -131,7 +131,7 @@ public sealed class ArrayKeysValidationRuleTests
         {
             var source = descriptor.GetProperty("$arrayKeys");
             var keys = source.ValueKind == JsonValueKind.Array ? source.EnumerateArray().Select(Native).ToArray() : source.EnumerateObject().Select(property => Native(property.Value)).ToArray();
-            return new ArrayKeysValidationRule((object)keys);
+            return Rule.ArrayKeys((object)keys);
         }
         public object? Native(JsonElement value)
         {

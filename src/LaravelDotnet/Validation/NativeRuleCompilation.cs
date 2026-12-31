@@ -77,6 +77,11 @@ internal sealed class NativeRuleCompilation(object data)
     private NativeCompiledRules CompileCallback(ForEachValidationRule callback, string attribute, object? value, IReadOnlyDictionary<string, object?> gathered, object? context)
     {
         var rules = callback.Invoke(value, attribute, gathered, context);
+        return CompileAttribute(attribute, rules, gathered);
+    }
+
+    internal static NativeCompiledRules CompileAttribute(string attribute, object? rules, IReadOnlyDictionary<string, object?> gathered)
+    {
         var nested = rules is not null && Arr.Accessible(rules) && !Arr.IsList(rules)
             ? Arr.Entries(rules).ToDictionary(pair => attribute + "." + pair.Key, pair => pair.Value, StringComparer.Ordinal)
             : new Dictionary<string, object?> { [attribute] = rules };

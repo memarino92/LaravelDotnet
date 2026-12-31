@@ -32,12 +32,12 @@ public sealed class NativeConditionalValidationTests
             }
             object result = descriptor.GetProperty("$conditional").GetString() switch
             {
-                "RequiredIf" => callback ? new RequiredIfRule(Condition) : new RequiredIfRule(Condition()),
-                "RequiredUnless" => callback ? new RequiredUnlessRule(Condition) : new RequiredUnlessRule(Condition()),
-                "ProhibitedIf" => callback ? new ProhibitedIfRule(Condition) : new ProhibitedIfRule(Condition()),
-                "ProhibitedUnless" => callback ? new ProhibitedUnlessRule(Condition) : new ProhibitedUnlessRule(Condition()),
-                "ExcludeIf" => callback ? new ExcludeIfRule(Condition) : new ExcludeIfRule(Condition()),
-                "ExcludeUnless" => callback ? new ExcludeUnlessRule(Condition) : new ExcludeUnlessRule(Condition()),
+                "RequiredIf" => callback ? LaravelDotnet.Validation.Rule.RequiredIf(Condition) : LaravelDotnet.Validation.Rule.RequiredIf(Condition()),
+                "RequiredUnless" => callback ? LaravelDotnet.Validation.Rule.RequiredUnless(Condition) : LaravelDotnet.Validation.Rule.RequiredUnless(Condition()),
+                "ProhibitedIf" => callback ? LaravelDotnet.Validation.Rule.ProhibitedIf(Condition) : LaravelDotnet.Validation.Rule.ProhibitedIf(Condition()),
+                "ProhibitedUnless" => callback ? LaravelDotnet.Validation.Rule.ProhibitedUnless(Condition) : LaravelDotnet.Validation.Rule.ProhibitedUnless(Condition()),
+                "ExcludeIf" => callback ? LaravelDotnet.Validation.Rule.ExcludeIf(Condition) : LaravelDotnet.Validation.Rule.ExcludeIf(Condition()),
+                "ExcludeUnless" => callback ? LaravelDotnet.Validation.Rule.ExcludeUnless(Condition) : LaravelDotnet.Validation.Rule.ExcludeUnless(Condition()),
                 _ => throw new InvalidDataException("Unknown conditional builder")
             };
             builders.Add(id, result); return result;

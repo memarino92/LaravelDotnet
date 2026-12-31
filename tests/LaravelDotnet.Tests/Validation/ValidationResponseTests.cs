@@ -14,6 +14,27 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task RuleFactoriesComposeContentConditionsAndPerItemPoliciesBeforeHandlers()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var handlers = 0;
+        app.MapLaravelPost("/factory-policy", (JsonElement input) => { handlers++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, object?>
+            {
+                ["roles"] = new object[] { Rule.Array(), Rule.Contains("editor"), Rule.DoesntContain("banned") },
+                ["nickname"] = Rule.When(data => data.GetValueOrDefault("enabled") is true, Rule.Required(), Rule.Nullable()),
+                ["rows.*"] = Rule.ForEach(_ => new object[] { Rule.String().Min(3) })
+            });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var rejected = await client.PostAsJsonAsync("/factory-policy", new { enabled = true, roles = new[] { "banned" }, rows = new[] { "x" } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, handlers);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.True(errors.ContainsKey("roles")); Assert.True(errors.ContainsKey("nickname")); Assert.True(errors.ContainsKey("rows.0"));
+        using var accepted = await client.PostAsJsonAsync("/factory-policy", new { enabled = false, roles = new[] { "editor" }, rows = new[] { "long" } });
+        Assert.Equal(HttpStatusCode.NoContent, accepted.StatusCode); Assert.Equal(1, handlers); await app.StopAsync();
+    }
+
+    [Fact]
     public async Task AsyncRulesFinishBeforeHandlersAndReceiveRequestCancellation()
     {
         var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);

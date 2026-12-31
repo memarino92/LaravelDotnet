@@ -21,7 +21,7 @@ public sealed class NativeAnyOfTests
         object Rule(JsonElement value)
         {
             if (value.ValueKind == JsonValueKind.String) return value.GetString()!;
-            var rule = new AnyOfValidationRule();
+            var rule = LaravelDotnet.Validation.Rule.AnyOf();
             foreach (var alternative in value.GetProperty("$anyOf").EnumerateArray())
             {
                 if (alternative.ValueKind == JsonValueKind.String) rule.Or(alternative.GetString()!);

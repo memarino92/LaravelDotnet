@@ -111,7 +111,7 @@ public sealed class NativeEnumValidationTests
         "NumericStringStatus" => Rule<NumericStringStatus>(value), "IntegerZeroStatus" => Rule<IntegerZeroStatus>(value), _ => throw new InvalidDataException("Unknown reference enum")
     };
 
-    private static EnumValidationRule<T> Rule<T>(JsonElement value) where T : struct, Enum => new EnumValidationRule<T>()
+    private static EnumValidationRule<T> Rule<T>(JsonElement value) where T : struct, Enum => LaravelDotnet.Validation.Rule.Enum<T>()
         .Only(value.GetProperty("only").EnumerateArray().Select(item => Enum.Parse<T>(item.GetString()!)))
         .Except(value.GetProperty("except").EnumerateArray().Select(item => Enum.Parse<T>(item.GetString()!)));
 

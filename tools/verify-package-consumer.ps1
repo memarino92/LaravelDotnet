@@ -32,6 +32,10 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 @'
 using LaravelDotnet.Validation;
 using Microsoft.AspNetCore.Http;
+var factoryPlan = Rule.Compile("rows.*", new[] { "distinct", "string" }, new Dictionary<string, object?> { ["rows.0"] = "a", ["rows.1"] = "b" });
+if (factoryPlan.Rules.Count != 2 || factoryPlan.ImplicitAttributes["rows.*"].Count != 2) throw new Exception("Packaged rule compilation lost wildcard associations.");
+var contentFactories = new FileValidator(new Dictionary<string, object[]> { ["roles"] = [Rule.Array(), Rule.Contains("editor"), Rule.DoesntContain("banned")] });
+if (contentFactories.Validate(new Dictionary<string, object?> { ["roles"] = new[] { "editor" } }).Count != 0 || contentFactories.Validate(new Dictionary<string, object?> { ["roles"] = new[] { "banned" } }).Count != 2) throw new Exception("Packaged collection-content factories lost their choices.");
 var scalarFactories = new FileValidator(new Dictionary<string, object[]> { ["link"] = [Rule.Url().Protocols("https")], ["zone"] = [Rule.Timezone(new[] { "per_country", "US" })], ["code"] = [Rule.Regex("/^(foo|bar)$/")], ["flag"] = [Rule.Boolean(strict: true)] });
 if (scalarFactories.Validate(new Dictionary<string, object?> { ["link"] = "https://example.com", ["zone"] = "America/New_York", ["code"] = "bar", ["flag"] = true }).Count != 0 || scalarFactories.Validate(new Dictionary<string, object?> { ["link"] = "http://example.com", ["zone"] = "Europe/London", ["code"] = "baz", ["flag"] = 1 }).Count != 4) throw new Exception("Packaged scalar factories lost protocol, timezone, regex or boolean options.");
 var escapedConditional = new FileValidator(new Dictionary<string, object[]> { ["terms"] = [new AcceptedIfValidationRule("mode", "foo\\\",bar")] });

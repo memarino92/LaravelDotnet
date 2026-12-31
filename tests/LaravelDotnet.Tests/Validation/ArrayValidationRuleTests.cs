@@ -74,7 +74,7 @@ public sealed class ArrayValidationRuleTests
     {
         var source = descriptor.GetProperty("keys");
         var keys = source.ValueKind == JsonValueKind.Array ? source.EnumerateArray().Select(Native).ToArray() : source.EnumerateObject().Select(property => Native(property.Value)).ToArray();
-        var rule = new ArrayValidationRule((object)keys);
+        var rule = Rule.Array((object)keys);
         foreach (var constraint in descriptor.GetProperty("constraints").EnumerateArray())
         {
             var parts = constraint.GetString()!.Split(':'); var values = parts[1].Split(',').Select(value => int.Parse(value, System.Globalization.CultureInfo.InvariantCulture)).ToArray();

@@ -53,9 +53,9 @@ public sealed class NativeScalarBuilderTests
         var arguments = descriptor.GetProperty("arguments").EnumerateArray().ToArray();
         object builder = descriptor.GetProperty("$builder").GetString() switch
         {
-            "numeric" => new NumericValidationRule(arguments[0].GetBoolean()),
-            "string" => new StringValidationRule(),
-            "date" => new DateValidationRule(arguments[0].ValueKind == JsonValueKind.Null ? null : arguments[0].GetString()),
+            "numeric" => Rule.Numeric(arguments[0].GetBoolean()),
+            "string" => Rule.String(),
+            "date" => arguments[0].ValueKind == JsonValueKind.Null ? Rule.Date() : Rule.DateTime().Format(arguments[0].GetString()!),
             _ => throw new InvalidOperationException("Unknown scalar builder.")
         };
         foreach (var call in descriptor.GetProperty("calls").EnumerateArray())

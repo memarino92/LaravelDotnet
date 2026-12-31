@@ -14,6 +14,8 @@ The 24 parameterized conditional and field-list builders use `tools/generate-par
 
 The same generator emits the 24 `Rule` factory methods in `Rule.Parameterized.cs`. Scalar factories and their original simple/strict-boolean tests use `tools/fixtures.ps1 -Suite scalar-rule-factories [-Check]`; its exporter preserves observed factory calls and fluent options before checking both validator pipelines against PHP.
 
+`tools/fixtures.ps1 -Suite rule-factories [-Check]` exports the declared `Rule.php` method inventory, complete Contains/DoesntContain methods with inline providers, and public compilation maps/groups/callback traces. Tests compare the inventory to the public .NET factory methods so a newly declared upstream factory cannot be silently omitted.
+
 ## Verify the distributable package
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
