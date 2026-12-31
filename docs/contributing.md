@@ -16,7 +16,9 @@ The same generator emits the 24 `Rule` factory methods in `Rule.Parameterized.cs
 
 `tools/fixtures.ps1 -Suite rule-factories [-Check]` exports the declared `Rule.php` method inventory, complete Contains/DoesntContain methods with inline providers, and public compilation maps/groups/callback traces. Tests compare the inventory to the public .NET factory methods so a newly declared upstream factory cannot be silently omitted.
 
-The five macro host APIs come from `tools/generate-macro-hosts.py`; generate after changing its template and use `--check` to detect stale output. The local completion gate runs this check. `tools/fixtures.ps1 -Suite macroable [-Check]` replays all original Macroable tests while observing the actual trait, including protected mixins, default arguments and the checked static-closure binding fallback. C# receiver scope uses the explicit `MacroContext` adapter documented in [macros](macros.md).
+The six macro host APIs come from `tools/generate-macro-hosts.py`; generate after changing its template and use `--check` to detect stale output. The local completion gate runs this check. `tools/fixtures.ps1 -Suite macroable [-Check]` replays all original Macroable tests while observing the actual trait, including protected mixins, default arguments and the checked static-closure binding fallback. C# receiver scope uses the explicit `MacroContext` adapter documented in [macros](macros.md).
+
+Stringable forwarding methods and the PHP observation inventory come from `tools/generate-stringable.py`. Generate after changing its definitions and use `--check` to verify deterministic output. The local completion gate checks this generator. The `stringable` fixture replays 90 complete original test methods plus scalar and byte-offset scenarios; see [fluent strings](stringable.md) for the current scope and CLR adaptations.
 
 ## Verify the distributable package
 

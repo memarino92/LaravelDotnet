@@ -48,6 +48,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Tappable](docs/tappable.md) | Side effects and typed higher-order callbacks that preserve the fluent target |
 | [Conditionable](docs/conditionable.md) | Conditional callbacks, resolved values and typed higher-order selection |
 | [String helpers](docs/string-casing.md) | Unicode casing, naming, titles, replacement, matching and Base64 |
+| [Fluent strings](docs/stringable.md) | Stringable transformations, raw bytes, JSON, offsets and extension callbacks |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
