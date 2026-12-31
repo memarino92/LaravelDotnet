@@ -1,0 +1,1455 @@
+{
+    "originalMethods": [
+        "testChainCanBeAppended",
+        "testChainCanBeAppendedWithInitialJob",
+        "testChainRemovesFalsy",
+        "testChainAppendRemovesFalsy",
+        "testChainCanBePrepended",
+        "testChainCanBePrependedWithInitialJob",
+        "testChainPrependRemovesFalsy",
+        "testChainConditionable",
+        "testBatchConditionable"
+    ],
+    "remainingMethods": [
+        "testJobsCanBeChainedOnSuccess",
+        "testJobsCanBeChainedOnSuccessUsingPendingChain",
+        "testJobsCanBeChainedOnSuccessUsingBusFacade",
+        "testJobsCanBeChainedOnSuccessUsingBusFacadeAsArguments",
+        "testJobsChainedOnExplicitDelete",
+        "testJobsCanBeChainedOnSuccessWithSeveralJobs",
+        "testJobsCanBeChainedOnSuccessUsingHelper",
+        "testJobsCanBeChainedViaQueue",
+        "testSecondJobIsNotFiredIfFirstFailed",
+        "testSecondJobIsNotFiredIfFirstReleased",
+        "testThirdJobIsNotFiredIfSecondFails",
+        "testCatchCallbackIsCalledOnFailure",
+        "testChainJobsUseSameConfig",
+        "testChainJobsUseOwnConfig",
+        "testChainJobsUseDefaultConfig",
+        "testChainJobRemovesFalsy",
+        "testChainJobsCanBePrepended",
+        "testChainJobsCanBePrependedWithoutExistingChain",
+        "testChainJobsCanBeAppended",
+        "testChainJobsCanBePrependedBatch",
+        "testChainJobsCanBeAppendedBatch",
+        "testChainJobsCanBeAppendedWithoutExistingChain",
+        "testBatchCanBeAddedToChain",
+        "testBatchInChainUsesCorrectQueue",
+        "testDynamicBatchCanBeAddedToChain",
+        "testChainBatchChain",
+        "testChainBatchChainBatch",
+        "testBatchCatchCallbacks",
+        "testChainBatchFailureAllowed",
+        "testChainBatchFailureNotAllowed",
+        "testJobsAreChainedWhenDispatchIfIsTrue",
+        "testJobsAreNotChainedWhenDispatchIfIsFalse",
+        "testJobsAreChainedWhenDispatchUnlessIsFalse",
+        "testJobsAreNotChainedWhenDispatchUnlessIsTrue"
+    ],
+    "cases": [
+        {
+            "source": "testChainCanBeAppended",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "job": "j1"
+                    }
+                ],
+                [
+                    "equals",
+                    [
+                        {
+                            "job": "j2"
+                        },
+                        {
+                            "job": "j3"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testChainCanBeAppendedWithInitialJob",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "job": "j1"
+                    }
+                ],
+                [
+                    "equals",
+                    [
+                        {
+                            "job": "j2"
+                        },
+                        {
+                            "job": "j3"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testChainRemovesFalsy",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "job": "JobChainingTestFirstJob"
+                    }
+                ],
+                [
+                    "equals",
+                    [
+                        {
+                            "job": "JobChainingTestSecondJob"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testChainAppendRemovesFalsy",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "job": "j1"
+                    }
+                ],
+                [
+                    "equals",
+                    [
+                        {
+                            "job": "j2"
+                        },
+                        {
+                            "job": "j3"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testChainCanBePrepended",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "job": "j3"
+                    }
+                ],
+                [
+                    "equals",
+                    [
+                        {
+                            "job": "j2"
+                        },
+                        {
+                            "job": "j1"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testChainCanBePrependedWithInitialJob",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "job": "j1"
+                    }
+                ],
+                [
+                    "equals",
+                    [
+                        {
+                            "job": "j2"
+                        },
+                        {
+                            "job": "j3"
+                        },
+                        {
+                            "job": "j4"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testChainPrependRemovesFalsy",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "job": "j1"
+                    }
+                ],
+                [
+                    "equals",
+                    [
+                        {
+                            "job": "j2"
+                        },
+                        {
+                            "job": "j3"
+                        },
+                        {
+                            "job": "j4"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testChainConditionable",
+            "assertions": [
+                [
+                    "same",
+                    "sync2"
+                ],
+                [
+                    "same",
+                    "sync1"
+                ]
+            ]
+        },
+        {
+            "source": "testBatchConditionable",
+            "assertions": [
+                [
+                    "same",
+                    "sync2"
+                ],
+                [
+                    "same",
+                    "sync1"
+                ]
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": null,
+            "own": null,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": null,
+            "own": "",
+            "result": "queued",
+            "connections": [
+                ""
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "",
+                        "connection": "",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": null,
+            "own": "0",
+            "result": "queued",
+            "connections": [
+                "0"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "0",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "0",
+                        "connection": "0",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": null,
+            "own": "own",
+            "result": "queued",
+            "connections": [
+                "own"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "own",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "own",
+                        "connection": "own",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "",
+            "own": null,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "",
+            "own": "",
+            "result": "queued",
+            "connections": [
+                ""
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "",
+                        "connection": "",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "",
+            "own": "0",
+            "result": "queued",
+            "connections": [
+                "0"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "0",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "0",
+                        "connection": "0",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "",
+            "own": "own",
+            "result": "queued",
+            "connections": [
+                "own"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "own",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "own",
+                        "connection": "own",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "0",
+            "own": null,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "0",
+            "own": "",
+            "result": "queued",
+            "connections": [
+                ""
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "",
+                        "connection": "",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "0",
+            "own": "0",
+            "result": "queued",
+            "connections": [
+                "0"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "0",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "0",
+                        "connection": "0",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "0",
+            "own": "own",
+            "result": "queued",
+            "connections": [
+                "own"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "own",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "own",
+                        "connection": "own",
+                        "chainQueue": "old-chain",
+                        "chainConnection": "old-chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "chain",
+            "own": null,
+            "result": "queued",
+            "connections": [
+                "chain"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "chain",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "chain",
+                        "connection": "chain",
+                        "chainQueue": "chain",
+                        "chainConnection": "chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "chain",
+            "own": "",
+            "result": "queued",
+            "connections": [
+                "chain"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "chain",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "chain",
+                        "connection": "chain",
+                        "chainQueue": "chain",
+                        "chainConnection": "chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "chain",
+            "own": "0",
+            "result": "queued",
+            "connections": [
+                "chain"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "chain",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "chain",
+                        "connection": "chain",
+                        "chainQueue": "chain",
+                        "chainConnection": "chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-route-values",
+            "setting": "chain",
+            "own": "own",
+            "result": "queued",
+            "connections": [
+                "own"
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": "own",
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": "own",
+                        "connection": "own",
+                        "chainQueue": "chain",
+                        "chainConnection": "chain",
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 2
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": null,
+            "own": null,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": null,
+            "own": 0,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "later",
+                    "queue": null,
+                    "delay": 0,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": 0,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": null,
+            "own": 2,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "later",
+                    "queue": null,
+                    "delay": 2,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": 2,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": 0,
+            "own": null,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": 0,
+            "own": 0,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "later",
+                    "queue": null,
+                    "delay": 0,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": 0,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": 0,
+            "own": 2,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "later",
+                    "queue": null,
+                    "delay": 2,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": 2,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": 5,
+            "own": null,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "later",
+                    "queue": null,
+                    "delay": 5,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": 5,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": 5,
+            "own": 0,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "later",
+                    "queue": null,
+                    "delay": 0,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": 0,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-delay-values",
+            "setting": 5,
+            "own": 2,
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "later",
+                    "queue": null,
+                    "delay": 2,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": 2,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-head-values",
+            "kind": "object",
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-head-values",
+            "kind": "class",
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "constructed",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-head-values",
+            "kind": "closure",
+            "result": "queued",
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "closure",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-condition-values",
+            "mode": "if",
+            "condition": false,
+            "result": null,
+            "evaluations": 0,
+            "connections": [],
+            "queued": []
+        },
+        {
+            "source": "dispatch-condition-values",
+            "mode": "if",
+            "condition": true,
+            "result": "queued",
+            "evaluations": 0,
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-condition-values",
+            "mode": "if",
+            "condition": "closure-false",
+            "result": null,
+            "evaluations": 1,
+            "connections": [],
+            "queued": []
+        },
+        {
+            "source": "dispatch-condition-values",
+            "mode": "if",
+            "condition": "closure-true",
+            "result": "queued",
+            "evaluations": 1,
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-condition-values",
+            "mode": "unless",
+            "condition": false,
+            "result": "queued",
+            "evaluations": 0,
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-condition-values",
+            "mode": "unless",
+            "condition": true,
+            "result": null,
+            "evaluations": 0,
+            "connections": [],
+            "queued": []
+        },
+        {
+            "source": "dispatch-condition-values",
+            "mode": "unless",
+            "condition": "closure-false",
+            "result": "queued",
+            "evaluations": 1,
+            "connections": [
+                null
+            ],
+            "queued": [
+                {
+                    "method": "push",
+                    "queue": null,
+                    "delay": null,
+                    "job": {
+                        "id": "first",
+                        "queue": null,
+                        "connection": null,
+                        "chainQueue": null,
+                        "chainConnection": null,
+                        "delay": null,
+                        "chained": [
+                            {
+                                "id": "tail",
+                                "queue": null,
+                                "connection": null,
+                                "chainQueue": null,
+                                "chainConnection": null,
+                                "delay": null,
+                                "chained": [],
+                                "catchCount": 0
+                            }
+                        ],
+                        "catchCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-condition-values",
+            "mode": "unless",
+            "condition": "closure-true",
+            "result": null,
+            "evaluations": 1,
+            "connections": [],
+            "queued": []
+        }
+    ]
+}

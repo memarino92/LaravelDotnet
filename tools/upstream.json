@@ -2137,6 +2137,22 @@
         "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9",
         "illuminate/support/Testing/Fakes/EventFake.php": "db59bf9d0edb164ed1f2422264fe41360d31ff2ad247fa153d66dbe4943401b1"
       }
+    },
+    "pending-chains": {
+      "reference": true,
+      "exporter": "export-pending-chains.php",
+      "files": {
+        "tests/Integration/Queue/JobChainingTest.php": "31491b5ef63dfd6b244562890929cac2a23fde3a0d2813022d6c1752c8406919",
+        "src/Illuminate/Foundation/Bus/PendingChain.php": "e0ba7b691b6c931b43b3e27a05c600586eefef3ebd338b106f61aeb6da5ea1b4",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b"
+      },
+      "installedFiles": {
+        "illuminate/bus/Dispatcher.php": "564a161ed32fb722c93aab91a3c8276b55be650371a70821d124523ee7a74c82",
+        "illuminate/bus/ChainedBatch.php": "a8d46019573d4ac0d3f855574ecdaac1ef76f2323f58202780d7b242d82746a2",
+        "illuminate/bus/PendingBatch.php": "6bb72256531cbf9224647a638793e59ccbfd2dbef75e5361d57158b665fe5730",
+        "illuminate/bus/Queueable.php": "cab21df5c45052cbbe17c0f840ef45d0ee32595fc54929dcbcdea5ebbe5b761b",
+        "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9"
+      }
     }
   }
 }
