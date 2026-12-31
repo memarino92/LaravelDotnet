@@ -1,0 +1,1834 @@
+{
+    "originalMethods": [
+        "testJobCanBeDispatched",
+        "testJobCanBeDispatchedThroughMiddleware",
+        "testJobCanBeDispatchedThroughMiddlewareOnDispatch"
+    ],
+    "cases": [
+        {
+            "source": "testJobCanBeDispatched",
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "testJobCanBeDispatchedThroughMiddleware",
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "middlewareMatched": true,
+                    "dispatchMiddleware": false,
+                    "trace": [],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "testJobCanBeDispatchedThroughMiddlewareOnDispatch",
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "middlewareMatched": true,
+                    "dispatchMiddleware": true,
+                    "trace": [],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "handle",
+            "stages": [],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "handle",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "handle",
+            "stages": [
+                "one"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:one",
+                        "handle",
+                        "after:one",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "handle",
+            "stages": [
+                "one",
+                "two"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:one",
+                        "before:two",
+                        "handle",
+                        "after:two",
+                        "after:one",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:stop",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:release",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "handle",
+            "stages": [
+                "fail"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "middleware"
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:fail",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:throw",
+                        "after:provided"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "release",
+            "stages": [],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 10,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "handle",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "release",
+            "stages": [
+                "one"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 10,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:one",
+                        "handle",
+                        "after:one",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "release",
+            "stages": [
+                "one",
+                "two"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 10,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:one",
+                        "before:two",
+                        "handle",
+                        "after:two",
+                        "after:one",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "release",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:stop",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "release",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:release",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "release",
+            "stages": [
+                "fail"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "middleware"
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:fail",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "release",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:throw",
+                        "after:provided"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "fail",
+            "stages": [],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "work"
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "handle",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "fail",
+            "stages": [
+                "one"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "work"
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:one",
+                        "handle",
+                        "after:one",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "fail",
+            "stages": [
+                "one",
+                "two"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "work"
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:one",
+                        "before:two",
+                        "handle",
+                        "after:two",
+                        "after:one",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "fail",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:stop",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "fail",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:release",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "fail",
+            "stages": [
+                "fail"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "middleware"
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:fail",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "fail",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:throw",
+                        "after:provided"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "throw",
+            "stages": [],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "handle",
+                        "after:provided"
+                    ],
+                    "error": "LogicException",
+                    "message": "work"
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "throw",
+            "stages": [
+                "one"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:one",
+                        "handle",
+                        "after:one",
+                        "after:provided"
+                    ],
+                    "error": "LogicException",
+                    "message": "work"
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "throw",
+            "stages": [
+                "one",
+                "two"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:one",
+                        "before:two",
+                        "handle",
+                        "after:two",
+                        "after:one",
+                        "after:provided"
+                    ],
+                    "error": "LogicException",
+                    "message": "work"
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "throw",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:stop",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "throw",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:release",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "throw",
+            "stages": [
+                "fail"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "delay": null,
+                        "failedWith": "middleware"
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:fail",
+                        "after:provided"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "mode": "throw",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:provided",
+                        "before:throw",
+                        "after:provided"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 1,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "pass"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "handle",
+                        "after:pass",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 1,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:stop",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 1,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 1,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:throw"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 1,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "pass"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "handle",
+                        "after:pass",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 1,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:stop",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 1,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 1,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:throw"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 2,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "pass"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "handle",
+                        "after:pass",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 2,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:stop",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 2,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 2,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:throw"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 2,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "pass"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "handle",
+                        "after:pass",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 2,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:stop",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 2,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "unique",
+            "attempts": 2,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:throw"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 1,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "pass"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "unique-release",
+                        "handle",
+                        "after:pass"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 1,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:stop",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 1,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 1,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:throw",
+                        "unique-release"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 1,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "pass"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "unique-release",
+                        "handle",
+                        "after:pass"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 1,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:stop",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 1,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 1,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:throw",
+                        "unique-release"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 2,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "pass"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "handle",
+                        "after:pass"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 2,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:stop"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 2,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 2,
+            "owner": "",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:throw"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 2,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "pass"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "unique-release",
+                        "handle",
+                        "after:pass"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 2,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "stop"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:stop",
+                        "unique-release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 2,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "release"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 5,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:release"
+                    ],
+                    "error": null,
+                    "message": null
+                }
+            ]
+        },
+        {
+            "source": "unique-middleware-values",
+            "kind": "until-processing",
+            "attempts": 2,
+            "owner": "owner",
+            "mode": "handle",
+            "stages": [
+                "throw"
+            ],
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:throw",
+                        "unique-release"
+                    ],
+                    "error": "LogicException",
+                    "message": "middleware"
+                }
+            ]
+        }
+    ]
+}

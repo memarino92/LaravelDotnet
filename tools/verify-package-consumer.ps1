@@ -90,7 +90,8 @@ using var syncServices = new ServiceCollection().AddSingleton(syncTrace).AddLara
 using var syncScope = syncServices.CreateScope();
 var syncDriver = syncScope.ServiceProvider.GetRequiredService<SyncQueue>();
 var syncCommand = new PackagedSyncCommand { Value = 42 };
-if (!Equals(syncDriver.Push(syncCommand), 0) || syncTrace.Value != 42 || syncCommand.Value != 42 || syncDriver.Size() != 0) throw new Exception("Packaged synchronous command execution failed.");
+syncCommand.Through(typeof(PackagedSyncMiddleware));
+if (!Equals(syncDriver.Push(syncCommand), 0) || syncTrace.Value != 42 || syncCommand.Value != 42 || syncDriver.Size() != 0 || !syncTrace.Steps.SequenceEqual(new[] { "before", "handled", "after" })) throw new Exception("Packaged synchronous command execution failed.");
 var packagedBusQueue = new PackagedBusQueue();
 using var packagedBusServices = new ServiceCollection().AddSingleton(new PackagedBusDependency()).AddLaravelBus(options =>
 {
@@ -332,11 +333,15 @@ finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
-sealed class PackagedSyncTrace { public int Value; }
-sealed class PackagedSyncCommand : IShouldQueue
+sealed class PackagedSyncTrace { public int Value; public List<string> Steps = []; }
+sealed class PackagedSyncCommand : Queueable, IShouldQueue
 {
     public int Value { get; set; }
-    public async Task Handle(PackagedSyncTrace trace) { await Task.Yield(); trace.Value = Value; Value = 99; }
+    public async Task Handle(PackagedSyncTrace trace) { await Task.Yield(); trace.Value = Value; trace.Steps.Add("handled"); Value = 99; }
+}
+sealed class PackagedSyncMiddleware(PackagedSyncTrace trace) : IQueueMiddleware
+{
+    public async ValueTask<object?> HandleAsync(object command, QueueNext next) { trace.Steps.Add("before"); var result = await next(command); trace.Steps.Add("after"); return result; }
 }
 sealed class PackagedBusCommand { }
 sealed class PackagedBusDependency { public string Value => "handled"; }
