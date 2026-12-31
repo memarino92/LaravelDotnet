@@ -364,8 +364,9 @@ if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validati
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedSyncTrace { public int Value; public List<string> Steps = []; }
-sealed class PackagedSyncCommand : Queueable, IShouldQueue
+sealed class PackagedSyncCommand : Queueable, IShouldQueue, IInteractsWithQueue
 {
+    public QueueJob? Job { get; set; }
     public int Value { get; set; }
     public async Task Handle(PackagedSyncTrace trace) { await Task.Yield(); trace.Value = Value; trace.Steps.Add("handled"); Value = 99; }
 }
