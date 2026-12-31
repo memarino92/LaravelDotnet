@@ -155,7 +155,7 @@ public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommi
         if (handler is null)
         {
             payload["countCrashesAsExceptions"] = Read(command, "CountCrashesAsExceptions") is true;
-            payload["retryUntil"] = Read(command, "RetryUntil"); payload["deleteWhenMissingModels"] = Read(command, "DeleteWhenMissingModels") is true;
+            payload["retryUntil"] = Read(command, "RetryUntil"); payload["deleteWhenMissingModels"] = QueueConfiguration.DeleteWhenMissingModels(command) ?? false;
         }
         foreach (var hook in Hooks.Value ?? []) foreach (var (key, value) in hook(ConnectionName, queue, Arr.CopyMap(payload))) payload[key] = value;
         IQueueCommandSnapshot? snapshot = null;

@@ -1,0 +1,233 @@
+{
+    "originalMethods": [
+        "testJobIsMarkedAsFailedIfModelNotFoundExceptionIsThrown",
+        "testJobIsDeletedIfHasDeleteProperty",
+        "testJobIsDeletedIfHasDeleteAttribute"
+    ],
+    "cases": [
+        {
+            "source": "testJobIsMarkedAsFailedIfModelNotFoundExceptionIsThrown",
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "error": "ModelNotFoundException"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "testJobIsDeletedIfHasDeleteProperty",
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "error": null
+                    }
+                }
+            ]
+        },
+        {
+            "source": "testJobIsDeletedIfHasDeleteAttribute",
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "error": null
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": null,
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "error": "ModelNotFoundException"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": false,
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "error": "ModelNotFoundException"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": true,
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "error": null
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": 0,
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "error": "ModelNotFoundException"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": 1,
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "error": null
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": "",
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "error": "ModelNotFoundException"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": "0",
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "error": "ModelNotFoundException"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": "1",
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "error": null
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": [],
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "error": "ModelNotFoundException"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "restoration-policy-values",
+            "policy": [
+                "enabled"
+            ],
+            "events": [
+                {
+                    "op": "restoration",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "error": null
+                    }
+                }
+            ]
+        },
+        {
+            "source": "payload-policy-values",
+            "class": "AttributePolicy",
+            "policy": true
+        },
+        {
+            "source": "payload-policy-values",
+            "class": "InheritedPolicy",
+            "policy": true
+        },
+        {
+            "source": "payload-policy-values",
+            "class": "ChildPropertyPolicy",
+            "policy": false
+        },
+        {
+            "source": "payload-policy-values",
+            "class": "OwnPropertyPolicy",
+            "policy": true
+        },
+        {
+            "source": "payload-policy-values",
+            "class": "PropertyPolicy",
+            "policy": true
+        },
+        {
+            "source": "payload-policy-values",
+            "class": "NoPolicy",
+            "policy": false
+        }
+    ]
+}

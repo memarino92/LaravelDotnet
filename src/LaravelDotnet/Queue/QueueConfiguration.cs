@@ -7,6 +7,7 @@ internal static class QueueConfiguration
 {
     internal static string? Connection(object command) => QueueOption.Optional(Read<ConnectionAttribute>(command, "Connection", attribute => attribute.Connection));
     internal static string? Queue(object command) => QueueOption.Optional(Read<QueueAttribute>(command, "Queue", attribute => attribute.Queue));
+    internal static object? DeleteWhenMissingModels(object command) => Read<DeleteWhenMissingModelsAttribute>(command, "DeleteWhenMissingModels", _ => true);
     internal static object? Delay(object command) => Read<DelayAttribute>(command, "Delay", attribute => attribute.Seconds);
     private static object? Read<T>(object command, string name, Func<T, object?> value) where T : Attribute
     {

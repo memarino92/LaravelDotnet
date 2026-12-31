@@ -1938,6 +1938,20 @@
         "illuminate/bus/Dispatcher.php": "564a161ed32fb722c93aab91a3c8276b55be650371a70821d124523ee7a74c82",
         "illuminate/pipeline/Pipeline.php": "c9a4835e189aba69d39ca93f8616db96905aeb0d19d4f263974f0082c77ed974"
       }
+    },
+    "queue-missing-models": {
+      "reference": true,
+      "exporter": "export-queue-missing-models.php",
+      "files": {
+        "tests/Integration/Queue/CallQueuedHandlerTest.php": "9a5ba97595b282dca53327097358a5e5bf82eb7a4465464aaf19cd0113a50a37"
+      },
+      "installedFiles": {
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/Attributes/DeleteWhenMissingModels.php": "fb4a2d1daf2d3151ab0cbb3c88ba1a88bddd21e1590546aedc2588b1f3306bf6",
+        "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
+        "illuminate/support/Testing/Fakes/EventFake.php": "db59bf9d0edb164ed1f2422264fe41360d31ff2ad247fa153d66dbe4943401b1"
+      }
     }
   }
 }
