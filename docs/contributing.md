@@ -222,3 +222,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `queue-exception-throttling` executes all twelve original throttling methods against the real limiter, retaining reporting/backoff/key assertions. A reporter boundary records reports; anonymous-class key metadata uses stable identities without changing native decisions. Portable key cases and CLR tests cover precedence, async identity, terminal-rule order, capture and logging.
 
 `batch-job-references` executes all four original BusBatchableTest methods, retaining assertions and recording lookup identity and fake state. Additional native cases cover fake lifecycle, status/options and updated counts. The CLR replay translates the original untyped repository sentinel into a typed Batch while checking reference identity.
+
+`queue-batch-cancellation` executes the original SkipIfBatchCancelledTest with a narrow queue-job double that verifies its exact expectations, plus native stage cases. The CLR replay checks final job state and adds runtime lookup, capture, custom method and async/error tests.

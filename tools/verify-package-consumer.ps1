@@ -123,6 +123,10 @@ if (!ReferenceEquals(batchSelf, batchCommand) || !ReferenceEquals(packagedBatch,
 var batchCopy = (PackagedBatchCommand)new QueueCommandSerializer().Capture(batchCommand).Restore();
 packagedBatch.Cancel();
 if (batchCommand.Batching() || !batchCopy.Batching() || batchCopy.FakeBatch!.Added.Count != 2) throw new Exception("Packaged batch capture lost independent fake state.");
+var batchStage = new LaravelDotnet.Queue.Middleware.SkipIfBatchCancelled(); var batchStageRan = false;
+await batchStage.HandleAsync(batchCommand, _ => throw new Exception("Cancelled packaged batch ran."), syncScope.ServiceProvider);
+var batchStageResult = await batchStage.HandleAsync(batchCopy, _ => { batchStageRan = true; return ValueTask.FromResult<object?>(42); }, syncScope.ServiceProvider);
+if (!batchStageRan || batchStageResult is not null) throw new Exception("Packaged batch cancellation stage failed.");
 var overlapStore = syncScope.ServiceProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>();
 var overlapMiddleware = new LaravelDotnet.Queue.Middleware.WithoutOverlapping("package").Shared().ReleaseAfter(9);
 var overlapCommand = new PackagedInteractionCommand().WithFakeQueueInteractions(); var overlapLease = overlapStore.Lock(overlapMiddleware.GetLockKey(overlapCommand));
