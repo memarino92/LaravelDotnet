@@ -872,6 +872,50 @@
         "src/Illuminate/Validation/ValidationRuleParser.php": "2915a3c5a85a4305b938f7b1cb9895a554b7c7f57dad223f2180229a8a97badf",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
+    },
+    "parameterized-rule-builders": {
+      "reference": true,
+      "exporter": "export-parameterized-rule-builders.php",
+      "files": {
+        "tests/Validation/ValidationRuleBuilderMethodTest.php": "98880985519f77dd8c506c2c92edfa59b52aa9312189fc19cc2fde90792f5b66",
+        "src/Illuminate/Validation/ValidationRuleParser.php": "2915a3c5a85a4305b938f7b1cb9895a554b7c7f57dad223f2180229a8a97badf",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Validation/Rules/Concerns/FormatsParameters.php": "2736335230fdee6616c74e5d8ef89a6f3271c2a678ec439948c852b6630db1cc",
+        "src/Illuminate/Contracts/Validation/ParameterizedRule.php": "cddb96996d2f6188a2ff868b18c08752f17825d05c4e7250dd8a615d5a18671f",
+        "src/Illuminate/Validation/Rules/AcceptedIf.php": "e4cf1e2c668ed10c629092540f0a1bfb5e0124f67fc5c2b081b597000f77cefd",
+        "src/Illuminate/Validation/Rules/DeclinedIf.php": "5d705517d3de29c94ef43667bfce19a3e1a51d129c60b9778f03ed27cf5b5d9d",
+        "src/Illuminate/Validation/Rules/MissingIf.php": "1d7aaa2ff3b7c53d02c47f0f4ebaf8c452ab17388ef55168a3ab4ca59ee6bc99",
+        "src/Illuminate/Validation/Rules/MissingUnless.php": "e797434ea4762f8650390fd302a8b7f56a205edf5cc5ddd36f6c8dea1ac6e838",
+        "src/Illuminate/Validation/Rules/PresentIf.php": "ada0a66505934b6d605d1832b8ecfd36b5ef8aa82cbc07d7e31f821f640a6b22",
+        "src/Illuminate/Validation/Rules/PresentUnless.php": "36c978784458bab705eef1251e23a69df9e1b7960c568296682a5efb9eab1459",
+        "src/Illuminate/Validation/Rules/ExcludeWithout.php": "9d7a0e19d2faebabb7539eb3813c23d404686417a488521c5377f0e045b265db",
+        "src/Illuminate/Validation/Rules/InArrayKeys.php": "d6796276d7a879c51f71954b3ed2a6b54122596da30c1bd780bf87b8d6e70410",
+        "src/Illuminate/Validation/Rules/MissingWith.php": "192e079e74f2cc2dead9b53a5eeb3c05478e80067d3b8644d0751ab38f7a32ab",
+        "src/Illuminate/Validation/Rules/MissingWithAll.php": "2a3553a825ab8d9840d6c2b7c6cc332a2a9efe7c3288f9fd5461f7e52fdf4960",
+        "src/Illuminate/Validation/Rules/PresentWith.php": "c3ca2cd9bc0f797598768d734a585c01a52e1f5b5a205d9bff83e40727074349",
+        "src/Illuminate/Validation/Rules/PresentWithAll.php": "b383d714be0c4e7916004e1193a6b5ccd8fe1d6433de861f1d57b3f7ded0a3fa",
+        "src/Illuminate/Validation/Rules/Prohibits.php": "a143fa0c3c4245ba7835ca92e8f62ab1c70324ed6b245b3129b40b2d8f2c9e06",
+        "src/Illuminate/Validation/Rules/RequiredArrayKeys.php": "b26bf219078e059b2cdd415c5fa6a8a8ad734e1b6efb67ccf59626e1ab155c20",
+        "src/Illuminate/Validation/Rules/RequiredWith.php": "1852b5929946be5c0cf91d28b9406145e80d852b9cc13ebe28a2ea4460eb231c",
+        "src/Illuminate/Validation/Rules/RequiredWithAll.php": "642e5f4f53c16f93fcb2fe924101d9731690c0151bbdb91c8428f1f93dffd501",
+        "src/Illuminate/Validation/Rules/RequiredWithout.php": "b9581fbb288550bb98697960b6bc193b7eeb89e8c8b369b9bb534601a8cedb28",
+        "src/Illuminate/Validation/Rules/RequiredWithoutAll.php": "bfde943912ba79944dd1790e6ddc6020129fdba066736d264f632b1b4fd34601",
+        "src/Illuminate/Validation/Rules/ExcludeWith.php": "d42e1926ec345c271ee1a82b0ce5d6922933bf3fe68f0f2a7f8e48cec4cb60f5",
+        "src/Illuminate/Validation/Rules/InArray.php": "b3cfa375368a93e00840f16d08927b71f8a7a40b91350d85389eb9f57bbd9bfb",
+        "src/Illuminate/Validation/Rules/ProhibitedIfAccepted.php": "b14ef9757ec8055c6c54ea81d69d880bdbc7d3fdaf0e6c16fe88b16c16c6eb76",
+        "src/Illuminate/Validation/Rules/ProhibitedIfDeclined.php": "f68b3c9afc051ea0c6ed09cdfa681b3069cd5e83418568aecb6fdab58ec90dae",
+        "src/Illuminate/Validation/Rules/RequiredIfAccepted.php": "8bd2ac2e0e90bc11d66976f8f5add5707054525cfa652eb002f6540577e07b5f",
+        "src/Illuminate/Validation/Rules/RequiredIfDeclined.php": "dfb80e453c39e3f807798adf18a5031c1bafc40f06d59a1004ce4dd980717207",
+        "src/Illuminate/Validation/Rules/Confirmed.php": "6923b55294a18061dde800f2cd0f0d8938868b2ac5db399fc71c76aab233d70e",
+        "src/Illuminate/Validation/Rules/Distinct.php": "4350ed0ef83c36215d1597a52d3a244bd5a48cde224c3b7ecd9c9a0240efdc24",
+        "src/Illuminate/Validation/Validator.php": "a114848b13b67fa07566dd1fb1ee3324e4e38f9659bffa80005af5a94dfb6573",
+        "src/Illuminate/Validation/Rule.php": "a962e71f88c52430b02fb23fee791f168a94fa6fe1aeb0f64afab392d8b3d79a",
+        "src/Illuminate/Validation/ConditionalRules.php": "abe02e76a97ff79c5a50f7f4b84d83818ff7263c5597c2d9660cb021b4d05f8e",
+        "src/Illuminate/Validation/NestedRules.php": "ee735aba5c058478d17a884d9830d3c8b1db27aefe6c8da120aa6ebef1cb85fa"
+      },
+      "sourceNames": {
+        "src/Illuminate/Contracts/Validation/ParameterizedRule.php": "ParameterizedRuleContract.php"
+      }
     }
   }
 }

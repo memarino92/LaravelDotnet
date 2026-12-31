@@ -14,6 +14,7 @@ internal static class NativeValidationDeclarations
         INativeValidationRule policy => new object[] { policy.SnapshotNativeRule() },
         INativeRuleBundle bundle => bundle.ToString().Split('|').Cast<object>().ToArray(),
         DatabaseValidationRule database => [new FrozenDatabaseRule(database.Snapshot())],
+        IParameterizedValidationRule parameterized => [new ParameterizedRuleSnapshot(parameterized.ToArray())],
         string or JsonValidationRule or INativeStringRule => [rule],
         _ => throw new ArgumentException("Constraints require declarations or supported validation rule objects.", nameof(declarations))
     }).ToArray();

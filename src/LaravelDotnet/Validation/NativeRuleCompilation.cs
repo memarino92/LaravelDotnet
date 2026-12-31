@@ -15,7 +15,7 @@ internal sealed record NativeCompiledRules(Dictionary<string, object?[]> Rules, 
         var name = NativeRuleDeclaration.ParameterText(values[0]);
         if (name.Length == 0 || values.Length == 1) return name;
         if (JsonValidator.NormalizeRuleName(name) is "regex" or "notregex") return name + ":" + NativeRuleDeclaration.ParameterText(values[1]);
-        return NativeRuleDeclaration.Quoted(name, values[1..]);
+        return new ParameterizedRuleSnapshot(values);
     }
 }
 
@@ -106,6 +106,7 @@ internal sealed class NativeRuleCompilation(object data)
 
     private static object? Prepare(object? value) => value switch
     {
+        IParameterizedValidationRule rule => new ParameterizedRuleSnapshot(rule.ToArray()),
         INativeStringRule rule => rule.ToString(), _ => value
     };
 

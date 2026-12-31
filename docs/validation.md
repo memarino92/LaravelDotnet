@@ -262,6 +262,24 @@ Build membership declarations with `new InRule("draft", "published").ToString()`
 
 `RequiredUnlessRule`, `ProhibitedUnlessRule`, and `ExcludeUnlessRule` emit those same declarations when the condition is false. `new RequiredUnlessRule((bool?)null)` emits `required`; null means a false condition for both required builders. The inverse builders use the same conversion timing and callback guards as the `If` variants. [Laravel inverse conditional builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRequiredUnlessRuleTest.php)
 
+Parameterized builders keep their rule name and parameters in `IParameterizedValidationRule.ToArray()`. Both validators consume that array directly, including inside `ConditionalValidationRules` and per-item factories. Commas, quotes, backslashes and pipe characters in field names or comparison values remain literal; `ToString()` supplies Laravel's legacy display form.
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, object[]>
+{
+    ["terms"] = [new AcceptedIfValidationRule("mode", "publish,now")],
+    ["email"] = [new RequiredWithValidationRule("name", "phone")],
+    ["password"] = [new ConfirmedValidationRule().CustomField("repeat_password")],
+    ["items.*"] = [new DistinctValidationRule().Strict().IgnoreCase()]
+});
+```
+
+Conditional value builders are `AcceptedIfValidationRule`, `DeclinedIfValidationRule`, `MissingIfValidationRule`, `MissingUnlessValidationRule`, `PresentIfValidationRule` and `PresentUnlessValidationRule`. They accept a referenced field and scalar values or a collection. Boolean, null and numeric values retain each upstream builder's conversion semantics. These field-dependent rules complement the existing boolean/callback `RequiredIfRule` family.
+
+Field-list builders cover `ExcludeWithout`, `InArrayKeys`, `MissingWith`, `MissingWithAll`, `PresentWith`, `PresentWithAll`, `Prohibits`, `RequiredArrayKeys`, `RequiredWith`, `RequiredWithAll`, `RequiredWithout` and `RequiredWithoutAll`; append `ValidationRule` to each name. Pass positional fields or one collection; associative collections contribute their values. Single-field builders cover `ExcludeWith`, `InArray`, `ProhibitedIfAccepted`, `ProhibitedIfDeclined`, `RequiredIfAccepted` and `RequiredIfDeclined` with the same suffix. Builder state and parameter containers are captured when constructing a validator, so later changes do not alter that validator's rules. Application rules may implement `IParameterizedValidationRule` directly without a string serializer.
+
+The `parameterized-rule-builders` reference fixture executes ten original test methods, including all 48 provider rows for each of two parameterized tests, from the pinned [Laravel builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRuleBuilderMethodTest.php). Additional matrices compare builder arrays/string forms, conditional activation, field and key lists, exclusions and native validated output against PHP; validation errors are checked through both native and JSON input pipelines.
+
 `ForEachValidationRule` compiles rules for each concrete wildcard match before validation starts. Mixed schemas use `IReadOnlyDictionary<string, object?>` with either `JsonValidator` or `FileValidator`, and the same map works with `WithJsonValidation` / `WithFileValidation`:
 
 ```csharp
