@@ -74,6 +74,7 @@ try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged
 var uriRequest = new DefaultHttpContext().Request;
 uriRequest.Scheme = "https"; uriRequest.Host = new HostString("example.com"); uriRequest.Path = "/";
 uriRequest.QueryString = new QueryString("?a=%FF&z=last");
+if (uriRequest.FullUrlWithQuery(new Dictionary<string, object?> { ["page"] = 2 }) != "https://example.com/?a=%FF&z=last&page=2" || uriRequest.FullUrlWithoutQuery("z") != "https://example.com/?a=%FF") throw new Exception("Packaged request query mutations lost binary values.");
 if (uriRequest.FullUrl() != "https://example.com/?a=%FF&z=last" || !((byte[])uriRequest.Uri().Query().GetUtf8("a")!).SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged request URI normalization failed.");
 var temporalRequest = new DefaultHttpContext().Request;
 temporalRequest.Method = "POST"; temporalRequest.ContentType = "application/json";

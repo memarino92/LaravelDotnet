@@ -11,9 +11,12 @@ public sealed class RequestUriTests
 {
     public static IEnumerable<object[]> Cases()
     {
-        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "request-uri.json")));
         var index = 0;
-        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [index++, row.GetRawText()];
+        foreach (var name in new[] { "request-uri", "request-query-mutations" })
+        {
+            using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name + ".json")));
+            foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [index++, row.GetRawText()];
+        }
     }
     [Theory, MemberData(nameof(Cases))]
     public void RequestUrlsMatchPinnedLaravel(int index, string json)
@@ -58,6 +61,17 @@ public sealed class RequestUriTests
         request.QueryString = new QueryString("?page=3");
         Assert.Equal(3, request.Uri().Query().Integer("page"));
         Assert.Equal("https://example.com/shop/products?a_b=one&a.b=two&raw=%FF", uri.Value());
+    }
+
+    [Fact]
+    public void QueryMutationsPreserveBinaryValuesAndLeaveTheRequestUnchanged()
+    {
+        var request = new DefaultHttpContext().Request;
+        request.Scheme = "https"; request.Host = new HostString("example.com"); request.Path = "/";
+        request.PathBase = "/shop"; request.QueryString = new QueryString("?a=%FF&nested[one]=first&nested[two]=second");
+        Assert.Equal("https://example.com/shop?a=%FF&nested%5Bone%5D=first&nested%5Btwo%5D=second&page=2", request.FullUrlWithQuery(new Dictionary<string, object?> { ["page"] = 2 }));
+        Assert.Equal("https://example.com/shop?a=%FF&nested%5Btwo%5D=second", request.FullUrlWithoutQuery("nested.one"));
+        Assert.Equal("?a=%FF&nested[one]=first&nested[two]=second", request.QueryString.Value);
     }
 
 }
