@@ -56,7 +56,9 @@ Wrap the store in `new CacheRepository(store)` for Laravel's application-level c
 
 ## Rate limiting
 
-Use `new RateLimiter(cache)` to track attempts across callers sharing the same store. `Hit(key, decaySeconds)` starts a fixed window on the first hit. `TooManyAttempts`, `Remaining`, and `AvailableIn` report its state. `Attempt(key, maxAttempts, callback)` checks the budget before running the callback and counts the attempt when the callback returns. CI regenerates the key translation table with Laravel's PHP implementation. [Laravel rate limiter tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheRateLimiterTest.php)
+[Named rate-limit policies](named-rate-limits.md) add reusable definitions and enum-named registration to the same counter store.
+
+Use `new RateLimiter(cache)` to track attempts across callers sharing the same store. `Hit(key, decaySeconds)` starts a fixed window on the first hit. `TooManyAttempts`, `Remaining`, and `AvailableIn` report its state. `Attempt(key, maxAttempts, callback)` checks the budget before running the callback and counts the attempt when the callback returns. The reference tooling regenerates the key translation table with Laravel's PHP implementation. [Laravel rate limiter tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Cache/CacheRateLimiterTest.php)
 
 Attach one or more limits to an HTTP endpoint with `WithLaravelThrottle`. Share the limiter instance among endpoints that use the same budget. By default the budget is per authenticated name-identifier claim or remote IP address. Supply a partition function to key it by tenant or another application value.
 

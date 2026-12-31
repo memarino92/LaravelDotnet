@@ -6,7 +6,7 @@ using System.Text.Json;
 namespace LaravelDotnet.Cache;
 
 /// <summary>Tracks attempts and a fixed decay window in a shared cache repository.</summary>
-public sealed class RateLimiter(CacheRepository cache)
+public sealed partial class RateLimiter(CacheRepository cache)
 {
     private static readonly FrozenDictionary<char, string> KeyMap = LoadKeyMap();
     private readonly CacheRepository cache = cache ?? throw new ArgumentNullException(nameof(cache));
@@ -27,15 +27,18 @@ public sealed class RateLimiter(CacheRepository cache)
         return mapped?.ToString() ?? key;
     }
 
-    public long Hit(string key, int decaySeconds = 60) => Increment(key, decaySeconds);
+    public long Hit(string key, int decaySeconds = 60) => Hit(key, (long)decaySeconds);
+    public long Hit(string key, long decaySeconds) => Increment(key, decaySeconds);
 
-    public long Increment(string key, int decaySeconds = 60, long amount = 1)
+    public long Increment(string key, int decaySeconds = 60, long amount = 1) => Increment(key, (long)decaySeconds, amount);
+
+    public long Increment(string key, long decaySeconds, long amount = 1)
     {
         var clean = CleanRateLimiterKey(key);
         var ttl = TimeSpan.FromSeconds(decaySeconds);
         lock (cache.Store.SyncRoot)
         {
-            cache.Add(clean + ":timer", cache.Store.UtcNow.ToUnixTimeSeconds() + decaySeconds, ttl);
+            cache.Add(clean + ":timer", checked(cache.Store.UtcNow.ToUnixTimeSeconds() + decaySeconds), ttl);
             var added = cache.Add(clean, 0L, ttl);
             var hits = cache.Store.Increment(clean, amount);
             if (!added && hits == amount)
@@ -44,12 +47,14 @@ public sealed class RateLimiter(CacheRepository cache)
         }
     }
 
-    public long Decrement(string key, int decaySeconds = 60, long amount = 1) =>
-        Increment(key, decaySeconds, checked(-amount));
+    public long Decrement(string key, int decaySeconds = 60, long amount = 1) => Decrement(key, (long)decaySeconds, amount);
+    public long Decrement(string key, long decaySeconds, long amount = 1) => Increment(key, decaySeconds, checked(-amount));
 
     public long Attempts(string key) => ReadCounter(CleanRateLimiterKey(key));
 
-    public bool TooManyAttempts(string key, int maxAttempts)
+    public bool TooManyAttempts(string key, int maxAttempts) => TooManyAttempts(key, (long)maxAttempts);
+
+    public bool TooManyAttempts(string key, long maxAttempts)
     {
         var clean = CleanRateLimiterKey(key);
         lock (cache.Store.SyncRoot)
@@ -61,7 +66,9 @@ public sealed class RateLimiter(CacheRepository cache)
         }
     }
 
-    public object? Attempt(string key, int maxAttempts, Func<object?> callback, int decaySeconds = 60)
+    public object? Attempt(string key, int maxAttempts, Func<object?> callback, int decaySeconds = 60) => Attempt(key, (long)maxAttempts, callback, decaySeconds);
+
+    public object? Attempt(string key, long maxAttempts, Func<object?> callback, long decaySeconds = 60)
     {
         if (TooManyAttempts(key, maxAttempts)) return false;
         var value = callback();
@@ -69,7 +76,8 @@ public sealed class RateLimiter(CacheRepository cache)
         return value ?? true;
     }
 
-    public long Remaining(string key, int maxAttempts) => Math.Max(0, checked(maxAttempts - Attempts(key)));
+    public long Remaining(string key, int maxAttempts) => Remaining(key, (long)maxAttempts);
+    public long Remaining(string key, long maxAttempts) => Math.Max(0, checked(maxAttempts - Attempts(key)));
     public bool ResetAttempts(string key) => cache.Forget(CleanRateLimiterKey(key));
 
     public long AvailableIn(string key)

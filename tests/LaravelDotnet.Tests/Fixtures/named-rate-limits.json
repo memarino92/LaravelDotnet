@@ -1,0 +1,772 @@
+{
+    "originalMethods": [
+        "LimitTest::testConstructors",
+        "RateLimiterTest::testRegisterNamedRateLimiter",
+        "RateLimiterTest::testShouldUseOriginKeyAsPrefixWhenMultipleLimiterWithSameKey",
+        "RateLimiterTest::testMacroable"
+    ],
+    "cases": [
+        {
+            "source": "LimitTest::testConstructors",
+            "events": [
+                {
+                    "op": "construct",
+                    "kind": "limit",
+                    "arguments": [
+                        "",
+                        3,
+                        1
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 1,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perSecond",
+                    "arguments": [
+                        3
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 1,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perSecond",
+                    "arguments": [
+                        3,
+                        5
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 5,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perMinute",
+                    "arguments": [
+                        3
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 60,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perMinute",
+                    "arguments": [
+                        3,
+                        4
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 240,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perMinutes",
+                    "arguments": [
+                        2,
+                        3
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 120,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perHour",
+                    "arguments": [
+                        3
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 3600,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perHour",
+                    "arguments": [
+                        3,
+                        2
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 7200,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perDay",
+                    "arguments": [
+                        3
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 86400,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "factory",
+                    "method": "perDay",
+                    "arguments": [
+                        3,
+                        5
+                    ],
+                    "result": {
+                        "type": "limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 432000,
+                        "after": false,
+                        "response": false
+                    }
+                },
+                {
+                    "op": "construct",
+                    "kind": "global-limit",
+                    "arguments": [
+                        3,
+                        60
+                    ],
+                    "result": {
+                        "type": "global-limit",
+                        "key": "",
+                        "maxAttempts": 3,
+                        "decaySeconds": 60,
+                        "after": false,
+                        "response": false
+                    }
+                }
+            ]
+        },
+        {
+            "source": "RateLimiterTest::testRegisterNamedRateLimiter:uses BackedEnum",
+            "events": [
+                {
+                    "op": "register",
+                    "name": {
+                        "type": "enum",
+                        "class": "BackedEnumNamedRateLimiter",
+                        "name": "API"
+                    }
+                },
+                {
+                    "op": "lookup",
+                    "name": {
+                        "type": "enum",
+                        "class": "BackedEnumNamedRateLimiter",
+                        "name": "API"
+                    },
+                    "exists": true
+                }
+            ]
+        },
+        {
+            "source": "RateLimiterTest::testRegisterNamedRateLimiter:uses UnitEnum",
+            "events": [
+                {
+                    "op": "register",
+                    "name": {
+                        "type": "enum",
+                        "class": "UnitEnumNamedRateLimiter",
+                        "name": "THIRD_PARTY"
+                    }
+                },
+                {
+                    "op": "lookup",
+                    "name": {
+                        "type": "enum",
+                        "class": "UnitEnumNamedRateLimiter",
+                        "name": "THIRD_PARTY"
+                    },
+                    "exists": true
+                }
+            ]
+        },
+        {
+            "source": "RateLimiterTest::testRegisterNamedRateLimiter:uses normal string",
+            "events": [
+                {
+                    "op": "register",
+                    "name": "yolo"
+                },
+                {
+                    "op": "lookup",
+                    "name": "yolo",
+                    "exists": true
+                }
+            ]
+        },
+        {
+            "source": "RateLimiterTest::testRegisterNamedRateLimiter:uses int",
+            "events": [
+                {
+                    "op": "register",
+                    "name": 100
+                },
+                {
+                    "op": "lookup",
+                    "name": 100,
+                    "exists": true
+                }
+            ]
+        },
+        {
+            "source": "RateLimiterTest::testShouldUseOriginKeyAsPrefixWhenMultipleLimiterWithSameKey",
+            "events": [
+                {
+                    "op": "register",
+                    "name": "user_limiter"
+                },
+                {
+                    "op": "lookup",
+                    "name": "user_limiter",
+                    "exists": true
+                },
+                {
+                    "op": "resolve",
+                    "arguments": [
+                        "123"
+                    ],
+                    "result": [
+                        {
+                            "type": "limit",
+                            "key": "123:attempts:3:decay:1",
+                            "maxAttempts": 3,
+                            "decaySeconds": 1,
+                            "after": false,
+                            "response": false
+                        },
+                        {
+                            "type": "limit",
+                            "key": "123:attempts:5:decay:60",
+                            "maxAttempts": 5,
+                            "decaySeconds": 60,
+                            "after": false,
+                            "response": false
+                        }
+                    ]
+                },
+                {
+                    "op": "lookup",
+                    "name": "user_limiter",
+                    "exists": true
+                },
+                {
+                    "op": "resolve",
+                    "arguments": [
+                        "456"
+                    ],
+                    "result": [
+                        {
+                            "type": "limit",
+                            "key": "456:attempts:3:decay:1",
+                            "maxAttempts": 3,
+                            "decaySeconds": 1,
+                            "after": false,
+                            "response": false
+                        },
+                        {
+                            "type": "limit",
+                            "key": "456:attempts:5:decay:60",
+                            "maxAttempts": 5,
+                            "decaySeconds": 60,
+                            "after": false,
+                            "response": false
+                        }
+                    ]
+                },
+                {
+                    "op": "too-many",
+                    "key": "123:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "result": false
+                },
+                {
+                    "op": "too-many",
+                    "key": "456:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "result": false
+                },
+                {
+                    "op": "hit",
+                    "key": "123:attempts:3:decay:1",
+                    "decaySeconds": 1,
+                    "result": 1
+                },
+                {
+                    "op": "hit",
+                    "key": "456:attempts:3:decay:1",
+                    "decaySeconds": 1,
+                    "result": 1
+                },
+                {
+                    "op": "too-many",
+                    "key": "123:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "result": false
+                },
+                {
+                    "op": "too-many",
+                    "key": "456:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "result": false
+                },
+                {
+                    "op": "hit",
+                    "key": "123:attempts:3:decay:1",
+                    "decaySeconds": 1,
+                    "result": 2
+                },
+                {
+                    "op": "hit",
+                    "key": "456:attempts:3:decay:1",
+                    "decaySeconds": 1,
+                    "result": 2
+                },
+                {
+                    "op": "too-many",
+                    "key": "123:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "result": false
+                },
+                {
+                    "op": "too-many",
+                    "key": "456:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "result": false
+                },
+                {
+                    "op": "hit",
+                    "key": "123:attempts:3:decay:1",
+                    "decaySeconds": 1,
+                    "result": 3
+                },
+                {
+                    "op": "hit",
+                    "key": "456:attempts:3:decay:1",
+                    "decaySeconds": 1,
+                    "result": 3
+                }
+            ]
+        },
+        {
+            "source": "RateLimiterTest::testMacroable",
+            "events": [
+                {
+                    "op": "macro",
+                    "name": "foo"
+                },
+                {
+                    "op": "macro-invoke",
+                    "name": "foo",
+                    "arguments": [],
+                    "result": "bar"
+                }
+            ]
+        },
+        {
+            "source": "fallback-key-values",
+            "key": "",
+            "result": "attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": null,
+            "result": "attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": false,
+            "result": "attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": true,
+            "result": "1:attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": 0,
+            "result": "attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": 1,
+            "result": "1:attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": "0",
+            "result": "attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": "user",
+            "result": "user:attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": 1.5,
+            "result": "1.5:attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": [],
+            "result": "attempts:3:decay:60",
+            "diagnostics": []
+        },
+        {
+            "source": "fallback-key-values",
+            "key": [
+                "user"
+            ],
+            "result": "Array:attempts:3:decay:60",
+            "diagnostics": [
+                "Array to string conversion"
+            ]
+        },
+        {
+            "source": "unlimited-value",
+            "result": {
+                "type": "unlimited",
+                "key": "",
+                "maxAttempts": 9223372036854775807,
+                "decaySeconds": 60,
+                "after": false,
+                "response": false
+            }
+        },
+        {
+            "source": "limit-option-values",
+            "result": {
+                "type": "limit",
+                "key": "user",
+                "maxAttempts": 60,
+                "decaySeconds": 60,
+                "after": true,
+                "response": true
+            },
+            "afterResult": true,
+            "responseResult": 429
+        },
+        {
+            "source": "duplicate-key-values",
+            "keys": [
+                "user",
+                "user"
+            ],
+            "result": [
+                {
+                    "type": "limit",
+                    "key": "user:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "user:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "duplicate-key-values",
+            "keys": [
+                "",
+                ""
+            ],
+            "result": [
+                {
+                    "type": "limit",
+                    "key": "attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "duplicate-key-values",
+            "keys": [
+                0,
+                "0"
+            ],
+            "result": [
+                {
+                    "type": "limit",
+                    "key": "attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "duplicate-key-values",
+            "keys": [
+                false,
+                "0"
+            ],
+            "result": [
+                {
+                    "type": "limit",
+                    "key": "attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "duplicate-key-values",
+            "keys": [
+                null,
+                ""
+            ],
+            "result": [
+                {
+                    "type": "limit",
+                    "key": "attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "duplicate-key-values",
+            "keys": [
+                "a",
+                "b",
+                "a"
+            ],
+            "result": [
+                {
+                    "type": "limit",
+                    "key": "a:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "b",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "a:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "duplicate-key-values",
+            "keys": [
+                "1",
+                1,
+                true
+            ],
+            "result": [
+                {
+                    "type": "limit",
+                    "key": "1:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "1:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "1:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "duplicate-key-values",
+            "keys": [
+                "x",
+                "y"
+            ],
+            "result": [
+                {
+                    "type": "limit",
+                    "key": "x",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "y",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "shared-limit-values",
+            "first": [
+                {
+                    "type": "limit",
+                    "key": "shared:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "shared:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ],
+            "second": [
+                {
+                    "type": "limit",
+                    "key": "shared:attempts:3:decay:1:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                },
+                {
+                    "type": "limit",
+                    "key": "shared:attempts:3:decay:1:attempts:3:decay:1",
+                    "maxAttempts": 3,
+                    "decaySeconds": 1,
+                    "after": false,
+                    "response": false
+                }
+            ]
+        },
+        {
+            "source": "wide-window-value",
+            "decaySeconds": 2147483689,
+            "hit": 1,
+            "availableIn": 2147483689,
+            "remaining": 9223372036854775806
+        }
+    ]
+}
