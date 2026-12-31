@@ -490,3 +490,5 @@ Typed `FileValidator` supports the five date comparisons with native date object
 
 
 Case-insensitive `distinct` uses pinned PHP/PCRE simple case-fold observations rather than host .NET casing tables. The dataset checks all 1,112,064 Unicode scalars and records 1,454 observed case-fold edges, filtering Laravel's grouping folds through PCRE's actual matching behavior. It preserves literal matching and PCRE's final-LF `$` behavior; unsupported newer case pairs remain distinct. Regenerate with `tools/fixtures.ps1 -Suite distinct-case-fold -Check` and the pinned runtime. The package consumer verifies that embedded fold metadata is available.
+
+Enum callbacks also retain typed values when registered in `FileValidator`. Native declaration arrays accept `EnumValidationRule<T>` directly; see [native enum rule objects](file-validation.md#native-enum-rule-objects) for snapshots, pure-enum mode and PHP weak scalar conversions.

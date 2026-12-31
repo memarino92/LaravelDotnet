@@ -42,14 +42,14 @@ public sealed class FileValidator
         : this(Declarations(rules), configure, splitStrings: true) { }
     public FileValidator(IReadOnlyDictionary<string, string> rules, Action<FileValidationOptions>? configure = null)
         : this(Declarations(rules), configure, splitStrings: true) { }
-    /// <summary>Each string entry is one complete rule; entries may also be database builders or JsonValidationRule callbacks.</summary>
+    /// <summary>Each string entry is one complete rule; entries may also be supported rule builders or JsonValidationRule callbacks.</summary>
     public FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure = null)
         : this(rules, configure, splitStrings: false) { }
     private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure, bool splitStrings)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule))))
-            throw new ArgumentException("Rule arrays must contain only strings, database builders or JsonValidationRule callbacks.", nameof(rules));
+        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule))))
+            throw new ArgumentException("Rule arrays must contain only strings, supported rule builders or JsonValidationRule callbacks.", nameof(rules));
         var options = new FileValidationOptions();
         configure?.Invoke(options);
         ArgumentNullException.ThrowIfNull(options.MimeTypeGuesser);
@@ -145,8 +145,10 @@ internal sealed partial class FilePolicy
         ConvertsBoolean = declarations.OfType<string>().SelectMany(Tokens).Contains("boolean", StringComparer.Ordinal);
         constraints = declarations.SelectMany(declaration => declaration is DatabaseValidationRule database
             ? new[] { DatabaseConstraint(database.Snapshot()) }
+            : declaration is INativeValidationRule nativeRule
+            ? new[] { CustomConstraint(nativeRule.SnapshotNativeRule()) }
             : declaration is JsonValidationRule custom
-            ? new[] { new Constraint(custom.MessageName ?? "custom", [], custom, []) }
+            ? new[] { CustomConstraint(custom) }
             : Tokens((string)declaration).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
         {
             var colon = token.IndexOf(':');
@@ -176,6 +178,8 @@ internal sealed partial class FilePolicy
         bail = constraints.Any(rule => rule.Custom is null && rule.Name == "bail");
         sometimes = constraints.Any(rule => rule.Custom is null && rule.Name == "sometimes");
     }
+    private static Constraint CustomConstraint(JsonValidationRule rule) => new(rule.MessageName ?? "custom", [], rule, []);
+
     private static Constraint DatabaseConstraint(DatabaseRuleSnapshot snapshot) =>
         new(snapshot.Unique ? "unique" : "exists", [], Database: JsonValidator.CompileNativeDatabase(snapshot));
 

@@ -38,7 +38,7 @@ var input = await request.ReadLaravelInputAsync(cancellationToken);
 var errors = validator.Validate(input.AllInput());
 ```
 
-Use `IReadOnlyDictionary<string, object[]>` when a parameter contains a pipe or when mixing declarations with database builders or direct `JsonValidationRule` callbacks. Each string array entry is one complete rule, just as in Laravel rule arrays; pipe-separated bundles remain supported by the string-map and fluent APIs.
+Use `IReadOnlyDictionary<string, object[]>` when a parameter contains a pipe or when mixing declarations with supported rule builders or direct `JsonValidationRule` callbacks. Each string array entry is one complete rule, just as in Laravel rule arrays; pipe-separated bundles remain supported by the string-map and fluent APIs.
 
 ```csharp
 var validator = new FileValidator(new Dictionary<string, object[]>
@@ -77,6 +77,27 @@ var photo = selected.Input("profile.photo") as IFormFile;
 By default an addressed parent includes its full value, including children without individual rules, following Laravel's raw validator default. Set `excludeUnvalidatedArrayKeys: true` to select only addressed children beneath a parent with a literal `array` or `list` rule. An `array:name,photo` allowlist already validates the parent keys and retains that parent. Null parents remain present; optional missing values are omitted. Wildcard expansion preserves numeric keys and escaped literal keys. Native objects remain opaque beneath wildcard paths, so validation does not invent missing child fields inside an upload.
 
 Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
+
+## Native enum rule objects
+
+Place an `EnumValidationRule<T>` directly in a native declaration array. The validator snapshots its restrictions and tests the original native value, including a typed enum whose JSON representation differs from its backing string:
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["status"] = ["required", new EnumValidationRule<Status>().Only(Status.Done)]
+});
+var selected = validator.Safe(new Dictionary<string, object?> { ["status"] = Status.Done });
+// selected.Input("status") remains a Status instance.
+```
+
+String backing values use `JsonStringEnumMemberNameAttribute`; other CLR enums use their integer values. `Only` and `Except` accept typed cases, typed enumerables and Laravel `IArrayable` containers such as `Collection`. A nonempty `Only` list takes precedence over `Except`. Restrictions must contain declared cases of the target enum. Unknown values and instances of a different enum type fail. Native membership checks preserve the supplied value; they do not convert scalar request input into an enum instance.
+
+Every CLR enum has an integer backing type. Use `.InstancesOnly()` to model a PHP pure enum: declared instances pass, scalar inputs fail, and the string representation uses case names. The mode and restrictions snapshot together. `ToString()` emits the quoted `in` representation; constructing an enum rule object retains its enum-specific membership behavior.
+
+Weak backing conversions follow the pinned PHP runtime. Both booleans become numeric strings (`false` becomes `"0"`), and representable floats truncate through a signed integer when converting to a string-backed case. Large/non-finite floats use PHP's string fallback. Stringable objects can match string-backed cases; they do not supply integer-backed cases. Arrays, nonstringable objects and native date objects fail. Optional, `nullable`, `sometimes`, `bail`, wildcard messages and multipart validation use the normal native pipeline.
+
+`ToJsonRule()` remains usable as a registered or direct callback: it selects native values in `FileValidator` and JSON values in `JsonValidator`. Native enum messages use the stable `enum` key, including `attribute.enum`, and can be overridden with `ToJsonRule(message)`. The reference adapter maps PHP's enum-rule class message key to `enum`.
 
 ## Native database validation
 
@@ -595,3 +616,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `native-exclusions` contains 1,750 reference output/failure/parameter cases, including 78 original assertions from eight methods and three providers. It checks upload/native reference types, guards, rule order, current-data timing, pruning, literal restoration quirks and nested wildcard groups. The shared native output exporter retains each original assertion and compiles source-accurate templates. API checks verify fresh runs, original upload identity, stream position, unchanged request maps and callback timing. Regenerate with `tools/fixtures.ps1 -Suite native-exclusions -Check` and the pinned runtime.
 
 `native-database` contains 814 reference cases, including all 16 validation assertions from four original Laravel methods, with every declared verifier-call expectation checked. The replay double checks original call arguments, counts and connection selections before recording results. Matrices cover scalar/array types, original uploads, stringables, guards, ignore IDs, connections, nested columns and wildcard parameters. PHP process-specific literal-key column hashes are normalized to stable tokens, and only the known null-ID `strtolower` deprecation is captured. API checks cover SQLite, builder/model snapshots, scoped HTTP resolution, current-data ignore references, bound messages and packaged native rules. Regenerate with `tools/fixtures.ps1 -Suite native-database -Check` using the pinned runtime.
+
+`native-enums` contains 1,377 validation/error cases, including 32 assertions from all original enum validation/message methods and both six-row restriction-provider replays, plus 43 quoted string observations. It executes the original three string assertions, uses an Arrayable-compatible ArrayObject adapter for the Eloquent-only provider wrapper, and substitutes only the translator resolver setup. Native enum markers preserve case/type identity; pure enum descriptors map to `InstancesOnly()`. Matrices check every individual restriction, weak scalar conversions, stringables, pure enums and guards. Additional checks cover callback/builder snapshots, `IArrayable` restrictions, HTTP uploads and packaged native enum values. Regenerate with `tools/fixtures.ps1 -Suite native-enums -Check` using the pinned runtime.
