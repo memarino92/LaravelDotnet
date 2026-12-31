@@ -94,8 +94,9 @@ class_alias(Assertions::class,'PHPUnit\\Framework\\TestCase');
 $trait=str_replace("include_once dirname(__DIR__).'/Fixtures/Enums.php';", "include_once __DIR__.'/Enums.php';",file_get_contents($argv[1].'/TestsInteractsWithDataContract.php'));
 file_put_contents($argv[1].'/ReplayUriTrait.php',$trait); require $argv[1].'/ReplayUriTrait.php';
 $source=str_replace('use Illuminate\\Support\\Uri;', 'use LaravelDotnetReference\\ObservedUri as Uri;',file_get_contents($argv[1].'/SupportUriTest.php'));
+if ($uriFactoriesReplay ?? false) $source=str_replace('new CustomUrlGeneratorResolver','new \\LaravelDotnetReference\\ObservedGenerator',$source);
 file_put_contents($argv[1].'/ReplayUriTest.php',$source); require $argv[1].'/ReplayUriTest.php';
-if ($uriQueryReplay ?? false) return;
+if (($uriQueryReplay ?? false) || ($uriFactoriesReplay ?? false)) return;
 $methods=['test_is_empty_and_is_not_empty','test_origin','test_without_fragment','test_without_fragment_on_uri_without_fragment','test_to_stringable','test_path_segments','test_backslashes_delimiting_the_authority_are_parsed_like_browsers','test_backslashes_outside_the_authority_are_not_normalized','test_backslashes_in_non_special_scheme_authority_are_not_normalized'];
 $cases=[];
 foreach ($methods as $method) {
