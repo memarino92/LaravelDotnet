@@ -12,6 +12,9 @@ $digest = hash_init('sha256');
 $wordDigest = hash_init('sha256');
 $titleDigest = hash_init('sha256');
 $splitDigest = hash_init('sha256');
+$modeDigest = hash_init('sha256');
+$modes = [MB_CASE_UPPER => 'upper', MB_CASE_LOWER => 'lower', MB_CASE_TITLE => 'title', MB_CASE_FOLD => 'fold', MB_CASE_UPPER_SIMPLE => 'upperSimple', MB_CASE_LOWER_SIMPLE => 'lowerSimple', MB_CASE_TITLE_SIMPLE => 'titleSimple', MB_CASE_FOLD_SIMPLE => 'foldSimple'];
+$extraMappings = ['fold' => [], 'upperSimple' => [], 'lowerSimple' => [], 'titleSimple' => [], 'foldSimple' => []];
 $count = 0;
 for ($code = 0; $code <= 0x10ffff; $code++) {
     if ($code >= 0xd800 && $code <= 0xdfff) continue;
@@ -22,6 +25,11 @@ for ($code = 0; $code <= 0x10ffff; $code++) {
     if ($down !== $text) $lower[$code] = $down;
     if ($up !== $text) $upper[$code] = $up;
     if ($firstUp !== $text) $title[$code] = $firstUp;
+    foreach ($modes as $mode => $name) {
+        $converted = mb_convert_case($text, $mode, 'UTF-8');
+        if (isset($extraMappings[$name]) && $converted !== $text) $extraMappings[$name][$code] = $converted;
+        hash_update($modeDigest, $converted."\0".mb_convert_case('a'.$text.'Σ', $mode, 'UTF-8')."\0");
+    }
     hash_update($digest, $down."\0".$up."\0".mb_lcfirst($text, 'UTF-8')."\0".$firstUp."\0".mb_strtolower('A'.$text.'Σ', 'UTF-8')."\0".mb_strtolower('AΣ'.$text.'A', 'UTF-8')."\0");
     $word = preg_replace_callback('/(^|[ \t\r\n\f\v])(\p{Ll})/u', static fn ($match) => $match[1].mb_strtoupper($match[2], 'UTF-8'), $text);
     $overlap = preg_replace_callback('/(^|[a])(\p{Ll})/u', static fn ($match) => $match[1].mb_strtoupper($match[2], 'UTF-8'), 'a'.$text.'a');
@@ -41,4 +49,4 @@ for ($code = 0; $code <= 0x10ffff; $code++) {
     $count++;
 }
 if ($previous) $ranges[] = [$start, $last, $previous];
-file_put_contents($argv[2], json_encode(['php' => PHP_VERSION, 'pcre' => PCRE_VERSION, 'scalarCount' => $count, 'sha256' => hash_final($digest), 'wordSha256' => hash_final($wordDigest), 'titleSha256' => hash_final($titleDigest), 'splitSha256' => hash_final($splitDigest), 'sourceHash' => hash_file('sha256', $argv[1].'/unicode_data.h'), 'pcreSourceHash' => hash_file('sha256', $argv[1].'/pcre2_ucd.c'), 'lower' => $lower, 'upper' => $upper, 'title' => $title, 'ranges' => $ranges], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2], json_encode(['php' => PHP_VERSION, 'pcre' => PCRE_VERSION, 'scalarCount' => $count, 'sha256' => hash_final($digest), 'wordSha256' => hash_final($wordDigest), 'titleSha256' => hash_final($titleDigest), 'splitSha256' => hash_final($splitDigest), 'modeSha256' => hash_final($modeDigest), 'sourceHash' => hash_file('sha256', $argv[1].'/unicode_data.h'), 'pcreSourceHash' => hash_file('sha256', $argv[1].'/pcre2_ucd.c'), 'lower' => $lower, 'upper' => $upper, 'title' => $title, 'ranges' => $ranges] + $extraMappings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");

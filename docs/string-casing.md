@@ -252,3 +252,25 @@ A null character list selects the Unicode default. An explicit character list us
 The string APIs decode custom-mask results as strict UTF-8. If a byte mask produces malformed output, they throw `DecoderFallbackException`; use the byte overloads to preserve that output. Default trimming of malformed UTF-16 similarly falls back to ASCII edges while retaining the original code units.
 
 `string-trimming` replays all four original methods, including malformed UTF-8 and long interior whitespace runs. It checks every byte value with default/custom masks and verifies all three string defaults across every valid Unicode scalar. Excerpts share the same Unicode edge-trimming helper.
+
+## Case conversion modes
+
+`Str.ConvertCase(value, mode: StringCaseMode.Fold)` supports all eight full/simple modes:
+
+| Mode | Behavior |
+| --- | --- |
+| `Upper`, `Lower`, `Title` | Full Unicode mappings, including expansions and contextual lower/title casing |
+| `Fold` | Full case folding for comparison text; this is the default |
+| `UpperSimple`, `LowerSimple`, `TitleSimple`, `FoldSimple` | Single-scalar mappings without expansions; simple lower/title do not apply final-sigma context |
+
+```csharp
+Str.ConvertCase("Straße");                            // "strasse"
+Str.ConvertCase("Straße", StringCaseMode.Upper);       // "STRASSE"
+Str.ConvertCase("Straße", StringCaseMode.UpperSimple); // "STRAßE"
+```
+
+The enum values match PHP's `MB_CASE_*` constants. Unknown values throw `ArgumentOutOfRangeException`; null string input throws `ArgumentNullException`. The string overload operates on Unicode text and is independent of .NET culture.
+
+The byte-span overload accepts `mode` and an optional .NET `Encoding`. It decodes, converts and re-encodes using that encoding, honoring its configured encoder/decoder fallbacks. The default is UTF-8 with `?` substitution, matching the pinned mbstring default. ISO-8859-9 (code page 28599) applies PHP's encoding-specific Turkish dotted/dotless-I mappings. Pass a .NET encoding object for other character encodings; callers retain control of codec providers and fallback policy.
+
+`string-convert-case` replays the original Laravel method and checks nine encodings, all Latin-1/ISO-8859-9 byte values, malformed UTF-8 and mode validation. The shared Unicode digest checks all eight modes in isolated and word contexts for every valid scalar. Existing Lower/Upper/Title helpers use the same full mappings.

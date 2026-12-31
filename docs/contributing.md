@@ -52,6 +52,8 @@ String casing uses `unicode-casing` for the embedded runtime mappings and `strin
 
 `string-trimming` replays Trim/Ltrim/Rtrim and the complete long-interior-whitespace method. It exports raw-byte masks and malformed input as Base64, and records a digest of all three defaults across every valid Unicode scalar. Excerpt and Limit regressions cover their shared Unicode/ASCII edge helpers.
 
+`string-convert-case` replays the complete original method, checks all eight mode constants and exports encoded byte conversions across nine codecs. The shared `unicode-casing` data also includes full folding and all simple mappings, with an eight-mode digest in isolated and word contexts for every scalar. Encoder/decoder fallback policy is explicit in the .NET byte API.
+
 `tools/fixtures.ps1 -Suite tappable [-Check]` and `-Suite conditionable` replay the pinned shared-helper test methods. Conditionable also exports the callback truthiness and return-value matrix. The typed proxy adaptations and CLR callable constraints are documented in [Tappable](tappable.md) and [Conditionable](conditionable.md).
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
