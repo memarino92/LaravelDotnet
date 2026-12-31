@@ -98,6 +98,13 @@ await LaravelDotnet.Queue.Middleware.Release.When(true, 7).HandleAsync(packagedC
 var controlError = new InvalidOperationException("control");
 try { await new LaravelDotnet.Queue.Middleware.FailOnException(typeof(InvalidOperationException)).HandleAsync(packagedControl, _ => throw controlError); throw new Exception("Missing filter rethrow."); }
 catch (InvalidOperationException error) when (ReferenceEquals(error, controlError)) { packagedControl.AssertFailedWith(controlError); }
+var namedLimiter = syncScope.ServiceProvider.GetRequiredService<LaravelDotnet.Cache.RateLimiter>();
+namedLimiter.For<string>("package-policy", value => new[] { LaravelDotnet.Cache.RateLimiting.Limit.PerSecond(3).By(value), LaravelDotnet.Cache.RateLimiting.Limit.PerMinute(5).By(value) });
+var namedLimits = (LaravelDotnet.Cache.RateLimiting.Limit[])namedLimiter.Limiter("package-policy")!("user")!;
+if (!Equals(namedLimits[0].Key, "user:attempts:3:decay:1") || !Equals(namedLimits[1].Key, "user:attempts:5:decay:60")) throw new Exception("Packaged named policies failed.");
+LaravelDotnet.Cache.RateLimiter.Macro("package-macro", (Func<string>)(() => "macro"));
+try { if (!Equals(namedLimiter.InvokeMacro("package-macro"), "macro")) throw new Exception("Packaged limiter macro failed."); }
+finally { LaravelDotnet.Cache.RateLimiter.FlushMacros(); }
 var overlapStore = syncScope.ServiceProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>();
 var overlapMiddleware = new LaravelDotnet.Queue.Middleware.WithoutOverlapping("package").Shared().ReleaseAfter(9);
 var overlapCommand = new PackagedInteractionCommand().WithFakeQueueInteractions(); var overlapLease = overlapStore.Lock(overlapMiddleware.GetLockKey(overlapCommand));

@@ -214,3 +214,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `queue-control-middleware` runs every original method/provider/TestWith row for Skip, Release and FailOnException. Additional native cases verify eager factory callbacks and retained decisions across repeated calls. CLR tests cover asynchronous error filtering, exception identity, copied type lists, delay bounds and live synchronous state.
 
 `queue-overlap-middleware` executes all seven original overlap methods through the native array cache and handler. Wrappers record external acquisitions and key generation without replacing lease logic. Expiry values freeze Carbon at a fractional month-end clock; CLR tests verify asynchronous ownership, replacement leases, runtime dates and service resolution after command capture.
+
+`named-rate-limits` runs the complete original LimitTest and RateLimiterTest methods with all registration provider rows. Native matrices check weak fallback key coercion, shared-object duplicate mutation, unlimited/callback definitions and 64-bit decay. The RateLimiter macro wrapper is generated with the common macro hosts.
