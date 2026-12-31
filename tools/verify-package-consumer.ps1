@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var nativeDistinct = new FileValidator(new Dictionary<string, string> { ["codes.*"] = "distinct", ["copy"] = "file" });
+if (nativeDistinct.Validate(new Dictionary<string, object?> { ["codes"] = new[] { "01", "2" }, ["copy"] = file }).Count != 0 || nativeDistinct.Validate(new Dictionary<string, object?> { ["codes"] = new[] { "01", "1" }, ["copy"] = file }).Count != 2) throw new Exception("Packaged native distinct validation failed.");
 var distinctUnicode = new JsonValidator(new Dictionary<string, string> { ["items.*"] = "distinct:ignore_case" });
 if (distinctUnicode.Validate(System.Text.Json.JsonSerializer.SerializeToElement(new { items = new[] { "K", "K" } })).Count != 2 || distinctUnicode.Validate(System.Text.Json.JsonSerializer.SerializeToElement(new { items = new[] { "Ꟛ", "ꟛ" } })).Count != 0) throw new Exception("Packaged pinned distinct case folding failed.");
 var dateComparisons = new FileValidator(new Dictionary<string, string> { ["from"] = "date_format:d/m/Y|before:until", ["until"] = "date_format:Y-m-d", ["copy"] = "file" });

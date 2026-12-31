@@ -1,3 +1,6 @@
+using System.Buffers;
+using System.Text;
+using LaravelDotnet.Support;
 using System.Text.Json;
 using LaravelDotnet.Validation;
 using Microsoft.AspNetCore.Http;
@@ -30,6 +33,7 @@ public sealed class FilePresenceValidationTests
     public static IEnumerable<object[]> TimezoneCases() => ReadCases("native-timezones.json");
     public static IEnumerable<object[]> DateCases() => ReadCases("native-dates.json");
     public static IEnumerable<object[]> DateComparisonCases() => ReadCases("native-date-comparisons.json");
+    public static IEnumerable<object[]> DistinctCases() => ReadCases("native-distinct.json");
     private static IEnumerable<object[]> ReadCases(string name)
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name)));
@@ -105,11 +109,14 @@ public sealed class FilePresenceValidationTests
     [Theory]
     [MemberData(nameof(DateComparisonCases))]
     public void NativeDateComparisonsMatchPinnedLaravel(int number, string json) => VerifyCase(number, json);
+    [Theory]
+    [MemberData(nameof(DistinctCases))]
+    public void NativeDistinctMatchesPinnedLaravel(int number, string json) => VerifyCase(number, json);
     private static void VerifyCase(int number, string json)
     {
         using var fixture = JsonDocument.Parse(json);
         var row = fixture.RootElement;
-        var input = row.GetProperty("input").ValueKind == JsonValueKind.Array ? new Dictionary<string, object?>() : (Dictionary<string, object?>)Native(row.GetProperty("input"))!;
+        var input = row.GetProperty("input").ValueKind == JsonValueKind.Array ? ((object?[])Native(row.GetProperty("input"))!).Select((item, index) => KeyValuePair.Create(index.ToString(System.Globalization.CultureInfo.InvariantCulture), item)).ToDictionary() : (Dictionary<string, object?>)Native(row.GetProperty("input"))!;
         var rules = row.GetProperty("rules").EnumerateObject().ToDictionary(property => property.Name, property => Declaration(property.Value));
         var defaultMessages = row.TryGetProperty("useDefaultMessages", out var defaults) && defaults.GetBoolean();
         var validator = new FileValidator(rules, options =>
@@ -132,7 +139,12 @@ public sealed class FilePresenceValidationTests
         Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), errors.All());
         if (row.TryGetProperty("errorMap", out var errorMap))
         {
-            if (errorMap.ValueKind == JsonValueKind.Array) Assert.Empty(errors.ToDictionary());
+            if (errorMap.ValueKind == JsonValueKind.Array)
+            {
+                Assert.Equal(errorMap.EnumerateArray().Select((_, index) => index.ToString(System.Globalization.CultureInfo.InvariantCulture)), errors.ToDictionary().Keys);
+                foreach (var (item, index) in errorMap.EnumerateArray().Select((item, index) => (item, index)))
+                    Assert.Equal(item.EnumerateArray().Select(message => message.GetString()), errors.ToDictionary()[index.ToString(System.Globalization.CultureInfo.InvariantCulture)]);
+            }
             else
             {
                 Assert.Equal(errorMap.EnumerateObject().Select(property => property.Name), errors.ToDictionary().Keys);
@@ -467,25 +479,47 @@ public sealed class FilePresenceValidationTests
         Assert.Equal(new[] { "The address field must be a valid IPv4 address." }, validator.Validate(new Dictionary<string, object?> { ["address"] = System.Net.IPAddress.IPv6Loopback }).All());
     }
     private static string Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? string.Join('|', value.EnumerateArray().Select(item => item.GetString())) : value.GetString()!;
-    private static object? Native(JsonElement value) => value.ValueKind switch
+    private static object? Native(JsonElement value) => Native(value, new Dictionary<string, object?>());
+    private static object? Native(JsonElement value, Dictionary<string, object?> references) => value.ValueKind switch
     {
+        JsonValueKind.Object when value.TryGetProperty("$reference", out var reference) => value.TryGetProperty("$value", out var payload)
+            ? references[reference.GetString()!] = Native(payload, references) : references[reference.GetString()!],
+        JsonValueKind.Object when value.TryGetProperty("$utf8Bytes", out var bytes) => FixtureByteString(bytes.GetString()!),
         JsonValueKind.Object when value.TryGetProperty("$date", out var date) => DateTimeOffset.Parse(date.GetString()!, System.Globalization.CultureInfo.InvariantCulture),
         JsonValueKind.Object when value.TryGetProperty("$stringable", out var text) => new StringableValue(text.GetString()!),
-        JsonValueKind.Object when value.TryGetProperty("$object", out _) => new object(),
+        JsonValueKind.Object when value.TryGetProperty("$object", out _) => new EmptyObjectValue(),
         JsonValueKind.Object when value.TryGetProperty("$nonFinite", out var number) => number.GetString() switch { "INF" => double.PositiveInfinity, "-INF" => double.NegativeInfinity, _ => double.NaN },
         JsonValueKind.Object when value.TryGetProperty("$float", out var number) => number.GetDouble(),
         JsonValueKind.Object when value.TryGetProperty("$emptyPathFile", out _) => null,
         JsonValueKind.Object when value.TryGetProperty("$file", out _) => new MetadataFile(value.GetProperty("name").GetString()!, value.GetProperty("length").GetInt64()),
         JsonValueKind.Object when value.TryGetProperty("$countable", out var count) => Enumerable.Repeat<object?>(null, count.GetInt32()).ToList(),
-        JsonValueKind.Object => value.EnumerateObject().ToDictionary(property => property.Name, property => Native(property.Value)),
-        JsonValueKind.Array => value.EnumerateArray().Select(Native).ToArray(),
+        JsonValueKind.Object => value.EnumerateObject().ToDictionary(property => property.Name, property => Native(property.Value, references)),
+        JsonValueKind.Array => value.EnumerateArray().Select(item => Native(item, references)).ToArray(),
         JsonValueKind.String => value.GetString(), JsonValueKind.Number => value.TryGetInt64(out var integer) ? (object)integer : value.GetDouble(),
         JsonValueKind.True => true, JsonValueKind.False => false, _ => null
     };
     private sealed class FixtureClock(DateTimeOffset now) : TimeProvider { public override DateTimeOffset GetUtcNow() => now; }
+    private static string FixtureByteString(string hex)
+    {
+        var bytes = Convert.FromHexString(hex); var result = new StringBuilder(); var offset = 0;
+        while (offset < bytes.Length)
+        {
+            if (Rune.DecodeFromUtf8(bytes.AsSpan(offset), out var rune, out var consumed) == OperationStatus.Done) { result.Append(rune.ToString()); offset += consumed; }
+            else { result.Append((char)(0xdc00 + bytes[offset])); offset++; }
+        }
+        return result.ToString();
+    }
+    private sealed class EmptyObjectValue
+    {
+        public override bool Equals(object? other) => other is EmptyObjectValue;
+        public override int GetHashCode() => 0;
+    }
     private sealed class StringableValue(string text)
     {
+        private string Text => text;
         public override string ToString() => text;
+        public override bool Equals(object? other) => other is StringableValue value && Arr.ValuesEqual(text, value.Text, strict: false);
+        public override int GetHashCode() => 0;
     }
     private sealed class MetadataFile(string filename, long length) : IFormFile
     {
