@@ -3,6 +3,14 @@
 namespace LaravelDotnetReference;
 
 require $argv[3];
+require $argv[1].'/FoundationHelpers.php';
+$encryptionEntropy = 0;
+function encryptionReferenceBytes($length) {
+    $bytes = '';
+    while (strlen($bytes) < $length) $bytes .= hash('sha256', 'LaravelDotnet fluent encryption '.($GLOBALS['encryptionEntropy']++), true);
+    return substr($bytes,0,$length);
+}
+eval('namespace Illuminate\\Encryption; function random_bytes($length) { return \\LaravelDotnetReference\\encryptionReferenceBytes($length); }');
 require $argv[1].'/StringableObjectStub.php';
 set_error_handler(static function ($severity, $message) { throw new \RuntimeException($message); });
 if (hash_file('sha256', (new \ReflectionClass(\Illuminate\Support\Stringable::class))->getFileName()) !== hash_file('sha256', $argv[1].'/Stringable.php')) throw new \RuntimeException('Installed Stringable differs from pin.');
@@ -83,6 +91,7 @@ function comparable($value) {
 class StringableCases
 {
     public function assertSame($expected, $actual) { if ($expected !== $actual) throw new \RuntimeException('Pinned Stringable equality failed.'); }
+    public function assertNotSame($expected, $actual) { if ($expected === $actual) throw new \RuntimeException('Pinned Stringable inequality failed.'); }
     public function assertEquals($expected, $actual) { if (comparable($expected) != comparable($actual)) throw new \RuntimeException('Pinned Stringable loose equality failed.'); }
     public function assertTrue($actual) { $this->assertSame(true, $actual); }
     public function assertFalse($actual) { $this->assertSame(false, $actual); }
@@ -94,7 +103,7 @@ $replay = $argv[1].'/ReplayStringableTest.php';
 file_put_contents($replay, str_replace('use Illuminate\\Support\\Stringable;', 'use LaravelDotnetReference\\ObservedStringable as Stringable;', file_get_contents($argv[1].'/SupportStringableTest.php')));
 require $replay;
 $methods = ['testIsAscii', 'testIsUrl', 'testIsUuid', 'testIsUlid', 'testIsJson', 'testIsEmpty', 'testIsNotEmpty', 'testCounted', 'testPluralStudly', 'testPluralPascal', 'testTake', 'testTrim', 'testLtrim', 'testRtrim', 'testCanBeLimitedByWords', 'testUcwords', 'testDedup', 'testUcsplitOnStringable', 'testTrimmedOnlyWhereNecessary', 'testTitle', 'testHeadline', 'testApa', 'testLcfirst', 'testUcfirst', 'testConvertCase', 'testWordWrap', 'testPlural', 'testSingular', 'testWithoutWordsDoesntProduceError', 'testNewLine', 'testStartsWith', 'testDoesntStartWith', 'testEndsWith', 'testDoesntEndWith', 'testExcerpt', 'testBefore', 'testBeforeLast', 'testBetween', 'testBetweenFirst', 'testAfter', 'testAfterLast', 'testContains', 'testContainsAll', 'testDoesntContain', 'testSquish', 'testStart', 'testFinish', 'testIs', 'testIsWithMultilineStrings', 'testKebab', 'testChopStart', 'testChopEnd', 'testLower', 'testUpper', 'testLimit', 'testLength', 'testReplace', 'testReplaceArray', 'testReplaceFirst', 'testReplaceStart', 'testReplaceLast', 'testReplaceEnd', 'testRemove', 'testReverse', 'testSnake', 'testStudly', 'testPascal', 'testCamel', 'testCharAt', 'testSubstr', 'testSwap', 'testSubstrCount', 'testPosition', 'testSubstrReplace', 'testPadBoth', 'testPadLeft', 'testPadRight', 'testJsonSerialize', 'testMask', 'testRepeat', 'testWordCount', 'testWrap', 'testUnwrap', 'testGet', 'testExactly', 'testInitials', 'testNumbers', 'testArrayAccess', 'testToBase64', 'testFromBase64'];
-$methods = [...$methods, 'testIsBlank', 'testIsNotBlank', 'testIsMatch', 'testTest', 'testUnless', 'testWhenContains', 'testWhenContainsAll', 'testWhenEndsWith', 'testWhenDoesntEndWith', 'testWhenExactly', 'testWhenNotExactly', 'testWhenIs', 'testWhenIsAscii', 'testWhenIsUuid', 'testWhenIsUlid', 'testWhenTest', 'testWhenStartsWith', 'testWhenDoesntStartWith', 'testWhenEmpty', 'testWhenNotEmpty', 'testWhenFalse', 'testWhenTrue', 'testUnlessTruthy', 'testUnlessFalsy', 'testPipe', 'testTap', 'testToInteger', 'testToFloat', 'testBooleanMethod', 'testExplode', 'testChunk', 'testMatch', 'testReplaceMatches', 'testBasename', 'testClassBasename', 'testDirname', 'testParseCallback', 'testStripTags', 'testToHtmlString', 'testScan', 'testAscii', 'testAsciiWithSpecificLocale', 'testTransliterate', 'testSlug', 'testMarkdown', 'testInlineMarkdown', 'testHash', 'testDump'];
+$methods = [...$methods, 'testIsBlank', 'testIsNotBlank', 'testIsMatch', 'testTest', 'testUnless', 'testWhenContains', 'testWhenContainsAll', 'testWhenEndsWith', 'testWhenDoesntEndWith', 'testWhenExactly', 'testWhenNotExactly', 'testWhenIs', 'testWhenIsAscii', 'testWhenIsUuid', 'testWhenIsUlid', 'testWhenTest', 'testWhenStartsWith', 'testWhenDoesntStartWith', 'testWhenEmpty', 'testWhenNotEmpty', 'testWhenFalse', 'testWhenTrue', 'testUnlessTruthy', 'testUnlessFalsy', 'testPipe', 'testTap', 'testToInteger', 'testToFloat', 'testBooleanMethod', 'testExplode', 'testChunk', 'testMatch', 'testReplaceMatches', 'testBasename', 'testClassBasename', 'testDirname', 'testParseCallback', 'testStripTags', 'testToHtmlString', 'testScan', 'testAscii', 'testAsciiWithSpecificLocale', 'testTransliterate', 'testSlug', 'testMarkdown', 'testInlineMarkdown', 'testHash', 'testDump', 'testEncryptAndDecrypt'];
 $cases = [];
 foreach ($methods as $name) {
     $trace = [];

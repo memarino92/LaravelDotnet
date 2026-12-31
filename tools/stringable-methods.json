@@ -518,5 +518,13 @@
   {
     "method": "Dump",
     "php": "dump"
+  },
+  {
+    "method": "Encrypt",
+    "php": "encrypt"
+  },
+  {
+    "method": "Decrypt",
+    "php": "decrypt"
   }
 ]

@@ -39,6 +39,15 @@ var dumpValues = new List<object?>();
 var oldDumpHandler = VarDumper.SetHandler((value, label) => { dumpValues.Add(value); dumpValues.Add(label); return null; });
 try { var inspected = Str.Of("inspect"); if (!ReferenceEquals(inspected, inspected.Dump("extra")) || !dumpValues.SequenceEqual(new object?[] { "inspect", "1", "extra", "2" })) throw new Exception("Packaged fluent dumping lost order, labels or receiver identity."); }
 finally { VarDumper.SetHandler(oldDumpHandler); }
+{
+    var packagedEncrypter = new LaravelDotnet.Encryption.Encrypter(LaravelDotnet.Encryption.Encrypter.GenerateKey("aes-256-gcm"), "aes-256-gcm");
+    var packagedCiphertext = packagedEncrypter.EncryptBytes(new byte[] { 0xff, 0, 0x80 });
+    if (!packagedEncrypter.DecryptBytes(packagedCiphertext).SequenceEqual(new byte[] { 0xff, 0, 0x80 }) || !LaravelDotnet.Encryption.Encrypter.AppearsEncrypted(packagedCiphertext)) throw new Exception("Packaged encryption lost raw bytes or Laravel payloads.");
+    if (LaravelDotnet.Encryption.Crypt.WithEncrypter(packagedEncrypter, () => Str.Of("secret").Encrypt().Decrypt().Value()) != "secret") throw new Exception("Packaged fluent encryption lost its scope.");
+    var packagedValues = new LaravelDotnet.Encryption.PhpArray { [new byte[] { 0xff }] = "binary key" };
+    var packagedDecoded = (LaravelDotnet.Encryption.PhpArray)packagedEncrypter.Decrypt(packagedEncrypter.Encrypt(packagedValues))!;
+    if (!Equals(packagedDecoded[new byte[] { 0xff }], "binary key")) throw new Exception("Packaged encryption lost PHP serialized binary keys.");
+}
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");
 if (Str.Of("SN/123456").Scan("SN/%d").First() is not long scanned || scanned != 123456 || !((byte[])new LaravelDotnet.Support.Stringable(new byte[] { 0xff }.AsSpan()).ScanUtf8("%c"u8)[0]!).SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged scanning lost typed numbers or raw fields.");
 if (Str.Ascii("ä ö ü", "de") != "ae oe ue" || Str.Of("ü").Ascii().Value() != "u" || !Str.AsciiUtf8(new byte[] { 0xff, 0xc3, 0xbc }, "en").SequenceEqual(Array.Empty<byte>())) throw new Exception("Packaged ASCII conversion lost maps, embedded data or malformed-byte behavior.");
