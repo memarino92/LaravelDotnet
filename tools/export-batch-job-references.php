@@ -71,5 +71,7 @@ foreach([null,false,true,0,1,'0','true',[],['callback']]as$option){
  $cases[]=['source'=>'batch-option-values','option'=>$option,'allowsFailures'=>$batch->allowsFailures(),'progress'=>$batch->hasProgressCallbacks(),'then'=>$batch->hasThenCallbacks(),'catch'=>$batch->hasCatchCallbacks(),'failure'=>$batch->hasFailureCallbacks(),'finally'=>$batch->hasFinallyCallbacks()];
 }
 foreach([-1,0,1,7]as$pending)foreach([-1,0,1,7]as$failed){$counts=new \Illuminate\Bus\UpdatedBatchJobCounts($pending,$failed);$cases[]=['source'=>'updated-count-values','pending'=>$pending,'failed'=>$failed,'all'=>$counts->allJobsHaveRanExactlyOnce()];}
+$fake=new \Illuminate\Support\Testing\Fakes\BatchFake('keyed','',0,0,0,[],[],$created);$fake->add(['first'=>'a',4=>'b']);
+$cases[]=['source'=>'fake-keyed-jobs','added'=>$fake->added,'total'=>$fake->totalJobs,'pending'=>$fake->pendingJobs];
 \Illuminate\Support\Carbon::setTestNow();\Illuminate\Container\Container::setInstance(null);
 file_put_contents($argv[2],json_encode(['originalMethods'=>$originalMethods,'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

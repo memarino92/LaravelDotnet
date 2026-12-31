@@ -40,7 +40,7 @@ Atomic counter changes use SQLite transactions and work across independent conne
 
 The default `PhpBatchOptionsSerializer` persists PHP scalar/array values through the existing PHP serialization codec. It accepts Laravel's SQLite text options and writes binary-safe SQLite blobs. Nested values retain PHP array keys through `PhpValueArray`. Invalid, null or non-array option payloads throw `InvalidDataException`, corresponding to the native batch construction error. PHP object envelopes remain data and do not activate CLR types.
 
-CLR delegates are not accepted by this codec. `IBatchOptionsSerializer` is the explicit extension point for durable application callback descriptors. Unsupported values fail before insertion; nothing is silently dropped. [Pending batches](pending-batches.md) provide executable callbacks, lifecycle events and automatic queue accounting. `ManagedBatchOptionsSerializer` is an explicit process-local codec for managed callback snapshots.
+[Named callback references](named-batch-callbacks.md) are accepted by this codec; unnamed CLR delegates are not. `IBatchOptionsSerializer` is the explicit extension point for durable application callback descriptors. Unsupported values fail before insertion; nothing is silently dropped. [Pending batches](pending-batches.md) provide executable callbacks, lifecycle events and automatic queue accounting. `ManagedBatchOptionsSerializer` is an explicit process-local codec for managed callback snapshots.
 
 ## Native reference coverage
 

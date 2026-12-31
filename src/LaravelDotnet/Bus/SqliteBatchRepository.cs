@@ -31,15 +31,15 @@ public interface IBatchOptionsSerializer
     byte[] Serialize(IReadOnlyDictionary<string, object?> options);
     IReadOnlyDictionary<string, object?> Deserialize(ReadOnlySpan<byte> data);
 }
-/// <summary>PHP scalar/array option storage. Custom codecs can persist application callback descriptors.</summary>
+/// <summary>PHP scalar/array option storage with stable named callback references.</summary>
 public sealed class PhpBatchOptionsSerializer : IBatchOptionsSerializer
 {
-    public byte[] Serialize(IReadOnlyDictionary<string, object?> options) => PhpSerialization.Serialize(options);
+    public byte[] Serialize(IReadOnlyDictionary<string, object?> options) => PhpSerialization.Serialize(BatchCallbackStorage.Encode(options));
     public IReadOnlyDictionary<string, object?> Deserialize(ReadOnlySpan<byte> data)
     {
         try
         {
-            return PhpSerialization.Deserialize(data) is PhpValueArray array
+            return BatchCallbackStorage.Decode(PhpSerialization.Deserialize(data)) is PhpValueArray array
                 ? array.ToDictionary(pair => Convert.ToString(pair.Key, CultureInfo.InvariantCulture)!, pair => pair.Value, StringComparer.Ordinal)
                 : throw new InvalidDataException("Stored batch options must contain a PHP array.");
         }

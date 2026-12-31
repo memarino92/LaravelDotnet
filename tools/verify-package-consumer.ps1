@@ -148,6 +148,18 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
     var missingBatchRepository = batchScope.ServiceProvider.GetRequiredService<IBatchRepository>(); var missingBatch = missingBatchRepository.Store(); missingBatchRepository.IncrementTotalJobs(missingBatch.Id, 1);
     var missingBatchJob = new PackagedMissingBatchJob(missingBatch.Id); await new CallQueuedHandler(batchScope.ServiceProvider).CallAsync(missingBatchJob, new PackagedMissingBatchSnapshot());
     if (!missingBatchJob.IsDeleted || missingBatchJob.HasFailed || missingBatch.Fresh()!.PendingJobs != 0 || !missingBatch.Fresh()!.Finished()) throw new Exception("Packaged missing-model batch success accounting failed.");
+    var namedCallbacks = new BatchCallbackRegistry().Register("package-done", (Action<Batch>)(_ => PackagedBatchRuntimeTrace.NamedCallbacks++));
+    using var namedServices = new ServiceCollection().AddSingleton(namedCallbacks).AddLaravelBatches()
+        .AddScoped<IBatchRepository>(provider => new SqliteBatchRepository(batchDatabase, "named_job_batches", services: provider)).BuildServiceProvider(validateScopes: true);
+    string namedBatchId;
+    using (var namedScope = namedServices.CreateScope())
+    {
+        var namedRepository = (SqliteBatchRepository)namedScope.ServiceProvider.GetRequiredService<IBatchRepository>(); namedRepository.CreateRepository();
+        var namedBatch = namedRepository.Store(options: new PendingBatch(namedScope.ServiceProvider, []).Then(BatchCallback.Named("package-done")).Options); namedBatchId = namedBatch.Id; namedRepository.IncrementTotalJobs(namedBatchId, 1);
+    }
+    using (var nextNamedScope = namedServices.CreateScope()) nextNamedScope.ServiceProvider.GetRequiredService<IBatchRepository>().Find(namedBatchId)!.RecordSuccessfulJob("job");
+    if (PackagedBatchRuntimeTrace.NamedCallbacks != 1) throw new Exception("Packaged durable callback references failed after reopening the scope.");
+
 
 
 }
@@ -408,7 +420,7 @@ if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validati
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
-static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks; }
+static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks, NamedCallbacks; }
 sealed class PackagedBatchRuntimeCommand : Queueable, IBatchable, IInteractsWithQueue, IShouldQueue
 {
     public string Label { get; set; } = "job"; public string? BatchId { get; set; } public BatchFake? FakeBatch { get; set; } public QueueJob? Job { get; set; }

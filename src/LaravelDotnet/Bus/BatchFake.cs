@@ -16,7 +16,7 @@ public sealed class BatchFake : Batch
     {
         var values = jobs switch
         {
-            null => [], Collection collection => collection.All().Values.ToArray(), IDictionary dictionary => dictionary.Values.Cast<object?>().ToArray(),
+            null => [], PhpValueArray array => array.Select(pair => pair.Value).ToArray(), Collection collection => collection.All().Values.ToArray(), IDictionary dictionary => dictionary.Values.Cast<object?>().ToArray(),
             IEnumerable sequence when jobs is not string => sequence.Cast<object?>().ToArray(), _ => new[] { jobs },
         };
         Added.AddRange(values); TotalJobs = checked(TotalJobs + values.Length); return this;

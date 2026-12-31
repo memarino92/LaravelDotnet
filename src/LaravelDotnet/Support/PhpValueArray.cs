@@ -36,6 +36,7 @@ public class PhpValueArray : IEnumerable<KeyValuePair<object, object?>>
             var hash = new HashCode(); foreach (var value in bytes) hash.Add(value); return hash.ToHashCode();
         }
     }
+    internal bool NormalizesNumericKeys => numericKeys;
     public int Count => entries.Count;
     public object? this[object key]
     {
