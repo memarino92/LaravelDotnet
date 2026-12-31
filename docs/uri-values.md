@@ -25,8 +25,26 @@ String APIs require valid UTF-16. The byte-span constructor and `WithHost`, `Wit
 
 `UriValue` implements `IHtmlable`, ASP.NET Core `IHtmlContent`, and the framework's `IJsonSerializable`. HTML writing uses the URI string, matching `ToHtml()`. The built-in JSON converter serializes a base URI value as a string and reads string tokens. Register `UriValueJsonConverter` in `JsonSerializerOptions.Converters` when serializing a concrete derived type; derived JSON readers require their own converter.
 
-The URI query-data wrapper/mutators, URL-generator factories, redirect response integration and trait hooks are subsequent porting work. `RawQuery` exposes the encoded query component in the current value layer.
+`Query()` returns a `UriQueryString` tied to this immutable URI. `Value()` retains the encoded query, `Decode()` decodes percent escapes without treating `+` as a space, and `ToArray()` parses nested bracket keys without mangling dots, spaces or literal asterisks. Repeated scalar keys use their last value. Array appends retain PHP integer-key behavior. `DecodeUtf8()` returns raw decoded bytes; `ToArrayUtf8()` returns a `PhpValueArray` with integer or byte-string keys and raw byte-string values. Text maps use string keys and decode valid UTF-8 values to strings, retaining invalid UTF-8 values as byte arrays. Invalid UTF-8 keys require the raw array API.
+
+```csharp
+var source = UriValue.Of("https://example.com/?tags[]=first&filter[name]=Taylor#intro");
+source.Query().Get("filter.name"); // "Taylor"
+source.Query().String("filter.name").Upper().Value(); // "TAYLOR"
+source.PushOntoQuery("tags", new[] { "first", "second" })
+    .WithQuery(new Dictionary<string, object?> { ["filter.role"] = "developer" })
+    .WithoutQuery("filter.name").Query().Decode();
+// "tags[0]=first&tags[1]=second&filter[role]=developer"
+```
+
+`WithQuery` merges dotted paths, `ReplaceQuery` replaces all query data, `WithQueryIfMissing` preserves existing keys, and `WithoutQuery` removes selected keys. Asterisks in mutation paths are literal. `PushOntoQuery` appends values and deduplicates an existing list using PHP string comparison; associative arrays retain string keys and reindex numeric spread keys. A missing parameter preserves the supplied array's keys. Null values and empty arrays produce no encoded pair; an empty query removes the `?`. Top-level `IUrlRoutable` values supply their route keys. Query mutations preserve the fragment, original URI and subclass factory. Dictionary and `PhpValueArray` inputs support ordinary text and lossless binary-key updates respectively.
+
+Query data access includes `All`, `Get`, `Has`, `Exists`, `Missing`, `HasAny`, `Filled`, `IsNotFilled`, `AnyFilled`, `Only`, `Except`, `Array` and `Collect`. `Get` expands wildcard paths and `{first}`/`{last}`; prefix those special segments with `\` to read a literal key. Existence checks use literal asterisks and prioritize exact dotted keys, while `Get` traverses dotted paths. `Only` follows `Get`; `All(keys)` follows Laravel's exact-key selection. `String`/`Str` return fluent strings. `Integer`, `Float`, `Boolean` and `Clamp` share the framework's PHP conversions and strict validation. Numeric and boolean `OrElse` overloads accept lazy fallbacks; `String`/`Get` accept `Func<object?>` fallbacks. `WhenHas`, `WhenFilled` and `WhenMissing` return the callback result or the query receiver according to Laravel's truthiness rules. Parsed arrays are fresh snapshots, including binary values.
+
+Date/interval and identifier/enum query accessors, URL-generator factories, redirect response integration and URI trait hooks remain subsequent porting work. `RawQuery` exposes the encoded query component directly.
 
 The `uri-values` suite records complete original methods for empty values, origins, fragments, fluent conversion, segments and authority backslashes, plus constructor/component matrices. The `stringable` suite replays the complete original `testToUri`. Coverage includes all byte values, all registered schemes, immutable component changes, URI state validation, encoded hosts, Unicode, IPvFuture/IPv6 zones and special-scheme inputs. CLR checks cover subclass/copy semantics, JSON, HTML, strict text boundaries and raw query decoding.
 
 `uri-schemes` generates the embedded default-port/type/origin table from pinned League URI source. Regenerate or verify with `./tools/fixtures.ps1 -Suite <name> -Php <pinned-php> [-Check]`. The URI exporter requires PHP 8.4.29, verifies the installed Laravel source and League URI commit, and runs the original assertions. Host IDN conversion uses .NET's `IdnMapping`. League URI 7.10.1 and its URI interfaces retain their [MIT notices](../LICENSE.uri.md); Laravel's notice is also included in the package.
+
+`uri-query` covers 804 parsing cases, including every byte in scalar values and root/nested keys. `uri-query-interactions` runs 31 complete original Laravel methods and additional lookup/update/push matrices, with all-byte scalar access, lazy fallback calls and conditional callback inputs. It checks installed URI/query/trait/parser sources against their pins. CLR checks also cover binary-key updates, route models, independent snapshots and subclass factories. PHP's array-to-string warnings in nested-list uniqueness cases are recorded with the reference observations; the resulting string-comparison behavior is preserved.

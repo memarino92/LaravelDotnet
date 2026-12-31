@@ -60,7 +60,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [String hashing](docs/string-hashing.md) | All 60 pinned PHP digest/checksum algorithms, raw bytes and lowercase hex |
 | [Fluent dumping](docs/string-dumping.md) | Ordered inspection callbacks, labels, raw values and CLR console rendering |
 | [Encryption](docs/encryption.md) | Laravel AES payloads, key rotation, PHP value envelopes, fluent APIs and request scopes |
-| [URI values](docs/uri-values.md) | Immutable components, origins, URI encoding, scheme rules and fluent conversion |
+| [URI values](docs/uri-values.md) | Immutable components, origins, nested query data and updates, URI encoding and fluent conversion |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
