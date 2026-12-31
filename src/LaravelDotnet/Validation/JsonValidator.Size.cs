@@ -22,14 +22,14 @@ public sealed partial class JsonValidator
         _ when Arr.Accessible(native) => Arr.Entries(native!).Count().ToString(CultureInfo.InvariantCulture),
         _ => (native is false or null ? "" : native is true ? "1" : NativeNumberText(native)).EnumerateRunes().Count().ToString(CultureInfo.InvariantCulture)
     };
-    internal static bool NativeComparisonPasses(string name, string[] parameters, object? value, JsonFieldValidationContext context)
+    internal static bool NativeComparisonPasses(string name, string[] parameters, object? value, JsonFieldValidationContext context, bool numeric)
     {
         if (parameters.Length == 0) throw new ArgumentException($"Validation rule {name} requires at least 1 parameters.");
         var other = FilePolicy.NativePlain(context.GetNativeValue(parameters[0]));
-        var numeric = NativeNumeric(value);
-        var literal = other is null && numeric && NativeNumeric(parameters[0]);
+        var valueNumeric = NativeNumeric(value);
+        var literal = other is null && valueNumeric && NativeNumeric(parameters[0]);
         if (!literal && NativeNumeric(parameters[0])) return false;
-        if (!literal && !(numeric && NativeNumeric(other)) && NativeType(value) != NativeType(other)) return false;
+        if (!literal && !(numeric && valueNumeric && NativeNumeric(other)) && NativeType(value) != NativeType(other)) return false;
         var first = NativeMeasuredSize(value, numeric);
         var second = literal ? DecimalSize.Parse(parameters[0], constrainExponent: false) : NativeMeasuredSize(other, numeric);
         if (first is null || second is null) return false;

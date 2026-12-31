@@ -78,6 +78,24 @@ By default an addressed parent includes its full value, including children witho
 
 Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
 
+## Fluent scalar rule objects
+
+Native declaration arrays accept `NumericValidationRule`, `StringValidationRule` and `DateValidationRule` directly:
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["count"] = ["required", new NumericValidationRule().Between(2, 10)],
+    ["label"] = [new StringValidationRule().Min(2).Uppercase()],
+    ["date"] = [new DateValidationRule("d/m/Y").After("start")],
+    ["photo"] = ["file"]
+});
+```
+
+Fluent file policies also accept these builders through `Rules(...)`. The validator snapshots each builder at construction and expands its pipe-separated declaration before computing numeric and date-format metadata. Later builder edits affect newly constructed validators. Numeric bounds therefore measure numeric input rather than text length, and date comparisons use the configured PHP date format for field references. Relative date helpers use the validator's clock for each run.
+
+These builders follow Laravel's bundle parser: pipes inside a prefix, suffix or date argument introduce additional rules. Comma-joined affix arguments retain the existing CSV parsing behavior. Ordinary strings in native declaration arrays remain complete tokens. Binary floating-point numeric bounds use PHP's text precision and exponent spelling; .NET decimal bounds retain decimal precision. Existing rule guards, failure order, message parameters and native upload identity are preserved.
+
 ## Membership rule objects
 
 Native declaration arrays and fluent file policies accept `InRule` and `NotInRule` directly:
@@ -660,3 +678,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `native-conditional` contains 1,269 native output/error cases, including 27 original assertions from all nine validation-integration methods across the six conditional builder test files. Its replay records boolean/callback descriptors and exact conversion traces before the PHP parser runs, without evaluating callbacks for serialization. Matrices check guards, rule ordering, shared instances, wildcard groups and stopping on the first failure. API/HTTP checks verify per-run refresh, preparation before validation, propagated exceptions and original upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-conditional -Check` using the pinned runtime.
 
 `native-membership-builders` contains 1,987 validation/conversion-error cases and 43 string observations, including all 53 validation assertions/provider rows and all 27 string assertions from the original In/NotIn builder tests. Matrices cover quoted choices, keyed collections, weak numeric exclusion, non-finite numbers, array mode, guards and exact mutable-parameter conversion traces. Source conversion errors map to native `InvalidOperationException`; only intentional PHP array-to-string warnings are captured. API/HTTP/package checks verify deferred rendering, container snapshots, per-run refresh, choice parameters and original upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-membership-builders -Check` using the pinned runtime.
+
+`native-scalar-builders` contains 3,152 native validation cases and 107 string observations. It executes every method in the pinned numeric, string and date builder tests, retaining their 30 validation assertions and 98 string conversions, then validates distinct observed fluent call chains against native values, uploads, guards and wildcard groups. A frozen reference clock makes relative helpers deterministic. The exporter verifies the installed builders and rule parser against their pinned hashes. API/HTTP/package checks cover construction snapshots, numeric size metadata, formatted date references, pipe expansion and retained upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-scalar-builders -Check` using the pinned runtime.

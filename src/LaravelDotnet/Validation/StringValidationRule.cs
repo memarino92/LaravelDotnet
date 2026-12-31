@@ -1,7 +1,7 @@
 namespace LaravelDotnet.Validation;
 
 /// <summary>Composes Laravel string declarations, preserving order and removing identical constraints.</summary>
-public sealed class StringValidationRule
+public sealed class StringValidationRule : INativeRuleBundle
 {
     private readonly List<string> constraints = ["string"];
     private StringValidationRule Add(string rule) { constraints.Add(rule); return this; }

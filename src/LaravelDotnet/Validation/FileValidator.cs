@@ -48,7 +48,7 @@ public sealed class FileValidator
     private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure, bool splitStrings)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule))))
+        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or INativeRuleBundle))))
             throw new ArgumentException("Rule arrays must contain only strings, supported rule builders or JsonValidationRule callbacks.", nameof(rules));
         var options = new FileValidationOptions();
         configure?.Invoke(options);
@@ -140,6 +140,8 @@ internal sealed partial class FilePolicy
         this.activeUrlResolver = activeUrlResolver;
         this.mimeTypeGuesser = mimeTypeGuesser;
         this.dimensionsReader = dimensionsReader;
+        declarations = declarations.SelectMany(declaration => declaration is INativeRuleBundle bundle
+            ? bundle.ToString().Split('|').Cast<object>() : [declaration]).ToArray();
         IEnumerable<string> Tokens(string declaration) => splitStrings ? declaration.Split('|', StringSplitOptions.RemoveEmptyEntries) : [declaration];
         PrunesUnvalidatedArrayKeys = declarations.OfType<string>().SelectMany(Tokens).Any(token => token is "array" or "list");
         ConvertsBoolean = declarations.OfType<string>().SelectMany(Tokens).Contains("boolean", StringComparer.Ordinal);
@@ -350,7 +352,7 @@ internal sealed partial class FilePolicy
                 case "digits" or "digits_between" or "min_digits" or "max_digits": error = JsonValidator.NativeDigitsError(rule.Name, NativePlain(value), rule.Parameters); break;
                 case "multiple_of": error = JsonValidator.NativeMultipleOfError(NativePlain(value), rule.Parameters); break;
                 case "gt" or "gte" or "lt" or "lte":
-                    if (!JsonValidator.NativeComparisonPasses(rule.Name, references!, NativePlain(value), context))
+                    if (!JsonValidator.NativeComparisonPasses(rule.Name, references!, NativePlain(value), context, numeric))
                     {
                         var verb = rule.Name switch { "gt" => "greater than", "gte" => "greater than or equal to", "lt" => "less than", _ => "less than or equal to" };
                         error = "The :attribute field must be " + verb + " :value" + (numeric ? "" : Array ? " items" : file is null ? " characters" : " kilobytes") + ".";
