@@ -54,6 +54,8 @@ if (regex.Validate(new Dictionary<string, object?> { ["code"] = "FOO", ["copy"] 
 var regexBytes = new FileValidator(new Dictionary<string, object[]> { ["code"] = ["not_regex:/foo/u"] });
 if (regexBytes.Validate(new Dictionary<string, object?> { ["code"] = "foo\udcff" }).Count != 1) throw new Exception("Packaged PCRE2 UTF-8 error handling failed.");
 var exclusionInput = new Dictionary<string, object?> { ["profile"] = new Dictionary<string, object?> { ["photo"] = file, ["secret"] = file } };
+var membershipObjects = new FileValidator(new Dictionary<string, object[]> { ["choice"] = [new InRule("red|blue", "green"), new NotInRule("green")], ["copy"] = ["file"] });
+if (membershipObjects.Validate(new Dictionary<string, object?> { ["choice"] = "green", ["copy"] = file }).Count != 1 || !ReferenceEquals(membershipObjects.Safe(new Dictionary<string, object?> { ["choice"] = "red|blue", ["copy"] = file }).Input("copy"), file)) throw new Exception("Packaged membership rule objects failed.");
 var requiredByObject = false; var conditionalCalls = 0;
 var conditionalObjects = new FileValidator(new Dictionary<string, object[]> { ["photo"] = [new RequiredIfRule(() => { conditionalCalls++; return requiredByObject; }), "file"] });
 if (conditionalCalls != 0 || conditionalObjects.Validate(new Dictionary<string, object?>()).Count != 0) throw new Exception("Packaged conditional preparation was premature.");

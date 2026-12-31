@@ -78,6 +78,24 @@ By default an addressed parent includes its full value, including children witho
 
 Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
 
+## Membership rule objects
+
+Native declaration arrays and fluent file policies accept `InRule` and `NotInRule` directly:
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["choice"] = [new InRule("red|blue", "green"), new NotInRule("green")],
+    ["roles"] = ["array", new InRule(new[] { "reader", "writer" })]
+});
+```
+
+A builder's quoted declaration remains one complete rule, so commas, quotes, newlines and pipes inside choices are preserved. Inclusion compares scalar text strictly; exclusion also rejects numerically equal spellings, as with the string declarations. Collection inclusion still requires an explicit `array` rule. Messages and replacers receive the complete parsed choices; an application replacer owns its own placeholder substitutions.
+
+Builders snapshot collection containers at construction while retaining native leaf objects. String conversion happens on `ToString()` or during per-attribute rule preparation for each validation run. Consequently later collection edits do not change the choices, while a retained stringable object's changed text can affect the next conversion. All wildcard declarations prepare before field validation, and each run keeps the prepared strings fixed. Numbers use PHP text (`NAN`, `INF`, exponent formatting); nested array parameters render as `Array`, following PHP's array-to-string observation. Unknown objects and native date objects raise `InvalidOperationException` when they cannot provide a PHP-style string.
+
+Enums are supported as parameter shorthand through their backing values; represent pure case names with string-name attributes. Enum instances, dates and nonstringable objects used as candidate values cannot be implicitly cast by Laravel membership validation and raise `InvalidOperationException` in the native port. Use `EnumValidationRule<T>` for typed enum membership. Uploaded candidates retain the existing opaque-file behavior and do not use client filenames as paths.
+
 ## Conditional rule objects
 
 Native arrays accept `RequiredIfRule`, `RequiredUnlessRule`, `ProhibitedIfRule`, `ProhibitedUnlessRule`, `ExcludeIfRule` and `ExcludeUnlessRule` directly. Fluent file policies accept them through `Rules(...)` as well:
@@ -640,3 +658,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `native-enums` contains 1,377 validation/error cases, including 32 assertions from all original enum validation/message methods and both six-row restriction-provider replays, plus 43 quoted string observations. It executes the original three string assertions, uses an Arrayable-compatible ArrayObject adapter for the Eloquent-only provider wrapper, and substitutes only the translator resolver setup. Native enum markers preserve case/type identity; pure enum descriptors map to `InstancesOnly()`. Matrices check every individual restriction, weak scalar conversions, stringables, pure enums and guards. Additional checks cover callback/builder snapshots, `IArrayable` restrictions, HTTP uploads and packaged native enum values. Regenerate with `tools/fixtures.ps1 -Suite native-enums -Check` using the pinned runtime.
 
 `native-conditional` contains 1,269 native output/error cases, including 27 original assertions from all nine validation-integration methods across the six conditional builder test files. Its replay records boolean/callback descriptors and exact conversion traces before the PHP parser runs, without evaluating callbacks for serialization. Matrices check guards, rule ordering, shared instances, wildcard groups and stopping on the first failure. API/HTTP checks verify per-run refresh, preparation before validation, propagated exceptions and original upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-conditional -Check` using the pinned runtime.
+
+`native-membership-builders` contains 1,987 validation/conversion-error cases and 43 string observations, including all 53 validation assertions/provider rows and all 27 string assertions from the original In/NotIn builder tests. Matrices cover quoted choices, keyed collections, weak numeric exclusion, non-finite numbers, array mode, guards and exact mutable-parameter conversion traces. Source conversion errors map to native `InvalidOperationException`; only intentional PHP array-to-string warnings are captured. API/HTTP/package checks verify deferred rendering, container snapshots, per-run refresh, choice parameters and original upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-membership-builders -Check` using the pinned runtime.

@@ -35,8 +35,15 @@ public sealed partial class JsonValidator
             && Parameters.Any(parameter => Arr.ValuesEqual(text, parameter ?? "", strict: false));
 
         // ASP.NET uploads have no server path to cast; never substitute their client filename.
-        private static string? NativeMembershipText(object? value) => value is Microsoft.AspNetCore.Http.IFormFile ? null
-            : value is null ? "" : value is bool flag ? flag ? "1" : "" : DataString.Read(value, strict: true);
+        private static string? NativeMembershipText(object? value)
+        {
+            if (value is Microsoft.AspNetCore.Http.IFormFile) return null;
+            if (value is null) return "";
+            if (value is bool flag) return flag ? "1" : "";
+            if (value is Enum or DateTime or DateTimeOffset or DateOnly)
+                throw new InvalidOperationException("Membership comparison cannot convert an enum or date object to a string.");
+            return DataString.Read(value, strict: true) ?? throw new InvalidOperationException("Membership comparison cannot convert a nonstringable object.");
+        }
 
         private bool MatchesExcluded(JsonElement value)
         {

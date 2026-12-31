@@ -494,3 +494,5 @@ Case-insensitive `distinct` uses pinned PHP/PCRE simple case-fold observations r
 Enum callbacks also retain typed values when registered in `FileValidator`. Native declaration arrays accept `EnumValidationRule<T>` directly; see [native enum rule objects](file-validation.md#native-enum-rule-objects) for snapshots, pure-enum mode and PHP weak scalar conversions.
 
 Native declaration arrays also accept the six boolean/callback conditional builders directly. Their callbacks prepare per concrete attribute for each data-bound run; see [conditional rule objects](file-validation.md#conditional-rule-objects).
+
+`InRule` and `NotInRule` can also be supplied directly in native declaration arrays. Builders snapshot choice containers and defer leaf string conversion until rule preparation; see [membership rule objects](file-validation.md#membership-rule-objects).
