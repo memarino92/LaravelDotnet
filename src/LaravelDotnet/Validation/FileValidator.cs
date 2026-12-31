@@ -37,7 +37,7 @@ public sealed class FileValidationOptions
 }
 
 /// <summary>Validates typed request values, preserving IFormFile instances and nested file groups.</summary>
-public sealed class FileValidator
+public sealed partial class FileValidator
 {
     private readonly JsonValidator validator;
     public FileValidator(IReadOnlyDictionary<string, FileValidationRule> rules, Action<FileValidationOptions>? configure = null)
@@ -222,10 +222,12 @@ internal sealed partial class FilePolicy
 
     internal JsonValidationRule CreateRule() => new(Validate, implicitRule: true)
     {
+        AsyncValidate = (context, token) => ValidateCore(context, constraints, allowAsync: true, token),
         PrepareNative = constraints.Any(rule => rule.StringRule is not null) ? () =>
         {
             var prepared = constraints.SelectMany(PrepareConstraint).ToArray();
-            return new JsonValidationRule(context => Validate(context, prepared), implicitRule: true);
+            return new JsonValidationRule(context => Validate(context, prepared), implicitRule: true)
+            { AsyncValidate = (context, token) => ValidateCore(context, prepared, allowAsync: true, token) };
         } : null
     };
 
@@ -239,7 +241,10 @@ internal sealed partial class FilePolicy
     }
 
     public void Validate(JsonFieldValidationContext context) => Validate(context, constraints);
-    private void Validate(JsonFieldValidationContext context, Constraint[] constraints)
+    private void Validate(JsonFieldValidationContext context, Constraint[] constraints) =>
+        ValidationExecution.CompleteSynchronously(ValidateCore(context, constraints, allowAsync: false, CancellationToken.None));
+
+    private async ValueTask ValidateCore(JsonFieldValidationContext context, Constraint[] constraints, bool allowAsync, CancellationToken cancellationToken)
     {
         var value = context.NativeValue;
         if (value is JsonElement nativeJson)
@@ -265,6 +270,7 @@ internal sealed partial class FilePolicy
         }
         foreach (var rule in constraints)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             if (rule.Custom is null && IsNativeExclusion(rule.Name))
             {
                 if (ShouldExcludeNative(rule.Name, context.BindNativeReferences(rule.Parameters), context))
@@ -285,7 +291,9 @@ internal sealed partial class FilePolicy
                 if (!custom.IsImplicit && (missing || blank || nullable && value is null)) continue;
                 var scoped = context.ForNativeRule(custom, rule.Name, rule.CallbackParameters!, nullable);
                 var count = context.Errors.Count;
-                custom.Apply(scoped);
+                if (allowAsync) await custom.ApplyAsync(scoped, cancellationToken).ConfigureAwait(false);
+                else custom.Apply(scoped);
+                cancellationToken.ThrowIfCancellationRequested();
                 if ((scoped.HasFailed || context.Errors.Count > count) && (bail || custom.IsImplicit)) break;
                 continue;
             }

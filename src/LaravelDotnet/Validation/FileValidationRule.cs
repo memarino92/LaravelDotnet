@@ -111,13 +111,24 @@ public sealed class FileValidationRule : INativeValidationRule
                 Arr.Entries(JsonData.ConvertJson(context.Input)!).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal));
             context.ForwardNativeClass(errors, name, typeof(FileValidationRule).FullName!);
         }
+        async ValueTask ValidateAsync(JsonFieldValidationContext context, JsonValidator child, CancellationToken token)
+        {
+            var missing = context.NativeInput is null ? context.Value.ValueKind == System.Text.Json.JsonValueKind.Undefined : !context.HasNativeValue(context.NativeAttribute);
+            if (isSometimes && missing) return;
+            var errors = context.NativeInput is not null ? await context.ValidateUsingAsync(child, token).ConfigureAwait(false)
+                : await context.ValidateNativeBranchAsync!(child.WithFieldPath(context.NativeAttribute),
+                    Arr.Entries(JsonData.ConvertJson(context.Input)!).ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal), token).ConfigureAwait(false);
+            context.ForwardNativeClass(errors, name, typeof(FileValidationRule).FullName!);
+        }
         return new JsonValidationRule(context => Validate(context, jsonChild.Value), implicitRule: isRequired)
         {
             MessageName = "file",
+            AsyncValidate = (context, token) => ValidateAsync(context, jsonChild.Value, token),
             BindNative = compiler =>
             {
                 var child = compiler(declarations, configuration).WithNativeProtectedAttributes();
-                return new JsonValidationRule(context => Validate(context, child), implicitRule: isRequired) { MessageName = "file" };
+                return new JsonValidationRule(context => Validate(context, child), implicitRule: isRequired)
+                { MessageName = "file", AsyncValidate = (context, token) => ValidateAsync(context, child, token) };
             }
         };
     }

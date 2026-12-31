@@ -15,6 +15,25 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task MultipartFiltersAwaitRulesAndRetainReadableUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var checkedFile = false;
+        app.MapLaravelPost("/async-file-rule", async (HttpContext context) =>
+        {
+            Assert.True(checkedFile); var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            using var reader = new StreamReader(Assert.IsAssignableFrom<IFormFile>(input.File("document")).OpenReadStream());
+            return Results.Text(await reader.ReadToEndAsync(context.RequestAborted));
+        }).WithFileValidation(new Dictionary<string, object[]> { ["document"] = ["required", "file", JsonValidationRule.Async(async (context, token) =>
+        { await Task.Yield(); token.ThrowIfCancellationRequested(); Assert.IsAssignableFrom<IFormFile>(context.NativeValue); checkedFile = true; })] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var content = new MultipartFormDataContent(); content.Add(new StringContent("original"), "document", "note.txt");
+        using var response = await client.PostAsync("/async-file-rule", content);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode); Assert.Equal("original", await response.Content.ReadAsStringAsync());
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task FluentEmailObjectsApplyAdditionalRulesAndPreserveCompanionUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

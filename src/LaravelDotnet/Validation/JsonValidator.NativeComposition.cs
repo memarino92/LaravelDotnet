@@ -40,7 +40,7 @@ public sealed partial class JsonValidator
         clockConfigured = source.clockConfigured; clock = source.clock;
         timeZoneConfigured = source.timeZoneConfigured; timeZone = source.timeZone;
         presenceVerifier = source.presenceVerifier; nativeDatabaseStringValue = source.nativeDatabaseStringValue;
-        after = source.after; messages = source.messages;
+        after = source.after; afterAsync = source.afterAsync; messages = source.messages;
     }
 
     private JsonValidator(JsonValidator source, string[] declarations) : this(source)

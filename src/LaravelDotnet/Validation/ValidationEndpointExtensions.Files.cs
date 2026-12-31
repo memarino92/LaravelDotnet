@@ -29,7 +29,7 @@ public static partial class ValidationEndpointExtensions
             RequestInput input;
             try { input = await invocation.HttpContext.Request.ReadLaravelInputAsync(invocation.HttpContext.RequestAborted); }
             catch (InvalidDataException) { return Results.BadRequest("Invalid form data."); }
-            var errors = validator.Validate(input.AllInput(), () => invocation.HttpContext.RequestServices.GetService<IPresenceVerifier>());
+            var errors = await validator.ValidateAsync(input.AllInput(), () => invocation.HttpContext.RequestServices.GetService<IPresenceVerifier>(), invocation.HttpContext.RequestAborted);
             return errors.Count == 0 ? await next(invocation) : Results.Json(ValidationErrorResponse.FromMessages(errors), statusCode: StatusCodes.Status422UnprocessableEntity);
         });
 }

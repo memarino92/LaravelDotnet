@@ -31,16 +31,15 @@ public static partial class ValidationEndpointExtensions
                 if (parameters.Length != 1)
                     throw new InvalidOperationException("WithJsonValidation requires exactly one JsonElement handler parameter.");
                 var position = parameters[0].Position;
-                return invocation =>
+                return async invocation =>
                 {
                     var input = invocation.GetArgument<JsonElement>(position);
                     if (input.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object))
-                        return ValueTask.FromResult<object?>(Results.BadRequest("Expected a JSON object or array."));
+                        return Results.BadRequest("Expected a JSON object or array.");
 
-                    var errors = validator.Validate(input, () => invocation.HttpContext.RequestServices.GetService<IPresenceVerifier>());
-                    return errors.Count == 0 ? next(invocation) :
-                        ValueTask.FromResult<object?>(Results.Json(ValidationErrorResponse.FromMessages(errors),
-                            statusCode: StatusCodes.Status422UnprocessableEntity));
+                    var errors = await validator.ValidateAsync(input, () => invocation.HttpContext.RequestServices.GetService<IPresenceVerifier>(), invocation.HttpContext.RequestAborted);
+                    return errors.Count == 0 ? await next(invocation) :
+                        Results.Json(ValidationErrorResponse.FromMessages(errors), statusCode: StatusCodes.Status422UnprocessableEntity);
                 };
             });
     }

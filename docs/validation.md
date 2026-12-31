@@ -262,6 +262,25 @@ Build membership declarations with `new InRule("draft", "published").ToString()`
 
 `RequiredUnlessRule`, `ProhibitedUnlessRule`, and `ExcludeUnlessRule` emit those same declarations when the condition is false. `new RequiredUnlessRule((bool?)null)` emits `required`; null means a false condition for both required builders. The inverse builders use the same conversion timing and callback guards as the `If` variants. [Laravel inverse conditional builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRequiredUnlessRuleTest.php)
 
+Both validators provide `ValidateAsync`, `ValidatedAsync`, `SafeAsync` and `ValidateOrThrowAsync`, including per-call database verifier overloads. Use `JsonValidationRule.Async` for service-backed checks:
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, string>
+{
+    ["account"] = "bail|required|account_available"
+}, options => options.CustomRules["account_available"] =
+    JsonValidationRule.Async(async (context, cancellationToken) =>
+    {
+        if (!await accounts.IsAvailableAsync(context.Value.GetString()!, cancellationToken))
+            context.Fail("The :attribute is unavailable.");
+    }));
+var errors = await validator.ValidateAsync(input, cancellationToken);
+```
+
+Rules await sequentially in Laravel's field/rule order. Bail, global stopping, nullable/missing/sometimes guards, dependent parameters, exclusions and nested alternatives retain the same behavior. Native file, email and password policies can contain async additional rules. Async validation keeps per-run error state separate and preserves upload objects and caller-owned streams. Keep the supplied input and its `JsonDocument`, when applicable, valid until the operation completes.
+
+Synchronous APIs reject an async rule without starting that rule's callback. Use async APIs even when the callback might complete synchronously. `After` callbacks run first, followed by awaited `AfterAsync` callbacks in registration order; both run after ordinary validation failures. Cancellation and callback exceptions propagate and stop further rules/hooks. `WithJsonValidation` and `WithFileValidation` await validation before invoking handlers and pass `RequestAborted` to callbacks. The async execution path also replays the existing 637 per-item and 2,590 parameterized reference scenarios through native and JSON validation.
+
 `Rule` supplies Laravel-style factories for simple declarations, conditional and field-list builders, and scalar policies:
 
 ```csharp
