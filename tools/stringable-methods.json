@@ -462,5 +462,21 @@
   {
     "method": "ReplaceMatches",
     "php": "replaceMatches"
+  },
+  {
+    "method": "Basename",
+    "php": "basename"
+  },
+  {
+    "method": "ClassBasename",
+    "php": "classBasename"
+  },
+  {
+    "method": "Dirname",
+    "php": "dirname"
+  },
+  {
+    "method": "ParseCallback",
+    "php": "parseCallback"
   }
 ]
