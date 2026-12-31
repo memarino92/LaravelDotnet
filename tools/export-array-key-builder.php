@@ -23,7 +23,7 @@ function arrayKeyValue($value,?\SplObjectStorage $ids=null){
 }
 function arrayKeyMessages($value){
     $hash=(new \ReflectionProperty(\Illuminate\Validation\Validator::class,'placeholderHash'))->getValue();
-    if(is_string($value))return str_replace(['__dot__'.$hash,'__asterisk__'.$hash],['__dot__{placeholder}','__asterisk__{placeholder}'],$value);
+    if(is_string($value))return preg_replace('/(__(?:dot|asterisk)__)'.preg_quote($hash,'/').'/i','$1{placeholder}',$value);
     return is_array($value)?array_map('LaravelDotnetReference\\arrayKeyMessages',$value):$value;
 }
 class ArrayKeyObservation

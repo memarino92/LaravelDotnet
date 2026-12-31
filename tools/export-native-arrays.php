@@ -45,12 +45,11 @@ $cases->scenario(['profile.files'=>['extra'=>$file]],['profile\\.files'=>'array_
 $cases->method='arrayProtectedDiagnostics';
 $cases->scenario(['upload'=>['a.b'=>null,'*'=>$file,'extra'=>null]],['upload'=>'array_keys:a.b'],[],
     ['array_keys'=>':unexpected / :Unexpected / :UNEXPECTED'],['upload'=>['a.b'=>'unused alias']]);
-// The private, random Laravel key nonce is not part of the .NET diagnostic contract.
-// Restore only that nonce in recorded diagnostics so fixtures remain deterministic.
+// Preserve the leaked protected keys, normalizing only the random identifier.
 $hash=(new \ReflectionProperty(\Illuminate\Validation\Validator::class,'placeholderHash'))->getValue();
-$restore=function($value)use(&$restore,$hash){return is_array($value)?array_map($restore,$value):
-    (is_string($value)?str_ireplace(['__dot__'.$hash,'__asterisk__'.$hash],['.','*'],$value):$value);};
-foreach($cases->rows as &$row){if(isset($row['messages']))$row['messages']=$restore($row['messages']);if(isset($row['errorMap']))$row['errorMap']=$restore($row['errorMap']);}unset($row);
+$normalize=function($value)use(&$normalize,$hash){return is_array($value)?array_map($normalize,$value):
+    (is_string($value)?preg_replace('/(__(?:dot|asterisk)__)'.preg_quote($hash,'/').'/i','$1{placeholder}',$value):$value);};
+foreach($cases->rows as &$row){if(isset($row['messages'])&&preg_match('/__(?:dot|asterisk)__'.preg_quote($hash,'/').'/i',json_encode($row['messages'])))$row['normalizeLiteralMarkers']=true;if(isset($row['messages']))$row['messages']=$normalize($row['messages']);if(isset($row['errorMap']))$row['errorMap']=$normalize($row['errorMap']);}unset($row);
 file_put_contents($argv[2],json_encode(['originalCount'=>$originalCount,'cases'=>$cases->rows,'originalMessageAssertions'=>$cases->messages,
-    'adaptations'=>['Unexpected-key diagnostics restore Laravel private random key placeholders to readable literal keys; aliases for those protected keys remain unused.']],
+    'adaptations'=>['Unexpected-key diagnostics retain Laravel protected literal-key markers; only the process-specific marker identifier is normalized. Aliases for protected keys remain unused.']],
     JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR)."\n");

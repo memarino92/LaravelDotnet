@@ -8857,7 +8857,7 @@
             },
             "valid": false,
             "messages": [
-                "a.b, *, extra / A.b, *, extra / A.B, *, EXTRA"
+                "a__dot__{placeholder}b, __asterisk__{placeholder}, extra / A__dot__{placeholder}b, __asterisk__{placeholder}, extra / A__DOT__{placeholder}B, __ASTERISK__{placeholder}, EXTRA"
             ],
             "templates": {
                 "required": "validation.required",
@@ -8876,7 +8876,7 @@
             },
             "errorMap": {
                 "upload": [
-                    "a.b, *, extra / A.b, *, extra / A.B, *, EXTRA"
+                    "a__dot__{placeholder}b, __asterisk__{placeholder}, extra / A__dot__{placeholder}b, __asterisk__{placeholder}, extra / A__DOT__{placeholder}B, __ASTERISK__{placeholder}, EXTRA"
                 ]
             },
             "attributes": [],
@@ -8887,7 +8887,8 @@
                 "upload": {
                     "a.b": "unused alias"
                 }
-            }
+            },
+            "normalizeLiteralMarkers": true
         }
     ],
     "originalMessageAssertions": [
@@ -8901,6 +8902,6 @@
         }
     ],
     "adaptations": [
-        "Unexpected-key diagnostics restore Laravel private random key placeholders to readable literal keys; aliases for those protected keys remain unused."
+        "Unexpected-key diagnostics retain Laravel protected literal-key markers; only the process-specific marker identifier is normalized. Aliases for protected keys remain unused."
     ]
 }
