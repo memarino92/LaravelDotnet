@@ -14,6 +14,7 @@ public sealed class JsonFieldValidationContext
     private readonly Func<string, string, string?> nativeClassOverride;
     internal Func<INativeDatabaseRule, (bool Passed, string?[] Parameters)> NativeDatabase { get; }
     internal Func<bool> ExcludeNative { get; }
+    internal Func<JsonValidator, IReadOnlyDictionary<string, object?>, MessageBag>? ValidateNativeBranch { get; init; }
     internal Func<string[], bool> NativeDistinct { get; }
     internal Func<string, string?[], bool> NativeDateComparison { get; }
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
@@ -65,7 +66,7 @@ public sealed class JsonFieldValidationContext
         var bound = bindNativeParameters(parameters, rule.IsDependent);
         if (rule.NativeMessageClass is not null) name = rule.MessageName ?? name;
         return new JsonFieldValidationContext(Attribute, Value, Input, bound, Errors, message => formatNative(name, message, bound, rule.NativeMessageClass),
-            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule, NativeAttribute, NativeDateComparison, NativeDistinct, ExcludeNative, NativeDatabase, nativeClassOverride);
+            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule, NativeAttribute, NativeDateComparison, NativeDistinct, ExcludeNative, NativeDatabase, nativeClassOverride) { ValidateNativeBranch = ValidateNativeBranch };
     }
     internal void FailNative(string name, string message, params string?[] parameters)
     {

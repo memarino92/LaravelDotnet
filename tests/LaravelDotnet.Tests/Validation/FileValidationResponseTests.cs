@@ -1244,6 +1244,27 @@ public sealed class FileValidationResponseTests
     }
 
     [Fact]
+    public async Task NativeAlternativesRetainUploadsAndRejectBeforeHandlers()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/choice", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            using var reader = new StreamReader(Assert.IsAssignableFrom<IFormFile>(input.File("choice")).OpenReadStream());
+            return Results.Text(await reader.ReadToEndAsync(context.RequestAborted));
+        }).WithFileValidation(new Dictionary<string, object[]> { ["choice"] = ["required", new AnyOfValidationRule("integer").Or("file", "extensions:txt")] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var rejected = await client.PostAsJsonAsync("/choice", new { choice = "invalid" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls);
+        Assert.Equal(new[] { "The choice field is invalid." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["choice"]);
+        using var content = new MultipartFormDataContent(); content.Add(new StringContent("original"), "choice", "note.txt");
+        using var accepted = await client.PostAsync("/choice", content);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task NativePasswordPoliciesRejectBeforeHandlersAndRetainCompanionUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

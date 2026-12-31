@@ -69,6 +69,9 @@ var fluentEmailObject = new FileValidator(new Dictionary<string, object[]> { ["a
 var fluentEmailInput = new Dictionary<string, object?> { ["address"] = "a@example.com", ["photo"] = file };
 var passwordObject = new FileValidator(new Dictionary<string, object[]> { ["secret"] = [PasswordValidationRule.Required(PasswordValidationRule.Min(4).MixedCase().Numbers().Symbols())], ["photo"] = ["file"] });
 var passwordInput = new Dictionary<string, object?> { ["secret"] = "Ab1!", ["photo"] = file };
+var anyOfObject = new FileValidator(new Dictionary<string, object[]> { ["choice"] = [new AnyOfValidationRule("integer").Or("file", "min:0")], ["photo"] = ["file"] });
+if (!ReferenceEquals(anyOfObject.Safe(new Dictionary<string, object?> { ["choice"] = file, ["photo"] = file }).Input("choice"), file)) throw new Exception("Packaged AnyOf did not preserve its native upload.");
+if (anyOfObject.Validate(new Dictionary<string, object?> { ["choice"] = "invalid", ["photo"] = file }).Count != 1) throw new Exception("Packaged AnyOf did not enforce its alternatives.");
 if (!ReferenceEquals(passwordObject.Safe(passwordInput).Input("photo"), file)) throw new Exception("Packaged password policy lost its companion upload.");
 passwordInput["secret"] = "abcd"; if (passwordObject.Validate(passwordInput).Get("secret").Length != 3) throw new Exception("Packaged password character checks failed.");
 if (!ReferenceEquals(fluentEmailObject.Safe(fluentEmailInput).Input("photo"), file)) throw new Exception("Packaged fluent email did not retain its companion upload."); fluentEmailInput["address"] = "a@other.com";

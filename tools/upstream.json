@@ -832,6 +832,15 @@
         "src/Illuminate/Validation/Rules/Password.php": "f872c86200fcfc1525eda157250ea1dc89f80e921c7704f535e1668ac6af1083",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
+    },
+    "native-any-of": {
+      "reference": true,
+      "exporter": "export-native-any-of.php",
+      "files": {
+        "tests/Validation/ValidationAnyOfRuleTest.php": "6a9bbf64c214286e422ac469b0d779826c741f5dbe867d8bbf7443fb5139ed39",
+        "src/Illuminate/Validation/Rules/AnyOf.php": "f0a3e62117fd7dba227209e6fbb0639b2d132896291feceba5f2486930b1607f",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
     }
   }
 }
