@@ -17,6 +17,9 @@ public sealed class JsonFieldValidationContext
     internal Func<JsonValidator, IReadOnlyDictionary<string, object?>, MessageBag>? ValidateNativeBranch { get; init; }
     internal Func<JsonValidator, IReadOnlyDictionary<string, object?>, CancellationToken, ValueTask<MessageBag>>? ValidateNativeBranchAsync { get; init; }
     internal Func<JsonValidator, CancellationToken, ValueTask<MessageBag>>? ValidateNestedAsync { get; init; }
+    internal Func<ICurrentPasswordVerifier?>? ResolveCurrentPassword { get; init; }
+    internal Func<JsonValidator, JsonElement, MessageBag>? ValidateJsonBranch { get; init; }
+    internal Func<JsonValidator, JsonElement, CancellationToken, ValueTask<MessageBag>>? ValidateJsonBranchAsync { get; init; }
     internal Func<string[], bool> NativeDistinct { get; }
     internal Func<string, string?[], bool> NativeDateComparison { get; }
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
@@ -69,7 +72,8 @@ public sealed class JsonFieldValidationContext
         if (rule.NativeMessageClass is not null) name = rule.MessageName ?? name;
         return new JsonFieldValidationContext(Attribute, Value, Input, bound, Errors, message => formatNative(name, message, bound, rule.NativeMessageClass),
             validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule, NativeAttribute, NativeDateComparison, NativeDistinct, ExcludeNative, NativeDatabase, nativeClassOverride)
-        { ValidateNativeBranch = ValidateNativeBranch, ValidateNativeBranchAsync = ValidateNativeBranchAsync, ValidateNestedAsync = ValidateNestedAsync };
+        { ValidateNativeBranch = ValidateNativeBranch, ValidateNativeBranchAsync = ValidateNativeBranchAsync, ValidateNestedAsync = ValidateNestedAsync, ResolveCurrentPassword = ResolveCurrentPassword,
+            ValidateJsonBranch = ValidateJsonBranch, ValidateJsonBranchAsync = ValidateJsonBranchAsync };
     }
     internal void FailNative(string name, string message, params string?[] parameters)
     {

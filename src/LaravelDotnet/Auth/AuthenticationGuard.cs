@@ -9,6 +9,7 @@ public sealed partial class AuthenticationGuard(HttpContext context, string? sch
 {
     private bool resolved;
     private ClaimsPrincipal? user;
+    internal string? Scheme => scheme;
     public bool RehashOnLogin { get; set; } = true;
     public bool HasUser => user is not null;
 

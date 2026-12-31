@@ -25,6 +25,29 @@ public sealed class ParameterizedRuleBuilderTests
             if (value.TryGetProperty("$rule", out var name))
             {
                 var properties = value.GetProperty("properties");
+                if (name.GetString() == "CurrentPassword")
+                {
+                    var password = LaravelDotnet.Validation.Rule.CurrentPassword(); var guard = properties.GetProperty("guard");
+                    return guard.ValueKind == JsonValueKind.Null ? password : password.Guard(guard.GetString()!);
+                }
+                if (name.GetString() == "Url")
+                {
+                    var url = LaravelDotnet.Validation.Rule.Url(); var protocols = properties.GetProperty("protocols");
+                    return protocols.ValueKind == JsonValueKind.Null ? url : url.Protocols(protocols.EnumerateArray().Select(item => item.GetString()!).ToArray());
+                }
+                if (name.GetString() == "Uuid")
+                {
+                    var uuid = LaravelDotnet.Validation.Rule.Uuid(); var version = properties.GetProperty("version");
+                    return version.ValueKind == JsonValueKind.Null ? uuid : version.ValueKind == JsonValueKind.String ? uuid.Version(version.GetString()!) : uuid.Version(version.GetInt64());
+                }
+                if (name.GetString() == "Timezone") return LaravelDotnet.Validation.Rule.Timezone(FilePresenceValidationTests.Native(properties.GetProperty("arguments")));
+                if (name.GetString() == "IpAddress")
+                {
+                    var ip = LaravelDotnet.Validation.Rule.Ip(); var version = properties.GetProperty("version");
+                    return version.ValueKind == JsonValueKind.Null ? ip : ip.Version(version.GetInt32());
+                }
+                if (name.GetString() == "Regex") return LaravelDotnet.Validation.Rule.Regex(properties.GetProperty("pattern").GetString()!);
+                if (name.GetString() == "NotRegex") return LaravelDotnet.Validation.Rule.NotRegex(properties.GetProperty("pattern").GetString()!);
                 if (name.GetString() == "Confirmed")
                 {
                     var confirmed = new ConfirmedValidationRule();
@@ -53,9 +76,9 @@ public sealed class ParameterizedRuleBuilderTests
     public void PreservesBuilderArraysAndLegacyStrings(int number, string json)
     {
         using var document = JsonDocument.Parse(json); var row = document.RootElement;
-        var rule = Assert.IsAssignableFrom<IParameterizedValidationRule>(Rule(row.GetProperty("rule")));
-        NativeValidatedOutputTests.Compare(FilePresenceValidationTests.Native(row.GetProperty("array")), rule.ToArray().ToArray(), $"Builder {number}");
-        Assert.Equal(row.GetProperty("text").GetString(), rule.ToString());
+        var rule = Rule(row.GetProperty("rule"));
+        if (row.TryGetProperty("array", out var array)) NativeValidatedOutputTests.Compare(FilePresenceValidationTests.Native(array), Assert.IsAssignableFrom<IParameterizedValidationRule>(rule).ToArray().ToArray(), $"Builder {number}");
+        Assert.Equal(row.GetProperty("text").GetString(), rule!.ToString());
     }
 
     [Theory, MemberData(nameof(Parses))]
@@ -66,7 +89,7 @@ public sealed class ParameterizedRuleBuilderTests
         NativeValidatedOutputTests.Compare(FilePresenceValidationTests.Native(row.GetProperty("expected")[1]), rule.ToArray().Skip(1).ToArray(), $"Parse {number}");
     }
 
-    private static readonly string[] MessageNames = ["accepted_if", "declined_if", "missing_if", "missing_unless", "present_if", "present_unless", "in_array_keys", "missing_with", "missing_with_all", "present_with", "present_with_all", "prohibits", "required_array_keys", "required_with", "required_with_all", "required_without", "required_without_all", "distinct", "confirmed", "in_array", "prohibited_if_accepted", "prohibited_if_declined", "required_if_accepted", "required_if_declined"];
+    private static readonly string[] MessageNames = ["accepted_if", "declined_if", "missing_if", "missing_unless", "present_if", "present_unless", "in_array_keys", "missing_with", "missing_with_all", "present_with", "present_with_all", "prohibits", "required_array_keys", "required_with", "required_with_all", "required_without", "required_without_all", "distinct", "confirmed", "in_array", "prohibited_if_accepted", "prohibited_if_declined", "required_if_accepted", "required_if_declined", "boolean"];
 
     [Theory, MemberData(nameof(Cases))]
     public Task MatchesSourceValidationInBothInputPipelines(int number, string json) => Verify(number, json, asynchronous: false);

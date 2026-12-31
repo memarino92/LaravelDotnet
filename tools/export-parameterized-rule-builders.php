@@ -18,7 +18,7 @@ foreach (glob($argv[1].'/*.php') as $file) {
 function parameterDescriptor($value) {
     if($value instanceof \Illuminate\Validation\NestedRules)return ['$forEach'=>parameterDescriptor(((new \ReflectionProperty($value,'callback'))->getValue($value))())];
     if($value instanceof \Illuminate\Validation\ConditionalRules)return ['$when'=>parameterDescriptor((new \ReflectionProperty($value,'rules'))->getValue($value))];
-    if($value instanceof \Illuminate\Contracts\Validation\ParameterizedRule){
+    if($value instanceof \Illuminate\Contracts\Validation\ParameterizedRule||$value instanceof \Illuminate\Validation\Rules\IpAddress||$value instanceof \Illuminate\Validation\Rules\Regex||$value instanceof \Illuminate\Validation\Rules\NotRegex){
         $properties=[];foreach((new \ReflectionObject($value))->getProperties() as $property)$properties[$property->getName()]=parameterDescriptor($property->getValue($value));
         return ['$rule'=>(new \ReflectionClass($value))->getShortName(),'properties'=>$properties];
     }
@@ -33,7 +33,7 @@ class ParameterCases {
     public string $method=''; public array $cases=[],$builders=[],$parses=[];
     public function __construct(){self::$current=$this;}
     public function stringRule($rule){$text=(string)$rule;$this->builder($rule);return $text;}
-    public function builder($rule){$this->builders[]=['source'=>$this->method,'rule'=>parameterDescriptor($rule),'array'=>$rule->toArray(),'text'=>(string)$rule];}
+    public function builder($rule){$row=['source'=>$this->method,'rule'=>parameterDescriptor($rule),'text'=>(string)$rule];if($rule instanceof \Illuminate\Contracts\Validation\ParameterizedRule)$row['array']=$rule->toArray();$this->builders[]=$row;}
     public static function parse($rule){$parsed=\Illuminate\Validation\ValidationRuleParser::parse($rule);self::$current->parses[]=['source'=>self::$current->method,'rule'=>parameterDescriptor($rule),'expected'=>$parsed];return $parsed;}
     public function assertSame($expected,$actual,...$message){if($expected!==$actual)throw new \RuntimeException('Pinned assertion failed '.$this->method.' '.json_encode([$expected,$actual]));if(is_bool($actual))$this->capture();}
     public function assertTrue($actual,...$message){$this->assertSame(true,$actual);}
@@ -51,9 +51,10 @@ $body=preg_replace('/\(string\) (Rule::.*)(?=\);)/','$this->stringRule($1)',$bod
 $body=str_replace('ValidationRuleParser::parse(', 'ParameterCases::parse(', $body);
 eval('namespace LaravelDotnetReference; use Illuminate\\Translation\\ArrayLoader; use Illuminate\\Translation\\Translator; use Illuminate\\Validation\\Rule; use LaravelDotnetReference\\ParameterValidator as Validator; class OriginalParameterCases extends ParameterCases {'.$body.'}');
 $cases=new OriginalParameterCases;
-$methods=['testConditionalRuleBuilders','testConditionalRulesValidateEscapedValues','testConditionalRuleParametersArePreservedForWildcardAndNestedRules','testArrayKeyRulesValidateEscapedKeys','testAssociativeRuleParametersAreNormalized','testConditionalRulesPreserveScalarSemantics','testDistinctRulesValidateCombinedOptions','testConfirmedRuleValidatesZeroField'];
+$methods=['testSimpleRuleBuilders','testAdditionalRuleBuilders','testFieldAndKeyParametersAreEscaped','testBooleanRuleValidatesStrictly','testConditionalRuleBuilders','testConditionalRulesValidateEscapedValues','testConditionalRuleParametersArePreservedForWildcardAndNestedRules','testArrayKeyRulesValidateEscapedKeys','testAssociativeRuleParametersAreNormalized','testConditionalRulesPreserveScalarSemantics','testDistinctRulesValidateCombinedOptions','testConfirmedRuleValidatesZeroField'];
 foreach($methods as $method){$cases->method=$method;$cases->$method();}
 foreach(['testConditionalRuleParametersArePreserved','testConditionalRuleParametersCannotBypassValidation'] as $method){$methods[]=$method;foreach(OriginalParameterCases::conditionalRuleParametersProvider() as $arguments){$cases->method=$method;$cases->$method(...$arguments);}}
+preg_match_all('/public function (test\w+)\(/',$source,$allMethods);$expectedMethods=$allMethods[1];$executedMethods=$methods;sort($expectedMethods);sort($executedMethods);if($expectedMethods!==$executedMethods)throw new \RuntimeException('The complete builder test class was not replayed.');
 $lists=['excludeWithout','inArrayKeys','missingWith','missingWithAll','presentWith','presentWithAll','prohibits','requiredArrayKeys','requiredWith','requiredWithAll','requiredWithout','requiredWithoutAll'];
 $singles=['excludeWith','inArray','prohibitedIfAccepted','prohibitedIfDeclined','requiredIfAccepted','requiredIfDeclined'];
 $cases->method='fieldAndKeyBuilderMatrix';

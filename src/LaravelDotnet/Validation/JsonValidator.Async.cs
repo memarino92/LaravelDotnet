@@ -14,8 +14,8 @@ public sealed partial class JsonValidator
         return (await RunValidationCore(input, verifier, cancellationToken: cancellationToken).ConfigureAwait(false)).Errors;
     }
 
-    internal async ValueTask<MessageBag> ValidateAsync(JsonElement input, Func<IPresenceVerifier?> resolvePresence, CancellationToken cancellationToken) =>
-        (await RunValidationCore(input, resolvePresence: resolvePresence, cancellationToken: cancellationToken).ConfigureAwait(false)).Errors;
+    internal async ValueTask<MessageBag> ValidateAsync(JsonElement input, Func<IPresenceVerifier?> resolvePresence, CancellationToken cancellationToken, Func<ICurrentPasswordVerifier?>? resolveCurrentPassword = null) =>
+        (await RunValidationCore(input, resolvePresence: resolvePresence, cancellationToken: cancellationToken, resolveCurrentPassword: resolveCurrentPassword).ConfigureAwait(false)).Errors;
 
     public async ValueTask<Dictionary<string, object?>> ValidatedAsync(JsonElement input, bool excludeUnvalidatedArrayKeys = false, CancellationToken cancellationToken = default) =>
         ExtractValidated(await RunValidationCore(input, cancellationToken: cancellationToken).ConfigureAwait(false), excludeUnvalidatedArrayKeys);
@@ -51,11 +51,11 @@ public sealed partial class JsonValidator
     }
 
     internal async ValueTask<MessageBag> ValidateFilesAsync(IReadOnlyDictionary<string, object?> input, IPresenceVerifier? verifier = null,
-        Func<IPresenceVerifier?>? resolvePresence = null, CancellationToken cancellationToken = default)
+        Func<IPresenceVerifier?>? resolvePresence = null, CancellationToken cancellationToken = default, Func<ICurrentPasswordVerifier?>? resolveCurrentPassword = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var projection = JsonSerializer.SerializeToElement(input, FileProjectionOptions);
-        return (await RunValidationCore(projection, verifier, resolvePresence, nativeInput: input, cancellationToken: cancellationToken).ConfigureAwait(false)).Errors;
+        return (await RunValidationCore(projection, verifier, resolvePresence, nativeInput: input, cancellationToken: cancellationToken, resolveCurrentPassword: resolveCurrentPassword).ConfigureAwait(false)).Errors;
     }
 
     internal async ValueTask<Dictionary<string, object?>> ValidatedFilesAsync(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys,

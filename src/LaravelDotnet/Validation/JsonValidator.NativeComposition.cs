@@ -40,6 +40,7 @@ public sealed partial class JsonValidator
         clockConfigured = source.clockConfigured; clock = source.clock;
         timeZoneConfigured = source.timeZoneConfigured; timeZone = source.timeZone;
         presenceVerifier = source.presenceVerifier; nativeDatabaseStringValue = source.nativeDatabaseStringValue;
+        currentPasswordVerifier = source.currentPasswordVerifier;
         after = source.after; afterAsync = source.afterAsync; messages = source.messages;
     }
 

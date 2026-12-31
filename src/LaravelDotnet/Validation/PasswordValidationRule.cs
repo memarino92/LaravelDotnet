@@ -42,12 +42,12 @@ public sealed class PasswordValidationRule(int minimum = 8) : INativeValidationR
     private int compromiseThreshold;
     private bool mixedCase, letters, numbers, symbols;
     private object[] additionalRules = [];
-    /// <summary>Replaces additional constraints with declarations or JsonValidationRule callbacks.</summary>
+    /// <summary>Replaces additional constraints with declarations, supported builders or JsonValidationRule callbacks.</summary>
     public PasswordValidationRule Rules(params object[] rules)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Any(rule => rule is not (string or JsonValidationRule)))
-            throw new ArgumentException("Password constraints must be declarations or JSON validation rules.", nameof(rules));
+        if (rules.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or IParameterizedValidationRule or INativeRuleBundle)))
+            throw new ArgumentException("Password constraints must be declarations, supported builders or JSON validation rules.", nameof(rules));
         additionalRules = (object[])rules.Clone();
         return this;
     }
@@ -146,7 +146,10 @@ public sealed class PasswordValidationRule(int minimum = 8) : INativeValidationR
         if (isSometimes) declarations.Add("sometimes");
         declarations.Add("string"); declarations.Add("min:" + minimum.ToString(CultureInfo.InvariantCulture));
         if (maximum is not null and not 0) declarations.Add("max:" + maximum.Value.ToString(CultureInfo.InvariantCulture));
-        var extra = additionalRules.Select((rule, index) => (Name: rule as string ?? "password_additional_" + index.ToString(CultureInfo.InvariantCulture), Rule: rule as JsonValidationRule)).ToArray();
+        var capturedAdditional = NativeValidationDeclarations.Capture(additionalRules);
+        var nativeDeclarations = declarations.Cast<object>().Concat(capturedAdditional).ToArray();
+        var hasNativeAdditional = capturedAdditional.Any(rule => rule is not (string or JsonValidationRule));
+        var extra = capturedAdditional.Select((rule, index) => (Name: rule as string ?? "password_additional_" + index.ToString(CultureInfo.InvariantCulture), Rule: rule as JsonValidationRule)).ToArray();
         foreach (var rule in extra) declarations.Add(rule.Name);
         var tokens = declarations.ToArray();
         var characterRules = checks.Select(check =>
@@ -192,7 +195,9 @@ public sealed class PasswordValidationRule(int minimum = 8) : INativeValidationR
                 });
             }
         });
-        var jsonChild = new Lazy<JsonValidator>(() => child.WithRuleTokens(tokens));
+        var jsonChild = new Lazy<JsonValidator>(() => hasNativeAdditional
+            ? child.WithNativeCompilation(new Dictionary<string, object?> { ["password"] = nativeDeclarations }, NativeValidationServices.Default)
+            : child.WithRuleTokens(tokens));
         void Validate(JsonFieldValidationContext context, JsonValidator target, bool native)
         {
             var missing = native ? !context.HasNativeValue(context.NativeAttribute) : context.Value.ValueKind == JsonValueKind.Undefined;
@@ -219,7 +224,7 @@ public sealed class PasswordValidationRule(int minimum = 8) : INativeValidationR
             AsyncValidate = (context, token) => ValidateAsync(context, jsonChild.Value, native: false, token),
             BindNative = compiler =>
             {
-                var nativeChild = compiler(tokens.Cast<object>().ToArray(), child).WithNativeProtectedAttributes();
+                var nativeChild = compiler(nativeDeclarations, child).WithNativeProtectedAttributes();
                 return new JsonValidationRule(context => Validate(context, nativeChild, native: true), implicitRule: true)
                 { MessageName = "password", AsyncValidate = (context, token) => ValidateAsync(context, nativeChild, native: true, token) };
             }

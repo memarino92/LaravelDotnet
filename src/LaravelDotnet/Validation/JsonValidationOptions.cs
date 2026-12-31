@@ -24,6 +24,8 @@ public sealed class JsonValidationOptions
 
     /// <summary>The database counter used by exists and unique. Endpoints can resolve a scoped verifier when omitted.</summary>
     public IPresenceVerifier? PresenceVerifier { get; set; }
+    /// <summary>Checks the selected guard's current password. Endpoints resolve a scoped verifier when omitted.</summary>
+    public ICurrentPasswordVerifier? CurrentPasswordVerifier { get; set; }
 
     /// <summary>Callbacks run in registration order after field rules and exclusions, even when rules fail.</summary>
     public IList<Action<JsonValidationContext>> After { get; } = new List<Action<JsonValidationContext>>();
