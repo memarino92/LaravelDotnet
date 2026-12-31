@@ -75,3 +75,5 @@ Callback capture follows `QueueCommandSerializer`: constructors are not called, 
 `batch-dispatch` runs the native batch, SQLite repository and queue fake to observe success/failure callback and event order, chain routing and chain snapshot edits. The chain-next dispatch boundary records the selected command while Laravel performs restoration and option propagation. CLR integration tests cover sync queue execution, nested batches, queued delegates, release/failure accounting, after-response termination, cleanup, async callbacks and reporting.
 
 Regenerate/check both suites with `./tools/fixtures.ps1 -Suite <name> -Php <pinned-php> [-Check]`. PDO SQLite must be enabled for `batch-dispatch`.
+
+[Batch JSON](batch-json.md) exports metadata and callback keys without invoking handlers or exposing captured delegate state.

@@ -3,6 +3,7 @@ using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Bus;
 
+[System.Text.Json.Serialization.JsonConverter(typeof(BatchJsonConverter))]
 public sealed class BatchFake : Batch
 {
     public BatchFake(string id, string name = "", long totalJobs = 0, long pendingJobs = 0, long failedJobs = 0,
