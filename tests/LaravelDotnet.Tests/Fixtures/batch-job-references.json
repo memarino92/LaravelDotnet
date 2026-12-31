@@ -1,0 +1,1644 @@
+{
+    "originalMethods": [
+        "test_batch_may_be_retrieved",
+        "test_with_fake_batch_sets_and_returns_fake",
+        "test_batching_reflects_cancelled_state",
+        "test_batching_returns_false_when_batch_is_finished"
+    ],
+    "cases": [
+        {
+            "source": "test_batch_may_be_retrieved",
+            "events": [
+                {
+                    "op": "call",
+                    "method": "withBatchId",
+                    "arguments": [
+                        "test-batch-id"
+                    ],
+                    "result": {
+                        "type": "self"
+                    },
+                    "state": {
+                        "batchId": "test-batch-id",
+                        "fake": null
+                    }
+                },
+                {
+                    "op": "find",
+                    "id": "test-batch-id",
+                    "result": "test-batch"
+                },
+                {
+                    "op": "call",
+                    "method": "batch",
+                    "arguments": [],
+                    "result": "test-batch",
+                    "state": {
+                        "batchId": "test-batch-id",
+                        "fake": null
+                    }
+                }
+            ]
+        },
+        {
+            "source": "test_with_fake_batch_sets_and_returns_fake",
+            "events": [
+                {
+                    "op": "call",
+                    "method": "withFakeBatch",
+                    "arguments": [
+                        "test-batch-id",
+                        "test-batch-name",
+                        3,
+                        3,
+                        0,
+                        [],
+                        [],
+                        null,
+                        null,
+                        null
+                    ],
+                    "result": [
+                        {
+                            "type": "self"
+                        },
+                        {
+                            "type": "fake-batch",
+                            "state": {
+                                "id": "test-batch-id",
+                                "name": "test-batch-name",
+                                "totalJobs": 3,
+                                "pendingJobs": 3,
+                                "failedJobs": 0,
+                                "failedJobIds": [],
+                                "options": [],
+                                "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                                "cancelledAt": null,
+                                "finishedAt": null
+                            }
+                        }
+                    ],
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    }
+                },
+                {
+                    "op": "call",
+                    "method": "batch",
+                    "arguments": [],
+                    "result": {
+                        "type": "fake-batch",
+                        "state": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    },
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    }
+                },
+                {
+                    "op": "call",
+                    "method": "batch",
+                    "arguments": [],
+                    "result": {
+                        "type": "fake-batch",
+                        "state": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    },
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    }
+                },
+                {
+                    "op": "call",
+                    "method": "batch",
+                    "arguments": [],
+                    "result": {
+                        "type": "fake-batch",
+                        "state": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    },
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    }
+                },
+                {
+                    "op": "call",
+                    "method": "batch",
+                    "arguments": [],
+                    "result": {
+                        "type": "fake-batch",
+                        "state": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    },
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 3,
+                            "pendingJobs": 3,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "source": "test_batching_reflects_cancelled_state",
+            "events": [
+                {
+                    "op": "call",
+                    "method": "withFakeBatch",
+                    "arguments": [
+                        "test-batch-id",
+                        "test-batch-name",
+                        0,
+                        0,
+                        0,
+                        [],
+                        [],
+                        null,
+                        null,
+                        null
+                    ],
+                    "result": [
+                        {
+                            "type": "self"
+                        },
+                        {
+                            "type": "fake-batch",
+                            "state": {
+                                "id": "test-batch-id",
+                                "name": "test-batch-name",
+                                "totalJobs": 0,
+                                "pendingJobs": 0,
+                                "failedJobs": 0,
+                                "failedJobIds": [],
+                                "options": [],
+                                "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                                "cancelledAt": null,
+                                "finishedAt": null
+                            }
+                        }
+                    ],
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 0,
+                            "pendingJobs": 0,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    }
+                },
+                {
+                    "op": "call",
+                    "method": "batching",
+                    "arguments": [],
+                    "result": true,
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 0,
+                            "pendingJobs": 0,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    }
+                },
+                {
+                    "op": "call",
+                    "method": "batch",
+                    "arguments": [],
+                    "result": {
+                        "type": "fake-batch",
+                        "state": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 0,
+                            "pendingJobs": 0,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    },
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 0,
+                            "pendingJobs": 0,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": null
+                        }
+                    }
+                },
+                {
+                    "op": "cancel-fake",
+                    "state": {
+                        "id": "test-batch-id",
+                        "name": "test-batch-name",
+                        "totalJobs": 0,
+                        "pendingJobs": 0,
+                        "failedJobs": 0,
+                        "failedJobIds": [],
+                        "options": [],
+                        "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                        "cancelledAt": "2026-01-31T12:00:00.000000+00:00",
+                        "finishedAt": null
+                    }
+                },
+                {
+                    "op": "call",
+                    "method": "batching",
+                    "arguments": [],
+                    "result": false,
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 0,
+                            "pendingJobs": 0,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": "2026-01-31T12:00:00.000000+00:00",
+                            "finishedAt": null
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "source": "test_batching_returns_false_when_batch_is_finished",
+            "events": [
+                {
+                    "op": "call",
+                    "method": "withFakeBatch",
+                    "arguments": [
+                        "test-batch-id",
+                        "test-batch-name",
+                        0,
+                        0,
+                        0,
+                        [],
+                        [],
+                        null,
+                        null,
+                        {
+                            "type": "date",
+                            "value": "2026-01-31T12:00:00.000000+00:00"
+                        }
+                    ],
+                    "result": [
+                        {
+                            "type": "self"
+                        },
+                        {
+                            "type": "fake-batch",
+                            "state": {
+                                "id": "test-batch-id",
+                                "name": "test-batch-name",
+                                "totalJobs": 0,
+                                "pendingJobs": 0,
+                                "failedJobs": 0,
+                                "failedJobIds": [],
+                                "options": [],
+                                "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                                "cancelledAt": null,
+                                "finishedAt": "2026-01-31T12:00:00.000000+00:00"
+                            }
+                        }
+                    ],
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 0,
+                            "pendingJobs": 0,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": "2026-01-31T12:00:00.000000+00:00"
+                        }
+                    }
+                },
+                {
+                    "op": "call",
+                    "method": "batching",
+                    "arguments": [],
+                    "result": false,
+                    "state": {
+                        "batchId": null,
+                        "fake": {
+                            "id": "test-batch-id",
+                            "name": "test-batch-name",
+                            "totalJobs": 0,
+                            "pendingJobs": 0,
+                            "failedJobs": 0,
+                            "failedJobIds": [],
+                            "options": [],
+                            "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                            "cancelledAt": null,
+                            "finishedAt": "2026-01-31T12:00:00.000000+00:00"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "source": "fake-lifecycle",
+            "freshSame": true,
+            "before": {
+                "id": "lifecycle",
+                "name": "name",
+                "totalJobs": 6,
+                "pendingJobs": 3,
+                "failedJobs": 1,
+                "failedJobIds": [
+                    "failed-1"
+                ],
+                "options": [
+                    {
+                        "key": "allowFailures",
+                        "value": true
+                    },
+                    {
+                        "key": "progress",
+                        "value": [
+                            "callback"
+                        ]
+                    }
+                ],
+                "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                "cancelledAt": null,
+                "finishedAt": null
+            },
+            "after": {
+                "id": "lifecycle",
+                "name": "name",
+                "totalJobs": 6,
+                "pendingJobs": 3,
+                "failedJobs": 1,
+                "failedJobIds": [
+                    "failed-1"
+                ],
+                "options": [
+                    {
+                        "key": "allowFailures",
+                        "value": true
+                    },
+                    {
+                        "key": "progress",
+                        "value": [
+                            "callback"
+                        ]
+                    }
+                ],
+                "createdAt": "2026-01-31T12:00:00.000000+00:00",
+                "cancelledAt": "2026-01-31T12:00:00.000000+00:00",
+                "finishedAt": null
+            },
+            "added": [
+                "one",
+                "two",
+                "three"
+            ],
+            "deleted": true,
+            "counts": {
+                "pendingJobs": 0,
+                "failedJobs": 0
+            },
+            "export": {
+                "id": "lifecycle",
+                "name": "name",
+                "totalJobs": 6,
+                "pendingJobs": 3,
+                "processedJobs": 3,
+                "progress": 50,
+                "failedJobs": 1,
+                "options": {
+                    "allowFailures": true,
+                    "progress": [
+                        "callback"
+                    ]
+                },
+                "createdAt": {
+                    "type": "date",
+                    "value": "2026-01-31T12:00:00.000000+00:00"
+                },
+                "cancelledAt": {
+                    "type": "date",
+                    "value": "2026-01-31T12:00:00.000000+00:00"
+                },
+                "finishedAt": null
+            }
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": -1,
+            "failed": -1,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": -1,
+            "failed": 0,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": -1,
+            "failed": 1,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 0,
+            "failed": -1,
+            "processed": -1,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 0,
+            "failed": 0,
+            "processed": -1,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 0,
+            "failed": 1,
+            "processed": -1,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 1,
+            "failed": -1,
+            "processed": -2,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 1,
+            "failed": 0,
+            "processed": -2,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 1,
+            "failed": 1,
+            "processed": -2,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 2,
+            "failed": -1,
+            "processed": -3,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 2,
+            "failed": 0,
+            "processed": -3,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 2,
+            "failed": 1,
+            "processed": -3,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 7,
+            "failed": -1,
+            "processed": -8,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 7,
+            "failed": 0,
+            "processed": -8,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": -1,
+            "pending": 7,
+            "failed": 1,
+            "processed": -8,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": -1,
+            "failed": -1,
+            "processed": 1,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": -1,
+            "failed": 0,
+            "processed": 1,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": -1,
+            "failed": 1,
+            "processed": 1,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 0,
+            "failed": -1,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 0,
+            "failed": 0,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 0,
+            "failed": 1,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 1,
+            "failed": -1,
+            "processed": -1,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 1,
+            "failed": 0,
+            "processed": -1,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 1,
+            "failed": 1,
+            "processed": -1,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 2,
+            "failed": -1,
+            "processed": -2,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 2,
+            "failed": 0,
+            "processed": -2,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 2,
+            "failed": 1,
+            "processed": -2,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 7,
+            "failed": -1,
+            "processed": -7,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 7,
+            "failed": 0,
+            "processed": -7,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 0,
+            "pending": 7,
+            "failed": 1,
+            "processed": -7,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": -1,
+            "failed": -1,
+            "processed": 2,
+            "progress": 200,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": -1,
+            "failed": 0,
+            "processed": 2,
+            "progress": 200,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": -1,
+            "failed": 1,
+            "processed": 2,
+            "progress": 200,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 0,
+            "failed": -1,
+            "processed": 1,
+            "progress": 100,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 0,
+            "failed": 0,
+            "processed": 1,
+            "progress": 100,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 0,
+            "failed": 1,
+            "processed": 1,
+            "progress": 100,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 1,
+            "failed": -1,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 1,
+            "failed": 0,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 1,
+            "failed": 1,
+            "processed": 0,
+            "progress": 0,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 2,
+            "failed": -1,
+            "processed": -1,
+            "progress": -100,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 2,
+            "failed": 0,
+            "processed": -1,
+            "progress": -100,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 2,
+            "failed": 1,
+            "processed": -1,
+            "progress": -100,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 7,
+            "failed": -1,
+            "processed": -6,
+            "progress": -600,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 7,
+            "failed": 0,
+            "processed": -6,
+            "progress": -600,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 1,
+            "pending": 7,
+            "failed": 1,
+            "processed": -6,
+            "progress": -600,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": -1,
+            "failed": -1,
+            "processed": 4,
+            "progress": 133,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": -1,
+            "failed": 0,
+            "processed": 4,
+            "progress": 133,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": -1,
+            "failed": 1,
+            "processed": 4,
+            "progress": 133,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 0,
+            "failed": -1,
+            "processed": 3,
+            "progress": 100,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 0,
+            "failed": 0,
+            "processed": 3,
+            "progress": 100,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 0,
+            "failed": 1,
+            "processed": 3,
+            "progress": 100,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 1,
+            "failed": -1,
+            "processed": 2,
+            "progress": 67,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 1,
+            "failed": 0,
+            "processed": 2,
+            "progress": 67,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 1,
+            "failed": 1,
+            "processed": 2,
+            "progress": 67,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 2,
+            "failed": -1,
+            "processed": 1,
+            "progress": 33,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 2,
+            "failed": 0,
+            "processed": 1,
+            "progress": 33,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 2,
+            "failed": 1,
+            "processed": 1,
+            "progress": 33,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 7,
+            "failed": -1,
+            "processed": -4,
+            "progress": -133,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 7,
+            "failed": 0,
+            "processed": -4,
+            "progress": -133,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 3,
+            "pending": 7,
+            "failed": 1,
+            "processed": -4,
+            "progress": -133,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": -1,
+            "failed": -1,
+            "processed": 9,
+            "progress": 113,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": -1,
+            "failed": 0,
+            "processed": 9,
+            "progress": 113,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": -1,
+            "failed": 1,
+            "processed": 9,
+            "progress": 113,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 0,
+            "failed": -1,
+            "processed": 8,
+            "progress": 100,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 0,
+            "failed": 0,
+            "processed": 8,
+            "progress": 100,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 0,
+            "failed": 1,
+            "processed": 8,
+            "progress": 100,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 1,
+            "failed": -1,
+            "processed": 7,
+            "progress": 88,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 1,
+            "failed": 0,
+            "processed": 7,
+            "progress": 88,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 1,
+            "failed": 1,
+            "processed": 7,
+            "progress": 88,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 2,
+            "failed": -1,
+            "processed": 6,
+            "progress": 75,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 2,
+            "failed": 0,
+            "processed": 6,
+            "progress": 75,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 2,
+            "failed": 1,
+            "processed": 6,
+            "progress": 75,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 7,
+            "failed": -1,
+            "processed": 1,
+            "progress": 13,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 7,
+            "failed": 0,
+            "processed": 1,
+            "progress": 13,
+            "hasFailures": false,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-status-values",
+            "total": 8,
+            "pending": 7,
+            "failed": 1,
+            "processed": 1,
+            "progress": 13,
+            "hasFailures": true,
+            "finished": false,
+            "cancelled": false,
+            "canceled": false
+        },
+        {
+            "source": "batch-option-values",
+            "option": null,
+            "allowsFailures": false,
+            "progress": false,
+            "then": false,
+            "catch": false,
+            "failure": false,
+            "finally": false
+        },
+        {
+            "source": "batch-option-values",
+            "option": false,
+            "allowsFailures": false,
+            "progress": false,
+            "then": false,
+            "catch": false,
+            "failure": false,
+            "finally": false
+        },
+        {
+            "source": "batch-option-values",
+            "option": true,
+            "allowsFailures": true,
+            "progress": true,
+            "then": true,
+            "catch": true,
+            "failure": true,
+            "finally": true
+        },
+        {
+            "source": "batch-option-values",
+            "option": 0,
+            "allowsFailures": false,
+            "progress": false,
+            "then": false,
+            "catch": false,
+            "failure": false,
+            "finally": false
+        },
+        {
+            "source": "batch-option-values",
+            "option": 1,
+            "allowsFailures": false,
+            "progress": true,
+            "then": true,
+            "catch": true,
+            "failure": true,
+            "finally": true
+        },
+        {
+            "source": "batch-option-values",
+            "option": "0",
+            "allowsFailures": false,
+            "progress": false,
+            "then": false,
+            "catch": false,
+            "failure": false,
+            "finally": false
+        },
+        {
+            "source": "batch-option-values",
+            "option": "true",
+            "allowsFailures": false,
+            "progress": true,
+            "then": true,
+            "catch": true,
+            "failure": true,
+            "finally": true
+        },
+        {
+            "source": "batch-option-values",
+            "option": [],
+            "allowsFailures": false,
+            "progress": false,
+            "then": false,
+            "catch": false,
+            "failure": false,
+            "finally": false
+        },
+        {
+            "source": "batch-option-values",
+            "option": [
+                "callback"
+            ],
+            "allowsFailures": false,
+            "progress": true,
+            "then": true,
+            "catch": true,
+            "failure": true,
+            "finally": true
+        },
+        {
+            "source": "updated-count-values",
+            "pending": -1,
+            "failed": -1,
+            "all": true
+        },
+        {
+            "source": "updated-count-values",
+            "pending": -1,
+            "failed": 0,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": -1,
+            "failed": 1,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": -1,
+            "failed": 7,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 0,
+            "failed": -1,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 0,
+            "failed": 0,
+            "all": true
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 0,
+            "failed": 1,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 0,
+            "failed": 7,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 1,
+            "failed": -1,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 1,
+            "failed": 0,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 1,
+            "failed": 1,
+            "all": true
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 1,
+            "failed": 7,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 7,
+            "failed": -1,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 7,
+            "failed": 0,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 7,
+            "failed": 1,
+            "all": false
+        },
+        {
+            "source": "updated-count-values",
+            "pending": 7,
+            "failed": 7,
+            "all": true
+        }
+    ]
+}

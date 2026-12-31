@@ -2026,6 +2026,20 @@
         "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
         "illuminate/queue/InteractsWithQueue.php": "a42dd086413edf7f9dc19df62c4c60a99902a27ac39f6e55c15773500c6c9615"
       }
+    },
+    "batch-job-references": {
+      "reference": true,
+      "exporter": "export-batch-job-references.php",
+      "files": {
+        "tests/Bus/BusBatchableTest.php": "29d40fbe8d26675e2939c21a4c846c799a1f5b34a553713071b4a68567ac9777"
+      },
+      "installedFiles": {
+        "illuminate/bus/Batchable.php": "28170f49d2ccec0b20319f5e23a970d9af37607bec040ee51d59e66d46fe6e4a",
+        "illuminate/bus/BatchRepository.php": "2bb2f2924d7e14cb97dc426d054f89470901638947ea5db7bbda5fde8c7e22e8",
+        "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb",
+        "illuminate/support/Testing/Fakes/BatchFake.php": "6facaa7436fa53cde6ea0313ae60e6e0374a3d1364c22b654653a5c5d37e54c4",
+        "illuminate/bus/UpdatedBatchJobCounts.php": "26bac08575c48c3cc4c5f95be8c86fc06a1079c4934c95fe95bc7221566b1139"
+      }
     }
   }
 }

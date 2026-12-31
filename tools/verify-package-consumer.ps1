@@ -116,6 +116,13 @@ var throttledCommand = new PackagedThrottledCommand();
 throttledCommand.Through(new LaravelDotnet.Queue.Middleware.ThrottlesExceptions(1, 60).By("package-throttle").Backoff(1).Report());
 syncDriver.Push(throttledCommand); syncDriver.Push(throttledCommand);
 if (packagedQueueReports.Count != 1 || !rateJobs[^1].IsReleased || rateJobs[^1].HasFailed) throw new Exception("Packaged exception throttling failed.");
+var batchCommand = new PackagedBatchCommand().WithBatchId("real-batch");
+var (batchSelf, packagedBatch) = batchCommand.WithFakeBatch(id: "package-batch", totalJobs: 3, pendingJobs: 3);
+packagedBatch.Add(new[] { "one", "two" });
+if (!ReferenceEquals(batchSelf, batchCommand) || !ReferenceEquals(packagedBatch, batchCommand.Batch()) || !batchCommand.Batching() || packagedBatch.TotalJobs != 5 || packagedBatch.PendingJobs != 3 || batchCommand.BatchId != "real-batch") throw new Exception("Packaged batch references or fake accounting failed.");
+var batchCopy = (PackagedBatchCommand)new QueueCommandSerializer().Capture(batchCommand).Restore();
+packagedBatch.Cancel();
+if (batchCommand.Batching() || !batchCopy.Batching() || batchCopy.FakeBatch!.Added.Count != 2) throw new Exception("Packaged batch capture lost independent fake state.");
 var overlapStore = syncScope.ServiceProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>();
 var overlapMiddleware = new LaravelDotnet.Queue.Middleware.WithoutOverlapping("package").Shared().ReleaseAfter(9);
 var overlapCommand = new PackagedInteractionCommand().WithFakeQueueInteractions(); var overlapLease = overlapStore.Lock(overlapMiddleware.GetLockKey(overlapCommand));
@@ -369,6 +376,7 @@ if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validati
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
+sealed class PackagedBatchCommand : IBatchable { public string? BatchId { get; set; } public BatchFake? FakeBatch { get; set; } }
 sealed class PackagedThrottledCommand : Queueable, IShouldQueue, IInteractsWithQueue { public QueueJob? Job { get; set; } public void Handle() => throw new InvalidOperationException("throttled"); }
 sealed class PackagedSyncTrace { public int Value; public List<string> Steps = []; }
 sealed class PackagedSyncCommand : Queueable, IShouldQueue, IInteractsWithQueue
