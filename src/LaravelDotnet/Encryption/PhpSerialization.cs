@@ -82,7 +82,7 @@ internal static class PhpSerialization
                 case PhpEnum enumeration:
                     var enumName = Utf8.GetBytes(enumeration.ClassName + ":" + enumeration.CaseName);
                     Text("E:" + enumName.Length.ToString(CultureInfo.InvariantCulture) + ":\""); output.Write(enumName); Text("\";"); break;
-                case PhpArray array: Text("a:"); WriteEntries(array.ToArray(), objectProperties: false); break;
+                case PhpValueArray array: Text("a:"); WriteEntries(array.ToArray(), objectProperties: false); break;
                 case IEnumerable entries:
                     Text("a:");
                     WriteEntries(Arr.IterableEntries(entries).Select(entry => new KeyValuePair<object, object?>(NormalizeKey(entry.Key), entry.Value)).ToArray(), objectProperties: false); break;

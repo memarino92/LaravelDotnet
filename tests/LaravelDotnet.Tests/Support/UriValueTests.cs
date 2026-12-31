@@ -16,17 +16,24 @@ public sealed class UriValueTests
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "uri-values.json")));
         foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
     }
-    private static object? Decode(JsonElement value) => value.ValueKind switch
+    internal static object? Decode(JsonElement value) => value.ValueKind switch
     {
         JsonValueKind.Null => null,
         JsonValueKind.True => true,
         JsonValueKind.False => false,
-        JsonValueKind.Number => value.GetInt64(),
+        JsonValueKind.Number => value.TryGetInt64(out var integer) ? (object)integer : value.GetDouble(),
+        JsonValueKind.Object when value.GetProperty("type").GetString() == "array" => value.GetProperty("entries").EnumerateArray().ToDictionary(entry => entry.GetProperty("key").GetString()!, entry => Decode(entry.GetProperty("value")), StringComparer.Ordinal),
         _ => DecodeBytes(Convert.FromBase64String(value.GetProperty("raw").GetString()!)),
     };
     private static object DecodeBytes(byte[] value) { try { return new UTF8Encoding(false, true).GetString(value); } catch (DecoderFallbackException) { return value; } }
-    private static object? Invoke(UriValue uri, string method, object?[] arguments) => method switch
+    internal static object? Invoke(UriValue uri, string method, object?[] arguments) => method switch
     {
+        "query" => uri.Query(),
+        "withQuery" => uri.WithQuery((Dictionary<string, object?>)arguments[0]!, arguments.Length < 2 || (bool)arguments[1]!),
+        "replaceQuery" => uri.ReplaceQuery((Dictionary<string, object?>)arguments[0]!),
+        "withQueryIfMissing" => uri.WithQueryIfMissing((Dictionary<string, object?>)arguments[0]!),
+        "withoutQuery" => uri.WithoutQuery(arguments[0] is string key ? [key] : ((Dictionary<string, object?>)arguments[0]!).Values.Cast<string>().ToArray()),
+        "pushOntoQuery" => uri.PushOntoQuery((string)arguments[0]!, arguments[1]),
         "authority" => uri.Authority(),
         "scheme" => uri.Scheme(),
         "user" => uri.User(arguments.Length > 0 && (bool)arguments[0]!),
@@ -56,12 +63,13 @@ public sealed class UriValueTests
         "withUser" => uri.WithUser((string?)arguments[0], arguments.Length > 1 ? (string?)arguments[1] : null),
         _ => throw new InvalidOperationException("Unknown URI reference operation: " + method),
     };
-    private static void Compare(JsonElement expected, object? actual, string context)
+    internal static void Compare(JsonElement expected, object? actual, string context)
     {
         if (expected.ValueKind == JsonValueKind.Null) { Assert.True(actual is null, context + ": expected null, actual " + actual); return; }
         if (expected.ValueKind is JsonValueKind.True or JsonValueKind.False) { Assert.Equal(expected.GetBoolean(), actual); return; }
-        if (expected.ValueKind == JsonValueKind.Number) { Assert.Equal(expected.GetInt64(), Convert.ToInt64(actual, CultureInfo.InvariantCulture)); return; }
+        if (expected.ValueKind == JsonValueKind.Number) { Assert.Equal(expected.GetDouble(), Convert.ToDouble(actual, CultureInfo.InvariantCulture)); return; }
         var type = expected.GetProperty("type").GetString();
+        if (type == "uri-query") { Compare(JsonSerializer.SerializeToElement(new { type = "bytes", raw = expected.GetProperty("raw").GetString() }), Assert.IsType<UriQueryString>(actual).Value(), context); return; }
         if (type == "uri") { Snapshot(expected.GetProperty("snapshot"), Assert.IsAssignableFrom<UriValue>(actual)); return; }
         if (type is "bytes" or "stringable")
         {

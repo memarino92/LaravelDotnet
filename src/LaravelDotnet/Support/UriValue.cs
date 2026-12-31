@@ -12,7 +12,7 @@ namespace LaravelDotnet.Support;
 
 // Laravel Uri and League URI component conventions. See LICENSE.laravel.md and LICENSE.uri.md.
 [JsonConverter(typeof(UriValueJsonConverter))]
-public class UriValue : IHtmlable, IHtmlContent, IJsonSerializable
+public partial class UriValue : IHtmlable, IHtmlContent, IJsonSerializable
 {
     private static readonly UTF8Encoding Utf8 = new(false, true);
     private sealed record SchemeInfo(long? Port, string Type, bool Special);
@@ -236,6 +236,7 @@ public class UriValue : IHtmlable, IHtmlContent, IJsonSerializable
     public string Path() => parts.Path.Trim('/') is { Length: > 0 } path ? path : "/";
     public string RawPath => parts.Path;
     public string? RawQuery => parts.Query;
+    public UriQueryString Query() => new(this);
     public Collection PathSegments() => new(Path() == "/" ? Array.Empty<string>() : Path().Split('/'));
     public string? Fragment() => parts.Fragment;
     public UriValue WithScheme(string scheme) => Change(parts with { Scheme = Raw(scheme) });
@@ -263,7 +264,7 @@ public class UriValue : IHtmlable, IHtmlContent, IJsonSerializable
     public bool IsNotEmpty() => !IsEmpty();
     public byte[] DecodeUtf8()
     {
-        var value = Value(); if (parts.Query is null or "" || !parts.Query.Split('&').Any(pair => pair.Length > 0 && pair[0] != '=')) return Utf8.GetBytes(value);
+        var value = Value(); if (parts.Query is null or "" || Query().ToArrayUtf8().Count == 0) return Utf8.GetBytes(value);
         var bytes = new List<byte>(); var query = parts.Query;
         for (var index = 0; index < query.Length; index++)
         {

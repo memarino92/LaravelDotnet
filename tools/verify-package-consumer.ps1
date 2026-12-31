@@ -51,6 +51,10 @@ finally { VarDumper.SetHandler(oldDumpHandler); }
 {
     var packagedUri = Str.Of("https://EXAMPLE.com:443/a?x=1#f").ToUri();
     if (packagedUri.Origin() != "https://example.com" || packagedUri.WithPath("b").WithoutFragment().Value() != "https://example.com/b?x=1" || packagedUri.Path() != "a") throw new Exception("Packaged URI values lost schemes, normalization or immutable component changes.");
+    var queryUri = packagedUri.WithQuery(new Dictionary<string, object?> { ["tags"] = new[] { "first" }, ["filter.role"] = "developer" }).PushOntoQuery("tags", new[] { "first", "second" }).WithoutQuery("x");
+    if (queryUri.Query().Get("filter.role") is not "developer" || queryUri.Query().Array("tags").Count != 2 || packagedUri.Query().Integer("x") != 1) throw new Exception("Packaged URI query access or immutable nested updates failed.");
+    var binaryQuery = queryUri.ReplaceQuery(new PhpValueArray { [new byte[] { 0xff }] = new byte[] { 0xfe } });
+    if (binaryQuery.RawQuery != "%FF=%FE" || !((byte[])binaryQuery.Query().ToArrayUtf8()[new byte[] { 0xff }]!).SequenceEqual(new byte[] { 0xfe })) throw new Exception("Packaged URI query binary keys or values were lost.");
     if (System.Text.Json.JsonSerializer.Deserialize<UriValue>(System.Text.Json.JsonSerializer.Serialize(packagedUri))!.Value() != packagedUri.Value()) throw new Exception("Packaged URI JSON conversion failed.");
 }
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");

@@ -157,6 +157,7 @@ public static partial class Arr
 
     internal static object? Copy(object? value)
     {
+        if (value is byte[] bytes) return bytes.ToArray();
         if (value is IReadOnlyDictionary<string, object?> map)
             return CopyMap(map);
         if (value is IDictionary dictionary)

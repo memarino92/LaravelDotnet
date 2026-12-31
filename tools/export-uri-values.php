@@ -7,6 +7,8 @@ if (hash_file('sha256',(new \ReflectionClass(\Illuminate\Support\Uri::class))->g
 if (\Composer\InstalledVersions::getReference('league/uri') !== $manifest['dependencies']['league-uri']['commit']) throw new \RuntimeException('Installed League URI differs from pin.');
 $events=[]; $depth=0;
 function native($value) {
+    if ($value instanceof \Closure && isset($GLOBALS['queryCallbacks'][$value])) return ['type'=>'callback','calls'=>$GLOBALS['queryCallbacks'][$value]];
+    if ($value instanceof \Illuminate\Support\UriQueryString) return ['type'=>'uri-query','id'=>spl_object_id($value),'raw'=>base64_encode($value->value())];
     if ($value instanceof \Illuminate\Support\Uri) return ['type'=>'uri','id'=>spl_object_id($value),'snapshot'=>snapshot($value)];
     if ($value instanceof \Illuminate\Support\Stringable) return ['type'=>'stringable','raw'=>base64_encode((string)$value)];
     if (is_string($value)) return ['type'=>'bytes','raw'=>base64_encode($value)];
@@ -28,6 +30,16 @@ function snapshot($uri) {
 }
 function observe($receiver,$method,$arguments,$invoke) {
     $record=$GLOBALS['depth']++ === 0;
+    if (($GLOBALS['uriQueryReplay'] ?? false) && array_any(array_keys($arguments),fn($key)=>is_string($key))) {
+        $reflection=new \ReflectionMethod($receiver instanceof \Illuminate\Support\UriQueryString ? \Illuminate\Support\UriQueryString::class : \Illuminate\Support\Uri::class,$method);
+        $ordered=[];
+        foreach ($reflection->getParameters() as $index=>$parameter) {
+            if (array_key_exists($index,$arguments)) $ordered[]=$arguments[$index];
+            elseif (array_key_exists($parameter->getName(),$arguments)) $ordered[]=$arguments[$parameter->getName()];
+            else $ordered[]=$parameter->getDefaultValue();
+        }
+        $arguments=$ordered;
+    }
     try {
         $result=$invoke();
         if ($record) $GLOBALS['events'][]=['op'=>'call','id'=>spl_object_id($receiver),'method'=>$method,'arguments'=>array_map(native(...),$arguments),'result'=>native($result)];
@@ -50,6 +62,7 @@ class ObservedUriBase extends \Illuminate\Support\Uri {
     }
 }
 $names=['authority','scheme','user','password','host','port','origin','path','pathSegments','fragment','withScheme','withUser','withHost','withPort','withPath','withFragment','withoutFragment','toStringable','toHtml','decode','value','toString','isEmpty','isNotEmpty','jsonSerialize','__toString'];
+if ($uriQueryReplay ?? false) $names=[...$names,'query','withQuery','withQueryIfMissing','pushOntoQuery','withoutQuery','replaceQuery'];
 $declaration='namespace LaravelDotnetReference; class ObservedUri extends ObservedUriBase {';
 foreach ($names as $name) {
     $reflection=new \ReflectionMethod(\Illuminate\Support\Uri::class,$name); $return='';
@@ -58,6 +71,7 @@ foreach ($names as $name) {
         $return=': '.($type->allowsNull() ? '?' : '').(!$type->isBuiltin() && !in_array($typeName,['static','self','parent'],true) ? '\\' : '').$typeName;
     }
     $args=$name==='__toString' ? '' : '...$arguments'; $invoke=$args==='' ? '[]' : '$arguments';
+    if ($name === 'query') { $declaration.='public function query(): \Illuminate\Support\UriQueryString { return observe($this,"query",[],fn()=>new ObservedQuery($this)); }'; continue; }
     $declaration.='public function '.$name.'('.$args.')'.$return.' { return observe($this,"'.$name.'",'.$invoke.',fn()=>parent::'.$name.'(...'.$invoke.')); }';
 }
 $declaration.='}';eval($declaration);
@@ -75,6 +89,7 @@ $trait=str_replace("include_once dirname(__DIR__).'/Fixtures/Enums.php';", "incl
 file_put_contents($argv[1].'/ReplayUriTrait.php',$trait); require $argv[1].'/ReplayUriTrait.php';
 $source=str_replace('use Illuminate\\Support\\Uri;', 'use LaravelDotnetReference\\ObservedUri as Uri;',file_get_contents($argv[1].'/SupportUriTest.php'));
 file_put_contents($argv[1].'/ReplayUriTest.php',$source); require $argv[1].'/ReplayUriTest.php';
+if ($uriQueryReplay ?? false) return;
 $methods=['test_is_empty_and_is_not_empty','test_origin','test_without_fragment','test_without_fragment_on_uri_without_fragment','test_to_stringable','test_path_segments','test_backslashes_delimiting_the_authority_are_parsed_like_browsers','test_backslashes_outside_the_authority_are_not_normalized','test_backslashes_in_non_special_scheme_authority_are_not_normalized'];
 $cases=[];
 foreach ($methods as $method) {
