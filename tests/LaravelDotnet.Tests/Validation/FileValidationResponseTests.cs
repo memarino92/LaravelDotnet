@@ -15,6 +15,25 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task MembershipBuilderFiltersPreserveQuotedPipesAndAcceptedUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/membership-object", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted); Assert.Equal("red|blue", input.Input("choice"));
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("photo")); using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted); return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["choice"] = ["required", new InRule("red|blue", "green"), new NotInRule("green")], ["photo"] = ["required", "file"] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("green"), "choice"); bad.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var rejected = await client.PostAsync("/membership-object", bad); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls);
+        Assert.Equal(new[] { "The selected choice is invalid." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["choice"]);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("red|blue"), "choice"); good.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var accepted = await client.PostAsync("/membership-object", good); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task ConditionalObjectsRefreshForEachRequestAndPreserveUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

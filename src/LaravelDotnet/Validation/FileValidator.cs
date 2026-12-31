@@ -196,9 +196,17 @@ internal sealed partial class FilePolicy
 
     private static IEnumerable<Constraint> PrepareConstraint(Constraint rule)
     {
-        if (rule.StringRule is not { } conditional) { yield return rule; yield break; }
-        var declaration = conditional.ToString();
-        if (declaration.Length > 0) yield return new Constraint(declaration, []);
+        if (rule.StringRule is not { } stringRule) { yield return rule; yield break; }
+        var declaration = stringRule.ToString();
+        if (declaration.Length == 0) yield break;
+        var colon = declaration.IndexOf(':');
+        var name = colon < 0 ? declaration : declaration[..colon];
+        if (name is "in" or "not_in")
+        {
+            var parameters = JsonValidator.ParseNativeCustomParameters(declaration[(colon + 1)..]);
+            yield return new Constraint(name, parameters.Select(value => value ?? "").ToArray(), Membership: new JsonValidator.MembershipRule(name == "not_in", parameters));
+        }
+        else yield return new Constraint(name, []);
     }
 
     public void Validate(JsonFieldValidationContext context) => Validate(context, constraints);

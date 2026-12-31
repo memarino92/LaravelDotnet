@@ -740,6 +740,20 @@
         "src/Illuminate/Validation/Rules/ExcludeIf.php": "d9403f179036a6bba3f1b72346d8751786cb40cc78fbff2fc025d670ed9c02dd",
         "src/Illuminate/Validation/Rules/ExcludeUnless.php": "5c6bba50afe2b7e2e1ff42847d17c0fcc0f24800d52265c3f76beb3a46f334a5"
       }
+    },
+    "native-membership-builders": {
+      "reference": true,
+      "exporter": "export-native-membership-builders.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26",
+        "tests/Validation/ValidationInRuleTest.php": "4efb3e2378306e16e0656301b25e3629d5f7ad48707c9a13387fd69d51985739",
+        "tests/Validation/ValidationNotInRuleTest.php": "24a6b075e340a2ffb0de8c7dfc7f8c2accfd6f94230ec1788c3edac4c650fe79",
+        "tests/Validation/Fixtures/Values.php": "91314377f3e3ecda5579aed8456dcd9f45715a66f9922bbf4c06059f7106d332",
+        "tests/Validation/Fixtures/Enums.php": "ec11cc8368cf73b2e4a60d02a0a35f1a00a99ce3739f63e8f38213e95cbdfa32",
+        "src/Illuminate/Validation/Rules/In.php": "8a815828eb7639e772a73d21e8d27af20c47d9b84a975768fe563d4f4bf58eff",
+        "src/Illuminate/Validation/Rules/NotIn.php": "46aa1a041aefae9e24673bff5d5c303083d9c7781afbdf8d02512f6585c6a98d"
+      }
     }
   }
 }
