@@ -442,5 +442,13 @@
   {
     "method": "ToBoolean",
     "php": "toBoolean"
+  },
+  {
+    "method": "Explode",
+    "php": "explode"
+  },
+  {
+    "method": "Split",
+    "php": "split"
   }
 ]
