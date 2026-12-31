@@ -66,6 +66,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Synchronous queue](docs/synchronous-queue.md) | Immediate job execution, snapshots, lifecycle events, failure hooks and transaction callbacks |
+| [Missing queued models](docs/queue-model-restoration.md) | Restoration delete/fail policy and inherited queue attributes |
 | [Queued job middleware](docs/queued-job-middleware.md) | Ordered async stages, mapped job context and unique-lock release timing |
 | [Queueable options](docs/queueable-options.md) | Chain defaults, message groups, deduplicators and middleware options |
 | [Job interactions](docs/queue-interactions.md) | Release backoff, manual failures and fake interaction assertions |

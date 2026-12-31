@@ -92,6 +92,9 @@ var syncDriver = syncScope.ServiceProvider.GetRequiredService<SyncQueue>();
 var syncCommand = new PackagedSyncCommand { Value = 42 };
 syncCommand.Through(typeof(PackagedSyncMiddleware));
 if (!Equals(syncDriver.Push(syncCommand), 0) || syncTrace.Value != 42 || syncCommand.Value != 42 || syncDriver.Size() != 0 || !syncTrace.Steps.SequenceEqual(new[] { "before", "handled", "after" })) throw new Exception("Packaged synchronous command execution failed.");
+var missingModelJob = new PackagedMissingModelJob();
+await new CallQueuedHandler(syncScope.ServiceProvider).CallAsync(missingModelJob, new PackagedMissingModelSnapshot());
+if (!missingModelJob.IsDeleted || missingModelJob.HasFailed) throw new Exception("Packaged missing-model restoration policy failed.");
 var packagedBusQueue = new PackagedBusQueue();
 using var packagedBusServices = new ServiceCollection().AddSingleton(new PackagedBusDependency()).AddLaravelBus(options =>
 {
@@ -342,6 +345,12 @@ sealed class PackagedSyncCommand : Queueable, IShouldQueue
 sealed class PackagedSyncMiddleware(PackagedSyncTrace trace) : IQueueMiddleware
 {
     public async ValueTask<object?> HandleAsync(object command, QueueNext next) { trace.Steps.Add("before"); var result = await next(command); trace.Steps.Add("after"); return result; }
+}
+sealed class PackagedMissingModelJob : FakeJob { public override Dictionary<string, object?> Payload => new() { ["deleteWhenMissingModels"] = true }; }
+sealed class PackagedMissingModelSnapshot : IQueueCommandSnapshot
+{
+    public Type CommandType => typeof(PackagedSyncCommand); public string Body => "package-test";
+    public object Restore() => throw new LaravelDotnet.Database.Eloquent.ModelNotFoundException(typeof(PackagedSyncCommand));
 }
 sealed class PackagedBusCommand { }
 sealed class PackagedBusDependency { public string Value => "handled"; }

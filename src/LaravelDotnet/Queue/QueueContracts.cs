@@ -19,6 +19,8 @@ public sealed class ConnectionAttribute(object connection) : Attribute { public 
 [AttributeUsage(AttributeTargets.Class, Inherited = true)]
 public sealed class QueueAttribute(object queue) : Attribute { public string Queue { get; } = QueueOption.Required(queue); }
 [AttributeUsage(AttributeTargets.Class, Inherited = true)]
+public sealed class DeleteWhenMissingModelsAttribute : Attribute { }
+[AttributeUsage(AttributeTargets.Class, Inherited = true)]
 public sealed class DelayAttribute(double seconds) : Attribute { public double Seconds { get; } = seconds; }
 
 /// <summary>Queue options independent of the IShouldQueue dispatch marker.</summary>

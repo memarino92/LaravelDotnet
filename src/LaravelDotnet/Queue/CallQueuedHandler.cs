@@ -2,6 +2,8 @@ using System.Collections;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using LaravelDotnet.Bus;
+using LaravelDotnet.Database.Eloquent;
+using LaravelDotnet.Support;
 using LaravelDotnet.Pipeline;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -20,7 +22,15 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
     public async ValueTask CallAsync(QueueJob job, IQueueCommandSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(job); ArgumentNullException.ThrowIfNull(snapshot);
-        var command = snapshot.Restore(); job.ResolvedJob = command;
+        object command;
+        try { command = snapshot.Restore(); }
+        catch (ModelNotFoundException error)
+        {
+            if (Arr.Truthy(job.Payload.GetValueOrDefault("deleteWhenMissingModels"))) job.Delete();
+            else job.Fail(error);
+            return;
+        }
+        job.ResolvedJob = command;
         if (command is IInteractsWithQueue aware) aware.Job = job;
         var released = false;
         var untilProcessing = command is IShouldBeUniqueUntilProcessing;

@@ -28,7 +28,7 @@ public class QueueJob
     public bool IsDeletedOrReleased => IsDeleted || IsReleased;
     public object? ResolvedJob { get; internal set; }
     public string RawBody { get; }
-    public Dictionary<string, object?> Payload => Arr.CopyMap(payload);
+    public virtual Dictionary<string, object?> Payload => Arr.CopyMap(payload);
     public virtual void Delete() => IsDeleted = true;
     public void Release() => Release(0);
     public virtual void Release(object? delay) => IsReleased = true;
