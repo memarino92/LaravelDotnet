@@ -31,7 +31,11 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'NuGet.config')
 @'
 using LaravelDotnet.Validation;
+using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+var tapTarget = new List<string>();
+var tapReturned = tapTarget.Tap().Apply(value => { value.Add("side effect"); return 42; });
+if (!ReferenceEquals(tapTarget, tapReturned) || tapTarget.Single() != "side effect") throw new Exception("Packaged tap proxy lost its target.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {

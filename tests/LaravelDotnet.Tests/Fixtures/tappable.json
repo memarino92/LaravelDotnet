@@ -1,0 +1,32 @@
+{
+    "cases": [
+        {
+            "source": "testTappableClassWithCallback",
+            "assertions": [
+                "MyName"
+            ],
+            "error": null
+        },
+        {
+            "source": "testTappableClassWithInvokableClass",
+            "assertions": [
+                "MyName"
+            ],
+            "error": null
+        },
+        {
+            "source": "testTappableClassWithNoneInvokableClass",
+            "assertions": [],
+            "error": "Error"
+        },
+        {
+            "source": "testTappableClassWithoutCallback",
+            "assertions": [
+                "MyName"
+            ],
+            "error": null
+        }
+    ],
+    "callbackIdentity": true,
+    "callbackCalls": 1
+}

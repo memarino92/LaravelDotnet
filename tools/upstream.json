@@ -981,6 +981,15 @@
         "tests/Support/SupportMacroableTest.php": "1eb0a6b675f1cd8298723ceb5130f7ea4a8247d7fa79e9228cec85b833887aa4",
         "src/Illuminate/Macroable/Traits/Macroable.php": "6dd85b1e28b55ebeee678f9ca423dfb8375e1342bc42d8658da6321bdf97b3c0"
       }
+    },
+    "tappable": {
+      "reference": true,
+      "exporter": "export-tappable.php",
+      "files": {
+        "tests/Support/SupportTappableTest.php": "1f89c0e05dd35505a676ae2c6b3bb810711bdb7579ab291a0dd488166d20e051",
+        "src/Illuminate/Support/Traits/Tappable.php": "1b70baff99bcb36dc7c06a1ce0d8c4f94a7919a4a982700f390a33b0bc995249",
+        "src/Illuminate/Support/HigherOrderTapProxy.php": "6be1e7806bffb1b6fb7030a45b88c949549d8312f578276ffeef3c5882f0bb4e"
+      }
     }
   }
 }
