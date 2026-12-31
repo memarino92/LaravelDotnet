@@ -514,5 +514,9 @@
   {
     "method": "Scan",
     "php": "scan"
+  },
+  {
+    "method": "Dump",
+    "php": "dump"
   }
 ]

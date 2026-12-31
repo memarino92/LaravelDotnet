@@ -1,0 +1,1025 @@
+{
+    "originalMethods": [
+        "testDump"
+    ],
+    "cases": [
+        {
+            "source": "original",
+            "raw": "Zm9v",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                },
+                {
+                    "type": "bytes",
+                    "raw": "dHdv"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zm9v"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "dHdv"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                },
+                {
+                    "type": "bytes",
+                    "raw": "dHdv"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "dHdv"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "",
+            "arguments": [
+                null,
+                true,
+                false,
+                123,
+                1.25
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": false,
+                    "label": "4"
+                },
+                {
+                    "value": 123,
+                    "label": "5"
+                },
+                {
+                    "value": 1.25,
+                    "label": "6"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "a",
+                            "value": 1
+                        },
+                        {
+                            "key": "b",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "eA=="
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": null
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "a",
+                                "value": 1
+                            },
+                            {
+                                "key": "b",
+                                "value": {
+                                    "type": "array",
+                                    "entries": [
+                                        {
+                                            "key": "0",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "eA=="
+                                            }
+                                        },
+                                        {
+                                            "key": "1",
+                                            "value": null
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "Zm9v",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zm9v"
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "Zm9v",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zm9v"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "Zm9v",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                },
+                {
+                    "type": "bytes",
+                    "raw": "dHdv"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zm9v"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "dHdv"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "Zm9v",
+            "arguments": [
+                null,
+                true,
+                false,
+                123,
+                1.25
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zm9v"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": false,
+                    "label": "4"
+                },
+                {
+                    "value": 123,
+                    "label": "5"
+                },
+                {
+                    "value": 1.25,
+                    "label": "6"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "Zm9v",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "a",
+                            "value": 1
+                        },
+                        {
+                            "key": "b",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "eA=="
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": null
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zm9v"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "a",
+                                "value": 1
+                            },
+                            {
+                                "key": "b",
+                                "value": {
+                                    "type": "array",
+                                    "entries": [
+                                        {
+                                            "key": "0",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "eA=="
+                                            }
+                                        },
+                                        {
+                                            "key": "1",
+                                            "value": null
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "w6nwn5iA",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "w6nwn5iA"
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "w6nwn5iA",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "w6nwn5iA"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "w6nwn5iA",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                },
+                {
+                    "type": "bytes",
+                    "raw": "dHdv"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "w6nwn5iA"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "dHdv"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "w6nwn5iA",
+            "arguments": [
+                null,
+                true,
+                false,
+                123,
+                1.25
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "w6nwn5iA"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": false,
+                    "label": "4"
+                },
+                {
+                    "value": 123,
+                    "label": "5"
+                },
+                {
+                    "value": 1.25,
+                    "label": "6"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "w6nwn5iA",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "a",
+                            "value": 1
+                        },
+                        {
+                            "key": "b",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "eA=="
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": null
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "w6nwn5iA"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "a",
+                                "value": 1
+                            },
+                            {
+                                "key": "b",
+                                "value": {
+                                    "type": "array",
+                                    "entries": [
+                                        {
+                                            "key": "0",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "eA=="
+                                            }
+                                        },
+                                        {
+                                            "key": "1",
+                                            "value": null
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "AGEK",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "AGEK"
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "AGEK",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "AGEK"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "AGEK",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                },
+                {
+                    "type": "bytes",
+                    "raw": "dHdv"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "AGEK"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "dHdv"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "AGEK",
+            "arguments": [
+                null,
+                true,
+                false,
+                123,
+                1.25
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "AGEK"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": false,
+                    "label": "4"
+                },
+                {
+                    "value": 123,
+                    "label": "5"
+                },
+                {
+                    "value": 1.25,
+                    "label": "6"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "AGEK",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "a",
+                            "value": 1
+                        },
+                        {
+                            "key": "b",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "eA=="
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": null
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "AGEK"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "a",
+                                "value": 1
+                            },
+                            {
+                                "key": "b",
+                                "value": {
+                                    "type": "array",
+                                    "entries": [
+                                        {
+                                            "key": "0",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "eA=="
+                                            }
+                                        },
+                                        {
+                                            "key": "1",
+                                            "value": null
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "/8CA",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "/8CA"
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "/8CA",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "/8CA"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "/8CA",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "b25l"
+                },
+                {
+                    "type": "bytes",
+                    "raw": "dHdv"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "/8CA"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "b25l"
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "dHdv"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "/8CA",
+            "arguments": [
+                null,
+                true,
+                false,
+                123,
+                1.25
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "/8CA"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": false,
+                    "label": "4"
+                },
+                {
+                    "value": 123,
+                    "label": "5"
+                },
+                {
+                    "value": 1.25,
+                    "label": "6"
+                }
+            ],
+            "same": true
+        },
+        {
+            "source": "matrix",
+            "raw": "/8CA",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "a",
+                            "value": 1
+                        },
+                        {
+                            "key": "b",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "eA=="
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": null
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "/8CA"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "a",
+                                "value": 1
+                            },
+                            {
+                                "key": "b",
+                                "value": {
+                                    "type": "array",
+                                    "entries": [
+                                        {
+                                            "key": "0",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "eA=="
+                                            }
+                                        },
+                                        {
+                                            "key": "1",
+                                            "value": null
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        }
+    ]
+}
