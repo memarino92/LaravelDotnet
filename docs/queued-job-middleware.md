@@ -20,6 +20,8 @@ command.Through(typeof(AuditMiddleware));
 queue.Push(command);
 ```
 
+Service-aware stages can implement `IQueueMiddlewareWithServices` to receive the runtime service provider; [overlap prevention](queue-overlap-middleware.md) uses this to resolve shared cache leases without serializing the store.
+
 Middleware types resolve through the driver's service provider, preserving service lifetimes. Instances implementing `IQueueMiddleware` and `QueueMiddleware` delegates are also supported. The `QueueNext` continuation returns `ValueTask<object?>`; await it to wrap the full downstream operation. Task and ValueTask handlers complete before middleware unwinds or the queue emits its processed event. Mapped bus handlers implementing `IInteractsWithQueue` receive the same job context as the command.
 
 Implement `IQueueMiddlewareProvider.GetMiddleware()` to supply job-defined stages, including from a base class. Those stages run before `Queueable.Middleware` entries supplied by `Through`. A public parameterless `Middleware()` method is also accepted, as are public middleware array members on commands without the base class.
