@@ -1,4 +1,5 @@
 using System.Globalization;
+using LaravelDotnet.Support;
 using System.Text.Json;
 
 namespace LaravelDotnet.Validation;
@@ -29,6 +30,52 @@ public sealed partial class JsonValidator
         var references = check.Others!.Select(reference => ReadPath(run.Root, ResolveOtherPath(reference, field, path)));
         return check.Kind == Rule.ExcludeWith ? references.First().ValueKind != JsonValueKind.Undefined :
             references.Any(value => IsEmpty(value, IsBlank(value)));
+    }
+
+    private static bool MarkNativeExclusion(string[] path, ValidationRun run)
+    {
+        // Laravel records the display name after restoring protected dots/stars.
+        // Its exclusion lookup still uses protected rule names: a dotted literal
+        // therefore targets the corresponding nested path; a literal star never matches.
+        var target = path.SelectMany(segment => segment.Split('.')).ToArray();
+        if (target.Any(segment => segment.Contains('*'))) return false;
+        run.Exclusions.Add(target);
+        return run.IsExcluded(path);
+    }
+
+    private static void RemoveExcludedPaths(ValidationRun run, IReadOnlyList<string[]> paths)
+    {
+        run.Root = RemoveJsonPaths(run.Root, paths);
+        if (run.NativeRoot is null) return;
+        var tree = new RemovalNode();
+        foreach (var path in paths)
+        {
+            var node = tree;
+            foreach (var key in path)
+            {
+                if (!node.Children.TryGetValue(key, out var child)) node.Children[key] = child = new RemovalNode();
+                node = child;
+            }
+            node.Remove = true;
+        }
+        run.NativeRoot = CopyWithoutNativePaths(run.NativeRoot, tree);
+    }
+
+    private static object? CopyWithoutNativePaths(object? value, RemovalNode node)
+    {
+        if (node.Children.Count == 0) return Arr.Copy(value);
+        if (value is JsonElement json) value = JsonData.ConvertJson(json);
+        if (!Arr.Accessible(value)) return value;
+        var result = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var pair in Arr.Entries(value!))
+        {
+            if (node.Children.TryGetValue(pair.Key, out var child))
+            {
+                if (!child.Remove) result[pair.Key] = CopyWithoutNativePaths(pair.Value, child);
+            }
+            else result[pair.Key] = Arr.Copy(pair.Value);
+        }
+        return result;
     }
 
     private sealed class RemovalNode

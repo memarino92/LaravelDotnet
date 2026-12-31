@@ -53,6 +53,10 @@ var regex = new FileValidator(new Dictionary<string, object[]> { ["code"] = ["re
 if (regex.Validate(new Dictionary<string, object?> { ["code"] = "FOO", ["copy"] = file }).Count != 0 || regex.Validate(new Dictionary<string, object?> { ["code"] = "bad", ["copy"] = file }).Count != 2) throw new Exception("Packaged PCRE2 regex validation failed.");
 var regexBytes = new FileValidator(new Dictionary<string, object[]> { ["code"] = ["not_regex:/foo/u"] });
 if (regexBytes.Validate(new Dictionary<string, object?> { ["code"] = "foo\udcff" }).Count != 1) throw new Exception("Packaged PCRE2 UTF-8 error handling failed.");
+var exclusionInput = new Dictionary<string, object?> { ["profile"] = new Dictionary<string, object?> { ["photo"] = file, ["secret"] = file } };
+var exclusions = new FileValidator(new Dictionary<string, object[]> { ["profile"] = ["array"], ["profile.secret"] = ["exclude"], ["profile.photo"] = ["file"] });
+var excludedOutput = exclusions.Safe(exclusionInput);
+if (excludedOutput.Has("profile.secret") || !ReferenceEquals(excludedOutput.Input("profile.photo"), file) || !((Dictionary<string, object?>)exclusionInput["profile"]!).ContainsKey("secret")) throw new Exception("Packaged native exclusion failed.");
 var validatedNative = new FileValidator(new Dictionary<string, object[]> { ["profile"] = ["array"], ["profile.photo"] = ["file"] });
 var selectedNative = validatedNative.Safe(new Dictionary<string, object?> { ["profile"] = new Dictionary<string, object?> { ["photo"] = file, ["secret"] = "private" }, ["unvalidated"] = "private" }, excludeUnvalidatedArrayKeys: true);
 if (!ReferenceEquals(selectedNative.Input("profile.photo"), file) || selectedNative.Has("profile.secret") || selectedNative.Has("unvalidated")) throw new Exception("Packaged native validated output failed.");
