@@ -5,6 +5,10 @@ $PSNativeCommandUseErrorActionPreference = $true
 $projectDirectory = Join-Path $PackageDirectory 'consumer'
 [IO.Directory]::CreateDirectory($projectDirectory) | Out-Null
 $project = Join-Path $projectDirectory 'Consumer.csproj'
+$centralVersions = [xml](Get-Content (Join-Path $PSScriptRoot '../Directory.Packages.props') -Raw)
+$sqliteVersion = ($centralVersions.Project.ItemGroup.PackageVersion | Where-Object Include -eq 'Microsoft.Data.Sqlite').Version
+if (!$sqliteVersion) { throw 'The consumer SQLite provider must use the central package version.' }
+
 @'
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -17,9 +21,10 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="LaravelDotnet" Version="@VERSION@" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="@SQLITE_VERSION@" />
   </ItemGroup>
 </Project>
-'@.Replace('@VERSION@', [Security.SecurityElement]::Escape($Version)) | Set-Content -LiteralPath $project
+'@.Replace('@VERSION@', [Security.SecurityElement]::Escape($Version)).Replace('@SQLITE_VERSION@', [Security.SecurityElement]::Escape($sqliteVersion)) | Set-Content -LiteralPath $project
 @'
 <configuration>
   <packageSources>

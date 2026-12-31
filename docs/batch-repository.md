@@ -1,6 +1,6 @@
 # SQLite batch repositories
 
-`SqliteBatchRepository` implements `IBatchRepository`, `IPrunableBatchRepository` and `IBatchLookup` over an open application-owned ADO.NET SQLite connection.
+`SqliteBatchRepository` implements `IBatchRepository`, `IPrunableBatchRepository` and `IBatchLookup` over an open application-owned ADO.NET SQLite connection. Applications choose their SQLite native provider; adding `Microsoft.Data.Sqlite` supplies the standard bundle. The framework itself references `Microsoft.Data.Sqlite.Core`.
 
 ```csharp
 using LaravelDotnet.Bus;
