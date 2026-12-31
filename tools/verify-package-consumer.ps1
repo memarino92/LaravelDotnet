@@ -54,6 +54,11 @@ if (regex.Validate(new Dictionary<string, object?> { ["code"] = "FOO", ["copy"] 
 var regexBytes = new FileValidator(new Dictionary<string, object[]> { ["code"] = ["not_regex:/foo/u"] });
 if (regexBytes.Validate(new Dictionary<string, object?> { ["code"] = "foo\udcff" }).Count != 1) throw new Exception("Packaged PCRE2 UTF-8 error handling failed.");
 var exclusionInput = new Dictionary<string, object?> { ["profile"] = new Dictionary<string, object?> { ["photo"] = file, ["secret"] = file } };
+var requiredByObject = false; var conditionalCalls = 0;
+var conditionalObjects = new FileValidator(new Dictionary<string, object[]> { ["photo"] = [new RequiredIfRule(() => { conditionalCalls++; return requiredByObject; }), "file"] });
+if (conditionalCalls != 0 || conditionalObjects.Validate(new Dictionary<string, object?>()).Count != 0) throw new Exception("Packaged conditional preparation was premature.");
+requiredByObject = true;
+if (conditionalObjects.Validate(new Dictionary<string, object?>()).Count != 1 || !ReferenceEquals(conditionalObjects.Safe(new Dictionary<string, object?> { ["photo"] = file }).Input("photo"), file) || conditionalCalls != 3) throw new Exception("Packaged conditional rule objects failed.");
 var nativeEnums = new FileValidator(new Dictionary<string, object[]> { ["status"] = [new EnumValidationRule<PackagedStatus>().Only(PackagedStatus.Done)], ["copy"] = ["file"] });
 var enumInput = new Dictionary<string, object?> { ["status"] = PackagedStatus.Done, ["copy"] = file };
 if (!Equals(nativeEnums.Safe(enumInput).Input("status"), PackagedStatus.Done) || nativeEnums.Validate(new Dictionary<string, object?> { ["status"] = PackagedStatus.Pending, ["copy"] = file }).Count != 1) throw new Exception("Packaged native enum validation failed.");

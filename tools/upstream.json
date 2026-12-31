@@ -720,6 +720,26 @@
         "tests/Validation/Fixtures/Enums.php": "ec11cc8368cf73b2e4a60d02a0a35f1a00a99ce3739f63e8f38213e95cbdfa32",
         "src/Illuminate/Validation/Rules/Enum.php": "b6e536314db1d01fed365fd48fe7758a29e4d27014cb2cacc20762166d560a11"
       }
+    },
+    "native-conditional": {
+      "reference": true,
+      "exporter": "export-native-conditional.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26",
+        "tests/Validation/ValidationExcludeIfTest.php": "3d3aeac2d70519a5e733819b519f15368b93bde4037b4dd7adfc09a47c771ea7",
+        "tests/Validation/ValidationExcludeUnlessRuleTest.php": "03f079bb90974515cc9b762531bc64a2f3e58811e8c3fdd67fe56432c2de2a00",
+        "tests/Validation/ValidationProhibitedIfTest.php": "769a40f01cfcbccd13b6ec5c5cfcccc09c450ab4a785dbf94062f23b5a66a82f",
+        "tests/Validation/ValidationProhibitedUnlessRuleTest.php": "f0d80e048b6c0d8c15201e9c666ca0b4c8bf910a1450b9a018d30c11a048bd67",
+        "tests/Validation/ValidationRequiredIfTest.php": "4f6ac25bfe8cf3e965813a4677402ab4ed428eaf0ad62f73bb38d411efa0d5b5",
+        "tests/Validation/ValidationRequiredUnlessRuleTest.php": "1b96bdcf71cc3ba8a646a7d0ccd8cbe0641df3897eb8bb0c3cb7af06726b76c8",
+        "src/Illuminate/Validation/Rules/RequiredIf.php": "b1526a39f5f38df180cfa03dedae8ef23c5aa93c0b1a9302c7e1803a823a5a4b",
+        "src/Illuminate/Validation/Rules/RequiredUnless.php": "7c5c0054de1cdc32ddd407f8f30a6ae2397157ca8def04ea7eb953c91522a032",
+        "src/Illuminate/Validation/Rules/ProhibitedIf.php": "070dc9b0c6796bb40dcbc3a22dd98a8b8b8e94826fefcf45c55a9915b880a7ad",
+        "src/Illuminate/Validation/Rules/ProhibitedUnless.php": "3ae2d81f7d34f5539016a1c563595afc57c78ec273daa771d2bde2e349ded594",
+        "src/Illuminate/Validation/Rules/ExcludeIf.php": "d9403f179036a6bba3f1b72346d8751786cb40cc78fbff2fc025d670ed9c02dd",
+        "src/Illuminate/Validation/Rules/ExcludeUnless.php": "5c6bba50afe2b7e2e1ff42847d17c0fcc0f24800d52265c3f76beb3a46f334a5"
+      }
     }
   }
 }

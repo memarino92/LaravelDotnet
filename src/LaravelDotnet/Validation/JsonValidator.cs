@@ -151,6 +151,14 @@ public sealed partial class JsonValidator
         foreach (var field in runFields.OrderBy(field => field.Path.Any(segment => segment.Wildcard)))
             Visit(field, 0, new string[field.Path.Length], input, run);
         PrepareConditionalRules(run);
+        for (var index = 0; index < run.Resolved.Count; index++)
+        {
+            var resolved = run.Resolved[index];
+            if (!resolved.Field.Rules.Any(check => check.Custom?.PrepareNative is not null)) continue;
+            var rules = resolved.Field.Rules.Select(check => check.Custom?.PrepareNative is { } prepare
+                ? check with { Custom = prepare() } : check).ToArray();
+            run.Resolved[index] = resolved with { Field = resolved.Field with { Rules = rules } };
+        }
         foreach (var resolved in run.Resolved)
         {
             if (run.IsExcluded(resolved.Path))

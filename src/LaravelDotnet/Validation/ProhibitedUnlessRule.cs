@@ -3,7 +3,7 @@
 namespace LaravelDotnet.Validation;
 
 /// <summary>Emits prohibited when the supplied condition is false, otherwise an empty declaration.</summary>
-public sealed class ProhibitedUnlessRule
+public sealed class ProhibitedUnlessRule : INativeStringRule
 {
     private readonly Func<bool> condition;
     public ProhibitedUnlessRule(bool condition) => this.condition = () => condition;

@@ -15,6 +15,28 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ConditionalObjectsRefreshForEachRequestAndPreserveUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0; var conditionCalls = 0; var skip = true;
+        var condition = new ExcludeIfRule(() => { conditionCalls++; return skip; });
+        app.MapLaravelPost("/conditional-object", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            if (input.File("photo") is not IFormFile file) return Results.Text("skipped");
+            using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted); return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["photo"] = [condition, "required", "file"] });
+        await app.StartAsync(); Assert.Equal(0, conditionCalls); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var skipped = await client.PostAsJsonAsync("/conditional-object", new { }); Assert.Equal(HttpStatusCode.OK, skipped.StatusCode); Assert.Equal("skipped", await skipped.Content.ReadAsStringAsync());
+        skip = false;
+        using var rejected = await client.PostAsJsonAsync("/conditional-object", new { }); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The photo field is required." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photo"]);
+        using var supplied = new MultipartFormDataContent(); supplied.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var accepted = await client.PostAsync("/conditional-object", supplied); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync());
+        Assert.Equal(2, calls); Assert.Equal(3, conditionCalls); await app.StopAsync();
+    }
+
+    [Fact]
     public async Task NativeEnumFiltersRejectUnknownValuesAndPreserveAcceptedUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

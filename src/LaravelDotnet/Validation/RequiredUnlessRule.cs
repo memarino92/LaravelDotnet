@@ -3,7 +3,7 @@
 namespace LaravelDotnet.Validation;
 
 /// <summary>Emits required when the supplied condition is false, otherwise an empty declaration.</summary>
-public sealed class RequiredUnlessRule
+public sealed class RequiredUnlessRule : INativeStringRule
 {
     private readonly Func<bool> condition;
     public RequiredUnlessRule(bool? condition) => this.condition = () => condition == true;
