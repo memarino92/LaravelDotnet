@@ -116,3 +116,19 @@ Str.Deduplicate(" laravell  ", new[] { " ", "l" }); // " laravel "
 The method preserves Laravel's regex behavior: a multi-scalar term supplies a literal prefix followed by repetitions of its final scalar. For example, `Deduplicate("abbb", "ab")` returns `ab`, while `abab` stays unchanged. Terms are also PHP replacement strings: `$0` refers to the complete match, and references to absent captures such as `$1` become empty text.
 
 An empty term list leaves the input unchanged. Null input or terms, empty scalar terms and malformed Unicode in an executed scalar operation are rejected with argument exceptions. The `string-deduplication` fixture replays the complete upstream method and adds Unicode, multi-scalar, replacement-reference and term-order cases.
+
+## Substring replacement
+
+`Str.SubstrReplace(value, replacement, offset: 0, length: null)` works in Unicode scalars:
+
+```csharp
+Str.SubstrReplace("A😀Б", "!", 1, 1); // "A!Б"
+Str.SubstrReplace("1200", ":", 2, 0); // "12:00"
+Str.SubstrReplace("1234", "567", 2, -1); // "125674"
+```
+
+Zero length inserts text. A missing length removes the remaining suffix. Negative offsets and lengths preserve Laravel's composition of multibyte substring operations: the prefix comes from the original value, while length selects the remaining tail relative to the suffix at the offset.
+
+For iterable subjects, replacement, offset and length arrays pair by position rather than key. Missing replacement entries mean empty strings; missing offsets mean zero; missing lengths mean removal through the end. Subject keys are preserved, with sequential numeric keys returning a string array and named keys returning a dictionary. A scalar replacement, offset or length is reused for each subject. For a scalar subject, a replacement array supplies only its first entry, or an empty string when empty. Offset or length arrays with a scalar subject throw `ArgumentException`.
+
+Offsets and lengths use .NET integer values, including negative limits. Null subjects are rejected. The `string-substring-replacement` fixture replays all five original methods and exports a scalar/array/Unicode matrix. CLR tests also cover collection subjects and extreme integer offsets.
