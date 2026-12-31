@@ -139,6 +139,8 @@
       "laraveldotnet": {
         "type": "Project",
         "dependencies": {
+          "BouncyCastle.Cryptography": "[2.7.0, )",
+          "HashLib4CSharp": "[1.5.0, )",
           "Icu4C.Runtime.linux-arm64": "[77.1.6, )",
           "Icu4C.Runtime.linux-musl-arm64": "[77.1.6, )",
           "Icu4C.Runtime.linux-musl-x64": "[77.1.6, )",
@@ -150,8 +152,21 @@
           "Joveler.FileMagician": "[2.3.1, )",
           "Markdig": "[1.8.0, )",
           "Microsoft.Data.Sqlite.Core": "[10.0.15, )",
-          "PCRE.NET": "[1.4.1, )"
+          "PCRE.NET": "[1.4.1, )",
+          "System.IO.Hashing": "[10.0.15, )"
         }
+      },
+      "BouncyCastle.Cryptography": {
+        "type": "CentralTransitive",
+        "requested": "[2.7.0, )",
+        "resolved": "2.7.0",
+        "contentHash": "U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw=="
+      },
+      "HashLib4CSharp": {
+        "type": "CentralTransitive",
+        "requested": "[1.5.0, )",
+        "resolved": "1.5.0",
+        "contentHash": "vM6ugjlTuRkmZl10r+DwOaTQ9VQYhWT3gn6FPwhjGl0iB8e2m6WIMwlR1fW/Bt6Te9qO8eHwlFhtPxpSJBIcZw=="
       },
       "Icu4C.Runtime.linux-arm64": {
         "type": "CentralTransitive",
@@ -230,6 +245,12 @@
         "requested": "[1.4.1, )",
         "resolved": "1.4.1",
         "contentHash": "peMAp7R2R+ze1oDiYSEMEbLxl+pVymfbce7OzZQDIafH2WLoAXsWS3y6EyIma4jUH2Bs4C/pkfpaPF+AwZy5gg=="
+      },
+      "System.IO.Hashing": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.15, )",
+        "resolved": "10.0.15",
+        "contentHash": "8dyz8adVemyDILwoEFTCq2NsB6XgqOgVHbnv0XgnttQac76XUR3S5L2qcIkJJqOw97mjQttCTWccyk4DKtfm3Q=="
       }
     }
   }

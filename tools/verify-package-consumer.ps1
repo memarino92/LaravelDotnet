@@ -34,6 +34,7 @@ using LaravelDotnet.Validation;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
 if (Str.Markdown("# Hello") != "<h1>Hello</h1>\n" || Str.Of("**Hello**").InlineMarkdown().Value() != "<strong>Hello</strong>\n" || !Str.Markdown("www.example.com").Contains("href=\"http://www.example.com\"")) throw new Exception("Packaged Markdown lost rendering, extensions or embedded URL patterns.");
+if (Str.Of("foo").Hash("xxh3").Value() != "ab6e5f64077e7d8a" || Str.Of("foobarbaz").Hash("sha256").Value() != Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData("foobarbaz"u8))) throw new Exception("Packaged string hashing lost algorithms or digest representation.");
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");
 if (Str.Of("SN/123456").Scan("SN/%d").First() is not long scanned || scanned != 123456 || !((byte[])new LaravelDotnet.Support.Stringable(new byte[] { 0xff }.AsSpan()).ScanUtf8("%c"u8)[0]!).SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged scanning lost typed numbers or raw fields.");
 if (Str.Ascii("ä ö ü", "de") != "ae oe ue" || Str.Of("ü").Ascii().Value() != "u" || !Str.AsciiUtf8(new byte[] { 0xff, 0xc3, 0xbc }, "en").SequenceEqual(Array.Empty<byte>())) throw new Exception("Packaged ASCII conversion lost maps, embedded data or malformed-byte behavior.");
@@ -263,6 +264,19 @@ sealed class PackagedCurrentPasswordVerifier : ICurrentPasswordVerifier
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')
 dotnet restore $project --configfile (Join-Path $projectDirectory 'NuGet.config') --packages (Join-Path $PackageDirectory 'packages')
 $assets = Get-Content (Join-Path $projectDirectory 'obj/project.assets.json') -Raw | ConvertFrom-Json -AsHashtable
+$hashingSpecs = (Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies
+foreach ($dependency in @(
+    @{ Key = 'hashlib'; Package = 'HashLib4CSharp' },
+    @{ Key = 'dotnet-hashing'; Package = 'System.IO.Hashing' },
+    @{ Key = 'bouncycastle'; Package = 'BouncyCastle.Cryptography' }
+)) {
+    $spec = $hashingSpecs[$dependency.Key]
+    $library = $assets.libraries["$($dependency.Package)/$($spec.release)"]
+    if (!$library -or $library.type -ne 'package') { throw "The consumer is missing the pinned hashing dependency $($dependency.Package)." }
+    $notice = Join-Path $PackageDirectory "packages/$($library.path)/$($spec.packageNotice)"
+    if ((Get-FileHash -LiteralPath $notice).Hash -ne $spec.packageNoticeSha256) { throw "The hashing dependency notice differs from its pin: $($dependency.Package)." }
+}
+Write-Output 'Verified all three pinned hashing dependency notices.'
 $runtimeSpec = (Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies['icu-runtime']
 foreach ($rid in 'win-x64', 'win-arm64', 'linux-x64', 'linux-arm64', 'linux-musl-x64', 'linux-musl-arm64', 'osx-x64', 'osx-arm64') {
     $library = $assets.libraries["Icu4C.Runtime.$rid/$($runtimeSpec.release)"]
