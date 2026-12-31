@@ -3,7 +3,7 @@
 namespace LaravelDotnet.Validation;
 
 /// <summary>Emits exclude when the supplied condition is false, otherwise an empty declaration.</summary>
-public sealed class ExcludeUnlessRule
+public sealed class ExcludeUnlessRule : INativeStringRule
 {
     private readonly Func<bool> condition;
     public ExcludeUnlessRule(bool condition) => this.condition = () => condition;

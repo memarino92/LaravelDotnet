@@ -17,7 +17,7 @@ def declaration(name: str, emitted: str, inverse: bool, nullable: bool) -> str:
 namespace LaravelDotnet.Validation;
 
 /// <summary>Emits {emitted} when the supplied condition is {str(not inverse).lower()}, otherwise an empty declaration.</summary>
-public sealed class {name}Rule
+public sealed class {name}Rule : INativeStringRule
 {{
     private readonly Func<bool> condition;
     public {name}Rule({condition_type} condition) => this.condition = () => {boolean};
