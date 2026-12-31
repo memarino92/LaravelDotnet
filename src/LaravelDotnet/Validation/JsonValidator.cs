@@ -56,7 +56,7 @@ public sealed partial class JsonValidator
     private readonly IReadOnlyDictionary<string, Func<string, bool>> nativeEmailValidators;
     private readonly Func<string, EmailDnsQuery, EmailDnsResponse>? nativeEmailDnsResolver;
     private readonly JsonValidationOptions.ConditionalRegistration[] nativeConditions;
-    private readonly bool nativeEmailAttributes;
+    private readonly bool nativeProtectedAttributes;
     private sealed record ConditionalRegistration(Field[] Fields, Func<JsonConditionalValidationContext, bool> Predicate);
     private sealed record ResolvedField(Field Field, string[] Path);
     private sealed class ValidationRun(JsonElement root, Field[] fields, ValidationMessages messages)
@@ -147,7 +147,7 @@ public sealed partial class JsonValidator
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
             fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat, fields.Single().NativePrunableArray)];
-        var inheritedMessages = parent is not null && nativeEmailAttributes && nestedPath is not null ? parent.Messages.WithNativeLiteralLabel(nestedPath) : parent?.Messages;
+        var inheritedMessages = parent is not null && nativeProtectedAttributes && nestedPath is not null ? parent.Messages.WithNativeLiteralLabel(nestedPath) : parent?.Messages;
         var run = new ValidationRun(input, runFields, inheritedMessages is null ? messages : inheritedMessages.WithOverrides(messages))
         {
             NativeRoot = nativeInput ?? parent?.NativeRoot,

@@ -91,7 +91,7 @@ public sealed class EmailValidationRule : INativeValidationRule
             MessageName = "email",
             BindNative = compiler =>
             {
-                var nativeChild = compiler(declarations, child).WithNativeEmailAttributes();
+                var nativeChild = compiler(declarations, child).WithNativeProtectedAttributes();
                 return new JsonValidationRule(context => context.ForwardNativeClass(context.ValidateUsing(nativeChild), "email", typeof(EmailValidationRule).FullName!)) { MessageName = "email" };
             }
         };

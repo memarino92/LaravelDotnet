@@ -4,8 +4,8 @@ public sealed partial class JsonValidator
 {
     internal JsonValidator WithNativePolicy(object[] declarations, NativeValidationServices parent) => new(this, declarations, parent);
     internal JsonValidator WithRuleTokens(string[] declarations) => new(this, declarations);
-    internal JsonValidator WithNativeEmailAttributes() => new(this, nativeEmailAttributes: true);
-    private JsonValidator(JsonValidator source, bool nativeEmailAttributes) : this(source) { this.nativeEmailAttributes = nativeEmailAttributes; }
+    internal JsonValidator WithNativeProtectedAttributes() => new(this, nativeProtectedAttributes: true);
+    private JsonValidator(JsonValidator source, bool nativeProtectedAttributes) : this(source) { this.nativeProtectedAttributes = nativeProtectedAttributes; }
 
     private JsonValidator(JsonValidator source)
     {
@@ -13,7 +13,7 @@ public sealed partial class JsonValidator
         nativeCustomRules = source.nativeCustomRules; nativeDatabaseRules = source.nativeDatabaseRules;
         nativeEmailValidators = source.nativeEmailValidators; nativeEmailDnsResolver = source.nativeEmailDnsResolver;
         activeUrlResolver = source.activeUrlResolver; nativeConditions = source.nativeConditions;
-        nativeEmailAttributes = source.nativeEmailAttributes;
+        nativeProtectedAttributes = source.nativeProtectedAttributes;
         stopOnFirstFailure = source.stopOnFirstFailure;
         clockConfigured = source.clockConfigured; clock = source.clock;
         timeZoneConfigured = source.timeZoneConfigured; timeZone = source.timeZone;
