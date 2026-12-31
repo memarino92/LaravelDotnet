@@ -1842,6 +1842,39 @@
         "src/Illuminate/Support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
         "src/Illuminate/Support/Queue/Concerns/ResolvesQueueRoutes.php": "1d4224a2eac2e62aa1dae7b21d2a164f359ff73d6aebf5db1e6305ba78562ac3"
       }
+    },
+    "sync-queue": {
+      "reference": true,
+      "exporter": "export-sync-queue.php",
+      "files": {
+        "src/Illuminate/Support/Uri.php": "8889a2091cdc959d949cb332bf4ae3f116105a2fa01267e87b581e10cef670e6",
+        "tests/Support/SupportUriTest.php": "ba5414df7bbb7eb3128be97e018b82f097b5ab133127cbc3944ea89785c7555d",
+        "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+        "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09",
+        "src/Illuminate/Support/UriQueryString.php": "93e51de4045fece85d20ca466f11665a4d5f90b737d5d8c95da1cf414598b64a",
+        "src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8",
+        "tests/Http/HttpRequestTest.php": "997afc63d0a30a557783cb03215951151bd2ac20d4c29d3aad6f15df791e7629",
+        "src/Illuminate/Http/Request.php": "a5375c588588da612ebd2c80c1920749dd965f1792bd69f4f720b40a1102fb22",
+        "src/Illuminate/Http/Concerns/InteractsWithInput.php": "3b79a1b08529638ec6f27f868da511075bb4bc7e63a5cccba8877fc305818856",
+        "tests/Queue/QueueSyncQueueTest.php": "6715a5ed9a739eca10599c59b8f73b74383044579b8c3a5e27c3e51cf36630f6"
+      },
+      "installedFiles": {
+        "illuminate/queue/SyncQueue.php": "38c2c9aca4a3558d83157851f32e8018c1bbf3cb0041bfae1952251f112d445e",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec",
+        "illuminate/queue/Jobs/SyncJob.php": "267eca2575305cedf46d3f050ae2426add08bead310acd31cd7724597375c7c6",
+        "illuminate/queue/InteractsWithQueue.php": "a42dd086413edf7f9dc19df62c4c60a99902a27ac39f6e55c15773500c6c9615",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/database/DatabaseTransactionsManager.php": "0ddd1b861e507af176c5f628ceda75ab36504930b18250dfd9f1792f37821ed8",
+        "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe",
+        "illuminate/queue/Events/JobProcessing.php": "6129431a8a8420907069b555e1e8b03b2ee914797eb3fc8a11bdd6a825af63a1",
+        "illuminate/queue/Events/JobProcessed.php": "e0358f429d1a1a76a0d39d2f91c941ba923c6c117aca27d06b6c4a3ff813bbc1",
+        "illuminate/queue/Events/JobExceptionOccurred.php": "357db2b05876005fe113af6a5ee2825aeb4efd9eaf2d312c938cc656035ca9bb",
+        "illuminate/queue/Events/JobFailed.php": "eb308c1616f783755212abff0b2255d0a29e6e2f158cb9da07a5f9d61fa8cd5f",
+        "illuminate/queue/Events/JobAttempted.php": "a753ba777c8322bd1e25cfa33ba88b9a11d2630e11032c8fb5b51a1ac0d136cc",
+        "illuminate/queue/ManuallyFailedException.php": "df6a14d86838545c2da23b9a8530cb65c3a0dfdc4b07b03124499c454f237cac",
+        "illuminate/bus/UniqueLock.php": "6a34d6dacda6ee1f4a66c4cc8d7ad729fd711708ef93537a05c53c6b4c059fa6"
+      }
     }
   }
 }

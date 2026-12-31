@@ -52,7 +52,7 @@ Attributes inherit from parent classes. Explicit non-null Queueable option value
 
 `QueueRoutes.Set<T>(queue, connection)` registers type routing; exact types precede parent types and interfaces. `All()` returns a snapshot. `Forward(queue, to, connection)` registers queue forwarding. The dispatcher selects the forwarded connection while passing the original queue name to the connection; drivers can apply the final queue name with `ForwardedQueue(queue, connection)`. Explicit connections and registered type routes take precedence over forwarding.
 
-This is the dispatch layer. Durable queue drivers, workers, acknowledgement/retry state, batches, chains and after-response dispatch are separate contracts still to be ported. No PHP runtime is needed by production applications.
+This is the dispatch layer. The [synchronous queue](synchronous-queue.md) supplies immediate execution and job lifecycle state. Durable drivers, workers, retry scheduling, batches, chains and after-response dispatch remain subsequent contracts. No PHP runtime is needed by production applications.
 
 ## Reference coverage
 
