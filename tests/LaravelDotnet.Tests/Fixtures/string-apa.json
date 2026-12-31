@@ -1,0 +1,656 @@
+{
+    "originalMethods": [
+        "testStringApa"
+    ],
+    "originalAssertions": 36,
+    "cases": [
+        {
+            "text": "tom and jerry",
+            "expected": "Tom and Jerry"
+        },
+        {
+            "text": "TOM AND JERRY",
+            "expected": "Tom and Jerry"
+        },
+        {
+            "text": "Tom And Jerry",
+            "expected": "Tom and Jerry"
+        },
+        {
+            "text": "back to the future",
+            "expected": "Back to the Future"
+        },
+        {
+            "text": "BACK TO THE FUTURE",
+            "expected": "Back to the Future"
+        },
+        {
+            "text": "Back To The Future",
+            "expected": "Back to the Future"
+        },
+        {
+            "text": "this, then that",
+            "expected": "This, Then That"
+        },
+        {
+            "text": "THIS, THEN THAT",
+            "expected": "This, Then That"
+        },
+        {
+            "text": "This, Then That",
+            "expected": "This, Then That"
+        },
+        {
+            "text": "bond. james bond.",
+            "expected": "Bond. James Bond."
+        },
+        {
+            "text": "BOND. JAMES BOND.",
+            "expected": "Bond. James Bond."
+        },
+        {
+            "text": "Bond. James Bond.",
+            "expected": "Bond. James Bond."
+        },
+        {
+            "text": "self-report",
+            "expected": "Self-Report"
+        },
+        {
+            "text": "Self-report",
+            "expected": "Self-Report"
+        },
+        {
+            "text": "SELF-REPORT",
+            "expected": "Self-Report"
+        },
+        {
+            "text": "as the world turns, so are the days of our lives",
+            "expected": "As the World Turns, So Are the Days of Our Lives"
+        },
+        {
+            "text": "AS THE WORLD TURNS, SO ARE THE DAYS OF OUR LIVES",
+            "expected": "As the World Turns, So Are the Days of Our Lives"
+        },
+        {
+            "text": "As The World Turns, So Are The Days Of Our Lives",
+            "expected": "As the World Turns, So Are the Days of Our Lives"
+        },
+        {
+            "text": "to kill a mockingbird",
+            "expected": "To Kill a Mockingbird"
+        },
+        {
+            "text": "TO KILL A MOCKINGBIRD",
+            "expected": "To Kill a Mockingbird"
+        },
+        {
+            "text": "To Kill A Mockingbird",
+            "expected": "To Kill a Mockingbird"
+        },
+        {
+            "text": "\u00catre \u00e9crivain commence par \u00eatre un lecteur.",
+            "expected": "\u00catre \u00c9crivain Commence par \u00catre un Lecteur."
+        },
+        {
+            "text": "\u00catre \u00c9crivain Commence par \u00catre un Lecteur.",
+            "expected": "\u00catre \u00c9crivain Commence par \u00catre un Lecteur."
+        },
+        {
+            "text": "\u00caTRE \u00c9CRIVAIN COMMENCE PAR \u00caTRE UN LECTEUR.",
+            "expected": "\u00catre \u00c9crivain Commence par \u00catre un Lecteur."
+        },
+        {
+            "text": "c'est-\u00e0-dire.",
+            "expected": "C'est-\u00e0-Dire."
+        },
+        {
+            "text": "C'est-\u00e0-Dire.",
+            "expected": "C'est-\u00e0-Dire."
+        },
+        {
+            "text": "C'EsT-\u00c0-DIRE.",
+            "expected": "C'est-\u00e0-Dire."
+        },
+        {
+            "text": "\u0443\u0441\u0442\u043d\u043e\u0435 \u0441\u043b\u043e\u0432\u043e \u2013 \u043d\u0435 \u0432\u043e\u0440\u043e\u0431\u0435\u0439. \u043a\u0430\u043a \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u043d \u0432\u044b\u043b\u0435\u0442\u0438\u0442, \u0435\u0433\u043e \u043d\u0435 \u043f\u043e\u0439\u043c\u0430\u0435\u0448\u044c.",
+            "expected": "\u0423\u0441\u0442\u043d\u043e\u0435 \u0421\u043b\u043e\u0432\u043e \u2013 \u041d\u0435 \u0412\u043e\u0440\u043e\u0431\u0435\u0439. \u041a\u0430\u043a \u0422\u043e\u043b\u044c\u043a\u043e \u041e\u043d \u0412\u044b\u043b\u0435\u0442\u0438\u0442, \u0415\u0433\u043e \u041d\u0435 \u041f\u043e\u0439\u043c\u0430\u0435\u0448\u044c."
+        },
+        {
+            "text": "\u0423\u0441\u0442\u043d\u043e\u0435 \u0421\u043b\u043e\u0432\u043e \u2013 \u041d\u0435 \u0412\u043e\u0440\u043e\u0431\u0435\u0439. \u041a\u0430\u043a \u0422\u043e\u043b\u044c\u043a\u043e \u041e\u043d \u0412\u044b\u043b\u0435\u0442\u0438\u0442, \u0415\u0433\u043e \u041d\u0435 \u041f\u043e\u0439\u043c\u0430\u0435\u0448\u044c.",
+            "expected": "\u0423\u0441\u0442\u043d\u043e\u0435 \u0421\u043b\u043e\u0432\u043e \u2013 \u041d\u0435 \u0412\u043e\u0440\u043e\u0431\u0435\u0439. \u041a\u0430\u043a \u0422\u043e\u043b\u044c\u043a\u043e \u041e\u043d \u0412\u044b\u043b\u0435\u0442\u0438\u0442, \u0415\u0433\u043e \u041d\u0435 \u041f\u043e\u0439\u043c\u0430\u0435\u0448\u044c."
+        },
+        {
+            "text": "\u0423\u0421\u0422\u041d\u041e\u0415 \u0421\u041b\u041e\u0412\u041e \u2013 \u041d\u0415 \u0412\u041e\u0420\u041e\u0411\u0415\u0419. \u041a\u0410\u041a \u0422\u041e\u041b\u042c\u041a\u041e \u041e\u041d \u0412\u042b\u041b\u0415\u0422\u0418\u0422, \u0415\u0413\u041e \u041d\u0415 \u041f\u041e\u0419\u041c\u0410\u0415\u0428\u042c.",
+            "expected": "\u0423\u0441\u0442\u043d\u043e\u0435 \u0421\u043b\u043e\u0432\u043e \u2013 \u041d\u0435 \u0412\u043e\u0440\u043e\u0431\u0435\u0439. \u041a\u0430\u043a \u0422\u043e\u043b\u044c\u043a\u043e \u041e\u043d \u0412\u044b\u043b\u0435\u0442\u0438\u0442, \u0415\u0433\u043e \u041d\u0435 \u041f\u043e\u0439\u043c\u0430\u0435\u0448\u044c."
+        },
+        {
+            "text": "\u2764 MULTIByte \u2606",
+            "expected": "\u2764 Multibyte \u2606"
+        },
+        {
+            "text": "Laravel\u00a0Rocks!",
+            "expected": "Laravel Rocks!"
+        },
+        {
+            "text": "Laravel\u00a0rocks!",
+            "expected": "Laravel Rocks!"
+        },
+        {
+            "text": "LARAVEL\u00a0ROCKS!",
+            "expected": "Laravel Rocks!"
+        },
+        {
+            "text": "",
+            "expected": ""
+        },
+        {
+            "text": "   ",
+            "expected": "   "
+        },
+        {
+            "text": "first and last",
+            "expected": "First and Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first. and last",
+            "expected": "First. And Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first! and last",
+            "expected": "First! And Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first? and last",
+            "expected": "First? And Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first: and last",
+            "expected": "First: And Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first\u2014 and last",
+            "expected": "First\u2014 And Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first, and last",
+            "expected": "First, And Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first; and last",
+            "expected": "First; and Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first-and last",
+            "expected": "First-and Last"
+        },
+        {
+            "text": "and-end",
+            "expected": "and-End"
+        },
+        {
+            "text": "first the last",
+            "expected": "First the Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first. the last",
+            "expected": "First. The Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first! the last",
+            "expected": "First! The Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first? the last",
+            "expected": "First? The Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first: the last",
+            "expected": "First: The Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first\u2014 the last",
+            "expected": "First\u2014 The Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first, the last",
+            "expected": "First, The Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first; the last",
+            "expected": "First; the Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first-the last",
+            "expected": "First-the Last"
+        },
+        {
+            "text": "the-end",
+            "expected": "the-End"
+        },
+        {
+            "text": "first \u00e0 last",
+            "expected": "First \u00e0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first. \u00e0 last",
+            "expected": "First. \u00c0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first! \u00e0 last",
+            "expected": "First! \u00c0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first? \u00e0 last",
+            "expected": "First? \u00c0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first: \u00e0 last",
+            "expected": "First: \u00c0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first\u2014 \u00e0 last",
+            "expected": "First\u2014 \u00c0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first, \u00e0 last",
+            "expected": "First, \u00c0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first; \u00e0 last",
+            "expected": "First; \u00e0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first-\u00e0 last",
+            "expected": "First-\u00e0 Last"
+        },
+        {
+            "text": "\u00e0-end",
+            "expected": "\u00e0-End"
+        },
+        {
+            "text": "first une last",
+            "expected": "First une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first. une last",
+            "expected": "First. Une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first! une last",
+            "expected": "First! Une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first? une last",
+            "expected": "First? Une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first: une last",
+            "expected": "First: Une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first\u2014 une last",
+            "expected": "First\u2014 Une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first, une last",
+            "expected": "First, Une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first; une last",
+            "expected": "First; une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first-une last",
+            "expected": "First-une Last"
+        },
+        {
+            "text": "une-end",
+            "expected": "une-End"
+        },
+        {
+            "text": "first par last",
+            "expected": "First par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first. par last",
+            "expected": "First. Par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first! par last",
+            "expected": "First! Par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first? par last",
+            "expected": "First? Par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first: par last",
+            "expected": "First: Par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first\u2014 par last",
+            "expected": "First\u2014 Par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first, par last",
+            "expected": "First, Par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first; par last",
+            "expected": "First; par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first-par last",
+            "expected": "First-par Last"
+        },
+        {
+            "text": "par-end",
+            "expected": "par-End"
+        },
+        {
+            "text": "first beyond last",
+            "expected": "First Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "first. beyond last",
+            "expected": "First. Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "first! beyond last",
+            "expected": "First! Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "first? beyond last",
+            "expected": "First? Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "first: beyond last",
+            "expected": "First: Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "first\u2014 beyond last",
+            "expected": "First\u2014 Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "first, beyond last",
+            "expected": "First, Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "first; beyond last",
+            "expected": "First; Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "first-beyond last",
+            "expected": "First-Beyond Last"
+        },
+        {
+            "text": "beyond-end",
+            "expected": "Beyond-End"
+        },
+        {
+            "text": "",
+            "expected": ""
+        },
+        {
+            "text": "   ",
+            "expected": "   "
+        },
+        {
+            "text": "\t\u0000\r",
+            "expected": "\t\u0000\r"
+        },
+        {
+            "text": "\f",
+            "expected": ""
+        },
+        {
+            "text": "\u00a0",
+            "expected": ""
+        },
+        {
+            "text": "\u2028",
+            "expected": ""
+        },
+        {
+            "text": "\u00dfeta \ufb03rst",
+            "expected": "SSeta FFIrst"
+        },
+        {
+            "text": "-a--the-",
+            "expected": "-a--the-"
+        },
+        {
+            "text": "a-b",
+            "expected": "a-B"
+        },
+        {
+            "text": "a - b",
+            "expected": "A - B"
+        },
+        {
+            "text": "FIRST and LAST",
+            "expected": "First and Last"
+        },
+        {
+            "text": "  first\tand\nlast  ",
+            "expected": "First and Last"
+        },
+        {
+            "text": "first\u00a0and\u00a0last",
+            "expected": "First and Last"
+        },
+        {
+            "text": "\u0000the",
+            "expected": "\u0000the"
+        },
+        {
+            "text": "\u01c6uro and \u01c5URO",
+            "expected": "\u01c4uro and \u01c4uro"
+        },
+        {
+            "text": "\u039f\u03a3 and \u03a3",
+            "expected": "\u039f\u03c2 and \u03a3"
+        },
+        {
+            "text": "first... the end",
+            "expected": "First... The End"
+        },
+        {
+            "text": "first:\u2014 the end",
+            "expected": "First:\u2014 The End"
+        }
+    ]
+}

@@ -52,3 +52,17 @@ Case-insensitive matching lowercases the complete haystack and each needle with 
 `Str.Ucwords(value, separators: " \t\r\n\f\v")` uppercases lowercase letters at the beginning of the string or immediately following a separator scalar. It preserves the remaining text and separator characters. Unlike `Ucfirst`, it uses full uppercasing, so `Ucwords("ßeta")` returns `SSeta`. It only transforms characters in PCRE's pinned lowercase-letter category. Custom separator matches follow Laravel's non-overlapping pattern behavior, including separators that are themselves lowercase letters.
 
 Empty input returns an empty string. Null inputs throw `ArgumentNullException`; null or empty Ucwords separators are rejected. The `string-word-initials` fixture replays both original Laravel methods and a multilingual/custom-separator matrix. The Unicode digest additionally checks Ucwords with default and overlapping separators across every valid Unicode scalar.
+
+## APA titles
+
+`Str.Apa(value)` follows Laravel's APA-style title transformation. It lowercases words, then uppercases their first scalar while preserving Laravel's English/French minor-word list, hyphen handling and punctuation boundaries:
+
+```csharp
+Str.Apa("back to the future"); // "Back to the Future"
+Str.Apa("first: the end");     // "First: The End"
+Str.Apa("self-report");        // "Self-Report"
+```
+
+Minor words of at most three scalars remain lowercase unless they start a non-hyphenated title word at the beginning or after `.`, `!`, `?`, `:`, `—` or `,`. Hyphen-separated parts use the same minor-word list independently. Initial capitalization uses full Unicode uppercasing, so expansions remain possible. Unicode whitespace between words collapses to one ASCII space.
+
+Strings containing only PHP's default trim characters (`space`, tab, newline, carriage return, vertical tab and NUL) are returned unchanged. Other whitespace-only strings, such as a nonbreaking space, produce an empty result. Null input throws `ArgumentNullException`. The `string-apa` fixture replays the complete original Laravel method and adds punctuation, minor-word, hyphen, Unicode and blank-input cases.
