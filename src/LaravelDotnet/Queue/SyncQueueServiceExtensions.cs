@@ -11,6 +11,8 @@ public static class SyncQueueServiceExtensions
     public static IServiceCollection AddLaravelSyncQueue(this IServiceCollection services, bool dispatchAfterCommit = false)
     {
         services.AddLaravelBus();
+        services.AddLogging();
+        services.TryAddSingleton<IQueueExceptionReporter, LoggerQueueExceptionReporter>();
         services.AddLaravelCache();
         services.TryAddSingleton<IUniqueJobLock, CacheUniqueJobLock>();
         services.TryAddScoped(provider => new EventDispatcher(provider));
