@@ -2,17 +2,6 @@ namespace LaravelDotnet.Support;
 
 public partial class Stringable
 {
-    private bool MatchPatterns(object? patterns)
-    {
-        if (patterns is System.Collections.IEnumerable sequence and not string)
-        {
-            foreach (var entry in Arr.IterableEntries(sequence))
-                if (PhpRegex.IsMatch(Str.StringValue(entry.Value), value)) return true;
-            return false;
-        }
-        return PhpRegex.IsMatch(Str.StringValue(patterns), value);
-    }
-
     private Stringable Select(bool condition, Func<Stringable, bool, Stringable?> callback,
         Func<Stringable, bool, Stringable?>? otherwise)
     {

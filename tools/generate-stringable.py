@@ -111,8 +111,10 @@ METHODS = [
     ("Stringable Mask(string character, int index, int? length = null, Encoding? encoding = null)", "NewEncoded(Str.Mask(Decode(encoding), character, index, length), encoding)"),
     ("Stringable Numbers()", "New(Str.Numbers(Text))"),
     ("Collection UcSplit()", "new(Str.UcSplit(Text))"),
-    ("bool Test(object? pattern)", "MatchPatterns(pattern)"),
+    ("bool Test(object? pattern)", "Str.IsMatchUtf8(pattern, value)"),
     ("bool IsMatch(object? pattern)", "Test(pattern)"),
+    ("Stringable Match(string pattern)", "New(Str.MatchUtf8(pattern, value))"),
+    ("Collection MatchAll(string pattern)", "new(Str.MatchAllUtf8(pattern, value).Select(bytes => Utf8.GetString(bytes)))"),
     ("Stringable Pipe(Func<Stringable, object?> callback)", "New(EncodePipe(callback))"),
 ]
 

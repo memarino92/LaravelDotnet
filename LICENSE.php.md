@@ -1,6 +1,6 @@
 # PHP runtime notices
 
-The regex-splitting control flow in Support/PhpRegex.cs adapts php_pcre_split_impl from PHP 8.4.29 (7d70f887545452179c543abf44c97d643498f62d).
+The matching cursor and regex-splitting control flow in Support/PhpRegex.cs adapt php_pcre_split_impl from PHP 8.4.29 (7d70f887545452179c543abf44c97d643498f62d).
 Source: https://github.com/php/php-src/blob/7d70f887545452179c543abf44c97d643498f62d/ext/pcre/php_pcre.c
 
 This product includes PHP software, freely available from <http://www.php.net/software/>.

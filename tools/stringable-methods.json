@@ -356,6 +356,14 @@
     "php": "isMatch"
   },
   {
+    "method": "Match",
+    "php": "match"
+  },
+  {
+    "method": "MatchAll",
+    "php": "matchAll"
+  },
+  {
     "method": "Pipe",
     "php": "pipe"
   },

@@ -95,8 +95,10 @@ public partial class Stringable
     public Stringable Mask(string character, int index, int? length = null, Encoding? encoding = null) => NewEncoded(Str.Mask(Decode(encoding), character, index, length), encoding);
     public Stringable Numbers() => New(Str.Numbers(Text));
     public Collection UcSplit() => new(Str.UcSplit(Text));
-    public bool Test(object? pattern) => MatchPatterns(pattern);
+    public bool Test(object? pattern) => Str.IsMatchUtf8(pattern, value);
     public bool IsMatch(object? pattern) => Test(pattern);
+    public Stringable Match(string pattern) => New(Str.MatchUtf8(pattern, value));
+    public Collection MatchAll(string pattern) => new(Str.MatchAllUtf8(pattern, value).Select(bytes => Utf8.GetString(bytes)));
     public Stringable Pipe(Func<Stringable, object?> callback) => New(EncodePipe(callback));
     public Stringable WhenContains(object? needles, Func<Stringable, bool, Stringable?> callback, Func<Stringable, bool, Stringable?>? otherwise = null) => Select(Contains(needles), callback, otherwise);
     public object WhenContainsResult(object? needles, Func<Stringable, bool, object?> callback, Func<Stringable, bool, object?>? otherwise = null) => SelectResult(Contains(needles), callback, otherwise);

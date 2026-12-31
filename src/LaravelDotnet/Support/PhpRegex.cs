@@ -20,24 +20,10 @@ internal static class PhpRegex
             if (remaining > 1)
             {
                 using var buffer = compiled.CreateMatchBuffer(new PcreMatchSettings { MatchLimit = 1_000_000, DepthLimit = 100_000 });
-                var search = 0;
-                var anchored = false;
-                var validateUtf = unicode;
-                while (search <= value.Length)
+                var matches = new MatchCursor(value, buffer, unicode);
+                while (matches.MoveNext())
                 {
-                    var options = anchored ? PcreMatchOptions.Anchored | PcreMatchOptions.NotEmptyAtStart : PcreMatchOptions.None;
-                    // PHP's /u modifier controls validation and advancement, independently of inline (*UTF).
-                    if (!validateUtf) options |= PcreMatchOptions.NoUtfCheck;
-                    var match = buffer.Match(value, search, options);
-                    validateUtf = false;
-                    if (!match.Success)
-                    {
-                        if (!anchored || search == value.Length) break;
-                        search++;
-                        if (unicode) while (search < value.Length && (value[search] & 0xc0) == 0x80) search++;
-                        anchored = false;
-                        continue;
-                    }
+                    var match = matches.Current;
                     if (!noEmpty || match.Index > offset)
                     {
                         result.Add(new(value.Slice(offset, match.Index - offset).ToArray(), offset));
@@ -56,8 +42,6 @@ internal static class PhpRegex
                     }
                     offset = match.EndIndex;
                     if (remaining == 1) break;
-                    search = match.EndIndex;
-                    anchored = match.Length == 0;
                 }
             }
             if (!noEmpty || offset < value.Length) result.Add(new(value[offset..].ToArray(), offset));
@@ -66,17 +50,99 @@ internal static class PhpRegex
         catch (PcreMatchException) { return []; }
     }
 
+    internal static byte[] Match(string declaration, ReadOnlySpan<byte> value)
+    {
+        ArgumentNullException.ThrowIfNull(declaration);
+        var compiled = Compile(Encoding.UTF8.GetBytes(declaration), out var unicode);
+        if (compiled is null) return [];
+        try
+        {
+            using var buffer = compiled.CreateMatchBuffer(new PcreMatchSettings { MatchLimit = 1_000_000, DepthLimit = 100_000 });
+            var matches = new MatchCursor(value, buffer, unicode);
+            if (!matches.MoveNext()) return [];
+            var match = matches.Current;
+            var lastCapture = match.CaptureCount;
+            while (lastCapture > 0 && !match[lastCapture].Success) lastCapture--;
+            return lastCapture > 0 ? match[1].Value.ToArray() : match.Value.ToArray();
+        }
+        catch (PcreMatchException) { return []; }
+    }
+
+    internal static IReadOnlyList<byte[]> MatchAll(string declaration, ReadOnlySpan<byte> value)
+    {
+        ArgumentNullException.ThrowIfNull(declaration);
+        var compiled = Compile(Encoding.UTF8.GetBytes(declaration), out var unicode);
+        var result = new List<byte[]>();
+        if (compiled is null) return result;
+        try
+        {
+            using var buffer = compiled.CreateMatchBuffer(new PcreMatchSettings { MatchLimit = 1_000_000, DepthLimit = 100_000 });
+            var matches = new MatchCursor(value, buffer, unicode);
+            while (matches.MoveNext())
+            {
+                var match = matches.Current;
+                result.Add(compiled.PatternInfo.CaptureCount > 0 ? match[1].Value.ToArray() : match.Value.ToArray());
+            }
+        }
+        catch (PcreMatchException) { /* PHP retains columns accumulated before a later matching error. */ }
+        return result;
+    }
+
     internal static bool IsMatch(string declaration, ReadOnlySpan<byte> value)
     {
         ArgumentNullException.ThrowIfNull(declaration);
-        var compiled = Compile(Encoding.UTF8.GetBytes(declaration));
+        var compiled = Compile(Encoding.UTF8.GetBytes(declaration), out var unicode);
         if (compiled is null) return false;
         try
         {
-            using var match = compiled.CreateMatchBuffer(new PcreMatchSettings { MatchLimit = 1_000_000, DepthLimit = 100_000 });
-            return match.IsMatch(value);
+            using var buffer = compiled.CreateMatchBuffer(new PcreMatchSettings { MatchLimit = 1_000_000, DepthLimit = 100_000 });
+            var matches = new MatchCursor(value, buffer, unicode);
+            return matches.MoveNext();
         }
         catch (PcreMatchException) { return false; }
+    }
+
+    private ref struct MatchCursor
+    {
+        private readonly ReadOnlySpan<byte> value;
+        private readonly PcreMatchBuffer8Bit buffer;
+        private readonly bool unicode;
+        private int search;
+        private bool anchored;
+        private bool validateUtf;
+        private bool started;
+        private bool finished;
+        internal PcreRefMatch8Bit Current { get; private set; }
+
+        internal MatchCursor(ReadOnlySpan<byte> value, PcreMatchBuffer8Bit buffer, bool unicode)
+        {
+            this.value = value;
+            this.buffer = buffer;
+            this.unicode = unicode;
+            validateUtf = unicode;
+        }
+
+        internal bool MoveNext()
+        {
+            if (finished) return false;
+            if (started) { search = Current.EndIndex; anchored = Current.Length == 0; }
+            started = true;
+            while (search <= value.Length)
+            {
+                var options = anchored ? PcreMatchOptions.Anchored | PcreMatchOptions.NotEmptyAtStart : PcreMatchOptions.None;
+                // PHP's /u modifier controls validation and advancement, independently of inline (*UTF).
+                if (!validateUtf) options |= PcreMatchOptions.NoUtfCheck;
+                Current = buffer.Match(value, search, options);
+                validateUtf = false;
+                if (Current.Success) return true;
+                if (!anchored || search == value.Length) break;
+                search++;
+                if (unicode) while (search < value.Length && (value[search] & 0xc0) == 0x80) search++;
+                anchored = false;
+            }
+            finished = true;
+            return false;
+        }
     }
 
     internal static PcreRegex8Bit? Compile(ReadOnlySpan<byte> declaration) => Compile(declaration, out _);
