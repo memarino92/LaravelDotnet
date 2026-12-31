@@ -1,0 +1,1002 @@
+{
+    "originalMethods": [
+        "test_jobs_can_be_added_to_the_batch",
+        "test_jobs_can_be_added_to_pending_batch",
+        "test_jobs_can_be_added_to_the_pending_batch_from_iterable",
+        "test_processed_jobs_can_be_calculated",
+        "test_successful_jobs_can_be_recorded",
+        "test_batch_finished_event_is_dispatched",
+        "test_batch_started_event_is_dispatched",
+        "test_batch_started_event_is_dispatched_when_first_job_fails",
+        "test_failed_jobs_can_be_recorded_while_not_allowing_failures",
+        "test_failed_jobs_can_be_recorded_while_allowing_failures",
+        "test_pending_batch_filters_out_falsy_jobs",
+        "test_failure_callbacks_execute_correctly",
+        "test_batch_can_be_cancelled",
+        "test_batch_cancelled_event_is_dispatched",
+        "test_batch_can_be_deleted",
+        "test_batch_state_can_be_inspected",
+        "test_chain_can_be_added_to_batch",
+        "test_chained_jobs_in_batch_preserve_their_queue_when_batch_has_no_queue"
+    ],
+    "remainingMethods": [
+        "test_chained_closure_after_multiple_batches_is_properly_dispatched",
+        "test_options_serialization_on_postgres",
+        "test_options_unserialize_on_postgres"
+    ],
+    "cases": [
+        {
+            "source": "test_jobs_can_be_added_to_the_batch",
+            "assertions": [
+                [
+                    "equals",
+                    3
+                ],
+                [
+                    "equals",
+                    3
+                ],
+                [
+                    "string",
+                    true
+                ],
+                [
+                    "instance",
+                    "CarbonImmutable"
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        },
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        },
+                        {
+                            "kind": "closure",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 3,
+                    "pending": 3,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": false,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_jobs_can_be_added_to_pending_batch",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ]
+            ],
+            "bulk": [],
+            "rows": [],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_jobs_can_be_added_to_the_pending_batch_from_iterable",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    3
+                ]
+            ],
+            "bulk": [],
+            "rows": [],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_processed_jobs_can_be_calculated",
+            "assertions": [
+                [
+                    "equals",
+                    6
+                ],
+                [
+                    "equals",
+                    60
+                ]
+            ],
+            "bulk": [],
+            "rows": [
+                {
+                    "total": 0,
+                    "pending": 0,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": false,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_successful_jobs_can_be_recorded",
+            "assertions": [
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "instance",
+                    "Batch"
+                ],
+                [
+                    "instance",
+                    "Batch"
+                ],
+                [
+                    "instance",
+                    "Batch"
+                ],
+                [
+                    "equals",
+                    0
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "equals",
+                    1
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        },
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 2,
+                    "pending": 0,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": true,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 2,
+                "then": 1,
+                "catch": 0,
+                "finally": 1
+            }
+        },
+        {
+            "source": "test_batch_finished_event_is_dispatched",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    true
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 1,
+                    "pending": 0,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": true,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 1,
+                "then": 1,
+                "catch": 0,
+                "finally": 1
+            }
+        },
+        {
+            "source": "test_batch_started_event_is_dispatched",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        },
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 2,
+                    "pending": 0,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": true,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 2,
+                "then": 1,
+                "catch": 0,
+                "finally": 1
+            }
+        },
+        {
+            "source": "test_batch_started_event_is_dispatched_when_first_job_fails",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    true
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        },
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 2,
+                    "pending": 2,
+                    "failed": 2,
+                    "failedIds": [
+                        "test-id-1",
+                        "test-id-2"
+                    ],
+                    "finished": false,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 2,
+                "then": 0,
+                "catch": 1,
+                "finally": 1
+            }
+        },
+        {
+            "source": "test_failed_jobs_can_be_recorded_while_not_allowing_failures",
+            "assertions": [
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "instance",
+                    "Batch"
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    0
+                ],
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "same",
+                    "Something went wrong."
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        },
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 2,
+                    "pending": 2,
+                    "failed": 2,
+                    "failedIds": [
+                        "test-id"
+                    ],
+                    "finished": true,
+                    "cancelled": true
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 1,
+                "finally": 1
+            }
+        },
+        {
+            "source": "test_failed_jobs_can_be_recorded_while_allowing_failures",
+            "assertions": [
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "same",
+                    "Something went wrong."
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        },
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 2,
+                    "pending": 2,
+                    "failed": 2,
+                    "failedIds": [
+                        "test-id"
+                    ],
+                    "finished": false,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 2,
+                "then": 0,
+                "catch": 1,
+                "finally": 1
+            }
+        },
+        {
+            "source": "test_pending_batch_filters_out_falsy_jobs",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    true
+                ]
+            ],
+            "bulk": [],
+            "rows": [],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_failure_callbacks_execute_correctly",
+            "assertions": [
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "instance",
+                    "Batch"
+                ],
+                [
+                    "same",
+                    "Comprehensive callback test."
+                ],
+                [
+                    "same",
+                    "<batch-id>"
+                ],
+                [
+                    "same",
+                    "Batch"
+                ],
+                [
+                    "same",
+                    "RuntimeException"
+                ],
+                [
+                    "equals",
+                    2
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "job",
+                            "batch": true,
+                            "queue": null,
+                            "connection": null,
+                            "chainQueue": null,
+                            "chainConnection": null,
+                            "chained": []
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 1,
+                    "pending": 1,
+                    "failed": 1,
+                    "failedIds": [
+                        "test-id"
+                    ],
+                    "finished": false,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_batch_can_be_cancelled",
+            "assertions": [
+                [
+                    "same",
+                    true
+                ]
+            ],
+            "bulk": [],
+            "rows": [
+                {
+                    "total": 0,
+                    "pending": 0,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": true,
+                    "cancelled": true
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_batch_cancelled_event_is_dispatched",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    true
+                ]
+            ],
+            "bulk": [],
+            "rows": [
+                {
+                    "total": 0,
+                    "pending": 0,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": true,
+                    "cancelled": true
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_batch_can_be_deleted",
+            "assertions": [
+                [
+                    "same",
+                    null
+                ]
+            ],
+            "bulk": [],
+            "rows": [],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_batch_state_can_be_inspected",
+            "assertions": [
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "string",
+                    true
+                ]
+            ],
+            "bulk": [],
+            "rows": [
+                {
+                    "total": 0,
+                    "pending": 0,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": false,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_chain_can_be_added_to_batch",
+            "assertions": [
+                [
+                    "equals",
+                    3
+                ],
+                [
+                    "equals",
+                    3
+                ],
+                [
+                    "same",
+                    "test-queue"
+                ],
+                [
+                    "string",
+                    true
+                ],
+                [
+                    "string",
+                    true
+                ],
+                [
+                    "string",
+                    true
+                ],
+                [
+                    "instance",
+                    "CarbonImmutable"
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": "test-queue",
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "ChainHeadJob",
+                            "batch": true,
+                            "queue": "test-queue",
+                            "connection": "test-connection",
+                            "chainQueue": "test-queue",
+                            "chainConnection": "test-connection",
+                            "chained": [
+                                {
+                                    "kind": "SecondTestJob",
+                                    "batch": true,
+                                    "queue": null,
+                                    "connection": null,
+                                    "chainQueue": null,
+                                    "chainConnection": null,
+                                    "chained": []
+                                },
+                                {
+                                    "kind": "ThirdTestJob",
+                                    "batch": true,
+                                    "queue": null,
+                                    "connection": null,
+                                    "chainQueue": null,
+                                    "chainConnection": null,
+                                    "chained": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 3,
+                    "pending": 3,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": false,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        },
+        {
+            "source": "test_chained_jobs_in_batch_preserve_their_queue_when_batch_has_no_queue",
+            "assertions": [
+                [
+                    "same",
+                    "custom-queue"
+                ],
+                [
+                    "same",
+                    "custom-queue"
+                ]
+            ],
+            "bulk": [
+                {
+                    "queue": null,
+                    "data": "",
+                    "jobs": [
+                        {
+                            "kind": "ChainHeadJob",
+                            "batch": true,
+                            "queue": "custom-queue",
+                            "connection": "test-connection",
+                            "chainQueue": null,
+                            "chainConnection": "test-connection",
+                            "chained": [
+                                {
+                                    "kind": "SecondTestJob",
+                                    "batch": true,
+                                    "queue": "custom-queue",
+                                    "connection": null,
+                                    "chainQueue": null,
+                                    "chainConnection": null,
+                                    "chained": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "rows": [
+                {
+                    "total": 2,
+                    "pending": 2,
+                    "failed": 0,
+                    "failedIds": [],
+                    "finished": false,
+                    "cancelled": false
+                }
+            ],
+            "callbacks": {
+                "progress": 0,
+                "then": 0,
+                "catch": 0,
+                "finally": 0
+            }
+        }
+    ]
+}
