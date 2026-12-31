@@ -14,6 +14,30 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task AsyncRulesFinishBeforeHandlersAndReceiveRequestCancellation()
+    {
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var handlers = 0;
+        app.MapLaravelPost("/async-rule", (JsonElement input) => { handlers++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, string> { ["field"] = "remote" }, options => options.CustomRules["remote"] = JsonValidationRule.Async(async (context, token) =>
+            {
+                Assert.True(token.CanBeCanceled); entered.TrySetResult(); await release.Task.WaitAsync(token);
+                if (context.Value.GetString() == "bad") context.Fail("Remote :attribute rejection.");
+            }));
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        var pending = client.PostAsJsonAsync("/async-rule", new { field = "bad" });
+        try { await entered.Task.WaitAsync(TimeSpan.FromSeconds(10)); Assert.False(pending.IsCompleted); Assert.Equal(0, handlers); }
+        finally { release.TrySetResult(); }
+        using var rejected = await pending; Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, handlers);
+        Assert.Equal(new[] { "Remote field rejection." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["field"]);
+        using var accepted = await client.PostAsJsonAsync("/async-rule", new { field = "good" });
+        Assert.Equal(HttpStatusCode.NoContent, accepted.StatusCode); Assert.Equal(1, handlers);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task ScalarFactoriesEnforceProtocolsPatternsAndStrictBooleansBeforeHandlers()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

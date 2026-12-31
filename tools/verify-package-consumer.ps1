@@ -38,6 +38,9 @@ var escapedConditional = new FileValidator(new Dictionary<string, object[]> { ["
 if (escapedConditional.Validate(new Dictionary<string, object?> { ["mode"] = "foo\\\",bar", ["terms"] = false }).Count != 1 || escapedConditional.Validate(new Dictionary<string, object?> { ["mode"] = "different", ["terms"] = false }).Count != 0) throw new Exception("Packaged conditional parameters lost their literal values.");
 using var stream = new MemoryStream("Hello World!"u8.ToArray());
 var file = new FormFile(stream, 0, stream.Length, "x", "misleading.png") { Headers = new HeaderDictionary(), ContentType = "image/png" };
+var asyncCalls = 0;
+var asyncPolicy = new FileValidator(new Dictionary<string, object[]> { ["document"] = ["required", "file", JsonValidationRule.Async(async (context, token) => { await Task.Yield(); token.ThrowIfCancellationRequested(); asyncCalls++; if (!ReferenceEquals(file, context.NativeValue)) throw new Exception("Async validation lost its upload."); })] });
+if (!ReferenceEquals((await asyncPolicy.SafeAsync(new Dictionary<string, object?> { ["document"] = file })).Input("document"), file) || asyncCalls != 1 || !stream.CanRead || stream.Position != 0) throw new Exception("Packaged async rules did not finish or preserve stream ownership.");
 var forEachCalls = 0;
 var forEachPolicy = new FileValidator(new Dictionary<string, object?> { ["documents.*"] = new ForEachValidationRule(context => { forEachCalls++; if (!ReferenceEquals(context.Value, file)) throw new Exception("Packaged per-item callback lost its upload."); return new FileValidationRule().Types("text/plain"); }) });
 if (!ReferenceEquals(forEachPolicy.Safe(new Dictionary<string, object?> { ["documents"] = new[] { file } }).Input("documents.0"), file) || forEachCalls != 1) throw new Exception("Packaged per-item rules did not compile and retain the original upload.");

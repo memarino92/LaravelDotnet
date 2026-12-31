@@ -15,6 +15,8 @@ public sealed class JsonFieldValidationContext
     internal Func<INativeDatabaseRule, (bool Passed, string?[] Parameters)> NativeDatabase { get; }
     internal Func<bool> ExcludeNative { get; }
     internal Func<JsonValidator, IReadOnlyDictionary<string, object?>, MessageBag>? ValidateNativeBranch { get; init; }
+    internal Func<JsonValidator, IReadOnlyDictionary<string, object?>, CancellationToken, ValueTask<MessageBag>>? ValidateNativeBranchAsync { get; init; }
+    internal Func<JsonValidator, CancellationToken, ValueTask<MessageBag>>? ValidateNestedAsync { get; init; }
     internal Func<string[], bool> NativeDistinct { get; }
     internal Func<string, string?[], bool> NativeDateComparison { get; }
     internal JsonFieldValidationContext(string attribute, JsonElement value, JsonElement input, string?[] parameters, MessageBag errors,
@@ -66,7 +68,8 @@ public sealed class JsonFieldValidationContext
         var bound = bindNativeParameters(parameters, rule.IsDependent);
         if (rule.NativeMessageClass is not null) name = rule.MessageName ?? name;
         return new JsonFieldValidationContext(Attribute, Value, Input, bound, Errors, message => formatNative(name, message, bound, rule.NativeMessageClass),
-            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule, NativeAttribute, NativeDateComparison, NativeDistinct, ExcludeNative, NativeDatabase, nativeClassOverride) { ValidateNativeBranch = ValidateNativeBranch };
+            validateNested, nullable, NativeValue, NativeInput, formatNative, bindNativeParameters, hasBooleanRule, NativeAttribute, NativeDateComparison, NativeDistinct, ExcludeNative, NativeDatabase, nativeClassOverride)
+        { ValidateNativeBranch = ValidateNativeBranch, ValidateNativeBranchAsync = ValidateNativeBranchAsync, ValidateNestedAsync = ValidateNestedAsync };
     }
     internal void FailNative(string name, string message, params string?[] parameters)
     {
@@ -77,6 +80,7 @@ public sealed class JsonFieldValidationContext
     internal bool HasFailed { get; private set; }
 
     internal MessageBag ValidateUsing(JsonValidator validator) => validateNested(validator);
+    internal ValueTask<MessageBag> ValidateUsingAsync(JsonValidator validator, CancellationToken cancellationToken) => ValidateNestedAsync!(validator, cancellationToken);
     internal void ForwardNativeClass(MessageBag messages, string name, string messageClass)
     {
         if (messages.Count == 0) return;

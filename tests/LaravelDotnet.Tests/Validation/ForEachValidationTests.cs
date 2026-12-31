@@ -27,7 +27,12 @@ public sealed class ForEachValidationTests
 
     [Theory]
     [MemberData(nameof(ReferenceCases))]
-    public void CompilesOriginalRulesWithExactCallbackArgumentsAndGroups(int number, string json)
+    public Task CompilesOriginalRulesWithExactCallbackArgumentsAndGroups(int number, string json) => Verify(number, json, asynchronous: false);
+
+    [Theory, MemberData(nameof(ReferenceCases))]
+    public Task CompilesOriginalRulesThroughAsyncExecution(int number, string json) => Verify(number, json, asynchronous: true);
+
+    private static async Task Verify(int number, string json, bool asynchronous)
     {
         using var document = JsonDocument.Parse(json); var row = document.RootElement;
         var calls = new List<(int Id, string Attribute)>(); var nodes = new Dictionary<int, ForEachValidationRule>();
@@ -69,7 +74,7 @@ public sealed class ForEachValidationTests
             if (row.GetProperty("customMessages").ValueKind == JsonValueKind.Object) foreach (var message in row.GetProperty("customMessages").EnumerateObject()) options.Messages[message.Name] = message.Value.GetString()!;
             if (row.GetProperty("attributes").ValueKind == JsonValueKind.Object) foreach (var label in row.GetProperty("attributes").EnumerateObject()) options.Attributes[label.Name] = label.Value.GetString()!;
         });
-        var errors = validator.Validate((Dictionary<string, object?>)input);
+        var errors = asynchronous ? await validator.ValidateAsync((Dictionary<string, object?>)input) : validator.Validate((Dictionary<string, object?>)input);
         Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(value => value.GetString()), errors.All());
         NativeValidatedOutputTests.Compare(FilePresenceValidationTests.Native(row.GetProperty("errorMap")), errors.ToDictionary(), $"Case {number} native errors");
         Assert.Equal(row.GetProperty("trace").EnumerateArray().Select(trace => (trace.GetProperty("id").GetInt32(), Attribute(trace.GetProperty("attribute")))), calls);
@@ -81,7 +86,7 @@ public sealed class ForEachValidationTests
             if (row.GetProperty("customMessages").ValueKind == JsonValueKind.Object) foreach (var message in row.GetProperty("customMessages").EnumerateObject()) options.Messages[message.Name] = message.Value.GetString()!;
             if (row.GetProperty("attributes").ValueKind == JsonValueKind.Object) foreach (var label in row.GetProperty("attributes").EnumerateObject()) options.Attributes[label.Name] = label.Value.GetString()!;
         });
-        NativeValidatedOutputTests.Compare(FilePresenceValidationTests.Native(row.GetProperty("errorMap")), jsonValidator.Validate(row.GetProperty("input")).ToDictionary(), $"Case {number} JSON errors");
+        NativeValidatedOutputTests.Compare(FilePresenceValidationTests.Native(row.GetProperty("errorMap")), (asynchronous ? await jsonValidator.ValidateAsync(row.GetProperty("input")) : jsonValidator.Validate(row.GetProperty("input"))).ToDictionary(), $"Case {number} JSON errors");
     }
 
     [Fact]

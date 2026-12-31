@@ -89,10 +89,15 @@ public sealed class EmailValidationRule : INativeValidationRule
         return new JsonValidationRule(context => context.Forward(context.ValidateUsing(jsonChild.Value)))
         {
             MessageName = "email",
+            AsyncValidate = async (context, token) => context.Forward(await context.ValidateUsingAsync(jsonChild.Value, token).ConfigureAwait(false)),
             BindNative = compiler =>
             {
                 var nativeChild = compiler(declarations, child).WithNativeProtectedAttributes();
-                return new JsonValidationRule(context => context.ForwardNativeClass(context.ValidateUsing(nativeChild), "email", typeof(EmailValidationRule).FullName!)) { MessageName = "email" };
+                return new JsonValidationRule(context => context.ForwardNativeClass(context.ValidateUsing(nativeChild), "email", typeof(EmailValidationRule).FullName!))
+                {
+                    MessageName = "email",
+                    AsyncValidate = async (context, token) => context.ForwardNativeClass(await context.ValidateUsingAsync(nativeChild, token).ConfigureAwait(false), "email", typeof(EmailValidationRule).FullName!)
+                };
             }
         };
     }

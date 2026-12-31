@@ -49,6 +49,7 @@ public sealed partial class JsonValidator
     private readonly IPresenceVerifier? presenceVerifier;
     private readonly Func<object, string>? nativeDatabaseStringValue;
     private readonly Action<JsonValidationContext>[] after;
+    private readonly Func<JsonValidationContext, CancellationToken, ValueTask>[] afterAsync;
     private readonly ValidationMessages messages;
     private readonly ConditionalRegistration[] conditions;
     private readonly IReadOnlyDictionary<string, JsonValidationRule> nativeCustomRules;
@@ -61,6 +62,7 @@ public sealed partial class JsonValidator
     private sealed record ResolvedField(Field Field, string[] Path);
     private sealed class ValidationRun(JsonElement root, Field[] fields, ValidationMessages messages)
     {
+        public CancellationToken CancellationToken { get; init; }
         private DateTimeOffset? now;
         public Func<string, bool>? ActiveUrlResolver { get; init; }
         public TimeProvider Clock { get; init; } = TimeProvider.System;
@@ -112,6 +114,8 @@ public sealed partial class JsonValidator
         activeUrlResolver = options.ActiveUrlResolver;
         stopOnFirstFailure = options.StopOnFirstFailure;
         after = options.After.ToArray();
+        afterAsync = options.AfterAsync.ToArray();
+        if (afterAsync.Any(callback => callback is null)) throw new ArgumentException("Async after callbacks must not be null.", nameof(configure));
         if (after.Any(callback => callback is null)) throw new ArgumentException("After callbacks must not be null.", nameof(configure));
         var emailValidators = options.EmailValidators.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
         if (emailValidators.Any(pair => pair.Key.Length == 0 || pair.Value is null))
@@ -150,14 +154,20 @@ public sealed partial class JsonValidator
         RunValidation(input, resolvePresence: resolvePresence).Errors;
 
     private ValidationRun RunValidation(JsonElement input, IPresenceVerifier? verifier = null, Func<IPresenceVerifier?>? resolvePresence = null,
-        string[]? nestedPath = null, ValidationRun? parent = null, object? nativeInput = null)
+        string[]? nestedPath = null, ValidationRun? parent = null, object? nativeInput = null) =>
+        ValidationExecution.CompleteSynchronously(RunValidationCore(input, verifier, resolvePresence, nestedPath, parent, nativeInput, allowAsync: false));
+
+    private async ValueTask<ValidationRun> RunValidationCore(JsonElement input, IPresenceVerifier? verifier = null, Func<IPresenceVerifier?>? resolvePresence = null,
+        string[]? nestedPath = null, ValidationRun? parent = null, object? nativeInput = null, bool allowAsync = true, CancellationToken cancellationToken = default)
     {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (!allowAsync && afterAsync.Length > 0) throw new InvalidOperationException("Asynchronous after callbacks require ValidateAsync or ValidatedAsync.");
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         if (nativeCompilation is not null)
         {
             var typed = nativeInput ?? parent?.NativeRoot ?? JsonData.ConvertJson(input)!;
-            return CompileNativeInput(typed).RunValidation(input, verifier, resolvePresence, nestedPath, parent, typed);
+            return await CompileNativeInput(typed).RunValidationCore(input, verifier, resolvePresence, nestedPath, parent, typed, allowAsync, cancellationToken).ConfigureAwait(false);
         }
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
             fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat, fields.Single().NativePrunableArray)];
@@ -165,6 +175,7 @@ public sealed partial class JsonValidator
         var inheritedMessages = parent is not null && nativeProtectedAttributes && protectedPath is not null ? parent.Messages.WithNativeLiteralLabel(protectedPath) : parent?.Messages;
         var run = new ValidationRun(input, runFields, inheritedMessages is null ? messages : inheritedMessages.WithOverrides(messages))
         {
+            CancellationToken = cancellationToken,
             NativeLiteralLabelScope = parent is not null && nativeProtectedAttributes && protectedPath is not null,
             NativeRoot = nativeInput ?? parent?.NativeRoot,
             NativeDatabaseStringValue = nativeDatabaseStringValue ?? parent?.NativeDatabaseStringValue,
@@ -181,6 +192,7 @@ public sealed partial class JsonValidator
         PrepareConditionalRules(run);
         for (var index = 0; index < run.Resolved.Count; index++)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var resolved = run.Resolved[index];
             if (!resolved.Field.Rules.Any(check => check.Custom?.PrepareNative is not null)) continue;
             var rules = resolved.Field.Rules.Select(check => check.Custom?.PrepareNative is { } prepare
@@ -189,6 +201,7 @@ public sealed partial class JsonValidator
         }
         foreach (var resolved in run.Resolved)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             if (run.IsExcluded(resolved.Path))
             {
                 RemoveExcludedPaths(run, [resolved.Path]);
@@ -196,11 +209,11 @@ public sealed partial class JsonValidator
                 continue;
             }
             if (stopOnFirstFailure && run.Errors.Count > 0) break;
-            ValidateField(resolved.Field, resolved.Path, ReadPath(run.Root, resolved.Path), run);
+            await ValidateFieldCore(resolved.Field, resolved.Path, ReadPath(run.Root, resolved.Path), run, allowAsync, cancellationToken).ConfigureAwait(false);
         }
         if (run.Exclusions.Count > 0) RemoveExcludedPaths(run, run.NativeRoot is null ? run.Exclusions :
             run.Resolved.Where(resolved => run.IsExcluded(resolved.Path)).Select(resolved => resolved.Path).ToArray());
-        if (after.Length > 0)
+        if (after.Length > 0 || afterAsync.Length > 0)
         {
             var context = new JsonValidationContext(run.Root, run.Errors, rule =>
             {
@@ -209,8 +222,14 @@ public sealed partial class JsonValidator
                 var check = new Check(Rule.Custom, Custom: rule, Parameters: [], Name: rule.MessageName ?? "custom", MessageParameters: []);
                 ValidateField(new Field(target.Path, [check], false), path, ReadPath(input, path), run);
             });
-            foreach (var callback in after) callback(context);
+            foreach (var callback in after) { cancellationToken.ThrowIfCancellationRequested(); callback(context); }
+            foreach (var callback in afterAsync)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                await callback(context, cancellationToken).ConfigureAwait(false);
+            }
         }
+        cancellationToken.ThrowIfCancellationRequested();
         return run;
     }
 
@@ -423,6 +442,7 @@ public sealed partial class JsonValidator
 
     private static void Visit(Field field, int depth, string[] path, JsonElement value, ValidationRun run)
     {
+        run.CancellationToken.ThrowIfCancellationRequested();
         if (depth == field.Path.Length)
         {
             if (field.Path.Any(segment => segment.Wildcard) || field.Rules.Any(check => check.NativeBindingPath?.Any(segment => segment.Wildcard) == true)) run.WildcardAttributes.Add(JsonSerializer.Serialize(path));
@@ -469,7 +489,10 @@ public sealed partial class JsonValidator
         return default;
     }
 
-    private static void ValidateField(Field field, string[] path, JsonElement value, ValidationRun run)
+    private static void ValidateField(Field field, string[] path, JsonElement value, ValidationRun run) =>
+        ValidationExecution.CompleteSynchronously(ValidateFieldCore(field, path, value, run, allowAsync: false, run.CancellationToken));
+
+    private static async ValueTask ValidateFieldCore(Field field, string[] path, JsonElement value, ValidationRun run, bool allowAsync, CancellationToken cancellationToken)
     {
         var root = run.Root;
         var errors = run.Errors;
@@ -483,6 +506,7 @@ public sealed partial class JsonValidator
         var nullable = kind == JsonValueKind.Null && field.Nullable;
         foreach (var check in field.Rules)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             // Laravel resets comparison-induced numeric classification before each rule.
             run.NumericComparisons.Clear();
             var rule = check.Kind;
@@ -531,10 +555,14 @@ public sealed partial class JsonValidator
                             run.NativeDatabaseStringValue), bound.Parameters);
                     }, (name, messageClass) => FormatNativeClassOverride(name, messageClass, nativeValue, field, path, value, run))
                 {
-                    ValidateNativeBranch = (child, input) => child.RunValidation(JsonSerializer.SerializeToElement(input, FileProjectionOptions), parent: run, nativeInput: input).Errors
+                    ValidateNativeBranch = (child, input) => child.RunValidation(JsonSerializer.SerializeToElement(input, FileProjectionOptions), parent: run, nativeInput: input).Errors,
+                    ValidateNativeBranchAsync = async (child, input, token) => (await child.RunValidationCore(JsonSerializer.SerializeToElement(input, FileProjectionOptions), parent: run, nativeInput: input, cancellationToken: token).ConfigureAwait(false)).Errors,
+                    ValidateNestedAsync = async (child, token) => (await child.RunValidationCore(root, nestedPath: path, parent: run, cancellationToken: token).ConfigureAwait(false)).Errors
                 };
                 var count = errors.Count;
-                custom.Apply(context);
+                if (allowAsync) await custom.ApplyAsync(context, cancellationToken).ConfigureAwait(false);
+                else custom.Apply(context);
+                cancellationToken.ThrowIfCancellationRequested();
                 if (run.IsExcluded(path)) break;
                 if ((context.HasFailed || errors.Count > count) && (implicitRule || field.Bail)) break;
                 continue;

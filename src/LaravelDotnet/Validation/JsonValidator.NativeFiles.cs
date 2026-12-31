@@ -42,6 +42,11 @@ public sealed partial class JsonValidator
     {
         var projection = JsonSerializer.SerializeToElement(input, FileProjectionOptions);
         var run = RunValidation(projection, verifier, nativeInput: input);
+        return ExtractNativeValidated(run, excludeUnvalidatedArrayKeys);
+    }
+
+    private static Dictionary<string, object?> ExtractNativeValidated(ValidationRun run, bool excludeUnvalidatedArrayKeys)
+    {
         if (run.Errors.Count > 0) throw new ValidationException(run.Errors);
         var parents = new HashSet<string>(StringComparer.Ordinal);
         if (excludeUnvalidatedArrayKeys)

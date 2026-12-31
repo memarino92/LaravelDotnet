@@ -69,20 +69,25 @@ public sealed class ParameterizedRuleBuilderTests
     private static readonly string[] MessageNames = ["accepted_if", "declined_if", "missing_if", "missing_unless", "present_if", "present_unless", "in_array_keys", "missing_with", "missing_with_all", "present_with", "present_with_all", "prohibits", "required_array_keys", "required_with", "required_with_all", "required_without", "required_without_all", "distinct", "confirmed", "in_array", "prohibited_if_accepted", "prohibited_if_declined", "required_if_accepted", "required_if_declined"];
 
     [Theory, MemberData(nameof(Cases))]
-    public void MatchesSourceValidationInBothInputPipelines(int number, string json)
+    public Task MatchesSourceValidationInBothInputPipelines(int number, string json) => Verify(number, json, asynchronous: false);
+
+    [Theory, MemberData(nameof(Cases))]
+    public Task MatchesSourceValidationThroughAsyncPipelines(int number, string json) => Verify(number, json, asynchronous: true);
+
+    private static async Task Verify(int number, string json, bool asynchronous)
     {
         using var document = JsonDocument.Parse(json); var row = document.RootElement;
         var rules = Assert.IsType<Dictionary<string, object?>>(Rule(row.GetProperty("rules")));
         var input = FilePresenceValidationTests.Native(row.GetProperty("input")) as Dictionary<string, object?> ?? [];
         var native = new FileValidator(rules, options => { foreach (var name in MessageNames) options.Messages[name] = "validation." + name; });
         var expected = FilePresenceValidationTests.Native(row.GetProperty("errors"));
-        var errors = native.Validate(input);
+        var errors = asynchronous ? await native.ValidateAsync(input) : native.Validate(input);
         Assert.Equal(row.GetProperty("valid").GetBoolean(), errors.Count == 0);
         NativeValidatedOutputTests.Compare(expected, errors.ToDictionary(), $"Native case {number}");
         if (row.TryGetProperty("validated", out var validated))
-            NativeValidatedOutputTests.Compare(FilePresenceValidationTests.Native(validated), native.Validated(input), $"Native output {number}");
+            NativeValidatedOutputTests.Compare(FilePresenceValidationTests.Native(validated), (asynchronous ? await native.ValidatedAsync(input) : native.Validated(input)), $"Native output {number}");
         var validator = new JsonValidator(rules, options => { foreach (var name in MessageNames) options.Messages[name] = "validation." + name; });
-        NativeValidatedOutputTests.Compare(expected, validator.Validate(row.GetProperty("input")).ToDictionary(), $"JSON case {number}");
+        NativeValidatedOutputTests.Compare(expected, (asynchronous ? await validator.ValidateAsync(row.GetProperty("input")) : validator.Validate(row.GetProperty("input"))).ToDictionary(), $"JSON case {number}");
     }
 
     [Fact]

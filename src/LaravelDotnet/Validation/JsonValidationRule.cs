@@ -1,6 +1,6 @@
 namespace LaravelDotnet.Validation;
 
-/// <summary>A synchronous application validation rule. Report failures through the supplied context.</summary>
+/// <summary>An application validation rule. Report failures through the supplied context.</summary>
 public sealed class JsonValidationRule
 {
     private readonly Action<JsonFieldValidationContext> validate;
@@ -20,6 +20,23 @@ public sealed class JsonValidationRule
     public bool IsDependent { get; }
 
     internal void Apply(JsonFieldValidationContext context) => validate(context);
+    internal Func<JsonFieldValidationContext, CancellationToken, ValueTask>? AsyncValidate { get; init; }
+    internal ValueTask ApplyAsync(JsonFieldValidationContext context, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        if (AsyncValidate is { } callback) return callback(context, cancellationToken);
+        Apply(context);
+        return ValueTask.CompletedTask;
+    }
+
+    /// <summary>Creates a rule that must be executed through an asynchronous validation API.</summary>
+    public static JsonValidationRule Async(Func<JsonFieldValidationContext, CancellationToken, ValueTask> validate,
+        bool implicitRule = false, bool dependent = false)
+    {
+        ArgumentNullException.ThrowIfNull(validate);
+        return new JsonValidationRule(_ => throw new InvalidOperationException("An asynchronous validation rule requires ValidateAsync or ValidatedAsync."), implicitRule, dependent)
+        { AsyncValidate = validate };
+    }
     internal string? MessageName { get; init; }
     internal string? NativeMessageClass { get; init; }
     internal Func<JsonValidationRule>? PrepareNative { get; init; }

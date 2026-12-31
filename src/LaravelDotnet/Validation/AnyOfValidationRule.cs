@@ -92,6 +92,23 @@ public sealed class AnyOfValidationRule : INativeValidationRule
         })
         {
             MessageName = "any_of",
+            AsyncValidate = async (context, token) =>
+            {
+                foreach (var branch in branches.Value)
+                {
+                    token.ThrowIfCancellationRequested();
+                    if (branch.Keyed && IsAssociative(context.Value))
+                    {
+                        if ((await branch.Validator.ValidateAsync(context.Value, token).ConfigureAwait(false)).Count == 0) return;
+                    }
+                    else
+                    {
+                        using var wrapped = JsonDocument.Parse("[" + context.Value.GetRawText() + "]");
+                        if ((await branch.Validator.ValidateAsync(wrapped.RootElement, token).ConfigureAwait(false)).Count == 0) return;
+                    }
+                }
+                context.Fail("The :attribute field is invalid.");
+            },
             BindNative = compiler =>
             {
                 var nativeBranches = snapshot.Select(branch =>
@@ -112,7 +129,25 @@ public sealed class AnyOfValidationRule : INativeValidationRule
                         if (context.ValidateNativeBranch!(branch.Validator, input).Count == 0) return;
                     }
                     context.Fail("The :attribute field is invalid.");
-                }) { MessageName = "any_of", NativeMessageClass = typeof(AnyOfValidationRule).FullName };
+                })
+                {
+                    MessageName = "any_of", NativeMessageClass = typeof(AnyOfValidationRule).FullName,
+                    AsyncValidate = async (context, token) =>
+                    {
+                        foreach (var branch in nativeBranches)
+                        {
+                            token.ThrowIfCancellationRequested();
+                            var value = FilePolicy.NativePlain(context.NativeValue);
+                            var entries = LaravelDotnet.Support.Arr.Accessible(value) ? LaravelDotnet.Support.Arr.Entries(value!).ToArray() : [];
+                            var associative = entries.Where((entry, index) => entry.Key != index.ToString(System.Globalization.CultureInfo.InvariantCulture)).Any();
+                            IReadOnlyDictionary<string, object?> input = branch.Keyed && associative
+                                ? entries.ToDictionary(entry => entry.Key, entry => entry.Value)
+                                : new Dictionary<string, object?> { ["0"] = context.NativeValue };
+                            if ((await context.ValidateNativeBranchAsync!(branch.Validator, input, token).ConfigureAwait(false)).Count == 0) return;
+                        }
+                        context.Fail("The :attribute field is invalid.");
+                    }
+                };
             }
         };
     }
