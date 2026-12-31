@@ -224,3 +224,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `batch-job-references` executes all four original BusBatchableTest methods, retaining assertions and recording lookup identity and fake state. Additional native cases cover fake lifecycle, status/options and updated counts. The CLR replay translates the original untyped repository sentinel into a typed Batch while checking reference identity.
 
 `queue-batch-cancellation` executes the original SkipIfBatchCancelledTest with a narrow queue-job double that verifies its exact expectations, plus native stage cases. The CLR replay checks final job state and adds runtime lookup, capture, custom method and async/error tests.
+
+`batch-repository` requires the pinned PHP PDO SQLite extension. It executes four original BusBatchTest inspection/cancellation/deletion methods and the native repository against SQLite for accounting, pagination, pruning, rollback and corrupt options. CLR tests also check durable reopening, two-connection counter changes, chunked pruning, savepoints and captured metadata. See [batch repositories](batch-repository.md).

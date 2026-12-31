@@ -2053,6 +2053,22 @@
         "illuminate/bus/Batchable.php": "28170f49d2ccec0b20319f5e23a970d9af37607bec040ee51d59e66d46fe6e4a",
         "illuminate/support/Testing/Fakes/BatchFake.php": "6facaa7436fa53cde6ea0313ae60e6e0374a3d1364c22b654653a5c5d37e54c4"
       }
+    },
+    "batch-repository": {
+      "reference": true,
+      "exporter": "export-batch-repository.php",
+      "files": {
+        "tests/Bus/BusBatchTest.php": "9f3157c89a6bc1bddb682d5155beff635cbff492ccc02067810d9406704057f6",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b"
+      },
+      "installedFiles": {
+        "illuminate/bus/DatabaseBatchRepository.php": "6f9997a44e0726a27d14ee61e50ce4f53fa06f63b7f6c531e94815be746270ad",
+        "illuminate/bus/BatchRepository.php": "2bb2f2924d7e14cb97dc426d054f89470901638947ea5db7bbda5fde8c7e22e8",
+        "illuminate/bus/PrunableBatchRepository.php": "8cdaa9bfd0d6ae985cbe7a5fa45b378356e26b075e4a890146b6052ea9be6927",
+        "illuminate/bus/BatchFactory.php": "d30bc794f7c9c5e76b6832280413d952233560b357d18b32c92f6e2702b8c7c5",
+        "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb",
+        "illuminate/bus/PendingBatch.php": "6bb72256531cbf9224647a638793e59ccbfd2dbef75e5361d57158b665fe5730"
+      }
     }
   }
 }

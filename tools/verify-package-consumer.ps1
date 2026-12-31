@@ -123,6 +123,15 @@ if (!ReferenceEquals(batchSelf, batchCommand) || !ReferenceEquals(packagedBatch,
 var batchCopy = (PackagedBatchCommand)new QueueCommandSerializer().Capture(batchCommand).Restore();
 packagedBatch.Cancel();
 if (batchCommand.Batching() || !batchCopy.Batching() || batchCopy.FakeBatch!.Added.Count != 2) throw new Exception("Packaged batch capture lost independent fake state.");
+using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"))
+{
+    batchDatabase.Open(); var batchRepository = new SqliteBatchRepository(batchDatabase, createId: () => "package-persisted"); batchRepository.CreateRepository();
+    var storedBatch = batchRepository.Store("package", new Dictionary<string, object?> { ["allowFailures"] = true }); batchRepository.IncrementTotalJobs(storedBatch.Id, 2);
+    batchRepository.IncrementFailedJobs(storedBatch.Id, "job"); var storedCounts = batchRepository.DecrementPendingJobs(storedBatch.Id, "job");
+    if (storedCounts.PendingJobs != 1 || storedCounts.FailedJobs != 1 || storedBatch.Fresh()!.FailedJobIds.Length != 0 || !storedBatch.Fresh()!.AllowsFailures()) throw new Exception("Packaged batch repository lost atomic counters or options.");
+    storedBatch.Cancel(); if (!storedBatch.Fresh()!.Cancelled()) throw new Exception("Packaged batch repository cancellation failed.");
+    storedBatch.Delete(); if (storedBatch.Fresh() is not null) throw new Exception("Packaged batch repository deletion failed.");
+}
 var batchStage = new LaravelDotnet.Queue.Middleware.SkipIfBatchCancelled(); var batchStageRan = false;
 await batchStage.HandleAsync(batchCommand, _ => throw new Exception("Cancelled packaged batch ran."), syncScope.ServiceProvider);
 var batchStageResult = await batchStage.HandleAsync(batchCopy, _ => { batchStageRan = true; return ValueTask.FromResult<object?>(42); }, syncScope.ServiceProvider);

@@ -11,7 +11,7 @@ public sealed class BatchFake : Batch
         : base(id, name, totalJobs, pendingJobs, failedJobs, failedJobIds, options, createdAt, cancelledAt, finishedAt, clock) { }
     public List<object?> Added { get; } = [];
     public bool IsDeleted { get; private set; }
-    public BatchFake Fresh() => this;
+    public override BatchFake Fresh() => this;
     public BatchFake Add(object? jobs)
     {
         var values = jobs switch
@@ -25,7 +25,7 @@ public sealed class BatchFake : Batch
     public void DecrementPendingJobs(string jobId) { ArgumentNullException.ThrowIfNull(jobId); }
     public void RecordFailedJob(string jobId, Exception error) { ArgumentNullException.ThrowIfNull(jobId); }
     public UpdatedBatchJobCounts IncrementFailedJobs(string jobId) { ArgumentNullException.ThrowIfNull(jobId); return new(); }
-    public void Cancel(Exception? error = null, TimeProvider? clock = null) => CancelledAt = (clock ?? TimeProvider.System).GetUtcNow();
-    public void Delete() => IsDeleted = true;
+    public override void Cancel(Exception? error = null, TimeProvider? clock = null) => CancelledAt = (clock ?? TimeProvider.System).GetUtcNow();
+    public override void Delete() => IsDeleted = true;
     public bool Deleted() => IsDeleted;
 }
