@@ -1,10 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageLicenseExpression>MIT AND Unicode-3.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-2.1-or-later AND PHP-3.01 AND Zend-2.0 AND TCL</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT AND Unicode-3.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-2.1-or-later AND PHP-3.01 AND Zend-2.0 AND TCL AND Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Icu4C.Runtime.win-x64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
+    <PackageReference Include="Icu4C.Runtime.win-arm64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
+    <PackageReference Include="Icu4C.Runtime.linux-x64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
+    <PackageReference Include="Icu4C.Runtime.linux-arm64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
+    <PackageReference Include="Icu4C.Runtime.linux-musl-x64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
+    <PackageReference Include="Icu4C.Runtime.linux-musl-arm64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
+    <PackageReference Include="Icu4C.Runtime.osx-x64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
+    <PackageReference Include="Icu4C.Runtime.osx-arm64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
     <PackageReference Include="Joveler.FileMagician" GeneratePathProperty="true" ExcludeAssets="contentFiles" />
     <EmbeddedResource Include="$(PkgJoveler_FileMagician)/contentFiles/any/any/magic.mgc" LogicalName="LaravelDotnet.Validation.MagicDatabase" />
     <PackageReference Include="Microsoft.Data.Sqlite.Core" />
@@ -23,7 +31,7 @@
     <EmbeddedResource Include="Support/windows-path-letters.json" LogicalName="LaravelDotnet.Support.WindowsPathLetters" />
     <EmbeddedResource Include="Support/ascii-data.json" LogicalName="LaravelDotnet.Support.AsciiData" />
     <InternalsVisibleTo Include="LaravelDotnet.Tests" />
-    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../LICENSE.portable-ascii.md;../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../LICENSE.portable-ascii.md;../../LICENSE.icu-runtime.md;../../README.md" Pack="true" PackagePath="" />
     <None Include="../../third-party/libgnurx-source.zip" Pack="true" PackagePath="third-party/" />
   </ItemGroup>
 </Project>

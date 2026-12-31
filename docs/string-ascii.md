@@ -18,4 +18,4 @@ The deterministic `ascii-data` exporter preserves all 51 language tables, the me
 
 Regenerate data with `./tools/fixtures.ps1 -Suite ascii-data -Php <pinned-php>` and observations with `-Suite string-ascii`. Append `-Check` to compare output without modifying the repository. The observation exporter validates the installed portable-ascii source hashes against the same manifest.
 
-Language and transliteration data retain the [portable-ascii MIT notice](../LICENSE.portable-ascii.md). Strict ICU transliteration is a separate API still to be ported; `Ascii` follows Laravel's table-based fallback.
+Language and transliteration data retain the [portable-ascii MIT notice](../LICENSE.portable-ascii.md). The separate [transliteration API](string-transliteration.md) supports strict ICU transforms; `Ascii` follows Laravel's table-based fallback.
