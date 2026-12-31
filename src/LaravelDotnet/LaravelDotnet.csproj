@@ -36,8 +36,9 @@
     <EmbeddedResource Include="Support/ascii-data.json" LogicalName="LaravelDotnet.Support.AsciiData" />
     <EmbeddedResource Include="Support/markdown-url-patterns.json" LogicalName="LaravelDotnet.Support.MarkdownUrlPatterns" />
     <EmbeddedResource Include="Support/uri-schemes.json" LogicalName="LaravelDotnet.Support.UriSchemes" />
+    <EmbeddedResource Include="Support/date-timezones.json" LogicalName="LaravelDotnet.Support.DateTimezones" />
     <InternalsVisibleTo Include="LaravelDotnet.Tests" />
-    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../LICENSE.portable-ascii.md;../../LICENSE.icu-runtime.md;../../LICENSE.hashing.md;../../LICENSE.uri.md;../../LICENSE.markdig.md;../../LICENSE.commonmark.md;../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../LICENSE.portable-ascii.md;../../LICENSE.icu-runtime.md;../../LICENSE.hashing.md;../../LICENSE.uri.md;../../LICENSE.markdig.md;../../LICENSE.commonmark.md;../../LICENSE.carbon.md;../../README.md" Pack="true" PackagePath="" />
     <None Include="../../third-party/libgnurx-source.zip" Pack="true" PackagePath="third-party/" />
   </ItemGroup>
 </Project>

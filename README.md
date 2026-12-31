@@ -61,6 +61,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Fluent dumping](docs/string-dumping.md) | Ordered inspection callbacks, labels, raw values and CLR console rendering |
 | [Encryption](docs/encryption.md) | Laravel AES payloads, key rotation, PHP value envelopes, fluent APIs and request scopes |
 | [URI values](docs/uri-values.md) | Immutable components, nested query data and updates, identifiers, redirects, macros and fluent conversion |
+| [Date values](docs/date-values.md) | Immutable date creation, PHP formats, clock scopes and pinned timezone history |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
@@ -99,5 +100,7 @@ Markdown uses [Markdig](LICENSE.markdig.md) and adaptations from [League CommonM
 String hashing integrates System.IO.Hashing, HashLib4CSharp and Bouncy Castle with their [dependency notices](LICENSE.hashing.md).
 
 URI values adapt League URI component conventions and retain its [MIT notices](LICENSE.uri.md).
+
+Date creation retains [Carbon's MIT notice](LICENSE.carbon.md) and uses pinned timezone transition observations from the PHP/timelib reference runtime.
 
 Native regex validation uses PCRE.NET and PCRE2, with their BSD and sljit notices in [LICENSE.pcre.md](LICENSE.pcre.md).

@@ -114,6 +114,12 @@ public sealed class UriQueryString : IArrayable
     }
     public double Clamp(string key, double min, double max, double fallback = 0) => PhpNumber.ClampValue(Scalar(Get(key)), min, max, fallback);
     public Guid? Uuid(string key) => DataIdentifiers.ReadUuid(Scalar(Get(key)), key);
+    public DateTimeOffset? Date(string key, string? format = null, object? timezone = null)
+    {
+        if (IsNotFilled(key)) return null;
+        var value = Get(key);
+        return value is byte[] bytes ? Support.Date.Parse(bytes.AsSpan(), format, timezone) : Support.Date.Parse(DataString.Read(value, false), format, timezone);
+    }
     public Ulid? Ulid(string key) => DataIdentifiers.ReadUlid(Scalar(Get(key)), key);
     public T? Enum<T>(string key, T? fallback = null) where T : struct, Enum
     {

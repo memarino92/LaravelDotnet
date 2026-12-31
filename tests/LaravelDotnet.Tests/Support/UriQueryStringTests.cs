@@ -87,7 +87,12 @@ public sealed class UriQueryStringTests
             var receiver = instances[id];
             if (step.TryGetProperty("error", out var error))
             {
-                if (method is "uuid" or "ulid")
+                if (method == "date")
+                {
+                    Assert.Equal("Carbon\\Exceptions\\InvalidFormatException", error.GetString());
+                    Assert.Throws<FormatException>(() => Invoke((UriQueryString)receiver, method, arguments));
+                }
+                else if (method is "uuid" or "ulid")
                 {
                     Assert.Contains(error.GetString(), new[] { "InvalidArgumentException", "Ramsey\\Uuid\\Exception\\InvalidUuidStringException", "Symfony\\Component\\Uid\\Exception\\InvalidArgumentException" });
                     Assert.Throws<FormatException>(() => Invoke((UriQueryString)receiver, method, arguments));
@@ -133,6 +138,7 @@ public sealed class UriQueryStringTests
             "whenFilled" => query.WhenFilled((string)arguments[0]!, value => ((CallbackProbe)arguments[1]!).Call(value), arguments.Length > 2 ? () => ((CallbackProbe)arguments[2]!).Call() : null),
             "whenMissing" => query.WhenMissing((string)arguments[0]!, value => ((CallbackProbe)arguments[1]!).Call(value), arguments.Length > 2 ? () => ((CallbackProbe)arguments[2]!).Call() : null),
             "uuid" => query.Uuid((string)arguments[0]!), "ulid" => query.Ulid((string)arguments[0]!),
+            "date" => query.Date((string)arguments[0]!, arguments.Length > 1 ? (string?)arguments[1] : null, arguments.Length > 2 ? arguments[2] : null),
             "enum" => query.Enum((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!), arguments.Length > 2 ? arguments[2] is CallbackProbe enumFallback ? new Func<object?>(() => enumFallback.Call()) : arguments[2] : null),
             "enums" => query.Enums((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!)),
             "whenEnum" => query.WhenEnum((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!), value => ((CallbackProbe)arguments[2]!).Call(value), arguments.Length > 3 ? () => ((CallbackProbe)arguments[3]!).Call() : null),

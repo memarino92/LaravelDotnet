@@ -35,19 +35,21 @@ public sealed partial class JsonValidator
             ['O'] = ("[+-][0-9]{4}", ""), ['P'] = ("[+-][0-9]{2}:[0-9]{2}", ""), ['p'] = ("Z|[+-][0-9]{2}:[0-9]{2}", "")
         };
 
-        public DateFormatRule(string? arguments)
+        public DateFormatRule(string? arguments, bool creation = false)
         {
-            var choices = arguments is null ? [] : ParseChoiceFields(arguments);
-            if (choices.Length == 0 || choices.Any(choice => string.IsNullOrEmpty(choice)))
+            var choices = arguments is null ? [] : creation ? new[] { arguments } : ParseChoiceFields(arguments);
+            if (choices.Length == 0 || !creation && choices.Any(choice => string.IsNullOrEmpty(choice)))
                 throw new ArgumentException("Date format validation requires nonempty PHP formats.");
-            formats = choices.Select(choice => Compile(choice!)).ToArray();
+            formats = choices.Select(choice => Compile(choice!, creation)).ToArray();
         }
 
-        private static Format Compile(string source)
+        private static Format Compile(string source, bool creation)
         {
+            if (creation) source = Regex.Replace(source, @"(?<!\\)((?:\\\\)*)c", match => match.Groups[1].Value + @"Y-m-d\TH:i:sP");
             var parts = new List<Part>();
             var pattern = new StringBuilder(@"\A");
             var zones = 0;
+            var trailing = false;
             for (var index = 0; index < source.Length; index++)
             {
                 var token = source[index];
@@ -58,16 +60,27 @@ public sealed partial class JsonValidator
                     parts.Add(new('\0', token.ToString()));
                     pattern.Append(Regex.Escape(token.ToString()));
                 }
+                else if (creation && token is '!' or '|' or '+')
+                {
+                    pattern.Append("(?<p").Append(parts.Count).Append(">)"); parts.Add(new(token, ""));
+                    if (token == '+') trailing = true;
+                }
+                else if (creation && token is ' ' or '\t' or '\r' or '\n' or '\f' or '\v' or '\u00a0' or '\u202f')
+                {
+                    pattern.Append(@"[ \t\r\n\f\v\u00a0\u202f]*"); parts.Add(new('\0', token.ToString()));
+                }
                 else if (Tokens.TryGetValue(token, out var entry))
                 {
-                    if (token is 'e' or 'T' or 'O' or 'P' or 'p' && ++zones > 1)
+                    if (!creation && token is 'e' or 'T' or 'O' or 'P' or 'p' && ++zones > 1)
                         throw new ArgumentException("A date format may contain one timezone token.");
                     pattern.Append("(?<p").Append(parts.Count).Append('>');
                     // Numeric fields consume their full prefix in timelib and never backtrack into the next field.
                     var numeric = token is 'Y' or 'y' or 'X' or 'x' or 'U' or 'z' or 'm' or 'n' or 'd' or 'j' or
                         'H' or 'G' or 'h' or 'g' or 'i' or 's' or 'u' or 'v' or 'O' or 'P';
+                    var creationZone = creation && token is 'e' or 'T' or 'O' or 'P' or 'p';
+                    if (creationZone) numeric = false;
                     if (numeric) pattern.Append("(?>");
-                    pattern.Append(entry.Pattern);
+                    pattern.Append(creationZone ? @"[A-Za-z0-9/_+:-]+" : entry.Pattern);
                     if (numeric) pattern.Append(')');
                     pattern.Append(')');
                     parts.Add(new(token, entry.Format));
@@ -80,6 +93,7 @@ public sealed partial class JsonValidator
                     pattern.Append(Regex.Escape(token.ToString()));
                 }
             }
+            if (trailing) pattern.Append(@"[\s\S]*");
             pattern.Append(@"\z");
             return new(source, parts.ToArray(), new Regex(pattern.ToString(), RegexOptions.CultureInvariant,
                 TimeSpan.FromSeconds(1)));
@@ -111,8 +125,15 @@ public sealed partial class JsonValidator
             catch (TimeZoneNotFoundException) { return null; }
             catch (InvalidTimeZoneException) { return null; }
         }
+        public DateTimeOffset? Create(string text, DateTimeOffset now, TimeZoneInfo timezone)
+        {
+            var basis = formats[0].Parts.Any(part => part.Token is '!' or '|') ? DateTime.UnixEpoch : DateTimezones.Convert(now, timezone).DateTime;
+            if (text.Contains('\0') || !Matches(formats[0], text, false, out var local, out var zone, basis)) return null;
+            if (zone is not null) timezone = Support.Date.ResolveTimeZone(zone.Value.Text);
+            return SupportDateAt(local, timezone);
+        }
 
-        private static bool Matches(Format format, string text, bool strict, out DateTime parsed, out (char Token, string Text)? zone)
+        private static bool Matches(Format format, string text, bool strict, out DateTime parsed, out (char Token, string Text)? zone, DateTime? basis = null)
         {
             parsed = default;
             zone = null;
@@ -122,7 +143,7 @@ public sealed partial class JsonValidator
             if (!match.Success) return false;
             var captured = format.Parts.Select((part, index) => part.Token == '\0' ? part.Text :
                 match.Groups["p" + index.ToString(CultureInfo.InvariantCulture)].Value).ToArray();
-            if (!ParseParts(format, captured, out var date, out zone)) return false;
+            if (!ParseParts(format, captured, out var date, out zone, basis)) return false;
             for (var index = 0; index < format.Parts.Length; index++)
             {
                 var token = format.Parts[index].Token;
@@ -164,18 +185,40 @@ public sealed partial class JsonValidator
         }
 
         // PHP applies date fields in declaration order; timestamps reset fields and their timezone.
-        private static bool ParseParts(Format format, string[] captured, out DateTime parsed, out (char Token, string Text)? zone)
+        private static bool ParseParts(Format format, string[] captured, out DateTime parsed, out (char Token, string Text)? zone, DateTime? basis = null)
         {
             parsed = default;
             zone = null;
             var year = 1970; var month = 1; var day = 1; var hour = 0; var minute = 0; var second = 0; var micros = 0;
+            if (basis is { } current)
+            {
+                year = current.Year; month = current.Month; day = current.Day; hour = current.Hour; minute = current.Minute; second = current.Second; micros = (int)(current.Ticks % TimeSpan.TicksPerSecond / 10);
+                if (format.Parts.Any(part => part.Token is 'H' or 'G' or 'h' or 'g' or 'i' or 's' or 'u' or 'v' or 'a' or 'A')) hour = minute = second = micros = 0;
+            }
+            var specified = new HashSet<char>();
+            string? meridian = null;
             for (var index = 0; index < format.Parts.Length; index++)
             {
                 var token = format.Parts[index].Token;
                 var input = captured[index];
+                if (token == '+') continue;
+                if (token == '!') { year = 1970; month = day = 1; hour = minute = second = micros = 0; specified.Clear(); continue; }
+                if (token == '|')
+                {
+                    if (!specified.Contains('Y')) year = 1970;
+                    if (!specified.Contains('m')) month = 1;
+                    if (!specified.Contains('d')) day = 1;
+                    if (!specified.Contains('H')) hour = 0;
+                    if (!specified.Contains('i')) minute = 0;
+                    if (!specified.Contains('s')) second = 0;
+                    if (!specified.Contains('u')) micros = 0;
+                    continue;
+                }
+                specified.Add(token switch { 'y' or 'X' or 'x' => 'Y', 'n' or 'M' or 'F' => 'm', 'j' => 'd', 'G' or 'h' or 'g' => 'H', 'v' => 'u', _ => token });
                 if (token is '\0' or 'D' or 'l' or 'S') continue;
                 if (token is 'e' or 'T' or 'O' or 'P' or 'p')
                 {
+                    if (basis.HasValue) { zone = (token, input); continue; }
                     if (token == 'p' && input == "Z") { zone = ('T', "UTC"); continue; }
                     if (token == 'e' && !TimezoneRule.ContainsIdentifier(input) &&
                         !(input.Length == 6 && input[3] == ':' && TimezoneRule.TryFixedOffset(input, out _))) return false;
@@ -188,12 +231,14 @@ public sealed partial class JsonValidator
                 if (token == 'U')
                 {
                     if (!long.TryParse(input, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var timestamp)) return false;
-                    DateTime basis;
-                    try { basis = DateTimeOffset.FromUnixTimeSeconds(timestamp).UtcDateTime; }
+                    DateTime epochDate;
+                    try { epochDate = DateTimeOffset.FromUnixTimeSeconds(timestamp).UtcDateTime; }
                     catch (ArgumentOutOfRangeException) { return false; }
-                    year = basis.Year; month = basis.Month; day = basis.Day;
-                    hour = basis.Hour; minute = basis.Minute; second = basis.Second; micros = 0;
+                    year = epochDate.Year; month = epochDate.Month; day = epochDate.Day;
+                    hour = epochDate.Hour; minute = epochDate.Minute; second = epochDate.Second;
+                    if (!basis.HasValue) micros = 0;
                     zone = ('T', "UTC");
+                    specified.UnionWith(['Y', 'm', 'd', 'H', 'i', 's', 'u']);
                     continue;
                 }
                 if (token is 'M' or 'F')
@@ -205,6 +250,7 @@ public sealed partial class JsonValidator
                 }
                 if (token is 'a' or 'A')
                 {
+                    if (basis.HasValue) { meridian = input; continue; }
                     if (input.Equals("am", StringComparison.OrdinalIgnoreCase)) { if (hour == 12) hour = 0; }
                     else if (hour != 12) hour += 12;
                     continue;
@@ -227,6 +273,11 @@ public sealed partial class JsonValidator
                         year = ordinal.Year; month = ordinal.Month; day = ordinal.Day;
                         break;
                 }
+            }
+            if (meridian is not null)
+            {
+                if (meridian.Equals("am", StringComparison.OrdinalIgnoreCase)) { if (hour == 12) hour = 0; }
+                else if (hour != 12) hour += 12;
             }
             if (NormalizeDate(year, month, day, hour, minute, second, micros) is not { } result) return false;
             parsed = result;

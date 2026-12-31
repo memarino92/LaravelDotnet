@@ -120,6 +120,10 @@ Subclasses can override `protected virtual Stringable New(ReadOnlySpan<byte> byt
 
 `ToUri()` returns a `UriValue` parsed from the receiver's bytes. See [URI values](uri-values.md) for component, origin, encoding, immutability and JSON/HTML contracts.
 
+## Date conversion
+
+`ToDate(format: null, timezone: null)` creates an immutable `DateTimeOffset` from the receiver's bytes. It shares PHP format handling, relative expressions, clock configuration and pinned timezone history with query dates. See [date values](date-values.md) for behavior and CLR limits. The separate `date-values` suite replays the complete original `testToDate` and `testToDateThrowsException` methods.
+
 ## Reference coverage and generation
 
 The `stringable` fixture replays 140 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. Scalar conversion matrices cover bases, integer boundaries, floating-point bit patterns and every possible byte. Floating-point traces preserve the IEEE 754 bits, including signed zero and infinities. The `stringable-splitting` suite adds literal/chunk/regex matrices for limits, capture flags, zero-length matches, offsets, invalid patterns and every possible leading byte. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
