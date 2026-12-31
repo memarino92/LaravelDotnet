@@ -38,6 +38,22 @@ var input = await request.ReadLaravelInputAsync(cancellationToken);
 var errors = validator.Validate(input.AllInput());
 ```
 
+Use `IReadOnlyDictionary<string, object[]>` when a parameter contains a pipe or when mixing declarations with direct `JsonValidationRule` callbacks. Each string array entry is one complete rule, just as in Laravel rule arrays; pipe-separated bundles remain supported by the string-map and fluent APIs.
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["choice"] = ["required", "in:red|blue,green"],
+    ["code"] = ["required", new JsonValidationRule(context =>
+    {
+        if (context.NativeValue is not string code || !code.StartsWith("SKU-"))
+            context.Fail("The code must start with SKU-.");
+    })]
+});
+```
+
+`WithFileValidation` accepts the same array map. Arrays are compiled at construction, so later changes to their entries do not change validation. Null arrays, null entries and unsupported entry types fail at construction. A string such as `"required|string"` inside an array is a single unsupported rule; supply separate entries instead.
+
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
 Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `in`, `not_in`, `distinct`, `contains`, `doesnt_contain`, `in_array`, `same`, `different`, `confirmed`, `email`, `active_url`, `url`, `ip`, `ipv4`, `ipv6`, `mac_address`, `hex_color`, `uuid`, `ulid`, `json`, `ascii`, `alpha`, `alpha_num`, `alpha_dash`, `lowercase`, `uppercase`, `base64`, `starts_with`, `ends_with`, `doesnt_start_with`, `doesnt_end_with`, `timezone`, `date`, `date_format`, `date_equals`, `before`, `before_or_equal`, `after`, `after_or_equal`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
