@@ -23,6 +23,28 @@ PHP strings contain bytes. This facade preserves that representation, including 
 
 `IsBlank` uses PHP's ASCII trim characters, so a nonbreaking space is not blank. `Exactly` compares bytes against another Stringable, a string or a byte array; other values do not compare equal.
 
+## Splitting into collections
+
+`Explode(delimiter, limit)` splits literal bytes and returns a Collection of strings. A positive limit caps the number of parts, keeping the unsplit remainder in the last part. Zero behaves as one. A negative limit removes that many trailing parts, including the only part when the delimiter is absent. An empty delimiter throws `ArgumentException`.
+
+`Split(length)` chunks valid UTF-8 by Unicode scalar count. Chunk lengths must be between 1 and `int.MaxValue`, matching mbstring's range; invalid lengths throw `ArgumentOutOfRangeException`. The `long` argument lets callers receive that error for out-of-range PHP-sized integers. A string pattern that passes PHP's integer filter also selects chunking and ignores regex limits and flags; `"2"` is a chunk length, while `"02"` is an invalid regex pattern.
+
+`Split(pattern, limit, flags)` otherwise uses a PHP-delimited PCRE pattern. Zero and minus one mean unlimited splitting. Other negative limits behave as one. `StringSplitFlags.NoEmpty` suppresses empty pieces, `DelimiterCapture` includes matched capture groups, and `OffsetCapture` returns `StringSplitSegment` values with `Value` and byte `Offset` properties. Capture groups do not consume the part limit; unmatched intermediate captures have offset minus one, and trailing unmatched groups are omitted. Invalid patterns or engine matching errors return an empty Collection. Unknown flag bits are ignored.
+
+```csharp
+var words = Str.Of("Foo Bar Baz").Explode(" ", 2); // Foo, Bar Baz
+var chunks = Str.Of("é😀x").Split(2); // é😀, x
+var pieces = Str.Of("é,x").Split("/(,)/", flags:
+    StringSplitFlags.DelimiterCapture | StringSplitFlags.OffsetCapture);
+// StringSplitSegment values: (é, 0), (,, 2), (x, 3)
+```
+
+Text results decode strict UTF-8. Use `ExplodeUtf8(byteDelimiter, limit)`, `ChunkUtf8(length)` or `SplitUtf8(pattern, limit, flags)` when pieces may contain malformed UTF-8. The first two return lists of independent byte arrays; regex splitting returns `ByteStringSplitSegment` values with byte arrays and byte offsets, whether or not OffsetCapture is set. Numeric patterns still chunk in `SplitUtf8`. Raw chunking preserves mbstring's leading-byte-width behavior for malformed sequences. None of these operations mutates the source.
+
+The shared regex compiler explicitly selects PHP's line-feed newline convention across operating systems; inline PCRE newline directives still override it.
+
+Splitting follows PHP's UTF-check flags as well as its matching loop: `/u` validates the subject and advances empty matches by UTF-8 characters. An inline `(*UTF)` directive without `/u` retains PHP's unchecked, byte-wise advancement. Use `/u` when the pattern enables UTF mode and subject bytes need validation. This runtime adaptation retains the [PHP license and acknowledgment](../LICENSE.php.md).
+
 ## Scalar conversions
 
 `ToInteger(int base = 10)` returns a signed 64-bit `long`. Base 10 accepts a leading numeric prefix, including decimal fractions and exponents, then truncates toward zero. Other bases accept digits through base 36 and stop at the first invalid byte. Base 0 detects hexadecimal (`0x`), binary (`0b`) and leading-zero octal forms; explicit bases 2 and 16 also accept their prefixes. Integer overflow saturates to the 64-bit bounds. Invalid bases return zero, matching PHP. A decimal numeric prefix that parses as an infinite floating-point value converts to zero.
@@ -60,7 +82,7 @@ Subclasses can override `protected virtual Stringable New(ReadOnlySpan<byte> byt
 
 ## Reference coverage and generation
 
-The `stringable` fixture replays 119 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. Scalar conversion matrices cover bases, integer boundaries, floating-point bit patterns and every possible byte. Floating-point traces preserve the IEEE 754 bits, including signed zero and infinities. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
+The `stringable` fixture replays 121 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. Scalar conversion matrices cover bases, integer boundaries, floating-point bit patterns and every possible byte. Floating-point traces preserve the IEEE 754 bits, including signed zero and infinities. The `stringable-splitting` suite adds literal/chunk/regex matrices for limits, capture flags, zero-length matches, offsets, invalid patterns and every possible leading byte. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
 
 Run `python tools/generate-stringable.py` to regenerate the typed forwarding methods and PHP observation inventory; `--check` verifies both without editing. The local PR completion gate runs this deterministic check. Regenerate or verify reference traces with `./tools/fixtures.ps1 -Suite stringable [-Check]` using the pinned reference runtime.
 

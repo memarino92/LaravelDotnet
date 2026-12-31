@@ -5,6 +5,67 @@ namespace LaravelDotnet.Support;
 
 internal static class PhpRegex
 {
+    // php_pcre_split_impl, PHP 8.4.29 (7d70f887545452179c543abf44c97d643498f62d).
+    // Copyright (c) 1999-2024 The PHP Group; see LICENSE.php.md.
+    internal static IReadOnlyList<ByteStringSplitSegment> Split(string declaration, ReadOnlySpan<byte> value, int limit, StringSplitFlags flags)
+    {
+        var compiled = Compile(Encoding.UTF8.GetBytes(declaration), out var unicode);
+        if (compiled is null) return [];
+        var result = new List<ByteStringSplitSegment>();
+        var offset = 0;
+        var remaining = limit is 0 or -1 ? int.MaxValue : Math.Max(1, limit);
+        var noEmpty = flags.HasFlag(StringSplitFlags.NoEmpty);
+        try
+        {
+            if (remaining > 1)
+            {
+                using var buffer = compiled.CreateMatchBuffer(new PcreMatchSettings { MatchLimit = 1_000_000, DepthLimit = 100_000 });
+                var search = 0;
+                var anchored = false;
+                var validateUtf = unicode;
+                while (search <= value.Length)
+                {
+                    var options = anchored ? PcreMatchOptions.Anchored | PcreMatchOptions.NotEmptyAtStart : PcreMatchOptions.None;
+                    // PHP's /u modifier controls validation and advancement, independently of inline (*UTF).
+                    if (!validateUtf) options |= PcreMatchOptions.NoUtfCheck;
+                    var match = buffer.Match(value, search, options);
+                    validateUtf = false;
+                    if (!match.Success)
+                    {
+                        if (!anchored || search == value.Length) break;
+                        search++;
+                        if (unicode) while (search < value.Length && (value[search] & 0xc0) == 0x80) search++;
+                        anchored = false;
+                        continue;
+                    }
+                    if (!noEmpty || match.Index > offset)
+                    {
+                        result.Add(new(value.Slice(offset, match.Index - offset).ToArray(), offset));
+                        remaining--;
+                    }
+                    if (flags.HasFlag(StringSplitFlags.DelimiterCapture))
+                    {
+                        var lastCapture = match.CaptureCount;
+                        while (lastCapture > 0 && !match[lastCapture].Success) lastCapture--;
+                        for (var group = 1; group <= lastCapture; group++)
+                        {
+                            var capture = match[group];
+                            if (!noEmpty || capture.Length > 0)
+                                result.Add(new(capture.Value.ToArray(), capture.Success ? capture.Index : -1));
+                        }
+                    }
+                    offset = match.EndIndex;
+                    if (remaining == 1) break;
+                    search = match.EndIndex;
+                    anchored = match.Length == 0;
+                }
+            }
+            if (!noEmpty || offset < value.Length) result.Add(new(value[offset..].ToArray(), offset));
+            return result;
+        }
+        catch (PcreMatchException) { return []; }
+    }
+
     internal static bool IsMatch(string declaration, ReadOnlySpan<byte> value)
     {
         ArgumentNullException.ThrowIfNull(declaration);
@@ -18,8 +79,11 @@ internal static class PhpRegex
         catch (PcreMatchException) { return false; }
     }
 
-    internal static PcreRegex8Bit? Compile(ReadOnlySpan<byte> declaration)
+    internal static PcreRegex8Bit? Compile(ReadOnlySpan<byte> declaration) => Compile(declaration, out _);
+
+    private static PcreRegex8Bit? Compile(ReadOnlySpan<byte> declaration, out bool unicode)
     {
+        unicode = false;
         var bytes = declaration;
         var start = 0;
         while (start < bytes.Length && bytes[start] is 32 or 9 or 10 or 11 or 12 or 13) start++;
@@ -51,13 +115,17 @@ internal static class PhpRegex
                 case (byte)'D': options |= PcreOptions.DollarEndOnly; break;
                 case (byte)'U': options |= PcreOptions.Ungreedy; break;
                 case (byte)'J': options |= PcreOptions.DupNames; break;
-                case (byte)'u': options |= PcreOptions.Utf | PcreOptions.Ucp | PcreOptions.NeverBackslashC; break;
+                case (byte)'u': options |= PcreOptions.Utf | PcreOptions.Ucp | PcreOptions.NeverBackslashC; unicode = true; break;
                 case (byte)'r': extra |= PcreExtraCompileOptions.CaselessRestrict; break;
                 case (byte)'S' or (byte)'X' or 32 or 10 or 13: break;
                 default: return null;
             }
         }
-        try { return new PcreRegex8Bit(bytes.Slice(start, end - start), Encoding.UTF8, new PcreRegexSettings { Options = options, ExtraCompileOptions = extra }); }
+        try
+        {
+            var settings = new PcreRegexSettings { Options = options, ExtraCompileOptions = extra, NewLine = PcreNewLine.Lf };
+            return new PcreRegex8Bit(bytes.Slice(start, end - start), Encoding.UTF8, settings);
+        }
         catch (PcrePatternException) { return null; }
     }
 

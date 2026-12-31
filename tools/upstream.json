@@ -1162,6 +1162,13 @@
         "src/Illuminate/Support/Str.php": "4b66dbc1fa0f7dbf44a452e31c0433e10ac731df3a190d45c5dd28fa8b827c79",
         "tests/Support/Fixtures/StringableObjectStub.php": "54afa32724851ad8f35676cd2a95816480c19528ac7c56493f1705aedd42c843"
       }
+    },
+    "stringable-splitting": {
+      "reference": true,
+      "exporter": "export-stringable-splitting.php",
+      "files": {
+        "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114"
+      }
     }
   }
 }
