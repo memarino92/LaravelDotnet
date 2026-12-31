@@ -43,6 +43,7 @@ if (Str.Upper("Straße") != "STRASSE" || Str.Lower("ΟΣ") != "ος" || Str.Ucfi
 if (Str.Studly("laravel_php") != "LaravelPhp" || Str.Pascal("ALL_CAPS", normalize: true) != "AllCaps" || Str.Camel("Laravel_php") != "laravelPhp" || Str.Snake("LaravelPhp", "__") != "laravel__php" || Str.Kebab("LaravelPhp") != "laravel-php") throw new Exception("Packaged string naming conversions changed their boundaries or normalization.");
 if (!Str.Contains("Taylor Otwell", new Collection(new[] { "missing", "otwell" }), ignoreCase: true) || !Str.ContainsAll("Taylor Otwell", new[] { "taylor", "otwell" }, ignoreCase: true) || Str.ContainsAll("value", Array.Empty<string>()) || !Str.DoesntContain("value", "missing")) throw new Exception("Packaged string containment lost iterable or empty-set behavior.");
 if (Str.Initials("ßeta ﬃrst", capitalize: true) != "SSFFI" || Str.Ucwords("ßeta-word", "-") != "SSeta-Word" || Str.Ucwords("aaa", "a") != "AaA") throw new Exception("Packaged word initials lost Unicode expansions or separator matching.");
+if (Str.Apa("back to the future") != "Back to the Future" || Str.Apa("first: the end") != "First: The End" || Str.Apa("ßeta ﬃrst") != "SSeta FFIrst") throw new Exception("Packaged APA titles lost minor words, punctuation or Unicode expansions.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
