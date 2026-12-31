@@ -24,6 +24,7 @@ public sealed class FileValidationOptions
     public TimeZoneInfo TimeZone { get; set; } = TimeZoneInfo.Utc;
     /// <summary>Counts database values for native exists/unique rules.</summary>
     public IPresenceVerifier? PresenceVerifier { get; set; }
+    public ICurrentPasswordVerifier? CurrentPasswordVerifier { get; set; }
     /// <summary>Supplies the server-side string identity of uploads for database array comparison and bracketed ignore IDs.</summary>
     public Func<object, string>? DatabaseStringValue { get; set; }
     /// <summary>Named database builders, snapshotted when the validator is constructed.</summary>
@@ -77,6 +78,7 @@ public sealed partial class FileValidator
         {
             target.StopOnFirstFailure = options.StopOnFirstFailure;
             target.PresenceVerifier = options.PresenceVerifier;
+            target.CurrentPasswordVerifier = options.CurrentPasswordVerifier;
             target.NativeDatabaseStringValue = options.DatabaseStringValue;
             target.Clock = options.Clock;
             target.TimeZone = options.TimeZone;
@@ -178,6 +180,7 @@ internal sealed partial class FilePolicy
                 : colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]);
             var parameters = supplied is not null ? NativeParameters().Select(value => value ?? "").ToArray()
                 : colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
+            if (name == "current_password") return new Constraint(name, parameters, CurrentPasswordValidationRule.NativeRule(), NativeParameters());
             if (name == "array_keys") return new Constraint(name, parameters, MessageParameters: NativeParameters());
             if (IsDateComparison(name)) return new Constraint(name, parameters, MessageParameters: name == "date_equals" && (colon >= 0 || supplied is not null) && NativeParameters() is [null] ? [null] : null);
             if (name == "date_format") return new Constraint(name, parameters, DateFormat: JsonValidator.CompileNativeDateFormat(colon < 0 ? null : token[(colon + 1)..]), DateFormatArguments: colon < 0 ? null : token[(colon + 1)..], MessageParameters: NativeParameters());

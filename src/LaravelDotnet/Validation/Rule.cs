@@ -30,4 +30,5 @@ public static partial class Rule
     public static PcreRegexValidationRule NotRegex(string pattern) => new(pattern, negate: true);
     public static ConfirmedValidationRule Confirmed() => new();
     public static DistinctValidationRule Distinct() => new();
+    public static CurrentPasswordValidationRule CurrentPassword() => new();
 }

@@ -262,6 +262,19 @@ Build membership declarations with `new InRule("draft", "published").ToString()`
 
 `RequiredUnlessRule`, `ProhibitedUnlessRule`, and `ExcludeUnlessRule` emit those same declarations when the condition is false. `new RequiredUnlessRule((bool?)null)` emits `required`; null means a false condition for both required builders. The inverse builders use the same conversion timing and callback guards as the `If` variants. [Laravel inverse conditional builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRequiredUnlessRuleTest.php)
 
+`current_password`, `Rule.CurrentPassword()` and `CurrentPasswordValidationRule` check the selected guard's current user through `ICurrentPasswordVerifier`. Use async validation APIs and configure `CurrentPasswordVerifier` in either validator's options, or register a scoped implementation for endpoint resolution. The verifier receives the original value and optional guard name. Missing, blank, nullable and sometimes guards skip it as Laravel does; validation failures use “The password is incorrect.” and the `current_password` message key.
+
+For ASP.NET Core authentication and Identity, register the adapter and an existing provider:
+
+```csharp
+services.AddLaravelCurrentPasswordValidation();
+services.AddScoped<IUserPasswordVerifier>(provider =>
+    provider.GetRequiredService<IdentityCredentialProvider<ApplicationUser>>());
+// Register IdentityCredentialProvider<ApplicationUser> with its Identity stores as usual.
+```
+
+`AuthenticationCurrentPasswordVerifier` uses `AuthenticationManager` and the selected guard, including `ShouldUse` and the default ASP.NET authentication scheme. Named/keyed `IUserPasswordVerifier` services take precedence over the unkeyed default; register keyed providers for guards backed by different user stores. Guests fail without password verification. Both `IdentityCredentialProvider<TUser>` and `EloquentCredentialProvider<T>` implement `IUserPasswordVerifier`, looking up the current principal's identifier and checking its stored hash. Successful checks, including hashes that need an upgrade, do not rehash, save, sign in, regenerate principals or replace the request user. The adapter converts scalar values to password text and rejects other native values. Cancellation propagates to provider operations. The `current-password` fixture executes all four original upstream observations and 1,560 guard, rule-shape, presence and value scenarios. [Laravel current-password test](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationValidatorTest.php#L1365)
+
 Both validators provide `ValidateAsync`, `ValidatedAsync`, `SafeAsync` and `ValidateOrThrowAsync`, including per-call database verifier overloads. Use `JsonValidationRule.Async` for service-backed checks:
 
 ```csharp
@@ -279,7 +292,7 @@ var errors = await validator.ValidateAsync(input, cancellationToken);
 
 Rules await sequentially in Laravel's field/rule order. Bail, global stopping, nullable/missing/sometimes guards, dependent parameters, exclusions and nested alternatives retain the same behavior. Native file, email and password policies can contain async additional rules. Async validation keeps per-run error state separate and preserves upload objects and caller-owned streams. Keep the supplied input and its `JsonDocument`, when applicable, valid until the operation completes.
 
-Synchronous APIs reject an async rule without starting that rule's callback. Use async APIs even when the callback might complete synchronously. `After` callbacks run first, followed by awaited `AfterAsync` callbacks in registration order; both run after ordinary validation failures. Cancellation and callback exceptions propagate and stop further rules/hooks. `WithJsonValidation` and `WithFileValidation` await validation before invoking handlers and pass `RequestAborted` to callbacks. The async execution path also replays the existing 637 per-item and 2,590 parameterized reference scenarios through native and JSON validation.
+Synchronous APIs reject an async rule without starting that rule's callback. Use async APIs even when the callback might complete synchronously. `After` callbacks run first, followed by awaited `AfterAsync` callbacks in registration order; both run after ordinary validation failures. Cancellation and callback exceptions propagate and stop further rules/hooks. `WithJsonValidation` and `WithFileValidation` await validation before invoking handlers and pass `RequestAborted` to callbacks. The async execution path also replays the existing 637 per-item and 2,602 builder reference scenarios through native and JSON validation.
 
 `Rule` supplies Laravel-style factories for simple declarations, conditional and field-list builders, and scalar policies:
 
@@ -317,7 +330,7 @@ Conditional value builders are `AcceptedIfValidationRule`, `DeclinedIfValidation
 
 Field-list builders cover `ExcludeWithout`, `InArrayKeys`, `MissingWith`, `MissingWithAll`, `PresentWith`, `PresentWithAll`, `Prohibits`, `RequiredArrayKeys`, `RequiredWith`, `RequiredWithAll`, `RequiredWithout` and `RequiredWithoutAll`; append `ValidationRule` to each name. Pass positional fields or one collection; associative collections contribute their values. Single-field builders cover `ExcludeWith`, `InArray`, `ProhibitedIfAccepted`, `ProhibitedIfDeclined`, `RequiredIfAccepted` and `RequiredIfDeclined` with the same suffix. Builder state and parameter containers are captured when constructing a validator, so later changes do not alter that validator's rules. Application rules may implement `IParameterizedValidationRule` directly without a string serializer.
 
-The `parameterized-rule-builders` reference fixture executes ten original test methods, including all 48 provider rows for each of two parameterized tests, from the pinned [Laravel builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRuleBuilderMethodTest.php). Additional matrices compare builder arrays/string forms, conditional activation, field and key lists, exclusions and native validated output against PHP; validation errors are checked through both native and JSON input pipelines.
+The `parameterized-rule-builders` reference fixture executes all 14 original test methods, including all 48 provider rows for each of two parameterized tests, from the pinned [Laravel builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRuleBuilderMethodTest.php). It records 210 builder and 89 parser observations plus 2,602 validation scenarios. Additional matrices compare conditional activation, field and key lists, exclusions and native validated output against PHP; validation errors are checked through both native and JSON input pipelines.
 
 `ForEachValidationRule` compiles rules for each concrete wildcard match before validation starts. Mixed schemas use `IReadOnlyDictionary<string, object?>` with either `JsonValidator` or `FileValidator`, and the same map works with `WithJsonValidation` / `WithFileValidation`:
 
@@ -559,7 +572,7 @@ Nested checks inherit database presence resolution, active-URL resolution, the p
 
 ## Additional password constraints
 
-`PasswordValidationRule.Min(8).Rules("confirmed", "company_password")` adds declarations after string/length checks. Register named application rules through the options passed to `ToJsonRule`, or pass `JsonValidationRule` objects directly: `policy.Rules("bail", new JsonValidationRule(context => { ... }))`. Unlike email's append behavior, a later password `Rules(...)` call replaces the previous additional constraints; `Rules()` clears them. Converted policies snapshot the additional rules.
+`PasswordValidationRule.Min(8).Rules("confirmed", "company_password")` adds declarations after string/length checks. Register named application rules through the options passed to `ToJsonRule`, or pass `JsonValidationRule` objects and supported native builders directly: `policy.Rules("bail", Rule.CurrentPassword().Guard("web"))`. Parameterized builders retain their arrays, including when the password policy is nested inside an alternative. A later password `Rules(...)` call replaces the previous additional constraints; `Rules()` clears them. Converted policies snapshot the additional rules.
 
 Checks retain the original input and actual attribute path, so confirmation, cross-field references, wildcard rows and application callbacks use the submitted data. Parent metadata is inherited and child configuration may override it. Failure messages retain their underlying constraint keys and are formatted once. Length/type/custom rules run first, then all selected character requirements, then application after callbacks; `bail` does not suppress the character requirements. Compromise verification runs only after these stages succeed.
 

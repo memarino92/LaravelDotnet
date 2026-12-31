@@ -5,9 +5,9 @@ using Microsoft.AspNetCore.Identity;
 
 namespace LaravelDotnet.Auth;
 
-public sealed class EloquentCredentialProvider<T>(DbConnection connection, IPasswordHasher<T> passwordHasher,
+public sealed partial class EloquentCredentialProvider<T>(DbConnection connection, IPasswordHasher<T> passwordHasher,
     Func<T, ClaimsPrincipal> principalFactory, string passwordColumn = "password", DbTransaction? transaction = null,
-    string? identifierColumn = null) : ICredentialProvider, IUserIdentifierProvider, IUserTokenProvider
+    string? identifierColumn = null) : ICredentialProvider, IUserIdentifierProvider, IUserTokenProvider, IUserPasswordVerifier
     where T : Model, new()
 {
     public LaravelDotnet.Events.EventDispatcher? EventDispatcher { get; set; }

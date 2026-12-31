@@ -10,8 +10,8 @@ public sealed partial class FileValidator
     public ValueTask<MessageBag> ValidateAsync(IReadOnlyDictionary<string, object?> input, IPresenceVerifier verifier, CancellationToken cancellationToken = default)
     { ArgumentNullException.ThrowIfNull(input); ArgumentNullException.ThrowIfNull(verifier); return validator.ValidateFilesAsync(input, verifier, cancellationToken: cancellationToken); }
 
-    internal ValueTask<MessageBag> ValidateAsync(IReadOnlyDictionary<string, object?> input, Func<IPresenceVerifier?> resolvePresence, CancellationToken cancellationToken) =>
-        validator.ValidateFilesAsync(input, resolvePresence: resolvePresence, cancellationToken: cancellationToken);
+    internal ValueTask<MessageBag> ValidateAsync(IReadOnlyDictionary<string, object?> input, Func<IPresenceVerifier?> resolvePresence, CancellationToken cancellationToken, Func<ICurrentPasswordVerifier?>? resolveCurrentPassword = null) =>
+        validator.ValidateFilesAsync(input, resolvePresence: resolvePresence, cancellationToken: cancellationToken, resolveCurrentPassword: resolveCurrentPassword);
 
     public ValueTask<Dictionary<string, object?>> ValidatedAsync(IReadOnlyDictionary<string, object?> input, bool excludeUnvalidatedArrayKeys = false, CancellationToken cancellationToken = default)
     { ArgumentNullException.ThrowIfNull(input); return validator.ValidatedFilesAsync(input, excludeUnvalidatedArrayKeys, cancellationToken: cancellationToken); }

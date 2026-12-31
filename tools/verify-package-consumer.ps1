@@ -38,6 +38,8 @@ var escapedConditional = new FileValidator(new Dictionary<string, object[]> { ["
 if (escapedConditional.Validate(new Dictionary<string, object?> { ["mode"] = "foo\\\",bar", ["terms"] = false }).Count != 1 || escapedConditional.Validate(new Dictionary<string, object?> { ["mode"] = "different", ["terms"] = false }).Count != 0) throw new Exception("Packaged conditional parameters lost their literal values.");
 using var stream = new MemoryStream("Hello World!"u8.ToArray());
 var file = new FormFile(stream, 0, stream.Length, "x", "misleading.png") { Headers = new HeaderDictionary(), ContentType = "image/png" };
+var currentPassword = new FileValidator(new Dictionary<string, object[]> { ["password"] = [Rule.CurrentPassword().Guard("api")] }, options => options.CurrentPasswordVerifier = new PackagedCurrentPasswordVerifier());
+if ((await currentPassword.ValidateAsync(new Dictionary<string, object?> { ["password"] = "correct" })).Count != 0 || (await currentPassword.ValidateAsync(new Dictionary<string, object?> { ["password"] = "wrong" })).Count != 1) throw new Exception("Packaged current-password validation lost its verifier or guard.");
 var asyncCalls = 0;
 var asyncPolicy = new FileValidator(new Dictionary<string, object[]> { ["document"] = ["required", "file", JsonValidationRule.Async(async (context, token) => { await Task.Yield(); token.ThrowIfCancellationRequested(); asyncCalls++; if (!ReferenceEquals(file, context.NativeValue)) throw new Exception("Async validation lost its upload."); })] });
 if (!ReferenceEquals((await asyncPolicy.SafeAsync(new Dictionary<string, object?> { ["document"] = file })).Input("document"), file) || asyncCalls != 1 || !stream.CanRead || stream.Position != 0) throw new Exception("Packaged async rules did not finish or preserve stream ownership.");
@@ -195,6 +197,11 @@ sealed class PackagedPresenceVerifier : IPresenceVerifier
 {
     public long GetCount(string collection, string column, object? value, object? excludeId = null, string? idColumn = null, IReadOnlyDictionary<string, object?>? extra = null, string? connectionName = null) => Equals(value, "taken") ? 1 : 0;
     public long GetMultiCount<T>(string collection, string column, IEnumerable<T> values, IReadOnlyDictionary<string, object?>? extra = null, string? connectionName = null) => 0;
+}
+sealed class PackagedCurrentPasswordVerifier : ICurrentPasswordVerifier
+{
+    public async ValueTask<bool> VerifyAsync(object? value, string? guard, CancellationToken cancellationToken = default)
+    { await Task.Yield(); cancellationToken.ThrowIfCancellationRequested(); return guard == "api" && Equals(value, "correct"); }
 }
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')
 dotnet restore $project --configfile (Join-Path $projectDirectory 'NuGet.config') --packages (Join-Path $PackageDirectory 'packages')

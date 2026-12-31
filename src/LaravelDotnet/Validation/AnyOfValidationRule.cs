@@ -80,12 +80,12 @@ public sealed class AnyOfValidationRule : INativeValidationRule
                 var value = context.Value;
                 if (branch.Keyed && IsAssociative(value))
                 {
-                    if (branch.Validator.Validate(value).Count == 0) return;
+                    if (context.ValidateJsonBranch!(branch.Validator, value).Count == 0) return;
                 }
                 else
                 {
                     using var wrapped = JsonDocument.Parse("[" + value.GetRawText() + "]");
-                    if (branch.Validator.Validate(wrapped.RootElement).Count == 0) return;
+                    if (context.ValidateJsonBranch!(branch.Validator, wrapped.RootElement).Count == 0) return;
                 }
             }
             context.Fail("The :attribute field is invalid.");
@@ -99,12 +99,12 @@ public sealed class AnyOfValidationRule : INativeValidationRule
                     token.ThrowIfCancellationRequested();
                     if (branch.Keyed && IsAssociative(context.Value))
                     {
-                        if ((await branch.Validator.ValidateAsync(context.Value, token).ConfigureAwait(false)).Count == 0) return;
+                        if ((await context.ValidateJsonBranchAsync!(branch.Validator, context.Value, token).ConfigureAwait(false)).Count == 0) return;
                     }
                     else
                     {
                         using var wrapped = JsonDocument.Parse("[" + context.Value.GetRawText() + "]");
-                        if ((await branch.Validator.ValidateAsync(wrapped.RootElement, token).ConfigureAwait(false)).Count == 0) return;
+                        if ((await context.ValidateJsonBranchAsync!(branch.Validator, wrapped.RootElement, token).ConfigureAwait(false)).Count == 0) return;
                     }
                 }
                 context.Fail("The :attribute field is invalid.");

@@ -47,6 +47,7 @@ public sealed partial class JsonValidator
     private readonly TimeProvider clock;
     private readonly TimeZoneInfo timeZone;
     private readonly IPresenceVerifier? presenceVerifier;
+    private readonly ICurrentPasswordVerifier? currentPasswordVerifier;
     private readonly Func<object, string>? nativeDatabaseStringValue;
     private readonly Action<JsonValidationContext>[] after;
     private readonly Func<JsonValidationContext, CancellationToken, ValueTask>[] afterAsync;
@@ -77,6 +78,8 @@ public sealed partial class JsonValidator
         public bool NativeLiteralLabelScope { get; init; }
         public MessageBag Errors { get; } = new();
         public IPresenceVerifier? PresenceVerifier { get; set; }
+        public ICurrentPasswordVerifier? CurrentPasswordVerifier { get; set; }
+        public Func<ICurrentPasswordVerifier?>? ResolveCurrentPassword { get; init; }
         public Func<IPresenceVerifier?>? ResolvePresence { get; init; }
         public HashSet<string> WildcardAttributes { get; } = new(StringComparer.Ordinal);
         public List<ResolvedField> Resolved { get; } = [];
@@ -105,6 +108,7 @@ public sealed partial class JsonValidator
         var options = new JsonValidationOptions();
         configure?.Invoke(options);
         presenceVerifier = options.PresenceVerifier;
+        currentPasswordVerifier = options.CurrentPasswordVerifier;
         nativeDatabaseStringValue = options.NativeDatabaseStringValue;
         clockConfigured = options.ClockConfigured;
         timeZoneConfigured = options.TimeZoneConfigured;
@@ -158,7 +162,7 @@ public sealed partial class JsonValidator
         ValidationExecution.CompleteSynchronously(RunValidationCore(input, verifier, resolvePresence, nestedPath, parent, nativeInput, allowAsync: false));
 
     private async ValueTask<ValidationRun> RunValidationCore(JsonElement input, IPresenceVerifier? verifier = null, Func<IPresenceVerifier?>? resolvePresence = null,
-        string[]? nestedPath = null, ValidationRun? parent = null, object? nativeInput = null, bool allowAsync = true, CancellationToken cancellationToken = default)
+        string[]? nestedPath = null, ValidationRun? parent = null, object? nativeInput = null, bool allowAsync = true, CancellationToken cancellationToken = default, Func<ICurrentPasswordVerifier?>? resolveCurrentPassword = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
         if (!allowAsync && afterAsync.Length > 0) throw new InvalidOperationException("Asynchronous after callbacks require ValidateAsync or ValidatedAsync.");
@@ -167,7 +171,7 @@ public sealed partial class JsonValidator
         if (nativeCompilation is not null)
         {
             var typed = nativeInput ?? parent?.NativeRoot ?? JsonData.ConvertJson(input)!;
-            return await CompileNativeInput(typed).RunValidationCore(input, verifier, resolvePresence, nestedPath, parent, typed, allowAsync, cancellationToken).ConfigureAwait(false);
+            return await CompileNativeInput(typed).RunValidationCore(input, verifier, resolvePresence, nestedPath, parent, typed, allowAsync, cancellationToken, resolveCurrentPassword).ConfigureAwait(false);
         }
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
             fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat, fields.Single().NativePrunableArray)];
@@ -180,6 +184,8 @@ public sealed partial class JsonValidator
             NativeRoot = nativeInput ?? parent?.NativeRoot,
             NativeDatabaseStringValue = nativeDatabaseStringValue ?? parent?.NativeDatabaseStringValue,
             PresenceVerifier = verifier ?? presenceVerifier ?? parent?.PresenceVerifier,
+            CurrentPasswordVerifier = currentPasswordVerifier ?? parent?.CurrentPasswordVerifier,
+            ResolveCurrentPassword = resolveCurrentPassword ?? (parent is null ? null : () => parent.CurrentPasswordVerifier ??= parent.ResolveCurrentPassword?.Invoke()),
             ResolvePresence = resolvePresence ?? (parent is null ? null : () => parent.PresenceVerifier ??= parent.ResolvePresence?.Invoke()),
             Clock = parent is null || clockConfigured ? clock : parent.Clock,
             ResolveNow = parent is not null && !clockConfigured ? () => parent.Now : null,
@@ -272,6 +278,7 @@ public sealed partial class JsonValidator
     {
         var colon = token.IndexOf(':');
         var name = (colon < 0 ? token : token[..colon]).ToLowerInvariant();
+        if (name == "current_password") return new Check(Rule.Custom, Custom: CurrentPasswordValidationRule.NativeRule(), Parameters: colon < 0 ? [] : ParseNativeCustomParameters(token[(colon + 1)..]));
         if (name == "email") return new Check(Rule.Email, Email: new EmailRule(colon < 0 ? null : token[(colon + 1)..], emailValidators, emailDnsResolver));
         if (name == "timezone") return new Check(Rule.Timezone, Timezone: TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]));
         if (name == "date_format") return new Check(Rule.DateFormat, DateFormat: new DateFormatRule(colon < 0 ? null : token[(colon + 1)..]));
@@ -555,6 +562,9 @@ public sealed partial class JsonValidator
                             run.NativeDatabaseStringValue), bound.Parameters);
                     }, (name, messageClass) => FormatNativeClassOverride(name, messageClass, nativeValue, field, path, value, run))
                 {
+                    ResolveCurrentPassword = () => run.CurrentPasswordVerifier ??= run.ResolveCurrentPassword?.Invoke(),
+                    ValidateJsonBranch = (child, input) => child.RunValidation(input, parent: run).Errors,
+                    ValidateJsonBranchAsync = async (child, input, token) => (await child.RunValidationCore(input, parent: run, cancellationToken: token).ConfigureAwait(false)).Errors,
                     ValidateNativeBranch = (child, input) => child.RunValidation(JsonSerializer.SerializeToElement(input, FileProjectionOptions), parent: run, nativeInput: input).Errors,
                     ValidateNativeBranchAsync = async (child, input, token) => (await child.RunValidationCore(JsonSerializer.SerializeToElement(input, FileProjectionOptions), parent: run, nativeInput: input, cancellationToken: token).ConfigureAwait(false)).Errors,
                     ValidateNestedAsync = async (child, token) => (await child.RunValidationCore(root, nestedPath: path, parent: run, cancellationToken: token).ConfigureAwait(false)).Errors

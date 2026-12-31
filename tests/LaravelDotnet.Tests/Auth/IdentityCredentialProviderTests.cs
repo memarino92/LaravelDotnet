@@ -10,6 +10,24 @@ namespace LaravelDotnet.Tests.Auth;
 // Adapt the provider validation/identifier/rehash contracts to established Identity stores.
 public sealed class IdentityCredentialProviderTests
 {
+    [Theory]
+    [InlineData(PasswordVerificationResult.Success, true)]
+    [InlineData(PasswordVerificationResult.SuccessRehashNeeded, true)]
+    [InlineData(PasswordVerificationResult.Failed, false)]
+    public async Task CurrentPasswordVerificationUsesPrincipalIdWithoutUpdatingHashOrStamp(PasswordVerificationResult result, bool valid)
+    {
+        using var fixture = new Fixture(loginKey: "unused-login-field"); fixture.Hasher.Result = result;
+        var principal = new ClaimsPrincipal(new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, "1")], "current"));
+        Assert.Equal(valid, await fixture.Provider.VerifyPasswordAsync(principal, "correct"));
+        Assert.Equal(1, fixture.Hasher.Verifications); Assert.Equal(0, fixture.Hasher.Hashes); Assert.Equal(0, fixture.Store.HashSets); Assert.Equal(0, fixture.Store.Updates);
+        Assert.Equal("old", fixture.Store.User.PasswordHash); Assert.Equal("original", fixture.Store.User.SecurityStamp);
+        Assert.False(await fixture.Provider.VerifyPasswordAsync(new ClaimsPrincipal(new ClaimsIdentity()), "correct"));
+        Assert.Equal(1, fixture.Hasher.Verifications);
+        using var cancellation = new CancellationTokenSource(); cancellation.Cancel();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => fixture.Provider.VerifyPasswordAsync(principal, "correct", cancellation.Token));
+        Assert.Equal(1, fixture.Hasher.Verifications);
+    }
+
     private sealed class Store : IUserPasswordStore<IdentityUser>, IUserEmailStore<IdentityUser>, IUserSecurityStampStore<IdentityUser>
     {
         public IdentityUser User { get; } = new() { Id = "1", UserName = "owner", NormalizedUserName = "OWNER", Email = "owner@example.test", NormalizedEmail = "OWNER@EXAMPLE.TEST", PasswordHash = "old", SecurityStamp = "original" };

@@ -1,5 +1,9 @@
 {
     "originalMethods": [
+        "testSimpleRuleBuilders",
+        "testAdditionalRuleBuilders",
+        "testFieldAndKeyParametersAreEscaped",
+        "testBooleanRuleValidatesStrictly",
         "testConditionalRuleBuilders",
         "testConditionalRulesValidateEscapedValues",
         "testConditionalRuleParametersArePreservedForWildcardAndNestedRules",
@@ -13,6 +17,771 @@
     ],
     "builders": [
         {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Confirmed",
+                "properties": {
+                    "confirmationField": null
+                }
+            },
+            "text": "confirmed",
+            "array": [
+                "confirmed"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Confirmed",
+                "properties": {
+                    "confirmationField": "email_confirmation"
+                }
+            },
+            "text": "confirmed:email_confirmation",
+            "array": [
+                "confirmed",
+                "email_confirmation"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Confirmed",
+                "properties": {
+                    "confirmationField": "0"
+                }
+            },
+            "text": "confirmed:0",
+            "array": [
+                "confirmed",
+                "0"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "CurrentPassword",
+                "properties": {
+                    "guard": null
+                }
+            },
+            "text": "current_password",
+            "array": [
+                "current_password"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "CurrentPassword",
+                "properties": {
+                    "guard": "api"
+                }
+            },
+            "text": "current_password:api",
+            "array": [
+                "current_password",
+                "api"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Distinct",
+                "properties": {
+                    "options": []
+                }
+            },
+            "text": "distinct",
+            "array": [
+                "distinct"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Distinct",
+                "properties": {
+                    "options": [
+                        "strict"
+                    ]
+                }
+            },
+            "text": "distinct:strict",
+            "array": [
+                "distinct",
+                "strict"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Distinct",
+                "properties": {
+                    "options": [
+                        "ignore_case"
+                    ]
+                }
+            },
+            "text": "distinct:ignore_case",
+            "array": [
+                "distinct",
+                "ignore_case"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Distinct",
+                "properties": {
+                    "options": [
+                        "strict",
+                        "ignore_case"
+                    ]
+                }
+            },
+            "text": "distinct:strict,ignore_case",
+            "array": [
+                "distinct",
+                "strict",
+                "ignore_case"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Distinct",
+                "properties": {
+                    "options": [
+                        "ignore_case",
+                        "strict"
+                    ]
+                }
+            },
+            "text": "distinct:ignore_case,strict",
+            "array": [
+                "distinct",
+                "ignore_case",
+                "strict"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Distinct",
+                "properties": {
+                    "options": [
+                        "strict",
+                        "ignore_case",
+                        "strict",
+                        "ignore_case"
+                    ]
+                }
+            },
+            "text": "distinct:strict,ignore_case",
+            "array": [
+                "distinct",
+                "strict",
+                "ignore_case"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "ExcludeWith",
+                "properties": {
+                    "anotherField": "foo"
+                }
+            },
+            "text": "exclude_with:foo",
+            "array": [
+                "exclude_with",
+                "foo"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "ExcludeWithout",
+                "properties": {
+                    "fields": [
+                        "foo"
+                    ]
+                }
+            },
+            "text": "exclude_without:foo",
+            "array": [
+                "exclude_without",
+                "foo"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "ExcludeWithout",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "exclude_without:foo,bar",
+            "array": [
+                "exclude_without",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "InArray",
+                "properties": {
+                    "otherField": "foo"
+                }
+            },
+            "text": "in_array:foo",
+            "array": [
+                "in_array",
+                "foo"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "InArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "in_array_keys:foo,bar",
+            "array": [
+                "in_array_keys",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "InArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "in_array_keys:foo,bar",
+            "array": [
+                "in_array_keys",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "IpAddress",
+                "properties": {
+                    "version": null,
+                    "allowedVersions": [
+                        4,
+                        6
+                    ]
+                }
+            },
+            "text": "ip"
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "IpAddress",
+                "properties": {
+                    "version": 4,
+                    "allowedVersions": [
+                        4,
+                        6
+                    ]
+                }
+            },
+            "text": "ipv4"
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "IpAddress",
+                "properties": {
+                    "version": 6,
+                    "allowedVersions": [
+                        4,
+                        6
+                    ]
+                }
+            },
+            "text": "ipv6"
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "MissingWith",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "missing_with:foo,bar",
+            "array": [
+                "missing_with",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "MissingWith",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "missing_with:foo,bar",
+            "array": [
+                "missing_with",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "MissingWithAll",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "missing_with_all:foo,bar",
+            "array": [
+                "missing_with_all",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "PresentWith",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "present_with:foo,bar",
+            "array": [
+                "present_with",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "PresentWith",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "present_with:foo,bar",
+            "array": [
+                "present_with",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "PresentWithAll",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "present_with_all:foo,bar",
+            "array": [
+                "present_with_all",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "ProhibitedIfAccepted",
+                "properties": {
+                    "field": "foo"
+                }
+            },
+            "text": "prohibited_if_accepted:foo",
+            "array": [
+                "prohibited_if_accepted",
+                "foo"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "ProhibitedIfDeclined",
+                "properties": {
+                    "field": "foo"
+                }
+            },
+            "text": "prohibited_if_declined:foo",
+            "array": [
+                "prohibited_if_declined",
+                "foo"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Prohibits",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "prohibits:foo,bar",
+            "array": [
+                "prohibits",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Prohibits",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "prohibits:foo,bar",
+            "array": [
+                "prohibits",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Regex",
+                "properties": {
+                    "pattern": "/^foo$/"
+                }
+            },
+            "text": "regex:/^foo$/"
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "NotRegex",
+                "properties": {
+                    "pattern": "/^foo$/"
+                }
+            },
+            "text": "not_regex:/^foo$/"
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "required_array_keys:foo,bar",
+            "array": [
+                "required_array_keys",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "required_array_keys:foo,bar",
+            "array": [
+                "required_array_keys",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredIfAccepted",
+                "properties": {
+                    "field": "foo"
+                }
+            },
+            "text": "required_if_accepted:foo",
+            "array": [
+                "required_if_accepted",
+                "foo"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredIfDeclined",
+                "properties": {
+                    "field": "foo"
+                }
+            },
+            "text": "required_if_declined:foo",
+            "array": [
+                "required_if_declined",
+                "foo"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredWith",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "required_with:foo,bar",
+            "array": [
+                "required_with",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredWith",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "required_with:foo,bar",
+            "array": [
+                "required_with",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredWithAll",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "required_with_all:foo,bar",
+            "array": [
+                "required_with_all",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredWithout",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "required_without:foo,bar",
+            "array": [
+                "required_without",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredWithoutAll",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "required_without_all:foo,bar",
+            "array": [
+                "required_without_all",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "RequiredWithoutAll",
+                "properties": {
+                    "fields": [
+                        "foo",
+                        "bar"
+                    ]
+                }
+            },
+            "text": "required_without_all:foo,bar",
+            "array": [
+                "required_without_all",
+                "foo",
+                "bar"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Timezone",
+                "properties": {
+                    "arguments": [
+                        "per_country",
+                        "US"
+                    ]
+                }
+            },
+            "text": "timezone:per_country,US",
+            "array": [
+                "timezone",
+                "per_country",
+                "US"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Url",
+                "properties": {
+                    "protocols": [
+                        "http",
+                        "https"
+                    ]
+                }
+            },
+            "text": "url:http,https",
+            "array": [
+                "url",
+                "http",
+                "https"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Uuid",
+                "properties": {
+                    "version": 4
+                }
+            },
+            "text": "uuid:4",
+            "array": [
+                "uuid",
+                4
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Uuid",
+                "properties": {
+                    "version": 0
+                }
+            },
+            "text": "uuid:0",
+            "array": [
+                "uuid",
+                0
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Uuid",
+                "properties": {
+                    "version": "nil"
+                }
+            },
+            "text": "uuid:nil",
+            "array": [
+                "uuid",
+                "nil"
+            ]
+        },
+        {
+            "source": "testAdditionalRuleBuilders",
+            "rule": {
+                "$rule": "Uuid",
+                "properties": {
+                    "version": "max"
+                }
+            },
+            "text": "uuid:max",
+            "array": [
+                "uuid",
+                "max"
+            ]
+        },
+        {
             "source": "testConditionalRuleBuilders",
             "rule": {
                 "$rule": "AcceptedIf",
@@ -23,12 +792,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:user,null",
             "array": [
                 "accepted_if",
                 "user",
                 "null"
-            ],
-            "text": "accepted_if:user,null"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -41,12 +810,12 @@
                     ]
                 }
             },
+            "text": "declined_if:user,foo",
             "array": [
                 "declined_if",
                 "user",
                 "foo"
-            ],
-            "text": "declined_if:user,foo"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -59,12 +828,12 @@
                     ]
                 }
             },
+            "text": "missing_if:user,24",
             "array": [
                 "missing_if",
                 "user",
                 "24"
-            ],
-            "text": "missing_if:user,24"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -77,12 +846,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:user,24.5",
             "array": [
                 "missing_unless",
                 "user",
                 "24.5"
-            ],
-            "text": "missing_unless:user,24.5"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -95,12 +864,12 @@
                     ]
                 }
             },
+            "text": "present_if:user,foo",
             "array": [
                 "present_if",
                 "user",
                 "foo"
-            ],
-            "text": "present_if:user,foo"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -113,12 +882,12 @@
                     ]
                 }
             },
+            "text": "present_unless:user,null",
             "array": [
                 "present_unless",
                 "user",
                 "null"
-            ],
-            "text": "present_unless:user,null"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -132,13 +901,13 @@
                     ]
                 }
             },
+            "text": "accepted_if:user,foo,bar",
             "array": [
                 "accepted_if",
                 "user",
                 "foo",
                 "bar"
-            ],
-            "text": "accepted_if:user,foo,bar"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -152,13 +921,13 @@
                     ]
                 }
             },
+            "text": "declined_if:user,false,true",
             "array": [
                 "declined_if",
                 "user",
                 "false",
                 "true"
-            ],
-            "text": "declined_if:user,false,true"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -172,13 +941,13 @@
                     ]
                 }
             },
+            "text": "missing_if:user,foo,bar",
             "array": [
                 "missing_if",
                 "user",
                 "foo",
                 "bar"
-            ],
-            "text": "missing_if:user,foo,bar"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -192,13 +961,13 @@
                     ]
                 }
             },
+            "text": "missing_unless:user,true,false",
             "array": [
                 "missing_unless",
                 "user",
                 "true",
                 "false"
-            ],
-            "text": "missing_unless:user,true,false"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -212,13 +981,13 @@
                     ]
                 }
             },
+            "text": "present_if:user,foo,bar",
             "array": [
                 "present_if",
                 "user",
                 "foo",
                 "bar"
-            ],
-            "text": "present_if:user,foo,bar"
+            ]
         },
         {
             "source": "testConditionalRuleBuilders",
@@ -232,13 +1001,13 @@
                     ]
                 }
             },
+            "text": "present_unless:user,null,foo",
             "array": [
                 "present_unless",
                 "user",
                 "null",
                 "foo"
-            ],
-            "text": "present_unless:user,null,foo"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -251,12 +1020,12 @@
                     ]
                 }
             },
+            "text": "exclude_without:foo,bar",
             "array": [
                 "exclude_without",
                 "foo",
                 "bar"
-            ],
-            "text": "exclude_without:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -269,12 +1038,12 @@
                     ]
                 }
             },
+            "text": "exclude_without:foo,bar",
             "array": [
                 "exclude_without",
                 "foo",
                 "bar"
-            ],
-            "text": "exclude_without:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -289,14 +1058,14 @@
                     ]
                 }
             },
+            "text": "exclude_without:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "exclude_without",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "exclude_without:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -311,14 +1080,14 @@
                     ]
                 }
             },
+            "text": "exclude_without:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "exclude_without",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "exclude_without:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -330,11 +1099,11 @@
                     }
                 }
             },
+            "text": "exclude_without:\"foo,bar\"",
             "array": [
                 "exclude_without",
                 "foo,bar"
-            ],
-            "text": "exclude_without:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -346,11 +1115,11 @@
                     ]
                 }
             },
+            "text": "exclude_without:\"foo,bar\"",
             "array": [
                 "exclude_without",
                 "foo,bar"
-            ],
-            "text": "exclude_without:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -363,12 +1132,12 @@
                     ]
                 }
             },
+            "text": "in_array_keys:foo,bar",
             "array": [
                 "in_array_keys",
                 "foo",
                 "bar"
-            ],
-            "text": "in_array_keys:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -381,12 +1150,12 @@
                     ]
                 }
             },
+            "text": "in_array_keys:foo,bar",
             "array": [
                 "in_array_keys",
                 "foo",
                 "bar"
-            ],
-            "text": "in_array_keys:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -401,14 +1170,14 @@
                     ]
                 }
             },
+            "text": "in_array_keys:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "in_array_keys",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "in_array_keys:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -423,14 +1192,14 @@
                     ]
                 }
             },
+            "text": "in_array_keys:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "in_array_keys",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "in_array_keys:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -442,11 +1211,11 @@
                     }
                 }
             },
+            "text": "in_array_keys:\"foo,bar\"",
             "array": [
                 "in_array_keys",
                 "foo,bar"
-            ],
-            "text": "in_array_keys:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -458,11 +1227,11 @@
                     ]
                 }
             },
+            "text": "in_array_keys:\"foo,bar\"",
             "array": [
                 "in_array_keys",
                 "foo,bar"
-            ],
-            "text": "in_array_keys:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -475,12 +1244,12 @@
                     ]
                 }
             },
+            "text": "missing_with:foo,bar",
             "array": [
                 "missing_with",
                 "foo",
                 "bar"
-            ],
-            "text": "missing_with:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -493,12 +1262,12 @@
                     ]
                 }
             },
+            "text": "missing_with:foo,bar",
             "array": [
                 "missing_with",
                 "foo",
                 "bar"
-            ],
-            "text": "missing_with:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -513,14 +1282,14 @@
                     ]
                 }
             },
+            "text": "missing_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "missing_with",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "missing_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -535,14 +1304,14 @@
                     ]
                 }
             },
+            "text": "missing_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "missing_with",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "missing_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -554,11 +1323,11 @@
                     }
                 }
             },
+            "text": "missing_with:\"foo,bar\"",
             "array": [
                 "missing_with",
                 "foo,bar"
-            ],
-            "text": "missing_with:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -570,11 +1339,11 @@
                     ]
                 }
             },
+            "text": "missing_with:\"foo,bar\"",
             "array": [
                 "missing_with",
                 "foo,bar"
-            ],
-            "text": "missing_with:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -587,12 +1356,12 @@
                     ]
                 }
             },
+            "text": "missing_with_all:foo,bar",
             "array": [
                 "missing_with_all",
                 "foo",
                 "bar"
-            ],
-            "text": "missing_with_all:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -605,12 +1374,12 @@
                     ]
                 }
             },
+            "text": "missing_with_all:foo,bar",
             "array": [
                 "missing_with_all",
                 "foo",
                 "bar"
-            ],
-            "text": "missing_with_all:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -625,14 +1394,14 @@
                     ]
                 }
             },
+            "text": "missing_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "missing_with_all",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "missing_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -647,14 +1416,14 @@
                     ]
                 }
             },
+            "text": "missing_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "missing_with_all",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "missing_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -666,11 +1435,11 @@
                     }
                 }
             },
+            "text": "missing_with_all:\"foo,bar\"",
             "array": [
                 "missing_with_all",
                 "foo,bar"
-            ],
-            "text": "missing_with_all:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -682,11 +1451,11 @@
                     ]
                 }
             },
+            "text": "missing_with_all:\"foo,bar\"",
             "array": [
                 "missing_with_all",
                 "foo,bar"
-            ],
-            "text": "missing_with_all:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -699,12 +1468,12 @@
                     ]
                 }
             },
+            "text": "present_with:foo,bar",
             "array": [
                 "present_with",
                 "foo",
                 "bar"
-            ],
-            "text": "present_with:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -717,12 +1486,12 @@
                     ]
                 }
             },
+            "text": "present_with:foo,bar",
             "array": [
                 "present_with",
                 "foo",
                 "bar"
-            ],
-            "text": "present_with:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -737,14 +1506,14 @@
                     ]
                 }
             },
+            "text": "present_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "present_with",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "present_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -759,14 +1528,14 @@
                     ]
                 }
             },
+            "text": "present_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "present_with",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "present_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -778,11 +1547,11 @@
                     }
                 }
             },
+            "text": "present_with:\"foo,bar\"",
             "array": [
                 "present_with",
                 "foo,bar"
-            ],
-            "text": "present_with:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -794,11 +1563,11 @@
                     ]
                 }
             },
+            "text": "present_with:\"foo,bar\"",
             "array": [
                 "present_with",
                 "foo,bar"
-            ],
-            "text": "present_with:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -811,12 +1580,12 @@
                     ]
                 }
             },
+            "text": "present_with_all:foo,bar",
             "array": [
                 "present_with_all",
                 "foo",
                 "bar"
-            ],
-            "text": "present_with_all:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -829,12 +1598,12 @@
                     ]
                 }
             },
+            "text": "present_with_all:foo,bar",
             "array": [
                 "present_with_all",
                 "foo",
                 "bar"
-            ],
-            "text": "present_with_all:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -849,14 +1618,14 @@
                     ]
                 }
             },
+            "text": "present_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "present_with_all",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "present_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -871,14 +1640,14 @@
                     ]
                 }
             },
+            "text": "present_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "present_with_all",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "present_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -890,11 +1659,11 @@
                     }
                 }
             },
+            "text": "present_with_all:\"foo,bar\"",
             "array": [
                 "present_with_all",
                 "foo,bar"
-            ],
-            "text": "present_with_all:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -906,11 +1675,11 @@
                     ]
                 }
             },
+            "text": "present_with_all:\"foo,bar\"",
             "array": [
                 "present_with_all",
                 "foo,bar"
-            ],
-            "text": "present_with_all:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -923,12 +1692,12 @@
                     ]
                 }
             },
+            "text": "prohibits:foo,bar",
             "array": [
                 "prohibits",
                 "foo",
                 "bar"
-            ],
-            "text": "prohibits:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -941,12 +1710,12 @@
                     ]
                 }
             },
+            "text": "prohibits:foo,bar",
             "array": [
                 "prohibits",
                 "foo",
                 "bar"
-            ],
-            "text": "prohibits:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -961,14 +1730,14 @@
                     ]
                 }
             },
+            "text": "prohibits:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "prohibits",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "prohibits:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -983,14 +1752,14 @@
                     ]
                 }
             },
+            "text": "prohibits:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "prohibits",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "prohibits:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1002,11 +1771,11 @@
                     }
                 }
             },
+            "text": "prohibits:\"foo,bar\"",
             "array": [
                 "prohibits",
                 "foo,bar"
-            ],
-            "text": "prohibits:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1018,11 +1787,11 @@
                     ]
                 }
             },
+            "text": "prohibits:\"foo,bar\"",
             "array": [
                 "prohibits",
                 "foo,bar"
-            ],
-            "text": "prohibits:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1035,12 +1804,12 @@
                     ]
                 }
             },
+            "text": "required_array_keys:foo,bar",
             "array": [
                 "required_array_keys",
                 "foo",
                 "bar"
-            ],
-            "text": "required_array_keys:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1053,34 +1822,12 @@
                     ]
                 }
             },
+            "text": "required_array_keys:foo,bar",
             "array": [
                 "required_array_keys",
                 "foo",
                 "bar"
-            ],
-            "text": "required_array_keys:foo,bar"
-        },
-        {
-            "source": "fieldAndKeyBuilderMatrix",
-            "rule": {
-                "$rule": "RequiredArrayKeys",
-                "properties": {
-                    "keys": [
-                        "foo,bar",
-                        "\"quoted\"",
-                        "foo,bar\\",
-                        "foo\\\",bar"
-                    ]
-                }
-            },
-            "array": [
-                "required_array_keys",
-                "foo,bar",
-                "\"quoted\"",
-                "foo,bar\\",
-                "foo\\\",bar"
-            ],
-            "text": "required_array_keys:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1095,14 +1842,36 @@
                     ]
                 }
             },
+            "text": "required_array_keys:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_array_keys",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_array_keys:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
+        },
+        {
+            "source": "fieldAndKeyBuilderMatrix",
+            "rule": {
+                "$rule": "RequiredArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "text": "required_array_keys:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
+            "array": [
+                "required_array_keys",
+                "foo,bar",
+                "\"quoted\"",
+                "foo,bar\\",
+                "foo\\\",bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1114,11 +1883,11 @@
                     }
                 }
             },
+            "text": "required_array_keys:\"foo,bar\"",
             "array": [
                 "required_array_keys",
                 "foo,bar"
-            ],
-            "text": "required_array_keys:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1130,11 +1899,11 @@
                     ]
                 }
             },
+            "text": "required_array_keys:\"foo,bar\"",
             "array": [
                 "required_array_keys",
                 "foo,bar"
-            ],
-            "text": "required_array_keys:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1147,12 +1916,12 @@
                     ]
                 }
             },
+            "text": "required_with:foo,bar",
             "array": [
                 "required_with",
                 "foo",
                 "bar"
-            ],
-            "text": "required_with:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1165,12 +1934,12 @@
                     ]
                 }
             },
+            "text": "required_with:foo,bar",
             "array": [
                 "required_with",
                 "foo",
                 "bar"
-            ],
-            "text": "required_with:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1185,14 +1954,14 @@
                     ]
                 }
             },
+            "text": "required_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_with",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1207,14 +1976,14 @@
                     ]
                 }
             },
+            "text": "required_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_with",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_with:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1226,11 +1995,11 @@
                     }
                 }
             },
+            "text": "required_with:\"foo,bar\"",
             "array": [
                 "required_with",
                 "foo,bar"
-            ],
-            "text": "required_with:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1242,11 +2011,11 @@
                     ]
                 }
             },
+            "text": "required_with:\"foo,bar\"",
             "array": [
                 "required_with",
                 "foo,bar"
-            ],
-            "text": "required_with:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1259,12 +2028,12 @@
                     ]
                 }
             },
+            "text": "required_with_all:foo,bar",
             "array": [
                 "required_with_all",
                 "foo",
                 "bar"
-            ],
-            "text": "required_with_all:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1277,12 +2046,12 @@
                     ]
                 }
             },
+            "text": "required_with_all:foo,bar",
             "array": [
                 "required_with_all",
                 "foo",
                 "bar"
-            ],
-            "text": "required_with_all:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1297,14 +2066,14 @@
                     ]
                 }
             },
+            "text": "required_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_with_all",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1319,14 +2088,14 @@
                     ]
                 }
             },
+            "text": "required_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_with_all",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_with_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1338,11 +2107,11 @@
                     }
                 }
             },
+            "text": "required_with_all:\"foo,bar\"",
             "array": [
                 "required_with_all",
                 "foo,bar"
-            ],
-            "text": "required_with_all:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1354,11 +2123,11 @@
                     ]
                 }
             },
+            "text": "required_with_all:\"foo,bar\"",
             "array": [
                 "required_with_all",
                 "foo,bar"
-            ],
-            "text": "required_with_all:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1371,12 +2140,12 @@
                     ]
                 }
             },
+            "text": "required_without:foo,bar",
             "array": [
                 "required_without",
                 "foo",
                 "bar"
-            ],
-            "text": "required_without:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1389,12 +2158,12 @@
                     ]
                 }
             },
+            "text": "required_without:foo,bar",
             "array": [
                 "required_without",
                 "foo",
                 "bar"
-            ],
-            "text": "required_without:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1409,14 +2178,14 @@
                     ]
                 }
             },
+            "text": "required_without:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_without",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_without:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1431,14 +2200,14 @@
                     ]
                 }
             },
+            "text": "required_without:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_without",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_without:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1450,11 +2219,11 @@
                     }
                 }
             },
+            "text": "required_without:\"foo,bar\"",
             "array": [
                 "required_without",
                 "foo,bar"
-            ],
-            "text": "required_without:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1466,11 +2235,11 @@
                     ]
                 }
             },
+            "text": "required_without:\"foo,bar\"",
             "array": [
                 "required_without",
                 "foo,bar"
-            ],
-            "text": "required_without:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1483,12 +2252,12 @@
                     ]
                 }
             },
+            "text": "required_without_all:foo,bar",
             "array": [
                 "required_without_all",
                 "foo",
                 "bar"
-            ],
-            "text": "required_without_all:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1501,12 +2270,12 @@
                     ]
                 }
             },
+            "text": "required_without_all:foo,bar",
             "array": [
                 "required_without_all",
                 "foo",
                 "bar"
-            ],
-            "text": "required_without_all:foo,bar"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1521,14 +2290,14 @@
                     ]
                 }
             },
+            "text": "required_without_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_without_all",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_without_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1543,14 +2312,14 @@
                     ]
                 }
             },
+            "text": "required_without_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\"",
             "array": [
                 "required_without_all",
                 "foo,bar",
                 "\"quoted\"",
                 "foo,bar\\",
                 "foo\\\",bar"
-            ],
-            "text": "required_without_all:\"foo,bar\",\"\"\"quoted\"\"\",\"foo,bar\\\",\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1562,11 +2331,11 @@
                     }
                 }
             },
+            "text": "required_without_all:\"foo,bar\"",
             "array": [
                 "required_without_all",
                 "foo,bar"
-            ],
-            "text": "required_without_all:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1578,11 +2347,11 @@
                     ]
                 }
             },
+            "text": "required_without_all:\"foo,bar\"",
             "array": [
                 "required_without_all",
                 "foo,bar"
-            ],
-            "text": "required_without_all:\"foo,bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1592,11 +2361,11 @@
                     "anotherField": "foo\\\",bar"
                 }
             },
+            "text": "exclude_with:\"foo\\\"\",bar\"",
             "array": [
                 "exclude_with",
                 "foo\\\",bar"
-            ],
-            "text": "exclude_with:\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1606,11 +2375,11 @@
                     "otherField": "foo\\\",bar"
                 }
             },
+            "text": "in_array:\"foo\\\"\",bar\"",
             "array": [
                 "in_array",
                 "foo\\\",bar"
-            ],
-            "text": "in_array:\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1620,11 +2389,11 @@
                     "field": "foo\\\",bar"
                 }
             },
+            "text": "prohibited_if_accepted:\"foo\\\"\",bar\"",
             "array": [
                 "prohibited_if_accepted",
                 "foo\\\",bar"
-            ],
-            "text": "prohibited_if_accepted:\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1634,11 +2403,11 @@
                     "field": "foo\\\",bar"
                 }
             },
+            "text": "prohibited_if_declined:\"foo\\\"\",bar\"",
             "array": [
                 "prohibited_if_declined",
                 "foo\\\",bar"
-            ],
-            "text": "prohibited_if_declined:\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1648,11 +2417,11 @@
                     "field": "foo\\\",bar"
                 }
             },
+            "text": "required_if_accepted:\"foo\\\"\",bar\"",
             "array": [
                 "required_if_accepted",
                 "foo\\\",bar"
-            ],
-            "text": "required_if_accepted:\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1662,11 +2431,11 @@
                     "field": "foo\\\",bar"
                 }
             },
+            "text": "required_if_declined:\"foo\\\"\",bar\"",
             "array": [
                 "required_if_declined",
                 "foo\\\",bar"
-            ],
-            "text": "required_if_declined:\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1676,10 +2445,10 @@
                     "confirmationField": null
                 }
             },
+            "text": "confirmed",
             "array": [
                 "confirmed"
-            ],
-            "text": "confirmed"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1689,11 +2458,11 @@
                     "confirmationField": "foo\\\",bar"
                 }
             },
+            "text": "confirmed:\"foo\\\"\",bar\"",
             "array": [
                 "confirmed",
                 "foo\\\",bar"
-            ],
-            "text": "confirmed:\"foo\\\"\",bar\""
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1703,11 +2472,11 @@
                     "confirmationField": "0"
                 }
             },
+            "text": "confirmed:0",
             "array": [
                 "confirmed",
                 "0"
-            ],
-            "text": "confirmed:0"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1717,10 +2486,10 @@
                     "options": []
                 }
             },
+            "text": "distinct",
             "array": [
                 "distinct"
-            ],
-            "text": "distinct"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1735,12 +2504,12 @@
                     ]
                 }
             },
+            "text": "distinct:strict,ignore_case",
             "array": [
                 "distinct",
                 "strict",
                 "ignore_case"
-            ],
-            "text": "distinct:strict,ignore_case"
+            ]
         },
         {
             "source": "fieldAndKeyBuilderMatrix",
@@ -1753,12 +2522,12 @@
                     ]
                 }
             },
+            "text": "distinct:ignore_case,strict",
             "array": [
                 "distinct",
                 "ignore_case",
                 "strict"
-            ],
-            "text": "distinct:ignore_case,strict"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1771,12 +2540,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,true",
             "array": [
                 "accepted_if",
                 "other",
                 "true"
-            ],
-            "text": "accepted_if:other,true"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1789,12 +2558,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,false",
             "array": [
                 "accepted_if",
                 "other",
                 "false"
-            ],
-            "text": "accepted_if:other,false"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1807,12 +2576,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,null",
             "array": [
                 "accepted_if",
                 "other",
                 "null"
-            ],
-            "text": "accepted_if:other,null"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1825,12 +2594,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,1",
             "array": [
                 "accepted_if",
                 "other",
                 "1"
-            ],
-            "text": "accepted_if:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1843,12 +2612,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,1.5",
             "array": [
                 "accepted_if",
                 "other",
                 "1.5"
-            ],
-            "text": "accepted_if:other,1.5"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1861,12 +2630,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,0",
             "array": [
                 "accepted_if",
                 "other",
                 "0"
-            ],
-            "text": "accepted_if:other,0"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1879,12 +2648,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,-1",
             "array": [
                 "accepted_if",
                 "other",
                 "-1"
-            ],
-            "text": "accepted_if:other,-1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1897,12 +2666,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,1",
             "array": [
                 "accepted_if",
                 "other",
                 "1"
-            ],
-            "text": "accepted_if:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1915,12 +2684,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,10000000000000000",
             "array": [
                 "accepted_if",
                 "other",
                 "10000000000000000"
-            ],
-            "text": "accepted_if:other,10000000000000000"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1933,12 +2702,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,1.0e+20",
             "array": [
                 "accepted_if",
                 "other",
                 "1.0e+20"
-            ],
-            "text": "accepted_if:other,1.0e+20"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1951,12 +2720,12 @@
                     ]
                 }
             },
+            "text": "accepted_if:other,1.0e-7",
             "array": [
                 "accepted_if",
                 "other",
                 "1.0e-7"
-            ],
-            "text": "accepted_if:other,1.0e-7"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1969,12 +2738,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,true",
             "array": [
                 "declined_if",
                 "other",
                 "true"
-            ],
-            "text": "declined_if:other,true"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -1987,12 +2756,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,false",
             "array": [
                 "declined_if",
                 "other",
                 "false"
-            ],
-            "text": "declined_if:other,false"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2005,12 +2774,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,null",
             "array": [
                 "declined_if",
                 "other",
                 "null"
-            ],
-            "text": "declined_if:other,null"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2023,12 +2792,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,1",
             "array": [
                 "declined_if",
                 "other",
                 "1"
-            ],
-            "text": "declined_if:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2041,12 +2810,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,1.5",
             "array": [
                 "declined_if",
                 "other",
                 "1.5"
-            ],
-            "text": "declined_if:other,1.5"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2059,12 +2828,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,0",
             "array": [
                 "declined_if",
                 "other",
                 "0"
-            ],
-            "text": "declined_if:other,0"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2077,12 +2846,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,-1",
             "array": [
                 "declined_if",
                 "other",
                 "-1"
-            ],
-            "text": "declined_if:other,-1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2095,12 +2864,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,1",
             "array": [
                 "declined_if",
                 "other",
                 "1"
-            ],
-            "text": "declined_if:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2113,12 +2882,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,10000000000000000",
             "array": [
                 "declined_if",
                 "other",
                 "10000000000000000"
-            ],
-            "text": "declined_if:other,10000000000000000"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2131,12 +2900,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,1.0E+20",
             "array": [
                 "declined_if",
                 "other",
                 "1.0E+20"
-            ],
-            "text": "declined_if:other,1.0E+20"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2149,12 +2918,12 @@
                     ]
                 }
             },
+            "text": "declined_if:other,1.0E-7",
             "array": [
                 "declined_if",
                 "other",
                 "1.0E-7"
-            ],
-            "text": "declined_if:other,1.0E-7"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2167,12 +2936,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,true",
             "array": [
                 "missing_if",
                 "other",
                 "true"
-            ],
-            "text": "missing_if:other,true"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2185,12 +2954,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,false",
             "array": [
                 "missing_if",
                 "other",
                 "false"
-            ],
-            "text": "missing_if:other,false"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2203,12 +2972,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,null",
             "array": [
                 "missing_if",
                 "other",
                 "null"
-            ],
-            "text": "missing_if:other,null"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2221,12 +2990,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,1",
             "array": [
                 "missing_if",
                 "other",
                 "1"
-            ],
-            "text": "missing_if:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2239,12 +3008,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,1.5",
             "array": [
                 "missing_if",
                 "other",
                 "1.5"
-            ],
-            "text": "missing_if:other,1.5"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2257,12 +3026,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,0",
             "array": [
                 "missing_if",
                 "other",
                 "0"
-            ],
-            "text": "missing_if:other,0"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2275,12 +3044,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,-1",
             "array": [
                 "missing_if",
                 "other",
                 "-1"
-            ],
-            "text": "missing_if:other,-1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2293,12 +3062,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,1",
             "array": [
                 "missing_if",
                 "other",
                 "1"
-            ],
-            "text": "missing_if:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2311,12 +3080,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,10000000000000000",
             "array": [
                 "missing_if",
                 "other",
                 "10000000000000000"
-            ],
-            "text": "missing_if:other,10000000000000000"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2329,12 +3098,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,1.0E+20",
             "array": [
                 "missing_if",
                 "other",
                 "1.0E+20"
-            ],
-            "text": "missing_if:other,1.0E+20"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2347,12 +3116,12 @@
                     ]
                 }
             },
+            "text": "missing_if:other,1.0E-7",
             "array": [
                 "missing_if",
                 "other",
                 "1.0E-7"
-            ],
-            "text": "missing_if:other,1.0E-7"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2365,12 +3134,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,true",
             "array": [
                 "missing_unless",
                 "other",
                 "true"
-            ],
-            "text": "missing_unless:other,true"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2383,12 +3152,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,false",
             "array": [
                 "missing_unless",
                 "other",
                 "false"
-            ],
-            "text": "missing_unless:other,false"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2401,12 +3170,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,null",
             "array": [
                 "missing_unless",
                 "other",
                 "null"
-            ],
-            "text": "missing_unless:other,null"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2419,12 +3188,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,1",
             "array": [
                 "missing_unless",
                 "other",
                 "1"
-            ],
-            "text": "missing_unless:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2437,12 +3206,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,1.5",
             "array": [
                 "missing_unless",
                 "other",
                 "1.5"
-            ],
-            "text": "missing_unless:other,1.5"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2455,12 +3224,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,0",
             "array": [
                 "missing_unless",
                 "other",
                 "0"
-            ],
-            "text": "missing_unless:other,0"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2473,12 +3242,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,-1",
             "array": [
                 "missing_unless",
                 "other",
                 "-1"
-            ],
-            "text": "missing_unless:other,-1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2491,12 +3260,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,1",
             "array": [
                 "missing_unless",
                 "other",
                 "1"
-            ],
-            "text": "missing_unless:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2509,12 +3278,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,10000000000000000",
             "array": [
                 "missing_unless",
                 "other",
                 "10000000000000000"
-            ],
-            "text": "missing_unless:other,10000000000000000"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2527,12 +3296,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,1.0E+20",
             "array": [
                 "missing_unless",
                 "other",
                 "1.0E+20"
-            ],
-            "text": "missing_unless:other,1.0E+20"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2545,12 +3314,12 @@
                     ]
                 }
             },
+            "text": "missing_unless:other,1.0E-7",
             "array": [
                 "missing_unless",
                 "other",
                 "1.0E-7"
-            ],
-            "text": "missing_unless:other,1.0E-7"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2563,12 +3332,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,true",
             "array": [
                 "present_if",
                 "other",
                 "true"
-            ],
-            "text": "present_if:other,true"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2581,12 +3350,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,false",
             "array": [
                 "present_if",
                 "other",
                 "false"
-            ],
-            "text": "present_if:other,false"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2599,12 +3368,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,null",
             "array": [
                 "present_if",
                 "other",
                 "null"
-            ],
-            "text": "present_if:other,null"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2617,12 +3386,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,1",
             "array": [
                 "present_if",
                 "other",
                 "1"
-            ],
-            "text": "present_if:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2635,12 +3404,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,1.5",
             "array": [
                 "present_if",
                 "other",
                 "1.5"
-            ],
-            "text": "present_if:other,1.5"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2653,12 +3422,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,0",
             "array": [
                 "present_if",
                 "other",
                 "0"
-            ],
-            "text": "present_if:other,0"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2671,12 +3440,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,-1",
             "array": [
                 "present_if",
                 "other",
                 "-1"
-            ],
-            "text": "present_if:other,-1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2689,12 +3458,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,1",
             "array": [
                 "present_if",
                 "other",
                 "1"
-            ],
-            "text": "present_if:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2707,12 +3476,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,10000000000000000",
             "array": [
                 "present_if",
                 "other",
                 "10000000000000000"
-            ],
-            "text": "present_if:other,10000000000000000"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2725,12 +3494,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,1.0E+20",
             "array": [
                 "present_if",
                 "other",
                 "1.0E+20"
-            ],
-            "text": "present_if:other,1.0E+20"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2743,12 +3512,12 @@
                     ]
                 }
             },
+            "text": "present_if:other,1.0E-7",
             "array": [
                 "present_if",
                 "other",
                 "1.0E-7"
-            ],
-            "text": "present_if:other,1.0E-7"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2761,12 +3530,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,true",
             "array": [
                 "present_unless",
                 "other",
                 "true"
-            ],
-            "text": "present_unless:other,true"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2779,12 +3548,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,false",
             "array": [
                 "present_unless",
                 "other",
                 "false"
-            ],
-            "text": "present_unless:other,false"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2797,12 +3566,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,null",
             "array": [
                 "present_unless",
                 "other",
                 "null"
-            ],
-            "text": "present_unless:other,null"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2815,12 +3584,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,1",
             "array": [
                 "present_unless",
                 "other",
                 "1"
-            ],
-            "text": "present_unless:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2833,12 +3602,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,1.5",
             "array": [
                 "present_unless",
                 "other",
                 "1.5"
-            ],
-            "text": "present_unless:other,1.5"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2851,12 +3620,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,0",
             "array": [
                 "present_unless",
                 "other",
                 "0"
-            ],
-            "text": "present_unless:other,0"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2869,12 +3638,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,-1",
             "array": [
                 "present_unless",
                 "other",
                 "-1"
-            ],
-            "text": "present_unless:other,-1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2887,12 +3656,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,1",
             "array": [
                 "present_unless",
                 "other",
                 "1"
-            ],
-            "text": "present_unless:other,1"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2905,12 +3674,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,10000000000000000",
             "array": [
                 "present_unless",
                 "other",
                 "10000000000000000"
-            ],
-            "text": "present_unless:other,10000000000000000"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2923,12 +3692,12 @@
                     ]
                 }
             },
+            "text": "present_unless:other,1.0E+20",
             "array": [
                 "present_unless",
                 "other",
                 "1.0E+20"
-            ],
-            "text": "present_unless:other,1.0E+20"
+            ]
         },
         {
             "source": "conditionalScalarBuilderMatrix",
@@ -2941,15 +3710,687 @@
                     ]
                 }
             },
+            "text": "present_unless:other,1.0E-7",
             "array": [
                 "present_unless",
                 "other",
                 "1.0E-7"
-            ],
-            "text": "present_unless:other,1.0E-7"
+            ]
         }
     ],
     "parses": [
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "ExcludeWithout",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "ExcludeWithout",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "ExcludeWithout",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "ExcludeWithout",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "InArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "InArrayKeys",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "InArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "InArrayKeys",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "MissingWith",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "MissingWith",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "MissingWith",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "MissingWith",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "MissingWithAll",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "MissingWithAll",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "MissingWithAll",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "MissingWithAll",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "PresentWith",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "PresentWith",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "PresentWith",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "PresentWith",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "PresentWithAll",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "PresentWithAll",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "PresentWithAll",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "PresentWithAll",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "Prohibits",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "Prohibits",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "Prohibits",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "Prohibits",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredArrayKeys",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredArrayKeys",
+                "properties": {
+                    "keys": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredArrayKeys",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredWith",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredWith",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredWith",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredWith",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredWithAll",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredWithAll",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredWithAll",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredWithAll",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredWithout",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredWithout",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredWithout",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredWithout",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredWithoutAll",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredWithoutAll",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredWithoutAll",
+                "properties": {
+                    "fields": [
+                        "foo,bar",
+                        "\"quoted\"",
+                        "foo,bar\\",
+                        "foo\\\",bar"
+                    ]
+                }
+            },
+            "expected": [
+                "RequiredWithoutAll",
+                [
+                    "foo,bar",
+                    "\"quoted\"",
+                    "foo,bar\\",
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "ExcludeWith",
+                "properties": {
+                    "anotherField": "foo\\\",bar"
+                }
+            },
+            "expected": [
+                "ExcludeWith",
+                [
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "InArray",
+                "properties": {
+                    "otherField": "foo\\\",bar"
+                }
+            },
+            "expected": [
+                "InArray",
+                [
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "ProhibitedIfAccepted",
+                "properties": {
+                    "field": "foo\\\",bar"
+                }
+            },
+            "expected": [
+                "ProhibitedIfAccepted",
+                [
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "ProhibitedIfDeclined",
+                "properties": {
+                    "field": "foo\\\",bar"
+                }
+            },
+            "expected": [
+                "ProhibitedIfDeclined",
+                [
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredIfAccepted",
+                "properties": {
+                    "field": "foo\\\",bar"
+                }
+            },
+            "expected": [
+                "RequiredIfAccepted",
+                [
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "RequiredIfDeclined",
+                "properties": {
+                    "field": "foo\\\",bar"
+                }
+            },
+            "expected": [
+                "RequiredIfDeclined",
+                [
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "Confirmed",
+                "properties": {
+                    "confirmationField": "foo\\\",bar"
+                }
+            },
+            "expected": [
+                "Confirmed",
+                [
+                    "foo\\\",bar"
+                ]
+            ]
+        },
+        {
+            "source": "testFieldAndKeyParametersAreEscaped",
+            "rule": {
+                "$rule": "CurrentPassword",
+                "properties": {
+                    "guard": "foo\\\",bar"
+                }
+            },
+            "expected": [
+                "CurrentPassword",
+                [
+                    "foo\\\",bar"
+                ]
+            ]
+        },
         {
             "source": "testAssociativeRuleParametersAreNormalized",
             "rule": {
@@ -4079,6 +5520,202 @@
         }
     ],
     "cases": [
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": true
+            },
+            "rules": {
+                "field": [
+                    "boolean"
+                ]
+            },
+            "valid": true,
+            "errors": [],
+            "validated": {
+                "field": true
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": true
+            },
+            "rules": {
+                "field": [
+                    "boolean:strict"
+                ]
+            },
+            "valid": true,
+            "errors": [],
+            "validated": {
+                "field": true
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": false
+            },
+            "rules": {
+                "field": [
+                    "boolean"
+                ]
+            },
+            "valid": true,
+            "errors": [],
+            "validated": {
+                "field": false
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": false
+            },
+            "rules": {
+                "field": [
+                    "boolean:strict"
+                ]
+            },
+            "valid": true,
+            "errors": [],
+            "validated": {
+                "field": false
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": 0
+            },
+            "rules": {
+                "field": [
+                    "boolean"
+                ]
+            },
+            "valid": true,
+            "errors": [],
+            "validated": {
+                "field": 0
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": 0
+            },
+            "rules": {
+                "field": [
+                    "boolean:strict"
+                ]
+            },
+            "valid": false,
+            "errors": {
+                "field": [
+                    "validation.boolean"
+                ]
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": 1
+            },
+            "rules": {
+                "field": [
+                    "boolean"
+                ]
+            },
+            "valid": true,
+            "errors": [],
+            "validated": {
+                "field": 1
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": 1
+            },
+            "rules": {
+                "field": [
+                    "boolean:strict"
+                ]
+            },
+            "valid": false,
+            "errors": {
+                "field": [
+                    "validation.boolean"
+                ]
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": "0"
+            },
+            "rules": {
+                "field": [
+                    "boolean"
+                ]
+            },
+            "valid": true,
+            "errors": [],
+            "validated": {
+                "field": "0"
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": "0"
+            },
+            "rules": {
+                "field": [
+                    "boolean:strict"
+                ]
+            },
+            "valid": false,
+            "errors": {
+                "field": [
+                    "validation.boolean"
+                ]
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": "1"
+            },
+            "rules": {
+                "field": [
+                    "boolean"
+                ]
+            },
+            "valid": true,
+            "errors": [],
+            "validated": {
+                "field": "1"
+            }
+        },
+        {
+            "source": "testBooleanRuleValidatesStrictly",
+            "input": {
+                "field": "1"
+            },
+            "rules": {
+                "field": [
+                    "boolean:strict"
+                ]
+            },
+            "valid": false,
+            "errors": {
+                "field": [
+                    "validation.boolean"
+                ]
+            }
+        },
         {
             "source": "testConditionalRulesValidateEscapedValues",
             "input": {

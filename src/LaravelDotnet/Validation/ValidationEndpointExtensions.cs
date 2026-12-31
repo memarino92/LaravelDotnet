@@ -37,7 +37,7 @@ public static partial class ValidationEndpointExtensions
                     if (input.ValueKind is not (JsonValueKind.Array or JsonValueKind.Object))
                         return Results.BadRequest("Expected a JSON object or array.");
 
-                    var errors = await validator.ValidateAsync(input, () => invocation.HttpContext.RequestServices.GetService<IPresenceVerifier>(), invocation.HttpContext.RequestAborted);
+                    var errors = await validator.ValidateAsync(input, () => invocation.HttpContext.RequestServices.GetService<IPresenceVerifier>(), invocation.HttpContext.RequestAborted, () => invocation.HttpContext.RequestServices.GetService<ICurrentPasswordVerifier>());
                     return errors.Count == 0 ? await next(invocation) :
                         Results.Json(ValidationErrorResponse.FromMessages(errors), statusCode: StatusCodes.Status422UnprocessableEntity);
                 };

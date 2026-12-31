@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace LaravelDotnet.Auth;
 
-public sealed class IdentityCredentialProvider<TUser> : ICredentialProvider, IUserIdentifierProvider where TUser : class
+public sealed partial class IdentityCredentialProvider<TUser> : ICredentialProvider, IUserIdentifierProvider, IUserPasswordVerifier where TUser : class
 {
     private readonly UserManager<TUser> users;
     private readonly IUserClaimsPrincipalFactory<TUser> principals;
