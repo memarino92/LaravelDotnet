@@ -15,6 +15,7 @@
     <EmbeddedResource Include="Support/distinct-case-fold.json" LogicalName="LaravelDotnet.Support.DistinctCaseFold" />
     <EmbeddedResource Include="Support/unicode-text-properties.json" LogicalName="LaravelDotnet.Support.UnicodeTextProperties" />
     <EmbeddedResource Include="Support/unicode-casing.json" LogicalName="LaravelDotnet.Support.UnicodeCasing" />
+    <EmbeddedResource Include="Support/unicode-width.json" LogicalName="LaravelDotnet.Support.UnicodeTextWidth" />
     <EmbeddedResource Include="Validation/unicode-scripts.json" LogicalName="LaravelDotnet.Validation.UnicodeScripts" />
     <EmbeddedResource Include="Validation/timezone-identifiers.json" LogicalName="LaravelDotnet.Validation.TimezoneIdentifiers" />
     <EmbeddedResource Include="Validation/mime-extensions.json" LogicalName="LaravelDotnet.Validation.MimeExtensions" />

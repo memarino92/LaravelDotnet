@@ -149,3 +149,21 @@ Decoding returns bytes so arbitrary PHP byte strings round-trip without text rep
 Permissive decoding skips unknown characters, whitespace and padding anywhere, matching PHP. Strict decoding rejects invalid characters, data after padding, incomplete one-digit groups and incorrect padding lengths. It accepts unpadded input with valid lengths and skips only ASCII space, tab, CR and LF. Empty successful input produces an empty byte array; strict failures produce null, adapting PHP's `false` result to a nullable byte array.
 
 The `string-base64` fixture replays both original Laravel methods, checks all 256 byte values in three input positions under both modes, and adds padding, whitespace, Unicode and binary round-trip cases.
+
+## Width limits
+
+`Str.Limit(value, limit: 100, end: "...", preserveWords: false)` limits the prefix using pinned mbstring width units. Wide characters consume two units; other Unicode scalars consume one, including combining marks. The appended marker does not consume the prefix budget:
+
+```csharp
+Str.Limit("这是一段中文", 6); // "这是一..."
+Str.Limit("The PHP framework for web artisans.", 10, preserveWords: true); // "The PHP..."
+Str.Limit("abc", -1); // "ab..."
+```
+
+If the original input fits, it is returned unchanged, including whitespace and markup. Otherwise, default truncation trims PHP's trailing ASCII trim characters from the prefix before appending the marker. A null marker behaves like an empty string.
+
+Word-preserving truncation removes markup with PHP-compatible quote, comment and processing-instruction handling, collapses CR/LF runs, trims PHP's default ASCII trim characters and avoids the final partial word when possible. It preserves Laravel's distinction between width-based clipping and scalar-based boundary checks. HTML entities remain encoded.
+
+Negative limits subtract from the effective input width. A negative limit exceeding that width throws `ArgumentOutOfRangeException`; for word preservation, cleanup can reduce the effective width. Null input throws `ArgumentNullException`.
+
+`unicode-width` records widths observed from the pinned PHP runtime. A digest test verifies every valid Unicode scalar through the public Limit API. The `string-limit` fixture replays the complete upstream method, exports width/marker/word-preservation combinations and checks 1,712 deterministic markup cases, including malformed and quoted input.

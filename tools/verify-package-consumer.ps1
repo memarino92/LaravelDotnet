@@ -51,6 +51,7 @@ var substringRows = Str.SubstrReplace(new Collection(new[] { "abc", "def" }), ne
 if (Str.SubstrReplace("A😀Б", "!", 1, 1) != "A!Б" || substringRows is not string[] substringResults || substringResults.Length != 2 || substringResults[0] != "aXc" || substringResults[1] != "") throw new Exception("Packaged substring replacements lost scalar offsets or missing-array defaults.");
 var base64Bytes = Str.FromBase64("AP8=", strict: true);
 if (Str.ToBase64("foo") != "Zm9v" || base64Bytes is null || !base64Bytes.SequenceEqual(new byte[] { 0, 255 }) || Str.FromBase64("A", strict: true) is not null || Str.FromBase64("Zg", strict: true) is not [0x66]) throw new Exception("Packaged Base64 helpers lost raw bytes or strict decoding semantics.");
+if (Str.Limit("这是一段中文", 6) != "这是一..." || Str.Limit("<b>foo</b> bar baz", 7, preserveWords: true) != "foo bar..." || Str.Limit("abc", -1) != "ab...") throw new Exception("Packaged width limits lost wide characters, markup cleanup or negative budgets.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
