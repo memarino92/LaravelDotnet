@@ -26,7 +26,7 @@ A resolved callback retains the registration that existed when it was looked up.
 
 When a policy returns multiple limits with loosely equal keys, the registry replaces each matching key with its `FallbackKey`: the truthy original key prefix followed by `attempts:{max}:decay:{seconds}`. This keeps distinct windows for the same user from colliding while retaining that user's partition. Resolution mutates returned limit objects, matching Laravel, including when a callback reuses an object across resolutions.
 
-`After(callback)` and `Response(callback)` retain delegates on a definition. They are metadata for consuming adapters and are not invoked by named-policy resolution. The current HTTP throttle API continues to use `HttpRateLimit`; queue and HTTP adapters for these named definitions are subsequent integrations.
+`After(callback)` and `Response(callback)` retain delegates on a definition. They are metadata for consuming adapters and are not invoked by named-policy resolution. The [queue rate-limit middleware](queue-rate-limits.md) consumes named definitions. The current HTTP throttle API continues to use `HttpRateLimit`; its named-policy adapter remains a subsequent integration.
 
 ## Macros
 
