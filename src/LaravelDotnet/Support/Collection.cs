@@ -189,11 +189,11 @@ public partial class Collection : IReadOnlyCollection<KeyValuePair<string, objec
 
     public Collection When(object? condition, Func<Collection, object?, Collection?> callback,
         Func<Collection, object?, Collection?>? otherwise = null) =>
-        (Arr.Truthy(condition) ? callback : otherwise)?.Invoke(this, condition) ?? this;
+        Conditionable.When(this, condition, callback, otherwise);
 
     public Collection Unless(object? condition, Func<Collection, object?, Collection?> callback,
         Func<Collection, object?, Collection?>? otherwise = null) =>
-        (Arr.Truthy(condition) ? otherwise : callback)?.Invoke(this, condition) ?? this;
+        Conditionable.Unless(this, condition, callback, otherwise);
 
     public Dictionary<string, object?> All() => Arr.CopyMap(items);
 

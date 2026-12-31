@@ -1,0 +1,5528 @@
+{
+    "cases": [
+        {
+            "source": "testWhenConditionCallback",
+            "assertions": [
+                [
+                    "when",
+                    2
+                ],
+                [
+                    "init",
+                    "when",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testWhenDefaultCallback",
+            "assertions": [
+                [
+                    "default",
+                    null
+                ],
+                [
+                    "default",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testUnlessConditionCallback",
+            "assertions": [
+                [
+                    "unless",
+                    null
+                ],
+                [
+                    "unless",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testUnlessDefaultCallback",
+            "assertions": [
+                [
+                    "default",
+                    2
+                ],
+                [
+                    "init",
+                    "default",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testWhenProxy",
+            "assertions": [
+                [
+                    "one"
+                ],
+                [
+                    "init",
+                    "one",
+                    "three",
+                    "six"
+                ]
+            ]
+        },
+        {
+            "source": "testUnlessProxy",
+            "assertions": [
+                [
+                    "two"
+                ],
+                [
+                    "init",
+                    "two",
+                    "four",
+                    "five"
+                ]
+            ]
+        }
+    ],
+    "matrix": [
+        {
+            "method": "when",
+            "condition": null,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": null,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                null
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": false,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                false
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": true,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                true
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 0,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                0
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": 1,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                1
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                ""
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "0",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": "value",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [],
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                []
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "when",
+            "condition": [
+                1
+            ],
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": null,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                null
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": false,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                false
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": true,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                true
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": 0,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                0
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": 1,
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                1
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                ""
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "0",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                "0"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": "value",
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                "value"
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": [],
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "selected",
+                []
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": null,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": null,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": null,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": null,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": false,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": false,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": false,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": false,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": false
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": 0,
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": 0,
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": 0,
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": 0,
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": 0
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": "",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": "",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": "",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": "",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": ""
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": false,
+            "calls": 0,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": "replacement",
+            "resolver": false,
+            "fallback": true,
+            "calls": 0,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": false,
+            "calls": 1,
+            "log": [],
+            "sameTarget": true,
+            "result": null
+        },
+        {
+            "method": "unless",
+            "condition": [
+                1
+            ],
+            "returned": "replacement",
+            "resolver": true,
+            "fallback": true,
+            "calls": 1,
+            "log": [
+                "default",
+                [
+                    1
+                ]
+            ],
+            "sameTarget": false,
+            "result": "replacement"
+        }
+    ]
+}

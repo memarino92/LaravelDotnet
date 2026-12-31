@@ -36,6 +36,9 @@ using Microsoft.AspNetCore.Http;
 var tapTarget = new List<string>();
 var tapReturned = tapTarget.Tap().Apply(value => { value.Add("side effect"); return 42; });
 if (!ReferenceEquals(tapTarget, tapReturned) || tapTarget.Single() != "side effect") throw new Exception("Packaged tap proxy lost its target.");
+var conditionCalls = 0;
+var conditionReturned = tapTarget.When(value => { conditionCalls++; return value.Count > 0; }).Apply(value => value.Add("selected"));
+if (!ReferenceEquals(tapTarget, conditionReturned) || conditionCalls != 1 || tapTarget.Count != 2 || !Equals(tapTarget.UnlessResult(false, (_, _) => 0), 0)) throw new Exception("Packaged conditional callbacks lost selection or falsy results.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
