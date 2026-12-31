@@ -1900,6 +1900,19 @@
         "illuminate/queue/Attributes/Connection.php": "616325321c4c7fe6728faeff4aaa2d073ddf057b5e3951e12cb78675fd53a701",
         "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d"
       }
+    },
+    "queue-interactions": {
+      "reference": true,
+      "exporter": "export-queue-interactions.php",
+      "files": {
+        "tests/Queue/InteractsWithQueueTest.php": "d2c0e5c26eaf62ab76b9976e5d4df4452591f2bdd863065b4ecb96420af06f2e"
+      },
+      "installedFiles": {
+        "illuminate/queue/InteractsWithQueue.php": "a42dd086413edf7f9dc19df62c4c60a99902a27ac39f6e55c15773500c6c9615",
+        "illuminate/queue/Jobs/FakeJob.php": "9572bf178eb54501f7a6be4cfd559b4e6507cf6204431abb0317cb1892d15939",
+        "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec",
+        "illuminate/support/InteractsWithTime.php": "ee4ef3a2e714fa539b223287a3a62b618b1d3a9e44f2e1f92981f2c3e2773ad5"
+      }
     }
   }
 }

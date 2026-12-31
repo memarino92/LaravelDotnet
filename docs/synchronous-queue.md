@@ -52,3 +52,5 @@ Durable workers, retry scheduling, chains/batches, model restoration and the rem
 ## Reference coverage
 
 The `sync-queue` fixture runs all nine original QueueSyncQueueTest methods with the real pinned Laravel queue/job/event implementations. Recording transaction expectations replace only the original test mock boundary. Additional cases check job state transitions, listener/callback exceptions and after-commit precedence. CLR tests cover full-state snapshots, async completion, nested transactions, rollback ownership, payload mutations and service registration. Regenerate/check with `./tools/fixtures.ps1 -Suite sync-queue -Php <pinned-php> [-Check]`.
+
+Commands implementing `IInteractsWithQueue` can use the [job interaction extensions](queue-interactions.md) to release, delete or manually fail their current job, and can test those operations with a fake context.

@@ -77,6 +77,10 @@ try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged
 var routeOptions = new QueueRoutes().Set(new Dictionary<Type, object?> { [typeof(PackagedSyncCommand)] = new QueueRoute("redis", "reports") });
 routeOptions.Forward(new Dictionary<string, object?> { ["reports"] = "audit" }, connection: "redis");
 if (routeOptions.GetQueue(new PackagedSyncCommand()) != "reports" || routeOptions.ForwardedQueue("reports", "redis") != "audit") throw new Exception("Packaged bulk queue routing failed.");
+var interactionCommand = new PackagedInteractionCommand().WithFakeQueueInteractions();
+interactionCommand.Release(30);
+interactionCommand.AssertReleased(30).AssertNotDeleted().AssertNotFailed();
+interactionCommand.Fail("package failure"); interactionCommand.AssertFailedWith("package failure");
 var syncTrace = new PackagedSyncTrace();
 using var syncServices = new ServiceCollection().AddSingleton(syncTrace).AddLaravelSyncQueue().BuildServiceProvider(validateScopes: true);
 using var syncScope = syncServices.CreateScope();
@@ -323,6 +327,7 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedSyncTrace { public int Value; }
 sealed class PackagedSyncCommand : IShouldQueue
 {
