@@ -8,7 +8,6 @@ public static partial class Arr
     private static readonly MacroRegistry macroRegistry = new(typeof(Arr));
     public static void Macro(string name, object? macro) => macroRegistry.Register(name, macro);
     public static void Macro(string name, Delegate? macro) => macroRegistry.Register(name, macro);
-    public static void Macro(string name, Func<object?[], object?>? macro) => macroRegistry.Register(name, macro);
     public static bool HasMacro(string name) => macroRegistry.HasMacro(name);
     public static void FlushMacros() => macroRegistry.FlushMacros();
     public static void Mixin(object mixin, bool replace = true) => macroRegistry.Mixin(mixin, replace);

@@ -28,7 +28,6 @@ public sealed class MacroRegistry
     public Type HostType { get; }
     public void Register(string name, object? macro) { ArgumentNullException.ThrowIfNull(name); macros[name] = new(macro); }
     public void Register(string name, Delegate? macro) => Register(name, (object?)macro);
-    public void Register(string name, Func<object?[], object?>? macro) => Register(name, (object?)macro);
     public bool HasMacro(string name) { ArgumentNullException.ThrowIfNull(name); return macros.TryGetValue(name, out var macro) && macro.Callback is not null; }
     public void FlushMacros() => macros.Clear();
 
@@ -61,7 +60,7 @@ public sealed class MacroRegistry
         return entry.Callback switch
         {
             MacroCallback callback => callback(context, arguments),
-            Func<object?[], object?> callback => callback(arguments),
+            Delegate callback when IsArgumentArrayCallback(callback) => Unwrap(() => callback.DynamicInvoke(new object?[] { arguments })),
             Delegate callback => Unwrap(() => callback.DynamicInvoke(BindDelegateArguments(callback, arguments))),
             MethodInfo method when method.IsStatic => Unwrap(() => method.Invoke(null, BindArguments(method.GetParameters(), arguments))),
             _ => InvokeObject(entry.Callback, arguments)
@@ -72,6 +71,11 @@ public sealed class MacroRegistry
         var method = callback.GetType().GetMethod("Invoke", BindingFlags.Public | BindingFlags.Instance)
             ?? throw new InvalidOperationException($"Macro value {callback.GetType().FullName} is not callable.");
         return Unwrap(() => method.Invoke(callback, BindArguments(method.GetParameters(), arguments)));
+    }
+    private static bool IsArgumentArrayCallback(Delegate callback)
+    {
+        var parameters = callback.GetType().GetMethod("Invoke")!.GetParameters();
+        return parameters.Length == 1 && parameters[0].ParameterType == typeof(object[]);
     }
     private static object?[] BindDelegateArguments(Delegate callback, object?[] arguments)
     {

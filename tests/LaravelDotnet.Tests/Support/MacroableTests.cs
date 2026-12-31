@@ -15,6 +15,20 @@ namespace LaravelDotnet.Tests.Support;
 
 public sealed class MacroableTests
 {
+    [Fact]
+    public void DelegateSignatureDistinguishesScalarObjectsFromArgumentArrays()
+    {
+        var registry = new MacroRegistry(typeof(EmptyMacroable));
+        Func<object?, string> scalar = value => Assert.IsType<string>(value);
+        Func<object?[], string> variadic = arguments => string.Join(",", arguments);
+        registry.Register("scalar", scalar);
+        registry.Register("variadic", variadic);
+        registry.Register("json", Str.IsJson);
+        Assert.Equal("value", registry.InvokeStatic("scalar", "value"));
+        Assert.Equal("one,two", registry.InvokeStatic("variadic", "one", "two"));
+        Assert.Equal(true, registry.InvokeStatic("json", "{}"));
+    }
+
     private sealed class EmptyMacroable;
     private sealed class TestMacroable { public string InstanceValue => "instance"; public static string StaticValue => "static"; }
     private class TestMixin
@@ -92,7 +106,7 @@ public sealed class MacroableTests
         Assert.Equal("Hello, Guest", registry.InvokeStatic("method"));
         registry.Register("bad", new object()); Assert.True(registry.HasMacro("bad")); Assert.Throws<InvalidOperationException>(() => registry.InvokeStatic("bad"));
         registry.Register("nothing", null); Assert.False(registry.HasMacro("nothing")); Assert.Throws<MissingMethodException>(() => registry.InvokeStatic("nothing"));
-        registry.Register("arguments", arguments => arguments); Assert.Equal(new object?[] { null }, registry.InvokeStatic("arguments", null));
+        registry.Register("arguments", (object?[] arguments) => arguments); Assert.Equal(new object?[] { null }, registry.InvokeStatic("arguments", null));
     }
 
     private sealed class CountingMixin
@@ -142,7 +156,7 @@ public sealed class MacroableTests
     public void VariadicMacrosCannotRewriteTheCallersArgumentArrayAndFlushKeepsCurrentInvocationAlive()
     {
         var registry = new MacroRegistry(typeof(EmptyMacroable));
-        registry.Register("change", arguments => { arguments[0] = "changed"; registry.FlushMacros(); return arguments[0]; });
+        registry.Register("change", (object?[] arguments) => { arguments[0] = "changed"; registry.FlushMacros(); return arguments[0]; });
         object?[] arguments = ["original"];
         Assert.Equal("changed", registry.InvokeStatic("change", arguments)); Assert.Equal("original", arguments[0]);
         Assert.Throws<MissingMethodException>(() => registry.InvokeStatic("change"));

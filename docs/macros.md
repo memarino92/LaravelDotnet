@@ -14,7 +14,7 @@ var validator = new JsonValidator(new Dictionary<string, object[]>
 
 Registration replaces an existing name. Names are case-sensitive. Registering a null value makes `HasMacro` false and invocation reports a missing method. Unknown names throw `MissingMethodException`. `FlushMacros` clears that host's registry; an invocation already holding its callback can finish.
 
-Typed CLR delegates receive positional arguments and follow CLR parameter types. Optional/default parameters and `params` tails are bound from the callback method. A `Func<object?[], object?>` receives the complete argument list. Invokable objects with a public `Invoke` method and static `MethodInfo` callbacks are also supported. Callback exceptions propagate without reflection wrappers. Invocation uses a separate argument array so callbacks cannot overwrite the caller's argument slots.
+Typed CLR delegates receive positional arguments and follow CLR parameter types. Optional/default parameters and `params` tails are bound from the callback method. A delegate with one `object?[]` parameter receives the complete argument list. A delegate with one `object?` parameter receives one positional value. Invokable objects with a public `Invoke` method and static `MethodInfo` callbacks are also supported. Callback exceptions propagate without reflection wrappers. Invocation uses a separate argument array so callbacks cannot overwrite the caller's argument slots.
 
 Use `MacroCallback` when a macro needs its receiver or host scope. C# closures keep their lexical captures; this explicit context replaces PHP closure rebinding:
 
