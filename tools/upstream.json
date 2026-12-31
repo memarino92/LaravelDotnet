@@ -1817,6 +1817,31 @@
         "src/Illuminate/Http/Concerns/InteractsWithInput.php": "3b79a1b08529638ec6f27f868da511075bb4bc7e63a5cccba8877fc305818856",
         "src/Illuminate/Routing/Route.php": "cecef297382ad30b0f15c5348bdda253c3e81b6eeaa2b55a0e1abc577629bf54"
       }
+    },
+    "bus-dispatcher": {
+      "reference": true,
+      "exporter": "export-bus-dispatcher.php",
+      "files": {
+        "src/Illuminate/Support/Uri.php": "8889a2091cdc959d949cb332bf4ae3f116105a2fa01267e87b581e10cef670e6",
+        "tests/Support/SupportUriTest.php": "ba5414df7bbb7eb3128be97e018b82f097b5ab133127cbc3944ea89785c7555d",
+        "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+        "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09",
+        "src/Illuminate/Support/UriQueryString.php": "93e51de4045fece85d20ca466f11665a4d5f90b737d5d8c95da1cf414598b64a",
+        "src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8",
+        "tests/Http/HttpRequestTest.php": "997afc63d0a30a557783cb03215951151bd2ac20d4c29d3aad6f15df791e7629",
+        "src/Illuminate/Http/Request.php": "a5375c588588da612ebd2c80c1920749dd965f1792bd69f4f720b40a1102fb22",
+        "src/Illuminate/Http/Concerns/InteractsWithInput.php": "3b79a1b08529638ec6f27f868da511075bb4bc7e63a5cccba8877fc305818856",
+        "tests/Bus/BusDispatcherTest.php": "38442eb22d3c8f7ad13d3268393f83c19bbb621ad756ebb46d7eed29401a3c1b",
+        "src/Illuminate/Queue/QueueRoutes.php": "24870b2681bcf8d90042ba981d4101fbacf083cfbb277d9f3ca45838996c7744",
+        "src/Illuminate/Queue/InteractsWithQueue.php": "a42dd086413edf7f9dc19df62c4c60a99902a27ac39f6e55c15773500c6c9615",
+        "src/Illuminate/Queue/Attributes/Connection.php": "616325321c4c7fe6728faeff4aaa2d073ddf057b5e3951e12cb78675fd53a701",
+        "src/Illuminate/Queue/Attributes/Queue.php": "1f9159943915c656a6d81b61359865bac87e1718fa34a3df65d89a6c73cee079",
+        "src/Illuminate/Queue/Attributes/Delay.php": "18d741856d5946d8874673bf11be315937d2391da7cde8caeeb7711a7b0c34a5",
+        "src/Illuminate/Bus/Dispatcher.php": "564a161ed32fb722c93aab91a3c8276b55be650371a70821d124523ee7a74c82",
+        "src/Illuminate/Bus/Queueable.php": "cab21df5c45052cbbe17c0f840ef45d0ee32595fc54929dcbcdea5ebbe5b761b",
+        "src/Illuminate/Support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
+        "src/Illuminate/Support/Queue/Concerns/ResolvesQueueRoutes.php": "1d4224a2eac2e62aa1dae7b21d2a164f359ff73d6aebf5db1e6305ba78562ac3"
+      }
     }
   }
 }

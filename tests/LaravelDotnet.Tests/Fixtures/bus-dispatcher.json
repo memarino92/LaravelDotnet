@@ -1,0 +1,1770 @@
+{
+    "originalMethods": [
+        "testCommandsThatShouldQueueIsQueued",
+        "testCommandsThatShouldQueueIsQueuedUsingCustomHandler",
+        "testCommandsThatShouldQueueIsQueuedUsingCustomQueueAndDelay",
+        "testCommandsAreQueuedUsingAttributesInheritedFromParentClass",
+        "testCommandsAreDispatchedWithQueueRoute",
+        "testCommandsAreForwardedToConnectionByQueueName",
+        "testExplicitConnectionWinsOverForwardedQueue",
+        "testDispatchNowShouldNeverQueue",
+        "testDispatcherCanDispatchStandAloneHandler",
+        "testOnConnectionOnJobWhenDispatching",
+        "testDispatchBulk"
+    ],
+    "cases": [
+        {
+            "source": "testCommandsThatShouldQueueIsQueued",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherQueueable",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": null,
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "testCommandsThatShouldQueueIsQueuedUsingCustomHandler",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherTestCustomQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherTestCustomQueueCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": null,
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "testCommandsThatShouldQueueIsQueuedUsingCustomQueueAndDelay",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherTestSpecificQueueAndDelayCommand",
+                        "connection": null,
+                        "queue": "foo",
+                        "delay": 10
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "later",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherTestSpecificQueueAndDelayCommand",
+                            "connection": null,
+                            "queue": "foo",
+                            "delay": 10
+                        }
+                    ],
+                    "queue": "foo",
+                    "delay": 10
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "testCommandsAreQueuedUsingAttributesInheritedFromParentClass",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherTestQueueableChildCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "redis"
+                },
+                {
+                    "op": "later",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherTestQueueableChildCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": "foo",
+                    "delay": 10
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "testCommandsAreDispatchedWithQueueRoute",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": {
+                        "BusDispatcherQueueable": [
+                            null,
+                            "high-priority"
+                        ]
+                    },
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherQueueable",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": "high-priority",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "testCommandsAreForwardedToConnectionByQueueName",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": {
+                        "reports": [
+                            "cloud",
+                            "processing"
+                        ]
+                    }
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherQueueable",
+                        "connection": null,
+                        "queue": "reports",
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "cloud"
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": "reports",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "reports",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "testExplicitConnectionWinsOverForwardedQueue",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": {
+                        "reports": [
+                            "cloud",
+                            "processing"
+                        ]
+                    }
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherQueueable",
+                        "connection": "redis",
+                        "queue": "reports",
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "redis"
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "redis",
+                            "queue": "reports",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "reports",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "testDispatchNowShouldNeverQueue",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherBasicCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "testDispatcherCanDispatchStandAloneHandler",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "map",
+                    "handlers": {
+                        "StandAloneCommand": "StandAloneHandler"
+                    }
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "StandAloneCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": {
+                        "class": "StandAloneCommand"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "testOnConnectionOnJobWhenDispatching",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "ShouldNotBeDispatched",
+                        "connection": "null",
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "null"
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "ShouldNotBeDispatched",
+                            "connection": "null",
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": null,
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "testDispatchBulk",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch-bulk",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherTestSpecificQueueCommand",
+                            "connection": null,
+                            "queue": "high",
+                            "delay": null
+                        }
+                    ]
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "bulk",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": null,
+                    "delay": null
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "bulk",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherTestSpecificQueueCommand",
+                            "connection": null,
+                            "queue": "high",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "high",
+                    "delay": null
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "invalid",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "invalid",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchSync",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchSync",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchSync",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "sync"
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "SelfHandlingQueueCommand",
+                            "connection": "sync",
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": null,
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchSync",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "invalid",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchSync",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "sync"
+                },
+                {
+                    "op": "dispatch-error",
+                    "message": "Queue resolver did not return a Queue implementation."
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "invalid",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchSync",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "handled"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "SelfHandlingQueueCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": null,
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "SelfHandlingMarkedCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": null,
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "invalid",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "dispatch-error",
+                    "message": "Queue resolver did not return a Queue implementation."
+                }
+            ]
+        },
+        {
+            "source": "direct-dispatch-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "invalid",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingMarkedCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "dispatch-error",
+                    "message": "Queue resolver did not return a Queue implementation."
+                }
+            ]
+        },
+        {
+            "source": "inherited-attribute-overrides",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "BusDispatcherTestQueueableChildCommand",
+                        "connection": "override",
+                        "queue": "override",
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "override"
+                },
+                {
+                    "op": "later",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherTestQueueableChildCommand",
+                            "connection": "override",
+                            "queue": "override",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "override",
+                    "delay": 10
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "explicit-handler",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "StandAloneCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": "StandAloneHandler"
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": {
+                        "class": "StandAloneCommand"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "dispatch-pipeline",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "pipe-through",
+                    "mode": "wrap"
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "before:handled:after"
+                }
+            ]
+        },
+        {
+            "source": "dispatch-pipeline",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "none",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "pipe-through",
+                    "mode": "short"
+                },
+                {
+                    "op": "dispatchNow",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    },
+                    "handler": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "short"
+                }
+            ]
+        },
+        {
+            "source": "bulk-grouping-values",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch-bulk",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "one",
+                            "queue": "low",
+                            "delay": 10
+                        },
+                        {
+                            "class": "TracingCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "two",
+                            "queue": "high",
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "one",
+                            "queue": "low",
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "a:b",
+                            "queue": "c",
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "a",
+                            "queue": "b:c",
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": "",
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "",
+                            "queue": null,
+                            "delay": null
+                        }
+                    ]
+                },
+                {
+                    "op": "handled",
+                    "job": "TracingCommand"
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "one"
+                },
+                {
+                    "op": "bulk",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "one",
+                            "queue": "low",
+                            "delay": 10
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "one",
+                            "queue": "low",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "low",
+                    "delay": null
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "two"
+                },
+                {
+                    "op": "bulk",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "two",
+                            "queue": "high",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "high",
+                    "delay": null
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "a"
+                },
+                {
+                    "op": "bulk",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "a:b",
+                            "queue": "c",
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "a",
+                            "queue": "b:c",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "b:c",
+                    "delay": null
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": ""
+                },
+                {
+                    "op": "bulk",
+                    "jobs": [
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": null,
+                            "queue": "",
+                            "delay": null
+                        },
+                        {
+                            "class": "BusDispatcherQueueable",
+                            "connection": "",
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": null,
+                    "delay": null
+                }
+            ]
+        },
+        {
+            "source": "attribute-property-defaults",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "AttributePropertyCommand",
+                        "connection": null,
+                        "queue": "default",
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "AttributePropertyCommand",
+                            "connection": null,
+                            "queue": "default",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "attribute",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "attribute-property-defaults",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "AttributePropertyCommand",
+                        "connection": null,
+                        "queue": "changed",
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "AttributePropertyCommand",
+                            "connection": null,
+                            "queue": "changed",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "changed",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "attribute-property-defaults",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "AttributePropertyCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "AttributePropertyCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": "attribute",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "attribute-property-defaults",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "AttributePropertyCommand",
+                        "connection": null,
+                        "queue": "",
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "AttributePropertyCommand",
+                            "connection": null,
+                            "queue": "",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "attribute-property-defaults",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "AttributePropertyCommand",
+                        "connection": null,
+                        "queue": "attribute",
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "AttributePropertyCommand",
+                            "connection": null,
+                            "queue": "attribute",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "attribute",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "inherited-attribute-property",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": [],
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "AttributePropertyChildCommand",
+                        "connection": null,
+                        "queue": "child",
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "AttributePropertyChildCommand",
+                            "connection": null,
+                            "queue": "child",
+                            "delay": null
+                        }
+                    ],
+                    "queue": "child",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "queue-route-precedence",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": {
+                        "BusDispatcherQueueable": [
+                            "parent-connection",
+                            "parent"
+                        ]
+                    },
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "parent-connection"
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "SelfHandlingQueueCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": "parent",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "queue-route-precedence",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": {
+                        "ShouldQueue": [
+                            "interface-connection",
+                            "interface"
+                        ]
+                    },
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "interface-connection"
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "SelfHandlingQueueCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": "interface",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "queue-route-precedence",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": {
+                        "ShouldQueue": [
+                            "interface-connection",
+                            "interface"
+                        ],
+                        "BusDispatcherQueueable": [
+                            "parent-connection",
+                            "parent"
+                        ]
+                    },
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "parent-connection"
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "SelfHandlingQueueCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": "parent",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "queue-route-precedence",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": {
+                        "ShouldQueue": [
+                            "interface-connection",
+                            "interface"
+                        ],
+                        "BusDispatcherQueueable": [
+                            "parent-connection",
+                            "parent"
+                        ],
+                        "SelfHandlingQueueCommand": [
+                            "exact-connection",
+                            "exact"
+                        ]
+                    },
+                    "forwards": []
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": "exact-connection"
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "SelfHandlingQueueCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": "exact",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        },
+        {
+            "source": "queue-route-precedence",
+            "events": [
+                {
+                    "op": "new-bus",
+                    "resolver": "recording",
+                    "routes": {
+                        "SelfHandlingQueueCommand": [
+                            null,
+                            "reports"
+                        ]
+                    },
+                    "forwards": {
+                        "reports": [
+                            "cloud",
+                            "processing"
+                        ]
+                    }
+                },
+                {
+                    "op": "dispatch",
+                    "job": {
+                        "class": "SelfHandlingQueueCommand",
+                        "connection": null,
+                        "queue": null,
+                        "delay": null
+                    }
+                },
+                {
+                    "op": "resolve-queue",
+                    "connection": null
+                },
+                {
+                    "op": "push",
+                    "jobs": [
+                        {
+                            "class": "SelfHandlingQueueCommand",
+                            "connection": null,
+                            "queue": null,
+                            "delay": null
+                        }
+                    ],
+                    "queue": "reports",
+                    "delay": null
+                },
+                {
+                    "op": "dispatch-result",
+                    "result": "queued"
+                }
+            ]
+        }
+    ]
+}
