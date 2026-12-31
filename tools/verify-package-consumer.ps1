@@ -51,6 +51,7 @@ finally { VarDumper.SetHandler(oldDumpHandler); }
 {
     var packagedUri = Str.Of("https://EXAMPLE.com:443/a?x=1#f").ToUri();
     if (packagedUri.Origin() != "https://example.com" || packagedUri.WithPath("b").WithoutFragment().Value() != "https://example.com/b?x=1" || packagedUri.Path() != "a") throw new Exception("Packaged URI values lost schemes, normalization or immutable component changes.");
+    if (UriValue.WithUrlGenerator(new PackagedUriGenerator(), () => UriValue.To("factory").Value()) != "https://example.com/factory") throw new Exception("Packaged URI factory resolver failed.");
     var uriResponse = packagedUri.ToResponse();
     if (uriResponse.StatusCode != 302 || uriResponse.TargetUrl != packagedUri.Value() || !uriResponse.Content.Contains("Redirecting to")) throw new Exception("Packaged URI redirect response failed.");
     UriValue.Macro("packagedPath", (MacroCallback)((context, _) => context.Target<UriValue>().WithPath("macro")));
@@ -275,6 +276,13 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedUriGenerator : LaravelDotnet.Routing.IUriUrlGenerator
+{
+    public string To(string path) => "https://example.com/" + path;
+    public string Route(object? name, object? parameters, bool absolute) => "https://example.com/route";
+    public string SignedRoute(object? name, object? parameters, object? expiration, bool absolute) => "https://example.com/signed";
+    public string Action(object? action, object? parameters, bool absolute) => "https://example.com/action";
+}
 enum PackagedStatus
 {
     [System.Text.Json.Serialization.JsonStringEnumMemberName("pending")] Pending,

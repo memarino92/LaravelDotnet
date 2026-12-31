@@ -1654,6 +1654,16 @@
         "src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8",
         "src/Illuminate/Http/RedirectResponse.php": "b2d66728c645762333b13cdb032ae9372b31b07abd82bb4de171fcc1ef5dd65a"
       }
+    },
+    "uri-url-factories": {
+      "reference": true,
+      "exporter": "export-uri-url-factories.php",
+      "files": {
+        "src/Illuminate/Support/Uri.php": "8889a2091cdc959d949cb332bf4ae3f116105a2fa01267e87b581e10cef670e6",
+        "tests/Support/SupportUriTest.php": "ba5414df7bbb7eb3128be97e018b82f097b5ab133127cbc3944ea89785c7555d",
+        "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+        "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09"
+      }
     }
   }
 }

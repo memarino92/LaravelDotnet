@@ -1,0 +1,3661 @@
+{
+    "originalMethods": [
+        "test_can_build_special_urls"
+    ],
+    "cases": [
+        {
+            "source": "test_can_build_special_urls",
+            "generatorCalls": [
+                {
+                    "method": "to",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS90bw=="
+                    }
+                },
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                },
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        null,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                },
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                },
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "assertions": [
+                {
+                    "expected": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS90bw=="
+                    },
+                    "actual": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS90bw=="
+                    }
+                },
+                {
+                    "expected": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    },
+                    "actual": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                },
+                {
+                    "expected": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    },
+                    "actual": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                },
+                {
+                    "expected": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    },
+                    "actual": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                },
+                {
+                    "expected": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    },
+                    "actual": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ]
+        },
+        {
+            "source": "factory-defaults",
+            "method": "to",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "cGF0aA=="
+                }
+            ],
+            "generatorCalls": [
+                {
+                    "method": "to",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cGF0aA=="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS90bw=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS90bw=="
+            }
+        },
+        {
+            "source": "factory-defaults",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                }
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-defaults",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                }
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        null,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-defaults",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                123
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        123,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-defaults",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                }
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": []
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": []
+                },
+                123,
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        123,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                {
+                    "type": "array",
+                    "entries": []
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        456,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "array",
+                    "entries": []
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": []
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": []
+                },
+                123,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        123,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                {
+                    "type": "array",
+                    "entries": []
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        456,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "array",
+                    "entries": []
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "array",
+                            "entries": []
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                null,
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        null,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                null,
+                123,
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        null,
+                        123,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                null,
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        null,
+                        456,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                null,
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                null,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        null,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                null,
+                123,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        null,
+                        123,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                null,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        null,
+                        456,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                null,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2NhbGFy"
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2NhbGFy"
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2NhbGFy"
+                },
+                123,
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2NhbGFy"
+                        },
+                        123,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                {
+                    "type": "bytes",
+                    "raw": "c2NhbGFy"
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2NhbGFy"
+                        },
+                        456,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2NhbGFy"
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2NhbGFy"
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2NhbGFy"
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2NhbGFy"
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2NhbGFy"
+                },
+                123,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2NhbGFy"
+                        },
+                        123,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                {
+                    "type": "bytes",
+                    "raw": "c2NhbGFy"
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2NhbGFy"
+                        },
+                        456,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2NhbGFy"
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2NhbGFy"
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": 1
+                        },
+                        {
+                            "key": "1",
+                            "value": 2
+                        }
+                    ]
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": 1
+                                },
+                                {
+                                    "key": "1",
+                                    "value": 2
+                                }
+                            ]
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": 1
+                        },
+                        {
+                            "key": "1",
+                            "value": 2
+                        }
+                    ]
+                },
+                123,
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": 1
+                                },
+                                {
+                                    "key": "1",
+                                    "value": 2
+                                }
+                            ]
+                        },
+                        123,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": 1
+                        },
+                        {
+                            "key": "1",
+                            "value": 2
+                        }
+                    ]
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": 1
+                                },
+                                {
+                                    "key": "1",
+                                    "value": 2
+                                }
+                            ]
+                        },
+                        456,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": 1
+                        },
+                        {
+                            "key": "1",
+                            "value": 2
+                        }
+                    ]
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": 1
+                                },
+                                {
+                                    "key": "1",
+                                    "value": 2
+                                }
+                            ]
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": 1
+                        },
+                        {
+                            "key": "1",
+                            "value": 2
+                        }
+                    ]
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": 1
+                                },
+                                {
+                                    "key": "1",
+                                    "value": 2
+                                }
+                            ]
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": 1
+                        },
+                        {
+                            "key": "1",
+                            "value": 2
+                        }
+                    ]
+                },
+                123,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": 1
+                                },
+                                {
+                                    "key": "1",
+                                    "value": 2
+                                }
+                            ]
+                        },
+                        123,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": 1
+                        },
+                        {
+                            "key": "1",
+                            "value": 2
+                        }
+                    ]
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": 1
+                                },
+                                {
+                                    "key": "1",
+                                    "value": 2
+                                }
+                            ]
+                        },
+                        456,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": 1
+                        },
+                        {
+                            "key": "1",
+                            "value": 2
+                        }
+                    ]
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": 1
+                                },
+                                {
+                                    "key": "1",
+                                    "value": 2
+                                }
+                            ]
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "name",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        },
+                        {
+                            "key": "tags",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "b25l"
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "dHdv"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "name",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "b25l"
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "dHdv"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "name",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        },
+                        {
+                            "key": "tags",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "b25l"
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "dHdv"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                123,
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "name",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "b25l"
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "dHdv"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        123,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "name",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        },
+                        {
+                            "key": "tags",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "b25l"
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "dHdv"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "name",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "b25l"
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "dHdv"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        456,
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "name",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        },
+                        {
+                            "key": "tags",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "b25l"
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "dHdv"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                true
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "name",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "b25l"
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "dHdv"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        true
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "route",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "name",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        },
+                        {
+                            "key": "tags",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "b25l"
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "dHdv"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "route",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "name",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "b25l"
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "dHdv"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9yb3V0ZQ=="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "name",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        },
+                        {
+                            "key": "tags",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "b25l"
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "dHdv"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                123,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "name",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "b25l"
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "dHdv"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        123,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "temporarySignedRoute",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "bmFtZQ=="
+                },
+                456,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "name",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        },
+                        {
+                            "key": "tags",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "b25l"
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "dHdv"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "bmFtZQ=="
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "name",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "b25l"
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "dHdv"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        456,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-forwarding",
+            "method": "action",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "Q29udHJvbGxlcg=="
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "bWV0aG9k"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "name",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        },
+                        {
+                            "key": "tags",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "b25l"
+                                        }
+                                    },
+                                    {
+                                        "key": "1",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "dHdv"
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "action",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "0",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "Q29udHJvbGxlcg=="
+                                    }
+                                },
+                                {
+                                    "key": "1",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWV0aG9k"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "name",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                },
+                                {
+                                    "key": "tags",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "b25l"
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "dHdv"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9hY3Rpb24="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "enum",
+                    "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                    "name": "A",
+                    "backing": {
+                        "type": "bytes",
+                        "raw": "QQ=="
+                    }
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                null,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                            "name": "A",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "QQ=="
+                            }
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "enum",
+                    "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                    "name": "A",
+                    "backing": {
+                        "type": "bytes",
+                        "raw": "QQ=="
+                    }
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "bytes",
+                    "raw": ""
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                            "name": "A",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "QQ=="
+                            }
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "enum",
+                    "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                    "name": "A",
+                    "backing": {
+                        "type": "bytes",
+                        "raw": "QQ=="
+                    }
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                0,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                            "name": "A",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "QQ=="
+                            }
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        0,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "enum",
+                    "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                    "name": "A",
+                    "backing": {
+                        "type": "bytes",
+                        "raw": "QQ=="
+                    }
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                123,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                            "name": "A",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "QQ=="
+                            }
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        123,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                {
+                    "type": "enum",
+                    "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                    "name": "A",
+                    "backing": {
+                        "type": "bytes",
+                        "raw": "QQ=="
+                    }
+                },
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                -1,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Support\\Fixtures\\TestStringBackedEnum",
+                            "name": "A",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "QQ=="
+                            }
+                        },
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        -1,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                null,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                null,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        null,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                null,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "bytes",
+                    "raw": ""
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        null,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                null,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                0,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        null,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        0,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                null,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                123,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        null,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        123,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                null,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                -1,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        null,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        -1,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                0,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                null,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        0,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                0,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "bytes",
+                    "raw": ""
+                },
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        0,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": ""
+                        },
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                0,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                0,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        0,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        0,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                0,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                123,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        0,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        123,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        },
+        {
+            "source": "factory-name-expiration",
+            "method": "signedRoute",
+            "arguments": [
+                0,
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                },
+                -1,
+                false
+            ],
+            "generatorCalls": [
+                {
+                    "method": "signedRoute",
+                    "arguments": [
+                        0,
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "key",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "dmFsdWU="
+                                    }
+                                }
+                            ]
+                        },
+                        -1,
+                        false
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+                    }
+                }
+            ],
+            "value": {
+                "type": "bytes",
+                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9zaWduZWQtcm91dGU="
+            }
+        }
+    ]
+}
