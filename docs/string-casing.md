@@ -214,3 +214,22 @@ Str.Counted("child", new[] { "a", "b", "c" }); // "3 children"
 It uses the existing English inflector and invariant thousands separators, matching `Plural(..., prependCount: true)`. Negative one uses the singular form. The sequence overload uses available count metadata without enumeration; otherwise it consumes the sequence once to calculate its count. Null sequences throw `ArgumentNullException`.
 
 `string-counted` replays the complete original method and adds negative/zero counts, irregular and uncountable nouns, empty labels, arrays and collections. CLR tests check metadata-only and deferred sequences.
+
+## Word counts
+
+`Str.WordCount(value, characters: null)` follows PHP's byte-based counting under the pinned runtime's C character locale:
+
+```csharp
+Str.WordCount("Hello, world!");       // 2
+Str.WordCount("a1b2c", "0..9");       // 1
+Str.WordCount("мама");               // 0
+Str.WordCount("мама", "абвгдеёжзийклмнопрстуфхцчшщъыьэюя"); // 1
+```
+
+ASCII letters are word characters by default. Apostrophes and hyphens can join words, with PHP's special handling for the first apostrophe/hyphen and the final hyphen. Additional characters form a byte mask, including increasing `a..z` ranges. String inputs and character lists are encoded as UTF-8 first, so custom multibyte alphabets retain PHP's byte-mask behavior rather than becoming Unicode scalar ranges.
+
+The byte-span overload accepts arbitrary input bytes and an optional raw character mask. Classification is invariant across .NET cultures and operating systems. This makes the locale choice explicit: Laravel delegates to a PHP function whose default results can vary with the process character locale.
+
+Null string inputs throw `ArgumentNullException`. Malformed character ranges throw `ArgumentException`, adapting PHP's range warning to a CLR argument error. Empty input returns zero before validating ranges, matching the reference.
+
+`string-word-count` replays the full original method with C character classification and exports all 256 byte values under default, single-byte and full-range masks, plus punctuation, multibyte alphabets and malformed ranges.

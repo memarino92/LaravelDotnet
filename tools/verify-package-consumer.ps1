@@ -55,6 +55,7 @@ if (Str.Limit("这是一段中文", 6) != "这是一..." || Str.Limit("<b>foo</b
 if (Str.Excerpt("This is a beautiful morning", "beautiful", radius: 5) != "...is a beautiful morn..." || Str.Excerpt("prefix[/]suffix", "[/]", radius: 0) != "...[/]..." || Str.Excerpt("value", "missing") is not null || Str.Excerpt(null) != "") throw new Exception("Packaged excerpts lost literal matching, Unicode context or null behavior.");
 if (Str.WordWrap("Hello World", 3, "<br />") != "Hello<br />World" || Str.WordWrap("😀😀😀😀", 2, cutLongWords: true) != "😀😀\n😀😀" || Str.WordWrap("é é", 1, "A\u001aB") != "éA\u001aBé") throw new Exception("Packaged word wrapping lost scalar widths or literal break markers.");
 if (Str.Counted("order", 1000) != "1,000 orders" || Str.Counted("child", new Collection(new[] { 1, 2, 3 })) != "3 children") throw new Exception("Packaged counted labels lost inflection or collection counts.");
+if (Str.WordCount("Hello, world!") != 2 || Str.WordCount("a1b2c", "0..9") != 1 || Str.WordCount("мама", "абвгдеёжзийклмнопрстуфхцчшщъыьэюя") != 1 || Str.WordCount(new byte[] { 0x61, 0xff, 0x62 }, new byte[] { 0xff }) != 1) throw new Exception("Packaged word counts lost character ranges or raw byte masks.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
