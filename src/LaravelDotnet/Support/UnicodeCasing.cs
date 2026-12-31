@@ -8,6 +8,7 @@ internal static class UnicodeCasing
 {
     private sealed record Tables(Dictionary<int, string> Lower, Dictionary<int, string> Upper, Dictionary<int, string> Title, int[][] Ranges);
     private static readonly Tables Data = Load();
+    internal static bool IsLowercaseLetter(Rune rune) => (Flags(rune.Value) & 4) != 0;
 
     internal static string Convert(string value, bool upper, bool firstOnly = false)
     {

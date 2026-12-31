@@ -9,6 +9,7 @@ $start = 0;
 $last = -1;
 $previous = 0;
 $digest = hash_init('sha256');
+$wordDigest = hash_init('sha256');
 $count = 0;
 for ($code = 0; $code <= 0x10ffff; $code++) {
     if ($code >= 0xd800 && $code <= 0xdfff) continue;
@@ -20,10 +21,13 @@ for ($code = 0; $code <= 0x10ffff; $code++) {
     if ($up !== $text) $upper[$code] = $up;
     if ($firstUp !== $text) $title[$code] = $firstUp;
     hash_update($digest, $down."\0".$up."\0".mb_lcfirst($text, 'UTF-8')."\0".$firstUp."\0".mb_strtolower('A'.$text.'Σ', 'UTF-8')."\0".mb_strtolower('AΣ'.$text.'A', 'UTF-8')."\0");
+    $word = preg_replace_callback('/(^|[ \t\r\n\f\v])(\p{Ll})/u', static fn ($match) => $match[1].mb_strtoupper($match[2], 'UTF-8'), $text);
+    $overlap = preg_replace_callback('/(^|[a])(\p{Ll})/u', static fn ($match) => $match[1].mb_strtoupper($match[2], 'UTF-8'), 'a'.$text.'a');
+    hash_update($wordDigest, $word."\0".$overlap."\0");
     // Observe mbstring's contextual properties directly; PCRE can use a different Unicode version.
     $cased = str_ends_with(mb_strtolower($text.'Σ', 'UTF-8'), 'ς');
     $ignorable = !$cased && mb_substr(mb_strtolower('AΣ'.$text.'A', 'UTF-8'), 1, 1, 'UTF-8') === 'σ';
-    $flags = ($cased ? 1 : 0) | ($ignorable ? 2 : 0);
+    $flags = ($cased ? 1 : 0) | ($ignorable ? 2 : 0) | (preg_match('/\p{Ll}/u', $text) ? 4 : 0);
     if ($flags !== $previous || $code !== $last + 1) {
         if ($previous) $ranges[] = [$start, $last, $previous];
         $start = $code;
@@ -33,4 +37,4 @@ for ($code = 0; $code <= 0x10ffff; $code++) {
     $count++;
 }
 if ($previous) $ranges[] = [$start, $last, $previous];
-file_put_contents($argv[2], json_encode(['php' => PHP_VERSION, 'pcre' => PCRE_VERSION, 'scalarCount' => $count, 'sha256' => hash_final($digest), 'sourceHash' => hash_file('sha256', $argv[1].'/unicode_data.h'), 'lower' => $lower, 'upper' => $upper, 'title' => $title, 'ranges' => $ranges], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2], json_encode(['php' => PHP_VERSION, 'pcre' => PCRE_VERSION, 'scalarCount' => $count, 'sha256' => hash_final($digest), 'wordSha256' => hash_final($wordDigest), 'sourceHash' => hash_file('sha256', $argv[1].'/unicode_data.h'), 'pcreSourceHash' => hash_file('sha256', $argv[1].'/pcre2_ucd.c'), 'lower' => $lower, 'upper' => $upper, 'title' => $title, 'ranges' => $ranges], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");
