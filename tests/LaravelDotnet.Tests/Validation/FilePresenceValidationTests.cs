@@ -140,19 +140,22 @@ public sealed class FilePresenceValidationTests
         }
         var errors = validator.Validate(input);
         Assert.True(row.GetProperty("valid").GetBoolean() == (errors.Count == 0), $"File presence case {number} ({row.GetProperty("source")}): {row.GetProperty("rules")}");
-        Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), errors.All());
+        var normalize = row.TryGetProperty("normalizeLiteralMarkers", out var markers) && markers.GetBoolean();
+        string Normalize(string message) => normalize ? NormalizeLiteralMarkers(message) : message;
+        var actualErrors = errors.ToDictionary().ToDictionary(pair => pair.Key, pair => pair.Value.Select(Normalize).ToArray());
+        Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), errors.All().Select(Normalize));
         if (row.TryGetProperty("errorMap", out var errorMap))
         {
             if (errorMap.ValueKind == JsonValueKind.Array)
             {
-                Assert.Equal(errorMap.EnumerateArray().Select((_, index) => index.ToString(System.Globalization.CultureInfo.InvariantCulture)), errors.ToDictionary().Keys);
+                Assert.Equal(errorMap.EnumerateArray().Select((_, index) => index.ToString(System.Globalization.CultureInfo.InvariantCulture)), actualErrors.Keys);
                 foreach (var (item, index) in errorMap.EnumerateArray().Select((item, index) => (item, index)))
-                    Assert.Equal(item.EnumerateArray().Select(message => message.GetString()), errors.ToDictionary()[index.ToString(System.Globalization.CultureInfo.InvariantCulture)]);
+                    Assert.Equal(item.EnumerateArray().Select(message => message.GetString()), actualErrors[index.ToString(System.Globalization.CultureInfo.InvariantCulture)]);
             }
             else
             {
-                Assert.Equal(errorMap.EnumerateObject().Select(property => property.Name), errors.ToDictionary().Keys);
-                foreach (var property in errorMap.EnumerateObject()) Assert.Equal(property.Value.EnumerateArray().Select(message => message.GetString()), errors.ToDictionary()[property.Name]);
+                Assert.Equal(errorMap.EnumerateObject().Select(property => property.Name), actualErrors.Keys);
+                foreach (var property in errorMap.EnumerateObject()) Assert.Equal(property.Value.EnumerateArray().Select(message => message.GetString()), actualErrors[property.Name]);
             }
         }
     }
@@ -166,6 +169,8 @@ public sealed class FilePresenceValidationTests
             else messages[key] = entry.Value.GetString()!;
         }
     }
+    internal static string NormalizeLiteralMarkers(string message) => System.Text.RegularExpressions.Regex.Replace(message,
+        @"(__(?:dot|asterisk)__)[a-f0-9]{32}", "$1{placeholder}", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
     [Fact]
     public void SharedJsonReferenceMessagesMatchTheSamePinnedScenarios()
     {
@@ -388,7 +393,8 @@ public sealed class FilePresenceValidationTests
             });
             var errors = validator.Validate(row.GetProperty("input"));
             Assert.Equal(row.GetProperty("valid").GetBoolean(), errors.Count == 0);
-            Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), errors.All());
+            var normalize = row.TryGetProperty("normalizeLiteralMarkers", out var markers) && markers.GetBoolean();
+            Assert.Equal(row.GetProperty("messages").EnumerateArray().Select(message => message.GetString()), errors.All().Select(message => normalize ? NormalizeLiteralMarkers(message) : message));
         }
     }
     [Fact]

@@ -439,7 +439,7 @@ All four rules use ordinary missing/blank/nullable guards and continue after fai
 
 Messages replace `:values`, `:Values` and `:VALUES` using key aliases. `array_keys` additionally replaces `:unexpected`, `:Unexpected` and `:UNEXPECTED` with the unexpected keys in input order. The capitalized form uppercases the first character of the complete list. A message lookup on an escaped literal dotted field uses Laravel's late unescaped path lookup, which can leave the unexpected-key list empty.
 
-Laravel protects literal `.` and `*` input keys before these non-dependent rules run, so listing either key does not match it. This also applies to the allowed-key form of `array`. Unexpected-key diagnostics restore those private random placeholders to the readable original keys in .NET; the reference adapter normalizes that implementation detail explicitly. Aliases for protected keys remain unused.
+Laravel protects literal `.` and `*` input keys before these non-dependent rules run, so listing either key does not match it. This also applies to the allowed-key form of `array`. Unexpected-key diagnostics retain those protected names, including a process-specific marker. Reference fixtures normalize only its identifier and preserve marker structure and placeholder casing. Aliases for protected keys remain unused.
 
 ## JSON metadata
 

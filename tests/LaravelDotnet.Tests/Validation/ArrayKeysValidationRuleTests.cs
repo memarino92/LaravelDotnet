@@ -74,7 +74,7 @@ public sealed class ArrayKeysValidationRuleTests
     }
 
     private static Dictionary<string, object?> Input(JsonElement row, DecodeState state) => state.Native(row.GetProperty("input")) as Dictionary<string, object?> ?? [];
-    private static string NormalizeMarkers(string message) => System.Text.RegularExpressions.Regex.Replace(message, @"__(dot|asterisk)__[a-f0-9]{32}", "__$1__{placeholder}");
+    private static string NormalizeMarkers(string message) => FilePresenceValidationTests.NormalizeLiteralMarkers(message);
     private static FileValidator Validator(JsonElement row, DecodeState state, Action<JsonValidationMessageContext>? observe = null)
     {
         object[] Declaration(JsonElement value) => value.ValueKind switch
