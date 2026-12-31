@@ -1,0 +1,1542 @@
+{
+    "originalMethods": [
+        "testOnConnection",
+        "testAllOnConnection",
+        "testOnQueue",
+        "testAllOnQueue"
+    ],
+    "cases": [
+        {
+            "source": "testOnConnection:uses string",
+            "events": [
+                {
+                    "method": "onConnection",
+                    "arguments": [
+                        "redis"
+                    ],
+                    "state": {
+                        "connection": "redis",
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testOnConnection:uses BackedEnum #1",
+            "events": [
+                {
+                    "method": "onConnection",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "ConnectionEnum",
+                            "name": "SQS"
+                        }
+                    ],
+                    "state": {
+                        "connection": "sqs",
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testOnConnection:uses BackedEnum #2",
+            "events": [
+                {
+                    "method": "onConnection",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "ConnectionEnum",
+                            "name": "REDIS"
+                        }
+                    ],
+                    "state": {
+                        "connection": "redis",
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testOnConnection:uses null",
+            "events": [
+                {
+                    "method": "onConnection",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testAllOnConnection:uses string",
+            "events": [
+                {
+                    "method": "allOnConnection",
+                    "arguments": [
+                        "redis"
+                    ],
+                    "state": {
+                        "connection": "redis",
+                        "queue": null,
+                        "chainConnection": "redis",
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testAllOnConnection:uses BackedEnum #1",
+            "events": [
+                {
+                    "method": "allOnConnection",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "ConnectionEnum",
+                            "name": "SQS"
+                        }
+                    ],
+                    "state": {
+                        "connection": "sqs",
+                        "queue": null,
+                        "chainConnection": "sqs",
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testAllOnConnection:uses BackedEnum #2",
+            "events": [
+                {
+                    "method": "allOnConnection",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "ConnectionEnum",
+                            "name": "REDIS"
+                        }
+                    ],
+                    "state": {
+                        "connection": "redis",
+                        "queue": null,
+                        "chainConnection": "redis",
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testAllOnConnection:uses null",
+            "events": [
+                {
+                    "method": "allOnConnection",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testOnQueue:uses string",
+            "events": [
+                {
+                    "method": "onQueue",
+                    "arguments": [
+                        "high"
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": "high",
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testOnQueue:uses BackedEnum #1",
+            "events": [
+                {
+                    "method": "onQueue",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "QueueEnum",
+                            "name": "DEFAULT"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": "default",
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testOnQueue:uses BackedEnum #2",
+            "events": [
+                {
+                    "method": "onQueue",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "QueueEnum",
+                            "name": "HIGH"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": "high",
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testOnQueue:uses null",
+            "events": [
+                {
+                    "method": "onQueue",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testAllOnQueue:uses string",
+            "events": [
+                {
+                    "method": "allOnQueue",
+                    "arguments": [
+                        "high"
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": "high",
+                        "chainConnection": null,
+                        "chainQueue": "high",
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testAllOnQueue:uses BackedEnum #1",
+            "events": [
+                {
+                    "method": "allOnQueue",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "QueueEnum",
+                            "name": "DEFAULT"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": "default",
+                        "chainConnection": null,
+                        "chainQueue": "default",
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testAllOnQueue:uses BackedEnum #2",
+            "events": [
+                {
+                    "method": "allOnQueue",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "QueueEnum",
+                            "name": "HIGH"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": "high",
+                        "chainConnection": null,
+                        "chainQueue": "high",
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "testAllOnQueue:uses null",
+            "events": [
+                {
+                    "method": "allOnQueue",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "group-values",
+            "events": [
+                {
+                    "method": "onGroup",
+                    "arguments": [
+                        "reports"
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": "reports",
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "group-values",
+            "events": [
+                {
+                    "method": "onGroup",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "GroupName",
+                            "name": "Reports"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": "reports",
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "group-values",
+            "events": [
+                {
+                    "method": "onGroup",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "GroupCase",
+                            "name": "High"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": "High",
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "group-values",
+            "events": [
+                {
+                    "method": "onGroup",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "delay-values",
+            "events": [
+                {
+                    "method": "delay",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "withoutDelay",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "afterCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": true,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "beforeCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": false,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "delay-values",
+            "events": [
+                {
+                    "method": "delay",
+                    "arguments": [
+                        0
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "withoutDelay",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "afterCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": true,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "beforeCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": false,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "delay-values",
+            "events": [
+                {
+                    "method": "delay",
+                    "arguments": [
+                        30
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 30,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "withoutDelay",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "afterCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": true,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "beforeCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": false,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "delay-values",
+            "events": [
+                {
+                    "method": "delay",
+                    "arguments": [
+                        [
+                            5,
+                            10
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": [
+                            5,
+                            10
+                        ],
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "withoutDelay",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "afterCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": true,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "beforeCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": false,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "delay-values",
+            "events": [
+                {
+                    "method": "delay",
+                    "arguments": [
+                        {
+                            "type": "date",
+                            "value": "2026-01-01T00:00:00.000000+00:00"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": {
+                            "type": "date",
+                            "value": "2026-01-01T00:00:00.000000+00:00"
+                        },
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "withoutDelay",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "afterCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": true,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "beforeCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": false,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "delay-values",
+            "events": [
+                {
+                    "method": "delay",
+                    "arguments": [
+                        {
+                            "type": "interval",
+                            "seconds": 10
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": {
+                            "type": "interval",
+                            "seconds": 10
+                        },
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "withoutDelay",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "afterCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": true,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "beforeCommit",
+                    "arguments": [],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": 0,
+                        "afterCommit": false,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "events": [
+                {
+                    "method": "through",
+                    "arguments": [
+                        [
+                            "old"
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            "old"
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "through",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "events": [
+                {
+                    "method": "through",
+                    "arguments": [
+                        [
+                            "old"
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            "old"
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "through",
+                    "arguments": [
+                        "middleware"
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            "middleware"
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "events": [
+                {
+                    "method": "through",
+                    "arguments": [
+                        [
+                            "old"
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            "old"
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "through",
+                    "arguments": [
+                        []
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "events": [
+                {
+                    "method": "through",
+                    "arguments": [
+                        [
+                            "old"
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            "old"
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "through",
+                    "arguments": [
+                        [
+                            "one",
+                            "two"
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            "one",
+                            "two"
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "events": [
+                {
+                    "method": "through",
+                    "arguments": [
+                        [
+                            "old"
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            "old"
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "through",
+                    "arguments": [
+                        {
+                            "type": "object",
+                            "name": "middleware"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            {
+                                "type": "object",
+                                "name": "middleware"
+                            }
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "middleware-values",
+            "events": [
+                {
+                    "method": "through",
+                    "arguments": [
+                        [
+                            "old"
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            "old"
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "through",
+                    "arguments": [
+                        [
+                            {
+                                "type": "object",
+                                "name": "one"
+                            },
+                            {
+                                "type": "object",
+                                "name": "two"
+                            }
+                        ]
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [
+                            {
+                                "type": "object",
+                                "name": "one"
+                            },
+                            {
+                                "type": "object",
+                                "name": "two"
+                            }
+                        ],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "deduplicator-values",
+            "events": [
+                {
+                    "method": "withDeduplicator",
+                    "arguments": [
+                        {
+                            "type": "callback"
+                        }
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": "dedupe:job",
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "withDeduplicator",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        },
+        {
+            "source": "independent-chain-options",
+            "events": [
+                {
+                    "method": "allOnConnection",
+                    "arguments": [
+                        "redis"
+                    ],
+                    "state": {
+                        "connection": "redis",
+                        "queue": null,
+                        "chainConnection": "redis",
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "onConnection",
+                    "arguments": [
+                        "sqs"
+                    ],
+                    "state": {
+                        "connection": "sqs",
+                        "queue": null,
+                        "chainConnection": "redis",
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "allOnQueue",
+                    "arguments": [
+                        "all"
+                    ],
+                    "state": {
+                        "connection": "sqs",
+                        "queue": "all",
+                        "chainConnection": "redis",
+                        "chainQueue": "all",
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "onQueue",
+                    "arguments": [
+                        "single"
+                    ],
+                    "state": {
+                        "connection": "sqs",
+                        "queue": "single",
+                        "chainConnection": "redis",
+                        "chainQueue": "all",
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "allOnConnection",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": "single",
+                        "chainConnection": null,
+                        "chainQueue": "all",
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                },
+                {
+                    "method": "allOnQueue",
+                    "arguments": [
+                        null
+                    ],
+                    "state": {
+                        "connection": null,
+                        "queue": null,
+                        "chainConnection": null,
+                        "chainQueue": null,
+                        "group": null,
+                        "delay": null,
+                        "afterCommit": null,
+                        "middleware": [],
+                        "deduplicator": null,
+                        "debounceOwner": "",
+                        "uniqueLockOwner": ""
+                    },
+                    "self": true
+                }
+            ]
+        }
+    ]
+}

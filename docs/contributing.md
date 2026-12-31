@@ -204,3 +204,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `queue-routing-options` runs all 18 original route/attribute methods with operation recording. Bulk registrations normalize PHP queue-name/pair values into typed CLR records; enum constants work in real C# attributes. The attribute matrix preserves JSON float types, including negative zero, and checks scalar coercion and invalid inputs.
 
 `queue-interactions` executes all five original interaction methods with a narrowly scoped JMac failure matcher. Native sequences record full state and return identity before/after operations, including fake assertions. CLR adaptations for PHP null-exception/DateInterval assertion-message errors are explicit in the replay and API guide.
+
+`queueable-options` runs all four original QueueableTest methods with every provider row. Hash-checked trait behavior is recorded after each fluent call, including callback results. Additional native sequences cover groups, delay reset, middleware wrapping and independent chain defaults; CLR checks verify captured delegate and list ownership.

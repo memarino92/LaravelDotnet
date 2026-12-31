@@ -1913,6 +1913,18 @@
         "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec",
         "illuminate/support/InteractsWithTime.php": "ee4ef3a2e714fa539b223287a3a62b618b1d3a9e44f2e1f92981f2c3e2773ad5"
       }
+    },
+    "queueable-options": {
+      "reference": true,
+      "exporter": "export-queueable-options.php",
+      "files": {
+        "tests/Bus/QueueableTest.php": "88d42d9abd1b01c6675f3500fe25fc8275ea57fddcef9e400e638583b605514f"
+      },
+      "installedFiles": {
+        "illuminate/bus/Queueable.php": "cab21df5c45052cbbe17c0f840ef45d0ee32595fc54929dcbcdea5ebbe5b761b",
+        "illuminate/collections/Arr.php": "aeb21c168b22366e0e5204930f141b11b3a0582162f4a299698ec8cbd0bc058a",
+        "laravel/serializable-closure/src/SerializableClosure.php": "4cd73688e3954d96355e9bf13d6da83a36a7372bd40703f288db3b10987784e2"
+      }
     }
   }
 }
