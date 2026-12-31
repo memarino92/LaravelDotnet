@@ -45,6 +45,7 @@ if (!Str.Contains("Taylor Otwell", new Collection(new[] { "missing", "otwell" })
 if (Str.Initials("ßeta ﬃrst", capitalize: true) != "SSFFI" || Str.Ucwords("ßeta-word", "-") != "SSeta-Word" || Str.Ucwords("aaa", "a") != "AaA") throw new Exception("Packaged word initials lost Unicode expansions or separator matching.");
 if (Str.Apa("back to the future") != "Back to the Future" || Str.Apa("first: the end") != "First: The End" || Str.Apa("ßeta ﬃrst") != "SSeta FFIrst") throw new Exception("Packaged APA titles lost minor words, punctuation or Unicode expansions.");
 if (Str.Title("FOO1BAR CAN'T ΟΣ") != "Foo1Bar Can't Ος" || Str.Headline("fooBar_baz") != "Foo Bar Baz" || Str.Headline("foo_0_bar") != "Foo Bar") throw new Exception("Packaged titles lost word state, sigma context or headline boundaries.");
+if (Str.Replace("ž", "X", "Žltý", caseSensitive: false) != "Xltý" || Str.Remove(new[] { "o", "a" }, "Foobar") != "Fbr" || !Str.ReplaceUtf8("ž"u8, "X"u8, new byte[] { 0xc3, 0x20, 0xc5, 0xbe }, caseSensitive: false).SequenceEqual(new byte[] { 0xc3, 0x20, 0x58 })) throw new Exception("Packaged replacements lost Unicode matching or raw UTF-8 preservation.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {

@@ -1,0 +1,4167 @@
+{
+    "originalMethods": [
+        "testReplace",
+        "testReplaceThrowsForScalarSearchAndArrayReplacement",
+        "testRemove"
+    ],
+    "originalAssertions": 30,
+    "cases": [
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "baz",
+            "replacement": "laravel",
+            "subject": "foo bar baz",
+            "expected": "foo bar laravel"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "baz",
+            "replacement": "laravel",
+            "subject": "foo bar Baz",
+            "expected": "foo bar laravel"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "?",
+            "replacement": "8.x",
+            "subject": "foo bar baz ?",
+            "expected": "foo bar baz 8.x"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "x",
+            "replacement": "8.x",
+            "subject": "foo bar baz X",
+            "expected": "foo bar baz 8.x"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": " ",
+            "replacement": "/",
+            "subject": "foo bar baz",
+            "expected": "foo/bar/baz"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "?1",
+                "?2",
+                "?3"
+            ],
+            "replacement": [
+                "foo",
+                "bar",
+                "baz"
+            ],
+            "subject": "?1 ?2 ?3",
+            "expected": "foo bar baz"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "?1",
+                "?2",
+                "?3"
+            ],
+            "replacement": [
+                "foo",
+                "bar",
+                "baz"
+            ],
+            "subject": [
+                "?1",
+                "?2",
+                "?3"
+            ],
+            "expected": [
+                "foo",
+                "bar",
+                "baz"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017e",
+            "replacement": "X",
+            "subject": "\u017dlt\u00fd k\u00f4\u0148",
+            "expected": "Xlt\u00fd k\u00f4\u0148"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "K\u00d4\u0147",
+            "replacement": "pes",
+            "subject": "\u017elt\u00fd k\u00f4\u0148",
+            "expected": "\u017elt\u00fd pes"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "K\u00d4\u0147"
+            ],
+            "replacement": [
+                "X",
+                "pes"
+            ],
+            "subject": "\u017dlt\u00fd k\u00f4\u0148",
+            "expected": "Xlt\u00fd pes"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017e",
+            "replacement": "X",
+            "subject": [
+                "\u017dlt\u00fd",
+                "k\u00f4\u0148"
+            ],
+            "expected": [
+                "Xlt\u00fd",
+                "k\u00f4\u0148"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [
+                "X",
+                "Y"
+            ],
+            "subject": "\u017f \u017eito s",
+            "expected": "\u017f Yito X"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": true,
+            "search": "xb4=",
+            "replacement": "WA==",
+            "subject": "Y2FmwyDFvg==",
+            "expected": "Y2FmwyBY"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017e",
+            "replacement": [
+                "X"
+            ],
+            "subject": "\u017d",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "o",
+            "replacement": "",
+            "subject": "Foobar",
+            "expected": "Fbar"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "bar",
+            "replacement": "",
+            "subject": "Foobar",
+            "expected": "Foo"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "F",
+            "replacement": "",
+            "subject": "Foobar",
+            "expected": "oobar"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "f",
+            "replacement": "",
+            "subject": "Foobar",
+            "expected": "Foobar"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "f",
+            "replacement": "",
+            "subject": "Foobar",
+            "expected": "oobar"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "o",
+                "a"
+            ],
+            "replacement": "",
+            "subject": "Foobar",
+            "expected": "Fbr"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "f",
+                "b"
+            ],
+            "replacement": "",
+            "subject": "Foobar",
+            "expected": "Fooar"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "f",
+                "b"
+            ],
+            "replacement": "",
+            "subject": "Foobar",
+            "expected": "ooar"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "f",
+                "|"
+            ],
+            "replacement": "",
+            "subject": "Foo|bar",
+            "expected": "Foobar"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017e",
+            "replacement": "",
+            "subject": "\u017dlt\u00fd",
+            "expected": "lt\u00fd"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "K\u00d4\u0147",
+            "replacement": "",
+            "subject": "\u017elt\u00fd k\u00f4\u0148",
+            "expected": "\u017elt\u00fd "
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "o",
+            "replacement": "",
+            "subject": [
+                "Foobar",
+                "Boar"
+            ],
+            "expected": [
+                "Fbar",
+                "Bar"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "o",
+            "replacement": "",
+            "subject": [
+                "Foobar",
+                "Boar"
+            ],
+            "expected": [
+                "Fbar",
+                "Bar"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "o",
+                "a"
+            ],
+            "replacement": "",
+            "subject": [
+                "Foobar",
+                "Boar"
+            ],
+            "expected": [
+                "Fbr",
+                "Br"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "b",
+            "replacement": "",
+            "subject": [
+                "Foobar",
+                "Boar"
+            ],
+            "expected": [
+                "Fooar",
+                "oar"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017e",
+            "replacement": "",
+            "subject": [
+                "\u017dlt\u00fd",
+                "\u017eito"
+            ],
+            "expected": [
+                "lt\u00fd",
+                "ito"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9eXX"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9eXX"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "AaX\u017e\u017d\u00df\u1e9eXX"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "AaX\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017e\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017dXXss"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017dss"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017dX\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017dss"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017dss"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017fXX\u00df\u1e9eXX"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017fX\u017d\u00df\u1e9eXX"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017fZZ\u00df\u1e9eYY"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017fZ\u017d\u00df\u1e9eYY"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u00df\u1e9e"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017fXX\u00df\u1e9eXX"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017fX\u017d\u00df\u1e9eXX"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017fYY\u00df\u1e9eZZ"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017fY\u017d\u00df\u1e9eZZ"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u00df\u1e9e"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017d\u00df\u1e9e"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "X\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Y\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "X",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [],
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": "Aa\u017f\u017e\u017d\u00df\u1e9ess",
+            "expected": "Aa\u017f\u017e\u017d\u00df\u1e9ess"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9eXX"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9eXX"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "AaX\u017e\u017d",
+                "second": "\u00df\u1e9eXX"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "AaX\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017e\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "XXss"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "ss"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "X\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "ss"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "ss"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017fXX",
+                "second": "\u00df\u1e9eXX"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017fX\u017d",
+                "second": "\u00df\u1e9eXX"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017fZZ",
+                "second": "\u00df\u1e9eYY"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017fZ\u017d",
+                "second": "\u00df\u1e9eYY"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017fXX",
+                "second": "\u00df\u1e9eXX"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017fX\u017d",
+                "second": "\u00df\u1e9eXX"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017fYY",
+                "second": "\u00df\u1e9eZZ"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017fY\u017d",
+                "second": "\u00df\u1e9eZZ"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017d",
+                "second": "\u00df\u1e9e"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "X\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Y\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "X",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [],
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            },
+            "expected": {
+                "first": "Aa\u017f\u017e\u017d",
+                "second": "\u00df\u1e9ess"
+            }
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "s",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u017f",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "error": "TypeError"
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": "\u00df",
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "XX"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                ""
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "X\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "ZZ"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                ""
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "Z\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                ""
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                ""
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "s",
+                "\u017e"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "XX"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                ""
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "X\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "YY"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                ""
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "Y\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                ""
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                ""
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "\u017e",
+                "s"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "X",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Y",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                "aa",
+                "b"
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "X",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [
+                "Y",
+                "Z"
+            ],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": false,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": [],
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "remove",
+            "caseSensitive": true,
+            "binary": false,
+            "search": [
+                ""
+            ],
+            "replacement": "",
+            "subject": [
+                "Aa",
+                "\u017e\u017d"
+            ],
+            "expected": [
+                "Aa",
+                "\u017e\u017d"
+            ]
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": true,
+            "search": "xb4=",
+            "replacement": "WA==",
+            "subject": "Y2FmwyDFvSDFvg==",
+            "expected": "Y2FmwyDFvSBY"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": true,
+            "search": "xb4=",
+            "replacement": "WA==",
+            "subject": "Y2FmwyDFvSDFvg==",
+            "expected": "Y2FmwyDFvSBY"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": true,
+            "search": "ww==",
+            "replacement": "WA==",
+            "subject": "YmFkw0FORA==",
+            "expected": "YmFkWEFORA=="
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": true,
+            "search": "ww==",
+            "replacement": "WA==",
+            "subject": "YmFkw0FORA==",
+            "expected": "YmFkWEFORA=="
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": true,
+            "search": "xb4=",
+            "replacement": "ww==",
+            "subject": "xb0gxb4=",
+            "expected": "xb0gww=="
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": true,
+            "search": "xb4=",
+            "replacement": "ww==",
+            "subject": "xb0gxb4=",
+            "expected": "xb0gww=="
+        },
+        {
+            "method": "replace",
+            "caseSensitive": false,
+            "binary": true,
+            "search": "Uw==",
+            "replacement": "WA==",
+            "subject": "xb8gcyD/",
+            "expected": "xb8gWCD/"
+        },
+        {
+            "method": "replace",
+            "caseSensitive": true,
+            "binary": true,
+            "search": "Uw==",
+            "replacement": "WA==",
+            "subject": "xb8gcyD/",
+            "expected": "xb8gcyD/"
+        }
+    ]
+}
