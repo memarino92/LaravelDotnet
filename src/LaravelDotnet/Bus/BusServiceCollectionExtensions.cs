@@ -1,0 +1,30 @@
+using LaravelDotnet.Queue;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
+
+namespace LaravelDotnet.Bus;
+
+public sealed class BusOptions
+{
+    internal Dictionary<Type, Type> Handlers { get; } = [];
+    public QueueRoutes Routes { get; } = new();
+    public Func<IServiceProvider, string?, IQueue?>? QueueResolver { get; set; }
+    public BusOptions Map<TCommand, THandler>() where THandler : class { Handlers[typeof(TCommand)] = typeof(THandler); return this; }
+}
+
+public static class BusServiceCollectionExtensions
+{
+    public static IServiceCollection AddLaravelBus(this IServiceCollection services, Action<BusOptions>? configure = null)
+    {
+        services.AddOptions<BusOptions>();
+        if (configure is not null) services.Configure(configure);
+        services.TryAddSingleton(provider => provider.GetRequiredService<IOptions<BusOptions>>().Value.Routes);
+        services.TryAddScoped(provider =>
+        {
+            var options = provider.GetRequiredService<IOptions<BusOptions>>().Value;
+            return new BusDispatcher(provider, options.QueueResolver is null ? null : connection => options.QueueResolver(provider, connection), provider.GetRequiredService<QueueRoutes>()).Map(options.Handlers);
+        });
+        return services;
+    }
+}

@@ -32,6 +32,9 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 @'
 using LaravelDotnet.Validation;
 using LaravelDotnet.Http;
+using LaravelDotnet.Bus;
+using LaravelDotnet.Queue;
+using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
 if (Str.Markdown("# Hello") != "<h1>Hello</h1>\n" || Str.Of("**Hello**").InlineMarkdown().Value() != "<strong>Hello</strong>\n" || !Str.Markdown("www.example.com").Contains("href=\"http://www.example.com\"")) throw new Exception("Packaged Markdown lost rendering, extensions or embedded URL patterns.");
@@ -71,6 +74,15 @@ if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 ||
 var packagedEnumData = new Fluent(new Dictionary<string, object?> { ["day"] = 0, ["days"] = new object?[] { null, false, 1 }, ["invalid"] = "wrong" });
 if (packagedEnumData.Enum<DayOfWeek>("day") != DayOfWeek.Sunday || !Equals(packagedEnumData.Enum("day", typeof(DayOfWeek)), DayOfWeek.Sunday) || packagedEnumData.Enums<DayOfWeek>("days").Count != 3 || !Equals(packagedEnumData.WhenEnum("day", typeof(DayOfWeek), value => value.ToString()), "Sunday")) throw new Exception("Packaged Fluent native enum accessors failed.");
 try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged invalid enum input was silently ignored."); } catch (ArgumentException) { }
+var packagedBusQueue = new PackagedBusQueue();
+using var packagedBusServices = new ServiceCollection().AddSingleton(new PackagedBusDependency()).AddLaravelBus(options =>
+{
+    options.Map<PackagedBusCommand, PackagedBusHandler>();
+    options.QueueResolver = (_, _) => packagedBusQueue;
+}).BuildServiceProvider(validateScopes: true);
+using var packagedBusScope = packagedBusServices.CreateScope();
+var packagedBus = packagedBusScope.ServiceProvider.GetRequiredService<BusDispatcher>();
+if (!Equals(packagedBus.Dispatch(new PackagedBusCommand()), "handled") || !Equals(packagedBus.Dispatch(new PackagedQueuedCommand()), "queued") || packagedBusQueue.Queue != "mail" || !Equals(packagedBusQueue.Delay, 10d)) throw new Exception("Packaged command bus dispatch failed.");
 var fingerprintContext = new DefaultHttpContext();
 fingerprintContext.Connection.RemoteIpAddress = System.Net.IPAddress.Loopback;
 fingerprintContext.SetEndpoint(new Microsoft.AspNetCore.Routing.RouteEndpoint(_ => Task.CompletedTask, Microsoft.AspNetCore.Routing.Patterns.RoutePatternFactory.Parse("foo/bar/{id}"), 0, new EndpointMetadataCollection(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[] { "GET", "HEAD" })), "fingerprint"));
@@ -302,6 +314,19 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedBusCommand { }
+sealed class PackagedBusDependency { public string Value => "handled"; }
+sealed class PackagedBusHandler(PackagedBusDependency dependency) { public string Handle(PackagedBusCommand command) => dependency.Value; }
+[LaravelDotnet.Queue.Queue("mail"), Delay(10)]
+sealed class PackagedQueuedCommand : Queueable, IShouldQueue { }
+sealed class PackagedBusQueue : IQueue
+{
+    public string? Queue { get; private set; }
+    public object? Delay { get; private set; }
+    public object? Push(object command, string? queue = null) { Queue = queue; return "queued"; }
+    public object? Later(object delay, object command, string? queue = null) { Delay = delay; return Push(command, queue); }
+    public void Bulk(IReadOnlyList<object> commands, string? queue = null) { foreach (var command in commands) Push(command, queue); }
+}
 sealed class PackagedUriGenerator : LaravelDotnet.Routing.IUriUrlGenerator
 {
     public string To(string path) => "https://example.com/" + path;
