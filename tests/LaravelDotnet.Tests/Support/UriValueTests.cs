@@ -70,6 +70,11 @@ public sealed class UriValueTests
         if (expected.ValueKind is JsonValueKind.True or JsonValueKind.False) { Assert.Equal(expected.GetBoolean(), actual); return; }
         if (expected.ValueKind == JsonValueKind.Number) { Assert.Equal(expected.GetDouble(), Convert.ToDouble(actual, CultureInfo.InvariantCulture)); return; }
         var type = expected.GetProperty("type").GetString();
+        if (type == "date")
+        {
+            var date = Assert.IsType<DateTimeOffset>(actual);
+            Assert.Equal(expected.GetProperty("value").GetString(), date.ToString("yyyy-MM-dd'T'HH:mm:ss.ffffffzzz", CultureInfo.InvariantCulture)); return;
+        }
         if (type is "uuid" or "ulid")
         {
             Assert.True(type == "uuid" ? actual is Guid : actual is Ulid);

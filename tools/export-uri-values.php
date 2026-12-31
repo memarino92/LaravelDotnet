@@ -7,6 +7,7 @@ if (hash_file('sha256',(new \ReflectionClass(\Illuminate\Support\Uri::class))->g
 if (\Composer\InstalledVersions::getReference('league/uri') !== $manifest['dependencies']['league-uri']['commit']) throw new \RuntimeException('Installed League URI differs from pin.');
 $events=[]; $depth=0;
 function native($value) {
+    if ($value instanceof \DateTimeInterface) return ['type'=>'date','value'=>$value->format('Y-m-d\\TH:i:s.uP'),'zone'=>$value->getTimezone()->getName(),'unix'=>$value->format('U.u')];
     if ($value instanceof \Ramsey\Uuid\UuidInterface) return ['type'=>'uuid','value'=>$value->toString()];
     if ($value instanceof \Symfony\Component\Uid\Ulid) return ['type'=>'ulid','value'=>(string)$value];
     if ($value instanceof \UnitEnum) return ['type'=>'enum','class'=>get_class($value),'name'=>$value->name,'backing'=>$value instanceof \BackedEnum ? native($value->value) : null];
@@ -79,6 +80,8 @@ foreach ($names as $name) {
 }
 $declaration.='}';eval($declaration);
 class Assertions {
+    public function expectException($class) { $GLOBALS['expectedDateException']=$class; }
+    public function fail($message='Reference assertion failed.') { throw new \RuntimeException($message); }
     public function assertSame($expected,$actual) {
         if ($expected !== $actual) throw new \RuntimeException('Pinned URI equality assertion failed.');
         if ($GLOBALS['uriHookReplay'] ?? false) $GLOBALS['hookAssertions'][]=['expected'=>native($expected),'actual'=>native($actual)];

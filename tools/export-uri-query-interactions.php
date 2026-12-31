@@ -22,6 +22,7 @@ function queryArguments($arguments) {
 }
 $queryNames=['all','get','decode','value','toArray','__toString','has','exists','missing','hasAny','filled','isNotFilled','anyFilled','string','str','integer','float','boolean','clamp','only','except','array','collect','whenHas','whenFilled','whenMissing'];
 if ($uriIdentifierReplay ?? false) $queryNames=[...$queryNames,'uuid','ulid','enum','enums','whenEnum'];
+if ($uriDateReplay ?? false) $queryNames=[...$queryNames,'date'];
 $declaration='namespace LaravelDotnetReference; class ObservedQuery extends \\Illuminate\\Support\\UriQueryString {';
 foreach ($queryNames as $name) {
     $reflection=new \ReflectionMethod(\Illuminate\Support\UriQueryString::class,$name); $return='';
