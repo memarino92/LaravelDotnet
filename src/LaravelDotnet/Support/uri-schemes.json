@@ -1,0 +1,307 @@
+{
+    "about": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "acap": {
+        "port": 674,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "bitcoin": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "geo": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "blob": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "afp": {
+        "port": 548,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "data": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "dict": {
+        "port": 2628,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "dns": {
+        "port": 53,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "file": {
+        "port": null,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "ftp": {
+        "port": 21,
+        "type": "Hierarchical",
+        "special": true
+    },
+    "git": {
+        "port": 9418,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "gopher": {
+        "port": 70,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "http": {
+        "port": 80,
+        "type": "Hierarchical",
+        "special": true
+    },
+    "https": {
+        "port": 443,
+        "type": "Hierarchical",
+        "special": true
+    },
+    "imap": {
+        "port": 143,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "imaps": {
+        "port": 993,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "ipp": {
+        "port": 631,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "ipps": {
+        "port": 631,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "irc": {
+        "port": 194,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "ircs": {
+        "port": 6697,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "javascript": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "ldap": {
+        "port": 389,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "ldaps": {
+        "port": 636,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "magnet": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "mailto": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "mms": {
+        "port": 1755,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "msrp": {
+        "port": 2855,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "msrps": {
+        "port": 2855,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "mtqp": {
+        "port": 1038,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "news": {
+        "port": null,
+        "type": "Unknown",
+        "special": false
+    },
+    "nfs": {
+        "port": 111,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "nntp": {
+        "port": 119,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "nntps": {
+        "port": 563,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "pkcs11": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "pop": {
+        "port": 110,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "prospero": {
+        "port": 1525,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "redis": {
+        "port": 6379,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "rsync": {
+        "port": 873,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "rtsp": {
+        "port": 554,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "rtsps": {
+        "port": 322,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "rtspu": {
+        "port": 5005,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "sftp": {
+        "port": 22,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "wss": {
+        "port": 443,
+        "type": "Hierarchical",
+        "special": true
+    },
+    "ws": {
+        "port": 80,
+        "type": "Hierarchical",
+        "special": true
+    },
+    "sip": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "sips": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "smb": {
+        "port": 445,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "smtp": {
+        "port": 25,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "snmp": {
+        "port": 161,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "ssh": {
+        "port": 22,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "steam": {
+        "port": null,
+        "type": "Unknown",
+        "special": false
+    },
+    "svn": {
+        "port": 3690,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "tel": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "telnet": {
+        "port": 23,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "tn3270": {
+        "port": 23,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "urn": {
+        "port": null,
+        "type": "Opaque",
+        "special": false
+    },
+    "ventrilo": {
+        "port": 3784,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "vnc": {
+        "port": 5900,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "wais": {
+        "port": 210,
+        "type": "Hierarchical",
+        "special": false
+    },
+    "xmpp": {
+        "port": 80,
+        "type": "Hierarchical",
+        "special": false
+    }
+}

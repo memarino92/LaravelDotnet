@@ -116,10 +116,14 @@ Subclasses can override `protected virtual Stringable New(ReadOnlySpan<byte> byt
 
 `Encrypt` and `Decrypt` use an explicit encrypter or the current execution scope. Both preserve raw bytes and subclass factories, and default to raw string mode. See [encryption](encryption.md) for key rotation, serialization and ASP.NET Core integration.
 
+## URI conversion
+
+`ToUri()` returns a `UriValue` parsed from the receiver's bytes. See [URI values](uri-values.md) for component, origin, encoding, immutability and JSON/HTML contracts.
+
 ## Reference coverage and generation
 
-The `stringable` fixture replays 139 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. Scalar conversion matrices cover bases, integer boundaries, floating-point bit patterns and every possible byte. Floating-point traces preserve the IEEE 754 bits, including signed zero and infinities. The `stringable-splitting` suite adds literal/chunk/regex matrices for limits, capture flags, zero-length matches, offsets, invalid patterns and every possible leading byte. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
+The `stringable` fixture replays 140 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. Scalar conversion matrices cover bases, integer boundaries, floating-point bit patterns and every possible byte. Floating-point traces preserve the IEEE 754 bits, including signed zero and infinities. The `stringable-splitting` suite adds literal/chunk/regex matrices for limits, capture flags, zero-length matches, offsets, invalid patterns and every possible leading byte. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
 
 Run `python tools/generate-stringable.py` to regenerate the typed forwarding methods and PHP observation inventory; `--check` verifies both without editing. The local PR completion gate runs this deterministic check. Regenerate or verify reference traces with `./tools/fixtures.ps1 -Suite stringable [-Check]` using the pinned reference runtime.
 
-URI/date operations remain to be ported. The fixture's declared-method inventory preserves the upstream surface for subsequent work.
+Date operations remain to be ported. The fixture's declared-method inventory preserves the upstream surface for subsequent work.

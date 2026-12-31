@@ -229,6 +229,16 @@
       "repository": "symfony/var-dumper",
       "release": "v8.2.3",
       "commit": "ed72342217888314fc29dd200b119a49cc9be73e"
+    },
+    "league-uri": {
+      "repository": "thephpleague/uri",
+      "release": "7.10.1",
+      "commit": "c376d3a2e99e6dee74708116fa8424dbec77021b"
+    },
+    "league-uri-interfaces": {
+      "repository": "thephpleague/uri-interfaces",
+      "release": "7.10.1",
+      "commit": "fc6586f439980add067357477e4f6d7be4209ab0"
     }
   },
   "fixtures": {
@@ -1572,6 +1582,25 @@
       "sourceNames": {
         "src/Illuminate/Contracts/Encryption/Encrypter.php": "EncrypterContract.php"
       }
+    },
+    "uri-values": {
+      "reference": true,
+      "exporter": "export-uri-values.php",
+      "files": {
+        "src/Illuminate/Support/Uri.php": "8889a2091cdc959d949cb332bf4ae3f116105a2fa01267e87b581e10cef670e6",
+        "tests/Support/SupportUriTest.php": "ba5414df7bbb7eb3128be97e018b82f097b5ab133127cbc3944ea89785c7555d",
+        "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+        "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09"
+      }
+    },
+    "uri-schemes": {
+      "dependency": "league-uri",
+      "reference": true,
+      "exporter": "export-uri-schemes.php",
+      "files": {
+        "UriScheme.php": "060fcf8b5b667233d851d06e68ca10e3cc2245cf98c278d7a5a7de02b4197135"
+      },
+      "destination": "../src/LaravelDotnet/Support/uri-schemes.json"
     }
   }
 }

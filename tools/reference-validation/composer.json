@@ -14,7 +14,8 @@
     "ramsey/uuid": "4.10.0",
     "league/commonmark": "2.13.1",
     "symfony/var-dumper": "8.2.3",
-    "illuminate/encryption": "13.45.0"
+    "illuminate/encryption": "13.45.0",
+    "league/uri": "7.10.1"
   },
   "config": {
     "allow-plugins": false
