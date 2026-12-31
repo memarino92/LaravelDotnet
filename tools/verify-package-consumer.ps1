@@ -145,6 +145,13 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         (Action)(() => PackagedBatchRuntimeTrace.Handled.Add("closure")),
     }).Then((Action<Batch>)(_ => PackagedBatchRuntimeTrace.Callbacks++)).Dispatch();
     if (!PackagedBatchRuntimeTrace.Handled.SequenceEqual(new[] { "first", "second", "closure" }) || PackagedBatchRuntimeTrace.Callbacks != 1 || dispatchedBatch.TotalJobs != 3 || dispatchedBatch.PendingJobs != 0 || !dispatchedBatch.Finished()) throw new Exception("Packaged pending batches lost chain/delegate execution, callbacks or accounting.");
+    PackagedBatchRuntimeTrace.Handled.Clear();
+    var chainBus = batchScope.ServiceProvider.GetRequiredService<BusDispatcher>();
+    var pendingChain = chainBus.Chain(new object[] { new PackagedBatchRuntimeCommand { Label = "chain-first" } }).Append(new PackagedBatchRuntimeCommand { Label = "chain-second" });
+    if (pendingChain.DispatchIf(false) is not null || PackagedBatchRuntimeTrace.Handled.Count != 0) throw new Exception("Packaged conditional chain dispatched early.");
+    pendingChain.Dispatch();
+    chainBus.DispatchChain(new PackagedBatchRuntimeCommand { Label = "chain-third" }, new PackagedBatchRuntimeCommand { Label = "chain-fourth" });
+    if (!PackagedBatchRuntimeTrace.Handled.SequenceEqual(new[] { "chain-first", "chain-second", "chain-third", "chain-fourth" })) throw new Exception("Packaged pending chain lost ordering or immediate dispatch.");
     var missingBatchRepository = batchScope.ServiceProvider.GetRequiredService<IBatchRepository>(); var missingBatch = missingBatchRepository.Store(); missingBatchRepository.IncrementTotalJobs(missingBatch.Id, 1);
     var missingBatchJob = new PackagedMissingBatchJob(missingBatch.Id); await new CallQueuedHandler(batchScope.ServiceProvider).CallAsync(missingBatchJob, new PackagedMissingBatchSnapshot());
     if (!missingBatchJob.IsDeleted || missingBatchJob.HasFailed || missingBatch.Fresh()!.PendingJobs != 0 || !missingBatch.Fresh()!.Finished()) throw new Exception("Packaged missing-model batch success accounting failed.");

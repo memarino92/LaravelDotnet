@@ -14,7 +14,13 @@ public abstract partial class Queueable
     { Chained = [.. Chained, .. Prepare(PendingBatch.Wrap(jobs)).Select(job => (serializer ?? new QueueCommandSerializer()).Capture(AsCommand(job)))]; return this; }
     public Queueable PrependToChain(object? jobs, IQueueCommandSerializer? serializer = null)
     { Chained = [.. Prepare(PendingBatch.Wrap(jobs)).Select(job => (serializer ?? new QueueCommandSerializer()).Capture(AsCommand(job))), .. Chained]; return this; }
-    private static IEnumerable<object> Prepare(IEnumerable<object?> jobs) => jobs.Where(Arr.Truthy).Select(job => job is PendingBatch batch ? (object)new ChainedBatch(batch) : job!);
+    internal static IEnumerable<object> Prepare(IEnumerable<object?> jobs) => jobs.Where(Arr.Truthy).Select(job => job switch
+    {
+        PendingBatch batch => (object)new ChainedBatch(batch),
+        Array array => Prepare(array.Cast<object?>()).ToArray(),
+        Collection collection => new Collection(Prepare(collection.All().Values)),
+        _ => job!,
+    });
     internal static object AsCommand(object job) => job is Delegate callback ? new CallQueuedClosure(callback) : job is PendingBatch batch ? new ChainedBatch(batch) : job;
     public void DispatchNextJobInChain(IServiceProvider services)
     {
