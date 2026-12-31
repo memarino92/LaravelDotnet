@@ -31,9 +31,19 @@ try {
         dotnet restore --locked-mode
         $testResults = Join-Path ([IO.Path]::GetTempPath()) ('laravel-tests-' + [guid]::NewGuid().ToString('N'))
         try {
-            dotnet test --no-restore -c Release --logger 'trx;LogFileName=verification.trx' --results-directory $testResults
+            $partitions = @(
+                @{ Name = 'support'; Filter = 'FullyQualifiedName~LaravelDotnet.Tests.Support.' },
+                @{ Name = 'framework'; Filter = 'FullyQualifiedName!~LaravelDotnet.Tests.Support.' }
+            )
+            foreach ($partition in $partitions) {
+                $reportName = "$($partition.Name).trx"
+                dotnet test --no-restore -c Release --filter $partition.Filter --logger "trx;LogFileName=$reportName" --results-directory $testResults
+                if (!(Test-Path -LiteralPath (Join-Path $testResults $reportName))) {
+                    throw "The $($partition.Name) test partition produced no verification report."
+                }
+            }
             $reports = @(Get-ChildItem -LiteralPath $testResults -Filter '*.trx' -File)
-            if (!$reports.Count) { throw 'The test runner produced no verification report.' }
+            if ($reports.Count -ne $partitions.Count) { throw 'The test partitions did not produce exactly one verification report each.' }
             foreach ($report in $reports) {
                 [xml] $result = Get-Content -LiteralPath $report.FullName -Raw
                 $summary = $result.TestRun.ResultSummary
