@@ -9,6 +9,8 @@ public static class BatchServiceCollectionExtensions
     public static IServiceCollection AddLaravelBatches(this IServiceCollection services)
     {
         services.AddLaravelBus();
+        services.TryAddSingleton<BatchCallbackRegistry>();
+        services.TryAddSingleton<IBatchCallbackRegistry>(provider => provider.GetRequiredService<BatchCallbackRegistry>());
         services.TryAddScoped(provider => new EventDispatcher(provider));
         services.TryAddScoped<IBatchLookup>(provider => provider.GetRequiredService<IBatchRepository>());
         services.TryAddScoped<BatchTermination>();

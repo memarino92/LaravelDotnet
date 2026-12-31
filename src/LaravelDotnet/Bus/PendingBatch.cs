@@ -30,7 +30,7 @@ public sealed class PendingBatch
     public PendingBatch Add(object? jobs) { foreach (var job in Wrap(jobs)) { EnsureBatchable(job); Jobs.Add(job!); } return this; }
     internal static object?[] Wrap(object? value) => value switch
     {
-        null => [], Collection collection => collection.All().Values.ToArray(), IDictionary map => map.Values.Cast<object?>().ToArray(),
+        null => [], PhpValueArray array => array.Select(pair => pair.Value).ToArray(), Collection collection => collection.All().Values.ToArray(), IDictionary map => map.Values.Cast<object?>().ToArray(),
         IEnumerable values when value is not string => values.Cast<object?>().ToArray(), _ => [value],
     };
     private static void EnsureBatchable(object? job)

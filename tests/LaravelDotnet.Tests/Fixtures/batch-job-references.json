@@ -1639,6 +1639,15 @@
             "pending": 7,
             "failed": 7,
             "all": true
+        },
+        {
+            "source": "fake-keyed-jobs",
+            "added": [
+                "a",
+                "b"
+            ],
+            "total": 2,
+            "pending": 0
         }
     ]
 }

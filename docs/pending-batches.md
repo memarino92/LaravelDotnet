@@ -12,7 +12,7 @@ services.AddScoped<IBatchRepository>(provider => new SqliteBatchRepository(
     services: provider));
 ```
 
-Provision the repository table once with `CreateRepository`. See [repository setup](batch-repository.md). The managed options codec in this example is **process-local**, appropriate for the current in-process queue. Keep its instance alive while reading those batches. Default PHP option storage remains available for durable scalar/array metadata; executable CLR callbacks need an application persistence strategy before use with durable workers.
+Provision the repository table once with `CreateRepository`. See [repository setup](batch-repository.md). The managed options codec in this example is **process-local**, appropriate for the current in-process queue. Keep its instance alive while reading those batches. Default PHP option storage supports durable scalar/array metadata and [named callback references](named-batch-callbacks.md). Use named references for callbacks that must survive reopening the database.
 
 ```csharp
 var pending = new PendingBatch(services, new object[] { firstJob, secondJob })
@@ -61,6 +61,8 @@ Events are in `LaravelDotnet.Bus.Events` and use the existing `EventDispatcher`.
 `ChainedBatch` wraps a pending batch inside a chain. It dispatches the nested batch and attaches the chain remainder to its final callback; cancelled nested batches do not resume that remainder. Nested batch jobs and their wrapper are accounted for in their respective batches.
 
 ## Managed callback storage
+
+For durable handler identity, use [named batch callbacks](named-batch-callbacks.md) with the default codec. The managed codec below remains an explicit choice for captured delegates.
 
 `ManagedBatchOptionsSerializer` stores independent managed snapshots under opaque tokens. Tokens cease to work after disposal or a process restart; decoding an unavailable token throws `InvalidDataException`. The codec retains snapshots until disposed. It never presents those tokens as durable PHP serialization.
 

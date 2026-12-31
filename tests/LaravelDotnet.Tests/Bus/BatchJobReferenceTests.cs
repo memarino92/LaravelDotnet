@@ -20,6 +20,11 @@ public sealed class BatchJobReferenceTests
     public void BatchReferencesAndFakesMatchLaravel(string source, string json)
     {
         using var document = JsonDocument.Parse(json); var row = document.RootElement;
+        if (source == "fake-keyed-jobs")
+        {
+            var jobs = new LaravelDotnet.Support.PhpValueArray { ["first"] = "a", [4] = "b" }; var batch = new BatchFake("keyed", clock: Clock); batch.Add(jobs);
+            AssertJson(row.GetProperty("added"), batch.Added); Assert.Equal(row.GetProperty("total").GetInt64(), batch.TotalJobs); Assert.Equal(row.GetProperty("pending").GetInt64(), batch.PendingJobs); return;
+        }
         if (source == "batch-status-values")
         {
             var batch = new BatchFake("status", totalJobs: row.GetProperty("total").GetInt64(), pendingJobs: row.GetProperty("pending").GetInt64(), failedJobs: row.GetProperty("failed").GetInt64(), clock: Clock);
