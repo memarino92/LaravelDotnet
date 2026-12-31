@@ -18,7 +18,7 @@ The same generator emits the 24 `Rule` factory methods in `Rule.Parameterized.cs
 
 The six macro host APIs come from `tools/generate-macro-hosts.py`; generate after changing its template and use `--check` to detect stale output. The local completion gate runs this check. `tools/fixtures.ps1 -Suite macroable [-Check]` replays all original Macroable tests while observing the actual trait, including protected mixins, default arguments and the checked static-closure binding fallback. C# receiver scope uses the explicit `MacroContext` adapter documented in [macros](macros.md).
 
-Stringable forwarding methods and the PHP observation inventory come from `tools/generate-stringable.py`. Generate after changing its definitions and use `--check` to verify deterministic output. The local completion gate checks this generator. The `stringable` fixture replays 136 complete original test methods plus callback, scalar-conversion and byte-offset scenarios; see [fluent strings](stringable.md) for the current scope and CLR adaptations.
+Stringable forwarding methods and the PHP observation inventory come from `tools/generate-stringable.py`. Generate after changing its definitions and use `--check` to verify deterministic output. The local completion gate checks this generator. The `stringable` fixture replays 137 complete original test methods plus callback, scalar-conversion and byte-offset scenarios; see [fluent strings](stringable.md) for the current scope and CLR adaptations.
 
 The `stringable-splitting` fixture checks literal, chunk and regex splitting through the actual pinned facade, including every leading byte, capture/offset flags, empty matches, limits and diagnostic cases. Its exporter writes one compact case per line for review. Regenerate or check it with `tools/fixtures.ps1 -Suite stringable-splitting [-Check]`.
 
@@ -166,3 +166,5 @@ The `string-transliteration` observation suite requires PHP 8.4.29 with ICU 77.1
 The `string-slug` suite replays full original slug/null-conversion methods and captures native diagnostics for separator/trim edge cases. See [slug generation](string-slugs.md) for the raw APIs and character-mask adaptation.
 
 Markdown observations use `string-markdown` and `markdown-commonmark`; embedded reference URL patterns use `markdown-url-patterns`. The specification fixture has separate CC BY-SA terms and must remain outside the framework package. See [Markdown](string-markdown.md) for API, configuration, extension and reference details.
+
+The `string-hashing` suite covers all 60 algorithms exposed by the pinned PHP runtime, plus complete original facade hashing assertions. See [string hashing](string-hashing.md) for adapters, dependencies and byte semantics.

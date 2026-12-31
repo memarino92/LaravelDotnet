@@ -1,5 +1,9 @@
 [
   {
+    "method": "Hash",
+    "php": "hash"
+  },
+  {
     "method": "Markdown",
     "php": "markdown"
   },

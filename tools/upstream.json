@@ -203,6 +203,27 @@
       "files": {
         "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs": "68815ca17f848c7d41e49bedddecd293abef00660b557a3f97d11d7cd9388a7c"
       }
+    },
+    "hashlib": {
+      "repository": "Xor-el/HashLib4CSharp",
+      "release": "1.5.0",
+      "commit": "7048856346c0b2315c9899f4671c185d4cd4445c",
+      "packageNotice": "LICENSE.txt",
+      "packageNoticeSha256": "d9409c8b2e3b6b4c22ca79cb8610fd495c33ea3a659139a522384814d220b92e"
+    },
+    "dotnet-hashing": {
+      "repository": "dotnet/dotnet",
+      "release": "10.0.15",
+      "commit": "8e0f8ed2312954727f8919d7d1c2f78b483b4ee7",
+      "packageNotice": "THIRD-PARTY-NOTICES.TXT",
+      "packageNoticeSha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+    },
+    "bouncycastle": {
+      "repository": "bcgit/bc-csharp",
+      "release": "2.7.0",
+      "commit": "4007498b13582d90ee1eda5d9920c324428b98b3",
+      "packageNotice": "LICENSE.md",
+      "packageNoticeSha256": "be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311"
     }
   },
   "fixtures": {
@@ -1512,6 +1533,14 @@
       "destination": "../src/LaravelDotnet/Support/markdown-url-patterns.json",
       "files": {
         "src/Extension/Autolink/UrlAutolinkParser.php": "fcd78909714b799fab0d8748fff5e685fb86dca50073380b1284f78baf2ad6c8"
+      }
+    },
+    "string-hashing": {
+      "reference": true,
+      "exporter": "export-string-hashing.php",
+      "files": {
+        "tests/Support/SupportStringableTest.php": "e42cf0ac2d853049b52e701523f4007835723cd811ad5ed25d8cafc51e525012",
+        "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114"
       }
     }
   }
