@@ -33,6 +33,8 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 using LaravelDotnet.Validation;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+var fluentOriginal = Str.Of(" LaravelPhpFramework ");
+if (fluentOriginal.Trim().Kebab().Value() != "laravel-php-framework" || fluentOriginal.Value() != " LaravelPhpFramework " || System.Text.Json.JsonSerializer.Serialize(new { title = Str.Of("foo") }) != "{\"title\":\"foo\"}" || !Str.Of(new byte[] { 0xff }).ToBase64().FromBase64(true).ToBytes().SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged fluent strings lost copying, JSON or raw bytes.");
 var tapTarget = new List<string>();
 var tapReturned = tapTarget.Tap().Apply(value => { value.Add("side effect"); return 42; });
 if (!ReferenceEquals(tapTarget, tapReturned) || tapTarget.Single() != "side effect") throw new Exception("Packaged tap proxy lost its target.");

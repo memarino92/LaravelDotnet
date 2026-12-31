@@ -1,0 +1,350 @@
+[
+  {
+    "method": "Lower",
+    "php": "lower"
+  },
+  {
+    "method": "Upper",
+    "php": "upper"
+  },
+  {
+    "method": "Title",
+    "php": "title"
+  },
+  {
+    "method": "ConvertCase",
+    "php": "convertCase"
+  },
+  {
+    "method": "Trim",
+    "php": "trim"
+  },
+  {
+    "method": "Ltrim",
+    "php": "ltrim"
+  },
+  {
+    "method": "Rtrim",
+    "php": "rtrim"
+  },
+  {
+    "method": "ToBase64",
+    "php": "toBase64"
+  },
+  {
+    "method": "FromBase64",
+    "php": "fromBase64"
+  },
+  {
+    "method": "Apa",
+    "php": "apa"
+  },
+  {
+    "method": "Headline",
+    "php": "headline"
+  },
+  {
+    "method": "Lcfirst",
+    "php": "lcfirst"
+  },
+  {
+    "method": "Ucfirst",
+    "php": "ucfirst"
+  },
+  {
+    "method": "Ucwords",
+    "php": "ucwords"
+  },
+  {
+    "method": "Camel",
+    "php": "camel"
+  },
+  {
+    "method": "Kebab",
+    "php": "kebab"
+  },
+  {
+    "method": "Snake",
+    "php": "snake"
+  },
+  {
+    "method": "Studly",
+    "php": "studly"
+  },
+  {
+    "method": "Pascal",
+    "php": "pascal"
+  },
+  {
+    "method": "Initials",
+    "php": "initials"
+  },
+  {
+    "method": "Counted",
+    "php": "counted"
+  },
+  {
+    "method": "Counted",
+    "php": "counted"
+  },
+  {
+    "method": "Plural",
+    "php": "plural"
+  },
+  {
+    "method": "Plural",
+    "php": "plural"
+  },
+  {
+    "method": "PluralPascal",
+    "php": "pluralPascal"
+  },
+  {
+    "method": "PluralStudly",
+    "php": "pluralStudly"
+  },
+  {
+    "method": "Singular",
+    "php": "singular"
+  },
+  {
+    "method": "Take",
+    "php": "take"
+  },
+  {
+    "method": "Substr",
+    "php": "substr"
+  },
+  {
+    "method": "CharAt",
+    "php": "charAt"
+  },
+  {
+    "method": "Reverse",
+    "php": "reverse"
+  },
+  {
+    "method": "Repeat",
+    "php": "repeat"
+  },
+  {
+    "method": "Length",
+    "php": "length"
+  },
+  {
+    "method": "WordCount",
+    "php": "wordCount"
+  },
+  {
+    "method": "WordWrap",
+    "php": "wordWrap"
+  },
+  {
+    "method": "Words",
+    "php": "words"
+  },
+  {
+    "method": "Limit",
+    "php": "limit"
+  },
+  {
+    "method": "Excerpt",
+    "php": "excerpt"
+  },
+  {
+    "method": "Deduplicate",
+    "php": "deduplicate"
+  },
+  {
+    "method": "Deduplicate",
+    "php": "deduplicate"
+  },
+  {
+    "method": "After",
+    "php": "after"
+  },
+  {
+    "method": "After",
+    "php": "after"
+  },
+  {
+    "method": "AfterLast",
+    "php": "afterLast"
+  },
+  {
+    "method": "AfterLast",
+    "php": "afterLast"
+  },
+  {
+    "method": "Before",
+    "php": "before"
+  },
+  {
+    "method": "Before",
+    "php": "before"
+  },
+  {
+    "method": "BeforeLast",
+    "php": "beforeLast"
+  },
+  {
+    "method": "BeforeLast",
+    "php": "beforeLast"
+  },
+  {
+    "method": "Between",
+    "php": "between"
+  },
+  {
+    "method": "BetweenFirst",
+    "php": "betweenFirst"
+  },
+  {
+    "method": "Start",
+    "php": "start"
+  },
+  {
+    "method": "Finish",
+    "php": "finish"
+  },
+  {
+    "method": "Wrap",
+    "php": "wrap"
+  },
+  {
+    "method": "Unwrap",
+    "php": "unwrap"
+  },
+  {
+    "method": "Contains",
+    "php": "contains"
+  },
+  {
+    "method": "ContainsAll",
+    "php": "containsAll"
+  },
+  {
+    "method": "DoesntContain",
+    "php": "doesntContain"
+  },
+  {
+    "method": "StartsWith",
+    "php": "startsWith"
+  },
+  {
+    "method": "DoesntStartWith",
+    "php": "doesntStartWith"
+  },
+  {
+    "method": "EndsWith",
+    "php": "endsWith"
+  },
+  {
+    "method": "DoesntEndWith",
+    "php": "doesntEndWith"
+  },
+  {
+    "method": "IsAscii",
+    "php": "isAscii"
+  },
+  {
+    "method": "IsJson",
+    "php": "isJson"
+  },
+  {
+    "method": "Is",
+    "php": "is"
+  },
+  {
+    "method": "IsUuid",
+    "php": "isUuid"
+  },
+  {
+    "method": "IsUlid",
+    "php": "isUlid"
+  },
+  {
+    "method": "IsUrl",
+    "php": "isUrl"
+  },
+  {
+    "method": "Squish",
+    "php": "squish"
+  },
+  {
+    "method": "ChopStart",
+    "php": "chopStart"
+  },
+  {
+    "method": "ChopEnd",
+    "php": "chopEnd"
+  },
+  {
+    "method": "Replace",
+    "php": "replace"
+  },
+  {
+    "method": "Remove",
+    "php": "remove"
+  },
+  {
+    "method": "ReplaceArray",
+    "php": "replaceArray"
+  },
+  {
+    "method": "ReplaceFirst",
+    "php": "replaceFirst"
+  },
+  {
+    "method": "ReplaceLast",
+    "php": "replaceLast"
+  },
+  {
+    "method": "ReplaceStart",
+    "php": "replaceStart"
+  },
+  {
+    "method": "ReplaceEnd",
+    "php": "replaceEnd"
+  },
+  {
+    "method": "Swap",
+    "php": "swap"
+  },
+  {
+    "method": "SubstrReplace",
+    "php": "substrReplace"
+  },
+  {
+    "method": "PadLeft",
+    "php": "padLeft"
+  },
+  {
+    "method": "PadRight",
+    "php": "padRight"
+  },
+  {
+    "method": "PadBoth",
+    "php": "padBoth"
+  },
+  {
+    "method": "Position",
+    "php": "position"
+  },
+  {
+    "method": "SubstrCount",
+    "php": "substrCount"
+  },
+  {
+    "method": "Mask",
+    "php": "mask"
+  },
+  {
+    "method": "Numbers",
+    "php": "numbers"
+  },
+  {
+    "method": "UcSplit",
+    "php": "ucSplit"
+  }
+]

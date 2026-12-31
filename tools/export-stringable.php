@@ -1,0 +1,97 @@
+<?php
+
+namespace LaravelDotnetReference;
+
+require $argv[3];
+require $argv[1].'/StringableObjectStub.php';
+set_error_handler(static function ($severity, $message) { throw new \RuntimeException($message); });
+if (hash_file('sha256', (new \ReflectionClass(\Illuminate\Support\Stringable::class))->getFileName()) !== hash_file('sha256', $argv[1].'/Stringable.php')) throw new \RuntimeException('Installed Stringable differs from pin.');
+$trace = [];
+$depth = 0;
+function native($value) {
+    if ($value instanceof \Illuminate\Support\Stringable) return ['type' => 'stringable', 'id' => spl_object_id($value), 'raw' => base64_encode($value instanceof ObservedStringable ? $value->referenceBytes() : (string) $value)];
+    if (is_string($value)) return ['type' => 'bytes', 'raw' => base64_encode($value)];
+    if (is_float($value)) return ['type' => 'float', 'value' => $value];
+    if ($value instanceof \Illuminate\Support\Collection || is_array($value)) {
+        $entries = [];
+        foreach ($value as $key => $item) $entries[] = ['key' => (string) $key, 'value' => native($item)];
+        return ['type' => $value instanceof \Illuminate\Support\Collection ? 'collection' : 'array', 'entries' => $entries];
+    }
+    if (is_object($value) && method_exists($value, '__toString')) return native((string) $value);
+    if (is_object($value)) throw new \RuntimeException('Unsupported reference object '.get_class($value));
+    return $value;
+}
+function observe($receiver, $name, $arguments, $invoke) {
+    $record = $GLOBALS['depth'] === 0;
+    $GLOBALS['depth']++;
+    try { $result = $invoke(); } finally { $GLOBALS['depth']--; }
+    if ($record) {
+        $args = [];
+        foreach ($arguments as $key => $value) $args[] = ['key' => (string) $key, 'value' => native($value)];
+        $normalized = in_array(strtolower($name), ['charat', 'position'], true) && $result === false ? null : $result;
+        $GLOBALS['trace'][] = ['op' => 'call', 'id' => spl_object_id($receiver), 'method' => $name, 'arguments' => $args, 'result' => native($normalized)];
+    }
+    return $result;
+}
+$inventory = json_decode(file_get_contents(__DIR__.'/stringable-methods.json'), true, flags: JSON_THROW_ON_ERROR);
+$names = array_unique([...array_column($inventory, 'php'), '__toString', 'jsonSerialize', 'value', 'toString', 'exactly', 'isEmpty', 'isNotEmpty', 'isBlank', 'isNotBlank', 'append', 'prepend', 'newLine', 'offsetGet', 'offsetExists', 'offsetSet', 'offsetUnset']);
+$declaration = 'namespace LaravelDotnetReference; class ObservedStringable extends \\Illuminate\\Support\\Stringable { public function referenceBytes(){return $this->value;} public function __construct($value=""){parent::__construct($value);if($GLOBALS["depth"]===0)$GLOBALS["trace"][]=["op"=>"new","id"=>spl_object_id($this),"raw"=>base64_encode($this->value),"argument"=>native($value)];}';
+foreach ($names as $name) {
+    $method = new \ReflectionMethod(\Illuminate\Support\Stringable::class, $name);
+    $return = $method->hasReturnType() ? ': '.$method->getReturnType() : '';
+    $parameters = in_array($name, ['__toString', 'jsonSerialize'], true) ? '' : '...$arguments';
+    $arguments = $parameters === '' ? '[]' : '$arguments';
+    $invoke = 'parent::'.$name.'(...'.$arguments.')';
+    $body = $return === ': void' ? 'observe($this,"'.$name.'",'.$arguments.',function()use('.($parameters === '' ? '' : '$arguments').'){'.$invoke.';});' : 'return observe($this,"'.$name.'",'.$arguments.',fn()=>'.$invoke.');';
+    $declaration .= 'public function '.$name.'('.$parameters.')'.$return.'{'.$body.'}';
+}
+$declaration .= '}';
+eval($declaration);
+function comparable($value) {
+    if ($value instanceof \Illuminate\Support\Stringable) return $value->referenceBytes();
+    if (is_array($value)) return array_map(comparable(...), $value);
+    return $value;
+}
+class StringableCases
+{
+    public function assertSame($expected, $actual) { if ($expected !== $actual) throw new \RuntimeException('Pinned Stringable equality failed.'); }
+    public function assertEquals($expected, $actual) { if (comparable($expected) != comparable($actual)) throw new \RuntimeException('Pinned Stringable loose equality failed.'); }
+    public function assertTrue($actual) { $this->assertSame(true, $actual); }
+    public function assertFalse($actual) { $this->assertSame(false, $actual); }
+    public function assertNull($actual) { $this->assertSame(null, $actual); }
+    public function assertInstanceOf($type, $actual) { if (!$actual instanceof $type) throw new \RuntimeException('Pinned Stringable type assertion failed.'); }
+}
+class_alias(StringableCases::class, 'PHPUnit\\Framework\\TestCase');
+$replay = $argv[1].'/ReplayStringableTest.php';
+file_put_contents($replay, str_replace('use Illuminate\\Support\\Stringable;', 'use LaravelDotnetReference\\ObservedStringable as Stringable;', file_get_contents($argv[1].'/SupportStringableTest.php')));
+require $replay;
+$methods = ['testIsAscii', 'testIsUrl', 'testIsUuid', 'testIsUlid', 'testIsJson', 'testIsEmpty', 'testIsNotEmpty', 'testCounted', 'testPluralStudly', 'testPluralPascal', 'testTake', 'testTrim', 'testLtrim', 'testRtrim', 'testCanBeLimitedByWords', 'testUcwords', 'testDedup', 'testUcsplitOnStringable', 'testTrimmedOnlyWhereNecessary', 'testTitle', 'testHeadline', 'testApa', 'testLcfirst', 'testUcfirst', 'testConvertCase', 'testWordWrap', 'testPlural', 'testSingular', 'testWithoutWordsDoesntProduceError', 'testNewLine', 'testStartsWith', 'testDoesntStartWith', 'testEndsWith', 'testDoesntEndWith', 'testExcerpt', 'testBefore', 'testBeforeLast', 'testBetween', 'testBetweenFirst', 'testAfter', 'testAfterLast', 'testContains', 'testContainsAll', 'testDoesntContain', 'testSquish', 'testStart', 'testFinish', 'testIs', 'testIsWithMultilineStrings', 'testKebab', 'testChopStart', 'testChopEnd', 'testLower', 'testUpper', 'testLimit', 'testLength', 'testReplace', 'testReplaceArray', 'testReplaceFirst', 'testReplaceStart', 'testReplaceLast', 'testReplaceEnd', 'testRemove', 'testReverse', 'testSnake', 'testStudly', 'testPascal', 'testCamel', 'testCharAt', 'testSubstr', 'testSwap', 'testSubstrCount', 'testPosition', 'testSubstrReplace', 'testPadBoth', 'testPadLeft', 'testPadRight', 'testJsonSerialize', 'testMask', 'testRepeat', 'testWordCount', 'testWrap', 'testUnwrap', 'testGet', 'testExactly', 'testInitials', 'testNumbers', 'testArrayAccess', 'testToBase64', 'testFromBase64'];
+$cases = [];
+foreach ($methods as $name) {
+    $trace = [];
+    $test = new \Illuminate\Tests\Support\SupportStringableTest;
+    $test->$name();
+    $cases[] = ['source' => $name, 'events' => $trace];
+}
+$trace = [];
+foreach ([null, true, false, 0, 123, 1.25, 1e15, 1e20, 1e-5, -0.0, new \Illuminate\Tests\Support\Fixtures\StringableObjectStub('stub')] as $value) {
+    $instance = new ObservedStringable($value);
+    $instance->value();
+}
+$cases[] = ['source' => 'scalarConstructors', 'events' => $trace];
+$trace = [];
+$instance = new ObservedStringable('prefix:');
+(string) $instance->append(1.25, 1e15, true, false, null)->prepend(1e-5);
+$cases[] = ['source' => 'scalarConcatenation', 'events' => $trace];
+$trace = [];
+$instance = new ObservedStringable('abc');
+$instance[0] = 'X'; $instance[5] = 'Z'; $instance[-1]; isset($instance[-1]); isset($instance[-100]);
+$copy = $instance->lower(); $instance[1] = 'Q'; (string) $copy; (string) $instance;
+$binary = new ObservedStringable("\xff"); (string) $binary->toBase64()->fromBase64(true);
+$cases[] = ['source' => 'byteOffsetsAndCopies', 'events' => $trace];
+$declared = [];
+foreach ((new \ReflectionClass(\Illuminate\Support\Stringable::class))->getMethods(\ReflectionMethod::IS_PUBLIC) as $method)
+    if (basename($method->getFileName()) === 'Stringable.php') $declared[] = $method->getName();
+sort($declared);
+restore_error_handler();
+file_put_contents($argv[2], json_encode(['originalMethods' => $methods, 'declaredMethods' => $declared, 'phpEol' => base64_encode(PHP_EOL), 'cases' => $cases], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");

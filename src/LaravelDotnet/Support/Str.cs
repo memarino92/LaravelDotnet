@@ -22,10 +22,9 @@ public static partial class Str
             return needle.Length > 0 && (prefix ? text.StartsWith(needle, StringComparison.Ordinal)
                 : text.EndsWith(needle, StringComparison.Ordinal));
         }
-        if (needles is IDictionary dictionary) needles = dictionary.Values;
         if (needles is not IEnumerable sequence || needles is string) return Match(needles);
-        foreach (var item in sequence)
-            if (Match(item)) return true;
+        foreach (var item in Arr.IterableEntries(sequence))
+            if (Match(item.Value)) return true;
         return false;
     }
 
@@ -239,8 +238,7 @@ public static partial class Str
     public static string ReplaceArray(string search, IEnumerable replacements, string subject)
     {
         ArgumentException.ThrowIfNullOrEmpty(search);
-        var source = replacements is IDictionary map ? map.Values : replacements;
-        using var values = source.Cast<object?>().GetEnumerator();
+        using var values = Arr.IterableEntries(replacements).Select(entry => entry.Value).GetEnumerator();
         var parts = subject.Split(search, StringSplitOptions.None);
         var result = new StringBuilder(parts[0]);
         for (var i = 1; i < parts.Length; i++)

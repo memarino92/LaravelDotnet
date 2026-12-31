@@ -1,6 +1,6 @@
 # Macros and mixins
 
-`Rule`, `Str`, `Arr`, `Collection` and `LazyCollection` support `Macro`, `HasMacro`, `Mixin` and `FlushMacros`. Each host owns its own registry. C# calls macros explicitly by name with `InvokeMacro`; collection hosts also expose `InvokeMacroStatic`. Declared C# methods retain their normal behavior when a macro uses the same name.
+`Rule`, `Str`, `Stringable`, `Arr`, `Collection` and `LazyCollection` support `Macro`, `HasMacro`, `Mixin` and `FlushMacros`. Each host owns its own registry. C# calls macros explicitly by name with `InvokeMacro`; Stringable and collection hosts also expose `InvokeMacroStatic`. Declared C# methods retain their normal behavior when a macro uses the same name.
 
 ```csharp
 Rule.Macro("minimumName", (Func<int, StringValidationRule>)(minimum =>

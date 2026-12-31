@@ -35,7 +35,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     stale = []
-    hosts = [("Rule", "Validation", "static ", False), ("Str", "Support", "static ", False), ("Arr", "Support", "static ", False), ("Collection", "Support", "", True), ("LazyCollection", "Support", "sealed ", True)]
+    hosts = [("Rule", "Validation", "static ", False), ("Str", "Support", "static ", False), ("Arr", "Support", "static ", False), ("Collection", "Support", "", True), ("LazyCollection", "Support", "sealed ", True), ("Stringable", "Support", "", True)]
     for name, area, modifier, instance in hosts:
         path = ROOT / f"src/LaravelDotnet/{area}/{name}.Macros.cs"
         expected = declaration(name, area, modifier, instance)
@@ -46,7 +46,7 @@ def main():
             path.write_text(expected, encoding="utf-8", newline="\n")
     if stale:
         parser.exit(1, "Stale generated files:\n" + "\n".join(stale) + "\n")
-    print(f"{'Checked' if args.check else 'Generated'} 5 macro host APIs.")
+    print(f"{'Checked' if args.check else 'Generated'} {len(hosts)} macro host APIs.")
 
 
 if __name__ == "__main__":
