@@ -79,7 +79,10 @@ foreach ($names as $name) {
 }
 $declaration.='}';eval($declaration);
 class Assertions {
-    public function assertSame($expected,$actual) { if ($expected !== $actual) throw new \RuntimeException('Pinned URI equality assertion failed.'); }
+    public function assertSame($expected,$actual) {
+        if ($expected !== $actual) throw new \RuntimeException('Pinned URI equality assertion failed.');
+        if ($GLOBALS['uriHookReplay'] ?? false) $GLOBALS['hookAssertions'][]=['expected'=>native($expected),'actual'=>native($actual)];
+    }
     public function assertEquals($expected,$actual) { if ($expected != $actual) throw new \RuntimeException('Pinned URI loose equality assertion failed.'); }
     public function assertTrue($value) { $this->assertSame(true,$value); }
     public function assertFalse($value) { $this->assertSame(false,$value); }

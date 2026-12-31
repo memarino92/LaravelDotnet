@@ -15,7 +15,9 @@
     "league/commonmark": "2.13.1",
     "symfony/var-dumper": "8.2.3",
     "illuminate/encryption": "13.45.0",
-    "league/uri": "7.10.1"
+    "league/uri": "7.10.1",
+    "illuminate/http": "13.45.0",
+    "illuminate/session": "13.45.0"
   },
   "config": {
     "allow-plugins": false
