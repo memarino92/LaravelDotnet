@@ -148,6 +148,7 @@
           "Icu4C.Runtime.win-arm64": "[77.1.6, )",
           "Icu4C.Runtime.win-x64": "[77.1.6, )",
           "Joveler.FileMagician": "[2.3.1, )",
+          "Markdig": "[1.8.0, )",
           "Microsoft.Data.Sqlite.Core": "[10.0.15, )",
           "PCRE.NET": "[1.4.1, )"
         }
@@ -208,6 +209,12 @@
         "dependencies": {
           "Joveler.DynLoader": "2.1.1"
         }
+      },
+      "Markdig": {
+        "type": "CentralTransitive",
+        "requested": "[1.8.0, )",
+        "resolved": "1.8.0",
+        "contentHash": "FSbvOVANd1gIM1kPUaMnAQra4kxmvy/OVj3tS7ZpijDH5rk8Hs253y7aMpmQwGy8myOXM/a6VMcACu45hzP/OQ=="
       },
       "Microsoft.Data.Sqlite.Core": {
         "type": "CentralTransitive",

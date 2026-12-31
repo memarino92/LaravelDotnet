@@ -177,6 +177,32 @@
         "LICENSE-ICU": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96",
         "THIRD-PARTY-NOTICES.md": "c658baac54af84a6570e8751dabe23926a07924342d99afe626da92d3803c921"
       }
+    },
+    "league-commonmark": {
+      "repository": "thephpleague/commonmark",
+      "release": "2.13.1",
+      "commit": "7ea1aebc15cdaf5323cdf9986f4567880ee2946a",
+      "license": {
+        "spdx": "BSD-3-Clause",
+        "sha256": "80043e4e2ba13ff485810363631657baae7e2a2a02ef62b463bf1661134ac56c"
+      }
+    },
+    "commonmark-spec": {
+      "release": "0.31.2",
+      "baseUrl": "https://spec.commonmark.org/0.31.2",
+      "license": "CC-BY-SA-4.0"
+    },
+    "markdig": {
+      "repository": "xoofx/markdig",
+      "release": "1.8.0",
+      "commit": "cb5bff386939a02c506417748a911e92a929890f",
+      "license": {
+        "spdx": "BSD-2-Clause",
+        "sha256": "7423242b4ae72bccdf19a06cd3c20790df8519a164a08f37b31cb4a40034d827"
+      },
+      "files": {
+        "src/Markdig/Parsers/Inlines/EmphasisInlineParser.cs": "68815ca17f848c7d41e49bedddecd293abef00660b557a3f97d11d7cd9388a7c"
+      }
     }
   },
   "fixtures": {
@@ -1461,6 +1487,31 @@
       "files": {
         "tests/Support/SupportStrTest.php": "0f98e271a84e3f94ecfecd666c75a79fd3fa99ece23dfaff1827ea6a37615655",
         "src/Illuminate/Support/Str.php": "4b66dbc1fa0f7dbf44a452e31c0433e10ac731df3a190d45c5dd28fa8b827c79"
+      }
+    },
+    "string-markdown": {
+      "reference": true,
+      "exporter": "export-string-markdown.php",
+      "files": {
+        "tests/Support/SupportStrTest.php": "0f98e271a84e3f94ecfecd666c75a79fd3fa99ece23dfaff1827ea6a37615655",
+        "src/Illuminate/Support/Str.php": "4b66dbc1fa0f7dbf44a452e31c0433e10ac731df3a190d45c5dd28fa8b827c79"
+      }
+    },
+    "markdown-commonmark": {
+      "reference": true,
+      "dependency": "commonmark-spec",
+      "exporter": "export-markdown-commonmark.php",
+      "files": {
+        "spec.json": "d431b29d97b6f73e69d547109cf5081578fac931e72afe95639ebe766c1b2a20"
+      }
+    },
+    "markdown-url-patterns": {
+      "reference": true,
+      "dependency": "league-commonmark",
+      "exporter": "export-markdown-url-patterns.php",
+      "destination": "../src/LaravelDotnet/Support/markdown-url-patterns.json",
+      "files": {
+        "src/Extension/Autolink/UrlAutolinkParser.php": "fcd78909714b799fab0d8748fff5e685fb86dca50073380b1284f78baf2ad6c8"
       }
     }
   }

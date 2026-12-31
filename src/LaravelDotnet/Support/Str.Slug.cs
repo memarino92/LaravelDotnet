@@ -24,13 +24,13 @@ public static partial class Str
             title = ReplaceUtf8(search, buffer.ToArray(), title);
         }
         string quoted;
-        try { quoted = StrictUtf8.GetString(QuoteSlugSeparator(separator)); }
+        try { quoted = StrictUtf8.GetString(QuoteRegexText(separator)); }
         catch (DecoderFallbackException) { return []; }
         title = PhpRegex.Replace("![^" + quoted + "\\pL\\pN\\s]+!u", ConvertCase(title, StringCaseMode.Lower), [], null, -1) ?? [];
         title = PhpRegex.Replace("![" + quoted + "\\s]+!u", title, separator, null, -1) ?? [];
         return TrimByteEdges(title, separator, true, true, rejectMalformed: false);
     }
-    private static byte[] QuoteSlugSeparator(ReadOnlySpan<byte> value)
+    internal static byte[] QuoteRegexText(ReadOnlySpan<byte> value)
     {
         using var output = new MemoryStream();
         foreach (var ch in value)

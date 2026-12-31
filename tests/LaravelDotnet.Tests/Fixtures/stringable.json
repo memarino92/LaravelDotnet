@@ -133,7 +133,9 @@
         "testAscii",
         "testAsciiWithSpecificLocale",
         "testTransliterate",
-        "testSlug"
+        "testSlug",
+        "testMarkdown",
+        "testInlineMarkdown"
     ],
     "declaredMethods": [
         "__construct",
@@ -26181,17 +26183,233 @@
             ]
         },
         {
+            "source": "testMarkdown",
+            "events": [
+                {
+                    "op": "new",
+                    "id": 7,
+                    "raw": "KmhlbGxvIHdvcmxkKg==",
+                    "argument": {
+                        "type": "bytes",
+                        "raw": "KmhlbGxvIHdvcmxkKg=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 7,
+                    "method": "markdown",
+                    "arguments": [],
+                    "result": {
+                        "type": "stringable",
+                        "id": 26,
+                        "raw": "PHA+PGVtPmhlbGxvIHdvcmxkPC9lbT48L3A+Cg=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 26,
+                    "method": "__toString",
+                    "arguments": [],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "PHA+PGVtPmhlbGxvIHdvcmxkPC9lbT48L3A+Cg=="
+                    }
+                },
+                {
+                    "op": "new",
+                    "id": 26,
+                    "raw": "IyBoZWxsbyB3b3JsZA==",
+                    "argument": {
+                        "type": "bytes",
+                        "raw": "IyBoZWxsbyB3b3JsZA=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 26,
+                    "method": "markdown",
+                    "arguments": [],
+                    "result": {
+                        "type": "stringable",
+                        "id": 712,
+                        "raw": "PGgxPmhlbGxvIHdvcmxkPC9oMT4K"
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 712,
+                    "method": "__toString",
+                    "arguments": [],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "PGgxPmhlbGxvIHdvcmxkPC9oMT4K"
+                    }
+                },
+                {
+                    "op": "new",
+                    "id": 26,
+                    "raw": "IyBoZWxsbyB3b3JsZA==",
+                    "argument": {
+                        "type": "bytes",
+                        "raw": "IyBoZWxsbyB3b3JsZA=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 26,
+                    "method": "markdown",
+                    "arguments": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "array",
+                                "entries": []
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "markdown-extension",
+                                            "configured": true
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "result": {
+                        "type": "stringable",
+                        "id": 714,
+                        "raw": "PGgxPmhlbGxvIHdvcmxkPC9oMT4K"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "testInlineMarkdown",
+            "events": [
+                {
+                    "op": "new",
+                    "id": 6,
+                    "raw": "KmhlbGxvIHdvcmxkKg==",
+                    "argument": {
+                        "type": "bytes",
+                        "raw": "KmhlbGxvIHdvcmxkKg=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 6,
+                    "method": "inlineMarkdown",
+                    "arguments": [],
+                    "result": {
+                        "type": "stringable",
+                        "id": 7,
+                        "raw": "PGVtPmhlbGxvIHdvcmxkPC9lbT4K"
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 7,
+                    "method": "__toString",
+                    "arguments": [],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "PGVtPmhlbGxvIHdvcmxkPC9lbT4K"
+                    }
+                },
+                {
+                    "op": "new",
+                    "id": 7,
+                    "raw": "WyoqTGFyYXZlbCoqXShodHRwczovL2xhcmF2ZWwuY29tKQ==",
+                    "argument": {
+                        "type": "bytes",
+                        "raw": "WyoqTGFyYXZlbCoqXShodHRwczovL2xhcmF2ZWwuY29tKQ=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 7,
+                    "method": "inlineMarkdown",
+                    "arguments": [],
+                    "result": {
+                        "type": "stringable",
+                        "id": 714,
+                        "raw": "PGEgaHJlZj0iaHR0cHM6Ly9sYXJhdmVsLmNvbSI+PHN0cm9uZz5MYXJhdmVsPC9zdHJvbmc+PC9hPgo="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 714,
+                    "method": "__toString",
+                    "arguments": [],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "PGEgaHJlZj0iaHR0cHM6Ly9sYXJhdmVsLmNvbSI+PHN0cm9uZz5MYXJhdmVsPC9zdHJvbmc+PC9hPgo="
+                    }
+                },
+                {
+                    "op": "new",
+                    "id": 7,
+                    "raw": "IyBoZWxsbyB3b3JsZA==",
+                    "argument": {
+                        "type": "bytes",
+                        "raw": "IyBoZWxsbyB3b3JsZA=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 7,
+                    "method": "inlineMarkdown",
+                    "arguments": [
+                        {
+                            "key": "0",
+                            "value": {
+                                "type": "array",
+                                "entries": []
+                            }
+                        },
+                        {
+                            "key": "1",
+                            "value": {
+                                "type": "array",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "markdown-extension",
+                                            "configured": true
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "result": {
+                        "type": "stringable",
+                        "id": 1402,
+                        "raw": "IyBoZWxsbyB3b3JsZAo="
+                    }
+                }
+            ]
+        },
+        {
             "source": "scalarConstructors",
             "events": [
                 {
                     "op": "new",
-                    "id": 712,
+                    "id": 1402,
                     "raw": "",
                     "argument": null
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26201,13 +26419,13 @@
                 },
                 {
                     "op": "new",
-                    "id": 26,
+                    "id": 6,
                     "raw": "MQ==",
                     "argument": true
                 },
                 {
                     "op": "call",
-                    "id": 26,
+                    "id": 6,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26217,13 +26435,13 @@
                 },
                 {
                     "op": "new",
-                    "id": 712,
+                    "id": 1402,
                     "raw": "",
                     "argument": false
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26233,13 +26451,13 @@
                 },
                 {
                     "op": "new",
-                    "id": 26,
+                    "id": 6,
                     "raw": "MA==",
                     "argument": 0
                 },
                 {
                     "op": "call",
-                    "id": 26,
+                    "id": 6,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26249,13 +26467,13 @@
                 },
                 {
                     "op": "new",
-                    "id": 712,
+                    "id": 1402,
                     "raw": "MTIz",
                     "argument": 123
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26265,7 +26483,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 26,
+                    "id": 6,
                     "raw": "MS4yNQ==",
                     "argument": {
                         "type": "float",
@@ -26275,7 +26493,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 26,
+                    "id": 6,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26285,7 +26503,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 712,
+                    "id": 1402,
                     "raw": "MS4wRSsxNQ==",
                     "argument": {
                         "type": "float",
@@ -26295,7 +26513,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26305,7 +26523,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 26,
+                    "id": 6,
                     "raw": "MS4wRSsyMA==",
                     "argument": {
                         "type": "float",
@@ -26315,7 +26533,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 26,
+                    "id": 6,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26325,7 +26543,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 712,
+                    "id": 1402,
                     "raw": "MS4wRS01",
                     "argument": {
                         "type": "float",
@@ -26335,7 +26553,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26345,7 +26563,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 26,
+                    "id": 6,
                     "raw": "LTA=",
                     "argument": {
                         "type": "float",
@@ -26355,7 +26573,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 26,
+                    "id": 6,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26365,7 +26583,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 712,
+                    "id": 1402,
                     "raw": "c3R1Yg==",
                     "argument": {
                         "type": "bytes",
@@ -26374,7 +26592,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "value",
                     "arguments": [],
                     "result": {
@@ -26389,7 +26607,7 @@
             "events": [
                 {
                     "op": "new",
-                    "id": 26,
+                    "id": 6,
                     "raw": "cHJlZml4Og==",
                     "argument": {
                         "type": "bytes",
@@ -26398,7 +26616,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 26,
+                    "id": 6,
                     "method": "append",
                     "arguments": [
                         {
@@ -26432,13 +26650,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 714,
+                        "id": 1553,
                         "raw": "cHJlZml4OjEuMjUxLjBFKzE1MQ=="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 714,
+                    "id": 1553,
                     "method": "prepend",
                     "arguments": [
                         {
@@ -26452,13 +26670,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 53,
+                        "id": 1570,
                         "raw": "MS4wRS01cHJlZml4OjEuMjUxLjBFKzE1MQ=="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -26473,7 +26691,7 @@
             "events": [
                 {
                     "op": "new",
-                    "id": 53,
+                    "id": 1570,
                     "raw": "YWJj",
                     "argument": {
                         "type": "bytes",
@@ -26482,7 +26700,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "offsetSet",
                     "arguments": [
                         {
@@ -26501,7 +26719,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "offsetSet",
                     "arguments": [
                         {
@@ -26520,7 +26738,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "offsetGet",
                     "arguments": [
                         {
@@ -26535,7 +26753,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "offsetExists",
                     "arguments": [
                         {
@@ -26547,7 +26765,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "offsetExists",
                     "arguments": [
                         {
@@ -26559,18 +26777,18 @@
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "lower",
                     "arguments": [],
                     "result": {
                         "type": "stringable",
-                        "id": 714,
+                        "id": 1553,
                         "raw": "eGJjICB6"
                     }
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "offsetSet",
                     "arguments": [
                         {
@@ -26589,7 +26807,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 714,
+                    "id": 1553,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -26599,7 +26817,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -26609,7 +26827,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 26,
+                    "id": 6,
                     "raw": "/w==",
                     "argument": {
                         "type": "bytes",
@@ -26618,18 +26836,18 @@
                 },
                 {
                     "op": "call",
-                    "id": 26,
+                    "id": 6,
                     "method": "toBase64",
                     "arguments": [],
                     "result": {
                         "type": "stringable",
-                        "id": 717,
+                        "id": 1569,
                         "raw": "L3c9PQ=="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 717,
+                    "id": 1569,
                     "method": "fromBase64",
                     "arguments": [
                         {
@@ -26639,13 +26857,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 715,
+                        "id": 1672,
                         "raw": "/w=="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -26660,7 +26878,7 @@
             "events": [
                 {
                     "op": "new",
-                    "id": 715,
+                    "id": 1672,
                     "raw": "dmFsdWU=",
                     "argument": {
                         "type": "bytes",
@@ -26669,7 +26887,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -26688,7 +26906,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -26702,13 +26920,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 715,
+                        "id": 1672,
                         "raw": "dmFsdWU="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -26734,7 +26952,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             false
@@ -26748,13 +26966,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 715,
+                        "id": 1672,
                         "raw": "dmFsdWU="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -26773,7 +26991,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -26789,7 +27007,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -26815,7 +27033,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             false
@@ -26831,7 +27049,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -26850,7 +27068,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -26866,7 +27084,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -26892,7 +27110,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             false
@@ -26908,7 +27126,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -26927,7 +27145,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -26951,7 +27169,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -26977,7 +27195,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             false
@@ -27001,7 +27219,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -27020,7 +27238,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -27042,7 +27260,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -27068,7 +27286,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             false
@@ -27090,7 +27308,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -27109,7 +27327,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -27131,7 +27349,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -27157,7 +27375,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             false
@@ -27179,7 +27397,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -27198,7 +27416,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -27236,7 +27454,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -27262,7 +27480,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             false
@@ -27300,7 +27518,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -27319,7 +27537,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -27327,7 +27545,7 @@
                                         "events": [],
                                         "result": {
                                             "type": "stringable",
-                                            "id": 715,
+                                            "id": 1672,
                                             "raw": "dmFsdWU="
                                         }
                                     }
@@ -27337,13 +27555,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 715,
+                        "id": 1672,
                         "raw": "dmFsdWU="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenExactly",
                     "arguments": [
                         {
@@ -27369,7 +27587,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             false
@@ -27377,7 +27595,7 @@
                                         "events": [],
                                         "result": {
                                             "type": "stringable",
-                                            "id": 715,
+                                            "id": 1672,
                                             "raw": "dmFsdWU="
                                         }
                                     }
@@ -27387,13 +27605,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 715,
+                        "id": 1672,
                         "raw": "dmFsdWU="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "when",
                     "arguments": [
                         {
@@ -27405,14 +27623,14 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             }
                                         ],
                                         "events": [
                                             {
                                                 "op": "call",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "method": "contains",
                                                 "arguments": [
                                                     {
@@ -27440,7 +27658,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -27448,19 +27666,19 @@
                                         "events": [
                                             {
                                                 "op": "call",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "method": "upper",
                                                 "arguments": [],
                                                 "result": {
                                                     "type": "stringable",
-                                                    "id": 718,
+                                                    "id": 1687,
                                                     "raw": "VkFMVUU="
                                                 }
                                             }
                                         ],
                                         "result": {
                                             "type": "stringable",
-                                            "id": 718,
+                                            "id": 1687,
                                             "raw": "VkFMVUU="
                                         }
                                     }
@@ -27470,13 +27688,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 718,
+                        "id": 1687,
                         "raw": "VkFMVUU="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "whenContains",
                     "arguments": [
                         {
@@ -27495,7 +27713,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "raw": "dmFsdWU="
                                             },
                                             true
@@ -27503,7 +27721,7 @@
                                         "events": [
                                             {
                                                 "op": "call",
-                                                "id": 715,
+                                                "id": 1672,
                                                 "method": "offsetSet",
                                                 "arguments": [
                                                     {
@@ -27529,13 +27747,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 715,
+                        "id": 1672,
                         "raw": "VmFsdWU="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 715,
+                    "id": 1672,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -27550,7 +27768,7 @@
             "events": [
                 {
                     "op": "new",
-                    "id": 717,
+                    "id": 1569,
                     "raw": "bmVzdGVk",
                     "argument": {
                         "type": "bytes",
@@ -27559,7 +27777,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 718,
+                    "id": 1687,
                     "raw": "Zm9v",
                     "argument": {
                         "type": "bytes",
@@ -27568,7 +27786,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 718,
+                    "id": 1687,
                     "method": "pipe",
                     "arguments": [
                         {
@@ -27580,7 +27798,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 718,
+                                                "id": 1687,
                                                 "raw": "Zm9v"
                                             }
                                         ],
@@ -27593,13 +27811,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 712,
+                        "id": 1402,
                         "raw": ""
                     }
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -27609,7 +27827,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 712,
+                    "id": 1402,
                     "raw": "Zm9v",
                     "argument": {
                         "type": "bytes",
@@ -27618,7 +27836,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "pipe",
                     "arguments": [
                         {
@@ -27630,7 +27848,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 712,
+                                                "id": 1402,
                                                 "raw": "Zm9v"
                                             }
                                         ],
@@ -27643,13 +27861,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 713,
+                        "id": 1575,
                         "raw": ""
                     }
                 },
                 {
                     "op": "call",
-                    "id": 713,
+                    "id": 1575,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -27659,7 +27877,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 713,
+                    "id": 1575,
                     "raw": "Zm9v",
                     "argument": {
                         "type": "bytes",
@@ -27668,7 +27886,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 713,
+                    "id": 1575,
                     "method": "pipe",
                     "arguments": [
                         {
@@ -27680,7 +27898,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 713,
+                                                "id": 1575,
                                                 "raw": "Zm9v"
                                             }
                                         ],
@@ -27693,13 +27911,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 53,
+                        "id": 1570,
                         "raw": "MA=="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -27709,7 +27927,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 53,
+                    "id": 1570,
                     "raw": "Zm9v",
                     "argument": {
                         "type": "bytes",
@@ -27718,7 +27936,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 53,
+                    "id": 1570,
                     "method": "pipe",
                     "arguments": [
                         {
@@ -27730,7 +27948,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 53,
+                                                "id": 1570,
                                                 "raw": "Zm9v"
                                             }
                                         ],
@@ -27747,13 +27965,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 718,
+                        "id": 1687,
                         "raw": "MS4yNQ=="
                     }
                 },
                 {
                     "op": "call",
-                    "id": 718,
+                    "id": 1687,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -27763,7 +27981,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 718,
+                    "id": 1687,
                     "raw": "Zm9v",
                     "argument": {
                         "type": "bytes",
@@ -27772,7 +27990,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 718,
+                    "id": 1687,
                     "method": "pipe",
                     "arguments": [
                         {
@@ -27784,7 +28002,7 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 718,
+                                                "id": 1687,
                                                 "raw": "Zm9v"
                                             }
                                         ],
@@ -27800,13 +28018,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 712,
+                        "id": 1402,
                         "raw": "YmFy"
                     }
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "__toString",
                     "arguments": [],
                     "result": {
@@ -27816,7 +28034,7 @@
                 },
                 {
                     "op": "new",
-                    "id": 712,
+                    "id": 1402,
                     "raw": "Zm9v",
                     "argument": {
                         "type": "bytes",
@@ -27825,7 +28043,7 @@
                 },
                 {
                     "op": "call",
-                    "id": 712,
+                    "id": 1402,
                     "method": "pipe",
                     "arguments": [
                         {
@@ -27837,14 +28055,14 @@
                                         "arguments": [
                                             {
                                                 "type": "stringable",
-                                                "id": 712,
+                                                "id": 1402,
                                                 "raw": "Zm9v"
                                             }
                                         ],
                                         "events": [],
                                         "result": {
                                             "type": "stringable",
-                                            "id": 717,
+                                            "id": 1569,
                                             "raw": "bmVzdGVk"
                                         }
                                     }
@@ -27854,13 +28072,13 @@
                     ],
                     "result": {
                         "type": "stringable",
-                        "id": 713,
+                        "id": 1575,
                         "raw": "bmVzdGVk"
                     }
                 },
                 {
                     "op": "call",
-                    "id": 713,
+                    "id": 1575,
                     "method": "__toString",
                     "arguments": [],
                     "result": {

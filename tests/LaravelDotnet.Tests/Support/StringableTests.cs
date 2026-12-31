@@ -85,6 +85,12 @@ public sealed class StringableTests
                     return Decode(invocation.GetProperty("result"));
                 });
             }
+            if (type == "markdown-extension")
+            {
+                var extension = new RecordingMarkdownExtension();
+                callbackChecks.Add(() => { Assert.Equal(node.GetProperty("configured").GetBoolean(), extension.Configured); Assert.Equal(1, extension.ParserCalls); Assert.Equal(1, extension.RendererCalls); });
+                return extension;
+            }
             if (type == "float") return System.Buffers.Binary.BinaryPrimitives.ReadDoubleLittleEndian(Convert.FromBase64String(node.GetProperty("bits").GetString()!));
             if (type == "bytes")
             {
@@ -236,6 +242,15 @@ public sealed class StringableTests
             return array;
         }
         return Convert.ChangeType(value, target, CultureInfo.InvariantCulture);
+    }
+
+    private sealed class RecordingMarkdownExtension : Markdig.IMarkdownExtension
+    {
+        internal bool Configured => ParserCalls > 0;
+        internal int ParserCalls { get; private set; }
+        internal int RendererCalls { get; private set; }
+        public void Setup(Markdig.MarkdownPipelineBuilder pipeline) => ParserCalls++;
+        public void Setup(Markdig.MarkdownPipeline pipeline, Markdig.Renderers.IMarkdownRenderer renderer) => RendererCalls++;
     }
 
     private sealed class DerivedStringable(ReadOnlySpan<byte> value) : Stringable(value)
