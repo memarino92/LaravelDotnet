@@ -78,6 +78,24 @@ By default an addressed parent includes its full value, including children witho
 
 Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
 
+## Authorization rule objects
+
+`CanValidationRule` works directly in native declaration arrays and fluent file policies:
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["photo"] = ["required", "file", new CanValidationRule(gate, "select-photo")],
+    ["company"] = [new CanValidationRule(gate, "select", typeof(Company), model)]
+});
+```
+
+The Gate receives configured arguments followed by the original native subject. Models, dates, stringable objects and uploads retain their types and identity; authorization does not inspect object properties, stringify subjects or read upload streams. Configured argument containers are copied when the rule is created, while native leaves and the Gate remain live references. Each validation run resolves the Gate's current principal and policy state. Typed policies, guest permissions and before/after hooks follow the existing Gate behavior.
+
+As in Laravel, PHP-falsey arguments are removed before authorization: null, false, numeric zero, `"0"`, empty strings and empty containers. The remaining arguments keep their order in the .NET list. The rule is nonimplicit and respects missing, blank, nullable, required and bail guards. Denial returns a validation error with status 422 in the HTTP filter; policy denial details are not included in its canonical message. `Safe` and `Validated` retain authorized native objects. Registered `ToJsonRule()` callbacks also receive native subjects when used with `FileValidator`.
+
+Native authorization messages follow Laravel's class-rule lookup order: `attribute.<full rule class>`, `<full rule class>`, an attribute-only message, then `attribute.can` for fields whose declared type is not a file. Use `typeof(CanValidationRule).FullName` for the .NET class key, including wildcard attributes such as `photos.*.<full rule class>`. The short `attribute.can` alias is ignored for uploads unless numeric/array rules change the declared message type. Replacers use `can` and receive no parameters. JSON-only registration retains its existing canonical message behavior.
+
 ## Array rule objects
 
 Use `ArrayValidationRule` directly in native declaration arrays to allow particular keys and constrain the number of items:
@@ -700,3 +718,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `native-scalar-builders` contains 3,152 native validation cases and 107 string observations. It executes every method in the pinned numeric, string and date builder tests, retaining their 30 validation assertions and 98 string conversions, then validates distinct observed fluent call chains against native values, uploads, guards and wildcard groups. A frozen reference clock makes relative helpers deterministic. The exporter verifies the installed builders and rule parser against their pinned hashes. API/HTTP/package checks cover construction snapshots, numeric size metadata, formatted date references, pipe expansion and retained upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-scalar-builders -Check` using the pinned runtime.
 
 `array-builder` contains 5,117 validation/conversion-error cases, 36 validated-output cases and 77 string observations. It replays every pinned array builder method, retaining all 17 validation assertions and 17 string conversions. Matrices cover allowed keys, keyed collections, enums, scalar/array/upload values, guards, wildcard groups, count constraints and pruning. PHP non-stringable size errors map to `InvalidOperationException`; intentional array-to-string key warnings are captured. API/HTTP/package checks verify snapshots, multipart group limits, upload identity and size-message type precedence. Regenerate with `tools/fixtures.ps1 -Suite array-builder -Check` using the pinned runtime.
+
+`native-can` contains 4,275 reference validation and Gate-argument cases, including all three original validation tests and their callback/message assertions. The replay loads hash-pinned Laravel Access sources against the locked support/contracts runtime, with a thin `resolve` shim for container lookup. It records actual Gate after-hook results and argument values across user/guest modes, allow/deny/unknown abilities, falsey filtering, native objects/uploads, guards, wildcard labels and short/full-class message precedence. PHP class message keys map to the full .NET rule type, and sparse argument indices become ordered .NET lists. API/HTTP/package checks verify policy subject identity, current-user refresh, canonical replacers, private denial details and unchanged upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-can -Check` using the pinned runtime.

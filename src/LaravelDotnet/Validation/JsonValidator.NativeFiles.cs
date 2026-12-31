@@ -82,7 +82,7 @@ public sealed partial class JsonValidator
     private static bool HasPresenceReferences(Rule kind) => kind is Rule.RequiredWith or Rule.RequiredWithAll or Rule.RequiredWithout or Rule.RequiredWithoutAll
         or Rule.PresentWith or Rule.PresentWithAll or Rule.MissingWith or Rule.MissingWithAll or Rule.Prohibits;
     private static string FormatNativeFailure(string name, string fallback, string?[] parameters, object? nativeValue,
-        Field source, string[] path, JsonElement value, ValidationRun run)
+        Field source, string[] path, JsonElement value, ValidationRun run, string? messageClass = null)
     {
         var kind = name switch { "required" => Rule.Required, "present" => Rule.Present, "filled" => Rule.Filled, "missing" => Rule.Missing, "prohibited" => Rule.Prohibited, "extensions" => Rule.Extensions, "mimes" => Rule.Mimes, "mimetypes" => Rule.Mimetypes, "image" => Rule.Image, "dimensions" => Rule.Dimensions, "encoding" => Rule.Encoding, "min" or "max" or "size" or "between" => Rule.SizeCheck, _ => Rule.File };
         kind = name switch
@@ -141,7 +141,7 @@ public sealed partial class JsonValidator
             Name: name, MessageParameters: parameters);
         var numeric = source.Numeric || comparison && NativeNumeric(FilePolicy.NativePlain(nativeValue));
         var field = new Field(source.Path, nativeValue is IFormFile ? [new Check(Rule.File)] : source.Rules, false, numeric, source.Array);
-        return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true);
+        return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true, messageClass: messageClass);
     }
     internal static string[] ParseFileParameters(string text) => ParseChoiceFields(text).Select(value => value ?? "").ToArray();
     internal static string?[] ParseNativeCustomParameters(string text) => ParseChoiceFields(text);

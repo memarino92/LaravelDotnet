@@ -781,6 +781,19 @@
         "src/Illuminate/Validation/Rules/ArrayRule.php": "701055d218b88cf07ba2cc45a18cc1ddacd71f6db162955f1385a237e18e7f06",
         "tests/Validation/ValidationArrayRuleTest.php": "fe32cfd61e26380d76f7f296eadf0c6ba1f199dc8c0305cd383af6faf352ace7"
       }
+    },
+    "native-can": {
+      "reference": true,
+      "exporter": "export-native-can.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Auth/Access/Gate.php": "5e3fde80482ba0142c684355e3b17292da7b58a8303a1e1bfd0c6446aa6ec571",
+        "src/Illuminate/Auth/Access/Response.php": "d9dd2ec757621a82f51e022eb126dffd2082703959662e1a00b56166083fef13",
+        "src/Illuminate/Auth/Access/HandlesAuthorization.php": "1679ad4c0214015d43a3c19643aca874230da67f732f99a09925965ff1019e7c",
+        "src/Illuminate/Auth/Access/AuthorizationException.php": "f6e5d5d5ce5c02970e730965e8b747e78a5d7a4364db61bab5aec44a73a85f60",
+        "tests/Validation/ValidationRuleCanTest.php": "f8f0113c831ea0dd7d10e9e910d49d420857afa3adf63c024ac2b8a69c70bacb",
+        "src/Illuminate/Validation/Rules/Can.php": "91109aa53302ff93baa914ffd1081bcd54e59048bdf21155bc02175be930d835"
+      }
     }
   }
 }

@@ -5,7 +5,7 @@ using LaravelDotnet.Support;
 namespace LaravelDotnet.Validation;
 
 /// <summary>Authorizes a submitted value using an existing Gate ability or policy.</summary>
-public sealed class CanValidationRule
+public sealed class CanValidationRule : INativeValidationRule
 {
     private readonly Gate gate;
     private readonly string ability;
@@ -28,9 +28,11 @@ public sealed class CanValidationRule
         return gate.Allows(ability, arguments.Append(value).Where(Arr.Truthy).ToArray());
     }
 
-    /// <summary>Creates a nonimplicit JSON rule with the canonical can message name.</summary>
+    /// <summary>Creates a nonimplicit validation callback preserving native subjects and the canonical can message name.</summary>
     public JsonValidationRule ToJsonRule() => new(context =>
     {
-        if (!Passes(context.Value)) context.Fail("The :attribute field contains an unauthorized value.");
-    }) { MessageName = "can" };
+        if (!Passes(context.NativeInput is null ? context.Value : context.NativeValue)) context.Fail("The :attribute field contains an unauthorized value.");
+    }) { MessageName = "can", NativeMessageClass = typeof(CanValidationRule).FullName };
+
+    JsonValidationRule INativeValidationRule.SnapshotNativeRule() => ToJsonRule();
 }
