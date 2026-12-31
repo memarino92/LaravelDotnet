@@ -11,7 +11,7 @@ $depth = 0;
 function native($value) {
     if ($value instanceof \Illuminate\Support\Stringable) return ['type' => 'stringable', 'id' => spl_object_id($value), 'raw' => base64_encode($value instanceof ObservedStringable ? $value->referenceBytes() : (string) $value)];
     if (is_string($value)) return ['type' => 'bytes', 'raw' => base64_encode($value)];
-    if (is_float($value)) return ['type' => 'float', 'value' => $value];
+    if (is_float($value)) return ['type' => 'float', 'value' => is_finite($value) ? $value : (string) $value, 'bits' => base64_encode(pack('e', $value))];
     if ($value instanceof \Illuminate\Support\Collection || is_array($value)) {
         $entries = [];
         foreach ($value as $key => $item) $entries[] = ['key' => (string) $key, 'value' => native($item)];
@@ -93,7 +93,7 @@ $replay = $argv[1].'/ReplayStringableTest.php';
 file_put_contents($replay, str_replace('use Illuminate\\Support\\Stringable;', 'use LaravelDotnetReference\\ObservedStringable as Stringable;', file_get_contents($argv[1].'/SupportStringableTest.php')));
 require $replay;
 $methods = ['testIsAscii', 'testIsUrl', 'testIsUuid', 'testIsUlid', 'testIsJson', 'testIsEmpty', 'testIsNotEmpty', 'testCounted', 'testPluralStudly', 'testPluralPascal', 'testTake', 'testTrim', 'testLtrim', 'testRtrim', 'testCanBeLimitedByWords', 'testUcwords', 'testDedup', 'testUcsplitOnStringable', 'testTrimmedOnlyWhereNecessary', 'testTitle', 'testHeadline', 'testApa', 'testLcfirst', 'testUcfirst', 'testConvertCase', 'testWordWrap', 'testPlural', 'testSingular', 'testWithoutWordsDoesntProduceError', 'testNewLine', 'testStartsWith', 'testDoesntStartWith', 'testEndsWith', 'testDoesntEndWith', 'testExcerpt', 'testBefore', 'testBeforeLast', 'testBetween', 'testBetweenFirst', 'testAfter', 'testAfterLast', 'testContains', 'testContainsAll', 'testDoesntContain', 'testSquish', 'testStart', 'testFinish', 'testIs', 'testIsWithMultilineStrings', 'testKebab', 'testChopStart', 'testChopEnd', 'testLower', 'testUpper', 'testLimit', 'testLength', 'testReplace', 'testReplaceArray', 'testReplaceFirst', 'testReplaceStart', 'testReplaceLast', 'testReplaceEnd', 'testRemove', 'testReverse', 'testSnake', 'testStudly', 'testPascal', 'testCamel', 'testCharAt', 'testSubstr', 'testSwap', 'testSubstrCount', 'testPosition', 'testSubstrReplace', 'testPadBoth', 'testPadLeft', 'testPadRight', 'testJsonSerialize', 'testMask', 'testRepeat', 'testWordCount', 'testWrap', 'testUnwrap', 'testGet', 'testExactly', 'testInitials', 'testNumbers', 'testArrayAccess', 'testToBase64', 'testFromBase64'];
-$methods = [...$methods, 'testIsBlank', 'testIsNotBlank', 'testIsMatch', 'testTest', 'testUnless', 'testWhenContains', 'testWhenContainsAll', 'testWhenEndsWith', 'testWhenDoesntEndWith', 'testWhenExactly', 'testWhenNotExactly', 'testWhenIs', 'testWhenIsAscii', 'testWhenIsUuid', 'testWhenIsUlid', 'testWhenTest', 'testWhenStartsWith', 'testWhenDoesntStartWith', 'testWhenEmpty', 'testWhenNotEmpty', 'testWhenFalse', 'testWhenTrue', 'testUnlessTruthy', 'testUnlessFalsy', 'testPipe', 'testTap'];
+$methods = [...$methods, 'testIsBlank', 'testIsNotBlank', 'testIsMatch', 'testTest', 'testUnless', 'testWhenContains', 'testWhenContainsAll', 'testWhenEndsWith', 'testWhenDoesntEndWith', 'testWhenExactly', 'testWhenNotExactly', 'testWhenIs', 'testWhenIsAscii', 'testWhenIsUuid', 'testWhenIsUlid', 'testWhenTest', 'testWhenStartsWith', 'testWhenDoesntStartWith', 'testWhenEmpty', 'testWhenNotEmpty', 'testWhenFalse', 'testWhenTrue', 'testUnlessTruthy', 'testUnlessFalsy', 'testPipe', 'testTap', 'testToInteger', 'testToFloat', 'testBooleanMethod'];
 $cases = [];
 foreach ($methods as $name) {
     $trace = [];
@@ -132,9 +132,30 @@ foreach ([null, false, 0, 1.25, 'bar', new ObservedStringable('nested')] as $res
     (string) (new ObservedStringable('foo'))->pipe(fn($text) => $result);
 }
 $cases[] = ['source' => 'pipeResultMatrix', 'events' => $trace];
+$conversions = [];
+function conversion($kind, $bytes, $base = 10) {
+    $text = new \Illuminate\Support\Stringable($bytes);
+    $result = match ($kind) {
+        'integer' => (string) $text->toInteger($base),
+        'float' => base64_encode(pack('e', $text->toFloat())),
+        'boolean' => $text->toBoolean() ? 'true' : 'false',
+    };
+    $GLOBALS['conversions'][] = ['kind' => $kind, 'raw' => base64_encode($bytes), 'base' => $base, 'result' => $result];
+}
+$inputs = ['', '0', '-0', '+0', '123', '-123', '+123', '078', '09', '0xff', '-0Xff', '+0x10', '0x', '0xG', '0b101', '-0B101', '0b2', '0o77', '077', '1e3', '1.9e2', '1e', '1e+', '.6', '-.6', '1_000', '1ab', 'zZ', 'true', " \t\n\r\v\f123", '9223372036854775807', '9223372036854775808', '-9223372036854775808', '-9223372036854775809', '18446744073709551616', '9223372036854775807.0', '1e1000', '-1e1000', "12\x0034", "\xff12", "12\xff34", '１２３'];
+foreach ($inputs as $input) foreach ([-2147483648, ...range(-1, 38), 2147483647] as $base) conversion('integer', $input, $base);
+foreach ([...$inputs, '-0.0', '-0e0', '1.7976931348623157e308', '1.7976931348623159e308', '2.2250738585072011e-308', '4.9406564584124654e-324', '2.4703282292062327e-324', '-1e-9999', 'nan', 'NAN', 'INF', '-Infinity'] as $input) conversion('float', $input);
+foreach (['', '1', '0', 'true', 'TrUe', 'false', 'on', 'ON', 'off', 'yes', 'YeS', 'no', '2', '1.0', ' true ', "\ftrue\f", "\0true", 'trué'] as $input) conversion('boolean', $input);
+for ($byte = 0; $byte < 256; $byte++) {
+    foreach ([chr($byte).'12', '1'.chr($byte).'2', '12'.chr($byte)] as $input) {
+        foreach ([0, 2, 10, 16] as $base) conversion('integer', $input, $base);
+        conversion('float', $input);
+    }
+    foreach ([chr($byte).'TrUe', 'Tr'.chr($byte).'Ue', 'TrUe'.chr($byte)] as $input) conversion('boolean', $input);
+}
 $declared = [];
 foreach ((new \ReflectionClass(\Illuminate\Support\Stringable::class))->getMethods(\ReflectionMethod::IS_PUBLIC) as $method)
     if (basename($method->getFileName()) === 'Stringable.php') $declared[] = $method->getName();
 sort($declared);
 restore_error_handler();
-file_put_contents($argv[2], json_encode(['originalMethods' => $methods, 'declaredMethods' => $declared, 'phpEol' => base64_encode(PHP_EOL), 'cases' => $cases], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2], json_encode(['originalMethods' => $methods, 'declaredMethods' => $declared, 'phpEol' => base64_encode(PHP_EOL), 'cases' => $cases, 'scalarConversions' => $conversions], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n");

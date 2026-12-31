@@ -23,6 +23,21 @@ PHP strings contain bytes. This facade preserves that representation, including 
 
 `IsBlank` uses PHP's ASCII trim characters, so a nonbreaking space is not blank. `Exactly` compares bytes against another Stringable, a string or a byte array; other values do not compare equal.
 
+## Scalar conversions
+
+`ToInteger(int base = 10)` returns a signed 64-bit `long`. Base 10 accepts a leading numeric prefix, including decimal fractions and exponents, then truncates toward zero. Other bases accept digits through base 36 and stop at the first invalid byte. Base 0 detects hexadecimal (`0x`), binary (`0b`) and leading-zero octal forms; explicit bases 2 and 16 also accept their prefixes. Integer overflow saturates to the 64-bit bounds. Invalid bases return zero, matching PHP. A decimal numeric prefix that parses as an infinite floating-point value converts to zero.
+
+`ToFloat()` returns a `double` from the leading numeric prefix. It preserves negative zero, subnormal values and floating-point overflow to infinity. Nonnumeric input converts to zero. Both numeric conversions operate on the stored bytes and do not require valid UTF-8.
+
+`ToBoolean()` accepts the case-insensitive ASCII tokens `1`, `true`, `on` and `yes`, with optional surrounding spaces, tabs, carriage returns, line feeds or vertical tabs. Other values return false; form feeds and null bytes are not ignored. This follows PHP's boolean filter rather than general PHP truthiness. Conversions leave the stored bytes unchanged.
+
+```csharp
+long decimalValue = Str.Of("1.9e2 trailing").ToInteger(); // 190
+long hexValue = Str.Of("0xff").ToInteger(0); // 255
+double fraction = Str.Of(".6 tail").ToFloat(); // 0.6
+bool enabled = Str.Of(" YeS ").ToBoolean(); // true
+```
+
 ## JSON and extensions
 
 The default System.Text.Json converter writes a JSON string, including when the value is nested in arrays or objects. `ToJson()` and `JsonSerialize()` also expose the string value. Malformed UTF-8 cannot be serialized as JSON. Deserialization accepts JSON strings; null follows the serializer's reference-type handling.
@@ -45,8 +60,8 @@ Subclasses can override `protected virtual Stringable New(ReadOnlySpan<byte> byt
 
 ## Reference coverage and generation
 
-The `stringable` fixture replays 116 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
+The `stringable` fixture replays 119 complete methods from the pinned Laravel `SupportStringableTest.php`, recording actual calls, byte results and object identity. Callback traces record which delegate ran, its input values, nested string operations and return value. Additional scenarios cover scalar construction and concatenation, byte offsets, independent copies, resolved conditions and null/falsy callback results. Scalar conversion matrices cover bases, integer boundaries, floating-point bit patterns and every possible byte. Floating-point traces preserve the IEEE 754 bits, including signed zero and infinities. CLR integration tests cover JSON, subclass factories, macros, fluent conditionals, callback failures and iterator disposal.
 
 Run `python tools/generate-stringable.py` to regenerate the typed forwarding methods and PHP observation inventory; `--check` verifies both without editing. The local PR completion gate runs this deterministic check. Regenerate or verify reference traces with `./tools/fixtures.ps1 -Suite stringable [-Check]` using the pinned reference runtime.
 
-Additional conversions, HTML/URI/date operations, transliteration, Markdown and cipher helpers remain to be ported. The fixture's declared-method inventory preserves the upstream surface for subsequent work.
+HTML/URI/date operations, transliteration, Markdown and cipher helpers remain to be ported. The fixture's declared-method inventory preserves the upstream surface for subsequent work.

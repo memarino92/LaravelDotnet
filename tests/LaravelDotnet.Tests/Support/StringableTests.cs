@@ -10,6 +10,29 @@ namespace LaravelDotnet.Tests.Support;
 
 public sealed class StringableTests
 {
+    public static IEnumerable<object[]> ScalarConversions()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "stringable.json")));
+        foreach (var row in fixture.RootElement.GetProperty("scalarConversions").EnumerateArray())
+            yield return [row.GetProperty("kind").GetString()!, row.GetProperty("raw").GetString()!, row.GetProperty("base").GetInt32(), row.GetProperty("result").GetString()!];
+    }
+
+    [Theory]
+    [MemberData(nameof(ScalarConversions))]
+    public void ScalarConversionsMatchThePinnedRuntime(string kind, string raw, int numberBase, string expected)
+    {
+        var bytes = Convert.FromBase64String(raw);
+        var text = new Stringable(bytes.AsSpan());
+        switch (kind)
+        {
+            case "integer": Assert.Equal(long.Parse(expected, CultureInfo.InvariantCulture), text.ToInteger(numberBase)); break;
+            case "float": Assert.Equal(System.Buffers.Binary.BinaryPrimitives.ReadInt64LittleEndian(Convert.FromBase64String(expected)), BitConverter.DoubleToInt64Bits(text.ToFloat())); break;
+            case "boolean": Assert.Equal(expected == "true", text.ToBoolean()); break;
+            default: throw new InvalidOperationException("Unknown conversion.");
+        }
+        Assert.Equal(bytes, text.ToBytes());
+    }
+
     public static IEnumerable<object[]> ReferenceCases()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "stringable.json")));
@@ -62,7 +85,7 @@ public sealed class StringableTests
                     return Decode(invocation.GetProperty("result"));
                 });
             }
-            if (type == "float") return node.GetProperty("value").GetDouble();
+            if (type == "float") return System.Buffers.Binary.BinaryPrimitives.ReadDoubleLittleEndian(Convert.FromBase64String(node.GetProperty("bits").GetString()!));
             if (type == "bytes")
             {
                 var bytes = Bytes(node);
@@ -85,7 +108,7 @@ public sealed class StringableTests
             if (expected.ValueKind is JsonValueKind.True or JsonValueKind.False) { Assert.Equal(expected.GetBoolean(), actual); return; }
             if (expected.ValueKind == JsonValueKind.Number) { Assert.Equal(expected.GetInt64(), Convert.ToInt64(actual, CultureInfo.InvariantCulture)); return; }
             var type = expected.GetProperty("type").GetString();
-            if (type == "float") { Assert.Equal(expected.GetProperty("value").GetDouble(), Convert.ToDouble(actual, CultureInfo.InvariantCulture)); return; }
+            if (type == "float") { Assert.Equal(System.Buffers.Binary.BinaryPrimitives.ReadInt64LittleEndian(Convert.FromBase64String(expected.GetProperty("bits").GetString()!)), BitConverter.DoubleToInt64Bits(Assert.IsType<double>(actual))); return; }
             if (type is "bytes" or "stringable")
             {
                 var bytes = actual switch { Stringable text => text.ToBytes(), string text => Encoding.UTF8.GetBytes(text), byte[] raw => raw, byte value => new[] { value }, _ => throw new InvalidOperationException("Unexpected byte result.") };

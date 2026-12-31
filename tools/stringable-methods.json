@@ -430,5 +430,17 @@
   {
     "method": "Tap",
     "php": "tap"
+  },
+  {
+    "method": "ToInteger",
+    "php": "toInteger"
+  },
+  {
+    "method": "ToFloat",
+    "php": "toFloat"
+  },
+  {
+    "method": "ToBoolean",
+    "php": "toBoolean"
   }
 ]
