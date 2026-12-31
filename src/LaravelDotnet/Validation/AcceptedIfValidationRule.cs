@@ -4,8 +4,8 @@
 namespace LaravelDotnet.Validation;
 
 /// <summary>Creates a accepted_if rule with parameters preserved independently of its legacy string form.</summary>
-public sealed class AcceptedIfValidationRule(string anotherField, params object?[] values) : ParameterizedValidationRule
+public sealed class AcceptedIfValidationRule(string anotherField, params object?[]? values) : ParameterizedValidationRule
 {
-    private readonly object?[] parameters = NativeRuleDeclaration.Capture(values).Select(value => NativeRuleDeclaration.ConditionalParameter(value, jsonNumbers: true)).ToArray();
+    private readonly object?[] parameters = NativeRuleDeclaration.Capture(values ?? [null]).Select(value => NativeRuleDeclaration.ConditionalParameter(value, jsonNumbers: true)).ToArray();
     public override IReadOnlyList<object?> ToArray() => ["accepted_if", anotherField, .. parameters];
 }

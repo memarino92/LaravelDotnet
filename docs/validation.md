@@ -262,6 +262,26 @@ Build membership declarations with `new InRule("draft", "published").ToString()`
 
 `RequiredUnlessRule`, `ProhibitedUnlessRule`, and `ExcludeUnlessRule` emit those same declarations when the condition is false. `new RequiredUnlessRule((bool?)null)` emits `required`; null means a false condition for both required builders. The inverse builders use the same conversion timing and callback guards as the `If` variants. [Laravel inverse conditional builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRequiredUnlessRuleTest.php)
 
+`Rule` supplies Laravel-style factories for simple declarations, conditional and field-list builders, and scalar policies:
+
+```csharp
+var rules = new Dictionary<string, object[]>
+{
+    ["link"] = [Rule.Required(), Rule.Url().Protocols("https")],
+    ["address"] = [Rule.Ip().Version(6)],
+    ["id"] = [Rule.Uuid().Version(4)],
+    ["zone"] = [Rule.Timezone(new[] { "per_country", "US" })],
+    ["code"] = [Rule.Regex("/^(foo|bar)$/i"), Rule.NotRegex("/forbidden/")],
+    ["ready"] = [Rule.Boolean(strict: true)],
+    ["terms"] = [Rule.AcceptedIf("mode", "publish,now")]
+};
+var validator = new JsonValidator(rules);
+```
+
+Simple factories return strings: `Accepted`, `ActiveUrl`, `Base64`, `Bail`, `Boolean`, `Declined`, `Exclude`, `Filled`, `HexColor`, `Json`, `List`, `MacAddress`, `Missing`, `Nullable`, `Present`, `Prohibited`, `Required`, `Sometimes` and `Ulid`. `Boolean()` accepts Laravel's boolean-compatible values; `Boolean(strict: true)` accepts only native/JSON booleans. `IpAddressValidationRule.Version` accepts 4 or 6 and rejects unsupported versions. `UuidValidationRule.Version` preserves integer or string version parameters, including zero, `nil` and `max`. `UrlValidationRule.Protocols` replaces and captures its protocol list. `TimezoneValidationRule` accepts parameter lists; the `Rule.Timezone` factory accepts one optional collection, with null selecting the default group.
+
+`Rule.Regex` and `Rule.NotRegex` return `PcreRegexValidationRule`, which keeps the complete PHP-delimited pattern as one rule, including alternation pipes and commas. It uses the existing PCRE2 backend. The separate `RegexValidationRule` API continues to accept .NET regular expressions. Scalar builders work in direct declarations, arrays, conditions and per-item factories. The `scalar-rule-factories` fixture replays the original simple-factory and strict-boolean methods, then compares scalar builder arrays, strings, validation errors and native validated output against the pinned PHP runtime.
+
 Parameterized builders keep their rule name and parameters in `IParameterizedValidationRule.ToArray()`. Both validators consume that array directly, including inside `ConditionalValidationRules` and per-item factories. Commas, quotes, backslashes and pipe characters in field names or comparison values remain literal; `ToString()` supplies Laravel's legacy display form.
 
 ```csharp

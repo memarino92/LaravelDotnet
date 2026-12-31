@@ -18,8 +18,13 @@ public sealed partial class JsonValidator
         public static TimezoneRule Parse(string? arguments)
         {
             var parameters = arguments is null ? [] : ParseChoiceFields(arguments);
-            var group = parameters.Length == 0 ? "ALL" : (parameters[0] ?? "ALL").ToUpperInvariant();
-            var country = parameters.Length > 1 ? parameters[1]?.ToUpperInvariant() : null;
+            return FromParameters(parameters);
+        }
+
+        internal static TimezoneRule FromParameters(IReadOnlyList<string?> parameters)
+        {
+            var group = parameters.Count == 0 ? "ALL" : (parameters[0] ?? "ALL").ToUpperInvariant();
+            var country = parameters.Count > 1 ? parameters[1]?.ToUpperInvariant() : null;
             if (group is not ("ALL" or "ALL_WITH_BC" or "PER_COUNTRY") && !Regions.Contains(group))
                 throw new ArgumentException($"Unknown timezone group [{group}].");
             if (group == "PER_COUNTRY" && country?.Length != 2)

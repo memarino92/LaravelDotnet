@@ -4,8 +4,8 @@
 namespace LaravelDotnet.Validation;
 
 /// <summary>Creates a missing_if rule with parameters preserved independently of its legacy string form.</summary>
-public sealed class MissingIfValidationRule(string anotherField, params object?[] values) : ParameterizedValidationRule
+public sealed class MissingIfValidationRule(string anotherField, params object?[]? values) : ParameterizedValidationRule
 {
-    private readonly object?[] parameters = NativeRuleDeclaration.Capture(values).Select(value => NativeRuleDeclaration.ConditionalParameter(value, jsonNumbers: false)).ToArray();
+    private readonly object?[] parameters = NativeRuleDeclaration.Capture(values ?? [null]).Select(value => NativeRuleDeclaration.ConditionalParameter(value, jsonNumbers: false)).ToArray();
     public override IReadOnlyList<object?> ToArray() => ["missing_if", anotherField, .. parameters];
 }
