@@ -35,7 +35,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     stale = []
-    hosts = [("Rule", "Validation", "static ", False), ("Str", "Support", "static ", False), ("Arr", "Support", "static ", False), ("Collection", "Support", "", True), ("LazyCollection", "Support", "sealed ", True), ("Stringable", "Support", "", True)]
+    hosts = [("Rule", "Validation", "static ", False), ("Str", "Support", "static ", False), ("Arr", "Support", "static ", False), ("Collection", "Support", "", True), ("LazyCollection", "Support", "sealed ", True), ("Stringable", "Support", "", True), ("UriValue", "Support", "", True)]
     for name, area, modifier, instance in hosts:
         path = ROOT / f"src/LaravelDotnet/{area}/{name}.Macros.cs"
         expected = declaration(name, area, modifier, instance)

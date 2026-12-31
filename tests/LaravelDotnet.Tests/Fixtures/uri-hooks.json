@@ -1,0 +1,2459 @@
+{
+    "originalMethods": [
+        "test_macroable"
+    ],
+    "cases": [
+        {
+            "kind": "macro",
+            "source": "test_macroable",
+            "events": [
+                {
+                    "op": "new",
+                    "id": 7,
+                    "input": "aHR0cHM6Ly9sYXJhdmVsLmNvbS8=",
+                    "snapshot": {
+                        "authority": {
+                            "type": "bytes",
+                            "raw": "bGFyYXZlbC5jb20="
+                        },
+                        "scheme": {
+                            "type": "bytes",
+                            "raw": "aHR0cHM="
+                        },
+                        "user": null,
+                        "password": null,
+                        "host": {
+                            "type": "bytes",
+                            "raw": "bGFyYXZlbC5jb20="
+                        },
+                        "port": null,
+                        "origin": {
+                            "type": "bytes",
+                            "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbQ=="
+                        },
+                        "path": {
+                            "type": "bytes",
+                            "raw": "Lw=="
+                        },
+                        "pathSegments": {
+                            "type": "collection",
+                            "entries": []
+                        },
+                        "fragment": null,
+                        "value": {
+                            "type": "bytes",
+                            "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS8="
+                        },
+                        "toHtml": {
+                            "type": "bytes",
+                            "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS8="
+                        },
+                        "decode": {
+                            "type": "bytes",
+                            "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS8="
+                        },
+                        "isEmpty": false,
+                        "isNotEmpty": true,
+                        "jsonSerialize": {
+                            "type": "bytes",
+                            "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS8="
+                        },
+                        "userWithPassword": null,
+                        "rawPath": {
+                            "type": "bytes",
+                            "raw": "Lw=="
+                        },
+                        "rawQuery": null
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 7,
+                    "method": "withPath",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "Zm9vYmFy"
+                        }
+                    ],
+                    "result": {
+                        "type": "uri",
+                        "id": 97,
+                        "snapshot": {
+                            "authority": {
+                                "type": "bytes",
+                                "raw": "bGFyYXZlbC5jb20="
+                            },
+                            "scheme": {
+                                "type": "bytes",
+                                "raw": "aHR0cHM="
+                            },
+                            "user": null,
+                            "password": null,
+                            "host": {
+                                "type": "bytes",
+                                "raw": "bGFyYXZlbC5jb20="
+                            },
+                            "port": null,
+                            "origin": {
+                                "type": "bytes",
+                                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbQ=="
+                            },
+                            "path": {
+                                "type": "bytes",
+                                "raw": "Zm9vYmFy"
+                            },
+                            "pathSegments": {
+                                "type": "collection",
+                                "entries": [
+                                    {
+                                        "key": "0",
+                                        "value": {
+                                            "type": "bytes",
+                                            "raw": "Zm9vYmFy"
+                                        }
+                                    }
+                                ]
+                            },
+                            "fragment": null,
+                            "value": {
+                                "type": "bytes",
+                                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9mb29iYXI="
+                            },
+                            "toHtml": {
+                                "type": "bytes",
+                                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9mb29iYXI="
+                            },
+                            "decode": {
+                                "type": "bytes",
+                                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9mb29iYXI="
+                            },
+                            "isEmpty": false,
+                            "isNotEmpty": true,
+                            "jsonSerialize": {
+                                "type": "bytes",
+                                "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9mb29iYXI="
+                            },
+                            "userWithPassword": null,
+                            "rawPath": {
+                                "type": "bytes",
+                                "raw": "L2Zvb2Jhcg=="
+                            },
+                            "rawQuery": null
+                        }
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 97,
+                    "method": "__toString",
+                    "arguments": [],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9mb29iYXI="
+                    }
+                }
+            ],
+            "assertions": [
+                {
+                    "expected": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9mb29iYXI="
+                    },
+                    "actual": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9sYXJhdmVsLmNvbS9mb29iYXI="
+                    }
+                }
+            ]
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "status": 302,
+            "location": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vZXhhbXBsZS5jb20vP3E9TyYjMDM5O1JlaWxseSZhbXA7eD1vbmUnIiAvPgoKICAgICAgICA8dGl0bGU+UmVkaXJlY3RpbmcgdG8gaHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJiMwMzk7UmVpbGx5JmFtcDt4PW9uZTwvdGl0bGU+CiAgICA8L2hlYWQ+CiAgICA8Ym9keT4KICAgICAgICBSZWRpcmVjdGluZyB0byA8YSBocmVmPSJodHRwczovL2V4YW1wbGUuY29tLz9xPU8mIzAzOTtSZWlsbHkmYW1wO3g9b25lIj5odHRwczovL2V4YW1wbGUuY29tLz9xPU8mIzAzOTtSZWlsbHkmYW1wO3g9b25lPC9hPi4KICAgIDwvYm9keT4KPC9odG1sPg=="
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "path": "",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9jaGFuZ2VkP3E9TydSZWlsbHkmeD1vbmU=",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9uZXN0ZWQvcGF0aD9xPU8nUmVpbGx5Jng9b25l",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ==",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTklMjBzcGFjZT9xPU8nUmVpbGx5Jng9b25l",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/cT1PJ1JlaWxseSZ4PW9uZQ=="
+        },
+        {
+            "kind": "response",
+            "input": "",
+            "error": "InvalidArgumentException"
+        },
+        {
+            "kind": "dump",
+            "input": "",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "",
+            "path": "",
+            "value": "Lw==",
+            "original": ""
+        },
+        {
+            "kind": "macro-path",
+            "input": "",
+            "path": "L2NoYW5nZWQ=",
+            "value": "L2NoYW5nZWQ=",
+            "original": ""
+        },
+        {
+            "kind": "macro-path",
+            "input": "",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "L25lc3RlZC9wYXRo",
+            "original": ""
+        },
+        {
+            "kind": "macro-path",
+            "input": "",
+            "path": "w6kgc3BhY2U=",
+            "value": "LyVDMyVBOSUyMHNwYWNl",
+            "original": ""
+        },
+        {
+            "kind": "response",
+            "input": "Lw==",
+            "status": 302,
+            "location": "Lw==",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9Jy8nIiAvPgoKICAgICAgICA8dGl0bGU+UmVkaXJlY3RpbmcgdG8gLzwvdGl0bGU+CiAgICA8L2hlYWQ+CiAgICA8Ym9keT4KICAgICAgICBSZWRpcmVjdGluZyB0byA8YSBocmVmPSIvIj4vPC9hPi4KICAgIDwvYm9keT4KPC9odG1sPg=="
+        },
+        {
+            "kind": "dump",
+            "input": "Lw==",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Lw=="
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "Lw==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Lw=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "Lw==",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Lw=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "Lw==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Lw=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "Lw==",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Lw=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "Lw==",
+            "path": "",
+            "value": "Lw==",
+            "original": "Lw=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "Lw==",
+            "path": "L2NoYW5nZWQ=",
+            "value": "L2NoYW5nZWQ=",
+            "original": "Lw=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "Lw==",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "L25lc3RlZC9wYXRo",
+            "original": "Lw=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "Lw==",
+            "path": "w6kgc3BhY2U=",
+            "value": "LyVDMyVBOSUyMHNwYWNl",
+            "original": "Lw=="
+        },
+        {
+            "kind": "response",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "status": 302,
+            "location": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9Jy9yZWxhdGl2ZT94PTEmYW1wO3k9dHdvI2ZyYWdtZW50JyIgLz4KCiAgICAgICAgPHRpdGxlPlJlZGlyZWN0aW5nIHRvIC9yZWxhdGl2ZT94PTEmYW1wO3k9dHdvI2ZyYWdtZW50PC90aXRsZT4KICAgIDwvaGVhZD4KICAgIDxib2R5PgogICAgICAgIFJlZGlyZWN0aW5nIHRvIDxhIGhyZWY9Ii9yZWxhdGl2ZT94PTEmYW1wO3k9dHdvI2ZyYWdtZW50Ij4vcmVsYXRpdmU/eD0xJmFtcDt5PXR3byNmcmFnbWVudDwvYT4uCiAgICA8L2JvZHk+CjwvaHRtbD4="
+        },
+        {
+            "kind": "dump",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "path": "",
+            "value": "Lz94PTEmeT10d28jZnJhZ21lbnQ=",
+            "original": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "path": "L2NoYW5nZWQ=",
+            "value": "L2NoYW5nZWQ/eD0xJnk9dHdvI2ZyYWdtZW50",
+            "original": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "L25lc3RlZC9wYXRoP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "original": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "path": "w6kgc3BhY2U=",
+            "value": "LyVDMyVBOSUyMHNwYWNlP3g9MSZ5PXR3byNmcmFnbWVudA==",
+            "original": "L3JlbGF0aXZlP3g9MSZ5PXR3byNmcmFnbWVudA=="
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "status": 302,
+            "location": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vZXhhbXBsZS5jb20vJyIgLz4KCiAgICAgICAgPHRpdGxlPlJlZGlyZWN0aW5nIHRvIGh0dHBzOi8vZXhhbXBsZS5jb20vPC90aXRsZT4KICAgIDwvaGVhZD4KICAgIDxib2R5PgogICAgICAgIFJlZGlyZWN0aW5nIHRvIDxhIGhyZWY9Imh0dHBzOi8vZXhhbXBsZS5jb20vIj5odHRwczovL2V4YW1wbGUuY29tLzwvYT4uCiAgICA8L2JvZHk+CjwvaHRtbD4="
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "path": "",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9jaGFuZ2Vk",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9uZXN0ZWQvcGF0aA==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTklMjBzcGFjZQ==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8="
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "status": 302,
+            "location": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vZXhhbXBsZS5jb20vP3g9JUZGJyIgLz4KCiAgICAgICAgPHRpdGxlPlJlZGlyZWN0aW5nIHRvIGh0dHBzOi8vZXhhbXBsZS5jb20vP3g9JUZGPC90aXRsZT4KICAgIDwvaGVhZD4KICAgIDxib2R5PgogICAgICAgIFJlZGlyZWN0aW5nIHRvIDxhIGhyZWY9Imh0dHBzOi8vZXhhbXBsZS5jb20vP3g9JUZGIj5odHRwczovL2V4YW1wbGUuY29tLz94PSVGRjwvYT4uCiAgICA8L2JvZHk+CjwvaHRtbD4="
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "path": "",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9jaGFuZ2VkP3g9JUZG",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9uZXN0ZWQvcGF0aD94PSVGRg==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY=",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTklMjBzcGFjZT94PSVGRg==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRkY="
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "status": 302,
+            "location": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vZXhhbXBsZS5jb20vP2E9MSZhbXA7Yj0yJyIgLz4KCiAgICAgICAgPHRpdGxlPlJlZGlyZWN0aW5nIHRvIGh0dHBzOi8vZXhhbXBsZS5jb20vP2E9MSZhbXA7Yj0yPC90aXRsZT4KICAgIDwvaGVhZD4KICAgIDxib2R5PgogICAgICAgIFJlZGlyZWN0aW5nIHRvIDxhIGhyZWY9Imh0dHBzOi8vZXhhbXBsZS5jb20vP2E9MSZhbXA7Yj0yIj5odHRwczovL2V4YW1wbGUuY29tLz9hPTEmYW1wO2I9MjwvYT4uCiAgICA8L2JvZHk+CjwvaHRtbD4="
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "path": "",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9jaGFuZ2VkP2E9MSZiPTI=",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9uZXN0ZWQvcGF0aD9hPTEmYj0y",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg==",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTklMjBzcGFjZT9hPTEmYj0y",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/YT0xJmI9Mg=="
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "status": 302,
+            "location": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vZXhhbXBsZS5jb20vcGF0aD94PW9uZSt0d28jZiciIC8+CgogICAgICAgIDx0aXRsZT5SZWRpcmVjdGluZyB0byBodHRwczovL2V4YW1wbGUuY29tL3BhdGg/eD1vbmUrdHdvI2Y8L3RpdGxlPgogICAgPC9oZWFkPgogICAgPGJvZHk+CiAgICAgICAgUmVkaXJlY3RpbmcgdG8gPGEgaHJlZj0iaHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNmIj5odHRwczovL2V4YW1wbGUuY29tL3BhdGg/eD1vbmUrdHdvI2Y8L2E+LgogICAgPC9ib2R5Pgo8L2h0bWw+"
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "path": "",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD1vbmUrdHdvI2Y=",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9jaGFuZ2VkP3g9b25lK3R3byNm",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9uZXN0ZWQvcGF0aD94PW9uZSt0d28jZg==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTklMjBzcGFjZT94PW9uZSt0d28jZg==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS9wYXRoP3g9b25lK3R3byNm"
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "status": 302,
+            "location": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vZXhhbXBsZS5jb20vP3g9JTIyJTI3JTNDJTNFJyIgLz4KCiAgICAgICAgPHRpdGxlPlJlZGlyZWN0aW5nIHRvIGh0dHBzOi8vZXhhbXBsZS5jb20vP3g9JTIyJTI3JTNDJTNFPC90aXRsZT4KICAgIDwvaGVhZD4KICAgIDxib2R5PgogICAgICAgIFJlZGlyZWN0aW5nIHRvIDxhIGhyZWY9Imh0dHBzOi8vZXhhbXBsZS5jb20vP3g9JTIyJTI3JTNDJTNFIj5odHRwczovL2V4YW1wbGUuY29tLz94PSUyMiUyNyUzQyUzRTwvYT4uCiAgICA8L2JvZHk+CjwvaHRtbD4="
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "path": "",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9jaGFuZ2VkP3g9JTIyJTI3JTNDJTNF",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9uZXN0ZWQvcGF0aD94PSUyMiUyNyUzQyUzRQ==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U=",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTklMjBzcGFjZT94PSUyMiUyNyUzQyUzRQ==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lMjIlMjclM0MlM0U="
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "status": 302,
+            "location": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA=",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vZXhhbXBsZS5jb20vJUMzJUE5P3g9JUYwJTlGJTk4JTgwJyIgLz4KCiAgICAgICAgPHRpdGxlPlJlZGlyZWN0aW5nIHRvIGh0dHBzOi8vZXhhbXBsZS5jb20vJUMzJUE5P3g9JUYwJTlGJTk4JTgwPC90aXRsZT4KICAgIDwvaGVhZD4KICAgIDxib2R5PgogICAgICAgIFJlZGlyZWN0aW5nIHRvIDxhIGhyZWY9Imh0dHBzOi8vZXhhbXBsZS5jb20vJUMzJUE5P3g9JUYwJTlGJTk4JTgwIj5odHRwczovL2V4YW1wbGUuY29tLyVDMyVBOT94PSVGMCU5RiU5OCU4MDwvYT4uCiAgICA8L2JvZHk+CjwvaHRtbD4="
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "path": "",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8/eD0lRjAlOUYlOTglODA=",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9jaGFuZ2VkP3g9JUYwJTlGJTk4JTgw",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9uZXN0ZWQvcGF0aD94PSVGMCU5RiU5OCU4MA==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS/DqT94PfCfmIA=",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTklMjBzcGFjZT94PSVGMCU5RiU5OCU4MA==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTk/eD0lRjAlOUYlOTglODA="
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "status": 302,
+            "location": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vdXNlcjpwYXNzQGV4YW1wbGUuY29tOjgwODAvYT94PTEjZiciIC8+CgogICAgICAgIDx0aXRsZT5SZWRpcmVjdGluZyB0byBodHRwczovL3VzZXI6cGFzc0BleGFtcGxlLmNvbTo4MDgwL2E/eD0xI2Y8L3RpdGxlPgogICAgPC9oZWFkPgogICAgPGJvZHk+CiAgICAgICAgUmVkaXJlY3RpbmcgdG8gPGEgaHJlZj0iaHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNmIj5odHRwczovL3VzZXI6cGFzc0BleGFtcGxlLmNvbTo4MDgwL2E/eD0xI2Y8L2E+LgogICAgPC9ib2R5Pgo8L2h0bWw+"
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "path": "",
+            "value": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC8/eD0xI2Y=",
+            "original": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9jaGFuZ2VkP3g9MSNm",
+            "original": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9uZXN0ZWQvcGF0aD94PTEjZg==",
+            "original": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC8lQzMlQTklMjBzcGFjZT94PTEjZg==",
+            "original": "aHR0cHM6Ly91c2VyOnBhc3NAZXhhbXBsZS5jb206ODA4MC9hP3g9MSNm"
+        },
+        {
+            "kind": "response",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "status": 302,
+            "location": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG",
+            "contentType": "text/html; charset=utf-8",
+            "cacheControl": "no-cache, private",
+            "content": "PCFET0NUWVBFIGh0bWw+CjxodG1sPgogICAgPGhlYWQ+CiAgICAgICAgPG1ldGEgY2hhcnNldD0iVVRGLTgiIC8+CiAgICAgICAgPG1ldGEgaHR0cC1lcXVpdj0icmVmcmVzaCIgY29udGVudD0iMDt1cmw9J2h0dHBzOi8vZXhhbXBsZS5jb20vYSVGRiciIC8+CgogICAgICAgIDx0aXRsZT5SZWRpcmVjdGluZyB0byBodHRwczovL2V4YW1wbGUuY29tL2ElRkY8L3RpdGxlPgogICAgPC9oZWFkPgogICAgPGJvZHk+CiAgICAgICAgUmVkaXJlY3RpbmcgdG8gPGEgaHJlZj0iaHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZGIj5odHRwczovL2V4YW1wbGUuY29tL2ElRkY8L2E+LgogICAgPC9ib2R5Pgo8L2h0bWw+"
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "arguments": [],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+                    },
+                    "label": null
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "ZXh0cmE="
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "ZXh0cmE="
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "arguments": [
+                null,
+                true,
+                123
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": null,
+                    "label": "2"
+                },
+                {
+                    "value": true,
+                    "label": "3"
+                },
+                {
+                    "value": 123,
+                    "label": "4"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "arguments": [
+                {
+                    "type": "bytes",
+                    "raw": "Zmlyc3Q="
+                },
+                {
+                    "type": "bytes",
+                    "raw": "c2Vjb25k"
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "Zmlyc3Q="
+                    },
+                    "label": "2"
+                },
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "c2Vjb25k"
+                    },
+                    "label": "3"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "dump",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "arguments": [
+                {
+                    "type": "array",
+                    "entries": [
+                        {
+                            "key": "key",
+                            "value": {
+                                "type": "bytes",
+                                "raw": "dmFsdWU="
+                            }
+                        }
+                    ]
+                }
+            ],
+            "calls": [
+                {
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+                    },
+                    "label": "1"
+                },
+                {
+                    "value": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "key",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "dmFsdWU="
+                                }
+                            }
+                        ]
+                    },
+                    "label": "2"
+                }
+            ],
+            "same": true
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "path": "",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8=",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "path": "L2NoYW5nZWQ=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9jaGFuZ2Vk",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "path": "Ly9uZXN0ZWQvcGF0aA==",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS9uZXN0ZWQvcGF0aA==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+        },
+        {
+            "kind": "macro-path",
+            "input": "aHR0cHM6Ly9leGFtcGxlLmNvbS9h/w==",
+            "path": "w6kgc3BhY2U=",
+            "value": "aHR0cHM6Ly9leGFtcGxlLmNvbS8lQzMlQTklMjBzcGFjZQ==",
+            "original": "aHR0cHM6Ly9leGFtcGxlLmNvbS9hJUZG"
+        }
+    ]
+}

@@ -51,6 +51,11 @@ finally { VarDumper.SetHandler(oldDumpHandler); }
 {
     var packagedUri = Str.Of("https://EXAMPLE.com:443/a?x=1#f").ToUri();
     if (packagedUri.Origin() != "https://example.com" || packagedUri.WithPath("b").WithoutFragment().Value() != "https://example.com/b?x=1" || packagedUri.Path() != "a") throw new Exception("Packaged URI values lost schemes, normalization or immutable component changes.");
+    var uriResponse = packagedUri.ToResponse();
+    if (uriResponse.StatusCode != 302 || uriResponse.TargetUrl != packagedUri.Value() || !uriResponse.Content.Contains("Redirecting to")) throw new Exception("Packaged URI redirect response failed.");
+    UriValue.Macro("packagedPath", (MacroCallback)((context, _) => context.Target<UriValue>().WithPath("macro")));
+    try { if (((UriValue)packagedUri.InvokeMacro("packagedPath")!).Path() != "macro") throw new Exception("Packaged URI macros failed."); }
+    finally { UriValue.FlushMacros(); }
     var queryUri = packagedUri.WithQuery(new Dictionary<string, object?> { ["tags"] = new[] { "first" }, ["filter.role"] = "developer" }).PushOntoQuery("tags", new[] { "first", "second" }).WithoutQuery("x");
     if (queryUri.Query().Get("filter.role") is not "developer" || queryUri.Query().Array("tags").Count != 2 || packagedUri.Query().Integer("x") != 1) throw new Exception("Packaged URI query access or immutable nested updates failed.");
     var identifierQuery = new UriValue("/?id=a0a2a2d2-0b87-4a18-83f2-2529882be2de&ulid=01ARZ3NDEKTSV4RRFFQ69G5FAV&day=0&days[work]=1&days[rest]=0&state=pending").Query();
