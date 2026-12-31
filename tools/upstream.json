@@ -2040,6 +2040,19 @@
         "illuminate/support/Testing/Fakes/BatchFake.php": "6facaa7436fa53cde6ea0313ae60e6e0374a3d1364c22b654653a5c5d37e54c4",
         "illuminate/bus/UpdatedBatchJobCounts.php": "26bac08575c48c3cc4c5f95be8c86fc06a1079c4934c95fe95bc7221566b1139"
       }
+    },
+    "queue-batch-cancellation": {
+      "reference": true,
+      "exporter": "export-queue-batch-cancellation.php",
+      "files": {
+        "tests/Integration/Queue/SkipIfBatchCancelledTest.php": "45bc6fc4497a6260f770454894839b7510cf7552c5d09250b190269907fd7385"
+      },
+      "installedFiles": {
+        "illuminate/queue/Middleware/SkipIfBatchCancelled.php": "d27762da501b3574a0860d84e8fea426708dff6ddc831f748a71ebea60f47a77",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/bus/Batchable.php": "28170f49d2ccec0b20319f5e23a970d9af37607bec040ee51d59e66d46fe6e4a",
+        "illuminate/support/Testing/Fakes/BatchFake.php": "6facaa7436fa53cde6ea0313ae60e6e0374a3d1364c22b654653a5c5d37e54c4"
+      }
     }
   }
 }

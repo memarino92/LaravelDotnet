@@ -39,8 +39,16 @@ fake.Cancel();
 
 This feature supplies references, metadata and fakes. Persistent repositories, dispatch, callback execution and real batch job accounting still require their respective contracts.
 
+## Skip cancelled batch jobs
+
+Add `new SkipIfBatchCancelled()` from `LaravelDotnet.Queue.Middleware` through `Queueable.Through` or `IQueueMiddlewareProvider`. The stage checks the restored command at execution time. A cancelled batch stops the handler; the normal queue completion path deletes the job. A missing batch, an unbatched command or a finished batch without cancellation continues normally.
+
+`IBatchable` uses the current provider's `IBatchLookup`, with fake precedence. A public parameterless `Batch()` method takes precedence over the interface extension and must return a `Batch` or null. Lookup exceptions propagate unchanged. The stage awaits the next handler, discards its return value and returns null, following Laravel. It does not mark jobs failed or release them.
+
 ## Reference coverage
 
 The `batch-job-references` fixture executes all four original `BusBatchableTest` methods with their assertions. Laravel's repository mock returns a string sentinel in one test; the CLR replay substitutes a typed `Batch` sentinel and verifies lookup arguments and reference identity. Additional native cases cover fake lifecycle, status arithmetic, strict option flags and updated counts. CLR tests cover DI, fake precedence, generated IDs and independent captured state.
 
 Verify with `./tools/fixtures.ps1 -Suite batch-job-references -Php <pinned-php> -Check`.
+
+The `queue-batch-cancellation` fixture executes the original `SkipIfBatchCancelledTest` through the native handler and validates its job mock expectations. Native stage cases cover plain/missing/active/finished/cancelled batches and lookup errors. CLR tests cover capture-time/runtime separation, fake precedence, custom methods, async completion and exception identity.

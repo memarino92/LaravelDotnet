@@ -1,0 +1,75 @@
+{
+    "originalMethods": [
+        "testJobsAreSkippedOnceBatchIsCancelled"
+    ],
+    "cases": [
+        {
+            "source": "testJobsAreSkippedOnceBatchIsCancelled",
+            "events": [
+                {
+                    "cancelled": false,
+                    "handled": true,
+                    "deleted": true,
+                    "released": false,
+                    "failed": false
+                },
+                {
+                    "cancelled": true,
+                    "handled": false,
+                    "deleted": true,
+                    "released": false,
+                    "failed": false
+                }
+            ]
+        },
+        {
+            "source": "stage-values",
+            "kind": "plain",
+            "nextCalls": 1,
+            "result": null,
+            "error": null
+        },
+        {
+            "source": "stage-values",
+            "kind": "missing",
+            "nextCalls": 1,
+            "result": null,
+            "error": null
+        },
+        {
+            "source": "stage-values",
+            "kind": "active",
+            "nextCalls": 1,
+            "result": null,
+            "error": null
+        },
+        {
+            "source": "stage-values",
+            "kind": "finished",
+            "nextCalls": 1,
+            "result": null,
+            "error": null
+        },
+        {
+            "source": "stage-values",
+            "kind": "cancelled",
+            "nextCalls": 0,
+            "result": null,
+            "error": null
+        },
+        {
+            "source": "stage-values",
+            "kind": "both",
+            "nextCalls": 0,
+            "result": null,
+            "error": null
+        },
+        {
+            "source": "stage-values",
+            "kind": "throw",
+            "nextCalls": 0,
+            "result": null,
+            "error": "lookup"
+        }
+    ]
+}
