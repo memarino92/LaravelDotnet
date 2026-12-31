@@ -184,3 +184,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `interval-values` replays the complete original URI interval method and observes direct Carbon interval creation. Its matrices cover every unit, fractions, negative components, ISO values, aliases, integer/float boundaries and all byte separators. The exporter checks both CarbonInterval and Unit source hashes. See [interval values](interval-values.md) for immutable CLR components and TimeSpan conversion.
 
 `fluent-temporal` replays the complete upstream Fluent date/interval methods and native scalar/object matrices. It checks the pinned Carbon timestamp implementation in addition to interval/date sources, records expected PHP conversion/deprecation diagnostics, and freezes the clock for temporal comparisons.
+
+`fluent-enums` records all original Fluent enum/list/conditional methods and checks native backing conversions independently of the permissive validation-rule enum adapter. Numeric string-backed members, nested null elements, malformed bytes and invalid numeric arguments are included.

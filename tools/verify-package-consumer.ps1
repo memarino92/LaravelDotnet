@@ -67,6 +67,9 @@ finally { VarDumper.SetHandler(oldDumpHandler); }
 }
 var packagedDate = Str.Of("1970-01-01 12:00:00").ToDate(timezone: "Asia/Kathmandu");
 if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 || Str.Of("2020-01-01").ToDate("!Y-m-d").Hour != 0 || new UriValue("/?date=2020-01-01").Query().Date("date")?.Year != 2020) throw new Exception("Packaged date parsing or pinned timezone history failed.");
+var packagedEnumData = new Fluent(new Dictionary<string, object?> { ["day"] = 0, ["days"] = new object?[] { null, false, 1 }, ["invalid"] = "wrong" });
+if (packagedEnumData.Enum<DayOfWeek>("day") != DayOfWeek.Sunday || !Equals(packagedEnumData.Enum("day", typeof(DayOfWeek)), DayOfWeek.Sunday) || packagedEnumData.Enums<DayOfWeek>("days").Count != 3 || !Equals(packagedEnumData.WhenEnum("day", typeof(DayOfWeek), value => value.ToString()), "Sunday")) throw new Exception("Packaged Fluent native enum accessors failed.");
+try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged invalid enum input was silently ignored."); } catch (ArgumentException) { }
 var packagedTemporal = new Fluent(new Dictionary<string, object?> { ["created"] = -1.5, ["duration"] = "P1Y2M", ["minutes"] = 90 });
 if (packagedTemporal.Date("created") != DateTimeOffset.UnixEpoch.AddSeconds(-1.5) || packagedTemporal.Interval("duration")?.Years != 1 || packagedTemporal.Interval("minutes", IntervalUnit.Minute)?.Minutes != 90) throw new Exception("Packaged Fluent temporal accessors failed.");
 var packagedInterval = new UriValue("/?duration=P1Y2M3DT4H5M6S&minutes=90").Query();
