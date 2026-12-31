@@ -186,3 +186,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `fluent-temporal` replays the complete upstream Fluent date/interval methods and native scalar/object matrices. It checks the pinned Carbon timestamp implementation in addition to interval/date sources, records expected PHP conversion/deprecation diagnostics, and freezes the clock for temporal comparisons.
 
 `fluent-enums` records all original Fluent enum/list/conditional methods and checks native backing conversions independently of the permissive validation-rule enum adapter. Numeric string-backed members, nested null elements, malformed bytes and invalid numeric arguments are included.
+
+`request-temporal` replays the complete original HTTP request date and interval methods with the shared temporal value matrix. Installed request/input trait sources are hash-checked alongside Carbon sources; integration tests exercise body/query precedence through the public request reader.

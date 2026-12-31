@@ -1737,6 +1737,23 @@
         "src/Illuminate/Support/Fluent.php": "285f8f08a661f94471adbbf247712ea9a587ae6995062ba940117f3e46a40cc3",
         "tests/Support/SupportFluentTest.php": "fcb0b3e936d14144374d4d4757410f3b7ed076be2a8777c255e27280eabff4a5"
       }
+    },
+    "request-temporal": {
+      "reference": true,
+      "exporter": "export-request-temporal.php",
+      "files": {
+        "src/Illuminate/Support/Uri.php": "8889a2091cdc959d949cb332bf4ae3f116105a2fa01267e87b581e10cef670e6",
+        "tests/Support/SupportUriTest.php": "ba5414df7bbb7eb3128be97e018b82f097b5ab133127cbc3944ea89785c7555d",
+        "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+        "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09",
+        "src/Illuminate/Support/UriQueryString.php": "93e51de4045fece85d20ca466f11665a4d5f90b737d5d8c95da1cf414598b64a",
+        "src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8",
+        "src/Illuminate/Support/Fluent.php": "285f8f08a661f94471adbbf247712ea9a587ae6995062ba940117f3e46a40cc3",
+        "tests/Support/SupportFluentTest.php": "fcb0b3e936d14144374d4d4757410f3b7ed076be2a8777c255e27280eabff4a5",
+        "tests/Http/HttpRequestTest.php": "997afc63d0a30a557783cb03215951151bd2ac20d4c29d3aad6f15df791e7629",
+        "src/Illuminate/Http/Request.php": "a5375c588588da612ebd2c80c1920749dd965f1792bd69f4f720b40a1102fb22",
+        "src/Illuminate/Http/Concerns/InteractsWithInput.php": "3b79a1b08529638ec6f27f868da511075bb4bc7e63a5cccba8877fc305818856"
+      }
     }
   }
 }
