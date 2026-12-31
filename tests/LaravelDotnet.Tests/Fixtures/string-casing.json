@@ -1,0 +1,571 @@
+{
+    "originalMethods": [
+        "testLower",
+        "testUpper",
+        "testLcfirst",
+        "testUcfirst"
+    ],
+    "originalAssertions": 12,
+    "cases": [
+        {
+            "method": "lower",
+            "text": "FOO BAR BAZ",
+            "expected": "foo bar baz"
+        },
+        {
+            "method": "lower",
+            "text": "fOo Bar bAz",
+            "expected": "foo bar baz"
+        },
+        {
+            "method": "upper",
+            "text": "foo bar baz",
+            "expected": "FOO BAR BAZ"
+        },
+        {
+            "method": "upper",
+            "text": "foO bAr BaZ",
+            "expected": "FOO BAR BAZ"
+        },
+        {
+            "method": "lcfirst",
+            "text": "Laravel",
+            "expected": "laravel"
+        },
+        {
+            "method": "lcfirst",
+            "text": "Laravel framework",
+            "expected": "laravel framework"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u041c\u0430\u043c\u0430",
+            "expected": "\u043c\u0430\u043c\u0430"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u041c\u0430\u043c\u0430 \u043c\u044b\u043b\u0430 \u0440\u0430\u043c\u0443",
+            "expected": "\u043c\u0430\u043c\u0430 \u043c\u044b\u043b\u0430 \u0440\u0430\u043c\u0443"
+        },
+        {
+            "method": "ucfirst",
+            "text": "laravel",
+            "expected": "Laravel"
+        },
+        {
+            "method": "ucfirst",
+            "text": "laravel framework",
+            "expected": "Laravel framework"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u043c\u0430\u043c\u0430",
+            "expected": "\u041c\u0430\u043c\u0430"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u043c\u0430\u043c\u0430 \u043c\u044b\u043b\u0430 \u0440\u0430\u043c\u0443",
+            "expected": "\u041c\u0430\u043c\u0430 \u043c\u044b\u043b\u0430 \u0440\u0430\u043c\u0443"
+        },
+        {
+            "method": "lower",
+            "text": "",
+            "expected": ""
+        },
+        {
+            "method": "upper",
+            "text": "",
+            "expected": ""
+        },
+        {
+            "method": "lcfirst",
+            "text": "",
+            "expected": ""
+        },
+        {
+            "method": "ucfirst",
+            "text": "",
+            "expected": ""
+        },
+        {
+            "method": "lower",
+            "text": "aBc",
+            "expected": "abc"
+        },
+        {
+            "method": "upper",
+            "text": "aBc",
+            "expected": "ABC"
+        },
+        {
+            "method": "lcfirst",
+            "text": "aBc",
+            "expected": "aBc"
+        },
+        {
+            "method": "ucfirst",
+            "text": "aBc",
+            "expected": "ABc"
+        },
+        {
+            "method": "lower",
+            "text": "Stra\u00dfe",
+            "expected": "stra\u00dfe"
+        },
+        {
+            "method": "upper",
+            "text": "Stra\u00dfe",
+            "expected": "STRASSE"
+        },
+        {
+            "method": "lcfirst",
+            "text": "Stra\u00dfe",
+            "expected": "stra\u00dfe"
+        },
+        {
+            "method": "ucfirst",
+            "text": "Stra\u00dfe",
+            "expected": "Stra\u00dfe"
+        },
+        {
+            "method": "lower",
+            "text": "\u00dfeta",
+            "expected": "\u00dfeta"
+        },
+        {
+            "method": "upper",
+            "text": "\u00dfeta",
+            "expected": "SSETA"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u00dfeta",
+            "expected": "\u00dfeta"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u00dfeta",
+            "expected": "Sseta"
+        },
+        {
+            "method": "lower",
+            "text": "\ufb03rst",
+            "expected": "\ufb03rst"
+        },
+        {
+            "method": "upper",
+            "text": "\ufb03rst",
+            "expected": "FFIRST"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\ufb03rst",
+            "expected": "\ufb03rst"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\ufb03rst",
+            "expected": "Ffirst"
+        },
+        {
+            "method": "lower",
+            "text": "\u0130stanbul",
+            "expected": "i\u0307stanbul"
+        },
+        {
+            "method": "upper",
+            "text": "\u0130stanbul",
+            "expected": "\u0130STANBUL"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u0130stanbul",
+            "expected": "i\u0307stanbul"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u0130stanbul",
+            "expected": "\u0130stanbul"
+        },
+        {
+            "method": "lower",
+            "text": "I\u0131\u0130i",
+            "expected": "i\u0131i\u0307i"
+        },
+        {
+            "method": "upper",
+            "text": "I\u0131\u0130i",
+            "expected": "II\u0130I"
+        },
+        {
+            "method": "lcfirst",
+            "text": "I\u0131\u0130i",
+            "expected": "i\u0131\u0130i"
+        },
+        {
+            "method": "ucfirst",
+            "text": "I\u0131\u0130i",
+            "expected": "I\u0131\u0130i"
+        },
+        {
+            "method": "lower",
+            "text": "\u039c\u0386\u0399\u039f\u03a3",
+            "expected": "\u03bc\u03ac\u03b9\u03bf\u03c2"
+        },
+        {
+            "method": "upper",
+            "text": "\u039c\u0386\u0399\u039f\u03a3",
+            "expected": "\u039c\u0386\u0399\u039f\u03a3"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u039c\u0386\u0399\u039f\u03a3",
+            "expected": "\u03bc\u0386\u0399\u039f\u03a3"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u039c\u0386\u0399\u039f\u03a3",
+            "expected": "\u039c\u0386\u0399\u039f\u03a3"
+        },
+        {
+            "method": "lower",
+            "text": "\u039f\u03a3",
+            "expected": "\u03bf\u03c2"
+        },
+        {
+            "method": "upper",
+            "text": "\u039f\u03a3",
+            "expected": "\u039f\u03a3"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u039f\u03a3",
+            "expected": "\u03bf\u03a3"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u039f\u03a3",
+            "expected": "\u039f\u03a3"
+        },
+        {
+            "method": "lower",
+            "text": "\u03a3",
+            "expected": "\u03c3"
+        },
+        {
+            "method": "upper",
+            "text": "\u03a3",
+            "expected": "\u03a3"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u03a3",
+            "expected": "\u03c3"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u03a3",
+            "expected": "\u03a3"
+        },
+        {
+            "method": "lower",
+            "text": "A\u03a3",
+            "expected": "a\u03c2"
+        },
+        {
+            "method": "upper",
+            "text": "A\u03a3",
+            "expected": "A\u03a3"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u03a3",
+            "expected": "a\u03a3"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u03a3",
+            "expected": "A\u03a3"
+        },
+        {
+            "method": "lower",
+            "text": "A\u03a3A",
+            "expected": "a\u03c3a"
+        },
+        {
+            "method": "upper",
+            "text": "A\u03a3A",
+            "expected": "A\u03a3A"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u03a3A",
+            "expected": "a\u03a3A"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u03a3A",
+            "expected": "A\u03a3A"
+        },
+        {
+            "method": "lower",
+            "text": "A\u03a3 A",
+            "expected": "a\u03c2 a"
+        },
+        {
+            "method": "upper",
+            "text": "A\u03a3 A",
+            "expected": "A\u03a3 A"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u03a3 A",
+            "expected": "a\u03a3 A"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u03a3 A",
+            "expected": "A\u03a3 A"
+        },
+        {
+            "method": "lower",
+            "text": "A\u03a3\u0301",
+            "expected": "a\u03c2\u0301"
+        },
+        {
+            "method": "upper",
+            "text": "A\u03a3\u0301",
+            "expected": "A\u03a3\u0301"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u03a3\u0301",
+            "expected": "a\u03a3\u0301"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u03a3\u0301",
+            "expected": "A\u03a3\u0301"
+        },
+        {
+            "method": "lower",
+            "text": "A\u03a3\u0301A",
+            "expected": "a\u03c3\u0301a"
+        },
+        {
+            "method": "upper",
+            "text": "A\u03a3\u0301A",
+            "expected": "A\u03a3\u0301A"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u03a3\u0301A",
+            "expected": "a\u03a3\u0301A"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u03a3\u0301A",
+            "expected": "A\u03a3\u0301A"
+        },
+        {
+            "method": "lower",
+            "text": "A\u03a3'",
+            "expected": "a\u03c2'"
+        },
+        {
+            "method": "upper",
+            "text": "A\u03a3'",
+            "expected": "A\u03a3'"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u03a3'",
+            "expected": "a\u03a3'"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u03a3'",
+            "expected": "A\u03a3'"
+        },
+        {
+            "method": "lower",
+            "text": "A\u03a3'A",
+            "expected": "a\u03c3'a"
+        },
+        {
+            "method": "upper",
+            "text": "A\u03a3'A",
+            "expected": "A\u03a3'A"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u03a3'A",
+            "expected": "a\u03a3'A"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u03a3'A",
+            "expected": "A\u03a3'A"
+        },
+        {
+            "method": "lower",
+            "text": "\ud801\udc28tail",
+            "expected": "\ud801\udc28tail"
+        },
+        {
+            "method": "upper",
+            "text": "\ud801\udc28tail",
+            "expected": "\ud801\udc00TAIL"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\ud801\udc28tail",
+            "expected": "\ud801\udc28tail"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\ud801\udc28tail",
+            "expected": "\ud801\udc00tail"
+        },
+        {
+            "method": "lower",
+            "text": "\u01c6uro",
+            "expected": "\u01c6uro"
+        },
+        {
+            "method": "upper",
+            "text": "\u01c6uro",
+            "expected": "\u01c4URO"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u01c6uro",
+            "expected": "\u01c6uro"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u01c6uro",
+            "expected": "\u01c5uro"
+        },
+        {
+            "method": "lower",
+            "text": "\u0345\u03a3",
+            "expected": "\u0345\u03c3"
+        },
+        {
+            "method": "upper",
+            "text": "\u0345\u03a3",
+            "expected": "\u0399\u03a3"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u0345\u03a3",
+            "expected": "\u0345\u03a3"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u0345\u03a3",
+            "expected": "\u0399\u03a3"
+        },
+        {
+            "method": "lower",
+            "text": "A\u0345\u03a3",
+            "expected": "a\u0345\u03c2"
+        },
+        {
+            "method": "upper",
+            "text": "A\u0345\u03a3",
+            "expected": "A\u0399\u03a3"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u0345\u03a3",
+            "expected": "a\u0345\u03a3"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u0345\u03a3",
+            "expected": "A\u0345\u03a3"
+        },
+        {
+            "method": "lower",
+            "text": "A\u03a3\u0345A",
+            "expected": "a\u03c3\u0345a"
+        },
+        {
+            "method": "upper",
+            "text": "A\u03a3\u0345A",
+            "expected": "A\u03a3\u0399A"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u03a3\u0345A",
+            "expected": "a\u03a3\u0345A"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u03a3\u0345A",
+            "expected": "A\u03a3\u0345A"
+        },
+        {
+            "method": "lower",
+            "text": "\u4e2d\u6587",
+            "expected": "\u4e2d\u6587"
+        },
+        {
+            "method": "upper",
+            "text": "\u4e2d\u6587",
+            "expected": "\u4e2d\u6587"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\u4e2d\u6587",
+            "expected": "\u4e2d\u6587"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\u4e2d\u6587",
+            "expected": "\u4e2d\u6587"
+        },
+        {
+            "method": "lower",
+            "text": "\ud83d\ude00ABC",
+            "expected": "\ud83d\ude00abc"
+        },
+        {
+            "method": "upper",
+            "text": "\ud83d\ude00ABC",
+            "expected": "\ud83d\ude00ABC"
+        },
+        {
+            "method": "lcfirst",
+            "text": "\ud83d\ude00ABC",
+            "expected": "\ud83d\ude00ABC"
+        },
+        {
+            "method": "ucfirst",
+            "text": "\ud83d\ude00ABC",
+            "expected": "\ud83d\ude00ABC"
+        },
+        {
+            "method": "lower",
+            "text": "A\u0000\u03a3",
+            "expected": "a\u0000\u03c3"
+        },
+        {
+            "method": "upper",
+            "text": "A\u0000\u03a3",
+            "expected": "A\u0000\u03a3"
+        },
+        {
+            "method": "lcfirst",
+            "text": "A\u0000\u03a3",
+            "expected": "a\u0000\u03a3"
+        },
+        {
+            "method": "ucfirst",
+            "text": "A\u0000\u03a3",
+            "expected": "A\u0000\u03a3"
+        }
+    ]
+}
