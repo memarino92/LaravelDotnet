@@ -66,3 +66,19 @@ Str.Apa("self-report");        // "Self-Report"
 Minor words of at most three scalars remain lowercase unless they start a non-hyphenated title word at the beginning or after `.`, `!`, `?`, `:`, `—` or `,`. Hyphen-separated parts use the same minor-word list independently. Initial capitalization uses full Unicode uppercasing, so expansions remain possible. Unicode whitespace between words collapses to one ASCII space.
 
 Strings containing only PHP's default trim characters (`space`, tab, newline, carriage return, vertical tab and NUL) are returned unchanged. Other whitespace-only strings, such as a nonbreaking space, produce an empty result. Null input throws `ArgumentNullException`. The `string-apa` fixture replays the complete original Laravel method and adds punctuation, minor-word, hyphen, Unicode and blank-input cases.
+
+## Titles and headlines
+
+`Str.Title(value)` applies mbstring's Unicode word-title casing to the complete string. It titlecases word starts, lowercases subsequent cased characters, preserves case-ignorable characters inside words and handles contextual final sigma. Punctuation, digits and whitespace follow the pinned mbstring word-state rules. It preserves the input's separators and spacing.
+
+`Str.Headline(value)` formats identifiers or text for display:
+
+```csharp
+Str.Title("jefFErson coSTella"); // "Jefferson Costella"
+Str.Headline("fooBar_baz");     // "Foo Bar Baz"
+Str.Headline("laravel_php");    // "Laravel Php"
+```
+
+With multiple whitespace-delimited words, Headline titlecases those words. With a single word, it first splits at Unicode uppercase letters using `UcSplit`. It then replaces hyphens and underscores with spaces and removes empty and literal `"0"` segments, matching Laravel's array-filter behavior. Empty input returns an empty string; null input throws `ArgumentNullException`.
+
+The `string-titles` fixture replays both original Laravel methods, including the long title case, then adds Unicode, punctuation, sigma and zero-segment cases. The shared Unicode digest checks title casing in three contexts and uppercase splitting across every scalar. `UcSplit` uses the pinned PCRE uppercase-letter category.
