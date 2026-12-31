@@ -15,6 +15,27 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task AuthorizationRuleFiltersPassOriginalUploadsToGateAndRefreshEachRequest()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0; var policyCalls = 0; var allowed = false; IFormFile? authorized = null;
+        var gate = new LaravelDotnet.Auth.Gate(() => new System.Security.Claims.ClaimsPrincipal()).Define("select", (_, arguments) =>
+        { policyCalls++; authorized = Assert.IsAssignableFrom<IFormFile>(Assert.Single(arguments)); return allowed; });
+        app.MapLaravelPost("/can-object", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("photo")); Assert.Same(authorized, file); using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted); return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["photo"] = ["required", "file", new CanValidationRule(gate, "select")] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var rejected = await client.PostAsync("/can-object", bad); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls); Assert.Equal(1, policyCalls);
+        Assert.Equal(new[] { "The photo field contains an unauthorized value." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["photo"]);
+        allowed = true; using var good = new MultipartFormDataContent(); good.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var accepted = await client.PostAsync("/can-object", good); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls); Assert.Equal(2, policyCalls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task ArrayBuilderFiltersBoundMultipartFileGroupsAndPreserveContent()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

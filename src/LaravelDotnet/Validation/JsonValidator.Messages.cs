@@ -111,7 +111,7 @@ public sealed partial class JsonValidator
             return values.TryGetValue(Identity(path), out var aliases) && aliases.TryGetValue(key, out var alias) ? alias : DisplayConditionValue(value);
         }
 
-        public string Format(Check check, Field field, string[] path, JsonElement value, ValidationRun run, string fallback, bool expandFallback = false)
+        public string Format(Check check, Field field, string[] path, JsonElement value, ValidationRun run, string fallback, bool expandFallback = false, string? messageClass = null)
         {
             var name = check.Custom?.MessageName ?? check.Name;
             replacers.TryGetValue(NormalizeRuleName(name), out var replacer);
@@ -120,11 +120,22 @@ public sealed partial class JsonValidator
                 check.Kind == Rule.SizeCheck && check.Size!.Name is "size" or "min" or "max" or "between";
             var candidates = new List<string>();
             var rulePath = name.Split('.');
-            if (size) candidates.Add(Identity([.. path, .. rulePath, type]));
-            candidates.Add(Identity([.. path, .. rulePath]));
-            if (size) candidates.Add(Identity([.. rulePath, type]));
-            candidates.Add(Identity(rulePath));
-            candidates.Add(Identity(path));
+            if (messageClass is not null)
+            {
+                var classPath = messageClass.Split('.');
+                candidates.Add(Identity([.. path, .. classPath]));
+                candidates.Add(Identity(classPath));
+                candidates.Add(Identity(path));
+                if (type != "file") candidates.Add(Identity([.. path, .. rulePath]));
+            }
+            else
+            {
+                if (size) candidates.Add(Identity([.. path, .. rulePath, type]));
+                candidates.Add(Identity([.. path, .. rulePath]));
+                if (size) candidates.Add(Identity([.. rulePath, type]));
+                candidates.Add(Identity(rulePath));
+                candidates.Add(Identity(path));
+            }
             string? template = null;
             foreach (var candidate in candidates)
             {

@@ -487,7 +487,7 @@ public sealed partial class JsonValidator
                 var context = new JsonFieldValidationContext(key, value, root, parameters, errors,
                     message => run.Messages.Format(check, field, path, value, run, message),
                     child => child.RunValidation(root, nestedPath: path, parent: run).Errors, field.Nullable, nativeValue, run.NativeRoot,
-                    (name, message, arguments) => FormatNativeFailure(name, message, arguments, nativeValue, field, path, value, run),
+                    (name, message, arguments, messageClass) => FormatNativeFailure(name, message, arguments, nativeValue, field, path, value, run, messageClass),
                     (arguments, dependent) => dependent ? arguments.Select(argument => (string?)string.Join('.', ResolveOtherPath(ParsePath(argument ?? ""), nativeBinding, path)
                         .Select(part => part.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : arguments,
                     attribute => HasBooleanRule(ParsePath(attribute).Select(segment => segment.Name).ToArray(), run),
