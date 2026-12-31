@@ -804,6 +804,16 @@
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
         "tests/Validation/Fixtures/image.png": "b5cce85f7f16e348716cff8c076a3bb45f1e5529235ee645da1f8b607b92371a"
       }
+    },
+    "array-key-builder": {
+      "reference": true,
+      "exporter": "export-array-key-builder.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "tests/Validation/Fixtures/Enums.php": "ec11cc8368cf73b2e4a60d02a0a35f1a00a99ce3739f63e8f38213e95cbdfa32",
+        "src/Illuminate/Validation/Rules/ArrayKeys.php": "78577ad95616924deb930cd7a3908e4117b1d691f3968cd73e594f0f5e754032",
+        "tests/Validation/ValidationArrayKeysRuleTest.php": "7dc179bde2ff3d75be09970823e8f8851921fdbc0beaa1cc5b85829a8642fb25"
+      }
     }
   }
 }

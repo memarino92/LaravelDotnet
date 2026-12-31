@@ -78,6 +78,24 @@ By default an addressed parent includes its full value, including children witho
 
 Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
 
+## Array-key rule objects
+
+`ArrayKeysValidationRule` restricts the keys of a native array or map:
+
+```csharp
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["profile"] = [new ArrayKeysValidationRule("name", "photo")],
+    ["profile.photo"] = ["sometimes", "file"]
+});
+```
+
+Fluent file policies accept it through `Rules(...)`. The constructor accepts keys, collections or `IArrayable` inputs, captures their containers and retains native leaf objects. Enum keys use backing values or configured string-name attributes. Stringable keys convert on `ToString()` or during per-attribute preparation before field validation; changed leaf text affects the next run. The comma-joined declaration remains one complete token, preserving pipes inside keys and Laravel's CSV behavior for commas and quotes. Empty collections render `array_keys:` with the source's empty-CSV parameter; a bare `array_keys` declaration without a colon raises `ArgumentException` when evaluated.
+
+Messages support `:values` and `:unexpected` without reinterpreting placeholder-looking input keys. Replacers receive the parsed parameters, including null for an empty CSV field. The rule alone does not mark its parent for validated-output pruning; an accompanying plain `array` or `list` rule supplies that metadata. Accepted upload leaves retain their original objects and readable streams.
+
+The pinned Laravel version exposes protected literal-dot/asterisk key names through `:unexpected`, including an opaque process-specific marker. The port preserves that behavior; reference fixtures normalize only the marker identifier. This same marker mechanism is shared with native guessed database columns.
+
 ## Dimension rule objects
 
 Native declaration arrays and fluent file policies accept `DimensionsValidationRule` directly:
@@ -738,3 +756,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `native-can` contains 4,275 reference validation and Gate-argument cases, including all three original validation tests and their callback/message assertions. The replay loads hash-pinned Laravel Access sources against the locked support/contracts runtime, with a thin `resolve` shim for container lookup. It records actual Gate after-hook results and argument values across user/guest modes, allow/deny/unknown abilities, falsey filtering, native objects/uploads, guards, wildcard labels and short/full-class message precedence. PHP class message keys map to the full .NET rule type, and sparse argument indices become ordered .NET lists. API/HTTP/package checks verify policy subject identity, current-user refresh, canonical replacers, private denial details and unchanged upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-can -Check` using the pinned runtime.
 
 `native-dimensions` contains 2,023 validation/conversion-error cases and 42 string observations. It replays all six pinned dimension-builder methods, including both original validation/message assertions and all 14 string assertions. Matrices cover real PNG/SVG uploads, guards, nullable/boolean/array/non-finite parameters, empty ratios, delimiter boundaries and exact mutable string-conversion traces. Preparation-time non-stringable conversions map to `InvalidOperationException`; malformed ratio evaluation retains the existing `ArgumentException` boundary. The original fake-file factory is represented by an opaque non-file object. The exporter records only the known PHP null-parameter deprecations and intentional array-to-string warnings, rejecting unexpected diagnostics. API/HTTP/package checks cover preparation before callbacks, per-run refresh, captured versus live policies, replacers and original upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-dimensions -Check` using the pinned runtime.
+
+`array-key-builder` contains 1,420 validation/conversion-error cases, eight validated-output cases and 17 string observations. It replays every original array-key builder method, retaining 16 validation/message/argument-error cases and seven string conversions, including the original failed-rule parameter assertion. The .NET replay checks those failure parameters through application replacers in a separate run. Matrices cover key types and delimiters, nullable/bail/array/list/required guards, literal-key and placeholder-safe messages, mutable wildcard preparation and pruning. Only intentional array-to-string warnings are captured; process-specific message marker identifiers are normalized. API/HTTP/package checks verify collection snapshots, deferred conversion, multipart key enforcement and upload identity. Regenerate with `tools/fixtures.ps1 -Suite array-key-builder -Check` using the pinned runtime.

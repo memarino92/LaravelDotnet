@@ -7,6 +7,9 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
+    private static readonly string NativeLiteralPlaceholder = Guid.NewGuid().ToString("N");
+    private static string ProtectNativeLiteralKey(string key) => key.Replace(".", "__dot__" + NativeLiteralPlaceholder, StringComparison.Ordinal)
+        .Replace("*", "__asterisk__" + NativeLiteralPlaceholder, StringComparison.Ordinal);
     private sealed class FileProjectionConverter : JsonConverter<IFormFile>
     {
         public override bool CanConvert(Type typeToConvert) => typeof(IFormFile).IsAssignableFrom(typeToConvert);

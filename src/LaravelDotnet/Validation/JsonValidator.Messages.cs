@@ -197,7 +197,7 @@ public sealed partial class JsonValidator
                         var messagePath = string.Join('.', path).Split('.');
                         var current = run.NativeRoot is null ? JsonData.ConvertJson(ReadPath(run.Root, messagePath)) : FilePolicy.NativePlain(ReadNativeValue(run.NativeRoot, messagePath));
                         var unexpected = Arr.Accessible(current) ? Arr.Entries(current!).Where(entry => !VisibleArrayKey(entry.Key) || !parameters.Contains(entry.Key, StringComparer.Ordinal))
-                            .Select(entry => VisibleArrayKey(entry.Key) ? Value(path, entry.Key) : entry.Key).ToArray() : [];
+                            .Select(entry => Value(path, VisibleArrayKey(entry.Key) ? entry.Key : ProtectNativeLiteralKey(entry.Key))).ToArray() : [];
                         message = Variants(message, "unexpected", string.Join(", ", unexpected));
                     }
                     break;

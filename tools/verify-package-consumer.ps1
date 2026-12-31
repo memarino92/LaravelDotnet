@@ -59,6 +59,10 @@ var scalarObjects = new FileValidator(new Dictionary<string, object[]> { ["count
 var scalarInput = new Dictionary<string, object?> { ["count"] = "9", ["label"] = "OK", ["date"] = "15/01/2024", ["start"] = "01/01/2024", ["copy"] = file };
 var arrayObject = new FileValidator(new Dictionary<string, object[]> { ["group"] = [new ArrayValidationRule("photo").Exactly(1)], ["group.photo"] = ["file"] });
 var arrayInput = new Dictionary<string, object?> { ["group"] = new Dictionary<string, object?> { ["photo"] = file } };
+var arrayKeyObject = new FileValidator(new Dictionary<string, object[]> { ["group"] = [new ArrayKeysValidationRule("photo")], ["group.photo"] = ["file"] });
+if (!ReferenceEquals(arrayKeyObject.Safe(arrayInput, excludeUnvalidatedArrayKeys: true).Input("group.photo"), file)) throw new Exception("Packaged array-key builder lost the original upload.");
+var arrayKeyInvalid = new Dictionary<string, object?> { ["group"] = new Dictionary<string, object?> { ["photo"] = file, ["extra"] = true } };
+if (arrayKeyObject.Validate(arrayKeyInvalid).Count != 1) throw new Exception("Packaged array-key builder did not restrict the key set.");
 var canAllowed = false; var canGate = new LaravelDotnet.Auth.Gate(() => new System.Security.Claims.ClaimsPrincipal()).Define("select", (_, arguments) => { if (!ReferenceEquals(arguments.Single(), file)) throw new Exception("Packaged can rule lost its native subject."); return canAllowed; });
 var canObject = new FileValidator(new Dictionary<string, object[]> { ["photo"] = [new CanValidationRule(canGate, "select")] }); var canInput = new Dictionary<string, object?> { ["photo"] = file };
 if (canObject.Validate(canInput).Count != 1) throw new Exception("Packaged can rule did not enforce a denial."); canAllowed = true;

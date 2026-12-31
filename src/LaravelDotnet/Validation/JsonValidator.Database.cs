@@ -9,7 +9,6 @@ namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
-    private static readonly string DatabaseColumnPlaceholder = Guid.NewGuid().ToString("N");
 
     internal static INativeDatabaseRule CompileNativeDatabase(bool unique, string? arguments) =>
         new DatabaseRule(unique, arguments is null ? [] : ParseChoiceFields(arguments));
@@ -91,8 +90,7 @@ public sealed partial class JsonValidator
             var array = Arr.Accessible(value);
             var entries = array ? Arr.Entries(value!).Select(pair => pair.Value).ToArray() : [];
             var expected = !Unique && array ? entries.Select(entry => NativeDatabaseText(entry, stringValue)).Distinct(StringComparer.Ordinal).Count() : 1;
-            var queryPath = path.Select(segment => segment.Replace(".", "__dot__" + DatabaseColumnPlaceholder, StringComparison.Ordinal)
-                .Replace("*", "__asterisk__" + DatabaseColumnPlaceholder, StringComparison.Ordinal)).ToArray();
+            var queryPath = path.Select(ProtectNativeLiteralKey).ToArray();
             return PassesCore(queryPath, value, array, entries, expected, readValue, resolveVerifier, wildcard, candidate =>
                 {
                     if (Arr.Accessible(FilePolicy.NativePlain(candidate))) throw new InvalidOperationException("Unique ignore IDs cannot be arrays.");

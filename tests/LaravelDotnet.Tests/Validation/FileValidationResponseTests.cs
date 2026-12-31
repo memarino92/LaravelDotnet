@@ -15,6 +15,25 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ArrayKeyRuleObjectsRestrictMultipartGroupsAndKeepUploadIdentity()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/array-key-object", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("group.photo")); using var output = new MemoryStream(); await file.CopyToAsync(output, context.RequestAborted); return Results.Bytes(output.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["group"] = ["required", new ArrayKeysValidationRule("photo")], ["group.photo"] = ["file"] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("original content"), "group[photo]", "photo.txt"); bad.Add(new StringContent("extra"), "group[extra]");
+        using var rejected = await client.PostAsync("/array-key-object", bad); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls);
+        Assert.Equal(new[] { "The group field must only contain the following keys: photo." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["group"]);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("original content"), "group[photo]", "photo.txt");
+        using var accepted = await client.PostAsync("/array-key-object", good); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task DimensionRuleObjectsRejectMismatchedImagesAndPreserveAcceptedBytes()
     {
         using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "native-dimensions.json")));
