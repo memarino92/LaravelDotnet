@@ -16,7 +16,7 @@ internal static class RequestQueryNormalizer
             else output.Append('%').Append(item.ToString("X2", CultureInfo.InvariantCulture));
         return output.ToString();
     }
-    internal static string Normalize(string query)
+    private static List<KeyValuePair<string, string>> Pairs(string query)
     {
         var pairs = new List<KeyValuePair<string, string>>();
         foreach (var raw in query.Split('&'))
@@ -26,6 +26,23 @@ internal static class RequestQueryNormalizer
             var value = equals < 0 ? "" : Decode(pair[(equals + 1)..]);
             if (raw.Length > 0) pairs.Add(KeyValuePair.Create(name, value));
         }
+        return pairs;
+    }
+    internal static PhpValueArray ParseInput(string query)
+    {
+        var parsed = RequestUrlExtensions.ParseFields(Pairs(query).Take(1000).Select(pair => KeyValuePair.Create(pair.Key, Encoding.Latin1.GetBytes(pair.Value))), preserveDots: false);
+        return ConvertMap(parsed);
+        static PhpValueArray ConvertMap(Dictionary<string, object?> source)
+        {
+            var result = new PhpValueArray();
+            foreach (var (key, value) in source)
+                result[Encoding.Latin1.GetBytes(key)] = value is Dictionary<string, object?> nested ? ConvertMap(nested) : value;
+            return result;
+        }
+    }
+    internal static string Normalize(string query)
+    {
+        var pairs = Pairs(query);
         var encoded = pairs.Select(pair =>
         {
             var bracket = pair.Key.IndexOf('['); var root = bracket < 0 ? pair.Key : pair.Key[..bracket];

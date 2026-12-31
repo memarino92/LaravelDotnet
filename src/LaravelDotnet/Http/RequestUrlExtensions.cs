@@ -41,26 +41,25 @@ public static class RequestUrlExtensions
 
     public static string FullUrlWithQuery(this HttpRequest request, IReadOnlyDictionary<string, object?> changes)
     {
-        var current = ParseQuery(request, preserveDots: false);
-        var merged = new Dictionary<string, object?>(StringComparer.Ordinal);
-        var index = 0;
-        foreach (var (key, value) in current.Concat(changes))
-            merged[IsNumericKey(key, out _) ? (index++).ToString(CultureInfo.InvariantCulture) : key] = value;
-        return WithQuery(request, merged, keepEmpty: true);
+        var current = RequestQueryNormalizer.ParseInput(request.QueryString.HasValue ? request.QueryString.Value[1..] : "");
+        var merged = new PhpValueArray();
+        foreach (var (key, value) in current.Concat(UriQueryCodec.Array(changes)))
+            if (key is long) merged.Append(value); else merged[key] = value;
+        return WithRawQuery(request, merged, keepEmpty: true);
     }
 
     public static string FullUrlWithoutQuery(this HttpRequest request, params string[] keys)
     {
-        var current = ParseQuery(request, preserveDots: false);
-        Arr.Forget(current, keys);
-        return WithQuery(request, current);
+        var current = RequestQueryNormalizer.ParseInput(request.QueryString.HasValue ? request.QueryString.Value[1..] : "");
+        foreach (var key in keys) UriQueryCodec.Forget(current, key);
+        return WithRawQuery(request, current, keepEmpty: false);
     }
 
-    private static string WithQuery(HttpRequest request, Dictionary<string, object?> values, bool keepEmpty = false)
+    private static string WithRawQuery(HttpRequest request, PhpValueArray values, bool keepEmpty)
     {
         var url = request.LaravelUrl();
         if (!keepEmpty && values.Count == 0) return url;
-        return url + (!request.PathBase.HasValue && request.Path.Value is null or "" or "/" ? "/?" : "?") + Arr.Query(values);
+        return url + (!request.PathBase.HasValue && request.Path.Value is null or "" or "/" ? "/?" : "?") + UriValue.EncodeQuery(values);
     }
 
     private static bool IsNumericKey(string key, out long number) =>
@@ -103,6 +102,8 @@ public static class RequestUrlExtensions
         {
             var key = field.Split('\0')[0].TrimStart(' ');
             var bracket = key.IndexOf('[');
+            if (bracket > 0 && key.IndexOf(']', bracket) < 0)
+            { key = key.Replace('[', '_'); bracket = -1; }
             var name = bracket < 0 ? key : key[..bracket];
             if (name.Length == 0) continue;
             if (!preserveDots) name = name.Replace('.', '_').Replace(' ', '_');

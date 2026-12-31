@@ -70,7 +70,7 @@ public partial class UriValue
         return WithQuery(pending);
     }
 
-    private static string EncodeQuery(PhpValueArray values)
+    internal static string EncodeQuery(PhpValueArray values)
     {
         var pairs = new List<string>();
         var ancestors = new HashSet<object>(ReferenceEqualityComparer.Instance);
