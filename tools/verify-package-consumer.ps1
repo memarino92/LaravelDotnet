@@ -47,6 +47,8 @@ if (Str.Apa("back to the future") != "Back to the Future" || Str.Apa("first: the
 if (Str.Title("FOO1BAR CAN'T ΟΣ") != "Foo1Bar Can't Ος" || Str.Headline("fooBar_baz") != "Foo Bar Baz" || Str.Headline("foo_0_bar") != "Foo Bar") throw new Exception("Packaged titles lost word state, sigma context or headline boundaries.");
 if (Str.Replace("ž", "X", "Žltý", caseSensitive: false) != "Xltý" || Str.Remove(new[] { "o", "a" }, "Foobar") != "Fbr" || !Str.ReplaceUtf8("ž"u8, "X"u8, new byte[] { 0xc3, 0x20, 0xc5, 0xbe }, caseSensitive: false).SequenceEqual(new byte[] { 0xc3, 0x20, 0x58 })) throw new Exception("Packaged replacements lost Unicode matching or raw UTF-8 preservation.");
 if (Str.Deduplicate("a😀😀😀b", "😀") != "a😀b" || Str.Deduplicate("abbb", "ab") != "ab" || Str.Deduplicate("$111", "$1") != "") throw new Exception("Packaged deduplication lost scalar runs or replacement references.");
+var substringRows = Str.SubstrReplace(new Collection(new[] { "abc", "def" }), new[] { "X" }, new[] { 1 }, new[] { 1 });
+if (Str.SubstrReplace("A😀Б", "!", 1, 1) != "A!Б" || substringRows is not string[] substringResults || substringResults.Length != 2 || substringResults[0] != "aXc" || substringResults[1] != "") throw new Exception("Packaged substring replacements lost scalar offsets or missing-array defaults.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
