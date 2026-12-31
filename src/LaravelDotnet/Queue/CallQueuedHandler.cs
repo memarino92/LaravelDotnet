@@ -53,6 +53,11 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         try { await pipeline(command).ConfigureAwait(false); }
         finally { if (!released && untilProcessing && !job.IsReleased && CanRelease()) ReleaseUnique(); }
         if (!job.IsReleased && !untilProcessing) ReleaseUnique();
+        if (!job.HasFailed && !job.IsReleased)
+        {
+            if (command is Queueable chained) chained.DispatchNextJobInChain(services);
+            if (command is IBatchable batchable && command is IInteractsWithQueue && batchable.Batch(services) is { } batch) batch.RecordSuccessfulJob(job.Uuid ?? "");
+        }
         if (!job.IsDeletedOrReleased) job.Delete();
     }
     public async ValueTask FailedAsync(IQueueCommandSnapshot snapshot, Exception? error, QueueJob? job = null)
@@ -66,6 +71,8 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         }
         if (command is IShouldBeUnique and not IShouldBeUniqueUntilProcessing)
             services.GetRequiredService<IUniqueJobLock>().Release(command);
+        if (command is IBatchable batchable && batchable.Batch(services) is { } batch) batch.RecordFailedJob(job?.Uuid ?? "", error);
+        if (command is Queueable chained) chained.InvokeChainCatchCallbacks(error);
         if (command.GetType().GetMethod("Failed", BindingFlags.Public | BindingFlags.Instance) is { } method)
         {
             var parameters = method.GetParameters(); var arguments = new object?[parameters.Length];
@@ -109,7 +116,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         try { SynchronizationContext.SetSynchronizationContext(null); return next(command).AsTask().GetAwaiter().GetResult(); }
         finally { SynchronizationContext.SetSynchronizationContext(context); }
     }
-    private static async ValueTask<object?> AwaitResult(object? result)
+    internal static async ValueTask<object?> AwaitResult(object? result)
     {
         if (result is ValueTask valueTask) { await valueTask.ConfigureAwait(false); return null; }
         if (result is not null && result.GetType().IsGenericType && result.GetType().GetGenericTypeDefinition() == typeof(ValueTask<>))

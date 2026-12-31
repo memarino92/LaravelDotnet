@@ -2069,6 +2069,32 @@
         "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb",
         "illuminate/bus/PendingBatch.php": "6bb72256531cbf9224647a638793e59ccbfd2dbef75e5361d57158b665fe5730"
       }
+    },
+    "pending-batches": {
+      "reference": true,
+      "exporter": "export-pending-batches.php",
+      "files": {
+        "tests/Bus/BusPendingBatchTest.php": "6ee3558989de864101b7771ec469d299040d79ac17aa4baa3a899b295c877865"
+      },
+      "installedFiles": {
+        "illuminate/bus/PendingBatch.php": "6bb72256531cbf9224647a638793e59ccbfd2dbef75e5361d57158b665fe5730",
+        "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb",
+        "illuminate/support/Testing/Fakes/EventFake.php": "db59bf9d0edb164ed1f2422264fe41360d31ff2ad247fa153d66dbe4943401b1"
+      }
+    },
+    "batch-dispatch": {
+      "reference": true,
+      "exporter": "export-batch-dispatch.php",
+      "files": {
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b"
+      },
+      "installedFiles": {
+        "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb",
+        "illuminate/bus/BatchFactory.php": "d30bc794f7c9c5e76b6832280413d952233560b357d18b32c92f6e2702b8c7c5",
+        "illuminate/bus/PendingBatch.php": "6bb72256531cbf9224647a638793e59ccbfd2dbef75e5361d57158b665fe5730",
+        "illuminate/bus/DatabaseBatchRepository.php": "6f9997a44e0726a27d14ee61e50ce4f53fa06f63b7f6c531e94815be746270ad",
+        "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9"
+      }
     }
   }
 }

@@ -1,0 +1,1375 @@
+{
+    "reference": "Native Batch with SQLite repository and QueueFake",
+    "cases": [
+        {
+            "source": "accounting-callbacks",
+            "allow": false,
+            "sequence": [
+                "success",
+                "success"
+            ],
+            "steps": [
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [],
+                    "events": []
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 1,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 0,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": true,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 0,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "then",
+                            {
+                                "total": 2,
+                                "pending": 0,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": true,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "finally",
+                            {
+                                "total": 2,
+                                "pending": 0,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": true,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "BatchFinished",
+                            {
+                                "total": 2,
+                                "pending": 0,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": true,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "accounting-callbacks",
+            "allow": false,
+            "sequence": [
+                "fail",
+                "fail"
+            ],
+            "steps": [
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [],
+                    "events": []
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 1,
+                        "failedIds": [
+                            "job"
+                        ],
+                        "finished": true,
+                        "cancelled": true
+                    },
+                    "trace": [
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-0"
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "BatchCanceled",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-0"
+                        ]
+                    ]
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 2,
+                        "failedIds": [
+                            "job"
+                        ],
+                        "finished": true,
+                        "cancelled": true
+                    },
+                    "trace": [
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "finally",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 2,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "BatchCanceled",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-0"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "accounting-callbacks",
+            "allow": false,
+            "sequence": [
+                "fail",
+                "success"
+            ],
+            "steps": [
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [],
+                    "events": []
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 1,
+                        "failedIds": [
+                            "job"
+                        ],
+                        "finished": true,
+                        "cancelled": true
+                    },
+                    "trace": [
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-0"
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "BatchCanceled",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-0"
+                        ]
+                    ]
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 1,
+                        "failed": 1,
+                        "failedIds": [],
+                        "finished": true,
+                        "cancelled": true
+                    },
+                    "trace": [
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            null
+                        ],
+                        [
+                            "finally",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "BatchCanceled",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-0"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "accounting-callbacks",
+            "allow": false,
+            "sequence": [
+                "success",
+                "fail"
+            ],
+            "steps": [
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [],
+                    "events": []
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 1,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 1,
+                        "failed": 1,
+                        "failedIds": [
+                            "job"
+                        ],
+                        "finished": true,
+                        "cancelled": true
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-1"
+                        ],
+                        [
+                            "finally",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "BatchCanceled",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": true,
+                                "cancelled": true
+                            },
+                            "failure-1"
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "accounting-callbacks",
+            "allow": true,
+            "sequence": [
+                "success",
+                "success"
+            ],
+            "steps": [
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [],
+                    "events": []
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 1,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 0,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": true,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 0,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "then",
+                            {
+                                "total": 2,
+                                "pending": 0,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": true,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "finally",
+                            {
+                                "total": 2,
+                                "pending": 0,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": true,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "BatchFinished",
+                            {
+                                "total": 2,
+                                "pending": 0,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": true,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "accounting-callbacks",
+            "allow": true,
+            "sequence": [
+                "fail",
+                "fail"
+            ],
+            "steps": [
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [],
+                    "events": []
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 1,
+                        "failedIds": [
+                            "job"
+                        ],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "failure",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 2,
+                        "failedIds": [
+                            "job"
+                        ],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "failure",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 2,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-1"
+                        ],
+                        [
+                            "failure",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 2,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-1"
+                        ],
+                        [
+                            "finally",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 2,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "accounting-callbacks",
+            "allow": true,
+            "sequence": [
+                "fail",
+                "success"
+            ],
+            "steps": [
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [],
+                    "events": []
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 1,
+                        "failedIds": [
+                            "job"
+                        ],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "failure",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 1,
+                        "failed": 1,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "failure",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-0"
+                        ],
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "finally",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "accounting-callbacks",
+            "allow": true,
+            "sequence": [
+                "success",
+                "fail"
+            ],
+            "steps": [
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 2,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [],
+                    "events": []
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 1,
+                        "failed": 0,
+                        "failedIds": [],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                },
+                {
+                    "state": {
+                        "total": 2,
+                        "pending": 1,
+                        "failed": 1,
+                        "failedIds": [
+                            "job"
+                        ],
+                        "finished": false,
+                        "cancelled": false
+                    },
+                    "trace": [
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ],
+                        [
+                            "progress",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-1"
+                        ],
+                        [
+                            "failure",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-1"
+                        ],
+                        [
+                            "catch",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            "failure-1"
+                        ],
+                        [
+                            "finally",
+                            {
+                                "total": 2,
+                                "pending": 1,
+                                "failed": 1,
+                                "failedIds": [
+                                    "job"
+                                ],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ],
+                    "events": [
+                        [
+                            "BatchStarted",
+                            {
+                                "total": 2,
+                                "pending": 2,
+                                "failed": 0,
+                                "failedIds": [],
+                                "finished": false,
+                                "cancelled": false
+                            },
+                            null
+                        ]
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "chain-routing",
+            "queue": null,
+            "state": {
+                "total": 2,
+                "pending": 2,
+                "failed": 0,
+                "failedIds": [],
+                "finished": false,
+                "cancelled": false
+            },
+            "headQueue": "custom-queue",
+            "headChainQueue": null,
+            "headConnection": "batch-connection",
+            "tailBatchMatches": true,
+            "headBatchMatches": true,
+            "chainCount": 1
+        },
+        {
+            "source": "chain-routing",
+            "queue": "batch-queue",
+            "state": {
+                "total": 2,
+                "pending": 2,
+                "failed": 0,
+                "failedIds": [],
+                "finished": false,
+                "cancelled": false
+            },
+            "headQueue": "batch-queue",
+            "headChainQueue": "batch-queue",
+            "headConnection": "batch-connection",
+            "tailBatchMatches": true,
+            "headBatchMatches": true,
+            "chainCount": 1
+        },
+        {
+            "source": "chain-edits",
+            "ownQueue": null,
+            "frontLabel": "front",
+            "nextLabel": "first",
+            "nextQueue": "fallback",
+            "nextConnection": "fallback-connection",
+            "remaining": 1,
+            "catchCount": 1,
+            "headRemaining": 2,
+            "chainQueue": "fallback",
+            "chainConnection": "fallback-connection"
+        },
+        {
+            "source": "chain-edits",
+            "ownQueue": "",
+            "frontLabel": "front",
+            "nextLabel": "first",
+            "nextQueue": "fallback",
+            "nextConnection": "fallback-connection",
+            "remaining": 1,
+            "catchCount": 1,
+            "headRemaining": 2,
+            "chainQueue": "fallback",
+            "chainConnection": "fallback-connection"
+        },
+        {
+            "source": "chain-edits",
+            "ownQueue": "0",
+            "frontLabel": "front",
+            "nextLabel": "first",
+            "nextQueue": "fallback",
+            "nextConnection": "fallback-connection",
+            "remaining": 1,
+            "catchCount": 1,
+            "headRemaining": 2,
+            "chainQueue": "fallback",
+            "chainConnection": "fallback-connection"
+        },
+        {
+            "source": "chain-edits",
+            "ownQueue": "own",
+            "frontLabel": "front",
+            "nextLabel": "first",
+            "nextQueue": "own",
+            "nextConnection": "own",
+            "remaining": 1,
+            "catchCount": 1,
+            "headRemaining": 2,
+            "chainQueue": "fallback",
+            "chainConnection": "fallback-connection"
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+using LaravelDotnet.Bus;
+using LaravelDotnet.Support;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LaravelDotnet.Queue;
+
+public abstract partial class Queueable
+{
+    public IQueueCommandSnapshot[] Chained { get; set; } = [];
+    public Delegate[] ChainCatchCallbacks { get; set; } = [];
+    public Queueable Chain(IEnumerable<object?> jobs, IQueueCommandSerializer? serializer = null)
+    { Chained = Prepare(jobs).Select(job => (serializer ?? new QueueCommandSerializer()).Capture(AsCommand(job))).ToArray(); return this; }
+    public Queueable AppendToChain(object? jobs, IQueueCommandSerializer? serializer = null)
+    { Chained = [.. Chained, .. Prepare(PendingBatch.Wrap(jobs)).Select(job => (serializer ?? new QueueCommandSerializer()).Capture(AsCommand(job)))]; return this; }
+    public Queueable PrependToChain(object? jobs, IQueueCommandSerializer? serializer = null)
+    { Chained = [.. Prepare(PendingBatch.Wrap(jobs)).Select(job => (serializer ?? new QueueCommandSerializer()).Capture(AsCommand(job))), .. Chained]; return this; }
+    private static IEnumerable<object> Prepare(IEnumerable<object?> jobs) => jobs.Where(Arr.Truthy).Select(job => job is PendingBatch batch ? (object)new ChainedBatch(batch) : job!);
+    internal static object AsCommand(object job) => job is Delegate callback ? new CallQueuedClosure(callback) : job is PendingBatch batch ? new ChainedBatch(batch) : job;
+    public void DispatchNextJobInChain(IServiceProvider services)
+    {
+        if (Chained.Length == 0) return;
+        var next = Chained[0].Restore(); Chained = Chained[1..];
+        if (next is not Queueable options) throw new InvalidOperationException("A chained command must derive from Queueable.");
+        options.Chained = Chained.ToArray(); options.OnConnection(Arr.Truthy(options.Connection) ? options.Connection : ChainConnection);
+        options.OnQueue(Arr.Truthy(options.Queue) ? options.Queue : ChainQueue);
+        options.ChainConnection = ChainConnection; options.ChainQueue = ChainQueue; options.ChainCatchCallbacks = ChainCatchCallbacks.ToArray();
+        services.GetRequiredService<BusDispatcher>().Dispatch(next);
+    }
+    public void InvokeChainCatchCallbacks(Exception? error) { foreach (var callback in ChainCatchCallbacks) BatchCallbacks.InvokeAndWait(callback, [error]); }
+}
+
+public sealed class CallQueuedClosure(Delegate callback) : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue
+{
+    public Delegate Closure { get; } = callback ?? throw new ArgumentNullException(nameof(callback));
+    public string? BatchId { get; set; }
+    public BatchFake? FakeBatch { get; set; }
+    public QueueJob? Job { get; set; }
+    public string? Name { get; set; }
+    public bool DeleteWhenMissingModels { get; set; } = true;
+    public CallQueuedClosure WithName(string? name) { Name = name; return this; }
+    public Delegate[] FailureCallbacks { get; set; } = [];
+    public CallQueuedClosure OnFailure(Delegate action) { ArgumentNullException.ThrowIfNull(action); FailureCallbacks = [.. FailureCallbacks, action]; return this; }
+    public object? Handle(IServiceProvider services)
+    {
+        var arguments = Closure.Method.GetParameters().Select(parameter => parameter.Name == "job" || parameter.ParameterType.IsInstanceOfType(this)
+            ? (object?)this : services.GetService(parameter.ParameterType) ?? (parameter.HasDefaultValue ? parameter.DefaultValue : ActivatorUtilities.GetServiceOrCreateInstance(services, parameter.ParameterType))).ToArray();
+        return BatchCallbacks.Invoke(Closure, arguments);
+    }
+    public void Failed(Exception? error) { foreach (var action in FailureCallbacks) BatchCallbacks.InvokeAndWait(action, [error]); }
+    public string DisplayName() => (Name is null ? "" : Name + " - ") + $"Closure ({Closure.Method.DeclaringType?.FullName}.{Closure.Method.Name})";
+}
+
+public sealed class ChainedBatch : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue
+{
+    public ChainedBatch(PendingBatch batch)
+    { Jobs = batch.Jobs.ToArray(); Name = batch.Name; Options = Arr.CopyMap(batch.Options); OnQueue(batch.Queue()); OnConnection(batch.Connection()); }
+    public object[] Jobs { get; }
+    public string Name { get; }
+    public Dictionary<string, object?> Options { get; }
+    public string? BatchId { get; set; }
+    public BatchFake? FakeBatch { get; set; }
+    public QueueJob? Job { get; set; }
+    public void Handle(IServiceProvider services)
+    {
+        var pending = new PendingBatch(services, Jobs) { Name = Name, Options = Arr.CopyMap(Options) };
+        if (Arr.Truthy(Queue)) pending.OnQueue(Queue); if (Arr.Truthy(Connection)) pending.OnConnection(Connection!);
+        foreach (var callback in ChainCatchCallbacks)
+            pending.Catch((Action<Batch, Exception?>)((batch, error) => { if (!batch.AllowsFailures()) BatchCallbacks.InvokeAndWait(callback, [error]); }));
+        if (Chained.Length > 0)
+        {
+            // The remainder is dispatched by the batch's final callback rather than this wrapper's queue completion.
+            var remainder = new ChainRemainder { Chained = Chained, ChainConnection = ChainConnection, ChainQueue = ChainQueue, ChainCatchCallbacks = ChainCatchCallbacks };
+            pending.Finally((Action<Batch>)remainder.Resume); Chained = [];
+        }
+        pending.Dispatch();
+    }
+    private sealed class ChainRemainder : Queueable { public void Resume(Batch batch) { if (!batch.Cancelled()) DispatchNextJobInChain(batch.RuntimeServices); } }
+}

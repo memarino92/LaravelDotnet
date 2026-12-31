@@ -47,11 +47,11 @@ public sealed class BatchCancellationReferenceTests
         var lookup = new Lookup(); using var services = new ServiceCollection().AddSingleton<IBatchLookup>(lookup).BuildServiceProvider();
         foreach (var cancelled in new[] { false, true, false })
         {
-            lookup.Value = new Batch("batch", cancelledAt: cancelled ? DateTimeOffset.UtcNow : null, finishedAt: DateTimeOffset.UtcNow);
+            lookup.Value = new LookupBatch("batch", cancelledAt: cancelled ? DateTimeOffset.UtcNow : null, finishedAt: DateTimeOffset.UtcNow);
             var job = new FakeJob(); await new CallQueuedHandler(services).CallAsync(job, snapshot);
             Assert.Equal(!cancelled, Assert.IsType<Command>(job.ResolvedJob).Handled); Assert.True(job.IsDeleted);
         }
-        Assert.Equal(3, lookup.Calls);
+        Assert.Equal(6, lookup.Calls);
     }
     [Fact]
     public async Task AwaitsHandlerAndPropagatesOriginalFailures()
@@ -79,5 +79,7 @@ public sealed class BatchCancellationReferenceTests
     private sealed class CustomBatchCommand(Batch? value, bool fail) { public Batch? Batch() => fail ? throw new InvalidOperationException("lookup") : value; }
     private sealed class ThrowingCommand(Exception error) { public Batch? Batch() => throw error; }
     private sealed class OverrideCommand : IBatchable { public string? BatchId { get; set; } = "unregistered"; public BatchFake? FakeBatch { get; set; } public Batch? Batch() => null; }
+    private sealed class LookupBatch(string id, DateTimeOffset? cancelledAt, DateTimeOffset? finishedAt) : Batch(id, cancelledAt: cancelledAt, finishedAt: finishedAt)
+    { public override void RecordSuccessfulJob(string jobId) { } }
     private sealed class Lookup : IBatchLookup { public Batch? Value; public int Calls; public Batch? Find(string batchId) { Assert.Equal("batch", batchId); Calls++; return Value; } }
 }

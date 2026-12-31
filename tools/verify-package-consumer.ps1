@@ -136,6 +136,16 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
     if (storedCounts.PendingJobs != 1 || storedCounts.FailedJobs != 1 || storedBatch.Fresh()!.FailedJobIds.Length != 0 || !storedBatch.Fresh()!.AllowsFailures()) throw new Exception("Packaged batch repository lost atomic counters or options.");
     storedBatch.Cancel(); if (!storedBatch.Fresh()!.Cancelled()) throw new Exception("Packaged batch repository cancellation failed.");
     storedBatch.Delete(); if (storedBatch.Fresh() is not null) throw new Exception("Packaged batch repository deletion failed.");
+    using var batchCodec = new ManagedBatchOptionsSerializer();
+    using var batchServices = new ServiceCollection().AddLaravelBatches().AddLaravelSyncQueue()
+        .AddScoped<IBatchRepository>(provider => new SqliteBatchRepository(batchDatabase, serializer: batchCodec, services: provider)).BuildServiceProvider(validateScopes: true);
+    using var batchScope = batchServices.CreateScope();
+    var dispatchedBatch = new PendingBatch(batchScope.ServiceProvider, new object[] {
+        new object[] { new PackagedBatchRuntimeCommand { Label = "first" }, new PackagedBatchRuntimeCommand { Label = "second" } },
+        (Action)(() => PackagedBatchRuntimeTrace.Handled.Add("closure")),
+    }).Then((Action<Batch>)(_ => PackagedBatchRuntimeTrace.Callbacks++)).Dispatch();
+    if (!PackagedBatchRuntimeTrace.Handled.SequenceEqual(new[] { "first", "second", "closure" }) || PackagedBatchRuntimeTrace.Callbacks != 1 || dispatchedBatch.TotalJobs != 3 || dispatchedBatch.PendingJobs != 0 || !dispatchedBatch.Finished()) throw new Exception("Packaged pending batches lost chain/delegate execution, callbacks or accounting.");
+
 }
 var batchStage = new LaravelDotnet.Queue.Middleware.SkipIfBatchCancelled(); var batchStageRan = false;
 await batchStage.HandleAsync(batchCommand, _ => throw new Exception("Cancelled packaged batch ran."), syncScope.ServiceProvider);
@@ -394,6 +404,12 @@ if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validati
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
+static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks; }
+sealed class PackagedBatchRuntimeCommand : Queueable, IBatchable, IInteractsWithQueue, IShouldQueue
+{
+    public string Label { get; set; } = "job"; public string? BatchId { get; set; } public BatchFake? FakeBatch { get; set; } public QueueJob? Job { get; set; }
+    public void Handle() => PackagedBatchRuntimeTrace.Handled.Add(Label);
+}
 sealed class PackagedBatchCommand : IBatchable { public string? BatchId { get; set; } public BatchFake? FakeBatch { get; set; } }
 sealed class PackagedThrottledCommand : Queueable, IShouldQueue, IInteractsWithQueue { public QueueJob? Job { get; set; } public void Handle() => throw new InvalidOperationException("throttled"); }
 sealed class PackagedSyncTrace { public int Value; public List<string> Steps = []; }

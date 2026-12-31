@@ -28,7 +28,7 @@ command.Through(new object?[] { firstMiddleware, secondMiddleware });
 
 `Through` replaces the middleware list. A single object becomes a one-element list, an array is copied in order, and null produces an empty list. The list snapshot retains the identity of its middleware objects. Delegates and middleware are included in managed command capture; each restore receives an independent captured graph.
 
-`MessageGroup`, `Deduplicator`, `Middleware`, `DebounceOwner`, `UniqueLockOwner`, `ChainConnection` and `ChainQueue` expose the stored options. Message grouping and deduplication are metadata for supporting queue drivers. The [queued handler](queued-job-middleware.md) executes job middleware. Debounce acquisition and chain execution remain further handler and pending-dispatch contracts.
+`MessageGroup`, `Deduplicator`, `Middleware`, `DebounceOwner`, `UniqueLockOwner`, `ChainConnection` and `ChainQueue` expose the stored options. Message grouping and deduplication are metadata for supporting queue drivers. The [queued handler](queued-job-middleware.md) executes job middleware. [Pending batches and chains](pending-batches.md) integrate chain execution; debounce acquisition remains further work.
 
 ## Reference coverage
 

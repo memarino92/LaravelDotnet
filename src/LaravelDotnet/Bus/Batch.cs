@@ -3,13 +3,13 @@ using LaravelDotnet.Support;
 namespace LaravelDotnet.Bus;
 
 /// <summary>Batch metadata and status; storage and dispatch contracts are supplied separately.</summary>
-public class Batch : IArrayable, IJsonSerializable
+public partial class Batch : IArrayable, IJsonSerializable
 {
     public Batch(string id, string name = "", long totalJobs = 0, long pendingJobs = 0, long failedJobs = 0,
         IEnumerable<string>? failedJobIds = null, IReadOnlyDictionary<string, object?>? options = null,
-        DateTimeOffset? createdAt = null, DateTimeOffset? cancelledAt = null, DateTimeOffset? finishedAt = null, TimeProvider? clock = null, IBatchRepository? repository = null)
+        DateTimeOffset? createdAt = null, DateTimeOffset? cancelledAt = null, DateTimeOffset? finishedAt = null, TimeProvider? clock = null, IBatchRepository? repository = null, IServiceProvider? services = null)
     {
-        this.repository = repository;
+        this.repository = repository; this.services = services;
         ArgumentNullException.ThrowIfNull(id); ArgumentNullException.ThrowIfNull(name);
         Id = id; Name = name; TotalJobs = totalJobs; PendingJobs = pendingJobs; FailedJobs = failedJobs;
         FailedJobIds = failedJobIds?.ToArray() ?? []; Options = options is null ? new(StringComparer.Ordinal) : Arr.CopyMap(options);
@@ -18,7 +18,7 @@ public class Batch : IArrayable, IJsonSerializable
     [NonSerialized] private readonly IBatchRepository? repository;
     private IBatchRepository Repository => repository ?? throw new InvalidOperationException("This batch has no repository. Look it up through IBatchRepository to perform storage operations.");
     public virtual Batch? Fresh() => Repository.Find(Id);
-    public virtual void Cancel(Exception? error = null, TimeProvider? clock = null) => Repository.Cancel(Id);
+    public virtual void Cancel(Exception? error = null, TimeProvider? clock = null) { Repository.Cancel(Id); Dispatch(new Events.BatchCanceled(Fresh() ?? this, error)); }
     public virtual void Delete() => Repository.Delete(Id);
     public string Id { get; set; }
     public string Name { get; set; }

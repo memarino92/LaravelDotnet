@@ -1,0 +1,375 @@
+{
+    "originalMethods": [
+        "test_pending_batch_may_be_configured_and_dispatched",
+        "test_batch_is_deleted_from_storage_if_exception_thrown_during_batching",
+        "test_batch_is_dispatched_when_dispatchif_is_true",
+        "test_batch_is_not_dispatched_when_dispatchif_is_false",
+        "test_batch_is_dispatched_when_dispatchunless_is_false",
+        "test_batch_is_not_dispatched_when_dispatchunless_is_true",
+        "test_batch_before_event_is_called",
+        "test_it_throws_exception_if_batched_job_is_not_batchable",
+        "test_it_throws_an_exception_if_batched_job_contains_batch_with_nonbatchable_job",
+        "test_it_can_batch_a_closure",
+        "test_allow_failures_with_boolean_true_enables_failure_tolerance",
+        "test_allow_failures_with_boolean_false_disables_failure_tolerance",
+        "test_allow_failures_with_single_closure_registers_callback",
+        "test_allow_failures_with_single_callable_registers_callback",
+        "test_allow_failures_with_array_of_callables_registers_multiple_callbacks",
+        "test_allow_failures_registers_only_valid_callbacks",
+        "test_allow_failures_with_empty_array_enables_tolerance_without_callbacks",
+        "test_allow_failures_is_chainable",
+        "test_failure_callbacks_accessor_returns_registered_callbacks"
+    ],
+    "cases": [
+        {
+            "source": "test_pending_batch_may_be_configured_and_dispatched",
+            "assertions": [
+                [
+                    "same",
+                    "test-connection"
+                ],
+                [
+                    "same",
+                    "test-queue"
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    123
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ],
+            "effects": [
+                "store",
+                "add"
+            ],
+            "error": null
+        },
+        {
+            "source": "test_batch_is_deleted_from_storage_if_exception_thrown_during_batching",
+            "assertions": [],
+            "effects": [],
+            "error": "RuntimeException"
+        },
+        {
+            "source": "test_batch_is_dispatched_when_dispatchif_is_true",
+            "assertions": [
+                [
+                    "instance",
+                    "batch"
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ],
+            "effects": [
+                "store",
+                "add"
+            ],
+            "error": null
+        },
+        {
+            "source": "test_batch_is_not_dispatched_when_dispatchif_is_false",
+            "assertions": [
+                [
+                    "same",
+                    null
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_batch_is_dispatched_when_dispatchunless_is_false",
+            "assertions": [
+                [
+                    "instance",
+                    "batch"
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ],
+            "effects": [
+                "store",
+                "add"
+            ],
+            "error": null
+        },
+        {
+            "source": "test_batch_is_not_dispatched_when_dispatchunless_is_true",
+            "assertions": [
+                [
+                    "same",
+                    null
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_batch_before_event_is_called",
+            "assertions": [
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ],
+            "effects": [
+                "store",
+                "add"
+            ],
+            "error": null
+        },
+        {
+            "source": "test_it_throws_exception_if_batched_job_is_not_batchable",
+            "assertions": [],
+            "effects": [],
+            "error": "RuntimeException"
+        },
+        {
+            "source": "test_it_throws_an_exception_if_batched_job_contains_batch_with_nonbatchable_job",
+            "assertions": [],
+            "effects": [],
+            "error": "RuntimeException"
+        },
+        {
+            "source": "test_it_can_batch_a_closure",
+            "assertions": [],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_allow_failures_with_boolean_true_enables_failure_tolerance",
+            "assertions": [
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "empty",
+                    true
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_allow_failures_with_boolean_false_disables_failure_tolerance",
+            "assertions": [
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    false
+                ],
+                [
+                    "empty",
+                    true
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_allow_failures_with_single_closure_registers_callback",
+            "assertions": [
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_allow_failures_with_single_callable_registers_callback",
+            "assertions": [
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_allow_failures_with_array_of_callables_registers_multiple_callbacks",
+            "assertions": [
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    4
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_allow_failures_registers_only_valid_callbacks",
+            "assertions": [
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "same",
+                    3
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_allow_failures_with_empty_array_enables_tolerance_without_callbacks",
+            "assertions": [
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    true
+                ],
+                [
+                    "empty",
+                    true
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_allow_failures_is_chainable",
+            "assertions": [
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    "pending-batch"
+                ],
+                [
+                    "same",
+                    "pending-batch"
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "test_failure_callbacks_accessor_returns_registered_callbacks",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    2
+                ]
+            ],
+            "effects": [],
+            "error": null
+        },
+        {
+            "source": "cleanup-after-add-failure",
+            "effects": [
+                "store",
+                "add",
+                "delete"
+            ],
+            "error": "add failed"
+        }
+    ]
+}

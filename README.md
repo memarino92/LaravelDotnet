@@ -67,6 +67,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Synchronous queue](docs/synchronous-queue.md) | Immediate job execution, snapshots, lifecycle events, failure hooks and transaction callbacks |
 | [Missing queued models](docs/queue-model-restoration.md) | Restoration delete/fail policy and inherited queue attributes |
+| [Pending batches and chains](docs/pending-batches.md) | Dispatch, callback order, lifecycle events, queued delegates and nested chains |
 | [Batch repositories](docs/batch-repository.md) | Durable SQLite metadata, atomic counters, transactions and pruning |
 | [Batch job references](docs/batch-job-references.md) | Typed lookups, batch status, fake lifecycle and captured state |
 | [Exception throttling](docs/queue-exception-throttling.md) | Failure budgets, backoff, reporting and terminal exception rules |

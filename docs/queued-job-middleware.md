@@ -30,6 +30,8 @@ The shared pipeline's synchronous `Pipe<object?>` and `IPipe<object?>` stages ar
 
 A successful short-circuit still allows automatic deletion. A stage that releases a job preserves its release state; a stage that fails it preserves the driver's failure behavior. The fake job records a failure without deletion, while a live synchronous failure invokes the failure callback and deletes the job.
 
+[Pending batches and chains](pending-batches.md) integrate successful/failing job accounting and chain continuation after middleware.
+
 Use [batch cancellation](batch-job-references.md#skip-cancelled-batch-jobs) to skip handlers whose batch was cancelled.
 
 Use [exception throttling](queue-exception-throttling.md) to back off repeated failures and reset their budget after success.
