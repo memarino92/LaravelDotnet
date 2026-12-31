@@ -99,11 +99,7 @@ public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommi
                 }
                 else
                 {
-                    var target = snapshot!.Restore(); job.ResolvedJob = target;
-                    if (target is IInteractsWithQueue aware) aware.Job = job;
-                    Run(() => (services.GetService<BusDispatcher>() ?? new BusDispatcher(services)).DispatchNow(target));
-                    if (target is IShouldBeUnique && !job.IsReleased) services.GetRequiredService<IUniqueJobLock>().Release(target);
-                    if (!job.IsDeletedOrReleased) job.Delete();
+                    Run(() => (services.GetService<CallQueuedHandler>() ?? new CallQueuedHandler(services)).CallAsync(job, snapshot!));
                 }
             }
             finally { duration = Math.Round(time.GetElapsedTime(started).TotalMilliseconds, 2, MidpointRounding.AwayFromZero); }

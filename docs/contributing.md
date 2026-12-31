@@ -206,3 +206,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `queue-interactions` executes all five original interaction methods with a narrowly scoped JMac failure matcher. Native sequences record full state and return identity before/after operations, including fake assertions. CLR adaptations for PHP null-exception/DateInterval assertion-message errors are explicit in the replay and API guide.
 
 `queueable-options` runs all four original QueueableTest methods with every provider row. Hash-checked trait behavior is recorded after each fluent call, including callback results. Additional native sequences cover groups, delay reset, middleware wrapping and independent chain defaults; CLR checks verify captured delegate and list ownership.
+
+`queued-job-middleware` runs the three original dispatch/middleware handler methods, leaving missing-model and batch methods explicitly unported. Native sequences verify order, short-circuits and unique-lock release timing; a boundary adapter records release calls while the native handler makes the decisions. CLR integration checks async completion and mapped job context.

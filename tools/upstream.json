@@ -1925,6 +1925,19 @@
         "illuminate/collections/Arr.php": "aeb21c168b22366e0e5204930f141b11b3a0582162f4a299698ec8cbd0bc058a",
         "laravel/serializable-closure/src/SerializableClosure.php": "4cd73688e3954d96355e9bf13d6da83a36a7372bd40703f288db3b10987784e2"
       }
+    },
+    "queued-job-middleware": {
+      "reference": true,
+      "exporter": "export-queued-job-middleware.php",
+      "files": {
+        "tests/Integration/Queue/CallQueuedHandlerTest.php": "9a5ba97595b282dca53327097358a5e5bf82eb7a4465464aaf19cd0113a50a37"
+      },
+      "installedFiles": {
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/queue/Jobs/FakeJob.php": "9572bf178eb54501f7a6be4cfd559b4e6507cf6204431abb0317cb1892d15939",
+        "illuminate/bus/Dispatcher.php": "564a161ed32fb722c93aab91a3c8276b55be650371a70821d124523ee7a74c82",
+        "illuminate/pipeline/Pipeline.php": "c9a4835e189aba69d39ca93f8616db96905aeb0d19d4f263974f0082c77ed974"
+      }
     }
   }
 }

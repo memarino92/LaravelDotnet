@@ -1,0 +1,100 @@
+using System.Collections;
+using System.Reflection;
+using System.Runtime.ExceptionServices;
+using LaravelDotnet.Bus;
+using LaravelDotnet.Pipeline;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LaravelDotnet.Queue;
+
+public delegate ValueTask<object?> QueueNext(object command);
+public delegate ValueTask<object?> QueueMiddleware(object command, QueueNext next);
+public interface IQueueMiddleware { ValueTask<object?> HandleAsync(object command, QueueNext next); }
+public interface IQueueMiddlewareProvider { IEnumerable<object?> GetMiddleware(); }
+public interface IShouldBeUniqueUntilProcessing : IShouldBeUnique { }
+
+/// <summary>Restores a captured command and executes its queue middleware and bus handler.</summary>
+public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? dispatcher = null)
+{
+    private readonly BusDispatcher bus = dispatcher ?? services.GetService<BusDispatcher>() ?? new BusDispatcher(services);
+    public async ValueTask CallAsync(QueueJob job, IQueueCommandSnapshot snapshot)
+    {
+        ArgumentNullException.ThrowIfNull(job); ArgumentNullException.ThrowIfNull(snapshot);
+        var command = snapshot.Restore(); job.ResolvedJob = command;
+        if (command is IInteractsWithQueue aware) aware.Job = job;
+        var released = false;
+        var untilProcessing = command is IShouldBeUniqueUntilProcessing;
+        bool CanRelease() => job.Attempts <= 1 || command is Queueable { UniqueLockOwner.Length: > 0 };
+        void ReleaseUnique() { if (command is IShouldBeUnique) services.GetRequiredService<IUniqueJobLock>().Release(command); }
+        QueueNext pipeline = async value =>
+        {
+            if (untilProcessing && CanRelease()) { ReleaseUnique(); released = true; }
+            var handler = bus.GetCommandHandler(value);
+            if (handler is IInteractsWithQueue handlerContext) handlerContext.Job = job;
+            return await AwaitResult(bus.DispatchNow(value, handler)).ConfigureAwait(false);
+        };
+        var stages = Middleware(command).ToArray();
+        for (var index = stages.Length - 1; index >= 0; index--)
+        {
+            var stage = stages[index]; var next = pipeline;
+            pipeline = value => InvokeStage(stage, value, next);
+        }
+        try { await pipeline(command).ConfigureAwait(false); }
+        finally { if (!released && untilProcessing && !job.IsReleased && CanRelease()) ReleaseUnique(); }
+        if (!job.IsReleased && !untilProcessing) ReleaseUnique();
+        if (!job.IsDeletedOrReleased) job.Delete();
+    }
+    private static IEnumerable<object?> Middleware(object command)
+    {
+        if (command is IQueueMiddlewareProvider provider)
+            foreach (var stage in provider.GetMiddleware()) yield return stage;
+        else if (command.GetType().GetMethod("Middleware", BindingFlags.Public | BindingFlags.Instance, Type.EmptyTypes) is { } method)
+        {
+            if (Invoke(command, method, []) is not IEnumerable values) throw new InvalidOperationException("Job Middleware() must return middleware stages.");
+            foreach (var stage in values) yield return stage;
+        }
+        if (command is Queueable options) { foreach (var stage in options.Middleware) yield return stage; }
+        else
+        {
+            var type = command.GetType();
+            var value = type.GetProperty("Middleware", BindingFlags.Public | BindingFlags.Instance)?.GetValue(command) ?? type.GetField("Middleware", BindingFlags.Public | BindingFlags.Instance)?.GetValue(command);
+            if (value is IEnumerable values) foreach (var stage in values) yield return stage;
+        }
+    }
+    private async ValueTask<object?> InvokeStage(object? stage, object command, QueueNext next)
+    {
+        if (stage is Type type) stage = ActivatorUtilities.GetServiceOrCreateInstance(services, type);
+        return stage switch
+        {
+            IQueueMiddleware middleware => await middleware.HandleAsync(command, next).ConfigureAwait(false),
+            QueueMiddleware middleware => await middleware(command, next).ConfigureAwait(false),
+            Pipe<object?> middleware => await AwaitResult(middleware(command, value => RunNext(next, value!))).ConfigureAwait(false),
+            IPipe<object?> middleware => await AwaitResult(middleware.Handle(command, value => RunNext(next, value!))).ConfigureAwait(false),
+            _ => throw new InvalidOperationException("Queue middleware must implement IQueueMiddleware or IPipe<object?>, or be a QueueMiddleware or Pipe<object?> delegate."),
+        };
+    }
+    private static object? RunNext(QueueNext next, object command)
+    {
+        var context = SynchronizationContext.Current;
+        try { SynchronizationContext.SetSynchronizationContext(null); return next(command).AsTask().GetAwaiter().GetResult(); }
+        finally { SynchronizationContext.SetSynchronizationContext(context); }
+    }
+    private static async ValueTask<object?> AwaitResult(object? result)
+    {
+        if (result is ValueTask valueTask) { await valueTask.ConfigureAwait(false); return null; }
+        if (result is not null && result.GetType().IsGenericType && result.GetType().GetGenericTypeDefinition() == typeof(ValueTask<>))
+            result = Invoke(result, result.GetType().GetMethod("AsTask")!, []);
+        if (result is Task task)
+        {
+            await task.ConfigureAwait(false);
+            var property = task.GetType().GetProperty("Result");
+            return property?.PropertyType.FullName == "System.Threading.Tasks.VoidTaskResult" ? null : property?.GetValue(task);
+        }
+        return result;
+    }
+    private static object? Invoke(object target, MethodInfo method, object?[] arguments)
+    {
+        try { return method.Invoke(target, arguments); }
+        catch (TargetInvocationException error) when (error.InnerException is not null) { ExceptionDispatchInfo.Capture(error.InnerException).Throw(); throw; }
+    }
+}
