@@ -271,7 +271,7 @@ internal sealed partial class FilePolicy
             if (rule.Custom is { } custom)
             {
                 if (!custom.IsImplicit && (missing || blank || nullable && value is null)) continue;
-                var scoped = context.ForNativeRule(custom, rule.Name, rule.CallbackParameters!, nullable && value is null);
+                var scoped = context.ForNativeRule(custom, rule.Name, rule.CallbackParameters!, nullable);
                 var count = context.Errors.Count;
                 custom.Apply(scoped);
                 if ((scoped.HasFailed || context.Errors.Count > count) && (bail || custom.IsImplicit)) break;

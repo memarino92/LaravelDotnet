@@ -1244,6 +1244,27 @@ public sealed class FileValidationResponseTests
     }
 
     [Fact]
+    public async Task NativePasswordPoliciesRejectBeforeHandlersAndRetainCompanionUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/password", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            using var reader = new StreamReader(Assert.IsAssignableFrom<IFormFile>(input.File("document")).OpenReadStream());
+            return Results.Text(await reader.ReadToEndAsync(context.RequestAborted));
+        }).WithFileValidation(new Dictionary<string, object[]> { ["secret"] = [PasswordValidationRule.Required(PasswordValidationRule.Min(4).Numbers())], ["document"] = ["required", "file"] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = new MultipartFormDataContent(); invalid.Add(new StringContent("abcd"), "secret"); invalid.Add(new StringContent("original"), "document", "note.txt");
+        using var rejected = await client.PostAsync("/password", invalid);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The secret field must contain at least one number." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["secret"]); Assert.Equal(0, calls);
+        using var valid = new MultipartFormDataContent(); valid.Add(new StringContent("abc1"), "secret"); valid.Add(new StringContent("original"), "document", "note.txt");
+        using var accepted = await client.PostAsync("/password", valid); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task NestedMultipartGroupsAndScalarInputsUseTheSameFieldErrors()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

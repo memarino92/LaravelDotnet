@@ -5,7 +5,7 @@ using System.Globalization;
 namespace LaravelDotnet.Validation;
 
 /// <summary>A composable password policy with an optional application compromise verifier.</summary>
-public sealed class PasswordValidationRule(int minimum = 8)
+public sealed class PasswordValidationRule(int minimum = 8) : INativeValidationRule, IEnumerable<object>
 {
     private static object? defaultPolicy;
     private bool required, sometimes;
@@ -75,6 +75,25 @@ public sealed class PasswordValidationRule(int minimum = 8)
     public PasswordValidationRule Unless(bool condition, Action<PasswordValidationRule> callback, Action<PasswordValidationRule>? fallback = null) =>
         When(!condition, callback, fallback);
 
+    /// <summary>Returns a detached description of the configured password requirements.</summary>
+    public IReadOnlyDictionary<string, object?> AppliedRules() => new System.Collections.ObjectModel.ReadOnlyDictionary<string, object?>(new Dictionary<string, object?>
+    {
+        ["min"] = minimum, ["max"] = maximum, ["mixedCase"] = mixedCase, ["letters"] = letters, ["numbers"] = numbers,
+        ["symbols"] = symbols, ["uncompromised"] = compromiseVerifier is not null, ["compromisedThreshold"] = compromiseThreshold,
+        ["customRules"] = Array.AsReadOnly((object[])additionalRules.Clone())
+    });
+
+    /// <summary>Enumerates the underlying presence, string, size and application rules in their configured order.</summary>
+    public IEnumerator<object> GetEnumerator()
+    {
+        if (required) yield return "required";
+        if (sometimes) yield return "sometimes";
+        yield return "string"; yield return "min:" + minimum.ToString(CultureInfo.InvariantCulture);
+        if (maximum is not null and not 0) yield return "max:" + maximum.Value.ToString(CultureInfo.InvariantCulture);
+        foreach (var rule in additionalRules) yield return rule;
+    }
+    System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
+
     /// <summary>Renders Laravel's passwordrules hint string for browser password generation.</summary>
     public string ToPasswordRulesString()
     {
@@ -122,19 +141,32 @@ public sealed class PasswordValidationRule(int minimum = 8)
         if (numbers) checks.Add(("numbers", text => text.EnumerateRunes().Any(Rune.IsNumber), "must contain at least one number."));
         var isRequired = required;
         var isSometimes = sometimes;
-        var declaration = (required ? "required|" : "") + (sometimes ? "sometimes|" : "") + "string|min:" + minimum.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        if (maximum is not null and not 0) declaration += "|max:" + maximum.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        var declarations = new List<string>();
+        if (isRequired) declarations.Add("required");
+        if (isSometimes) declarations.Add("sometimes");
+        declarations.Add("string"); declarations.Add("min:" + minimum.ToString(CultureInfo.InvariantCulture));
+        if (maximum is not null and not 0) declarations.Add("max:" + maximum.Value.ToString(CultureInfo.InvariantCulture));
         var extra = additionalRules.Select((rule, index) => (Name: rule as string ?? "password_additional_" + index.ToString(CultureInfo.InvariantCulture), Rule: rule as JsonValidationRule)).ToArray();
-        foreach (var rule in extra) declaration += "|" + rule.Name;
-        var characterRules = checks.Select(check => new JsonValidationRule(context =>
+        foreach (var rule in extra) declarations.Add(rule.Name);
+        var tokens = declarations.ToArray();
+        var characterRules = checks.Select(check =>
         {
-            if (context.Value.ValueKind != JsonValueKind.String || check.Passes(context.Value.GetString()!)) return;
-            context.Fail("The :attribute field " + check.Message);
-        }, implicitRule: true) { MessageName = "password." + check.Name }).ToArray();
+            var expression = new NativeRegexRule("regex", check.Name switch
+            {
+                "mixed" => @"/(\p{Ll}+.*\p{Lu})|(\p{Lu}+.*\p{Ll})/u", "letters" => @"/\pL/u",
+                "symbols" => @"/\p{Z}|\p{S}|\p{P}/u", _ => @"/\pN/u"
+            });
+            return new JsonValidationRule(context =>
+            {
+                var text = context.NativeInput is null ? context.Value.ValueKind == JsonValueKind.String ? context.Value.GetString() : null : FilePolicy.NativePlain(context.NativeValue) as string;
+                if (text is null || (context.NativeInput is null ? check.Passes(text) : expression.Passes(text))) return;
+                context.Fail("The :attribute field " + check.Message);
+            }, implicitRule: true) { MessageName = "password." + check.Name };
+        }).ToArray();
         var verifier = compromiseVerifier;
         var threshold = compromiseThreshold;
         JsonValidator? breach = null;
-        var child = new JsonValidator(new Dictionary<string, string> { ["password"] = declaration }, options =>
+        var child = new JsonValidator(new Dictionary<string, string> { ["password"] = "string" }, options =>
         {
             foreach (var rule in extra)
                 if (rule.Rule is not null) options.CustomRules[rule.Name] = rule.Rule;
@@ -149,9 +181,10 @@ public sealed class PasswordValidationRule(int minimum = 8)
                 {
                     target.CustomRules["compromise"] = new JsonValidationRule(context =>
                     {
-                        if (!verifier(context.Value.GetString()!, threshold))
+                        var value = context.NativeInput is null ? context.Value.ValueKind == JsonValueKind.String ? context.Value.GetString()! : "" : FilePolicy.NativePlain(context.NativeValue) as string ?? "";
+                        if (!verifier(value, threshold))
                             context.Fail("The given :attribute has appeared in a data leak. Please choose a different :attribute.");
-                    }) { MessageName = "password.uncompromised" };
+                    }, implicitRule: true) { MessageName = "password.uncompromised" };
                     foreach (var pair in options.Messages) target.Messages[pair.Key] = pair.Value;
                     foreach (var pair in options.Attributes) target.Attributes[pair.Key] = pair.Value;
                     foreach (var pair in options.Values) target.Values[pair.Key] = pair.Value;
@@ -159,13 +192,32 @@ public sealed class PasswordValidationRule(int minimum = 8)
                 });
             }
         });
-        return new JsonValidationRule(context =>
+        var jsonChild = new Lazy<JsonValidator>(() => child.WithRuleTokens(tokens));
+        void Validate(JsonFieldValidationContext context, JsonValidator target, bool native)
         {
-            if (!isRequired && !isSometimes && context.Value.ValueKind == JsonValueKind.Undefined) return;
-            if (!isRequired && context.IsNullable && JsonValidator.IsBlankValue(context.Value)) return;
-            var errors = context.ValidateUsing(child);
+            var missing = native ? !context.HasNativeValue(context.NativeAttribute) : context.Value.ValueKind == JsonValueKind.Undefined;
+            if (!isRequired && !isSometimes && missing) return;
+            if (!isRequired && context.IsNullable && (native ? BlankNative(context.NativeValue) : JsonValidator.IsBlankValue(context.Value))) return;
+            var errors = context.ValidateUsing(target);
             if (errors.Count == 0 && breach is not null) errors = context.ValidateUsing(breach);
-            context.Forward(errors);
-        }, implicitRule: true) { MessageName = "password" };
+            if (native) context.ForwardNativeClass(errors, "password", typeof(PasswordValidationRule).FullName!);
+            else context.Forward(errors);
+        }
+        return new JsonValidationRule(context => Validate(context, jsonChild.Value, native: false), implicitRule: true)
+        {
+            MessageName = "password",
+            BindNative = compiler =>
+            {
+                var nativeChild = compiler(tokens.Cast<object>().ToArray(), child).WithNativeProtectedAttributes();
+                return new JsonValidationRule(context => Validate(context, nativeChild, native: true), implicitRule: true) { MessageName = "password" };
+            }
+        };
+    }
+    JsonValidationRule INativeValidationRule.SnapshotNativeRule() => ToJsonRule();
+    private static bool BlankNative(object? value)
+    {
+        value = FilePolicy.NativePlain(value);
+        return value is null || value is string text && text.AsSpan().Trim(" \t\n\r\0\v").IsEmpty ||
+            LaravelDotnet.Support.Arr.Accessible(value) && !LaravelDotnet.Support.Arr.Entries(value!).Any();
     }
 }

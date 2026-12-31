@@ -67,6 +67,10 @@ var canAllowed = false; var canGate = new LaravelDotnet.Auth.Gate(() => new Syst
 var canObject = new FileValidator(new Dictionary<string, object[]> { ["photo"] = [new CanValidationRule(canGate, "select")] }); var canInput = new Dictionary<string, object?> { ["photo"] = file };
 var fluentEmailObject = new FileValidator(new Dictionary<string, object[]> { ["address"] = [new EmailValidationRule().RfcCompliant().Rules("ends_with:@example.com")], ["photo"] = ["file"] });
 var fluentEmailInput = new Dictionary<string, object?> { ["address"] = "a@example.com", ["photo"] = file };
+var passwordObject = new FileValidator(new Dictionary<string, object[]> { ["secret"] = [PasswordValidationRule.Required(PasswordValidationRule.Min(4).MixedCase().Numbers().Symbols())], ["photo"] = ["file"] });
+var passwordInput = new Dictionary<string, object?> { ["secret"] = "Ab1!", ["photo"] = file };
+if (!ReferenceEquals(passwordObject.Safe(passwordInput).Input("photo"), file)) throw new Exception("Packaged password policy lost its companion upload.");
+passwordInput["secret"] = "abcd"; if (passwordObject.Validate(passwordInput).Get("secret").Length != 3) throw new Exception("Packaged password character checks failed.");
 if (!ReferenceEquals(fluentEmailObject.Safe(fluentEmailInput).Input("photo"), file)) throw new Exception("Packaged fluent email did not retain its companion upload."); fluentEmailInput["address"] = "a@other.com";
 if (fluentEmailObject.Validate(fluentEmailInput).Count != 1) throw new Exception("Packaged fluent email did not apply its additional rule.");
 var uploadEmail = new FileValidator(new Dictionary<string, object[]> { ["photo"] = [new EmailValidationRule().PreventSpoofing().Rules("file", "min:0")] }, options => options.EmailFileStringValue = _ => "server:/storage/file.txt");
