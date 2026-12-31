@@ -1969,6 +1969,20 @@
         "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
         "illuminate/queue/InteractsWithQueue.php": "a42dd086413edf7f9dc19df62c4c60a99902a27ac39f6e55c15773500c6c9615"
       }
+    },
+    "queue-overlap-middleware": {
+      "reference": true,
+      "exporter": "export-queue-overlap-middleware.php",
+      "files": {
+        "tests/Integration/Queue/WithoutOverlappingJobsTest.php": "d86f6a021060251a4db34598821d577bb2f8dcbd458af7964128b21f920d8d9a"
+      },
+      "installedFiles": {
+        "illuminate/queue/Middleware/WithoutOverlapping.php": "986a5f6675278363363e337845c00460d5ec52ba6e208535d85d2af12013474d",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147",
+        "illuminate/support/InteractsWithTime.php": "ee4ef3a2e714fa539b223287a3a62b618b1d3a9e44f2e1f92981f2c3e2773ad5"
+      }
     }
   }
 }

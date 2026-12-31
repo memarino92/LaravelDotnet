@@ -98,6 +98,14 @@ await LaravelDotnet.Queue.Middleware.Release.When(true, 7).HandleAsync(packagedC
 var controlError = new InvalidOperationException("control");
 try { await new LaravelDotnet.Queue.Middleware.FailOnException(typeof(InvalidOperationException)).HandleAsync(packagedControl, _ => throw controlError); throw new Exception("Missing filter rethrow."); }
 catch (InvalidOperationException error) when (ReferenceEquals(error, controlError)) { packagedControl.AssertFailedWith(controlError); }
+var overlapStore = syncScope.ServiceProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>();
+var overlapMiddleware = new LaravelDotnet.Queue.Middleware.WithoutOverlapping("package").Shared().ReleaseAfter(9);
+var overlapCommand = new PackagedInteractionCommand().WithFakeQueueInteractions(); var overlapLease = overlapStore.Lock(overlapMiddleware.GetLockKey(overlapCommand));
+if (!overlapLease.Acquire()) throw new Exception("Packaged overlap setup failed.");
+await overlapMiddleware.HandleAsync(overlapCommand, _ => throw new Exception("contender ran"), syncScope.ServiceProvider); overlapCommand.AssertReleased(9);
+overlapLease.Release(); var overlapRan = false;
+await overlapMiddleware.HandleAsync(overlapCommand, _ => { overlapRan = true; return ValueTask.FromResult<object?>(42); }, syncScope.ServiceProvider);
+if (!overlapRan || !overlapStore.Lock(overlapMiddleware.GetLockKey(overlapCommand)).Acquire()) throw new Exception("Packaged overlap cleanup failed.");
 var missingModelJob = new PackagedMissingModelJob();
 await new CallQueuedHandler(syncScope.ServiceProvider).CallAsync(missingModelJob, new PackagedMissingModelSnapshot());
 if (!missingModelJob.IsDeleted || missingModelJob.HasFailed) throw new Exception("Packaged missing-model restoration policy failed.");

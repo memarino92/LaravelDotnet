@@ -12,6 +12,7 @@ namespace LaravelDotnet.Queue;
 public delegate ValueTask<object?> QueueNext(object command);
 public delegate ValueTask<object?> QueueMiddleware(object command, QueueNext next);
 public interface IQueueMiddleware { ValueTask<object?> HandleAsync(object command, QueueNext next); }
+public interface IQueueMiddlewareWithServices { ValueTask<object?> HandleAsync(object command, QueueNext next, IServiceProvider services); }
 public interface IQueueMiddlewareProvider { IEnumerable<object?> GetMiddleware(); }
 public interface IShouldBeUniqueUntilProcessing : IShouldBeUnique { }
 
@@ -94,11 +95,12 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         if (stage is Type type) stage = ActivatorUtilities.GetServiceOrCreateInstance(services, type);
         return stage switch
         {
+            IQueueMiddlewareWithServices middleware => await middleware.HandleAsync(command, next, services).ConfigureAwait(false),
             IQueueMiddleware middleware => await middleware.HandleAsync(command, next).ConfigureAwait(false),
             QueueMiddleware middleware => await middleware(command, next).ConfigureAwait(false),
             Pipe<object?> middleware => await AwaitResult(middleware(command, value => RunNext(next, value!))).ConfigureAwait(false),
             IPipe<object?> middleware => await AwaitResult(middleware.Handle(command, value => RunNext(next, value!))).ConfigureAwait(false),
-            _ => throw new InvalidOperationException("Queue middleware must implement IQueueMiddleware or IPipe<object?>, or be a QueueMiddleware or Pipe<object?> delegate."),
+            _ => throw new InvalidOperationException("Queue middleware must implement IQueueMiddleware, IQueueMiddlewareWithServices or IPipe<object?>, or be a QueueMiddleware or Pipe<object?> delegate."),
         };
     }
     private static object? RunNext(QueueNext next, object command)

@@ -1,0 +1,496 @@
+{
+    "originalMethods": [
+        "testNonOverlappingJobsAreExecuted",
+        "testLockIsReleasedOnJobExceptions",
+        "testOverlappingJobsAreReleased",
+        "testOverlappingJobsCanBeSkipped",
+        "testCanShareKeyAcrossJobs",
+        "testGetLock",
+        "testGetLockUsesDisplayName"
+    ],
+    "cases": [
+        {
+            "source": "testNonOverlappingJobsAreExecuted",
+            "events": [
+                {
+                    "op": "handle",
+                    "class": "OverlappingTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "error": null
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJob",
+                    "settings": {
+                        "key": "",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": false
+                    },
+                    "inputKey": "",
+                    "result": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\OverlappingTestJob:"
+                },
+                {
+                    "op": "cache-acquire",
+                    "key": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\OverlappingTestJob:",
+                    "seconds": 10,
+                    "result": true
+                }
+            ]
+        },
+        {
+            "source": "testLockIsReleasedOnJobExceptions",
+            "events": [
+                {
+                    "op": "handle",
+                    "class": "FailedOverlappingTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": true,
+                    "error": "Exception"
+                },
+                {
+                    "op": "key",
+                    "class": "FailedOverlappingTestJob",
+                    "settings": {
+                        "key": "",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": false
+                    },
+                    "inputKey": "",
+                    "result": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\FailedOverlappingTestJob:"
+                },
+                {
+                    "op": "cache-acquire",
+                    "key": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\FailedOverlappingTestJob:",
+                    "seconds": 10,
+                    "result": true
+                }
+            ]
+        },
+        {
+            "source": "testOverlappingJobsAreReleased",
+            "events": [
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJob",
+                    "settings": {
+                        "key": "",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": false
+                    },
+                    "inputKey": "",
+                    "result": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\OverlappingTestJob:"
+                },
+                {
+                    "op": "cache-acquire",
+                    "key": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\OverlappingTestJob:",
+                    "seconds": 10,
+                    "result": true
+                },
+                {
+                    "op": "handle",
+                    "class": "OverlappingTestJob",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "testOverlappingJobsCanBeSkipped",
+            "events": [
+                {
+                    "op": "key",
+                    "class": "SkipOverlappingTestJob",
+                    "settings": {
+                        "key": "",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": false
+                    },
+                    "inputKey": "",
+                    "result": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\SkipOverlappingTestJob:"
+                },
+                {
+                    "op": "cache-acquire",
+                    "key": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\SkipOverlappingTestJob:",
+                    "seconds": 10,
+                    "result": true
+                },
+                {
+                    "op": "handle",
+                    "class": "SkipOverlappingTestJob",
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "delay": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "testCanShareKeyAcrossJobs",
+            "events": [
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithSharedKeyTwo",
+                    "settings": {
+                        "key": "",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": true
+                    },
+                    "inputKey": "",
+                    "result": "laravel-queue-overlap:"
+                },
+                {
+                    "op": "cache-acquire",
+                    "key": "laravel-queue-overlap:",
+                    "seconds": 10,
+                    "result": true
+                },
+                {
+                    "op": "handle",
+                    "class": "OverlappingTestJobWithSharedKeyOne",
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "delay": 0
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "testGetLock",
+            "events": [
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJob",
+                    "settings": {
+                        "key": "key",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": false
+                    },
+                    "inputKey": "key",
+                    "result": "laravel-queue-overlap:Illuminate\\Tests\\Integration\\Queue\\OverlappingTestJob:key"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJob",
+                    "settings": {
+                        "key": "key",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": true
+                    },
+                    "inputKey": "key",
+                    "result": "laravel-queue-overlap:key"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJob",
+                    "settings": {
+                        "key": "key",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "prefix:",
+                        "shareKey": false
+                    },
+                    "inputKey": "key",
+                    "result": "prefix:Illuminate\\Tests\\Integration\\Queue\\OverlappingTestJob:key"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJob",
+                    "settings": {
+                        "key": "key",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "prefix:",
+                        "shareKey": true
+                    },
+                    "inputKey": "key",
+                    "result": "prefix:key"
+                }
+            ]
+        },
+        {
+            "source": "testGetLockUsesDisplayName",
+            "events": [
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithDisplayName",
+                    "settings": {
+                        "key": "key",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": false
+                    },
+                    "inputKey": "key",
+                    "result": "laravel-queue-overlap:45832db52642daca13ae753dd6cd0b54:key"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithDisplayName",
+                    "settings": {
+                        "key": "key",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "laravel-queue-overlap:",
+                        "shareKey": true
+                    },
+                    "inputKey": "key",
+                    "result": "laravel-queue-overlap:key"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithDisplayName",
+                    "settings": {
+                        "key": "key",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "prefix:",
+                        "shareKey": false
+                    },
+                    "inputKey": "key",
+                    "result": "prefix:45832db52642daca13ae753dd6cd0b54:key"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithDisplayName",
+                    "settings": {
+                        "key": "key",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "prefix:",
+                        "shareKey": true
+                    },
+                    "inputKey": "key",
+                    "result": "prefix:key"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithDisplayName",
+                    "settings": {
+                        "key": "unit",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "prefix:",
+                        "shareKey": false
+                    },
+                    "inputKey": {
+                        "type": "enum",
+                        "class": "UnitCategory",
+                        "name": "unit"
+                    },
+                    "result": "prefix:45832db52642daca13ae753dd6cd0b54:unit"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithDisplayName",
+                    "settings": {
+                        "key": "unit",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "prefix:",
+                        "shareKey": true
+                    },
+                    "inputKey": {
+                        "type": "enum",
+                        "class": "UnitCategory",
+                        "name": "unit"
+                    },
+                    "result": "prefix:unit"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithDisplayName",
+                    "settings": {
+                        "key": "backed",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "prefix:",
+                        "shareKey": false
+                    },
+                    "inputKey": {
+                        "type": "enum",
+                        "class": "BackedCategory",
+                        "name": "backed"
+                    },
+                    "result": "prefix:45832db52642daca13ae753dd6cd0b54:backed"
+                },
+                {
+                    "op": "key",
+                    "class": "OverlappingTestJobWithDisplayName",
+                    "settings": {
+                        "key": "backed",
+                        "releaseAfter": 0,
+                        "expiresAfter": 0,
+                        "prefix": "prefix:",
+                        "shareKey": true
+                    },
+                    "inputKey": {
+                        "type": "enum",
+                        "class": "BackedCategory",
+                        "name": "backed"
+                    },
+                    "result": "prefix:backed"
+                }
+            ]
+        },
+        {
+            "source": "expiry-values",
+            "expiry": null,
+            "seconds": 0
+        },
+        {
+            "source": "expiry-values",
+            "expiry": 0,
+            "seconds": 0
+        },
+        {
+            "source": "expiry-values",
+            "expiry": 1,
+            "seconds": 1
+        },
+        {
+            "source": "expiry-values",
+            "expiry": -1,
+            "seconds": -1
+        },
+        {
+            "source": "expiry-values",
+            "expiry": 1.5,
+            "seconds": 1
+        },
+        {
+            "source": "expiry-values",
+            "expiry": "10seconds",
+            "seconds": 10
+        },
+        {
+            "source": "expiry-values",
+            "expiry": {
+                "type": "date",
+                "value": "2026-01-31T12:00:10.000000+00:00"
+            },
+            "seconds": 10
+        },
+        {
+            "source": "expiry-values",
+            "expiry": {
+                "type": "date",
+                "value": "2026-01-31T11:59:59.000000+00:00"
+            },
+            "seconds": 0
+        },
+        {
+            "source": "expiry-values",
+            "expiry": {
+                "type": "interval",
+                "years": 0,
+                "months": 0,
+                "days": 0,
+                "hours": 0,
+                "minutes": 0,
+                "seconds": 10,
+                "microseconds": 0,
+                "invert": false
+            },
+            "seconds": 10
+        },
+        {
+            "source": "expiry-values",
+            "expiry": {
+                "type": "interval",
+                "years": 0,
+                "months": 1,
+                "days": 0,
+                "hours": 0,
+                "minutes": 0,
+                "seconds": 0,
+                "microseconds": 0,
+                "invert": false
+            },
+            "seconds": 2678400
+        },
+        {
+            "source": "expiry-values",
+            "expiry": {
+                "type": "interval",
+                "years": 0,
+                "months": 0,
+                "days": 0,
+                "hours": 0,
+                "minutes": 0,
+                "seconds": 10,
+                "microseconds": 0,
+                "invert": true
+            },
+            "seconds": 0
+        },
+        {
+            "source": "expiry-values",
+            "expiry": {
+                "type": "interval",
+                "years": 0,
+                "months": 0,
+                "days": 0,
+                "hours": 0,
+                "minutes": 0,
+                "seconds": 0,
+                "microseconds": 200000,
+                "invert": false
+            },
+            "seconds": 0
+        },
+        {
+            "source": "expiry-values",
+            "expiry": {
+                "type": "interval",
+                "years": 0,
+                "months": 0,
+                "days": 0,
+                "hours": 0,
+                "minutes": 0,
+                "seconds": 0,
+                "microseconds": 800000,
+                "invert": false
+            },
+            "seconds": 1
+        }
+    ]
+}
