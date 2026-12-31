@@ -55,6 +55,10 @@ var regexBytes = new FileValidator(new Dictionary<string, object[]> { ["code"] =
 if (regexBytes.Validate(new Dictionary<string, object?> { ["code"] = "foo\udcff" }).Count != 1) throw new Exception("Packaged PCRE2 UTF-8 error handling failed.");
 var exclusionInput = new Dictionary<string, object?> { ["profile"] = new Dictionary<string, object?> { ["photo"] = file, ["secret"] = file } };
 var membershipObjects = new FileValidator(new Dictionary<string, object[]> { ["choice"] = [new InRule("red|blue", "green"), new NotInRule("green")], ["copy"] = ["file"] });
+var scalarObjects = new FileValidator(new Dictionary<string, object[]> { ["count"] = [new NumericValidationRule().Between(2, 10)], ["label"] = [new StringValidationRule().Uppercase()], ["date"] = [new DateValidationRule("d/m/Y").After("start")], ["copy"] = ["file"] });
+var scalarInput = new Dictionary<string, object?> { ["count"] = "9", ["label"] = "OK", ["date"] = "15/01/2024", ["start"] = "01/01/2024", ["copy"] = file };
+if (!ReferenceEquals(scalarObjects.Safe(scalarInput).Input("copy"), file)) throw new Exception("Packaged scalar builder objects lost the original upload.");
+scalarInput["count"] = "11"; if (scalarObjects.Validate(scalarInput).Count != 1) throw new Exception("Packaged scalar builder numeric sizing failed.");
 if (membershipObjects.Validate(new Dictionary<string, object?> { ["choice"] = "green", ["copy"] = file }).Count != 1 || !ReferenceEquals(membershipObjects.Safe(new Dictionary<string, object?> { ["choice"] = "red|blue", ["copy"] = file }).Input("copy"), file)) throw new Exception("Packaged membership rule objects failed.");
 var requiredByObject = false; var conditionalCalls = 0;
 var conditionalObjects = new FileValidator(new Dictionary<string, object[]> { ["photo"] = [new RequiredIfRule(() => { conditionalCalls++; return requiredByObject; }), "file"] });

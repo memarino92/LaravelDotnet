@@ -15,6 +15,31 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task ScalarBuilderFiltersUseNumericSizesAndFormattedDateReferences()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/scalar-objects", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("photo")); using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted); return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]>
+        {
+            ["count"] = ["required", new NumericValidationRule().Between(2, 10)],
+            ["label"] = ["required", new StringValidationRule().Min(2).Uppercase()],
+            ["date"] = ["required", new DateValidationRule("d/m/Y").After("start")],
+            ["photo"] = ["required", "file"]
+        });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("11"), "count"); bad.Add(new StringContent("ok"), "label"); bad.Add(new StringContent("01/01/2024"), "date"); bad.Add(new StringContent("01/01/2024"), "start"); bad.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var rejected = await client.PostAsync("/scalar-objects", bad); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, calls);
+        Assert.Equal(new[] { "count", "label", "date" }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors.Keys);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("9"), "count"); good.Add(new StringContent("OK"), "label"); good.Add(new StringContent("15/01/2024"), "date"); good.Add(new StringContent("01/01/2024"), "start"); good.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var accepted = await client.PostAsync("/scalar-objects", good); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task MembershipBuilderFiltersPreserveQuotedPipesAndAcceptedUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

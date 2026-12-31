@@ -25,7 +25,7 @@ public sealed class FileValidationRule
     public FileValidationRule Rules(params object[] rules)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule)))
+        if (rules.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or INativeRuleBundle)))
             throw new ArgumentException("File constraints must be declarations, supported rule builders or JSON validation rules.", nameof(rules));
         additionalRules.AddRange(rules);
         return this;
@@ -73,7 +73,7 @@ public sealed class FileValidationRule
     public FileValidationRule When(bool condition, Action<FileValidationRule> callback, Action<FileValidationRule>? fallback = null)
     { ArgumentNullException.ThrowIfNull(callback); if (condition) callback(this); else fallback?.Invoke(this); return this; }
     public FileValidationRule Unless(bool condition, Action<FileValidationRule> callback, Action<FileValidationRule>? fallback = null) => When(!condition, callback, fallback);
-    public override string ToString() => string.Join('|', BuildRules().Select(rule => rule is string text ? text : rule is DatabaseValidationRule or INativeValidationRule or INativeStringRule ? rule.ToString() : "[callback]"));
+    public override string ToString() => string.Join('|', BuildRules().Select(rule => rule is string text ? text : rule is DatabaseValidationRule or INativeValidationRule or INativeStringRule or INativeRuleBundle ? rule.ToString() : "[callback]"));
     internal object[] BuildRules()
     {
         var rules = new List<object>();

@@ -1,7 +1,7 @@
 namespace LaravelDotnet.Validation;
 
 /// <summary>Composes Laravel date declarations and formats native date bounds when they are added.</summary>
-public sealed class DateValidationRule(string? format = null)
+public sealed class DateValidationRule(string? format = null) : INativeRuleBundle
 {
     private string? format = format;
     private readonly List<string> constraints = [];

@@ -754,6 +754,21 @@
         "src/Illuminate/Validation/Rules/In.php": "8a815828eb7639e772a73d21e8d27af20c47d9b84a975768fe563d4f4bf58eff",
         "src/Illuminate/Validation/Rules/NotIn.php": "46aa1a041aefae9e24673bff5d5c303083d9c7781afbdf8d02512f6585c6a98d"
       }
+    },
+    "native-scalar-builders": {
+      "reference": true,
+      "exporter": "export-native-scalar-builders.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26",
+        "tests/Validation/ValidationNumericRuleTest.php": "d36b444564415955444d6f05e233488f4d4fd1a35aae0ba0e5f7b35c99fe1b86",
+        "tests/Validation/ValidationStringRuleTest.php": "8688be35a8e9a428a2918ddb3df9845fa204515e811fd2b2620475eeb9ce566e",
+        "tests/Validation/ValidationDateRuleTest.php": "bb79e3725347cc60f57a8b1c57f30605eccf8e896ceadcf04e881862913f7b98",
+        "src/Illuminate/Validation/Rules/Numeric.php": "7011b7519246d3f404a4c65b9068b4201ce3f37c55f5d6b82ea0272333041683",
+        "src/Illuminate/Validation/Rules/StringRule.php": "89df204ee4cc5ac0c0336e78af10ab795eb5e8fa6f1d15a2ab13cd7df966946a",
+        "src/Illuminate/Validation/Rules/Date.php": "be2c2726a9ea6e8cca92784d9edf9333b72df727f998f116b9cb1a66353a0348",
+        "src/Illuminate/Validation/ValidationRuleParser.php": "2915a3c5a85a4305b938f7b1cb9895a554b7c7f57dad223f2180229a8a97badf"
+      }
     }
   }
 }
