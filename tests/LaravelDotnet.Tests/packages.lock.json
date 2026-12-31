@@ -139,10 +139,66 @@
       "laraveldotnet": {
         "type": "Project",
         "dependencies": {
+          "Icu4C.Runtime.linux-arm64": "[77.1.6, )",
+          "Icu4C.Runtime.linux-musl-arm64": "[77.1.6, )",
+          "Icu4C.Runtime.linux-musl-x64": "[77.1.6, )",
+          "Icu4C.Runtime.linux-x64": "[77.1.6, )",
+          "Icu4C.Runtime.osx-arm64": "[77.1.6, )",
+          "Icu4C.Runtime.osx-x64": "[77.1.6, )",
+          "Icu4C.Runtime.win-arm64": "[77.1.6, )",
+          "Icu4C.Runtime.win-x64": "[77.1.6, )",
           "Joveler.FileMagician": "[2.3.1, )",
           "Microsoft.Data.Sqlite.Core": "[10.0.15, )",
           "PCRE.NET": "[1.4.1, )"
         }
+      },
+      "Icu4C.Runtime.linux-arm64": {
+        "type": "CentralTransitive",
+        "requested": "[77.1.6, )",
+        "resolved": "77.1.6",
+        "contentHash": "5Nhict5kbF6GrDaSxG6hrUAZ2Dx0Vbgw3a42S8iifysYLbxJ2aY/De7xl935o0vQgBFznsJUx17BcpruyrtZfQ=="
+      },
+      "Icu4C.Runtime.linux-musl-arm64": {
+        "type": "CentralTransitive",
+        "requested": "[77.1.6, )",
+        "resolved": "77.1.6",
+        "contentHash": "Sy7jGGo0GrWQ7Jj1ywjTHJKyIvS7lvjcb3MsV3z2oRBx6WQxjdsyeSLvrZT/SET9eLgolg3byQ4lUv1OOPmVCQ=="
+      },
+      "Icu4C.Runtime.linux-musl-x64": {
+        "type": "CentralTransitive",
+        "requested": "[77.1.6, )",
+        "resolved": "77.1.6",
+        "contentHash": "KVP62Wdj69ww6X5RlPRPxwUWMlU1qbZ7+PQLt4H/upQ6K5nUoDN45WHjeuloyTB9Thd/NBBa31XRHfOrVLsY0g=="
+      },
+      "Icu4C.Runtime.linux-x64": {
+        "type": "CentralTransitive",
+        "requested": "[77.1.6, )",
+        "resolved": "77.1.6",
+        "contentHash": "s4mjegOj203POXBs1k8bI0982wb7j+0VVtNY3DABRBHaEevw6wFlPy56TSnxV6wpPgJPrti68YXjGeuXD0MPTQ=="
+      },
+      "Icu4C.Runtime.osx-arm64": {
+        "type": "CentralTransitive",
+        "requested": "[77.1.6, )",
+        "resolved": "77.1.6",
+        "contentHash": "tM0Mamr6LPEBMuDcBCKvuu/BePE6tqD7Iz8G8EUkUVsPfFfFX27fUL8pU/Mf8TGQgytmdT2VH2FZYxieJC4K2A=="
+      },
+      "Icu4C.Runtime.osx-x64": {
+        "type": "CentralTransitive",
+        "requested": "[77.1.6, )",
+        "resolved": "77.1.6",
+        "contentHash": "RyXCEN99INTaMFJcFR6lNTpNdgiKso4nQs/ME7G8IzA0Mv/xqgAwOaGcbr9Kg/HKdAd1Qa+iLUie93j6ojOvVQ=="
+      },
+      "Icu4C.Runtime.win-arm64": {
+        "type": "CentralTransitive",
+        "requested": "[77.1.6, )",
+        "resolved": "77.1.6",
+        "contentHash": "spIU+TyssSnQN7Kgf9SdkKcKHK8HBdS98BAIKqMhUuImr4thjEmufQxCXB/FCjmHBUcQrPjuqc0LrRzH01ivMQ=="
+      },
+      "Icu4C.Runtime.win-x64": {
+        "type": "CentralTransitive",
+        "requested": "[77.1.6, )",
+        "resolved": "77.1.6",
+        "contentHash": "Pq/UxEr8J8VWFNpR5PDqYuaULTea3ZaRAixsFYA/MfEQb47Z9IE338hKZUHhtwKrUz/UNJWGZhbc71yRP0zFXg=="
       },
       "Joveler.FileMagician": {
         "type": "CentralTransitive",

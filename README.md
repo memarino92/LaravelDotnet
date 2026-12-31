@@ -54,6 +54,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [HTML values](docs/string-html.md) | ASP.NET Core HTML rendering, nullable values and PHP tag removal |
 | [String scanning](docs/string-scanning.md) | Typed formatted fields, byte captures, widths and numbered destinations |
 | [ASCII conversion](docs/string-ascii.md) | Language-aware mappings, transliteration fallback and malformed-byte cleanup |
+| [Transliteration](docs/string-transliteration.md) | Table-based and strict ICU transforms, raw fallbacks and replacement history |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
@@ -73,7 +74,7 @@ The suite uses checked-in PHP reference data and exercises HTTP behavior through
 
 Original LaravelDotnet framework code is distributed under the [MIT License](LICENSE). Code and test cases adapted from Laravel retain Taylor Otwell's [upstream MIT notice](LICENSE.laravel.md). Symfony-derived HTTP behavior, URL syntax and preferred MIME extensions carry the [Symfony MIT notice](LICENSE.symfony.md). The English inflection rules and reference cases carry the [Doctrine Project MIT notice](LICENSE.doctrine.md). Email syntax validation adapts Egulias and carries its [MIT notice](LICENSE.egulias.md). Timezone identifier metadata carries the [timelib MIT notice](LICENSE.timelib.md). Unicode casing and script metadata carries [Unicode License V3](LICENSE.unicode.md); script restriction logic retains the [ICU notice](LICENSE.icu.md).
 
-Content detection uses BSD-licensed libmagic through Joveler.FileMagician. Its Windows binaries dynamically link LGPL-2.1-or-later libgnurx. The package includes [dependency notices](LICENSE.libmagic.md), the [LGPL text](LICENSE.libgnurx.md) and [corresponding source/build instructions](third-party/libgnurx-source.zip). The NuGet package declares `MIT AND Unicode-3.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-2.1-or-later AND PHP-3.01 AND Zend-2.0 AND TCL` for its combined contents. These component terms do not change the MIT license of original LaravelDotnet framework code.
+Content detection uses BSD-licensed libmagic through Joveler.FileMagician. Its Windows binaries dynamically link LGPL-2.1-or-later libgnurx. The package includes [dependency notices](LICENSE.libmagic.md), the [LGPL text](LICENSE.libgnurx.md) and [corresponding source/build instructions](third-party/libgnurx-source.zip). The NuGet package declares `MIT AND Unicode-3.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-2.1-or-later AND PHP-3.01 AND Zend-2.0 AND TCL AND Apache-2.0` for its combined contents. These component terms do not change the MIT license of original LaravelDotnet framework code.
 
 AVIF metadata parsing adapts libavifinfo and retains its [BSD license and Alliance for Open Media patent notice](LICENSE.avifinfo.md) in the repository and package.
 
@@ -84,5 +85,7 @@ Path parsing retains the [Zend Engine notice](LICENSE.zend.md). This product inc
 String scanning retains the [Tcl scanner license](LICENSE.tcl.md) alongside the PHP notice. The SPDX identifier is [TCL](https://spdx.org/licenses/TCL.html).
 
 ASCII conversion retains the [portable-ascii MIT notice](LICENSE.portable-ascii.md) for its language and transliteration tables.
+
+Strict transliteration uses pinned ICU 77.1 native dependencies with their [runtime package notices](LICENSE.icu-runtime.md).
 
 Native regex validation uses PCRE.NET and PCRE2, with their BSD and sljit notices in [LICENSE.pcre.md](LICENSE.pcre.md).

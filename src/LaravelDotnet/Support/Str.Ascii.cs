@@ -9,6 +9,13 @@ public static partial class Str
 {
     public static string Ascii(string? value, string language = "en") => Encoding.ASCII.GetString(AsciiUtf8(new UTF8Encoding(false, true).GetBytes(value ?? ""), language));
     public static byte[] AsciiUtf8(ReadOnlySpan<byte> value, string language = "en") => PortableAscii.Convert(value, language);
+    public static string Transliterate(string? value, string? unknown = "?", bool strict = false)
+    {
+        var utf8 = new UTF8Encoding(false, true);
+        return utf8.GetString(TransliterateUtf8(utf8.GetBytes(value ?? ""), unknown is null ? null : utf8.GetBytes(unknown), strict));
+    }
+    public static byte[] TransliterateUtf8(ReadOnlySpan<byte> value, bool strict = false) => PortableAscii.Transliterate(value, "?"u8.ToArray(), strict);
+    public static byte[] TransliterateUtf8(ReadOnlySpan<byte> value, byte[]? unknown, bool strict = false) => PortableAscii.Transliterate(value, unknown, strict);
 }
 
 // Adapted from voku/portable-ascii 2.1.2. See LICENSE.portable-ascii.md.
@@ -24,6 +31,8 @@ internal static class PortableAscii
     private static readonly Dictionary<string, string> Merged;
     private static readonly Dictionary<int, Dictionary<int, string>> Banks;
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Node> Maps = new(StringComparer.Ordinal);
+    private static readonly AsyncLocal<Dictionary<string, Node>?> WarmMaps = new();
+    private static readonly object TransliterationSync = new();
     static PortableAscii()
     {
         using var stream = typeof(PortableAscii).Assembly.GetManifestResourceStream("LaravelDotnet.Support.AsciiData")!;
@@ -94,28 +103,72 @@ internal static class PortableAscii
         foreach (var (key, replacement) in Languages["msword"]) value = value.Replace(key, replacement, StringComparison.Ordinal);
         return value;
     }
-    private static string TransliterateUnknownLanguage(string value)
+    internal static byte[] Transliterate(ReadOnlySpan<byte> input, byte[]? unknown, bool strict) => Bytes.GetBytes(TransliterateValue(Bytes.GetString(input), unknown is null ? null : Bytes.GetString(unknown), strict));
+    private static string TransliterateUnknownLanguage(string value) => TransliterateValue(value, null, false);
+    private static string TransliterateValue(string value, string? unknown, bool strict)
     {
         if (Basic(value)) return value;
+        lock (TransliterationSync) return TransliterateLocked(value, unknown, strict);
+    }
+    private static string TransliterateLocked(string value, string? unknown, bool strict)
+    {
+        var cacheKey = unknown is null ? "\0null" : "\x01" + unknown;
+        var warmMaps = WarmMaps.Value ??= new(StringComparer.Ordinal);
+        warmMaps.TryGetValue(cacheKey, out var warm);
+        var warmApplied = false;
+        _ = RemoveInvalid(value, out var originallyValid);
+        if (unknown != "?" && warm is not null && originallyValid)
+        {
+            value = Replace(value, warm);
+            if (value.All(ch => ch < 128 && !Invisible(ch))) return value;
+            warmApplied = true;
+        }
+        var before = value;
         var cleaned = RemoveInvalid(value, out var valid);
         if (!valid) value = string.Concat(Normalize(cleaned).Where(ch => !Invisible(ch)));
-        else if (value.Contains('\xc2') || value.Contains('\xe2') || value.Any(Invisible))
+        else if (unknown == "?" || value.Contains('\xc2') || value.Contains('\xe2') || value.Any(Invisible))
         {
             value = Normalize(value);
             value = string.Concat(value.Where(ch => !Invisible(ch)));
             value = Normalize(RemoveInvalid(value, out _));
         }
+        if (value != before && Basic(value)) return value;
+        if (strict)
+        {
+            before = value;
+            value = Wire(IcuTransliteration.Transform(Encoding.UTF8.GetString(Bytes.GetBytes(value))));
+            if (value != before && Basic(value)) return value;
+        }
+        if (!warmApplied && warm is not null)
+        {
+            value = Replace(value, warm);
+            if (value.All(ch => ch < 128)) return value;
+        }
         var bytes = Bytes.GetBytes(value);
-        var output = new StringBuilder(value.Length);
+        var replacements = new Dictionary<string, string>(StringComparer.Ordinal);
         for (var index = 0; index < bytes.Length;)
         {
-            _ = Rune.DecodeFromUtf8(bytes.AsSpan(index), out var rune, out var consumed);
+            if (Rune.DecodeFromUtf8(bytes.AsSpan(index), out var rune, out var consumed) != OperationStatus.Done) { index++; continue; }
+            if (rune.IsAscii) { index += consumed; continue; }
             var original = value.Substring(index, consumed);
             var replacement = Banks.TryGetValue(rune.Value >> 8, out var bank) && bank.TryGetValue(rune.Value & 255, out var mapped) ? mapped : null;
-            output.Append(replacement is null or "" or "[?]" or "[?] " ? original : replacement);
+            if (replacement is null or "[?]" or "[?] ") { if (unknown is not null) replacements[original] = unknown; }
+            else if (replacement != "" || unknown is not null) replacements[original] = replacement;
             index += consumed;
         }
-        return output.ToString();
+        if (replacements.Count == 0) return value;
+        if (warm is null) warmMaps[cacheKey] = warm = new Node();
+        foreach (var (key, replacement) in replacements)
+        {
+            var node = warm;
+            foreach (var ch in key)
+            {
+                if (!node.Children.TryGetValue(ch, out var child)) node.Children[ch] = child = new Node();
+                node = child;
+            }
+            node.Replacement = replacement;
+        }
+        return Replace(value, warm);
     }
     internal static byte[] Convert(ReadOnlySpan<byte> input, string language)
     {

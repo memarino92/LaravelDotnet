@@ -36,6 +36,7 @@ using Microsoft.AspNetCore.Http;
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");
 if (Str.Of("SN/123456").Scan("SN/%d").First() is not long scanned || scanned != 123456 || !((byte[])new LaravelDotnet.Support.Stringable(new byte[] { 0xff }.AsSpan()).ScanUtf8("%c"u8)[0]!).SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged scanning lost typed numbers or raw fields.");
 if (Str.Ascii("ä ö ü", "de") != "ae oe ue" || Str.Of("ü").Ascii().Value() != "u" || !Str.AsciiUtf8(new byte[] { 0xff, 0xc3, 0xbc }, "en").SequenceEqual(Array.Empty<byte>())) throw new Exception("Packaged ASCII conversion lost maps, embedded data or malformed-byte behavior.");
+if (Str.Transliterate("中文", strict: true) != "zhong wen" || Str.Of("🎂🚧🏆").Transliterate("H").Value() != "HHH" || !Str.TransliterateUtf8("🎂"u8, new byte[] { 0xff }).SequenceEqual(new byte[] { 0xff }) || AppContext.GetData("System.Globalization.AppLocalIcu") is not null) throw new Exception("Packaged transliteration lost native ICU, raw fallback bytes or isolated globalization configuration.");
 var htmlValue = Str.Of("<b>x&y</b>").ToHtmlString();
 using var htmlWriter = new StringWriter();
 new Microsoft.AspNetCore.Html.HtmlContentBuilder().Append("<tag>").AppendHtml(htmlValue).WriteTo(htmlWriter, System.Text.Encodings.Web.HtmlEncoder.Default);
@@ -259,4 +260,21 @@ sealed class PackagedCurrentPasswordVerifier : ICurrentPasswordVerifier
 }
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'Program.cs')
 dotnet restore $project --configfile (Join-Path $projectDirectory 'NuGet.config') --packages (Join-Path $PackageDirectory 'packages')
+$assets = Get-Content (Join-Path $projectDirectory 'obj/project.assets.json') -Raw | ConvertFrom-Json -AsHashtable
+$runtimeSpec = (Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies['icu-runtime']
+foreach ($rid in 'win-x64', 'win-arm64', 'linux-x64', 'linux-arm64', 'linux-musl-x64', 'linux-musl-arm64', 'osx-x64', 'osx-arm64') {
+    $library = $assets.libraries["Icu4C.Runtime.$rid/$($runtimeSpec.release)"]
+    if (!$library -or $library.type -ne 'package') { throw "The consumer is missing the pinned ICU runtime for $rid." }
+    $runtimeRoot = Join-Path $PackageDirectory "packages/$($library.path)"
+    foreach ($notice in $runtimeSpec.files.GetEnumerator()) {
+        if ((Get-FileHash (Join-Path $runtimeRoot $notice.Key)).Hash -ne $notice.Value) { throw "The ICU runtime notice differs from its pin: $rid $($notice.Key)." }
+    }
+    $names = if ($rid.StartsWith('win-')) { 'icudt77.dll', 'icuuc77.dll', 'icuin77.dll' }
+        elseif ($rid.StartsWith('osx-')) { 'libicudata.77.1.dylib', 'libicuuc.77.1.dylib', 'libicui18n.77.1.dylib' }
+        else { 'libicudata.so.77.1', 'libicuuc.so.77.1', 'libicui18n.so.77.1' }
+    foreach ($name in $names) {
+        if (!(Test-Path -LiteralPath (Join-Path $runtimeRoot "runtimes/$rid/native/$name") -PathType Leaf)) { throw "Missing ICU native asset: $rid $name." }
+    }
+}
+Write-Output 'Verified pinned ICU native assets and notices for all eight runtime identifiers.'
 dotnet run --project $project --configuration Release --no-restore

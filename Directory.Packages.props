@@ -3,6 +3,14 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
+    <PackageVersion Include="Icu4C.Runtime.win-x64" Version="77.1.6" />
+    <PackageVersion Include="Icu4C.Runtime.win-arm64" Version="77.1.6" />
+    <PackageVersion Include="Icu4C.Runtime.linux-x64" Version="77.1.6" />
+    <PackageVersion Include="Icu4C.Runtime.linux-arm64" Version="77.1.6" />
+    <PackageVersion Include="Icu4C.Runtime.linux-musl-x64" Version="77.1.6" />
+    <PackageVersion Include="Icu4C.Runtime.linux-musl-arm64" Version="77.1.6" />
+    <PackageVersion Include="Icu4C.Runtime.osx-x64" Version="77.1.6" />
+    <PackageVersion Include="Icu4C.Runtime.osx-arm64" Version="77.1.6" />
     <PackageVersion Include="PCRE.NET" Version="1.4.1" />
     <PackageVersion Include="Joveler.FileMagician" Version="2.3.1" />
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.15" />

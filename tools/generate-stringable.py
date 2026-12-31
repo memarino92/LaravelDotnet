@@ -24,6 +24,7 @@ CONDITIONALS = [
     ("Test", "object? pattern", "Test(pattern)"),
 ]
 METHODS = [
+    ('Stringable Transliterate(string? unknown = "?", bool strict = false)', "New(Str.TransliterateUtf8(value, unknown is null ? null : Utf8.GetBytes(unknown), strict))"),
     ('Stringable Ascii(string language = "en")', "New(Str.AsciiUtf8(value, language))"),
     ("Stringable Lower()", "New(Str.ConvertCase(value, StringCaseMode.Lower))"),
     ("Stringable Upper()", "New(Str.ConvertCase(value, StringCaseMode.Upper))"),
