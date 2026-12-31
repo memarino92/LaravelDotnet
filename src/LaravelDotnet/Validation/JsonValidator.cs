@@ -513,7 +513,10 @@ public sealed partial class JsonValidator
                         return (bound.Passes(path, nativeValue, attribute => ReadNativeAttribute(run.NativeRoot, attribute),
                             () => run.PresenceVerifier ??= run.ResolvePresence?.Invoke(), run.WildcardAttributes.Contains(JsonSerializer.Serialize(path)),
                             run.NativeDatabaseStringValue), bound.Parameters);
-                    }, (name, messageClass) => FormatNativeClassOverride(name, messageClass, nativeValue, field, path, value, run));
+                    }, (name, messageClass) => FormatNativeClassOverride(name, messageClass, nativeValue, field, path, value, run))
+                {
+                    ValidateNativeBranch = (child, input) => child.RunValidation(JsonSerializer.SerializeToElement(input, FileProjectionOptions), parent: run, nativeInput: input).Errors
+                };
                 var count = errors.Count;
                 custom.Apply(context);
                 if (run.IsExcluded(path)) break;

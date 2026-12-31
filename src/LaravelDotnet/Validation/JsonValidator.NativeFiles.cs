@@ -152,7 +152,8 @@ public sealed partial class JsonValidator
             Name: name, MessageParameters: parameters);
         var numeric = source.Numeric || comparison && NativeNumeric(FilePolicy.NativePlain(nativeValue));
         var field = new Field(source.Path, nativeValue is IFormFile ? [new Check(Rule.File)] : source.Rules, false, numeric, source.Array);
-        return run.Messages.Format(check, field, path, value, run, fallback, expandFallback: true, messageClass: messageClass);
+        var messages = messageClass is null ? run.Messages : run.Messages.WithNativeLiteralLabel(path);
+        return messages.Format(check, field, path, value, run, fallback, expandFallback: true, messageClass: messageClass);
     }
     internal static string[] ParseFileParameters(string text) => ParseChoiceFields(text).Select(value => value ?? "").ToArray();
     internal static string?[] ParseNativeCustomParameters(string text) => ParseChoiceFields(text);

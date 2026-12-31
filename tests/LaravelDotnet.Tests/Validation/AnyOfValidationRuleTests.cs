@@ -4,7 +4,7 @@ using Xunit;
 
 namespace LaravelDotnet.Tests.Validation;
 
-// Pinned ValidationAnyOfRuleTest; existing integer/UUID rules replace email alternatives until email is ported.
+// API composition and snapshot checks; NativeAnyOfTests replays the exact pinned upstream observations.
 public sealed class AnyOfValidationRuleTests
 {
     [Theory]

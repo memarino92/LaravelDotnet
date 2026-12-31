@@ -5,6 +5,10 @@ public sealed partial class JsonValidator
     internal JsonValidator WithNativePolicy(object[] declarations, NativeValidationServices parent) => new(this, declarations, parent);
     internal JsonValidator WithRuleTokens(string[] declarations) => new(this, declarations);
     internal JsonValidator WithNativeProtectedAttributes() => new(this, nativeProtectedAttributes: true);
+    internal JsonValidator CombineNativeFields(IEnumerable<JsonValidator> parts) => new(this, parts);
+    internal JsonValidator SelectField(int index) => new(this, index);
+    private JsonValidator(JsonValidator source, int index) : this(source) { fields = [source.fields[index]]; }
+    private JsonValidator(JsonValidator source, IEnumerable<JsonValidator> parts) : this(source) { fields = parts.SelectMany(part => part.fields).ToArray(); }
     private JsonValidator(JsonValidator source, bool nativeProtectedAttributes) : this(source) { this.nativeProtectedAttributes = nativeProtectedAttributes; }
 
     private JsonValidator(JsonValidator source)
