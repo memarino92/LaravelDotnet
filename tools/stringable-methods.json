@@ -458,5 +458,9 @@
   {
     "method": "Split",
     "php": "split"
+  },
+  {
+    "method": "ReplaceMatches",
+    "php": "replaceMatches"
   }
 ]

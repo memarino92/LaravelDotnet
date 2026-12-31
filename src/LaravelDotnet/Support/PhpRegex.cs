@@ -3,7 +3,7 @@ using PCRE;
 
 namespace LaravelDotnet.Support;
 
-internal static class PhpRegex
+internal static partial class PhpRegex
 {
     // php_pcre_split_impl, PHP 8.4.29 (7d70f887545452179c543abf44c97d643498f62d).
     // Copyright (c) 1999-2024 The PHP Group; see LICENSE.php.md.
