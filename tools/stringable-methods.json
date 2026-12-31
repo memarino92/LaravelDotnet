@@ -1,5 +1,9 @@
 [
   {
+    "method": "Slug",
+    "php": "slug"
+  },
+  {
     "method": "Transliterate",
     "php": "transliterate"
   },

@@ -30,10 +30,10 @@ public static partial class Str
         try { return StrictUtf8.GetBytes(TrimUnicodeEdges(StrictUtf8.GetString(value), leading, trailing)); }
         catch (DecoderFallbackException) { return TrimByteEdges(value, " \n\r\t\v\0"u8, leading, trailing); }
     }
-    private static byte[] TrimByteEdges(ReadOnlySpan<byte> value, ReadOnlySpan<byte> characters, bool leading, bool trailing)
+    private static byte[] TrimByteEdges(ReadOnlySpan<byte> value, ReadOnlySpan<byte> characters, bool leading, bool trailing, bool rejectMalformed = true)
     {
         Span<bool> mask = stackalloc bool[256];
-        PhpByteCharacterSet.Fill(characters, mask);
+        PhpByteCharacterSet.Fill(characters, mask, rejectMalformed);
         var first = 0;
         var end = value.Length;
         if (leading) while (first < end && mask[value[first]]) first++;

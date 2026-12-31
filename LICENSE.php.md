@@ -12,6 +12,8 @@ The markup state machine in Support/PhpMarkupText.cs adapts php_strip_tags_ex an
 
 The scanner in Support/Stringable.Scan.cs adapts php_sscanf_internal, ValidateFormat and BuildCharSet from ext/standard/scanf.c at the same PHP commit. That file also carries the Tcl notice retained in LICENSE.tcl.md.
 
+Support/PhpByteCharacterSet.cs adapts php_charmask from ext/standard/string.c at the same commit, including its continuation after malformed ranges for slug trimming.
+
 The following license is reproduced from LICENSE at that commit.
 
 --------------------------------------------------------------------

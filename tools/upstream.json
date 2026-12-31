@@ -1454,6 +1454,14 @@
         "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114",
         "tests/Support/SupportStrTest.php": "0f98e271a84e3f94ecfecd666c75a79fd3fa99ece23dfaff1827ea6a37615655"
       }
+    },
+    "string-slug": {
+      "reference": true,
+      "exporter": "export-string-slug.php",
+      "files": {
+        "tests/Support/SupportStrTest.php": "0f98e271a84e3f94ecfecd666c75a79fd3fa99ece23dfaff1827ea6a37615655",
+        "src/Illuminate/Support/Str.php": "4b66dbc1fa0f7dbf44a452e31c0433e10ac731df3a190d45c5dd28fa8b827c79"
+      }
     }
   }
 }

@@ -55,6 +55,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [String scanning](docs/string-scanning.md) | Typed formatted fields, byte captures, widths and numbered destinations |
 | [ASCII conversion](docs/string-ascii.md) | Language-aware mappings, transliteration fallback and malformed-byte cleanup |
 | [Transliteration](docs/string-transliteration.md) | Table-based and strict ICU transforms, raw fallbacks and replacement history |
+| [Slug generation](docs/string-slugs.md) | Language-aware slugs, ordered dictionaries, separators and raw bytes |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
