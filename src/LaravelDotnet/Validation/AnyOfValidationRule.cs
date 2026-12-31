@@ -6,10 +6,6 @@ namespace LaravelDotnet.Validation;
 public sealed class AnyOfValidationRule : INativeValidationRule
 {
     private sealed record Alternative(bool Keyed, Dictionary<string, object[]> Rules);
-    private sealed class FrozenDatabaseRule(DatabaseRuleSnapshot snapshot) : DatabaseValidationRule
-    {
-        internal override DatabaseRuleSnapshot Snapshot() => snapshot;
-    }
     private readonly List<Alternative> alternatives = [];
 
     public AnyOfValidationRule(params string[] alternatives)
@@ -57,14 +53,7 @@ public sealed class AnyOfValidationRule : INativeValidationRule
     {
         var snapshot = alternatives.Select(alternative =>
         {
-            var declarations = alternative.Rules.ToDictionary(pair => pair.Key, pair => pair.Value.SelectMany(rule => rule switch
-            {
-                INativeValidationRule policy => new object[] { policy.SnapshotNativeRule() },
-                INativeRuleBundle bundle => bundle.ToString().Split('|').Cast<object>().ToArray(),
-                DatabaseValidationRule database => [new FrozenDatabaseRule(database.Snapshot())],
-                string or JsonValidationRule or INativeStringRule => [rule],
-                _ => throw new ArgumentException("Alternatives require declarations or supported validation rule objects.")
-            }).ToArray(), StringComparer.Ordinal);
+            var declarations = alternative.Rules.ToDictionary(pair => pair.Key, pair => NativeValidationDeclarations.Capture(pair.Value), StringComparer.Ordinal);
             var callbacks = new Dictionary<string, JsonValidationRule>(); var databases = new Dictionary<string, DatabaseValidationRule>(); var next = 0;
             var tokens = declarations.ToDictionary(pair => pair.Key, pair => pair.Value.Select(rule =>
             {

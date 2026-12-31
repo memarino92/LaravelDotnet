@@ -147,7 +147,8 @@ public sealed partial class JsonValidator
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
             fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat, fields.Single().NativePrunableArray)];
-        var inheritedMessages = parent is not null && nativeProtectedAttributes && nestedPath is not null ? parent.Messages.WithNativeLiteralLabel(nestedPath) : parent?.Messages;
+        var protectedPath = nestedPath ?? (nativeProtectedAttributes && runFields.Length == 1 ? runFields[0].Path.Select(segment => segment.Name).ToArray() : null);
+        var inheritedMessages = parent is not null && nativeProtectedAttributes && protectedPath is not null ? parent.Messages.WithNativeLiteralLabel(protectedPath) : parent?.Messages;
         var run = new ValidationRun(input, runFields, inheritedMessages is null ? messages : inheritedMessages.WithOverrides(messages))
         {
             NativeRoot = nativeInput ?? parent?.NativeRoot,
