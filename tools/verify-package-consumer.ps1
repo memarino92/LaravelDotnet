@@ -31,6 +31,7 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 '@ | Set-Content -LiteralPath (Join-Path $projectDirectory 'NuGet.config')
 @'
 using LaravelDotnet.Validation;
+using LaravelDotnet.Http;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
 if (Str.Markdown("# Hello") != "<h1>Hello</h1>\n" || Str.Of("**Hello**").InlineMarkdown().Value() != "<strong>Hello</strong>\n" || !Str.Markdown("www.example.com").Contains("href=\"http://www.example.com\"")) throw new Exception("Packaged Markdown lost rendering, extensions or embedded URL patterns.");
@@ -70,6 +71,11 @@ if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 ||
 var packagedEnumData = new Fluent(new Dictionary<string, object?> { ["day"] = 0, ["days"] = new object?[] { null, false, 1 }, ["invalid"] = "wrong" });
 if (packagedEnumData.Enum<DayOfWeek>("day") != DayOfWeek.Sunday || !Equals(packagedEnumData.Enum("day", typeof(DayOfWeek)), DayOfWeek.Sunday) || packagedEnumData.Enums<DayOfWeek>("days").Count != 3 || !Equals(packagedEnumData.WhenEnum("day", typeof(DayOfWeek), value => value.ToString()), "Sunday")) throw new Exception("Packaged Fluent native enum accessors failed.");
 try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged invalid enum input was silently ignored."); } catch (ArgumentException) { }
+var temporalRequest = new DefaultHttpContext().Request;
+temporalRequest.Method = "POST"; temporalRequest.ContentType = "application/json";
+temporalRequest.Body = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("{\"date\":-1.5,\"duration\":\"P1Y2M\"}"));
+var temporalInput = await temporalRequest.ReadLaravelInputAsync();
+if (temporalInput.Date("date") != DateTimeOffset.UnixEpoch.AddSeconds(-1.5) || temporalInput.Interval("duration")?.Months != 2) throw new Exception("Packaged HTTP temporal accessors failed.");
 var packagedTemporal = new Fluent(new Dictionary<string, object?> { ["created"] = -1.5, ["duration"] = "P1Y2M", ["minutes"] = 90 });
 if (packagedTemporal.Date("created") != DateTimeOffset.UnixEpoch.AddSeconds(-1.5) || packagedTemporal.Interval("duration")?.Years != 1 || packagedTemporal.Interval("minutes", IntervalUnit.Minute)?.Minutes != 90) throw new Exception("Packaged Fluent temporal accessors failed.");
 var packagedInterval = new UriValue("/?duration=P1Y2M3DT4H5M6S&minutes=90").Query();
