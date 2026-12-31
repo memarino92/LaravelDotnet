@@ -1,0 +1,55 @@
+namespace LaravelDotnet.Validation;
+
+public sealed partial class JsonValidator
+{
+    internal JsonValidator WithNativePolicy(object[] declarations, NativeValidationServices parent) => new(this, declarations, parent);
+    internal JsonValidator WithRuleTokens(string[] declarations) => new(this, declarations);
+    internal JsonValidator WithNativeEmailAttributes() => new(this, nativeEmailAttributes: true);
+    private JsonValidator(JsonValidator source, bool nativeEmailAttributes) : this(source) { this.nativeEmailAttributes = nativeEmailAttributes; }
+
+    private JsonValidator(JsonValidator source)
+    {
+        fields = source.fields; conditions = source.conditions;
+        nativeCustomRules = source.nativeCustomRules; nativeDatabaseRules = source.nativeDatabaseRules;
+        nativeEmailValidators = source.nativeEmailValidators; nativeEmailDnsResolver = source.nativeEmailDnsResolver;
+        activeUrlResolver = source.activeUrlResolver; nativeConditions = source.nativeConditions;
+        nativeEmailAttributes = source.nativeEmailAttributes;
+        stopOnFirstFailure = source.stopOnFirstFailure;
+        clockConfigured = source.clockConfigured; clock = source.clock;
+        timeZoneConfigured = source.timeZoneConfigured; timeZone = source.timeZone;
+        presenceVerifier = source.presenceVerifier; nativeDatabaseStringValue = source.nativeDatabaseStringValue;
+        after = source.after; messages = source.messages;
+    }
+
+    private JsonValidator(JsonValidator source, string[] declarations) : this(source)
+    {
+        fields = [source.fields.Single() with
+        {
+            Rules = declarations.Where(token => !string.IsNullOrWhiteSpace(token)).Select(token => ParseRule(token, nativeCustomRules, nativeDatabaseRules, nativeEmailValidators, nativeEmailDnsResolver)).ToArray(),
+            ConvertsBoolean = declarations.Contains("boolean", StringComparer.Ordinal)
+        }];
+    }
+
+    private JsonValidator(JsonValidator source, object[] declarations, NativeValidationServices parent) : this(source)
+    {
+        static IReadOnlyDictionary<string, T> Merge<T>(IReadOnlyDictionary<string, T> inherited, IReadOnlyDictionary<string, T> local)
+        {
+            var values = inherited.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+            foreach (var pair in local) values[pair.Key] = pair.Value;
+            return values;
+        }
+        nativeCustomRules = Merge(parent.CustomRules, source.nativeCustomRules);
+        nativeDatabaseRules = Merge(parent.DatabaseRules, source.nativeDatabaseRules);
+        nativeEmailValidators = Merge(parent.EmailValidators, source.nativeEmailValidators);
+        nativeEmailDnsResolver = source.nativeEmailDnsResolver ?? parent.EmailDnsResolver;
+        activeUrlResolver = source.activeUrlResolver ?? parent.ActiveUrlResolver;
+        nativeConditions = source.nativeConditions;
+        FilePolicy Policy(object[] values, bool splitStrings = false) => new(values, parent.MimeTypeGuesser, parent.DimensionsReader,
+            nativeCustomRules, activeUrlResolver, nativeEmailValidators, nativeEmailDnsResolver, splitStrings, nativeDatabaseRules, parent.EmailFileStringValue);
+        static Field FieldFor(Segment[] path, FilePolicy policy) => new(path, [new Check(Rule.Custom, Custom: policy.CreateRule(), Name: "native_composite", Parameters: [])],
+            policy.ConvertsBoolean, policy.Numeric, policy.Array, policy.DateFormatDeclaration is { } format ? new DateFormatRule(format) : null, policy.PrunesUnvalidatedArrayKeys);
+        fields = [FieldFor(source.fields.Single().Path, Policy(declarations))];
+        conditions = nativeConditions.Select(condition => new ConditionalRegistration(condition.Attributes.Select(attribute =>
+            FieldFor(ParsePath(attribute), Policy([condition.Rules], splitStrings: true))).ToArray(), condition.Predicate)).ToArray();
+    }
+}

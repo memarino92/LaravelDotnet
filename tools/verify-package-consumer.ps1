@@ -65,6 +65,12 @@ var arrayKeyInvalid = new Dictionary<string, object?> { ["group"] = new Dictiona
 if (arrayKeyObject.Validate(arrayKeyInvalid).Count != 1) throw new Exception("Packaged array-key builder did not restrict the key set.");
 var canAllowed = false; var canGate = new LaravelDotnet.Auth.Gate(() => new System.Security.Claims.ClaimsPrincipal()).Define("select", (_, arguments) => { if (!ReferenceEquals(arguments.Single(), file)) throw new Exception("Packaged can rule lost its native subject."); return canAllowed; });
 var canObject = new FileValidator(new Dictionary<string, object[]> { ["photo"] = [new CanValidationRule(canGate, "select")] }); var canInput = new Dictionary<string, object?> { ["photo"] = file };
+var fluentEmailObject = new FileValidator(new Dictionary<string, object[]> { ["address"] = [new EmailValidationRule().RfcCompliant().Rules("ends_with:@example.com")], ["photo"] = ["file"] });
+var fluentEmailInput = new Dictionary<string, object?> { ["address"] = "a@example.com", ["photo"] = file };
+if (!ReferenceEquals(fluentEmailObject.Safe(fluentEmailInput).Input("photo"), file)) throw new Exception("Packaged fluent email did not retain its companion upload."); fluentEmailInput["address"] = "a@other.com";
+if (fluentEmailObject.Validate(fluentEmailInput).Count != 1) throw new Exception("Packaged fluent email did not apply its additional rule.");
+var uploadEmail = new FileValidator(new Dictionary<string, object[]> { ["photo"] = [new EmailValidationRule().PreventSpoofing().Rules("file", "min:0")] }, options => options.EmailFileStringValue = _ => "server:/storage/file.txt");
+if (!ReferenceEquals(uploadEmail.Safe(canInput).Input("photo"), file)) throw new Exception("Packaged fluent email did not inherit trusted upload text.");
 if (canObject.Validate(canInput).Count != 1) throw new Exception("Packaged can rule did not enforce a denial."); canAllowed = true;
 if (!ReferenceEquals(canObject.Safe(canInput).Input("photo"), file)) throw new Exception("Packaged can rule did not refresh authorization.");
 if (!ReferenceEquals(arrayObject.Safe(arrayInput, excludeUnvalidatedArrayKeys: true).Input("group.photo"), file)) throw new Exception("Packaged array builder lost its upload.");

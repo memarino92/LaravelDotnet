@@ -72,6 +72,7 @@ The [upstream manifest](../tools/upstream.json) pins the Laravel release, commit
 | `password-validation` | Replays 130 assertions from 18 password test methods plus 96 presence/bail cases with an offline compromise verifier |
 | `email-validation` | Replays pinned Laravel email syntax assertions and edge matrices |
 | `fluent-email-validation` | Replays 330 cases from 25 fluent email methods, including added constraints; records one source/runtime disagreement explicitly |
+| `native-fluent-email` | 5,966 native fluent-email cases, including 346 observations from all 27 original methods with offline DNS, additional native constraints and class-message boundaries |
 | `email-dns-validation` | Runs pinned Egulias providers and offline DNS response matrices |
 | `active-url-validation` | Replays Laravel fake-DNS assertions and URL host extraction cases |
 | `date-validation` | Replays seven pinned Laravel date-test methods through the locked reference runtime |

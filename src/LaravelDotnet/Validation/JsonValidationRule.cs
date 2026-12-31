@@ -23,6 +23,7 @@ public sealed class JsonValidationRule
     internal string? MessageName { get; init; }
     internal string? NativeMessageClass { get; init; }
     internal Func<JsonValidationRule>? PrepareNative { get; init; }
+    internal Func<NativeValidationCompiler, JsonValidationRule>? BindNative { get; init; }
 
     /// <summary>Creates a typed enum rule. A nonempty only list takes precedence over except.</summary>
     public static JsonValidationRule Enum<T>(IEnumerable<T>? only = null, IEnumerable<T>? except = null) where T : struct, Enum =>

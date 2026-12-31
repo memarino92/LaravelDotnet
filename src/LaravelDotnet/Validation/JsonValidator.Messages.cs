@@ -12,6 +12,7 @@ public sealed partial class JsonValidator
     {
         private sealed class Entry(string pattern, string text)
         {
+            public string SourcePattern { get; } = pattern;
             public string Text { get; } = text ?? throw new ArgumentException("Validation messages and labels must not be null.");
             public string Pattern { get; } = EncodePattern(pattern);
             private readonly Regex? wildcard = pattern.Contains('*') ? new Regex("\\A" + Regex.Escape(EncodePattern(pattern))
@@ -46,6 +47,14 @@ public sealed partial class JsonValidator
             foreach (var pair in local.replacers) replacers[pair.Key] = pair.Value;
         }
         public ValidationMessages WithOverrides(ValidationMessages local) => new(this, local);
+        public ValidationMessages WithNativeLiteralLabel(string[] path)
+        {
+            if (!path.Any(part => part.Contains('.') || part.Contains('*'))) return this;
+            var original = string.Join('.', path);
+            var label = attributes.FirstOrDefault(entry => entry.SourcePattern == original)?.Text ?? original;
+            var escaped = string.Join('.', path.Select(part => part.Replace("\\", "\\\\", StringComparison.Ordinal).Replace(".", @"\.", StringComparison.Ordinal).Replace("*", @"\*", StringComparison.Ordinal)));
+            return WithOverrides(new ValidationMessages([], new Dictionary<string, string> { [escaped] = label }, [], []));
+        }
 
         private static string EncodeKey(string text) => text.Replace("%", "%25").Replace(".", "%2E").Replace("*", "%2A").Replace("\\", "%5C");
         private static string Identity(IEnumerable<string> path) => string.Join('.', path.Select(EncodeKey));
@@ -111,7 +120,19 @@ public sealed partial class JsonValidator
             return values.TryGetValue(Identity(path), out var aliases) && aliases.TryGetValue(key, out var alias) ? alias : DisplayConditionValue(value);
         }
 
-        public string Format(Check check, Field field, string[] path, JsonElement value, ValidationRun run, string fallback, bool expandFallback = false, string? messageClass = null)
+        private static IEnumerable<string> ClassCandidates(string name, string messageClass, bool file, string[] path)
+        {
+            var classPath = messageClass.Split('.');
+            yield return Identity([.. path, .. classPath]);
+            yield return Identity(classPath);
+            yield return Identity(path);
+            if (!file) yield return Identity([.. path, .. name.Split('.')]);
+        }
+        public string? ClassTemplate(string name, string messageClass, Field field, string[] path, ValidationRun run) =>
+            ClassCandidates(name, messageClass, !run.IsNumeric(field) && !field.Array && field.File, path)
+                .Select(candidate => templates.FirstOrDefault(entry => entry.Matches(candidate))?.Text).FirstOrDefault(template => template is not null);
+
+        public string Format(Check check, Field field, string[] path, JsonElement value, ValidationRun run, string fallback, bool expandFallback = false, string? messageClass = null, string? classAlias = null)
         {
             var name = check.Custom?.MessageName ?? check.Name;
             replacers.TryGetValue(NormalizeRuleName(name), out var replacer);
@@ -122,11 +143,7 @@ public sealed partial class JsonValidator
             var rulePath = name.Split('.');
             if (messageClass is not null)
             {
-                var classPath = messageClass.Split('.');
-                candidates.Add(Identity([.. path, .. classPath]));
-                candidates.Add(Identity(classPath));
-                candidates.Add(Identity(path));
-                if (type != "file") candidates.Add(Identity([.. path, .. rulePath]));
+                candidates.AddRange(ClassCandidates(classAlias ?? name, messageClass, type == "file", path));
             }
             else
             {
