@@ -28,6 +28,8 @@ The shared pipeline's synchronous `Pipe<object?>` and `IPipe<object?>` stages ar
 
 A successful short-circuit still allows automatic deletion. A stage that releases a job preserves its release state; a stage that fails it preserves the driver's failure behavior. The fake job records a failure without deletion, while a live synchronous failure invokes the failure callback and deletes the job.
 
+Use the [built-in queue control stages](queue-control-middleware.md) for conditional skipping, release and manual failure on selected exceptions.
+
 ## Unique-job timing
 
 Ordinary `IShouldBeUnique` commands release their lock after middleware unless the job was released. `IShouldBeUniqueUntilProcessing` commands release immediately before the handler runs. If middleware short-circuits or throws before reaching the handler, a finalizer releases that lock unless the job was released. On later attempts, the until-processing lock is released only when a queueable command has a nonempty owner token. The failure callback skips until-processing locks, avoiding a second release after processing has started. Lock acquisition remains part of pending dispatch.

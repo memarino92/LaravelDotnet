@@ -1,0 +1,585 @@
+{
+    "originalMethods": [
+        "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsSkippedWhenConditionIsTrue",
+        "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsSkippedWhenConditionIsTrueUsingClosure",
+        "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsNotSkippedWhenConditionIsFalse",
+        "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsNotSkippedWhenConditionIsFalseUsingClosure",
+        "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsNotSkippedWhenConditionIsTrueWithUnless",
+        "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsNotSkippedWhenConditionIsTrueWithUnlessUsingClosure",
+        "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsSkippedWhenConditionIsFalseWithUnless",
+        "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsSkippedWhenConditionIsFalseWithUnlessUsingClosure",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWhenConditionIsTrue",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWhenConditionIsTrueUsingClosure",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobRunsWhenConditionIsFalse",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobRunsWhenConditionIsFalseUsingClosure",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWithoutDelayByDefault",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobRunsWhenConditionIsTrueWithUnless",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobRunsWhenConditionIsTrueWithUnlessUsingClosure",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWhenConditionIsFalseWithUnless",
+        "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWhenConditionIsFalseWithUnlessUsingClosure",
+        "Illuminate\\Tests\\Integration\\Queue\\FailOnExceptionMiddlewareTest::test_middleware",
+        "Illuminate\\Tests\\Integration\\Queue\\FailOnExceptionMiddlewareTest::test_can_test_against_job_properties"
+    ],
+    "cases": [
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsSkippedWhenConditionIsTrue",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsSkippedWhenConditionIsTrueUsingClosure",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": true,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsNotSkippedWhenConditionIsFalse",
+            "events": [
+                {
+                    "condition": false,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsNotSkippedWhenConditionIsFalseUsingClosure",
+            "events": [
+                {
+                    "condition": false,
+                    "closure": true,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsNotSkippedWhenConditionIsTrueWithUnless",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": false,
+                    "unless": true,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsNotSkippedWhenConditionIsTrueWithUnlessUsingClosure",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": true,
+                    "unless": true,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsSkippedWhenConditionIsFalseWithUnless",
+            "events": [
+                {
+                    "condition": false,
+                    "closure": false,
+                    "unless": true,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\SkipMiddlewareTest::testJobIsSkippedWhenConditionIsFalseWithUnlessUsingClosure",
+            "events": [
+                {
+                    "condition": false,
+                    "closure": true,
+                    "unless": true,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWhenConditionIsTrue",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 60,
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "releaseDelay": 60,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWhenConditionIsTrueUsingClosure",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": true,
+                    "unless": false,
+                    "delay": 60,
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "releaseDelay": 60,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobRunsWhenConditionIsFalse",
+            "events": [
+                {
+                    "condition": false,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobRunsWhenConditionIsFalseUsingClosure",
+            "events": [
+                {
+                    "condition": false,
+                    "closure": true,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWithoutDelayByDefault",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "releaseDelay": 0,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobRunsWhenConditionIsTrueWithUnless",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": false,
+                    "unless": true,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobRunsWhenConditionIsTrueWithUnlessUsingClosure",
+            "events": [
+                {
+                    "condition": true,
+                    "closure": true,
+                    "unless": true,
+                    "delay": 0,
+                    "state": {
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": true,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWhenConditionIsFalseWithUnless",
+            "events": [
+                {
+                    "condition": false,
+                    "closure": false,
+                    "unless": true,
+                    "delay": 60,
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "releaseDelay": 60,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Integration\\Queue\\ReleaseMiddlewareTest::testJobIsReleasedWhenConditionIsFalseWithUnlessUsingClosure",
+            "events": [
+                {
+                    "condition": false,
+                    "closure": true,
+                    "unless": true,
+                    "delay": 60,
+                    "state": {
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "releaseDelay": 60,
+                        "failedWith": null
+                    },
+                    "handled": false,
+                    "error": null
+                }
+            ]
+        },
+        {
+            "source": "fail-type-values",
+            "thrown": "InvalidArgumentException",
+            "events": [
+                {
+                    "condition": null,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "releaseDelay": null,
+                        "failedWith": "InvalidArgumentException"
+                    },
+                    "handled": null,
+                    "error": "InvalidArgumentException"
+                }
+            ]
+        },
+        {
+            "source": "fail-type-values",
+            "thrown": "LogicException",
+            "events": [
+                {
+                    "condition": null,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "error": "LogicException"
+                }
+            ]
+        },
+        {
+            "source": "fail-property-values",
+            "value": "abc",
+            "events": [
+                {
+                    "condition": null,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": true,
+                        "releaseDelay": null,
+                        "failedWith": "InvalidArgumentException"
+                    },
+                    "handled": null,
+                    "error": "InvalidArgumentException"
+                }
+            ]
+        },
+        {
+            "source": "fail-property-values",
+            "value": "tots",
+            "events": [
+                {
+                    "condition": null,
+                    "closure": false,
+                    "unless": false,
+                    "delay": 0,
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "releaseDelay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "error": "InvalidArgumentException"
+                }
+            ]
+        },
+        {
+            "source": "factory-evaluation",
+            "kind": "skip",
+            "unless": false,
+            "condition": false,
+            "observed": {
+                "creationCalls": 1,
+                "totalCalls": 1,
+                "nextCalls": 2,
+                "results": [
+                    42,
+                    42
+                ],
+                "released": false,
+                "releaseDelay": null
+            }
+        },
+        {
+            "source": "factory-evaluation",
+            "kind": "skip",
+            "unless": false,
+            "condition": true,
+            "observed": {
+                "creationCalls": 1,
+                "totalCalls": 1,
+                "nextCalls": 0,
+                "results": [
+                    false,
+                    false
+                ],
+                "released": false,
+                "releaseDelay": null
+            }
+        },
+        {
+            "source": "factory-evaluation",
+            "kind": "skip",
+            "unless": true,
+            "condition": false,
+            "observed": {
+                "creationCalls": 1,
+                "totalCalls": 1,
+                "nextCalls": 0,
+                "results": [
+                    false,
+                    false
+                ],
+                "released": false,
+                "releaseDelay": null
+            }
+        },
+        {
+            "source": "factory-evaluation",
+            "kind": "skip",
+            "unless": true,
+            "condition": true,
+            "observed": {
+                "creationCalls": 1,
+                "totalCalls": 1,
+                "nextCalls": 2,
+                "results": [
+                    42,
+                    42
+                ],
+                "released": false,
+                "releaseDelay": null
+            }
+        },
+        {
+            "source": "factory-evaluation",
+            "kind": "release",
+            "unless": false,
+            "condition": false,
+            "observed": {
+                "creationCalls": 1,
+                "totalCalls": 1,
+                "nextCalls": 2,
+                "results": [
+                    42,
+                    42
+                ],
+                "released": false,
+                "releaseDelay": null
+            }
+        },
+        {
+            "source": "factory-evaluation",
+            "kind": "release",
+            "unless": false,
+            "condition": true,
+            "observed": {
+                "creationCalls": 1,
+                "totalCalls": 1,
+                "nextCalls": 0,
+                "results": [
+                    null,
+                    null
+                ],
+                "released": true,
+                "releaseDelay": 7
+            }
+        },
+        {
+            "source": "factory-evaluation",
+            "kind": "release",
+            "unless": true,
+            "condition": false,
+            "observed": {
+                "creationCalls": 1,
+                "totalCalls": 1,
+                "nextCalls": 0,
+                "results": [
+                    null,
+                    null
+                ],
+                "released": true,
+                "releaseDelay": 7
+            }
+        },
+        {
+            "source": "factory-evaluation",
+            "kind": "release",
+            "unless": true,
+            "condition": true,
+            "observed": {
+                "creationCalls": 1,
+                "totalCalls": 1,
+                "nextCalls": 2,
+                "results": [
+                    42,
+                    42
+                ],
+                "released": false,
+                "releaseDelay": null
+            }
+        }
+    ]
+}
