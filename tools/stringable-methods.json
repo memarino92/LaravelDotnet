@@ -478,5 +478,13 @@
   {
     "method": "ParseCallback",
     "php": "parseCallback"
+  },
+  {
+    "method": "StripTags",
+    "php": "stripTags"
+  },
+  {
+    "method": "ToHtmlString",
+    "php": "toHtmlString"
   }
 ]
