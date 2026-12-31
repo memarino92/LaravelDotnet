@@ -158,6 +158,7 @@ public sealed class UriQueryStringTests
     internal static Type ReferenceEnumType(string name) => name.Split('\\')[^1] switch
     {
         "Unit" => typeof(IntervalUnit),
+        "NumericTextEnum" => typeof(FluentEnumContractTests.NumericTextEnum),
         "TestStringBackedEnum" => typeof(TestStringBackedEnum),
         "TestIntegerBackedEnum" => typeof(TestIntegerBackedEnum),
         "TestEmptyStringBackedEnum" => typeof(TestEmptyStringBackedEnum),

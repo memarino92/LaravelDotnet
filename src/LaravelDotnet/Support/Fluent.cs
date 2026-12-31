@@ -57,7 +57,7 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>,
     public Collection Collect(string[] paths) => new(Only(paths));
 
     public Dictionary<string, object?> Array(string path) =>
-        Get(path) switch { IArrayable nested => Arr.Wrap(nested.ToArrayValue()), var value => Arr.Wrap(value) };
+        Get(path) switch { byte[] bytes => new(StringComparer.Ordinal) { ["0"] = bytes }, IArrayable nested => Arr.Wrap(nested.ToArrayValue()), var value => Arr.Wrap(value) };
 
     public Dictionary<string, object?> Array(string[] paths) => Only(paths);
 
@@ -120,28 +120,43 @@ public sealed class Fluent : IReadOnlyCollection<KeyValuePair<string, object?>>,
 
     public Ulid? Ulid(string path) => DataIdentifiers.ReadUlid(Get(path), path);
 
-    public T? Enum<T>(string path, T? fallback = null) where T : struct, Enum
+    public T? Enum<T>(string path, T? fallback = null) where T : struct, Enum =>
+        Enum(path, typeof(T), fallback) is T parsed ? parsed : null;
+
+    public T? Enum<T>(string path, Func<T?> fallback) where T : struct, Enum => Enum<T>(path) ?? fallback();
+
+    public object? Enum(string path, Type enumType, object? fallback = null)
     {
-        var value = Get(path);
-        return Arr.IsEmptyField(value) ? fallback : EnumValues<T>.Read(value) ?? fallback;
+        ArgumentNullException.ThrowIfNull(enumType);
+        var value = EnumScalar(Get(path));
+        return (Arr.IsEmptyField(value) || !enumType.IsEnum ? null : DataEnums.Read(enumType, value)) ?? (fallback is Func<object?> factory ? factory() : fallback);
     }
 
-    public T? Enum<T>(string path, Func<T?> fallback) where T : struct, Enum =>
-        Enum<T>(path) ?? fallback();
+    public Dictionary<string, T> Enums<T>(string path) where T : struct, Enum =>
+        Enums(path, typeof(T)).ToDictionary(entry => entry.Key, entry => (T)(object)entry.Value, StringComparer.Ordinal);
 
-    public Dictionary<string, T> Enums<T>(string path) where T : struct, Enum
+    public Dictionary<string, Enum> Enums(string path, Type enumType)
     {
-        var result = new Dictionary<string, T>(StringComparer.Ordinal);
-        var value = Get(path);
-        if (Arr.IsEmptyField(value)) return result;
-        foreach (var (key, item) in Arr.Wrap(value))
-            if (EnumValues<T>.Read(item) is { } parsed) result[key] = parsed;
+        ArgumentNullException.ThrowIfNull(enumType);
+        var result = new Dictionary<string, Enum>(StringComparer.Ordinal);
+        if (!enumType.IsEnum || Arr.IsEmptyField(EnumScalar(Get(path)))) return result;
+        foreach (var (key, item) in Array(path))
+            if (DataEnums.Read(enumType, EnumScalar(item)) is { } parsed) result[key] = parsed;
         return result;
     }
+
+    private static object? EnumScalar(object? value) => value is byte[] bytes ? System.Text.Encoding.Latin1.GetString(bytes) : value;
 
     public object? WhenEnum<T>(string path, Func<T, object?> callback, Func<object?>? fallback = null) where T : struct, Enum
     {
         if (Enum<T>(path) is not { } parsed) return fallback is null ? this : fallback();
+        var result = callback(parsed);
+        return Arr.Truthy(result) ? result : this;
+    }
+
+    public object? WhenEnum(string path, Type enumType, Func<Enum, object?> callback, Func<object?>? fallback = null)
+    {
+        if (Enum(path, enumType) is not Enum parsed) return fallback is null ? this : fallback();
         var result = callback(parsed);
         return Arr.Truthy(result) ? result : this;
     }

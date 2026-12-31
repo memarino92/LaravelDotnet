@@ -24,8 +24,8 @@ internal static class DataEnums
             }
             return new(text, values);
         });
-        if (value is null || Arr.Accessible(value)) throw new ArgumentException("An enum backing value must be an integer or string.", nameof(value));
-        var key = value switch { true => "1", false => "0", _ => DataString.Read(value, true) ?? throw new ArgumentException("An enum backing value must be an integer or string.", nameof(value)) };
+        if (Arr.Accessible(value)) throw new ArgumentException("An enum backing value must be an integer or string.", nameof(value));
+        var key = value switch { null => "0", true => "1", false => "0", float or double or decimal when backing.Text => DataNumber.Integer(value, 0, false)!.Value.ToString(CultureInfo.InvariantCulture), _ => DataString.Read(value, true) ?? throw new ArgumentException("An enum backing value must be an integer or string.", nameof(value)) };
         if (!backing.Text)
         {
             var numeric = key.Trim(' ', '\t', '\r', '\n', '\v', '\f');
