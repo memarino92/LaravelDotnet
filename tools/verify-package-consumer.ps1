@@ -67,6 +67,8 @@ finally { VarDumper.SetHandler(oldDumpHandler); }
 }
 var packagedDate = Str.Of("1970-01-01 12:00:00").ToDate(timezone: "Asia/Kathmandu");
 if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 || Str.Of("2020-01-01").ToDate("!Y-m-d").Hour != 0 || new UriValue("/?date=2020-01-01").Query().Date("date")?.Year != 2020) throw new Exception("Packaged date parsing or pinned timezone history failed.");
+var packagedInterval = new UriValue("/?duration=P1Y2M3DT4H5M6S&minutes=90").Query();
+if (packagedInterval.Interval("duration")?.Months != 2 || packagedInterval.Interval("minutes", IntervalUnit.Minute)?.Minutes != 90 || CalendarInterval.Make("1.5 hours")?.ToTimeSpan() != TimeSpan.FromMinutes(90)) throw new Exception("Packaged interval parsing, units or duration conversion failed.");
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");
 if (Str.Of("SN/123456").Scan("SN/%d").First() is not long scanned || scanned != 123456 || !((byte[])new LaravelDotnet.Support.Stringable(new byte[] { 0xff }.AsSpan()).ScanUtf8("%c"u8)[0]!).SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged scanning lost typed numbers or raw fields.");
 if (Str.Ascii("ä ö ü", "de") != "ae oe ue" || Str.Of("ü").Ascii().Value() != "u" || !Str.AsciiUtf8(new byte[] { 0xff, 0xc3, 0xbc }, "en").SequenceEqual(Array.Empty<byte>())) throw new Exception("Packaged ASCII conversion lost maps, embedded data or malformed-byte behavior.");

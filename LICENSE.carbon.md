@@ -1,4 +1,4 @@
-Carbon date-creation conventions, 3.17.0
+Carbon date and interval conventions, 3.17.0
 Commit 05dde16e4a413e72ac500454b4890fb5e4c27057
 
 Copyright (C) Brian Nesbitt

@@ -7,6 +7,7 @@ if (hash_file('sha256',(new \ReflectionClass(\Illuminate\Support\Uri::class))->g
 if (\Composer\InstalledVersions::getReference('league/uri') !== $manifest['dependencies']['league-uri']['commit']) throw new \RuntimeException('Installed League URI differs from pin.');
 $events=[]; $depth=0;
 function native($value) {
+    if ($value instanceof \Carbon\CarbonInterval) return ['type'=>'interval','years'=>$value->years,'months'=>$value->months,'days'=>$value->dayz,'hours'=>$value->hours,'minutes'=>$value->minutes,'seconds'=>$value->seconds,'microseconds'=>$value->microseconds,'invert'=>$value->invert];
     if ($value instanceof \DateTimeInterface) return ['type'=>'date','value'=>$value->format('Y-m-d\\TH:i:s.uP'),'zone'=>$value->getTimezone()->getName(),'unix'=>$value->format('U.u')];
     if ($value instanceof \Ramsey\Uuid\UuidInterface) return ['type'=>'uuid','value'=>$value->toString()];
     if ($value instanceof \Symfony\Component\Uid\Ulid) return ['type'=>'ulid','value'=>(string)$value];

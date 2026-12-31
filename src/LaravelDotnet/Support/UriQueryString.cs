@@ -114,6 +114,13 @@ public sealed class UriQueryString : IArrayable
     }
     public double Clamp(string key, double min, double max, double fallback = 0) => PhpNumber.ClampValue(Scalar(Get(key)), min, max, fallback);
     public Guid? Uuid(string key) => DataIdentifiers.ReadUuid(Scalar(Get(key)), key);
+    public CalendarInterval? Interval(string key, object? unit = null)
+    {
+        if (IsNotFilled(key)) return null;
+        var value = Scalar(Get(key));
+        if (unit is null) return GetUtf8(key) is byte[] bytes ? CalendarInterval.Make(bytes.AsSpan()) : value is string text ? CalendarInterval.Make(text) : null;
+        return CalendarInterval.FromNumber(DataNumber.Float(value, 0, false) ?? 0, CalendarInterval.ReadUnit(unit));
+    }
     public DateTimeOffset? Date(string key, string? format = null, object? timezone = null)
     {
         if (IsNotFilled(key)) return null;

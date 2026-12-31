@@ -70,6 +70,13 @@ public sealed class UriValueTests
         if (expected.ValueKind is JsonValueKind.True or JsonValueKind.False) { Assert.Equal(expected.GetBoolean(), actual); return; }
         if (expected.ValueKind == JsonValueKind.Number) { Assert.Equal(expected.GetDouble(), Convert.ToDouble(actual, CultureInfo.InvariantCulture)); return; }
         var type = expected.GetProperty("type").GetString();
+        if (type == "interval")
+        {
+            var interval = Assert.IsType<CalendarInterval>(actual);
+            var components = new Dictionary<string, long> { ["years"] = interval.Years, ["months"] = interval.Months, ["days"] = interval.Days, ["hours"] = interval.Hours, ["minutes"] = interval.Minutes, ["seconds"] = interval.Seconds, ["microseconds"] = interval.Microseconds, ["invert"] = interval.Invert ? 1 : 0 };
+            foreach (var field in components) Assert.Equal(expected.GetProperty(field.Key).GetInt64(), field.Value);
+            return;
+        }
         if (type == "date")
         {
             var date = Assert.IsType<DateTimeOffset>(actual);

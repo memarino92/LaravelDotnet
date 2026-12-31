@@ -60,7 +60,7 @@ public sealed class UriQueryStringTests
     }
     public static IEnumerable<object[]> Interactions()
     {
-        foreach (var name in new[] { "uri-query-interactions", "uri-query-identifiers" })
+        foreach (var name in new[] { "uri-query-interactions", "uri-query-identifiers", "interval-values" })
         {
             using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", name + ".json")));
             foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
@@ -87,7 +87,16 @@ public sealed class UriQueryStringTests
             var receiver = instances[id];
             if (step.TryGetProperty("error", out var error))
             {
-                if (method == "date")
+                if (method == "interval")
+                {
+                    if (error.GetString() == "ValueError") Assert.Throws<ArgumentException>(() => Invoke((UriQueryString)receiver, method, arguments));
+                    else
+                    {
+                        Assert.Contains(error.GetString(), new[] { "Carbon\\Exceptions\\InvalidFormatException", "Carbon\\Exceptions\\InvalidIntervalException", "Carbon\\Exceptions\\OutOfRangeException", "DateMalformedIntervalStringException", "Exception" });
+                        Assert.Throws<FormatException>(() => Invoke((UriQueryString)receiver, method, arguments));
+                    }
+                }
+                else if (method == "date")
                 {
                     Assert.Equal("Carbon\\Exceptions\\InvalidFormatException", error.GetString());
                     Assert.Throws<FormatException>(() => Invoke((UriQueryString)receiver, method, arguments));
@@ -139,6 +148,7 @@ public sealed class UriQueryStringTests
             "whenMissing" => query.WhenMissing((string)arguments[0]!, value => ((CallbackProbe)arguments[1]!).Call(value), arguments.Length > 2 ? () => ((CallbackProbe)arguments[2]!).Call() : null),
             "uuid" => query.Uuid((string)arguments[0]!), "ulid" => query.Ulid((string)arguments[0]!),
             "date" => query.Date((string)arguments[0]!, arguments.Length > 1 ? (string?)arguments[1] : null, arguments.Length > 2 ? arguments[2] : null),
+            "interval" => query.Interval((string)arguments[0]!, arguments.Length > 1 ? arguments[1] : null),
             "enum" => query.Enum((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!), arguments.Length > 2 ? arguments[2] is CallbackProbe enumFallback ? new Func<object?>(() => enumFallback.Call()) : arguments[2] : null),
             "enums" => query.Enums((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!)),
             "whenEnum" => query.WhenEnum((string)arguments[0]!, ReferenceEnumType((string)arguments[1]!), value => ((CallbackProbe)arguments[2]!).Call(value), arguments.Length > 3 ? () => ((CallbackProbe)arguments[3]!).Call() : null),
@@ -147,6 +157,7 @@ public sealed class UriQueryStringTests
     }
     internal static Type ReferenceEnumType(string name) => name.Split('\\')[^1] switch
     {
+        "Unit" => typeof(IntervalUnit),
         "TestStringBackedEnum" => typeof(TestStringBackedEnum),
         "TestIntegerBackedEnum" => typeof(TestIntegerBackedEnum),
         "TestEmptyStringBackedEnum" => typeof(TestEmptyStringBackedEnum),
