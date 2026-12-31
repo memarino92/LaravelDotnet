@@ -1199,6 +1199,15 @@
         "ext/standard/string.c": "96a15293eaa1237e175616623a99a263b79128e55131a88d9c32b4a29cc15c29",
         "Zend/zend_compile.c": "a3caeefebc6321ebe8241928ec5786255138127b0946d193db60a20aa43c9fe5"
       }
+    },
+    "string-html": {
+      "reference": true,
+      "exporter": "export-string-html.php",
+      "files": {
+        "src/Illuminate/Support/HtmlString.php": "ca1ff21d8afc607b72e832e9a828b453db6f9c67b3519a35d103d5f292165d83",
+        "tests/Support/SupportHtmlStringTest.php": "1198074e1c8a05316ce19fc36d3921825d99f01b4508237abe701750902c78e2",
+        "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114"
+      }
     }
   }
 }

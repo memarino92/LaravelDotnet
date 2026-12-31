@@ -8,6 +8,8 @@ This product includes PHP software, freely available from <http://www.php.net/so
 The byte path parser in Support/Stringable.Paths.cs also adapts php_basename and php_win32_ioutil_dirname at the same PHP commit.
 Sources: https://github.com/php/php-src/blob/7d70f887545452179c543abf44c97d643498f62d/ext/standard/string.c and https://github.com/php/php-src/blob/7d70f887545452179c543abf44c97d643498f62d/win32/ioutil.c
 
+The markup state machine in Support/PhpMarkupText.cs adapts php_strip_tags_ex and php_tag_find from ext/standard/string.c at the same PHP commit.
+
 The following license is reproduced from LICENSE at that commit.
 
 --------------------------------------------------------------------

@@ -112,7 +112,7 @@ public sealed class StringableTests
             if (type == "float") { Assert.Equal(System.Buffers.Binary.BinaryPrimitives.ReadInt64LittleEndian(Convert.FromBase64String(expected.GetProperty("bits").GetString()!)), BitConverter.DoubleToInt64Bits(Assert.IsType<double>(actual))); return; }
             if (type is "bytes" or "stringable")
             {
-                var bytes = actual switch { Stringable text => text.ToBytes(), string text => Encoding.UTF8.GetBytes(text), byte[] raw => raw, byte value => new[] { value }, _ => throw new InvalidOperationException("Unexpected byte result.") };
+                var bytes = actual switch { Stringable text => text.ToBytes(), IHtmlable html => Encoding.UTF8.GetBytes(html.ToHtml() ?? ""), string text => Encoding.UTF8.GetBytes(text), byte[] raw => raw, byte value => new[] { value }, _ => throw new InvalidOperationException("Unexpected byte result.") };
                 Assert.Equal(Bytes(expected), bytes);
                 return;
             }
