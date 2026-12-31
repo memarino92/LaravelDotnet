@@ -999,6 +999,22 @@
         "src/Illuminate/Conditionable/Traits/Conditionable.php": "5697fdba0acb78ca0b4e122e5c459cd5d97d000ed9b14fed31271cb7ffd44225",
         "src/Illuminate/Conditionable/HigherOrderWhenProxy.php": "acfe320b71dc4751415587eac616e5851f35214a40b5867e5cb387fd6dfa7e81"
       }
+    },
+    "string-casing": {
+      "reference": true,
+      "exporter": "export-string-casing.php",
+      "files": {
+        "tests/Support/SupportStrTest.php": "0f98e271a84e3f94ecfecd666c75a79fd3fa99ece23dfaff1827ea6a37615655",
+        "src/Illuminate/Support/Str.php": "4b66dbc1fa0f7dbf44a452e31c0433e10ac731df3a190d45c5dd28fa8b827c79"
+      }
+    },
+    "unicode-casing": {
+      "exporter": "export-unicode-casing.php",
+      "dependency": "mbstring",
+      "destination": "../src/LaravelDotnet/Support/unicode-casing.json",
+      "files": {
+        "ext/mbstring/unicode_data.h": "428c3c8c73d78d133f13fd5c96b27b22ee3fd1b9884547ec92172a55f323fee9"
+      }
     }
   }
 }
