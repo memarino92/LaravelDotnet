@@ -102,3 +102,17 @@ Case-insensitive ASCII searches use PHP's ASCII-only matching and do not equate 
 `Str.ReplaceUtf8(searchBytes, replacementBytes, subjectBytes, caseSensitive)` handles scalar raw UTF-8 inputs and returns bytes. Valid case-insensitive inputs use the same Unicode behavior as the string API. If any input is malformed UTF-8, matching falls back to PHP's ASCII rules and preserves the raw bytes. Case-sensitive replacement is byte-oriented. This overload ports the original malformed-UTF-8 test without converting it to replacement characters.
 
 `tools/fixtures.ps1 -Suite string-replacement [-Check]` replays all original Replace/Remove methods, including invalid argument and raw byte cases, then checks scalar/array combinations and Unicode equivalences.
+
+## Deduplication
+
+`Str.Deduplicate(value, characters: " ")` reduces runs of spaces by default. Supply a scalar string or an `IEnumerable<string>` to apply other terms sequentially:
+
+```csharp
+Str.Deduplicate("foo   bar");              // "foo bar"
+Str.Deduplicate("a😀😀😀b", "😀");          // "a😀b"
+Str.Deduplicate(" laravell  ", new[] { " ", "l" }); // " laravel "
+```
+
+The method preserves Laravel's regex behavior: a multi-scalar term supplies a literal prefix followed by repetitions of its final scalar. For example, `Deduplicate("abbb", "ab")` returns `ab`, while `abab` stays unchanged. Terms are also PHP replacement strings: `$0` refers to the complete match, and references to absent captures such as `$1` become empty text.
+
+An empty term list leaves the input unchanged. Null input or terms, empty scalar terms and malformed Unicode in an executed scalar operation are rejected with argument exceptions. The `string-deduplication` fixture replays the complete upstream method and adds Unicode, multi-scalar, replacement-reference and term-order cases.

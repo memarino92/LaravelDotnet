@@ -1,0 +1,877 @@
+{
+    "originalMethods": [
+        "testDedup"
+    ],
+    "originalAssertions": 5,
+    "cases": [
+        {
+            "text": " laravel   php  framework ",
+            "characters": " ",
+            "expected": " laravel php framework "
+        },
+        {
+            "text": "whaaat",
+            "characters": "a",
+            "expected": "what"
+        },
+        {
+            "text": "/some//odd//path/",
+            "characters": "/",
+            "expected": "/some/odd/path/"
+        },
+        {
+            "text": "\u30e0\u3060\u3060\u30e0",
+            "characters": "\u3060",
+            "expected": "\u30e0\u3060\u30e0"
+        },
+        {
+            "text": " laravell    foreverrr  ",
+            "characters": [
+                " ",
+                "l",
+                "r"
+            ],
+            "expected": " laravel forever "
+        },
+        {
+            "text": "",
+            "characters": " ",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "a",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "ab",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "\ud83d\ude00",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "\u3060",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "$1",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "$0",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "\\1",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "*",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": ".",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": "\u0000",
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": [],
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": ""
+        },
+        {
+            "text": "",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": ""
+        },
+        {
+            "text": "aaaa",
+            "characters": " ",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": "a",
+            "expected": "a"
+        },
+        {
+            "text": "aaaa",
+            "characters": "ab",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": "\ud83d\ude00",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": "\u3060",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": "$1",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": "$0",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": "\\1",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": "*",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": ".",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": "\u0000",
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": [],
+            "expected": "aaaa"
+        },
+        {
+            "text": "aaaa",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": "a"
+        },
+        {
+            "text": "aaaa",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": "a"
+        },
+        {
+            "text": "aaaa",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": "a"
+        },
+        {
+            "text": "abbbababb",
+            "characters": " ",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "a",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "ab",
+            "expected": "ababab"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "\ud83d\ude00",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "\u3060",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "$1",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "$0",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "\\1",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "*",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": ".",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": "\u0000",
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": [],
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": "abbbababb"
+        },
+        {
+            "text": "abbbababb",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": "ababab"
+        },
+        {
+            "text": "abbbababb",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": "ababab"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": " ",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "a",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "ab",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "\ud83d\ude00",
+            "expected": "a\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "\u3060",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "$1",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "$0",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "\\1",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "*",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": ".",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": "\u0000",
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": [],
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": "a\ud83d\ude00\ud83d\ude00\ud83d\ude00b"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": " ",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "a",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "ab",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "\ud83d\ude00",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "\u3060",
+            "expected": "\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "$1",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "$0",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "\\1",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "*",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": ".",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": "\u0000",
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": [],
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "\u3060\u3060\u30e0\u3060",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": "\u3060\u3060\u30e0\u3060"
+        },
+        {
+            "text": "$111 $000",
+            "characters": " ",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "a",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "ab",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "\ud83d\ude00",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "\u3060",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "$1",
+            "expected": " $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "$0",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "\\1",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "*",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": ".",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": "\u0000",
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": [],
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": "$111 $000"
+        },
+        {
+            "text": "$111 $000",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": "$111 $000"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": " ",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "a",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "ab",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "\ud83d\ude00",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "\u3060",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "$1",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "$0",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "\\1",
+            "expected": ""
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "*",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": ".",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": "\u0000",
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": [],
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "\\111\\1",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": "\\111\\1"
+        },
+        {
+            "text": "***..",
+            "characters": " ",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": "a",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": "ab",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": "\ud83d\ude00",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": "\u3060",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": "$1",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": "$0",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": "\\1",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": "*",
+            "expected": "*.."
+        },
+        {
+            "text": "***..",
+            "characters": ".",
+            "expected": "***."
+        },
+        {
+            "text": "***..",
+            "characters": "\u0000",
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": [],
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": "***.."
+        },
+        {
+            "text": "***..",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": "***.."
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": " ",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "a",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "ab",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "\ud83d\ude00",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "\u3060",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "$1",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "$0",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "\\1",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "*",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": ".",
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": "\u0000",
+            "expected": "a\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": [],
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": "a\u0000\u0000b",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": "a\u0000\u0000b"
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": " ",
+            "expected": " foo bar "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "a",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "ab",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "\ud83d\ude00",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "\u3060",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "$1",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "$0",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "\\1",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "*",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": ".",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": "\u0000",
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": [],
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": [
+                " ",
+                "a"
+            ],
+            "expected": " foo bar "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": [
+                "a",
+                "ab"
+            ],
+            "expected": " foo   bar  "
+        },
+        {
+            "text": " foo   bar  ",
+            "characters": [
+                "ab",
+                "a"
+            ],
+            "expected": " foo   bar  "
+        }
+    ]
+}
