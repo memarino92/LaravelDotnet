@@ -60,6 +60,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [String hashing](docs/string-hashing.md) | All 60 pinned PHP digest/checksum algorithms, raw bytes and lowercase hex |
 | [Fluent dumping](docs/string-dumping.md) | Ordered inspection callbacks, labels, raw values and CLR console rendering |
 | [Encryption](docs/encryption.md) | Laravel AES payloads, key rotation, PHP value envelopes, fluent APIs and request scopes |
+| [URI values](docs/uri-values.md) | Immutable components, origins, URI encoding, scheme rules and fluent conversion |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
@@ -96,5 +97,7 @@ Strict transliteration uses pinned ICU 77.1 native dependencies with their [runt
 Markdown uses [Markdig](LICENSE.markdig.md) and adaptations from [League CommonMark](LICENSE.commonmark.md). Specification test material retains separate [CC BY-SA terms](LICENSE.commonmark-spec.md) and is excluded from the framework package.
 
 String hashing integrates System.IO.Hashing, HashLib4CSharp and Bouncy Castle with their [dependency notices](LICENSE.hashing.md).
+
+URI values adapt League URI component conventions and retain its [MIT notices](LICENSE.uri.md).
 
 Native regex validation uses PCRE.NET and PCRE2, with their BSD and sljit notices in [LICENSE.pcre.md](LICENSE.pcre.md).

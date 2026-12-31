@@ -1,5 +1,9 @@
 [
   {
+    "method": "ToUri",
+    "php": "toUri"
+  },
+  {
     "method": "Hash",
     "php": "hash"
   },

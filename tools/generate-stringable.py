@@ -24,6 +24,7 @@ CONDITIONALS = [
     ("Test", "object? pattern", "Test(pattern)"),
 ]
 METHODS = [
+    ("UriValue ToUri()", "new(value.AsSpan())"),
     ("Stringable Hash(string algorithm)", "New(StringHashing.Digest(value, algorithm))"),
     ("Stringable Markdown(object? options = null, IEnumerable<Markdig.IMarkdownExtension>? extensions = null)", "New(Str.MarkdownUtf8(value, options, extensions))"),
     ("Stringable InlineMarkdown(object? options = null, IEnumerable<Markdig.IMarkdownExtension>? extensions = null)", "New(Str.InlineMarkdownUtf8(value, options, extensions))"),
