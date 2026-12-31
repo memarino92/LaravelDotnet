@@ -1875,6 +1875,31 @@
         "illuminate/queue/ManuallyFailedException.php": "df6a14d86838545c2da23b9a8530cb65c3a0dfdc4b07b03124499c454f237cac",
         "illuminate/bus/UniqueLock.php": "6a34d6dacda6ee1f4a66c4cc8d7ad729fd711708ef93537a05c53c6b4c059fa6"
       }
+    },
+    "queue-routing-options": {
+      "reference": true,
+      "exporter": "export-queue-routing-options.php",
+      "files": {
+        "src/Illuminate/Support/Uri.php": "8889a2091cdc959d949cb332bf4ae3f116105a2fa01267e87b581e10cef670e6",
+        "tests/Support/SupportUriTest.php": "ba5414df7bbb7eb3128be97e018b82f097b5ab133127cbc3944ea89785c7555d",
+        "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+        "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09",
+        "src/Illuminate/Support/UriQueryString.php": "93e51de4045fece85d20ca466f11665a4d5f90b737d5d8c95da1cf414598b64a",
+        "src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8",
+        "tests/Http/HttpRequestTest.php": "997afc63d0a30a557783cb03215951151bd2ac20d4c29d3aad6f15df791e7629",
+        "src/Illuminate/Http/Request.php": "a5375c588588da612ebd2c80c1920749dd965f1792bd69f4f720b40a1102fb22",
+        "src/Illuminate/Http/Concerns/InteractsWithInput.php": "3b79a1b08529638ec6f27f868da511075bb4bc7e63a5cccba8877fc305818856",
+        "tests/Queue/QueueRoutesTest.php": "27a3497705a5e87abbb5d9a976e7323314296c0e3c181cc8a3680286377ef76b",
+        "tests/Queue/QueueAttributesTest.php": "5054a8f67bd91bd4ce8c8d04a10007c9302bb6cd7e97c5786d65d038c7b1154b",
+        "src/Illuminate/Foundation/Queue/Queueable.php": "3f02abd5d38d7cf07e64a46b9cc5e578004e5ff10401432f683ef354bc8f3419",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b"
+      },
+      "installedFiles": {
+        "illuminate/queue/QueueRoutes.php": "24870b2681bcf8d90042ba981d4101fbacf083cfbb277d9f3ca45838996c7744",
+        "illuminate/queue/Attributes/Queue.php": "1f9159943915c656a6d81b61359865bac87e1718fa34a3df65d89a6c73cee079",
+        "illuminate/queue/Attributes/Connection.php": "616325321c4c7fe6728faeff4aaa2d073ddf057b5e3951e12cb78675fd53a701",
+        "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d"
+      }
     }
   }
 }

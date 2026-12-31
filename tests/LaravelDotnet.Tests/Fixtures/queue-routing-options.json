@@ -1,0 +1,1695 @@
+{
+    "originalMethods": [
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testSet",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testGetQueue",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testGetConnection",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testStringRouteDefaultsToQueueNotConnection",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardRewritesName",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardIsScopedToConnection",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardWithJustConnectionKeepsName",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardSetsConnectionByQueueName",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardMatchesQueueAttribute",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardAcceptsArray",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardResolvesEnums",
+        "Illuminate\\Tests\\Queue\\QueueRoutesTest::testEnumsAreResolved",
+        "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_queue_attribute_normalizes_backed_enum_to_string",
+        "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_queue_attribute_normalizes_unit_enum_to_string",
+        "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_queue_attribute_keeps_string_as_string",
+        "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_connection_attribute_normalizes_backed_enum_to_string",
+        "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_connection_attribute_normalizes_unit_enum_to_string",
+        "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_connection_attribute_keeps_string_as_string"
+    ],
+    "cases": [
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testSet",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "TGFyYXZlbERvdG5ldFJlZmVyZW5jZVxPYnNlcnZlZFF1ZXVlUm91dGVz"
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c29tZS1xdWV1ZQ=="
+                        },
+                        null
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "SWxsdW1pbmF0ZVxUZXN0c1xRdWV1ZVxCYXNlTm90aWZpY2F0aW9u"
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c29tZS1xdWV1ZQ=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c29tZS1jb25uZWN0aW9u"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "all",
+                    "arguments": [],
+                    "result": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "LaravelDotnetReference\\ObservedQueueRoutes",
+                                "value": {
+                                    "type": "array",
+                                    "entries": [
+                                        {
+                                            "key": "0",
+                                            "value": null
+                                        },
+                                        {
+                                            "key": "1",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "c29tZS1xdWV1ZQ=="
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "key": "Illuminate\\Tests\\Queue\\BaseNotification",
+                                "value": {
+                                    "type": "array",
+                                    "entries": [
+                                        {
+                                            "key": "0",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "c29tZS1jb25uZWN0aW9u"
+                                            }
+                                        },
+                                        {
+                                            "key": "1",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "c29tZS1xdWV1ZQ=="
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "LaravelDotnetReference\\ObservedQueueRoutes",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "cXVldWUtbWFueQ=="
+                                    }
+                                },
+                                {
+                                    "key": "Illuminate\\Tests\\Queue\\SomeJob",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "aW1wb3J0YW50"
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        null
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "all",
+                    "arguments": [],
+                    "result": {
+                        "type": "array",
+                        "entries": [
+                            {
+                                "key": "LaravelDotnetReference\\ObservedQueueRoutes",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "cXVldWUtbWFueQ=="
+                                }
+                            },
+                            {
+                                "key": "Illuminate\\Tests\\Queue\\BaseNotification",
+                                "value": {
+                                    "type": "array",
+                                    "entries": [
+                                        {
+                                            "key": "0",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "c29tZS1jb25uZWN0aW9u"
+                                            }
+                                        },
+                                        {
+                                            "key": "1",
+                                            "value": {
+                                                "type": "bytes",
+                                                "raw": "c29tZS1xdWV1ZQ=="
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "key": "Illuminate\\Tests\\Queue\\SomeJob",
+                                "value": {
+                                    "type": "bytes",
+                                    "raw": "aW1wb3J0YW50"
+                                }
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testGetQueue",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "Illuminate\\Tests\\Queue\\BaseNotification",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bm90aWZpY2F0aW9ucw=="
+                                    }
+                                },
+                                {
+                                    "key": "Illuminate\\Tests\\Queue\\CustomTrait",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "am9icw=="
+                                    }
+                                },
+                                {
+                                    "key": "Illuminate\\Tests\\Queue\\PaymentContract",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "cGF5bWVudHM="
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        null
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "SWxsdW1pbmF0ZVxUZXN0c1xRdWV1ZVxQYXltZW50Q29udHJhY3Q="
+                        },
+                        null,
+                        {
+                            "type": "bytes",
+                            "raw": "cGF5bWVudC1jb25uZWN0aW9u"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getQueue",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\FinanceNotification",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "bm90aWZpY2F0aW9ucw=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getQueue",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "am9icw=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getQueue",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\Payment",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testGetConnection",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "Illuminate\\Tests\\Queue\\BaseNotification",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "bm90aWZpY2F0aW9uLWNvbm5lY3Rpb24="
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "bm90aWZpY2F0aW9ucw=="
+                                                }
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "key": "Illuminate\\Tests\\Queue\\CustomTrait",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "am9iLWNvbm5lY3Rpb24="
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "bytes",
+                                                    "raw": "am9icw=="
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        null
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "SWxsdW1pbmF0ZVxUZXN0c1xRdWV1ZVxQYXltZW50Q29udHJhY3Q="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "cGF5bWVudHM="
+                        },
+                        null
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\FinanceNotification",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "bm90aWZpY2F0aW9uLWNvbm5lY3Rpb24="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "am9iLWNvbm5lY3Rpb24="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\Payment",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testStringRouteDefaultsToQueueNotConnection",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "Illuminate\\Tests\\Queue\\BaseNotification",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bm90aWZpY2F0aW9ucw=="
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        null
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getQueue",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\FinanceNotification",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "bm90aWZpY2F0aW9ucw=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\FinanceNotification",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardRewritesName",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forward",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "YXVkaXQ="
+                        },
+                        null
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        null
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "YXVkaXQ="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "YXVkaXQ="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "b3RoZXI="
+                        },
+                        null
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "b3RoZXI="
+                    }
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardIsScopedToConnection",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forward",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "YXVkaXQ="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "YXVkaXQ="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "cmVkaXM="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cmVwb3J0cw=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        null
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cmVwb3J0cw=="
+                    }
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardWithJustConnectionKeepsName",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forward",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        null,
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cmVwb3J0cw=="
+                    }
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardSetsConnectionByQueueName",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forward",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "YXVkaXQ="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": {
+                                "type": "bytes",
+                                "raw": "cmVwb3J0cw=="
+                            },
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "Y2xvdWQ="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": {
+                                "type": "bytes",
+                                "raw": "b3RoZXI="
+                            },
+                            "connection": null
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardMatchesQueueAttribute",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forward",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "YXVkaXQ="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\AttributeForwardedJob",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "Y2xvdWQ="
+                    }
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardAcceptsArray",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forward",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "reports",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "YXVkaXQ="
+                                    }
+                                },
+                                {
+                                    "key": "emails",
+                                    "value": {
+                                        "type": "bytes",
+                                        "raw": "bWFpbA=="
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "YXVkaXQ="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "ZW1haWxz"
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "Y2xvdWQ="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "bWFpbA=="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cmVwb3J0cw=="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "cmVkaXM="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cmVwb3J0cw=="
+                    }
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testForwardResolvesEnums",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forward",
+                    "arguments": [
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Queue\\QueueName",
+                            "name": "payments",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "cGF5bWVudHM="
+                            }
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c2V0dGxlbWVudHM="
+                        },
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Queue\\ConnectionName",
+                            "name": "redis",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "cmVkaXM="
+                            }
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cGF5bWVudHM="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "cmVkaXM="
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "c2V0dGxlbWVudHM="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "forwardedQueue",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "cGF5bWVudHM="
+                        },
+                        {
+                            "type": "bytes",
+                            "raw": "c3Fz"
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cGF5bWVudHM="
+                    }
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueRoutesTest::testEnumsAreResolved",
+            "events": [
+                {
+                    "op": "new-routes",
+                    "id": 4
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "bytes",
+                            "raw": "SWxsdW1pbmF0ZVxUZXN0c1xRdWV1ZVxTb21lSm9i"
+                        },
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Queue\\QueueName",
+                            "name": "payments",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "cGF5bWVudHM="
+                            }
+                        },
+                        {
+                            "type": "enum",
+                            "class": "Illuminate\\Tests\\Queue\\ConnectionName",
+                            "name": "redis",
+                            "backing": {
+                                "type": "bytes",
+                                "raw": "cmVkaXM="
+                            }
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getQueue",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cGF5bWVudHM="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cmVkaXM="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "set",
+                    "arguments": [
+                        {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "Illuminate\\Tests\\Queue\\SomeJob",
+                                    "value": {
+                                        "type": "array",
+                                        "entries": [
+                                            {
+                                                "key": "0",
+                                                "value": {
+                                                    "type": "enum",
+                                                    "class": "Illuminate\\Tests\\Queue\\ConnectionName",
+                                                    "name": "redis",
+                                                    "backing": {
+                                                        "type": "bytes",
+                                                        "raw": "cmVkaXM="
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "key": "1",
+                                                "value": {
+                                                    "type": "enum",
+                                                    "class": "Illuminate\\Tests\\Queue\\QueueName",
+                                                    "name": "payments",
+                                                    "backing": {
+                                                        "type": "bytes",
+                                                        "raw": "cGF5bWVudHM="
+                                                    }
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        null,
+                        null
+                    ],
+                    "result": null
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getQueue",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cGF5bWVudHM="
+                    }
+                },
+                {
+                    "op": "call",
+                    "id": 4,
+                    "method": "getConnection",
+                    "arguments": [
+                        {
+                            "type": "queue-object",
+                            "class": "Illuminate\\Tests\\Queue\\SomeJob",
+                            "queue": null,
+                            "connection": null
+                        }
+                    ],
+                    "result": {
+                        "type": "bytes",
+                        "raw": "cmVkaXM="
+                    }
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_queue_attribute_normalizes_backed_enum_to_string",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "enum",
+                        "class": "Illuminate\\Tests\\Queue\\QueueAttributeBackedEnum",
+                        "name": "DEFAULT",
+                        "backing": {
+                            "type": "bytes",
+                            "raw": "ZGVmYXVsdA=="
+                        }
+                    },
+                    "result": "default"
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_queue_attribute_normalizes_unit_enum_to_string",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "enum",
+                        "class": "Illuminate\\Tests\\Queue\\QueueAttributeUnitEnum",
+                        "name": "High",
+                        "backing": null
+                    },
+                    "result": "High"
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_queue_attribute_keeps_string_as_string",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "bytes",
+                        "raw": "aGlnaA=="
+                    },
+                    "result": "high"
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_connection_attribute_normalizes_backed_enum_to_string",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "enum",
+                        "class": "Illuminate\\Tests\\Queue\\ConnectionAttributeBackedEnum",
+                        "name": "REDIS",
+                        "backing": {
+                            "type": "bytes",
+                            "raw": "cmVkaXM="
+                        }
+                    },
+                    "result": "redis"
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_connection_attribute_normalizes_unit_enum_to_string",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "enum",
+                        "class": "Illuminate\\Tests\\Queue\\ConnectionAttributeUnitEnum",
+                        "name": "Redis",
+                        "backing": null
+                    },
+                    "result": "Redis"
+                }
+            ]
+        },
+        {
+            "source": "Illuminate\\Tests\\Queue\\QueueAttributesTest::test_connection_attribute_keeps_string_as_string",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "bytes",
+                        "raw": "cmVkaXM="
+                    },
+                    "result": "redis"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "result": ""
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "bytes",
+                        "raw": ""
+                    },
+                    "result": ""
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": null,
+                    "error": "TypeError"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": null,
+                    "error": "TypeError"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": false,
+                    "result": ""
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": false,
+                    "result": ""
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": true,
+                    "result": "1"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": true,
+                    "result": "1"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": 0,
+                    "result": "0"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": 0,
+                    "result": "0"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": 1,
+                    "result": "1"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": 1,
+                    "result": "1"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": -1,
+                    "result": "-1"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": -1,
+                    "result": "-1"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": 1.5,
+                    "result": "1.5"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": 1.5,
+                    "result": "1.5"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": 1.0e+20,
+                    "result": "1.0E+20"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": 1.0e+20,
+                    "result": "1.0E+20"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": 1.0e-7,
+                    "result": "1.0E-7"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": 1.0e-7,
+                    "result": "1.0E-7"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": 1.2345678901234567,
+                    "result": "1.2345678901235"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": 1.2345678901234567,
+                    "result": "1.2345678901235"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": -0.0,
+                    "result": "-0"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": -0.0,
+                    "result": "-0"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "bytes",
+                        "raw": "MA=="
+                    },
+                    "result": "0"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "bytes",
+                        "raw": "MA=="
+                    },
+                    "result": "0"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "bytes",
+                        "raw": "cmVkaXM="
+                    },
+                    "result": "redis"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "bytes",
+                        "raw": "cmVkaXM="
+                    },
+                    "result": "redis"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "enum",
+                        "class": "LaravelDotnetReference\\NumericQueue",
+                        "name": "Zero",
+                        "backing": 0
+                    },
+                    "result": "0"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "enum",
+                        "class": "LaravelDotnetReference\\NumericQueue",
+                        "name": "Zero",
+                        "backing": 0
+                    },
+                    "result": "0"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "enum",
+                        "class": "LaravelDotnetReference\\NumericQueue",
+                        "name": "One",
+                        "backing": 1
+                    },
+                    "result": "1"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "enum",
+                        "class": "LaravelDotnetReference\\NumericQueue",
+                        "name": "One",
+                        "backing": 1
+                    },
+                    "result": "1"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "array",
+                        "entries": []
+                    },
+                    "error": "TypeError"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "array",
+                        "entries": []
+                    },
+                    "error": "TypeError"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "queue-object",
+                        "class": "stdClass",
+                        "queue": null,
+                        "connection": null
+                    },
+                    "error": "TypeError"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "queue-object",
+                        "class": "stdClass",
+                        "queue": null,
+                        "connection": null
+                    },
+                    "error": "TypeError"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "queue-attribute",
+                    "value": {
+                        "type": "stringable",
+                        "raw": "c3RyaW5nYWJsZQ=="
+                    },
+                    "result": "stringable"
+                }
+            ]
+        },
+        {
+            "source": "queue-option-values",
+            "events": [
+                {
+                    "op": "connection-attribute",
+                    "value": {
+                        "type": "stringable",
+                        "raw": "c3RyaW5nYWJsZQ=="
+                    },
+                    "result": "stringable"
+                }
+            ]
+        }
+    ]
+}

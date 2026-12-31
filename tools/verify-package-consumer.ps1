@@ -74,6 +74,9 @@ if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 ||
 var packagedEnumData = new Fluent(new Dictionary<string, object?> { ["day"] = 0, ["days"] = new object?[] { null, false, 1 }, ["invalid"] = "wrong" });
 if (packagedEnumData.Enum<DayOfWeek>("day") != DayOfWeek.Sunday || !Equals(packagedEnumData.Enum("day", typeof(DayOfWeek)), DayOfWeek.Sunday) || packagedEnumData.Enums<DayOfWeek>("days").Count != 3 || !Equals(packagedEnumData.WhenEnum("day", typeof(DayOfWeek), value => value.ToString()), "Sunday")) throw new Exception("Packaged Fluent native enum accessors failed.");
 try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged invalid enum input was silently ignored."); } catch (ArgumentException) { }
+var routeOptions = new QueueRoutes().Set(new Dictionary<Type, object?> { [typeof(PackagedSyncCommand)] = new QueueRoute("redis", "reports") });
+routeOptions.Forward(new Dictionary<string, object?> { ["reports"] = "audit" }, connection: "redis");
+if (routeOptions.GetQueue(new PackagedSyncCommand()) != "reports" || routeOptions.ForwardedQueue("reports", "redis") != "audit") throw new Exception("Packaged bulk queue routing failed.");
 var syncTrace = new PackagedSyncTrace();
 using var syncServices = new ServiceCollection().AddSingleton(syncTrace).AddLaravelSyncQueue().BuildServiceProvider(validateScopes: true);
 using var syncScope = syncServices.CreateScope();
