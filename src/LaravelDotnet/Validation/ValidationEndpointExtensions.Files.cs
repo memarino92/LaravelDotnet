@@ -7,6 +7,10 @@ namespace LaravelDotnet.Validation;
 
 public static partial class ValidationEndpointExtensions
 {
+    /// <summary>Compiles mixed declarations and per-item factories independently for each request.</summary>
+    public static RouteHandlerBuilder WithFileValidation(this RouteHandlerBuilder route,
+        IReadOnlyDictionary<string, object?> rules, Action<FileValidationOptions>? configure = null) =>
+        WithFileValidator(route, new FileValidator(rules, configure));
     public static RouteHandlerBuilder WithFileValidation(this RouteHandlerBuilder route,
         IReadOnlyDictionary<string, FileValidationRule> rules, Action<FileValidationOptions>? configure = null) =>
         WithFileValidator(route, new FileValidator(rules, configure));

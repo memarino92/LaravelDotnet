@@ -859,6 +859,19 @@
       "sourceNames": {
         "src/Illuminate/Http/Testing/File.php": "TestingFile.php"
       }
+    },
+    "for-each-validation": {
+      "reference": true,
+      "exporter": "export-for-each-validation.php",
+      "files": {
+        "src/Illuminate/Validation/ConditionalRules.php": "abe02e76a97ff79c5a50f7f4b84d83818ff7263c5597c2d9660cb021b4d05f8e",
+        "src/Illuminate/Validation/NestedRules.php": "ee735aba5c058478d17a884d9830d3c8b1db27aefe6c8da120aa6ebef1cb85fa",
+        "src/Illuminate/Validation/Rule.php": "a962e71f88c52430b02fb23fee791f168a94fa6fe1aeb0f64afab392d8b3d79a",
+        "src/Illuminate/Validation/ValidationData.php": "9d6340476cdf4e844382c7687cffc26ed1e3d6cdf17050736581083565f92a80",
+        "tests/Validation/ValidationForEachTest.php": "585109ade5feb2bb1efa042930d5b86bb8e18900b7b0aa37362fc697a12b55d1",
+        "src/Illuminate/Validation/ValidationRuleParser.php": "2915a3c5a85a4305b938f7b1cb9895a554b7c7f57dad223f2180229a8a97badf",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
     }
   }
 }

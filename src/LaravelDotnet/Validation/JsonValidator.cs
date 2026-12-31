@@ -72,6 +72,7 @@ public sealed partial class JsonValidator
         public JsonElement Root { get; set; } = root;
         public Field[] Fields { get; set; } = fields;
         public ValidationMessages Messages { get; } = messages;
+        public bool NativeLiteralLabelScope { get; init; }
         public MessageBag Errors { get; } = new();
         public IPresenceVerifier? PresenceVerifier { get; set; }
         public Func<IPresenceVerifier?>? ResolvePresence { get; init; }
@@ -88,6 +89,14 @@ public sealed partial class JsonValidator
     }
 
     public JsonValidator(IReadOnlyDictionary<string, string> rules) : this(rules, null) { }
+
+    /// <summary>Compiles mixed declarations and per-item rule factories against each validation input.</summary>
+    public JsonValidator(IReadOnlyDictionary<string, object?> rules, Action<JsonValidationOptions>? configure = null)
+        : this(new Dictionary<string, string>(), configure)
+    {
+        ArgumentNullException.ThrowIfNull(rules);
+        nativeCompilation = (rules.ToDictionary(pair => NativeRuleCompilation.ProtectAttribute(pair.Key), pair => NativeRuleCompilation.Capture(pair.Value), StringComparer.Ordinal), NativeValidationServices.Default);
+    }
 
     public JsonValidator(IReadOnlyDictionary<string, string> rules, Action<JsonValidationOptions>? configure)
     {
@@ -125,7 +134,7 @@ public sealed partial class JsonValidator
             condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
     }
 
-    private static Segment[] ParsePath(string path) => Regex.Split(path, @"(?<!\\)\.").Select(key =>
+    private static Segment[] ParsePath(string path) => Regex.Split(NativeRuleCompilation.RestoreAttribute(path), @"(?<!\\)\.").Select(key =>
         new Segment(key.Replace(@"\.", ".").Replace(@"\*", "*"), key == "*")).ToArray();
 
     public MessageBag Validate(JsonElement input) => RunValidation(input).Errors;
@@ -145,12 +154,18 @@ public sealed partial class JsonValidator
     {
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
+        if (nativeCompilation is not null)
+        {
+            var typed = nativeInput ?? parent?.NativeRoot ?? JsonData.ConvertJson(input)!;
+            return CompileNativeInput(typed).RunValidation(input, verifier, resolvePresence, nestedPath, parent, typed);
+        }
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
             fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat, fields.Single().NativePrunableArray)];
         var protectedPath = nestedPath ?? (nativeProtectedAttributes && runFields.Length == 1 ? runFields[0].Path.Select(segment => segment.Name).ToArray() : null);
         var inheritedMessages = parent is not null && nativeProtectedAttributes && protectedPath is not null ? parent.Messages.WithNativeLiteralLabel(protectedPath) : parent?.Messages;
         var run = new ValidationRun(input, runFields, inheritedMessages is null ? messages : inheritedMessages.WithOverrides(messages))
         {
+            NativeLiteralLabelScope = parent is not null && nativeProtectedAttributes && protectedPath is not null,
             NativeRoot = nativeInput ?? parent?.NativeRoot,
             NativeDatabaseStringValue = nativeDatabaseStringValue ?? parent?.NativeDatabaseStringValue,
             PresenceVerifier = verifier ?? presenceVerifier ?? parent?.PresenceVerifier,
@@ -410,7 +425,7 @@ public sealed partial class JsonValidator
     {
         if (depth == field.Path.Length)
         {
-            if (field.Path.Any(segment => segment.Wildcard)) run.WildcardAttributes.Add(JsonSerializer.Serialize(path));
+            if (field.Path.Any(segment => segment.Wildcard) || field.Rules.Any(check => check.NativeBindingPath?.Any(segment => segment.Wildcard) == true)) run.WildcardAttributes.Add(JsonSerializer.Serialize(path));
             run.Resolved.Add(new ResolvedField(field, (string[])path.Clone()));
             return;
         }

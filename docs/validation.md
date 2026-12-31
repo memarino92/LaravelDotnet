@@ -262,6 +262,28 @@ Build membership declarations with `new InRule("draft", "published").ToString()`
 
 `RequiredUnlessRule`, `ProhibitedUnlessRule`, and `ExcludeUnlessRule` emit those same declarations when the condition is false. `new RequiredUnlessRule((bool?)null)` emits `required`; null means a false condition for both required builders. The inverse builders use the same conversion timing and callback guards as the `If` variants. [Laravel inverse conditional builder tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationRequiredUnlessRuleTest.php)
 
+`ForEachValidationRule` compiles rules for each concrete wildcard match before validation starts. Mixed schemas use `IReadOnlyDictionary<string, object?>` with either `JsonValidator` or `FileValidator`, and the same map works with `WithJsonValidation` / `WithFileValidation`:
+
+```csharp
+var validator = new JsonValidator(new Dictionary<string, object?>
+{
+    ["items.*"] = new ForEachValidationRule(context =>
+        new Dictionary<string, object?>
+        {
+            ["discounts.*.id"] = "distinct",
+            ["discounts.*.percent"] = "numeric|min:0|max:100"
+        })
+});
+```
+
+A factory can return a pipe-delimited declaration, a rule array, a relative field map, another factory, or `ConditionalValidationRules`. Nested `distinct` groups remain scoped to their parent item. The context exposes `Value`, the concrete `Attribute`, wildcard-scoped gathered `Data` (flattened entries plus matched values), and the containing `Context`. Nonwildcard compilation receives the full input as its context. Attribute names are strings in .NET, including PHP's synthetic numeric parser keys. Containers are detached for callbacks while native leaves such as uploads retain identity. Literal dot/star names retain Laravel-style protected tokens during compilation; only their nondeterministic nonce is normalized in reference data. Native objects stay opaque: validation does not serialize model navigation properties or synthesize per-item fields below an upload.
+
+Factories run before missing/nullable guards, bail and stop-on-first-failure, and refresh on every validation call or request. Returned fields merge in Laravel's insertion order. Native policies, configured services and typed uploads remain available to generated rules. `ConditionalValidationRules` accepts a boolean or `Func<IReadOnlyDictionary<string, object?>, bool>` plus matching and fallback rules; top-level conditions see the input, while conditions returned by factories see their gathered compilation scope. Configuration and ordinary builder state snapshot at registration; application delegates stay live.
+
+Declare a factory directly as the map value. Array-wrapping it deliberately reproduces Laravel's parser behavior: its callback can receive synthetic attribute `"0"`, and a returned list becomes an array-form rule (first entry is the rule name, remaining entries are parameters), rather than multiple independent constraints. Native string-rule arrays accept this form when a compilation factory is present. Invalid generated constraints propagate during input-bound compilation.
+
+The `for-each-validation` fixture executes all 12 pinned upstream methods and adds a matrix of direct/wrapped factories, declarations, shapes, nested callbacks, conditions, empty/null values and sparse/empty keys: 637 reference cases. Tests compare callback order and arguments, ordered compiled rules, implicit distinct groups and exact native/representable-JSON errors. The PHP oracle records and checks its known undefined-key/null-parser diagnostics; .NET represents the resulting empty rules without emitting PHP notices. Regenerate with `tools/fixtures.ps1 -Suite for-each-validation -Check` using the pinned runtime. [Laravel per-item tests](https://github.com/laravel/framework/blob/d511e1f6376ba37d2de4bd30cefc4acbd1b800ea/tests/Validation/ValidationForEachTest.php)
+
 `AnyOfValidationRule` accepts a field when any complete alternative passes. Add scalar declarations in the constructor and object shapes with `Or`:
 
 ```csharp

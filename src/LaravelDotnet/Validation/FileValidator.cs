@@ -47,11 +47,19 @@ public sealed class FileValidator
     /// <summary>Each string entry is one complete rule; entries may also be supported rule builders or JsonValidationRule callbacks.</summary>
     public FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure = null)
         : this(rules, configure, splitStrings: false) { }
-    private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure, bool splitStrings)
+    /// <summary>Compiles mixed field declarations, including direct per-item rule factories, against each input.</summary>
+    public FileValidator(IReadOnlyDictionary<string, object?> rules, Action<FileValidationOptions>? configure = null)
+        : this(new Dictionary<string, object[]>(), configure, splitStrings: false, compilationSchema: rules ?? throw new ArgumentNullException(nameof(rules))) { }
+    private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure, bool splitStrings, IReadOnlyDictionary<string, object?>? compilationSchema = null)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or INativeRuleBundle))))
+        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule or INativeStringRule or INativeRuleBundle or ForEachValidationRule or ConditionalValidationRules))))
             throw new ArgumentException("Rule arrays must contain only strings, supported rule builders or JsonValidationRule callbacks.", nameof(rules));
+        if (compilationSchema is null && rules.Values.SelectMany(value => value).Any(rule => rule is ForEachValidationRule or ConditionalValidationRules))
+        {
+            compilationSchema = rules.ToDictionary(pair => pair.Key, pair => (object?)pair.Value, StringComparer.Ordinal);
+            rules = new Dictionary<string, object[]>();
+        }
         var options = new FileValidationOptions();
         configure?.Invoke(options);
         ArgumentNullException.ThrowIfNull(options.MimeTypeGuesser);
@@ -86,6 +94,8 @@ public sealed class FileValidator
             foreach (var policy in policies.Where(policy => policy.Policy.Array)) target.NativeArrayAttributes.Add(policy.Key);
             foreach (var policy in policies) target.CustomRules[policy.Name] = policy.Policy.CreateRule();
         });
+        if (compilationSchema is not null) validator = validator.WithNativeCompilation(compilationSchema,
+            new NativeValidationServices(options.MimeTypeGuesser, options.ImageDimensionsReader, customRules, options.ActiveUrlResolver, emailValidators, options.EmailDnsResolver, databaseRules, options.EmailFileStringValue));
     }
     private static Dictionary<string, object[]> Declarations(IReadOnlyDictionary<string, FileValidationRule> rules)
     {
@@ -126,7 +136,7 @@ public sealed class FileValidator
 
 internal sealed partial class FilePolicy
 {
-    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null, string? DateFormatArguments = null, NativeRegexRule? Regex = null, INativeDatabaseRule? Database = null, INativeStringRule? StringRule = null);
+    private sealed record Constraint(string Name, string[] Parameters, JsonValidationRule? Custom = null, string?[]? CallbackParameters = null, JsonValidator.EmailRule? Email = null, JsonValidator.MembershipRule? Membership = null, bool DefaultConfirmation = false, JsonValidator.ArrayContentRule? Content = null, JsonValidator.AffixRule? Affix = null, string?[]? MessageParameters = null, JsonValidator.TimezoneRule? Timezone = null, Func<object?, bool>? DateFormat = null, string? DateFormatArguments = null, NativeRegexRule? Regex = null, INativeDatabaseRule? Database = null, INativeStringRule? StringRule = null, string? MessageAlias = null);
     private readonly Constraint[] constraints;
     private readonly IFileMimeTypeGuesser mimeTypeGuesser;
     private readonly IImageDimensionsReader dimensionsReader;
@@ -166,7 +176,7 @@ internal sealed partial class FilePolicy
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             if (databaseRules.TryGetValue(JsonValidator.NormalizeRuleName(name), out var databaseDefinition)) return DatabaseConstraint(databaseDefinition);
             if (name is "exists" or "unique") return new Constraint(name, [], Database: JsonValidator.CompileNativeDatabase(name == "unique", colon < 0 ? null : token[(colon + 1)..]));
-            if (name is "regex" or "not_regex") return new Constraint(name, colon < 0 ? [] : [token[(colon + 1)..]], Regex: new NativeRegexRule(name, colon < 0 ? null : token[(colon + 1)..]));
+            if (name is "regex" or "not_regex") return new Constraint(name, colon < 0 ? [] : [token[(colon + 1)..]], Regex: new NativeRegexRule(name, colon < 0 ? null : token[(colon + 1)..]), MessageAlias: RegexMessageAlias((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
             if (name == "array_keys") return new Constraint(name, parameters, MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
             if (IsDateComparison(name)) return new Constraint(name, parameters, MessageParameters: name == "date_equals" && colon >= 0 && JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]) is [null] ? [null] : null);
@@ -442,7 +452,8 @@ internal sealed partial class FilePolicy
                     break;
             }
             if (error is null) continue;
-            context.FailNative(rule.Name, error, rule.MessageParameters ?? rule.Membership?.Parameters ?? rule.Content?.Parameters ?? references ?? rule.Parameters);
+            if (rule.Regex is not null && rule.MessageAlias is { } alias && alias != rule.Name) error = "validation." + alias;
+            context.FailNative(rule.MessageAlias ?? rule.Name, error, rule.MessageParameters ?? rule.Membership?.Parameters ?? rule.Content?.Parameters ?? references ?? rule.Parameters);
             if (implicitPresence || bail) break;
         }
     }
