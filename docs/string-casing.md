@@ -167,3 +167,21 @@ Word-preserving truncation removes markup with PHP-compatible quote, comment and
 Negative limits subtract from the effective input width. A negative limit exceeding that width throws `ArgumentOutOfRangeException`; for word preservation, cleanup can reduce the effective width. Null input throws `ArgumentNullException`.
 
 `unicode-width` records widths observed from the pinned PHP runtime. A digest test verifies every valid Unicode scalar through the public Limit API. The `string-limit` fixture replays the complete upstream method, exports width/marker/word-preservation combinations and checks 1,712 deterministic markup cases, including malformed and quoted input.
+
+## Phrase excerpts
+
+`Str.Excerpt(text, phrase: "", radius: 100, omission: "...")` returns context around the first matching literal phrase:
+
+```csharp
+Str.Excerpt("This is a beautiful morning", "beautiful", radius: 5);
+// "...is a beautiful morn..."
+Str.Excerpt("prefix[/]suffix", "[/]", radius: 0); // "...[/]..."
+```
+
+Matching uses pinned PCRE Unicode case equivalences and retains the original matched text. The phrase is literal, so regex punctuation has no special meaning. Radius counts Unicode scalars on each side, independently of display width. Each clipped side receives the omission marker when it differs from the trimmed full context.
+
+Null text and phrases behave like empty strings. A null omission marker selects the default `...`. No match returns null. The method retains markup; callers can provide plain text when they want markup excluded. Negative radii preserve Laravel's substring behavior: prefix context is omitted and suffix context excludes that many trailing scalars.
+
+The implementation preserves the reference expression's newline behavior: prefix and suffix cannot span interior LF characters, but the phrase itself can. A final LF outside the phrase is excluded from captured context. Initial context uses PHP's ASCII edge trimming, while clipped sides use Laravel's Unicode/invisible-character trimming.
+
+`string-excerpts` replays the complete original method and adds phrase/radius/marker combinations over Unicode, whitespace, null, newline and literal-punctuation inputs. The .NET API exposes typed radius and omission parameters in place of PHP's options array.
