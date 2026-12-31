@@ -77,6 +77,10 @@ try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged
 var routeOptions = new QueueRoutes().Set(new Dictionary<Type, object?> { [typeof(PackagedSyncCommand)] = new QueueRoute("redis", "reports") });
 routeOptions.Forward(new Dictionary<string, object?> { ["reports"] = "audit" }, connection: "redis");
 if (routeOptions.GetQueue(new PackagedSyncCommand()) != "reports" || routeOptions.ForwardedQueue("reports", "redis") != "audit") throw new Exception("Packaged bulk queue routing failed.");
+var queueableOptions = new PackagedQueuedCommand();
+queueableOptions.AllOnQueue("imports").AllOnConnection("redis").OnGroup("group").Through(new object?[] { "middleware" }).WithoutDelay()
+    .WithDeduplicator((Func<string, string>)(value => "dedupe:" + value));
+if (queueableOptions.ChainQueue != "imports" || queueableOptions.ChainConnection != "redis" || queueableOptions.MessageGroup != "group" || !Equals(queueableOptions.Deduplicator!.DynamicInvoke("job"), "dedupe:job")) throw new Exception("Packaged queueable options failed.");
 var interactionCommand = new PackagedInteractionCommand().WithFakeQueueInteractions();
 interactionCommand.Release(30);
 interactionCommand.AssertReleased(30).AssertNotDeleted().AssertNotFailed();

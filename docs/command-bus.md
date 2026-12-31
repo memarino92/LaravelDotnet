@@ -57,3 +57,5 @@ This is the dispatch layer. The [synchronous queue](synchronous-queue.md) suppli
 ## Reference coverage
 
 `bus-dispatcher` runs all 11 original Laravel dispatcher methods at the pinned framework commit. The exporter uses Laravel's real dispatcher, container, pipeline, queue routes and attribute readers. Recording queue implementations replace the test queue/mock boundaries and verify the original assertions and expected invocations. Additional cases check direct/sync dispatch, resolver errors, middleware, inherited overrides and bulk grouping. CLR tests verify scoped handlers, exception propagation and scoped queue resolution. Regenerate/check with `./tools/fixtures.ps1 -Suite bus-dispatcher -Php <pinned-php> [-Check]`.
+
+The [queueable options guide](queueable-options.md) covers chain-wide routing defaults, delay reset, message groups, deduplicators and middleware metadata.

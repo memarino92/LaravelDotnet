@@ -22,7 +22,7 @@ public sealed class QueueAttribute(object queue) : Attribute { public string Que
 public sealed class DelayAttribute(double seconds) : Attribute { public double Seconds { get; } = seconds; }
 
 /// <summary>Queue options independent of the IShouldQueue dispatch marker.</summary>
-public abstract class Queueable
+public abstract partial class Queueable
 {
     private string? connection, queue;
     private object? delay;
