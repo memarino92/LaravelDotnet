@@ -47,8 +47,10 @@ public sealed class QueuedJobMiddlewareTests
             }
             var context = new FakeJob { AttemptCount = row.TryGetProperty("attempts", out var attempts) ? attempts.GetInt32() : 1 };
             Exception? error = null;
-            try { await new CallQueuedHandler(services).CallAsync(context, new QueueCommandSerializer().Capture(command)); }
+            var handler = new CallQueuedHandler(services); var snapshot = new QueueCommandSerializer().Capture(command);
+            try { await handler.CallAsync(context, snapshot); }
             catch (Exception failure) { error = failure; }
+            if (row.TryGetProperty("invokeFailure", out _)) await handler.FailedAsync(snapshot, error, context);
             var observed = JsonSerializer.SerializeToNode(new[] { new
             {
                 state = new { deleted = context.IsDeleted, released = context.IsReleased, failed = context.HasFailed, delay = context.ReleaseDelay, failedWith = context.FailedWith?.Message },
@@ -85,6 +87,18 @@ public sealed class QueuedJobMiddlewareTests
         Assert.Equal(new[] { "before", "async-handler", "after" }, trace.Messages); Assert.True(job.IsDeleted);
     }
     [Fact]
+    public void LiveUntilProcessingFailureDoesNotReleaseTheLockTwice()
+    {
+        var trace = new Trace(); Current.Value = trace;
+        using var services = new ServiceCollection().AddSingleton<IUniqueJobLock>(new Locks(trace)).AddLaravelSyncQueue().BuildServiceProvider();
+        try
+        {
+            Assert.Throws<LogicException>(() => services.GetRequiredService<SyncQueue>().Push(new UntilProcessingCommand { Mode = "throw" }));
+            Assert.Equal(new[] { "unique-release", "handle", "failed:work" }, trace.Messages);
+        }
+        finally { Current.Value = null; }
+    }
+    [Fact]
     public async Task AsyncVoidHandlersReturnNullThroughMiddleware()
     {
         using var services = new ServiceCollection().BuildServiceProvider(); var command = new VoidCommand();
@@ -119,6 +133,7 @@ public sealed class QueuedJobMiddlewareTests
     {
         public QueueJob? Job { get; set; } public string Mode = "handle"; public string[] Provided = [];
         public IEnumerable<object?> GetMiddleware() => Provided.Select(value => new OrderedMiddleware(value));
+        public void Failed(Exception error) => Current.Value!.Messages.Add("failed:" + error.Message);
         public void Handle() { Current.Value!.Messages.Add("handle"); if (Mode == "release") this.Release(10); if (Mode == "fail") this.Fail("work"); if (Mode == "throw") throw new LogicException("work"); }
     }
     private sealed class UniqueCommand : MiddlewareCommand, IShouldBeUnique { }

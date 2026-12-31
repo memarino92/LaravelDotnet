@@ -76,13 +76,14 @@ public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommi
         QueueJob? job = null;
         job = new QueueJob(body, raw, ConnectionName, error =>
         {
-            object target;
-            if (handler is not null) target = Resolve(handler.Type);
-            else { target = snapshot!.Restore(); if (target is IInteractsWithQueue aware) aware.Job = job; }
-            job!.ResolvedJob = target;
-            if (handler is null && target is IShouldBeUnique) services.GetRequiredService<IUniqueJobLock>().Release(target);
+            if (handler is null)
+            {
+                Run(() => (services.GetService<CallQueuedHandler>() ?? new CallQueuedHandler(services)).FailedAsync(snapshot!, error, job));
+                return;
+            }
+            var target = Resolve(handler.Type); job!.ResolvedJob = target;
             if (target.GetType().GetMethod("Failed", BindingFlags.Instance | BindingFlags.Public) is { } failed)
-                Run(() => Invoke(target, failed, handler is null ? [error] : [job.Payload["data"], error, job.Payload["uuid"], job]));
+                Run(() => Invoke(target, failed, [job.Payload["data"], error, job.Payload["uuid"], job]));
         }, failed => services.GetRequiredService<EventDispatcher>().DispatchEvent(failed));
         Exception? failure = null; double? duration = null;
         try
