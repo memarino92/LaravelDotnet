@@ -72,7 +72,7 @@ public sealed partial class RequestInput
     }
 
     public Fluent Fluent(string[] keys) => new(Only(keys));
-    public Dictionary<string, object?> Array(string key) => Arr.Wrap(Input(key));
+    public Dictionary<string, object?> Array(string key) => Input(key) is byte[] bytes ? new(StringComparer.Ordinal) { ["0"] = bytes } : Arr.Wrap(Input(key));
     public Dictionary<string, object?> Array(string[] keys) => Only(keys);
 
     public bool Has(params string[] keys) => keys.Length == 0 || Arr.Has(state.All, keys);
