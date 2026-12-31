@@ -9,6 +9,25 @@ internal static class UnicodeCasing
     private sealed record Tables(Dictionary<int, string> Lower, Dictionary<int, string> Upper, Dictionary<int, string> Title, int[][] Ranges);
     private static readonly Tables Data = Load();
     internal static bool IsLowercaseLetter(Rune rune) => (Flags(rune.Value) & 4) != 0;
+    internal static bool IsUppercaseLetter(Rune rune) => (Flags(rune.Value) & 8) != 0;
+
+    internal static string Title(string value)
+    {
+        ArgumentNullException.ThrowIfNull(value);
+        var runes = value.EnumerateRunes().ToArray();
+        var output = new StringBuilder(value.Length);
+        var lower = false;
+        for (var index = 0; index < runes.Length; index++)
+        {
+            var rune = runes[index];
+            if (lower && rune.Value == 0x3a3 && HasCasedNeighbor(runes, index, -1) && !HasCasedNeighbor(runes, index, 1))
+                output.Append('\u03c2');
+            else output.Append((lower ? Data.Lower : Data.Title).GetValueOrDefault(rune.Value, rune.ToString()));
+            var flags = Flags(rune.Value);
+            if ((flags & 2) == 0) lower = (flags & 1) != 0;
+        }
+        return output.ToString();
+    }
 
     internal static string Convert(string value, bool upper, bool firstOnly = false)
     {

@@ -128,7 +128,7 @@ public static partial class Str
         var offset = 0;
         foreach (var rune in value.EnumerateRunes())
         {
-            if (offset > start && Rune.IsUpper(rune))
+            if (offset > start && UnicodeCasing.IsUppercaseLetter(rune))
             {
                 parts.Add(value[start..offset]);
                 start = offset;
