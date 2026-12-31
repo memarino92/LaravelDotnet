@@ -140,7 +140,8 @@
         "type": "Project",
         "dependencies": {
           "Joveler.FileMagician": "[2.3.1, )",
-          "Microsoft.Data.Sqlite.Core": "[10.0.15, )"
+          "Microsoft.Data.Sqlite.Core": "[10.0.15, )",
+          "PCRE.NET": "[1.4.1, )"
         }
       },
       "Joveler.FileMagician": {
@@ -160,6 +161,12 @@
         "dependencies": {
           "SQLitePCLRaw.core": "2.1.13"
         }
+      },
+      "PCRE.NET": {
+        "type": "CentralTransitive",
+        "requested": "[1.4.1, )",
+        "resolved": "1.4.1",
+        "contentHash": "peMAp7R2R+ze1oDiYSEMEbLxl+pVymfbce7OzZQDIafH2WLoAXsWS3y6EyIma4jUH2Bs4C/pkfpaPF+AwZy5gg=="
       }
     }
   }

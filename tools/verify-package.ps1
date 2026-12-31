@@ -9,7 +9,7 @@ try {
     if ($packages.Count -ne 1) { throw 'Expected one framework package.' }
     $zip = [IO.Compression.ZipFile]::OpenRead($packages[0].FullName)
     try {
-        foreach ($name in 'LICENSE', 'LICENSE.laravel.md', 'LICENSE.symfony.md', 'LICENSE.doctrine.md', 'LICENSE.unicode.md', 'LICENSE.timelib.md', 'LICENSE.egulias.md', 'LICENSE.icu.md', 'LICENSE.libmagic.md', 'LICENSE.libgnurx.md', 'LICENSE.avifinfo.md', 'third-party/libgnurx-source.zip', 'README.md') {
+        foreach ($name in 'LICENSE', 'LICENSE.laravel.md', 'LICENSE.symfony.md', 'LICENSE.doctrine.md', 'LICENSE.unicode.md', 'LICENSE.timelib.md', 'LICENSE.egulias.md', 'LICENSE.icu.md', 'LICENSE.libmagic.md', 'LICENSE.libgnurx.md', 'LICENSE.avifinfo.md', 'LICENSE.pcre.md', 'third-party/libgnurx-source.zip', 'README.md') {
             $entry = $zip.GetEntry($name)
             if (!$entry) { throw "The package is missing $name." }
             $stream = $entry.Open()
@@ -20,7 +20,7 @@ try {
         $reader = [IO.StreamReader]::new($zip.GetEntry('LaravelDotnet.nuspec').Open())
         try { $metadata = ([xml]$reader.ReadToEnd()).package.metadata }
         finally { $reader.Dispose() }
-        if ($metadata.license.type -ne 'expression' -or $metadata.license.InnerText -ne 'MIT AND Unicode-3.0 AND BSD-2-Clause AND LGPL-2.1-or-later' -or $metadata.readme -ne 'README.md') {
+        if ($metadata.license.type -ne 'expression' -or $metadata.license.InnerText -ne 'MIT AND Unicode-3.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-2.1-or-later' -or $metadata.readme -ne 'README.md') {
             throw 'The package must declare all component licenses and its embedded README.'
         }
     } finally { $zip.Dispose() }
