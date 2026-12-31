@@ -1,13 +1,23 @@
-using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Validation;
 
 public sealed partial class JsonValidator
 {
-    private sealed record DistinctValue(string Key, JsonElement Value, object? Plain);
+    private sealed record DistinctValue(string Key, JsonElement Value, object? Plain)
+    {
+        private bool folded;
+        private string? caseFold;
+        public string? CaseFold
+        {
+            get
+            {
+                if (!folded) { folded = true; if (UnicodeSimpleCaseFold.TryFold(ScalarText(Value), out var text)) caseFold = text; }
+                return caseFold;
+            }
+        }
+    }
 
     private static bool DistinctPasses(Segment[] scope, string key, JsonElement value, JsonElement root, string[] options,
         Dictionary<string, List<DistinctValue>> cache)
@@ -15,15 +25,15 @@ public sealed partial class JsonValidator
         var identity = JsonSerializer.Serialize(scope);
         if (!cache.TryGetValue(identity, out var candidates))
             cache[identity] = candidates = CollectDistinctValues(scope, root);
-        var ignoreCase = options.Contains("ignore_case", StringComparer.Ordinal) && value.ValueKind == JsonValueKind.String;
+        var folded = "";
+        var ignoreCase = options.Contains("ignore_case", StringComparer.Ordinal) && value.ValueKind == JsonValueKind.String
+            && UnicodeSimpleCaseFold.TryFold(value.GetString()!, out folded);
         var strict = options.Contains("strict", StringComparer.Ordinal);
         var plain = JsonData.ConvertJson(value);
-        var pattern = ignoreCase ? new Regex("^" + Regex.Escape(FoldSupplementary(value.GetString()!)) + "$",
-            RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.NonBacktracking, TimeSpan.FromSeconds(1)) : null;
         foreach (var other in candidates)
         {
             if (other.Key == key) continue;
-            var equal = pattern is not null ? pattern.IsMatch(FoldSupplementary(ScalarText(other.Value)))
+            var equal = ignoreCase ? other.CaseFold is { } candidate && UnicodeSimpleCaseFold.MatchesFolded(folded, candidate)
                 : strict ? StrictlyEqual(value, other.Value) : Arr.ValuesEqual(plain, other.Plain, strict: false);
             if (equal) return false;
         }
@@ -60,11 +70,4 @@ public sealed partial class JsonValidator
         return result;
     }
 
-    private static string FoldSupplementary(string text)
-    {
-        if (!text.Any(char.IsSurrogate)) return text;
-        var folded = new StringBuilder(text.Length);
-        foreach (var rune in text.EnumerateRunes()) folded.Append((rune.IsBmp ? rune : Rune.ToLowerInvariant(rune)).ToString());
-        return folded.ToString();
-    }
 }
