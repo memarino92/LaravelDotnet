@@ -153,6 +153,8 @@ public sealed class StringableTests
 
     private static object? Invoke(Stringable receiver, string name, (string Key, object? Value)[] arguments)
     {
+        if (name == "replaceMatches" && arguments[1].Value is ReferenceCallback replacement)
+            return receiver.ReplaceMatches(arguments[0].Value, captures => replacement.Body([captures]), arguments.Length > 2 ? Convert.ToInt32(arguments[2].Value, CultureInfo.InvariantCulture) : -1);
         if (name == "tap") return receiver.Tap(text => ((ReferenceCallback)arguments[0].Value!).Body([text]));
         if (name is "when" or "unless")
         {
