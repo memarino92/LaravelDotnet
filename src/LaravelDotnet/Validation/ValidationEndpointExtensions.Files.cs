@@ -14,6 +14,10 @@ public static partial class ValidationEndpointExtensions
         IReadOnlyDictionary<string, string> rules, Action<FileValidationOptions>? configure = null) =>
         WithFileValidator(route, new FileValidator(rules, configure));
 
+    public static RouteHandlerBuilder WithFileValidation(this RouteHandlerBuilder route,
+        IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure = null) =>
+        WithFileValidator(route, new FileValidator(rules, configure));
+
     private static RouteHandlerBuilder WithFileValidator(RouteHandlerBuilder route, FileValidator validator) =>
         route.Produces(StatusCodes.Status400BadRequest).Produces<ValidationErrorResponse>(StatusCodes.Status422UnprocessableEntity).AddEndpointFilter(async (invocation, next) =>
         {

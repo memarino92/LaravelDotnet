@@ -33,12 +33,17 @@ public sealed class FileValidator
 {
     private readonly JsonValidator validator;
     public FileValidator(IReadOnlyDictionary<string, FileValidationRule> rules, Action<FileValidationOptions>? configure = null)
-        : this(Declarations(rules), configure) { }
+        : this(Declarations(rules), configure, splitStrings: true) { }
     public FileValidator(IReadOnlyDictionary<string, string> rules, Action<FileValidationOptions>? configure = null)
-        : this(Declarations(rules), configure) { }
-    private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure)
+        : this(Declarations(rules), configure, splitStrings: true) { }
+    /// <summary>Each string entry is one complete rule; entries may also be JsonValidationRule callbacks.</summary>
+    public FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure = null)
+        : this(rules, configure, splitStrings: false) { }
+    private FileValidator(IReadOnlyDictionary<string, object[]> rules, Action<FileValidationOptions>? configure, bool splitStrings)
     {
         ArgumentNullException.ThrowIfNull(rules);
+        if (rules.Values.Any(declarations => declarations is null || declarations.Any(rule => rule is not (string or JsonValidationRule))))
+            throw new ArgumentException("Rule arrays must contain only strings or JsonValidationRule callbacks.", nameof(rules));
         var options = new FileValidationOptions();
         configure?.Invoke(options);
         ArgumentNullException.ThrowIfNull(options.MimeTypeGuesser);
@@ -48,7 +53,7 @@ public sealed class FileValidator
         if (emailValidators.Any(pair => pair.Key.Length == 0 || pair.Value is null))
             throw new ArgumentException("Email validators require a name and implementation.", nameof(configure));
         var customRules = options.CustomRules.ToDictionary(pair => JsonValidator.NormalizeRuleName(pair.Key), pair => pair.Value, StringComparer.Ordinal);
-        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, options.ImageDimensionsReader, customRules, options.ActiveUrlResolver, emailValidators, options.EmailDnsResolver))).ToArray();
+        var policies = rules.Select((pair, index) => (pair.Key, Name: "native_file_policy_" + index.ToString(CultureInfo.InvariantCulture), Policy: new FilePolicy(pair.Value, options.MimeTypeGuesser, options.ImageDimensionsReader, customRules, options.ActiveUrlResolver, emailValidators, options.EmailDnsResolver, splitStrings))).ToArray();
         validator = new JsonValidator(policies.ToDictionary(policy => policy.Key, policy => policy.Name), target =>
         {
             target.StopOnFirstFailure = options.StopOnFirstFailure;
@@ -98,15 +103,16 @@ internal sealed partial class FilePolicy
     internal string? DateFormatDeclaration => constraints.FirstOrDefault(rule => rule.DateFormat is not null)?.DateFormatArguments;
     internal bool Numeric => constraints.Any(rule => rule.Custom is null && rule.Name is "numeric" or "integer" or "decimal");
     internal bool Array => constraints.Any(rule => rule.Custom is null && rule.Name is "array" or "list");
-    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules, Func<string, bool>? activeUrlResolver, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver)
+    public FilePolicy(object[] declarations, IFileMimeTypeGuesser mimeTypeGuesser, IImageDimensionsReader dimensionsReader, IReadOnlyDictionary<string, JsonValidationRule> customRules, Func<string, bool>? activeUrlResolver, IReadOnlyDictionary<string, Func<string, bool>> emailValidators, Func<string, EmailDnsQuery, EmailDnsResponse>? emailDnsResolver, bool splitStrings)
     {
         this.activeUrlResolver = activeUrlResolver;
         this.mimeTypeGuesser = mimeTypeGuesser;
         this.dimensionsReader = dimensionsReader;
-        ConvertsBoolean = declarations.OfType<string>().SelectMany(declaration => declaration.Split('|')).Contains("boolean", StringComparer.Ordinal);
+        IEnumerable<string> Tokens(string declaration) => splitStrings ? declaration.Split('|', StringSplitOptions.RemoveEmptyEntries) : [declaration];
+        ConvertsBoolean = declarations.OfType<string>().SelectMany(Tokens).Contains("boolean", StringComparer.Ordinal);
         constraints = declarations.SelectMany(declaration => declaration is JsonValidationRule custom
             ? new[] { new Constraint(custom.MessageName ?? "custom", [], custom, []) }
-            : ((string)declaration).Split('|', StringSplitOptions.RemoveEmptyEntries).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
+            : Tokens((string)declaration).Where(token => !token.AsSpan().Trim(" \t\n\r\0\v").IsEmpty).Select(token =>
         {
             var colon = token.IndexOf(':');
             var name = NativeRuleName(AsciiLower((colon < 0 ? token : token[..colon]).AsSpan().Trim(" \t\n\r\0\v").ToString()));

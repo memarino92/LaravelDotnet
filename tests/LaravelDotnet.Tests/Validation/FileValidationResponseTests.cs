@@ -13,6 +13,26 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task RuleArraysPreserveLiteralPipesInHttpValidation()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/choices", () => { calls++; return Results.Ok("accepted"); })
+            .WithFileValidation(new Dictionary<string, object[]> { ["choice"] = ["required", "in:red|blue,green"] });
+        await app.StartAsync();
+        using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var rejected = await client.PostAsJsonAsync("/choices", new { choice = "red" });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        var errors = (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors;
+        Assert.Equal(new[] { "choice" }, errors.Keys);
+        Assert.Equal(0, calls);
+        using var accepted = await client.PostAsJsonAsync("/choices", new { choice = "red|blue" });
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+        Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task DistinctPoliciesRejectRepeatedCodesAndPreserveAcceptedSpellingAndUploads()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
