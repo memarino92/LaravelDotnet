@@ -157,7 +157,13 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var namedRepository = (SqliteBatchRepository)namedScope.ServiceProvider.GetRequiredService<IBatchRepository>(); namedRepository.CreateRepository();
         var namedBatch = namedRepository.Store(options: new PendingBatch(namedScope.ServiceProvider, []).Then(BatchCallback.Named("package-done")).Options); namedBatchId = namedBatch.Id; namedRepository.IncrementTotalJobs(namedBatchId, 1);
     }
-    using (var nextNamedScope = namedServices.CreateScope()) nextNamedScope.ServiceProvider.GetRequiredService<IBatchRepository>().Find(namedBatchId)!.RecordSuccessfulJob("job");
+    Batch namedJsonBatch;
+    using (var nextNamedScope = namedServices.CreateScope())
+    {
+        var namedBatch = nextNamedScope.ServiceProvider.GetRequiredService<IBatchRepository>().Find(namedBatchId)!; namedBatch.RecordSuccessfulJob("job"); namedJsonBatch = namedBatch.Fresh()!;
+    }
+    using var namedBatchDocument = System.Text.Json.JsonDocument.Parse(System.Text.Json.JsonSerializer.Serialize(namedJsonBatch));
+    if (namedBatchDocument.RootElement.GetProperty("options").GetProperty("then")[0].GetString() != "package-done" || namedBatchDocument.RootElement.TryGetProperty("failedJobIds", out _)) throw new Exception("Packaged batch JSON lost callback keys or exposed internal metadata.");
     if (PackagedBatchRuntimeTrace.NamedCallbacks != 1) throw new Exception("Packaged durable callback references failed after reopening the scope.");
 
 

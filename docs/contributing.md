@@ -232,3 +232,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `queue-missing-model-batches` executes the final two original CallQueuedHandlerTest methods with exact mock arguments/counts and adds native ID/UUID/registration/type matrices. CLR tests verify payload-only accounting, lazy resolution, missing rows and independent failure/restoration identity through the live sync driver.
 
 Durable named callback tests reuse the eight native `batch-dispatch` function-callback sequences with the default PHP codec. File-backed application-reopen tests check scoped handler resolution; graph tests verify that ordinary PHP serialization bytes, aliases, cycles and binary/property keys remain unchanged. `batch-job-references` additionally observes keyed fake job arrays. See [named callbacks](named-batch-callbacks.md).
+
+`batch-json` observes native throwing JSON encoding of batch metadata, preserving empty-object versus empty-array identity in fixtures. It covers callbacks, UTF-8, dates, fake state and invalid values; CLR tests check named keys, capture omission, cycle/depth errors and hosting configuration.

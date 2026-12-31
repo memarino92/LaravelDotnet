@@ -1,8 +1,10 @@
 using LaravelDotnet.Support;
+using System.Text.Json.Serialization;
 
 namespace LaravelDotnet.Bus;
 
 /// <summary>Batch metadata and status; storage and dispatch contracts are supplied separately.</summary>
+[JsonConverter(typeof(BatchJsonConverter))]
 public partial class Batch : IArrayable, IJsonSerializable
 {
     public Batch(string id, string name = "", long totalJobs = 0, long pendingJobs = 0, long failedJobs = 0,
@@ -44,14 +46,15 @@ public partial class Batch : IArrayable, IJsonSerializable
     public bool HasFinallyCallbacks() => HasCallbacks("finally");
     private bool HasCallbacks(string key) => Arr.Truthy(Options.GetValueOrDefault(key));
     public object? this[string key] => Options.GetValueOrDefault(key);
-    public Dictionary<string, object?> ToArray() => new()
+    public Dictionary<string, object?> ToArray() => Metadata(copyOptions: true);
+    internal Dictionary<string, object?> Metadata(bool copyOptions) => new()
     {
         ["id"] = Id, ["name"] = Name, ["totalJobs"] = TotalJobs, ["pendingJobs"] = PendingJobs,
         ["processedJobs"] = ProcessedJobs(), ["progress"] = Progress(), ["failedJobs"] = FailedJobs,
-        ["options"] = Arr.CopyMap(Options), ["createdAt"] = CreatedAt, ["cancelledAt"] = CancelledAt, ["finishedAt"] = FinishedAt,
+        ["options"] = copyOptions ? Arr.CopyMap(Options) : Options, ["createdAt"] = CreatedAt, ["cancelledAt"] = CancelledAt, ["finishedAt"] = FinishedAt,
     };
     public object ToArrayValue() => ToArray();
-    public object JsonSerialize() => ToArray();
+    public object JsonSerialize() => BatchJsonProjection.Create(this);
 }
 
 public sealed record UpdatedBatchJobCounts(long PendingJobs = 0, long FailedJobs = 0)

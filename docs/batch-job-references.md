@@ -35,7 +35,7 @@ fake.Cancel();
 
 `Batch` exposes mutable metadata, `ProcessedJobs`, rounded `Progress`, `Finished`, both `Cancelled`/`Canceled` spellings, `HasFailures`, and callback-presence readers. Progress is zero for nonpositive totals and otherwise follows the native arithmetic without clamping. `AllowsFailures` requires the literal boolean true; callback presence follows PHP truthiness. The string indexer reads options, returning null for missing keys.
 
-`ToArray`, `IArrayable` and `IJsonSerializable` export native camel-case metadata keys and CLR timestamps. As in Laravel, the export omits `failedJobIds`. Options and input failed IDs are copied when constructed; exported option arrays are copied too. `UpdatedBatchJobCounts.AllJobsHaveRanExactlyOnce` compares pending and failed counts.
+`ToArray` and `IArrayable` export native camel-case metadata keys and CLR timestamps. [Batch JSON](batch-json.md) supplies the JSON-ready view through `System.Text.Json` and `IJsonSerializable`. As in Laravel, the export omits `failedJobIds`. Options and input failed IDs are copied when constructed; exported option arrays are copied too. `UpdatedBatchJobCounts.AllJobsHaveRanExactlyOnce` compares pending and failed counts.
 
 This feature supplies references, metadata and fakes. [SQLite repositories](batch-repository.md) provide durable metadata and counters. [Pending batches](pending-batches.md) integrate dispatch, callbacks and queue accounting.
 

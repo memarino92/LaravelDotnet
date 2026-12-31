@@ -1,0 +1,1043 @@
+{
+    "reference": "Batch::jsonSerialize through native json_encode with throwing errors",
+    "cases": [
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": []
+            },
+            "status": "active",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": [],
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": []
+            },
+            "status": "cancelled",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": [],
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": "2026-01-31T07:15:00.123456Z",
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": []
+            },
+            "status": "finished",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": [],
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": "2026-01-31T08:15:00.123456Z"
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": 0,
+                        "value": "first"
+                    },
+                    {
+                        "key": 1,
+                        "value": "second"
+                    }
+                ]
+            },
+            "status": "active",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": [
+                    "first",
+                    "second"
+                ],
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": 0,
+                        "value": "first"
+                    },
+                    {
+                        "key": 1,
+                        "value": "second"
+                    }
+                ]
+            },
+            "status": "cancelled",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": [
+                    "first",
+                    "second"
+                ],
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": "2026-01-31T07:15:00.123456Z",
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": 0,
+                        "value": "first"
+                    },
+                    {
+                        "key": 1,
+                        "value": "second"
+                    }
+                ]
+            },
+            "status": "finished",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": [
+                    "first",
+                    "second"
+                ],
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": "2026-01-31T08:15:00.123456Z"
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "progress",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": "strlen"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "finally",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": {
+                                        "type": "closure"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": "active",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "progress": [
+                        "strlen"
+                    ],
+                    "finally": [
+                        {}
+                    ]
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "progress",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": "strlen"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "finally",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": {
+                                        "type": "closure"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": "cancelled",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "progress": [
+                        "strlen"
+                    ],
+                    "finally": [
+                        {}
+                    ]
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": "2026-01-31T07:15:00.123456Z",
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "progress",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": "strlen"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "finally",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": {
+                                        "type": "closure"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": "finished",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "progress": [
+                        "strlen"
+                    ],
+                    "finally": [
+                        {}
+                    ]
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": "2026-01-31T08:15:00.123456Z"
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "empty",
+                        "value": {
+                            "type": "array",
+                            "entries": []
+                        }
+                    },
+                    {
+                        "key": "object",
+                        "value": {
+                            "type": "object",
+                            "entries": []
+                        }
+                    },
+                    {
+                        "key": "public-object",
+                        "value": {
+                            "type": "object",
+                            "entries": [
+                                {
+                                    "key": "a\u0000b",
+                                    "value": "control"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "list",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": "a"
+                                },
+                                {
+                                    "key": 1,
+                                    "value": "b"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "mixed",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 2,
+                                    "value": "c"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "numeric-text",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "01",
+                                    "value": "text"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": "active",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "empty": [],
+                    "object": {},
+                    "public-object": {
+                        "a\u0000b": "control"
+                    },
+                    "list": [
+                        "a",
+                        "b"
+                    ],
+                    "mixed": {
+                        "2": "c"
+                    },
+                    "numeric-text": {
+                        "01": "text"
+                    }
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "empty",
+                        "value": {
+                            "type": "array",
+                            "entries": []
+                        }
+                    },
+                    {
+                        "key": "object",
+                        "value": {
+                            "type": "object",
+                            "entries": []
+                        }
+                    },
+                    {
+                        "key": "public-object",
+                        "value": {
+                            "type": "object",
+                            "entries": [
+                                {
+                                    "key": "a\u0000b",
+                                    "value": "control"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "list",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": "a"
+                                },
+                                {
+                                    "key": 1,
+                                    "value": "b"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "mixed",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 2,
+                                    "value": "c"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "numeric-text",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "01",
+                                    "value": "text"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": "cancelled",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "empty": [],
+                    "object": {},
+                    "public-object": {
+                        "a\u0000b": "control"
+                    },
+                    "list": [
+                        "a",
+                        "b"
+                    ],
+                    "mixed": {
+                        "2": "c"
+                    },
+                    "numeric-text": {
+                        "01": "text"
+                    }
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": "2026-01-31T07:15:00.123456Z",
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "empty",
+                        "value": {
+                            "type": "array",
+                            "entries": []
+                        }
+                    },
+                    {
+                        "key": "object",
+                        "value": {
+                            "type": "object",
+                            "entries": []
+                        }
+                    },
+                    {
+                        "key": "public-object",
+                        "value": {
+                            "type": "object",
+                            "entries": [
+                                {
+                                    "key": "a\u0000b",
+                                    "value": "control"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "list",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 0,
+                                    "value": "a"
+                                },
+                                {
+                                    "key": 1,
+                                    "value": "b"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "mixed",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": 2,
+                                    "value": "c"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "numeric-text",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "01",
+                                    "value": "text"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": "finished",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "empty": [],
+                    "object": {},
+                    "public-object": {
+                        "a\u0000b": "control"
+                    },
+                    "list": [
+                        "a",
+                        "b"
+                    ],
+                    "mixed": {
+                        "2": "c"
+                    },
+                    "numeric-text": {
+                        "01": "text"
+                    }
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": "2026-01-31T08:15:00.123456Z"
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "nested",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "object",
+                                    "value": {
+                                        "type": "object",
+                                        "entries": [
+                                            {
+                                                "key": "visible",
+                                                "value": true
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "key": "date",
+                                    "value": {
+                                        "type": "date",
+                                        "value": "2026-01-31T12:00:00.123456+05:45"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "text",
+                        "value": "\u03bb/\u96ea"
+                    },
+                    {
+                        "key": "bytes",
+                        "value": "\u00e9"
+                    }
+                ]
+            },
+            "status": "active",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "nested": {
+                        "object": {
+                            "visible": true
+                        },
+                        "date": "2026-01-31T06:15:00.123456Z"
+                    },
+                    "text": "\u03bb/\u96ea",
+                    "bytes": "\u00e9"
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "nested",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "object",
+                                    "value": {
+                                        "type": "object",
+                                        "entries": [
+                                            {
+                                                "key": "visible",
+                                                "value": true
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "key": "date",
+                                    "value": {
+                                        "type": "date",
+                                        "value": "2026-01-31T12:00:00.123456+05:45"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "text",
+                        "value": "\u03bb/\u96ea"
+                    },
+                    {
+                        "key": "bytes",
+                        "value": "\u00e9"
+                    }
+                ]
+            },
+            "status": "cancelled",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "nested": {
+                        "object": {
+                            "visible": true
+                        },
+                        "date": "2026-01-31T06:15:00.123456Z"
+                    },
+                    "text": "\u03bb/\u96ea",
+                    "bytes": "\u00e9"
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": "2026-01-31T07:15:00.123456Z",
+                "finishedAt": null
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "nested",
+                        "value": {
+                            "type": "array",
+                            "entries": [
+                                {
+                                    "key": "object",
+                                    "value": {
+                                        "type": "object",
+                                        "entries": [
+                                            {
+                                                "key": "visible",
+                                                "value": true
+                                            }
+                                        ]
+                                    }
+                                },
+                                {
+                                    "key": "date",
+                                    "value": {
+                                        "type": "date",
+                                        "value": "2026-01-31T12:00:00.123456+05:45"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "key": "text",
+                        "value": "\u03bb/\u96ea"
+                    },
+                    {
+                        "key": "bytes",
+                        "value": "\u00e9"
+                    }
+                ]
+            },
+            "status": "finished",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 3,
+                "pendingJobs": 2,
+                "processedJobs": 1,
+                "progress": 33,
+                "failedJobs": 1,
+                "options": {
+                    "nested": {
+                        "object": {
+                            "visible": true
+                        },
+                        "date": "2026-01-31T06:15:00.123456Z"
+                    },
+                    "text": "\u03bb/\u96ea",
+                    "bytes": "\u00e9"
+                },
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": "2026-01-31T08:15:00.123456Z"
+            },
+            "error": null
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "raw",
+                        "value": {
+                            "type": "bytes",
+                            "value": "/w=="
+                        }
+                    }
+                ]
+            },
+            "status": "active",
+            "output": null,
+            "error": 5
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "raw",
+                        "value": {
+                            "type": "bytes",
+                            "value": "/w=="
+                        }
+                    }
+                ]
+            },
+            "status": "cancelled",
+            "output": null,
+            "error": 5
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "raw",
+                        "value": {
+                            "type": "bytes",
+                            "value": "/w=="
+                        }
+                    }
+                ]
+            },
+            "status": "finished",
+            "output": null,
+            "error": 5
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "number",
+                        "value": {
+                            "type": "nonfinite",
+                            "value": "NAN"
+                        }
+                    }
+                ]
+            },
+            "status": "active",
+            "output": null,
+            "error": 7
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "number",
+                        "value": {
+                            "type": "nonfinite",
+                            "value": "NAN"
+                        }
+                    }
+                ]
+            },
+            "status": "cancelled",
+            "output": null,
+            "error": 7
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "number",
+                        "value": {
+                            "type": "nonfinite",
+                            "value": "NAN"
+                        }
+                    }
+                ]
+            },
+            "status": "finished",
+            "output": null,
+            "error": 7
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "number",
+                        "value": {
+                            "type": "nonfinite",
+                            "value": "INF"
+                        }
+                    }
+                ]
+            },
+            "status": "active",
+            "output": null,
+            "error": 7
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "number",
+                        "value": {
+                            "type": "nonfinite",
+                            "value": "INF"
+                        }
+                    }
+                ]
+            },
+            "status": "cancelled",
+            "output": null,
+            "error": 7
+        },
+        {
+            "source": "batch-json-values",
+            "options": {
+                "type": "array",
+                "entries": [
+                    {
+                        "key": "number",
+                        "value": {
+                            "type": "nonfinite",
+                            "value": "INF"
+                        }
+                    }
+                ]
+            },
+            "status": "finished",
+            "output": null,
+            "error": 7
+        },
+        {
+            "source": "fake-json-state",
+            "output": {
+                "id": "json",
+                "name": "batch",
+                "totalJobs": 4,
+                "pendingJobs": 2,
+                "processedJobs": 2,
+                "progress": 50,
+                "failedJobs": 1,
+                "options": [],
+                "createdAt": "2026-01-31T06:15:00.123456Z",
+                "cancelledAt": null,
+                "finishedAt": null
+            }
+        },
+        {
+            "source": "recursive-json",
+            "error": 6
+        },
+        {
+            "source": "resource-json",
+            "error": 8
+        }
+    ]
+}

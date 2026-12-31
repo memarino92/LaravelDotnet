@@ -2108,6 +2108,18 @@
         "illuminate/bus/BatchRepository.php": "2bb2f2924d7e14cb97dc426d054f89470901638947ea5db7bbda5fde8c7e22e8",
         "illuminate/bus/Batchable.php": "28170f49d2ccec0b20319f5e23a970d9af37607bec040ee51d59e66d46fe6e4a"
       }
+    },
+    "batch-json": {
+      "reference": true,
+      "exporter": "export-batch-json.php",
+      "files": {},
+      "installedFiles": {
+        "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb",
+        "illuminate/support/Testing/Fakes/BatchFake.php": "6facaa7436fa53cde6ea0313ae60e6e0374a3d1364c22b654653a5c5d37e54c4",
+        "laravel/serializable-closure/src/SerializableClosure.php": "4cd73688e3954d96355e9bf13d6da83a36a7372bd40703f288db3b10987784e2",
+        "nesbot/carbon/src/Carbon/Traits/Serialization.php": "3d359a77de9279b72d4e63139e3d0f25a96a83b1d0a9e141b625194213d2f76c",
+        "nesbot/carbon/src/Carbon/Traits/Converter.php": "1c4b5ca2b9780fe5f26eafb49e412ec361a3474f1d6e7c84ce1aa8087379fc21"
+      }
     }
   }
 }
