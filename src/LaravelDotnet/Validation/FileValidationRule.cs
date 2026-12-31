@@ -21,12 +21,12 @@ public sealed class FileValidationRule
     public static void ResetDefaults() => Volatile.Write(ref defaultPolicy, null);
 
     private readonly List<object> additionalRules = [];
-    /// <summary>Appends declarations, registered rule names, database builders or JsonValidationRule callbacks.</summary>
+    /// <summary>Appends declarations, registered rule names, supported rule builders or JsonValidationRule callbacks.</summary>
     public FileValidationRule Rules(params object[] rules)
     {
         ArgumentNullException.ThrowIfNull(rules);
-        if (rules.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule)))
-            throw new ArgumentException("File constraints must be declarations, database builders or JSON validation rules.", nameof(rules));
+        if (rules.Any(rule => rule is not (string or JsonValidationRule or DatabaseValidationRule or INativeValidationRule)))
+            throw new ArgumentException("File constraints must be declarations, supported rule builders or JSON validation rules.", nameof(rules));
         additionalRules.AddRange(rules);
         return this;
     }
@@ -73,7 +73,7 @@ public sealed class FileValidationRule
     public FileValidationRule When(bool condition, Action<FileValidationRule> callback, Action<FileValidationRule>? fallback = null)
     { ArgumentNullException.ThrowIfNull(callback); if (condition) callback(this); else fallback?.Invoke(this); return this; }
     public FileValidationRule Unless(bool condition, Action<FileValidationRule> callback, Action<FileValidationRule>? fallback = null) => When(!condition, callback, fallback);
-    public override string ToString() => string.Join('|', BuildRules().Select(rule => rule is string text ? text : rule is DatabaseValidationRule database ? database.ToString() : "[callback]"));
+    public override string ToString() => string.Join('|', BuildRules().Select(rule => rule is string text ? text : rule is DatabaseValidationRule or INativeValidationRule ? rule.ToString() : "[callback]"));
     internal object[] BuildRules()
     {
         var rules = new List<object>();

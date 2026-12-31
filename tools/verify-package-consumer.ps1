@@ -54,6 +54,9 @@ if (regex.Validate(new Dictionary<string, object?> { ["code"] = "FOO", ["copy"] 
 var regexBytes = new FileValidator(new Dictionary<string, object[]> { ["code"] = ["not_regex:/foo/u"] });
 if (regexBytes.Validate(new Dictionary<string, object?> { ["code"] = "foo\udcff" }).Count != 1) throw new Exception("Packaged PCRE2 UTF-8 error handling failed.");
 var exclusionInput = new Dictionary<string, object?> { ["profile"] = new Dictionary<string, object?> { ["photo"] = file, ["secret"] = file } };
+var nativeEnums = new FileValidator(new Dictionary<string, object[]> { ["status"] = [new EnumValidationRule<PackagedStatus>().Only(PackagedStatus.Done)], ["copy"] = ["file"] });
+var enumInput = new Dictionary<string, object?> { ["status"] = PackagedStatus.Done, ["copy"] = file };
+if (!Equals(nativeEnums.Safe(enumInput).Input("status"), PackagedStatus.Done) || nativeEnums.Validate(new Dictionary<string, object?> { ["status"] = PackagedStatus.Pending, ["copy"] = file }).Count != 1) throw new Exception("Packaged native enum validation failed.");
 var nativeDatabase = new FileValidator(new Dictionary<string, object[]> { ["email"] = [new UniqueRule("users", "email")], ["copy"] = ["file"] }, options => options.PresenceVerifier = new PackagedPresenceVerifier());
 if (nativeDatabase.Validate(new Dictionary<string, object?> { ["email"] = "taken", ["copy"] = file }).Count != 1 || !ReferenceEquals(nativeDatabase.Safe(new Dictionary<string, object?> { ["email"] = "new", ["copy"] = file }).Input("copy"), file)) throw new Exception("Packaged native database validation failed.");
 var exclusions = new FileValidator(new Dictionary<string, object[]> { ["profile"] = ["array"], ["profile.secret"] = ["exclude"], ["profile.photo"] = ["file"] });
@@ -129,6 +132,11 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+enum PackagedStatus
+{
+    [System.Text.Json.Serialization.JsonStringEnumMemberName("pending")] Pending,
+    [System.Text.Json.Serialization.JsonStringEnumMemberName("done")] Done
+}
 sealed class PackagedPresenceVerifier : IPresenceVerifier
 {
     public long GetCount(string collection, string column, object? value, object? excludeId = null, string? idColumn = null, IReadOnlyDictionary<string, object?>? extra = null, string? connectionName = null) => Equals(value, "taken") ? 1 : 0;

@@ -709,6 +709,17 @@
         "tests/Validation/ValidationValidatorTest.php": "31f75a71598149a297460c192f353bf60bdf1ce8a87045f98a2f7afdd840f196",
         "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26"
       }
+    },
+    "native-enums": {
+      "reference": true,
+      "exporter": "export-native-enums.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26",
+        "tests/Validation/ValidationEnumRuleTest.php": "ef35cb484caeb0f3b1a917a0448d71dc4fe4abe0904c6150d910719599e741af",
+        "tests/Validation/Fixtures/Enums.php": "ec11cc8368cf73b2e4a60d02a0a35f1a00a99ce3739f63e8f38213e95cbdfa32",
+        "src/Illuminate/Validation/Rules/Enum.php": "b6e536314db1d01fed365fd48fe7758a29e4d27014cb2cacc20762166d560a11"
+      }
     }
   }
 }

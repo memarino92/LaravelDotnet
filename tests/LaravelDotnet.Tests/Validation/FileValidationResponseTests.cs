@@ -15,6 +15,26 @@ namespace LaravelDotnet.Tests.Validation;
 public sealed class FileValidationResponseTests
 {
     [Fact]
+    public async Task NativeEnumFiltersRejectUnknownValuesAndPreserveAcceptedUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var calls = 0;
+        app.MapLaravelPost("/enum-upload", async (HttpContext context) =>
+        {
+            calls++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted); Assert.Equal("done", input.Input("status"));
+            var file = Assert.IsAssignableFrom<IFormFile>(input.File("photo")); using var bytes = new MemoryStream(); await file.CopyToAsync(bytes, context.RequestAborted);
+            return Results.Bytes(bytes.ToArray());
+        }).WithFileValidation(new Dictionary<string, object[]> { ["status"] = ["required", new EnumValidationRule<NativeEnumValidationTests.StringStatus>()], ["photo"] = ["required", "file"] });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var bad = new MultipartFormDataContent(); bad.Add(new StringContent("unknown"), "status"); bad.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var rejected = await client.PostAsync("/enum-upload", bad); Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode);
+        Assert.Equal(new[] { "The selected status is invalid." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["status"]); Assert.Equal(0, calls);
+        using var good = new MultipartFormDataContent(); good.Add(new StringContent("done"), "status"); good.Add(new StringContent("original content"), "photo", "photo.txt");
+        using var accepted = await client.PostAsync("/enum-upload", good); Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original content", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, calls);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task NativeDatabaseFiltersResolveScopedVerifiersLazilyAndPreserveUploads()
     {
         using var connection = new SqliteConnection("Data Source=:memory:"); connection.Open();
