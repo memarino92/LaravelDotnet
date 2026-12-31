@@ -145,7 +145,7 @@ public sealed class NativeFluentEmailTests
 
     private static EmailValidationRule Builder(JsonElement descriptor)
     {
-        var flags = descriptor.GetProperty("$email"); var rule = new EmailValidationRule();
+        var flags = descriptor.GetProperty("$email"); var rule = Rule.Email();
         if (flags.TryGetProperty("preventSpoofing", out var spoof) && spoof.GetBoolean()) rule.PreventSpoofing();
         if (flags.TryGetProperty("rfcCompliant", out var rfc) && rfc.GetBoolean()) rule.RfcCompliant();
         if (flags.TryGetProperty("strictRfcCompliant", out var strict) && strict.GetBoolean()) rule.Strict();

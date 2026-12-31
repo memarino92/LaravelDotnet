@@ -32,7 +32,7 @@ public sealed class NativeCanValidationRuleTests
             JsonValueKind.Array => value.EnumerateArray().Select(item => item.ValueKind == JsonValueKind.String ? (object)item.GetString()! : Builder(item)).ToArray(),
             _ => [Builder(value)]
         };
-        CanValidationRule Builder(JsonElement descriptor) => new(gate, descriptor.GetProperty("$can").GetString()!, descriptor.GetProperty("arguments").EnumerateArray().Select(FilePresenceValidationTests.Native).ToArray());
+        CanValidationRule Builder(JsonElement descriptor) => Rule.Can(gate, descriptor.GetProperty("$can").GetString()!, descriptor.GetProperty("arguments").EnumerateArray().Select(FilePresenceValidationTests.Native).ToArray());
         var rules = row.GetProperty("rules").EnumerateObject().ToDictionary(property => property.Name, property => Declaration(property.Value));
         var validator = new FileValidator(rules, options =>
         {

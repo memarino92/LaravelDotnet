@@ -956,6 +956,23 @@
         "src/Illuminate/Validation/Rules/CurrentPassword.php": "fff00ccbc8557e42aee5eb16f79cbdee15b9588430cf4a6d33afad1322dff93e",
         "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
       }
+    },
+    "rule-factories": {
+      "reference": true,
+      "exporter": "export-rule-factories.php",
+      "files": {
+        "tests/Validation/ValidationRuleContainsTest.php": "f36d3c970f738e3ee8070c285403828606eea6238638ef00c1a7c3dc3a414438",
+        "tests/Validation/ValidationRuleDoesntContainTest.php": "8b4d4bb76d9a1b523b5c6e4bb62df5213747a4b2b5a8e7500f05da9ab2cb5307",
+        "tests/Validation/Fixtures/Enums.php": "ec11cc8368cf73b2e4a60d02a0a35f1a00a99ce3739f63e8f38213e95cbdfa32",
+        "src/Illuminate/Validation/Rules/Contains.php": "6e883b55aa5b4ed405e6ec8801832db3b3006e82a837ac23bd453110a2548934",
+        "src/Illuminate/Validation/Rules/DoesntContain.php": "307395aecf0b3005aca34563da3e4533507534b672ad4b885c8bb4a0306ece5c",
+        "src/Illuminate/Validation/Rule.php": "a962e71f88c52430b02fb23fee791f168a94fa6fe1aeb0f64afab392d8b3d79a",
+        "src/Illuminate/Validation/ValidationRuleParser.php": "2915a3c5a85a4305b938f7b1cb9895a554b7c7f57dad223f2180229a8a97badf",
+        "src/Illuminate/Validation/ValidationData.php": "9d6340476cdf4e844382c7687cffc26ed1e3d6cdf17050736581083565f92a80",
+        "src/Illuminate/Validation/NestedRules.php": "ee735aba5c058478d17a884d9830d3c8b1db27aefe6c8da120aa6ebef1cb85fa",
+        "src/Illuminate/Validation/ConditionalRules.php": "abe02e76a97ff79c5a50f7f4b84d83818ff7263c5597c2d9660cb021b4d05f8e",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e"
+      }
     }
   }
 }

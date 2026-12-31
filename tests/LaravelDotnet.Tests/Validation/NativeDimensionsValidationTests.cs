@@ -118,7 +118,7 @@ public sealed class NativeDimensionsValidationTests
         public DimensionsValidationRule Builder(JsonElement descriptor)
         {
             var constraints = descriptor.GetProperty("$dimensions");
-            return new DimensionsValidationRule(constraints.ValueKind == JsonValueKind.Array ? [] : constraints.EnumerateObject().ToDictionary(property => property.Name, property => Native(property.Value)));
+            return Rule.Dimensions(constraints.ValueKind == JsonValueKind.Array ? [] : constraints.EnumerateObject().ToDictionary(property => property.Name, property => Native(property.Value)));
         }
         public object? Native(JsonElement value)
         {

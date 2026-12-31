@@ -167,13 +167,13 @@ public sealed class NativeDatabaseValidationTests
         var column = parts.Length < 2 || parts[1] == "NULL" ? null : parts[1];
         if (value.GetProperty("$database").GetString() == "unique")
         {
-            var rule = new UniqueRule(parts[0], column);
+            var rule = Rule.Unique(parts[0], column);
             for (var index = 0; index < value.GetProperty("callbacks").GetInt32(); index++) rule.Using(_ => { });
             return rule;
         }
         else
         {
-            var rule = new ExistsRule(parts[0], column);
+            var rule = Rule.Exists(parts[0], column);
             for (var index = 0; index < value.GetProperty("callbacks").GetInt32(); index++) rule.Using(_ => { });
             return rule;
         }
