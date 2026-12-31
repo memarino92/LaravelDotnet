@@ -38,7 +38,7 @@ var input = await request.ReadLaravelInputAsync(cancellationToken);
 var errors = validator.Validate(input.AllInput());
 ```
 
-Use `IReadOnlyDictionary<string, object[]>` when a parameter contains a pipe or when mixing declarations with direct `JsonValidationRule` callbacks. Each string array entry is one complete rule, just as in Laravel rule arrays; pipe-separated bundles remain supported by the string-map and fluent APIs.
+Use `IReadOnlyDictionary<string, object[]>` when a parameter contains a pipe or when mixing declarations with database builders or direct `JsonValidationRule` callbacks. Each string array entry is one complete rule, just as in Laravel rule arrays; pipe-separated bundles remain supported by the string-map and fluent APIs.
 
 ```csharp
 var validator = new FileValidator(new Dictionary<string, object[]>
@@ -56,7 +56,7 @@ var validator = new FileValidator(new Dictionary<string, object[]>
 
 `Validate` returns a `MessageBag`; `ValidateOrThrow` raises `ValidationException` on failure. Rules and options snapshot at construction. Use `StopOnFirstFailure` to stop before the next field after a field fails. Wildcard groups and escaped literal keys such as `profile\.photo` follow the same conventions as JSON validation. A missing wildcard group produces no child matches; validate an explicit required file field when presence is required.
 
-Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `exclude`, `exclude_if`, `exclude_unless`, `exclude_with`, `exclude_without`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `in`, `not_in`, `distinct`, `contains`, `doesnt_contain`, `in_array`, `same`, `different`, `confirmed`, `email`, `regex`, `not_regex`, `active_url`, `url`, `ip`, `ipv4`, `ipv6`, `mac_address`, `hex_color`, `uuid`, `ulid`, `json`, `ascii`, `alpha`, `alpha_num`, `alpha_dash`, `lowercase`, `uppercase`, `base64`, `starts_with`, `ends_with`, `doesnt_start_with`, `doesnt_end_with`, `timezone`, `date`, `date_format`, `date_equals`, `before`, `before_or_equal`, `after`, `after_or_equal`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
+Supported declarations are `file`, `extensions`, `mimes`, `mimetypes`, `image`, `dimensions`, `encoding`, `min`, `max`, `size`, `between`, `required`, `present`, `filled`, `missing`, `prohibited`, `exclude`, `exclude_if`, `exclude_unless`, `exclude_with`, `exclude_without`, `boolean`, `array`, `list`, `array_keys`, `required_array_keys`, `in_array_keys`, `in`, `not_in`, `distinct`, `contains`, `doesnt_contain`, `in_array`, `same`, `different`, `confirmed`, `email`, `exists`, `unique`, `regex`, `not_regex`, `active_url`, `url`, `ip`, `ipv4`, `ipv6`, `mac_address`, `hex_color`, `uuid`, `ulid`, `json`, `ascii`, `alpha`, `alpha_num`, `alpha_dash`, `lowercase`, `uppercase`, `base64`, `starts_with`, `ends_with`, `doesnt_start_with`, `doesnt_end_with`, `timezone`, `date`, `date_format`, `date_equals`, `before`, `before_or_equal`, `after`, `after_or_equal`, `string`, `integer` (`int`), `numeric`, `decimal`, `multiple_of`, `digits`, `digits_between`, `min_digits`, `max_digits`, `gt`, `gte`, `lt`, `lte`, `accepted`, `declined`, `nullable`, `sometimes` and `bail`, plus the conditional rules below. Unknown declarations fail at construction. Optional missing/blank-string fields skip ordinary checks. `nullable` also skips null values; `required` rejects missing or empty values. A zero-byte `IFormFile` is present and can pass `file`/`required`; use a minimum to require content. Non-file scalar values fail `file` even when a client submits a filename as text.
 
 ## Select validated native values
 
@@ -77,6 +77,30 @@ var photo = selected.Input("profile.photo") as IFormFile;
 By default an addressed parent includes its full value, including children without individual rules, following Laravel's raw validator default. Set `excludeUnvalidatedArrayKeys: true` to select only addressed children beneath a parent with a literal `array` or `list` rule. An `array:name,photo` allowlist already validates the parent keys and retains that parent. Null parents remain present; optional missing values are omitted. Wildcard expansion preserves numeric keys and escaped literal keys. Native objects remain opaque beneath wildcard paths, so validation does not invent missing child fields inside an upload.
 
 Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
+
+## Native database validation
+
+`exists:table,column` and `unique:table,column,ignore,idColumn,...` use the same `IPresenceVerifier` and SQLite adapters as JSON database validation. Configure `FileValidationOptions.PresenceVerifier`, pass a verifier to `Validate`, `ValidateOrThrow`, `Validated` or `Safe`, or register a scoped `IPresenceVerifier` for `WithFileValidation` to resolve lazily. A configured verifier takes precedence over HTTP service resolution; an explicit per-call verifier overrides configuration.
+
+```csharp
+var verifier = new SqlitePresenceVerifier(connection);
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["account_id"] = ["required", "exists:accounts,id"],
+    ["email"] = ["required", new UniqueRule("users", "email")
+        .Where("account_id", "7").Ignore(currentUserId)],
+    ["photo"] = ["nullable", "file"]
+}, options => options.PresenceVerifier = verifier);
+var selected = validator.Safe(input.AllInput());
+```
+
+Direct `ExistsRule`/`UniqueRule` builders, including `ForModel<T>()`, `IgnoreModel`, conditions and query callbacks, are snapshotted at construction. Register reusable named builders in `FileValidationOptions.DatabaseRules`; string declarations can then use those names. Fluent file policies also accept database builders through `Rules(...)`. A verifier is needed only when an eligible database rule runs. Empty-array `exists`, optional missing/blank values, `nullable`, exclusions and prior failures on that field avoid unnecessary queries or service resolution. Missing table parameters raise `ArgumentException` when a reached rule needs them. Verifier and database exceptions propagate to the caller.
+
+Scalar query values retain their native types and original objects. Array `exists` compares the returned multi-count with the number of distinct PHP-style string values; the verifier receives the original entries, including duplicates. `unique` binds wildcards in its parameters and resolves bracketed ignore IDs such as `[users.*.id]` from current native validation data, including prior exclusion removals. Messages and replacers receive the bound database parameters. Connections, explicit columns, ignored-ID normalization and extra conditions share the existing database-rule implementation.
+
+Literal dot/star keys retain Laravel's protected-name behavior when guessing a database column. Those internal tokens are process-specific; supply an explicit physical column for such fields, for example `unique:users,email`. Reference generation normalizes only the random token text while checking that the protected column name is retained.
+
+PHP uploads have a server path string; `IFormFile` does not expose that identity. If an upload appears inside an `exists` array or as a bracketed ignore ID, configure `DatabaseStringValue` with the application's server-side identity mapping. This adapter is used for string comparison only; query values still reach the verifier unchanged. Without the adapter, the port raises `InvalidOperationException` rather than deriving a path from the client filename. Nonstringable objects and date objects likewise cannot supply implicit PHP strings. Applications remain responsible for mapping native query values accepted by their chosen verifier; the SQLite verifier expects supported scalar database values.
 
 ## Native regular expressions
 
@@ -569,3 +593,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `native-validated` contains 402 output/failure cases, including six output assertions from five original Laravel methods. It checks selection, nesting, pruning, allowed parent keys, case-sensitive rule tokens, literal paths, sparse numeric groups and native files/dates/stringables/nonfinite numbers. Matrix inputs are cloned per case to isolate Laravel object mutations; the generator captures only the known PHP upload dynamic-property deprecation while retaining the recorded output. Additional API checks verify detached containers, original upload identity, one callback execution per extraction, JSON null parents and throwing on failure. Regenerate with `tools/fixtures.ps1 -Suite native-validated -Check` and the pinned runtime.
 
 `native-exclusions` contains 1,750 reference output/failure/parameter cases, including 78 original assertions from eight methods and three providers. It checks upload/native reference types, guards, rule order, current-data timing, pruning, literal restoration quirks and nested wildcard groups. The shared native output exporter retains each original assertion and compiles source-accurate templates. API checks verify fresh runs, original upload identity, stream position, unchanged request maps and callback timing. Regenerate with `tools/fixtures.ps1 -Suite native-exclusions -Check` and the pinned runtime.
+
+`native-database` contains 814 reference cases, including all 16 validation assertions from four original Laravel methods, with every declared verifier-call expectation checked. The replay double checks original call arguments, counts and connection selections before recording results. Matrices cover scalar/array types, original uploads, stringables, guards, ignore IDs, connections, nested columns and wildcard parameters. PHP process-specific literal-key column hashes are normalized to stable tokens, and only the known null-ID `strtolower` deprecation is captured. API checks cover SQLite, builder/model snapshots, scoped HTTP resolution, current-data ignore references, bound messages and packaged native rules. Regenerate with `tools/fixtures.ps1 -Suite native-database -Check` using the pinned runtime.
