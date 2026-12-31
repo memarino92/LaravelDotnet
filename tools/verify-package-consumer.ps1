@@ -34,6 +34,7 @@ using LaravelDotnet.Validation;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");
+if (Str.Of("1.9e2 trailing").ToInteger() != 190 || Str.Of("0xff").ToInteger(0) != 255 || Str.Of("999999999999999999999").ToInteger() != long.MaxValue || Str.Of(".6 tail").ToFloat() != .6 || BitConverter.DoubleToInt64Bits(Str.Of("-0").ToFloat()) != long.MinValue || !Str.Of(" YeS ").ToBoolean() || Str.Of("\ftrue").ToBoolean() || new LaravelDotnet.Support.Stringable(new byte[] { 0x31, 0xff }.AsSpan()).ToInteger() != 1) throw new Exception("Packaged string conversions lost numeric prefixes, boundaries, signed zero or PHP boolean filtering.");
 if (Str.Of("tony stark").WhenEndsWith("ark", (text, matched) => text.Title()).Append("!").Value() != "Tony Stark!" || !Equals(Str.Of("foo").WhenExactlyResult("foo", (_, _) => 0), 0) || Str.Of("foo").Pipe(text => text.Upper()).Value() != "FOO" || !Str.Of("é").Test("/^\\p{L}$/u")) throw new Exception("Packaged fluent callbacks lost branch selection, arbitrary results or PCRE behavior.");
 if (fluentOriginal.Trim().Kebab().Value() != "laravel-php-framework" || fluentOriginal.Value() != " LaravelPhpFramework " || System.Text.Json.JsonSerializer.Serialize(new { title = Str.Of("foo") }) != "{\"title\":\"foo\"}" || !Str.Of(new byte[] { 0xff }).ToBase64().FromBase64(true).ToBytes().SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged fluent strings lost copying, JSON or raw bytes.");
 var tapTarget = new List<string>();
