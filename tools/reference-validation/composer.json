@@ -11,7 +11,8 @@
     "illuminate/support": "13.45.0",
     "illuminate/translation": "13.45.0",
     "symfony/uid": "8.0.0",
-    "ramsey/uuid": "4.10.0"
+    "ramsey/uuid": "4.10.0",
+    "league/commonmark": "2.13.1"
   },
   "config": {
     "allow-plugins": false

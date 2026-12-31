@@ -33,6 +33,7 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 using LaravelDotnet.Validation;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+if (Str.Markdown("# Hello") != "<h1>Hello</h1>\n" || Str.Of("**Hello**").InlineMarkdown().Value() != "<strong>Hello</strong>\n" || !Str.Markdown("www.example.com").Contains("href=\"http://www.example.com\"")) throw new Exception("Packaged Markdown lost rendering, extensions or embedded URL patterns.");
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");
 if (Str.Of("SN/123456").Scan("SN/%d").First() is not long scanned || scanned != 123456 || !((byte[])new LaravelDotnet.Support.Stringable(new byte[] { 0xff }.AsSpan()).ScanUtf8("%c"u8)[0]!).SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged scanning lost typed numbers or raw fields.");
 if (Str.Ascii("ä ö ü", "de") != "ae oe ue" || Str.Of("ü").Ascii().Value() != "u" || !Str.AsciiUtf8(new byte[] { 0xff, 0xc3, 0xbc }, "en").SequenceEqual(Array.Empty<byte>())) throw new Exception("Packaged ASCII conversion lost maps, embedded data or malformed-byte behavior.");

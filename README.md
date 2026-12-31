@@ -56,6 +56,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [ASCII conversion](docs/string-ascii.md) | Language-aware mappings, transliteration fallback and malformed-byte cleanup |
 | [Transliteration](docs/string-transliteration.md) | Table-based and strict ICU transforms, raw fallbacks and replacement history |
 | [Slug generation](docs/string-slugs.md) | Language-aware slugs, ordered dictionaries, separators and raw bytes |
+| [Markdown](docs/string-markdown.md) | CommonMark/GFM HTML, nested configuration, strict text boundaries and Markdig extensions |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
@@ -88,5 +89,7 @@ String scanning retains the [Tcl scanner license](LICENSE.tcl.md) alongside the 
 ASCII conversion retains the [portable-ascii MIT notice](LICENSE.portable-ascii.md) for its language and transliteration tables.
 
 Strict transliteration uses pinned ICU 77.1 native dependencies with their [runtime package notices](LICENSE.icu-runtime.md).
+
+Markdown uses [Markdig](LICENSE.markdig.md) and adaptations from [League CommonMark](LICENSE.commonmark.md). Specification test material retains separate [CC BY-SA terms](LICENSE.commonmark-spec.md) and is excluded from the framework package.
 
 Native regex validation uses PCRE.NET and PCRE2, with their BSD and sljit notices in [LICENSE.pcre.md](LICENSE.pcre.md).

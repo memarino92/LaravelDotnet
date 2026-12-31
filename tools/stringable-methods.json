@@ -1,5 +1,13 @@
 [
   {
+    "method": "Markdown",
+    "php": "markdown"
+  },
+  {
+    "method": "InlineMarkdown",
+    "php": "inlineMarkdown"
+  },
+  {
     "method": "Slug",
     "php": "slug"
   },

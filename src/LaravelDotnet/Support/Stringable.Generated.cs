@@ -8,6 +8,8 @@ namespace LaravelDotnet.Support;
 
 public partial class Stringable
 {
+    public Stringable Markdown(object? options = null, IEnumerable<Markdig.IMarkdownExtension>? extensions = null) => New(Str.MarkdownUtf8(value, options, extensions));
+    public Stringable InlineMarkdown(object? options = null, IEnumerable<Markdig.IMarkdownExtension>? extensions = null) => New(Str.InlineMarkdownUtf8(value, options, extensions));
     public Stringable Slug(string separator = "-", string? language = "en", object? dictionary = null) => New(Str.SlugUtf8(value, separator, language, dictionary));
     public Stringable Transliterate(string? unknown = "?", bool strict = false) => New(Str.TransliterateUtf8(value, unknown is null ? null : Utf8.GetBytes(unknown), strict));
     public Stringable Ascii(string language = "en") => New(Str.AsciiUtf8(value, language));
