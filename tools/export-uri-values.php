@@ -13,6 +13,7 @@ function native($value) {
     if ($value instanceof \Symfony\Component\Uid\Ulid) return ['type'=>'ulid','value'=>(string)$value];
     if ($value instanceof \UnitEnum) return ['type'=>'enum','class'=>get_class($value),'name'=>$value->name,'backing'=>$value instanceof \BackedEnum ? native($value->value) : null];
     if ($value instanceof \Closure && isset($GLOBALS['queryCallbacks'][$value])) return ['type'=>'callback','calls'=>$GLOBALS['queryCallbacks'][$value]];
+    if ($value instanceof \Illuminate\Http\Request) return ['type'=>'request','id'=>spl_object_id($value)];
     if ($value instanceof \Illuminate\Support\Fluent) return ['type'=>'fluent','id'=>spl_object_id($value)];
     if ($value instanceof \Illuminate\Support\UriQueryString) return ['type'=>'uri-query','id'=>spl_object_id($value),'raw'=>base64_encode($value->value())];
     if ($value instanceof \Illuminate\Support\Uri) return ['type'=>'uri','id'=>spl_object_id($value),'snapshot'=>snapshot($value)];

@@ -75,6 +75,8 @@ var temporalRequest = new DefaultHttpContext().Request;
 temporalRequest.Method = "POST"; temporalRequest.ContentType = "application/json";
 temporalRequest.Body = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("{\"date\":-1.5,\"duration\":\"P1Y2M\"}"));
 var temporalInput = await temporalRequest.ReadLaravelInputAsync();
+temporalInput.Merge(new Dictionary<string, object?> { ["day"] = false, ["days"] = new object?[] { null, 1 } });
+if (temporalInput.Enum<DayOfWeek>("day") != DayOfWeek.Sunday || !Equals(temporalInput.Enum("day", typeof(DayOfWeek)), DayOfWeek.Sunday) || temporalInput.Enums<DayOfWeek>("days").Count != 2 || !Equals(temporalInput.WhenEnum("day", typeof(DayOfWeek), day => day.ToString()), "Sunday")) throw new Exception("Packaged HTTP native enums failed.");
 if (temporalInput.Date("date") != DateTimeOffset.UnixEpoch.AddSeconds(-1.5) || temporalInput.Interval("duration")?.Months != 2) throw new Exception("Packaged HTTP temporal accessors failed.");
 var packagedTemporal = new Fluent(new Dictionary<string, object?> { ["created"] = -1.5, ["duration"] = "P1Y2M", ["minutes"] = 90 });
 if (packagedTemporal.Date("created") != DateTimeOffset.UnixEpoch.AddSeconds(-1.5) || packagedTemporal.Interval("duration")?.Years != 1 || packagedTemporal.Interval("minutes", IntervalUnit.Minute)?.Minutes != 90) throw new Exception("Packaged Fluent temporal accessors failed.");

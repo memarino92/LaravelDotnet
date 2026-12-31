@@ -26,7 +26,7 @@ public class RequestEnumTests
             Assert.Same(input, input.WhenEnum<Letter>(key, _ => throw new InvalidOperationException()));
             Assert.Equal("default", input.WhenEnum<Letter>(key, _ => "wrong", () => "default"));
         }
-        Assert.Same(input, input.WhenEnum<Number>("status", _ => "wrong"));
+        Assert.Throws<ArgumentException>(() => input.WhenEnum<Number>("status", _ => "wrong"));
     }
 
     [Fact]
@@ -43,7 +43,7 @@ public class RequestEnumTests
         Assert.Null(input.Enum<Letter>("bad"));
         Assert.Null(input.Enum<Letter>("empty"));
         Assert.Null(input.Enum<Letter>("missing"));
-        Assert.Null(input.Enum<Number>("valid"));
+        Assert.Throws<ArgumentException>(() => input.Enum<Number>("valid"));
         Assert.Equal(Letter.Second, input.Enum<Letter>("bad", Letter.Second));
         Assert.Equal(Letter.Second, input.Enum<Letter>("missing", () => Letter.Second));
         Assert.Equal(Number.Minus, input.Enum<Number>("minus"));
