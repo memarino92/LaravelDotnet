@@ -49,6 +49,8 @@ var arrays = new FileValidator(new Dictionary<string, string> { ["files"] = "lis
 var json = new FileValidator(new Dictionary<string, string> { ["metadata"] = "json", ["copy"] = "file" });
 var unicode = new FileValidator(new Dictionary<string, string> { ["lower"] = "lowercase", ["letters"] = "alpha" });
 var identifiers = new FileValidator(new Dictionary<string, string> { ["address"] = "ipv4", ["id"] = "uuid:4", ["copy"] = "file" });
+var distinctUnicode = new JsonValidator(new Dictionary<string, string> { ["items.*"] = "distinct:ignore_case" });
+if (distinctUnicode.Validate(System.Text.Json.JsonSerializer.SerializeToElement(new { items = new[] { "K", "K" } })).Count != 2 || distinctUnicode.Validate(System.Text.Json.JsonSerializer.SerializeToElement(new { items = new[] { "Ꟛ", "ꟛ" } })).Count != 0) throw new Exception("Packaged pinned distinct case folding failed.");
 var dateComparisons = new FileValidator(new Dictionary<string, string> { ["from"] = "date_format:d/m/Y|before:until", ["until"] = "date_format:Y-m-d", ["copy"] = "file" });
 if (dateComparisons.Validate(new Dictionary<string, object?> { ["from"] = "05/08/2020", ["until"] = "2020-08-06", ["copy"] = file }).Count != 0 || dateComparisons.Validate(new Dictionary<string, object?> { ["from"] = "07/08/2020", ["until"] = "2020-08-06", ["copy"] = file }).Count != 1) throw new Exception("Packaged native date comparison failed.");
 var dates = new FileValidator(new Dictionary<string, string> { ["day"] = "date|date_format:Y-m-d", ["created"] = "date", ["copy"] = "file" });

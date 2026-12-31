@@ -487,3 +487,6 @@ Typed `FileValidator` supports `date` and `date_format` using the same text pars
 
 
 Typed `FileValidator` supports the five date comparisons with native date objects, per-field formats, and snapshotted `Clock`/`TimeZone` options. For both APIs, ordering references bind wildcard rows and unescape literal names; `date_equals` retains its raw reference parameters, matching Laravel. Date messages expand only `:date`, using value aliases for valid nonzero timestamp literals and reference labels otherwise.
+
+
+Case-insensitive `distinct` uses pinned PHP/PCRE simple case-fold observations rather than host .NET casing tables. The dataset checks all 1,112,064 Unicode scalars and records 1,454 observed case-fold edges, filtering Laravel's grouping folds through PCRE's actual matching behavior. It preserves literal matching and PCRE's final-LF `$` behavior; unsupported newer case pairs remain distinct. Regenerate with `tools/fixtures.ps1 -Suite distinct-case-fold -Check` and the pinned runtime. The package consumer verifies that embedded fold metadata is available.
