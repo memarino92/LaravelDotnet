@@ -304,6 +304,7 @@ public sealed class StringableTests
         Assert.Equal("foo", Assert.IsType<DerivedStringable>(derived.Lower()).Value());
         Assert.Equal("FOO", Assert.IsType<DerivedStringable>(derived.Ascii()).Value());
         Assert.Equal("FOO", Assert.IsType<DerivedStringable>(derived.Transliterate()).Value());
+        Assert.Equal("foo", Assert.IsType<DerivedStringable>(derived.Slug()).Value());
         Assert.Equal("\"FOO\"", derived.ToJson());
         var options = new JsonSerializerOptions(); options.Converters.Add(new StringableJsonConverter());
         Assert.Equal("\"FOO\"", JsonSerializer.Serialize(derived, options));
