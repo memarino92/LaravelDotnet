@@ -78,6 +78,22 @@ By default an addressed parent includes its full value, including children witho
 
 Each call is a fresh validation run; a single `Validated` or `Safe` call executes callbacks once. Stream ownership remains with the request, and extraction does not read or replace upload streams.
 
+## Dimension rule objects
+
+Native declaration arrays and fluent file policies accept `DimensionsValidationRule` directly:
+
+```csharp
+var dimensions = new DimensionsValidationRule().MinWidth(640).RatioBetween(1, 2);
+var validator = new FileValidator(new Dictionary<string, object[]>
+{
+    ["photos.*"] = ["required", "image", dimensions]
+});
+```
+
+Dimension builders retain their ordered constraint values and convert them to text on `ToString()` or native rule preparation. Containers are copied when configured; retained stringable leaves render later. Each resolved attribute prepares one complete dimensions token before any field validation begins, including wildcard attributes. Commas use Laravel's CSV parser, while pipes inside a value remain part of that parameter. Prepared declarations stay fixed during the run; changed builder constraints or retained stringable values affect the next run.
+
+`new FileValidationRule().Rules(dimensions)` uses this live object behavior. The existing `Dimensions(dimensions)` helper immediately renders and captures a string declaration instead. Binary floating-point parameters use PHP text formatting; .NET decimal parameters keep decimal precision. Arrays render as `Array`; enums, dates and non-stringable objects raise `InvalidOperationException` when conversion is attempted. Existing raster/SVG rules, message parameters and reader caching apply, and accepted uploads retain their original objects and readable bytes.
+
 ## Authorization rule objects
 
 `CanValidationRule` works directly in native declaration arrays and fluent file policies:
@@ -720,3 +736,5 @@ The default mode uses PHP-style scalar/collection comparisons and `Equals` for o
 `array-builder` contains 5,117 validation/conversion-error cases, 36 validated-output cases and 77 string observations. It replays every pinned array builder method, retaining all 17 validation assertions and 17 string conversions. Matrices cover allowed keys, keyed collections, enums, scalar/array/upload values, guards, wildcard groups, count constraints and pruning. PHP non-stringable size errors map to `InvalidOperationException`; intentional array-to-string key warnings are captured. API/HTTP/package checks verify snapshots, multipart group limits, upload identity and size-message type precedence. Regenerate with `tools/fixtures.ps1 -Suite array-builder -Check` using the pinned runtime.
 
 `native-can` contains 4,275 reference validation and Gate-argument cases, including all three original validation tests and their callback/message assertions. The replay loads hash-pinned Laravel Access sources against the locked support/contracts runtime, with a thin `resolve` shim for container lookup. It records actual Gate after-hook results and argument values across user/guest modes, allow/deny/unknown abilities, falsey filtering, native objects/uploads, guards, wildcard labels and short/full-class message precedence. PHP class message keys map to the full .NET rule type, and sparse argument indices become ordered .NET lists. API/HTTP/package checks verify policy subject identity, current-user refresh, canonical replacers, private denial details and unchanged upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-can -Check` using the pinned runtime.
+
+`native-dimensions` contains 2,023 validation/conversion-error cases and 42 string observations. It replays all six pinned dimension-builder methods, including both original validation/message assertions and all 14 string assertions. Matrices cover real PNG/SVG uploads, guards, nullable/boolean/array/non-finite parameters, empty ratios, delimiter boundaries and exact mutable string-conversion traces. Preparation-time non-stringable conversions map to `InvalidOperationException`; malformed ratio evaluation retains the existing `ArgumentException` boundary. The original fake-file factory is represented by an opaque non-file object. The exporter records only the known PHP null-parameter deprecations and intentional array-to-string warnings, rejecting unexpected diagnostics. API/HTTP/package checks cover preparation before callbacks, per-run refresh, captured versus live policies, replacers and original upload bytes. Regenerate with `tools/fixtures.ps1 -Suite native-dimensions -Check` using the pinned runtime.

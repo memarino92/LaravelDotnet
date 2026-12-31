@@ -794,6 +794,16 @@
         "tests/Validation/ValidationRuleCanTest.php": "f8f0113c831ea0dd7d10e9e910d49d420857afa3adf63c024ac2b8a69c70bacb",
         "src/Illuminate/Validation/Rules/Can.php": "91109aa53302ff93baa914ffd1081bcd54e59048bdf21155bc02175be930d835"
       }
+    },
+    "native-dimensions": {
+      "reference": true,
+      "exporter": "export-native-dimensions.php",
+      "files": {
+        "src/Illuminate/Validation/Rules/Dimensions.php": "b87b5395fe76f3c784618bdc4bb6600b954d02bbcb4f5077fc77ebe07670fd77",
+        "tests/Validation/ValidationDimensionsRuleTest.php": "ed43d355f7fa2e20a5a52a07eecb8c8e6f6dfbca02807e403af6c40d3ff150cb",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "tests/Validation/Fixtures/image.png": "b5cce85f7f16e348716cff8c076a3bb45f1e5529235ee645da1f8b607b92371a"
+      }
     }
   }
 }
