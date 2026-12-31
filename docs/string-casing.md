@@ -1,4 +1,4 @@
-# String casing
+# String helpers
 
 `Str.Lower`, `Str.Upper`, `Str.Lcfirst` and `Str.Ucfirst` use the pinned PHP mbstring behavior, independent of the current .NET culture and operating system:
 
@@ -200,3 +200,17 @@ Unicode text counts one unit per scalar rather than UTF-8 byte. Break strings ar
 For nonempty input, an empty break or cutting at width zero throws `ArgumentException`. Non-cutting zero widths and negative widths retain PHP's behavior. Empty input returns an empty string before these combination checks. Null input or break strings throw `ArgumentNullException`.
 
 `string-word-wrap` replays the complete original method and exports width/break/cutting combinations, repeated control-character runs and deterministic mixed ASCII/Unicode sequences. The API uses the C# parameter name `lineBreak` for PHP's `$break` argument.
+
+## Counted labels
+
+`Str.Counted(value, count)` pluralizes a word and prepends its formatted count:
+
+```csharp
+Str.Counted("order", 1);    // "1 order"
+Str.Counted("order", 1000); // "1,000 orders"
+Str.Counted("child", new[] { "a", "b", "c" }); // "3 children"
+```
+
+It uses the existing English inflector and invariant thousands separators, matching `Plural(..., prependCount: true)`. Negative one uses the singular form. The sequence overload uses available count metadata without enumeration; otherwise it consumes the sequence once to calculate its count. Null sequences throw `ArgumentNullException`.
+
+`string-counted` replays the complete original method and adds negative/zero counts, irregular and uncountable nouns, empty labels, arrays and collections. CLR tests check metadata-only and deferred sequences.
