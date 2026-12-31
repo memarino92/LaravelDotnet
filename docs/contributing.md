@@ -38,6 +38,8 @@ String casing uses `unicode-casing` for the embedded runtime mappings and `strin
 
 `string-substring-replacement` replays all five original methods and exports combinations of subject shapes, replacement arrays, offsets and lengths. Original TypeError cases map to CLR argument exceptions; scalar offsets count Unicode code points.
 
+`string-base64` replays both original methods and checks every byte value at three decoder positions in strict and permissive modes. Fixture inputs and decoded outputs use Base64 containers so malformed source bytes survive JSON export; strict failures use null in the .NET API.
+
 `tools/fixtures.ps1 -Suite tappable [-Check]` and `-Suite conditionable` replay the pinned shared-helper test methods. Conditionable also exports the callback truthiness and return-value matrix. The typed proxy adaptations and CLR callable constraints are documented in [Tappable](tappable.md) and [Conditionable](conditionable.md).
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).

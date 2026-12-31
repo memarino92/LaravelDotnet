@@ -132,3 +132,20 @@ Zero length inserts text. A missing length removes the remaining suffix. Negativ
 For iterable subjects, replacement, offset and length arrays pair by position rather than key. Missing replacement entries mean empty strings; missing offsets mean zero; missing lengths mean removal through the end. Subject keys are preserved, with sequential numeric keys returning a string array and named keys returning a dictionary. A scalar replacement, offset or length is reused for each subject. For a scalar subject, a replacement array supplies only its first entry, or an empty string when empty. Offset or length arrays with a scalar subject throw `ArgumentException`.
 
 Offsets and lengths use .NET integer values, including negative limits. Null subjects are rejected. The `string-substring-replacement` fixture replays all five original methods and exports a scalar/array/Unicode matrix. CLR tests also cover collection subjects and extreme integer offsets.
+
+## Base64
+
+`Str.ToBase64(value)` accepts either a .NET string (encoded as UTF-8) or a byte span. `Str.FromBase64(value, strict: false)` accepts encoded text or a byte span and returns decoded `byte[]`:
+
+```csharp
+Str.ToBase64("foo");                   // "Zm9v"
+Str.ToBase64(new byte[] { 0, 255 });    // "AP8="
+Str.FromBase64("Zg", strict: true);     // byte[] { 0x66 }
+Str.FromBase64("A", strict: true);      // null
+```
+
+Decoding returns bytes so arbitrary PHP byte strings round-trip without text replacement. Apply an explicit text decoder when the decoded content is known to use a particular encoding. Null string inputs throw `ArgumentNullException`.
+
+Permissive decoding skips unknown characters, whitespace and padding anywhere, matching PHP. Strict decoding rejects invalid characters, data after padding, incomplete one-digit groups and incorrect padding lengths. It accepts unpadded input with valid lengths and skips only ASCII space, tab, CR and LF. Empty successful input produces an empty byte array; strict failures produce null, adapting PHP's `false` result to a nullable byte array.
+
+The `string-base64` fixture replays both original Laravel methods, checks all 256 byte values in three input positions under both modes, and adds padding, whitespace, Unicode and binary round-trip cases.

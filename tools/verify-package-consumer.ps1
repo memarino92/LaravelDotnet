@@ -49,6 +49,8 @@ if (Str.Replace("ž", "X", "Žltý", caseSensitive: false) != "Xltý" || Str.Rem
 if (Str.Deduplicate("a😀😀😀b", "😀") != "a😀b" || Str.Deduplicate("abbb", "ab") != "ab" || Str.Deduplicate("$111", "$1") != "") throw new Exception("Packaged deduplication lost scalar runs or replacement references.");
 var substringRows = Str.SubstrReplace(new Collection(new[] { "abc", "def" }), new[] { "X" }, new[] { 1 }, new[] { 1 });
 if (Str.SubstrReplace("A😀Б", "!", 1, 1) != "A!Б" || substringRows is not string[] substringResults || substringResults.Length != 2 || substringResults[0] != "aXc" || substringResults[1] != "") throw new Exception("Packaged substring replacements lost scalar offsets or missing-array defaults.");
+var base64Bytes = Str.FromBase64("AP8=", strict: true);
+if (Str.ToBase64("foo") != "Zm9v" || base64Bytes is null || !base64Bytes.SequenceEqual(new byte[] { 0, 255 }) || Str.FromBase64("A", strict: true) is not null || Str.FromBase64("Zg", strict: true) is not [0x66]) throw new Exception("Packaged Base64 helpers lost raw bytes or strict decoding semantics.");
 Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
 try
 {
