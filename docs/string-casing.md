@@ -233,3 +233,22 @@ The byte-span overload accepts arbitrary input bytes and an optional raw charact
 Null string inputs throw `ArgumentNullException`. Malformed character ranges throw `ArgumentException`, adapting PHP's range warning to a CLR argument error. Empty input returns zero before validating ranges, matching the reference.
 
 `string-word-count` replays the full original method with C character classification and exports all 256 byte values under default, single-byte and full-range masks, plus punctuation, multibyte alphabets and malformed ranges.
+
+## Trimming
+
+`Str.Trim`, `Str.Ltrim` and `Str.Rtrim` remove both, leading or trailing edges respectively. Their default character set includes Laravel's Unicode whitespace and invisible characters:
+
+```csharp
+Str.Trim("\u200b foo \ufeff"); // "foo"
+Str.Ltrim(" foo ");           // "foo "
+Str.Trim("abc123abc", "a..z"); // "123"
+Str.Trim(" foo ", "");        // " foo "
+```
+
+A null character list selects the Unicode default. An explicit character list uses PHP's UTF-8 byte mask and increasing ranges; an empty list leaves the input unchanged. Invalid ranges throw `ArgumentException`. Null string inputs throw `ArgumentNullException`.
+
+`TrimUtf8`, `LtrimUtf8` and `RtrimUtf8` accept byte spans and return bytes. Their one-argument forms use Unicode defaults when the input is valid UTF-8, falling back to PHP's ASCII trim set for malformed input. Their two-argument forms always use the supplied raw byte mask, including masks that cut through a multibyte sequence.
+
+The string APIs decode custom-mask results as strict UTF-8. If a byte mask produces malformed output, they throw `DecoderFallbackException`; use the byte overloads to preserve that output. Default trimming of malformed UTF-16 similarly falls back to ASCII edges while retaining the original code units.
+
+`string-trimming` replays all four original methods, including malformed UTF-8 and long interior whitespace runs. It checks every byte value with default/custom masks and verifies all three string defaults across every valid Unicode scalar. Excerpts share the same Unicode edge-trimming helper.
