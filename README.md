@@ -47,7 +47,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Macros and mixins](docs/macros.md) | Named extension callbacks, receiver contexts, protected mixin factories and per-host registries |
 | [Tappable](docs/tappable.md) | Side effects and typed higher-order callbacks that preserve the fluent target |
 | [Conditionable](docs/conditionable.md) | Conditional callbacks, resolved values and typed higher-order selection |
-| [String casing](docs/string-casing.md) | Unicode casing and Studly, Pascal, Camel, Snake and Kebab naming conversions |
+| [String casing and matching](docs/string-casing.md) | Unicode casing, naming conversions and iterable substring containment |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |
