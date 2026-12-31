@@ -15,9 +15,9 @@ public interface ICustomQueueable
 }
 
 [AttributeUsage(AttributeTargets.Class, Inherited = true)]
-public sealed class ConnectionAttribute(string connection) : Attribute { public string Connection { get; } = connection; }
+public sealed class ConnectionAttribute(object connection) : Attribute { public string Connection { get; } = QueueOption.Required(connection); }
 [AttributeUsage(AttributeTargets.Class, Inherited = true)]
-public sealed class QueueAttribute(string queue) : Attribute { public string Queue { get; } = queue; }
+public sealed class QueueAttribute(object queue) : Attribute { public string Queue { get; } = QueueOption.Required(queue); }
 [AttributeUsage(AttributeTargets.Class, Inherited = true)]
 public sealed class DelayAttribute(double seconds) : Attribute { public double Seconds { get; } = seconds; }
 
@@ -35,7 +35,7 @@ public abstract class Queueable
     public Queueable AfterCommitDispatch() { AfterCommit = true; return this; }
     public Queueable BeforeCommitDispatch() { AfterCommit = false; return this; }
     internal bool Overrides(string name) => overrides.Contains(name);
-    public Queueable OnConnection(string? connection) { Connection = connection; return this; }
-    public Queueable OnQueue(string? queue) { Queue = queue; return this; }
+    public Queueable OnConnection(object? connection) { Connection = QueueOption.Optional(connection); return this; }
+    public Queueable OnQueue(object? queue) { Queue = QueueOption.Optional(queue); return this; }
     public Queueable WithDelay(object? delay) { Delay = delay; return this; }
 }

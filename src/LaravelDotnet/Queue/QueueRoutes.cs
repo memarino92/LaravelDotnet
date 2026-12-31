@@ -7,12 +7,30 @@ public sealed class QueueRoutes
     private readonly object gate = new();
     private readonly Dictionary<Type, QueueRoute> routes = new();
     private readonly Dictionary<string, QueueRoute> forwards = new(StringComparer.Ordinal);
-    public QueueRoutes Set<T>(string? queue = null, string? connection = null) => Set(typeof(T), queue, connection);
-    public QueueRoutes Set(Type type, string? queue = null, string? connection = null)
-    { ArgumentNullException.ThrowIfNull(type); lock (gate) routes[type] = new(connection, queue); return this; }
+    public QueueRoutes Set<T>(object? queue = null, object? connection = null) => Set(typeof(T), queue, connection);
+    public QueueRoutes Set(Type type, object? queue = null, object? connection = null)
+    { ArgumentNullException.ThrowIfNull(type); lock (gate) routes[type] = new(QueueOption.Optional(connection), QueueOption.Optional(queue)); return this; }
+    /// <summary>Register queue names, QueueRoute values, or connection/queue pairs keyed by command type.</summary>
+    public QueueRoutes Set(IReadOnlyDictionary<Type, object?> values)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        foreach (var (type, value) in values)
+        {
+            if (value is QueueRoute route) Set(type, route.Queue, route.Connection);
+            else if (value is object?[] pair && pair.Length == 2) Set(type, pair[1], pair[0]);
+            else Set(type, value);
+        }
+        return this;
+    }
+    public QueueRoutes Forward(IReadOnlyDictionary<string, object?> values, object? connection = null)
+    {
+        ArgumentNullException.ThrowIfNull(values);
+        foreach (var (queue, destination) in values) Forward(queue, destination, connection);
+        return this;
+    }
     public Dictionary<Type, QueueRoute> All() { lock (gate) return new(routes); }
-    public QueueRoutes Forward(string queue, string? to = null, string? connection = null)
-    { ArgumentNullException.ThrowIfNull(queue); lock (gate) forwards[queue] = new(connection, to); return this; }
+    public QueueRoutes Forward(object queue, object? to = null, object? connection = null)
+    { ArgumentNullException.ThrowIfNull(queue); lock (gate) forwards[QueueOption.Required(queue)] = new(QueueOption.Optional(connection), QueueOption.Optional(to)); return this; }
     public QueueRoute? GetRoute(object command)
     {
         ArgumentNullException.ThrowIfNull(command);
