@@ -7,13 +7,19 @@ public class Batch : IArrayable, IJsonSerializable
 {
     public Batch(string id, string name = "", long totalJobs = 0, long pendingJobs = 0, long failedJobs = 0,
         IEnumerable<string>? failedJobIds = null, IReadOnlyDictionary<string, object?>? options = null,
-        DateTimeOffset? createdAt = null, DateTimeOffset? cancelledAt = null, DateTimeOffset? finishedAt = null, TimeProvider? clock = null)
+        DateTimeOffset? createdAt = null, DateTimeOffset? cancelledAt = null, DateTimeOffset? finishedAt = null, TimeProvider? clock = null, IBatchRepository? repository = null)
     {
+        this.repository = repository;
         ArgumentNullException.ThrowIfNull(id); ArgumentNullException.ThrowIfNull(name);
         Id = id; Name = name; TotalJobs = totalJobs; PendingJobs = pendingJobs; FailedJobs = failedJobs;
         FailedJobIds = failedJobIds?.ToArray() ?? []; Options = options is null ? new(StringComparer.Ordinal) : Arr.CopyMap(options);
         CreatedAt = createdAt ?? (clock ?? TimeProvider.System).GetUtcNow(); CancelledAt = cancelledAt; FinishedAt = finishedAt;
     }
+    [NonSerialized] private readonly IBatchRepository? repository;
+    private IBatchRepository Repository => repository ?? throw new InvalidOperationException("This batch has no repository. Look it up through IBatchRepository to perform storage operations.");
+    public virtual Batch? Fresh() => Repository.Find(Id);
+    public virtual void Cancel(Exception? error = null, TimeProvider? clock = null) => Repository.Cancel(Id);
+    public virtual void Delete() => Repository.Delete(Id);
     public string Id { get; set; }
     public string Name { get; set; }
     public long TotalJobs { get; set; }
