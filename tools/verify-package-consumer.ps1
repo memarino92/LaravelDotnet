@@ -34,6 +34,7 @@ using LaravelDotnet.Validation;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");
+if (Str.Of("SN/123456").Scan("SN/%d").First() is not long scanned || scanned != 123456 || !((byte[])new LaravelDotnet.Support.Stringable(new byte[] { 0xff }.AsSpan()).ScanUtf8("%c"u8)[0]!).SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged scanning lost typed numbers or raw fields.");
 var htmlValue = Str.Of("<b>x&y</b>").ToHtmlString();
 using var htmlWriter = new StringWriter();
 new Microsoft.AspNetCore.Html.HtmlContentBuilder().Append("<tag>").AppendHtml(htmlValue).WriteTo(htmlWriter, System.Text.Encodings.Web.HtmlEncoder.Default);

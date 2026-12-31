@@ -486,5 +486,9 @@
   {
     "method": "ToHtmlString",
     "php": "toHtmlString"
+  },
+  {
+    "method": "Scan",
+    "php": "scan"
   }
 ]

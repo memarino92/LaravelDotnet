@@ -10,6 +10,8 @@ Sources: https://github.com/php/php-src/blob/7d70f887545452179c543abf44c97d64349
 
 The markup state machine in Support/PhpMarkupText.cs adapts php_strip_tags_ex and php_tag_find from ext/standard/string.c at the same PHP commit.
 
+The scanner in Support/Stringable.Scan.cs adapts php_sscanf_internal, ValidateFormat and BuildCharSet from ext/standard/scanf.c at the same PHP commit. That file also carries the Tcl notice retained in LICENSE.tcl.md.
+
 The following license is reproduced from LICENSE at that commit.
 
 --------------------------------------------------------------------

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageLicenseExpression>MIT AND Unicode-3.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-2.1-or-later AND PHP-3.01 AND Zend-2.0</PackageLicenseExpression>
+    <PackageLicenseExpression>MIT AND Unicode-3.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-2.1-or-later AND PHP-3.01 AND Zend-2.0 AND TCL</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
@@ -22,7 +22,7 @@
     <EmbeddedResource Include="Validation/encoding-byte-validity.json" LogicalName="LaravelDotnet.Validation.EncodingByteValidity" />
     <EmbeddedResource Include="Support/windows-path-letters.json" LogicalName="LaravelDotnet.Support.WindowsPathLetters" />
     <InternalsVisibleTo Include="LaravelDotnet.Tests" />
-    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../README.md" Pack="true" PackagePath="" />
+    <None Include="../../LICENSE;../../LICENSE.laravel.md;../../LICENSE.symfony.md;../../LICENSE.doctrine.md;../../LICENSE.unicode.md;../../LICENSE.timelib.md;../../LICENSE.egulias.md;../../LICENSE.icu.md;../../LICENSE.libmagic.md;../../LICENSE.libgnurx.md;../../LICENSE.avifinfo.md;../../LICENSE.pcre.md;../../LICENSE.php.md;../../LICENSE.zend.md;../../LICENSE.tcl.md;../../README.md" Pack="true" PackagePath="" />
     <None Include="../../third-party/libgnurx-source.zip" Pack="true" PackagePath="third-party/" />
   </ItemGroup>
 </Project>
