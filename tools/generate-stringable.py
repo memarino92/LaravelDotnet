@@ -6,6 +6,23 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+CONDITIONALS = [
+    ("Contains", "object? needles", "Contains(needles)"),
+    ("ContainsAll", "object needles", "ContainsAll(needles)"),
+    ("Empty", "", "IsEmpty()"),
+    ("NotEmpty", "", "IsNotEmpty()"),
+    ("EndsWith", "object? needles", "EndsWith(needles)"),
+    ("DoesntEndWith", "object? needles", "DoesntEndWith(needles)"),
+    ("Exactly", "object? other", "Exactly(other)"),
+    ("NotExactly", "object? other", "!Exactly(other)"),
+    ("Is", "object? pattern", "Is(pattern)"),
+    ("IsAscii", "", "IsAscii()"),
+    ("IsUuid", "", "IsUuid()"),
+    ("IsUlid", "", "IsUlid()"),
+    ("StartsWith", "object? needles", "StartsWith(needles)"),
+    ("DoesntStartWith", "object? needles", "DoesntStartWith(needles)"),
+    ("Test", "object? pattern", "Test(pattern)"),
+]
 METHODS = [
     ("Stringable Lower()", "New(Str.ConvertCase(value, StringCaseMode.Lower))"),
     ("Stringable Upper()", "New(Str.ConvertCase(value, StringCaseMode.Upper))"),
@@ -94,6 +111,9 @@ METHODS = [
     ("Stringable Mask(string character, int index, int? length = null, Encoding? encoding = null)", "NewEncoded(Str.Mask(Decode(encoding), character, index, length), encoding)"),
     ("Stringable Numbers()", "New(Str.Numbers(Text))"),
     ("Collection UcSplit()", "new(Str.UcSplit(Text))"),
+    ("bool Test(object? pattern)", "MatchPatterns(pattern)"),
+    ("bool IsMatch(object? pattern)", "Test(pattern)"),
+    ("Stringable Pipe(Func<Stringable, object?> callback)", "New(EncodePipe(callback))"),
 ]
 
 
@@ -108,6 +128,16 @@ def main():
         name = re.search(r"(\w+)(?:<[^>]+>)?\(", signature).group(1)
         code += f"    public {signature} => {expression};\n"
         methods.append({"method": name, "php": name[0].lower() + name[1:]})
+    for suffix, parameters, predicate in CONDITIONALS:
+        prefix = parameters + ", " if parameters else ""
+        for result in (False, True):
+            name = "When" + suffix + ("Result" if result else "")
+            returns = "object" if result else "Stringable"
+            callback = "object?" if result else "Stringable?"
+            code += f"    public {returns} {name}({prefix}Func<Stringable, bool, {callback}> callback, Func<Stringable, bool, {callback}>? otherwise = null) => Select{'Result' if result else ''}({predicate}, callback, otherwise);\n"
+            if not result:
+                methods.append({"method": name, "php": "when" + suffix})
+    methods.extend([{"method": "When", "php": "when"}, {"method": "Unless", "php": "unless"}, {"method": "Tap", "php": "tap"}])
     code += "}\n"
     outputs = {ROOT / "src/LaravelDotnet/Support/Stringable.Generated.cs": code,
                ROOT / "tools/stringable-methods.json": json.dumps(methods, indent=2) + "\n"}
@@ -117,7 +147,7 @@ def main():
                 parser.exit(1, f"Stale generated file: {path.relative_to(ROOT)}\n")
         else:
             path.write_text(expected, encoding="utf-8", newline="\n")
-    print(f"{'Checked' if args.check else 'Generated'} {len(METHODS)} Stringable forwarding methods.")
+    print(f"{'Checked' if args.check else 'Generated'} {len(METHODS)} Stringable forwarding methods and {len(CONDITIONALS)} conditional helper pairs.")
 
 
 if __name__ == "__main__":

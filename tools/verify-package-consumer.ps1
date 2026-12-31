@@ -34,6 +34,7 @@ using LaravelDotnet.Validation;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
 var fluentOriginal = Str.Of(" LaravelPhpFramework ");
+if (Str.Of("tony stark").WhenEndsWith("ark", (text, matched) => text.Title()).Append("!").Value() != "Tony Stark!" || !Equals(Str.Of("foo").WhenExactlyResult("foo", (_, _) => 0), 0) || Str.Of("foo").Pipe(text => text.Upper()).Value() != "FOO" || !Str.Of("é").Test("/^\\p{L}$/u")) throw new Exception("Packaged fluent callbacks lost branch selection, arbitrary results or PCRE behavior.");
 if (fluentOriginal.Trim().Kebab().Value() != "laravel-php-framework" || fluentOriginal.Value() != " LaravelPhpFramework " || System.Text.Json.JsonSerializer.Serialize(new { title = Str.Of("foo") }) != "{\"title\":\"foo\"}" || !Str.Of(new byte[] { 0xff }).ToBase64().FromBase64(true).ToBytes().SequenceEqual(new byte[] { 0xff })) throw new Exception("Packaged fluent strings lost copying, JSON or raw bytes.");
 var tapTarget = new List<string>();
 var tapReturned = tapTarget.Tap().Apply(value => { value.Add("side effect"); return 42; });
