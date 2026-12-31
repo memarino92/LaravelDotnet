@@ -37,12 +37,12 @@ public sealed class ParameterizedRuleBuilderTests
                         if (option.GetString() == "strict") distinct.Strict(); else distinct.IgnoreCase();
                     return distinct;
                 }
-                var type = typeof(ParameterizedValidationRule).Assembly.GetType("LaravelDotnet.Validation." + name.GetString() + "ValidationRule", throwOnError: true)!;
+                var factory = typeof(LaravelDotnet.Validation.Rule).GetMethod(name.GetString()!)!;
                 if (properties.TryGetProperty("values", out var values))
-                    return Activator.CreateInstance(type, [properties.GetProperty("anotherField").GetString()!, new object?[] { FilePresenceValidationTests.Native(values) }]);
+                    return factory.Invoke(null, [properties.GetProperty("anotherField").GetString()!, new object?[] { FilePresenceValidationTests.Native(values) }]);
                 if (properties.TryGetProperty("fields", out var fields) || properties.TryGetProperty("keys", out fields))
-                    return Activator.CreateInstance(type, [new object?[] { FilePresenceValidationTests.Native(fields) }]);
-                return Activator.CreateInstance(type, [properties.EnumerateObject().Single().Value.GetString()!]);
+                    return factory.Invoke(null, [new object?[] { FilePresenceValidationTests.Native(fields) }]);
+                return factory.Invoke(null, [properties.EnumerateObject().Single().Value.GetString()!]);
             }
             return value.EnumerateObject().ToDictionary(property => property.Name, property => Rule(property.Value), StringComparer.Ordinal);
         }

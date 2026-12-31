@@ -32,6 +32,8 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 @'
 using LaravelDotnet.Validation;
 using Microsoft.AspNetCore.Http;
+var scalarFactories = new FileValidator(new Dictionary<string, object[]> { ["link"] = [Rule.Url().Protocols("https")], ["zone"] = [Rule.Timezone(new[] { "per_country", "US" })], ["code"] = [Rule.Regex("/^(foo|bar)$/")], ["flag"] = [Rule.Boolean(strict: true)] });
+if (scalarFactories.Validate(new Dictionary<string, object?> { ["link"] = "https://example.com", ["zone"] = "America/New_York", ["code"] = "bar", ["flag"] = true }).Count != 0 || scalarFactories.Validate(new Dictionary<string, object?> { ["link"] = "http://example.com", ["zone"] = "Europe/London", ["code"] = "baz", ["flag"] = 1 }).Count != 4) throw new Exception("Packaged scalar factories lost protocol, timezone, regex or boolean options.");
 var escapedConditional = new FileValidator(new Dictionary<string, object[]> { ["terms"] = [new AcceptedIfValidationRule("mode", "foo\\\",bar")] });
 if (escapedConditional.Validate(new Dictionary<string, object?> { ["mode"] = "foo\\\",bar", ["terms"] = false }).Count != 1 || escapedConditional.Validate(new Dictionary<string, object?> { ["mode"] = "different", ["terms"] = false }).Count != 0) throw new Exception("Packaged conditional parameters lost their literal values.");
 using var stream = new MemoryStream("Hello World!"u8.ToArray());

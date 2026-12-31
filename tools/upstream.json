@@ -916,6 +916,30 @@
       "sourceNames": {
         "src/Illuminate/Contracts/Validation/ParameterizedRule.php": "ParameterizedRuleContract.php"
       }
+    },
+    "scalar-rule-factories": {
+      "reference": true,
+      "exporter": "export-scalar-rule-factories.php",
+      "files": {
+        "tests/Validation/ValidationRuleBuilderMethodTest.php": "98880985519f77dd8c506c2c92edfa59b52aa9312189fc19cc2fde90792f5b66",
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Validation/Validator.php": "a114848b13b67fa07566dd1fb1ee3324e4e38f9659bffa80005af5a94dfb6573",
+        "src/Illuminate/Validation/Rule.php": "a962e71f88c52430b02fb23fee791f168a94fa6fe1aeb0f64afab392d8b3d79a",
+        "src/Illuminate/Validation/ConditionalRules.php": "abe02e76a97ff79c5a50f7f4b84d83818ff7263c5597c2d9660cb021b4d05f8e",
+        "src/Illuminate/Validation/NestedRules.php": "ee735aba5c058478d17a884d9830d3c8b1db27aefe6c8da120aa6ebef1cb85fa",
+        "src/Illuminate/Validation/ValidationRuleParser.php": "2915a3c5a85a4305b938f7b1cb9895a554b7c7f57dad223f2180229a8a97badf",
+        "src/Illuminate/Contracts/Validation/ParameterizedRule.php": "cddb96996d2f6188a2ff868b18c08752f17825d05c4e7250dd8a615d5a18671f",
+        "src/Illuminate/Validation/Rules/Concerns/FormatsParameters.php": "2736335230fdee6616c74e5d8ef89a6f3271c2a678ec439948c852b6630db1cc",
+        "src/Illuminate/Validation/Rules/IpAddress.php": "070bbd2aa610ca1d40a89db4c071d76ed6797b23da1be4ba3c59cb8026c8ad45",
+        "src/Illuminate/Validation/Rules/Uuid.php": "3ad60ab2fc60b447a770f74e3f4b7f4f60bed35ce66dcc3116d1e2aa0cbe40b1",
+        "src/Illuminate/Validation/Rules/Url.php": "002c6cfed1c0232e15a70e89f517fe17c8cec5e330ee574d33078a4e6c9a6a19",
+        "src/Illuminate/Validation/Rules/Timezone.php": "3ce472b18e78b82e051d8bd6844286fd3cb5128824db5e9170ad42847bdb0cbd",
+        "src/Illuminate/Validation/Rules/Regex.php": "b385573e913f720fb867d43a2c8a21584ca30fd39ad08e8da4a81c343a49e80e",
+        "src/Illuminate/Validation/Rules/NotRegex.php": "f02644477c511bcacac61f3b657805bf1ff33b84511a82e15eb69d75daa0fa38"
+      },
+      "sourceNames": {
+        "src/Illuminate/Contracts/Validation/ParameterizedRule.php": "ParameterizedRuleContract.php"
+      }
     }
   }
 }

@@ -12,6 +12,8 @@ The boolean/callback conditional validation builders are generated deterministic
 
 The 24 parameterized conditional and field-list builders use `tools/generate-parameterized-rule-builders.py` with the same generation and `--check` workflow. The gate checks both generators. Their `parameterized-rule-builders` fixture replays ten original Laravel builder-test methods and adds escaping, scalar-formatting and field-list matrices; regenerate and check it with `tools/fixtures.ps1 -Suite parameterized-rule-builders [-Check]` using the reference PHP runtime.
 
+The same generator emits the 24 `Rule` factory methods in `Rule.Parameterized.cs`. Scalar factories and their original simple/strict-boolean tests use `tools/fixtures.ps1 -Suite scalar-rule-factories [-Check]`; its exporter preserves observed factory calls and fluent options before checking both validator pipelines against PHP.
+
 ## Verify the distributable package
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).
