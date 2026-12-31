@@ -12,7 +12,7 @@ public sealed class BatchFake : Batch
     public List<object?> Added { get; } = [];
     public bool IsDeleted { get; private set; }
     public override BatchFake Fresh() => this;
-    public BatchFake Add(object? jobs)
+    public override BatchFake Add(object? jobs)
     {
         var values = jobs switch
         {
@@ -21,10 +21,10 @@ public sealed class BatchFake : Batch
         };
         Added.AddRange(values); TotalJobs = checked(TotalJobs + values.Length); return this;
     }
-    public void RecordSuccessfulJob(string jobId) { ArgumentNullException.ThrowIfNull(jobId); }
-    public void DecrementPendingJobs(string jobId) { ArgumentNullException.ThrowIfNull(jobId); }
-    public void RecordFailedJob(string jobId, Exception error) { ArgumentNullException.ThrowIfNull(jobId); }
-    public UpdatedBatchJobCounts IncrementFailedJobs(string jobId) { ArgumentNullException.ThrowIfNull(jobId); return new(); }
+    public override void RecordSuccessfulJob(string jobId) { ArgumentNullException.ThrowIfNull(jobId); }
+    public override UpdatedBatchJobCounts? DecrementPendingJobs(string jobId) { ArgumentNullException.ThrowIfNull(jobId); return null; }
+    public override void RecordFailedJob(string jobId, Exception? error) { ArgumentNullException.ThrowIfNull(jobId); }
+    public override UpdatedBatchJobCounts IncrementFailedJobs(string jobId) { ArgumentNullException.ThrowIfNull(jobId); return new(); }
     public override void Cancel(Exception? error = null, TimeProvider? clock = null) => CancelledAt = (clock ?? TimeProvider.System).GetUtcNow();
     public override void Delete() => IsDeleted = true;
     public bool Deleted() => IsDeleted;

@@ -16,7 +16,7 @@ var counts = repository.DecrementPendingJobs(batch.Id, "job-1");
 var current = batch.Fresh();
 ```
 
-`Store(name, options)` exposes the repository's metadata insertion directly; pending dispatch integration comes separately. New batches have zero counts, no terminal timestamps, and a creation timestamp truncated to Unix seconds. The default ID is a CLR UUIDv7, a time-sortable adaptation of Laravel's ordered UUID. Inject `createId` and `TimeProvider` for deterministic IDs and dates. A configurable table name is quoted as one SQLite identifier. Schema creation is explicit and does not run during lookups.
+`Store(name, options)` exposes the repository's metadata insertion directly; [pending dispatch](pending-batches.md) uses this method after configuring jobs and callbacks. New batches have zero counts, no terminal timestamps, and a creation timestamp truncated to Unix seconds. The default ID is a CLR UUIDv7, a time-sortable adaptation of Laravel's ordered UUID. Inject `createId` and `TimeProvider` for deterministic IDs and dates. A configurable table name is quoted as one SQLite identifier. Schema creation is explicit and does not run during lookups.
 
 Register the same instance as `IBatchLookup` to resolve batchable commands. `Find` returns null for a missing ID. `Get` orders IDs descending and optionally selects IDs less than `before`; null, empty and `"0"` cursors are ignored. The default limit is 50, zero returns no rows, and a negative limit removes the limit.
 
@@ -40,7 +40,7 @@ Atomic counter changes use SQLite transactions and work across independent conne
 
 The default `PhpBatchOptionsSerializer` persists PHP scalar/array values through the existing PHP serialization codec. It accepts Laravel's SQLite text options and writes binary-safe SQLite blobs. Nested values retain PHP array keys through `PhpValueArray`. Invalid, null or non-array option payloads throw `InvalidDataException`, corresponding to the native batch construction error. PHP object envelopes remain data and do not activate CLR types.
 
-CLR delegates are not accepted by this codec. `IBatchOptionsSerializer` is the explicit extension point for durable application callback descriptors. Unsupported values fail before insertion; nothing is silently dropped. Executable batch callbacks, lifecycle events and automatic queue accounting are subsequent batch-dispatch integration work.
+CLR delegates are not accepted by this codec. `IBatchOptionsSerializer` is the explicit extension point for durable application callback descriptors. Unsupported values fail before insertion; nothing is silently dropped. [Pending batches](pending-batches.md) provide executable callbacks, lifecycle events and automatic queue accounting. `ManagedBatchOptionsSerializer` is an explicit process-local codec for managed callback snapshots.
 
 ## Native reference coverage
 

@@ -37,7 +37,7 @@ fake.Cancel();
 
 `ToArray`, `IArrayable` and `IJsonSerializable` export native camel-case metadata keys and CLR timestamps. As in Laravel, the export omits `failedJobIds`. Options and input failed IDs are copied when constructed; exported option arrays are copied too. `UpdatedBatchJobCounts.AllJobsHaveRanExactlyOnce` compares pending and failed counts.
 
-This feature supplies references, metadata and fakes. [SQLite repositories](batch-repository.md) provide durable metadata and counters. Dispatch, callback execution and automatic queue accounting still require their respective contracts.
+This feature supplies references, metadata and fakes. [SQLite repositories](batch-repository.md) provide durable metadata and counters. [Pending batches](pending-batches.md) integrate dispatch, callbacks and queue accounting.
 
 ## Skip cancelled batch jobs
 

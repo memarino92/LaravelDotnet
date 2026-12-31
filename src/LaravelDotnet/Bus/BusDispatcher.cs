@@ -14,6 +14,7 @@ public sealed class BusDispatcher(IServiceProvider services, Func<string?, IQueu
     private readonly ConcurrentDictionary<Type, Type> handlers = new();
     private Pipe<object?>[] pipes = [];
     public QueueRoutes Routes { get; } = routes ?? new();
+    public PendingBatch Batch(IEnumerable<object?> jobs) => new(services, jobs);
     public BusDispatcher Map<TCommand, THandler>() where THandler : class => Map(typeof(TCommand), typeof(THandler));
     public BusDispatcher Map(Type command, Type handler)
     { ArgumentNullException.ThrowIfNull(command); ArgumentNullException.ThrowIfNull(handler); handlers[command] = handler; return this; }
@@ -53,7 +54,7 @@ public sealed class BusDispatcher(IServiceProvider services, Func<string?, IQueu
         try { return target is Delegate action ? action.DynamicInvoke(arguments) : method.Invoke(target, arguments); }
         catch (TargetInvocationException error) when (error.InnerException is not null) { ExceptionDispatchInfo.Capture(error.InnerException).Throw(); throw; }
     }
-    private IQueue ResolveQueue(string? connection) => queueResolver?.Invoke(connection) ?? throw new InvalidOperationException("Queue resolver did not return a Queue implementation.");
+    internal IQueue ResolveQueue(string? connection) => queueResolver?.Invoke(connection) ?? throw new InvalidOperationException("Queue resolver did not return a Queue implementation.");
     public object? DispatchToQueue(object command)
     {
         ArgumentNullException.ThrowIfNull(command);

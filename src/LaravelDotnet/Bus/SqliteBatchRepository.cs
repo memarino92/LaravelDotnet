@@ -52,6 +52,7 @@ public sealed class PhpBatchOptionsSerializer : IBatchOptionsSerializer
 public sealed class SqliteBatchRepository : IPrunableBatchRepository
 {
     private DbConnection connection;
+    private readonly IServiceProvider? services;
     private readonly string table;
     private readonly TimeProvider clock;
     private readonly Func<string> createId;
@@ -60,10 +61,10 @@ public sealed class SqliteBatchRepository : IPrunableBatchRepository
     private DbTransaction? transaction;
     private bool rolledBack;
     public SqliteBatchRepository(DbConnection connection, string tableName = "job_batches", TimeProvider? clock = null,
-        Func<string>? createId = null, IBatchOptionsSerializer? serializer = null)
+        Func<string>? createId = null, IBatchOptionsSerializer? serializer = null, IServiceProvider? services = null)
     {
         ArgumentNullException.ThrowIfNull(connection); ArgumentException.ThrowIfNullOrEmpty(tableName);
-        this.connection = connection; table = "\"" + tableName.Replace("\"", "\"\"") + "\"";
+        this.services = services; this.connection = connection; table = "\"" + tableName.Replace("\"", "\"\"") + "\"";
         this.clock = clock ?? TimeProvider.System; this.createId = createId ?? (() => Guid.CreateVersion7().ToString());
         this.serializer = serializer ?? new PhpBatchOptionsSerializer();
     }
@@ -167,6 +168,6 @@ public sealed class SqliteBatchRepository : IPrunableBatchRepository
         DateTimeOffset? Date(string key) => row[key] is DBNull ? null : DateTimeOffset.FromUnixTimeSeconds(Number(key));
         var raw = row["options"]; var options = serializer.Deserialize(raw is DBNull ? [] : raw is byte[] bytes ? bytes : Encoding.UTF8.GetBytes((string)raw));
         return new Batch((string)row["id"], (string)row["name"], Number("total_jobs"), Number("pending_jobs"), Number("failed_jobs"),
-            JsonSerializer.Deserialize<string[]>((string)row["failed_job_ids"]), options, Date("created_at"), Date("cancelled_at"), Date("finished_at"), repository: this);
+            JsonSerializer.Deserialize<string[]>((string)row["failed_job_ids"]), options, Date("created_at"), Date("cancelled_at"), Date("finished_at"), repository: this, services: services);
     }
 }
