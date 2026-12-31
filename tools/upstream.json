@@ -769,6 +769,18 @@
         "src/Illuminate/Validation/Rules/Date.php": "be2c2726a9ea6e8cca92784d9edf9333b72df727f998f116b9cb1a66353a0348",
         "src/Illuminate/Validation/ValidationRuleParser.php": "2915a3c5a85a4305b938f7b1cb9895a554b7c7f57dad223f2180229a8a97badf"
       }
+    },
+    "array-builder": {
+      "reference": true,
+      "exporter": "export-array-builder.php",
+      "files": {
+        "src/Illuminate/Validation/Concerns/ValidatesAttributes.php": "de62b0171e8714f98acca1714ff9f5ab5a17b4a1cb6fdfe0a805eece72e6c10e",
+        "src/Illuminate/Translation/lang/en/validation.php": "7624faf43a628dda97557e13c7223f4eb7e2c6d001b5c7eb3c0e06e25c282b26",
+        "src/Illuminate/Validation/ValidationRuleParser.php": "2915a3c5a85a4305b938f7b1cb9895a554b7c7f57dad223f2180229a8a97badf",
+        "tests/Validation/Fixtures/Enums.php": "ec11cc8368cf73b2e4a60d02a0a35f1a00a99ce3739f63e8f38213e95cbdfa32",
+        "src/Illuminate/Validation/Rules/ArrayRule.php": "701055d218b88cf07ba2cc45a18cc1ddacd71f6db162955f1385a237e18e7f06",
+        "tests/Validation/ValidationArrayRuleTest.php": "fe32cfd61e26380d76f7f296eadf0c6ba1f199dc8c0305cd383af6faf352ace7"
+      }
     }
   }
 }

@@ -57,6 +57,10 @@ var exclusionInput = new Dictionary<string, object?> { ["profile"] = new Diction
 var membershipObjects = new FileValidator(new Dictionary<string, object[]> { ["choice"] = [new InRule("red|blue", "green"), new NotInRule("green")], ["copy"] = ["file"] });
 var scalarObjects = new FileValidator(new Dictionary<string, object[]> { ["count"] = [new NumericValidationRule().Between(2, 10)], ["label"] = [new StringValidationRule().Uppercase()], ["date"] = [new DateValidationRule("d/m/Y").After("start")], ["copy"] = ["file"] });
 var scalarInput = new Dictionary<string, object?> { ["count"] = "9", ["label"] = "OK", ["date"] = "15/01/2024", ["start"] = "01/01/2024", ["copy"] = file };
+var arrayObject = new FileValidator(new Dictionary<string, object[]> { ["group"] = [new ArrayValidationRule("photo").Exactly(1)], ["group.photo"] = ["file"] });
+var arrayInput = new Dictionary<string, object?> { ["group"] = new Dictionary<string, object?> { ["photo"] = file } };
+if (!ReferenceEquals(arrayObject.Safe(arrayInput, excludeUnvalidatedArrayKeys: true).Input("group.photo"), file)) throw new Exception("Packaged array builder lost its upload.");
+((Dictionary<string, object?>)arrayInput["group"]!)["extra"] = true; if (arrayObject.Validate(arrayInput).Get("group").Length != 2) throw new Exception("Packaged array builder did not enforce keys and size.");
 if (!ReferenceEquals(scalarObjects.Safe(scalarInput).Input("copy"), file)) throw new Exception("Packaged scalar builder objects lost the original upload.");
 scalarInput["count"] = "11"; if (scalarObjects.Validate(scalarInput).Count != 1) throw new Exception("Packaged scalar builder numeric sizing failed.");
 if (membershipObjects.Validate(new Dictionary<string, object?> { ["choice"] = "green", ["copy"] = file }).Count != 1 || !ReferenceEquals(membershipObjects.Safe(new Dictionary<string, object?> { ["choice"] = "red|blue", ["copy"] = file }).Input("copy"), file)) throw new Exception("Packaged membership rule objects failed.");

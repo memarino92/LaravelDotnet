@@ -115,7 +115,7 @@ public sealed partial class JsonValidator
         {
             var name = check.Custom?.MessageName ?? check.Name;
             replacers.TryGetValue(NormalizeRuleName(name), out var replacer);
-            var type = run.IsNumeric(field) ? "numeric" : field.File ? "file" : field.Array ? "array" : "string";
+            var type = run.IsNumeric(field) ? "numeric" : field.Array ? "array" : field.File ? "file" : "string";
             var size = check.Kind is Rule.Gt or Rule.Gte or Rule.Lt or Rule.Lte ||
                 check.Kind == Rule.SizeCheck && check.Size!.Name is "size" or "min" or "max" or "between";
             var candidates = new List<string>();

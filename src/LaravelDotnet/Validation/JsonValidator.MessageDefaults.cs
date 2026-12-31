@@ -6,7 +6,7 @@ public sealed partial class JsonValidator
     private static string? DefaultTemplate(Check check, Field field, ValidationRun run)
     {
         var numeric = run.IsNumeric(field);
-        var unit = numeric ? "" : field.File ? " kilobytes" : field.Array ? " items" : " characters";
+        var unit = numeric ? "" : field.Array ? " items" : field.File ? " kilobytes" : " characters";
         var suffix = check.Kind switch
         {
             Rule.SizeCheck => check.Size!.Name switch
