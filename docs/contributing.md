@@ -194,3 +194,5 @@ The `uri-values` suite replays complete original URI value methods and component
 `request-uri` replays the complete original HTTP full-URL methods and records immutable URI creation from the same requests. Its matrices include every byte, malformed brackets, binary names, query collisions, PHP array append boundaries and input limits. Symfony Request/HeaderUtils sources are pinned and hash-checked, and their MIT notice remains packaged.
 
 `request-query-mutations` shares the original full-URL method replay and adds byte-preserving addition/removal matrices. Its raw PHP-style input parser and URI encoder retain binary names/values separately from normal full-URL normalization. Regenerate this fixture together with `request-uri` after changing the shared request URL exporter.
+
+`request-fingerprints` replays both complete original HTTP fingerprint tests, including the expected exception object, and adds native route/domain/method/IP matrices. The reference runtime includes pinned Illuminate routing/pipeline and Symfony routing packages; existing dependency pins remain unchanged. Routing and request source hashes are checked before recording values.

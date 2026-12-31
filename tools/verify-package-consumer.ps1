@@ -71,6 +71,10 @@ if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 ||
 var packagedEnumData = new Fluent(new Dictionary<string, object?> { ["day"] = 0, ["days"] = new object?[] { null, false, 1 }, ["invalid"] = "wrong" });
 if (packagedEnumData.Enum<DayOfWeek>("day") != DayOfWeek.Sunday || !Equals(packagedEnumData.Enum("day", typeof(DayOfWeek)), DayOfWeek.Sunday) || packagedEnumData.Enums<DayOfWeek>("days").Count != 3 || !Equals(packagedEnumData.WhenEnum("day", typeof(DayOfWeek), value => value.ToString()), "Sunday")) throw new Exception("Packaged Fluent native enum accessors failed.");
 try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged invalid enum input was silently ignored."); } catch (ArgumentException) { }
+var fingerprintContext = new DefaultHttpContext();
+fingerprintContext.Connection.RemoteIpAddress = System.Net.IPAddress.Loopback;
+fingerprintContext.SetEndpoint(new Microsoft.AspNetCore.Routing.RouteEndpoint(_ => Task.CompletedTask, Microsoft.AspNetCore.Routing.Patterns.RoutePatternFactory.Parse("foo/bar/{id}"), 0, new EndpointMetadataCollection(new Microsoft.AspNetCore.Routing.HttpMethodMetadata(new[] { "GET", "HEAD" })), "fingerprint"));
+if (fingerprintContext.Request.Fingerprint() != "74596aca6e1044e0d3a066f5bbc4e04bb1d7f89f") throw new Exception("Packaged request fingerprint failed.");
 var uriRequest = new DefaultHttpContext().Request;
 uriRequest.Scheme = "https"; uriRequest.Host = new HostString("example.com"); uriRequest.Path = "/";
 uriRequest.QueryString = new QueryString("?a=%FF&z=last");

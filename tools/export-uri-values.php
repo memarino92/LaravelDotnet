@@ -83,6 +83,7 @@ foreach ($names as $name) {
 }
 $declaration.='}';eval($declaration);
 class Assertions {
+    public function expectExceptionObject(\Throwable $error) { $GLOBALS['expectedExceptionObject']=$error; }
     public function expectException($class) { $GLOBALS['expectedDateException']=$class; }
     public function fail($message='Reference assertion failed.') { throw new \RuntimeException($message); }
     public function assertSame($expected,$actual) {
