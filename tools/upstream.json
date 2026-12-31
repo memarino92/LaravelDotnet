@@ -255,7 +255,9 @@
       "files": {
         "src/Carbon/Traits/Creator.php": "e988f180fd416f8ecf2720facf461512acf9ad237510125057b0206abb73bbef",
         "src/Carbon/CarbonTimeZone.php": "8799c9ca8d1f7a5e35286e7e4be40f6c5b37dcee9ffd35c08bd43f90417ac9de",
-        "LICENSE": "57a20d90f47d71dbfbb681c33f909bdc9e3ba2b82eeb187be1ed19a4910a23c5"
+        "LICENSE": "57a20d90f47d71dbfbb681c33f909bdc9e3ba2b82eeb187be1ed19a4910a23c5",
+        "src/Carbon/CarbonInterval.php": "e730ae54fb0e08190af6ac1208460c7fb5d84df9c7433b6e6aa8c2bddeb6d022",
+        "src/Carbon/Unit.php": "2cf1738d70d88bfcc4f6724e7e2e4d8407205fcfee7d5565666bd0ba5ed3e595"
       }
     }
   },
@@ -1694,6 +1696,18 @@
       "exporter": "export-date-timezones.php",
       "files": {},
       "destination": "../src/LaravelDotnet/Support/date-timezones.json"
+    },
+    "interval-values": {
+      "reference": true,
+      "exporter": "export-interval-values.php",
+      "files": {
+        "src/Illuminate/Support/Uri.php": "8889a2091cdc959d949cb332bf4ae3f116105a2fa01267e87b581e10cef670e6",
+        "tests/Support/SupportUriTest.php": "ba5414df7bbb7eb3128be97e018b82f097b5ab133127cbc3944ea89785c7555d",
+        "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+        "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09",
+        "src/Illuminate/Support/UriQueryString.php": "93e51de4045fece85d20ca466f11665a4d5f90b737d5d8c95da1cf414598b64a",
+        "src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8"
+      }
     }
   }
 }
