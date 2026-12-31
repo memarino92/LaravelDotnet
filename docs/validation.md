@@ -500,3 +500,5 @@ Native declaration arrays also accept the six boolean/callback conditional build
 `InRule` and `NotInRule` can also be supplied directly in native declaration arrays. Builders snapshot choice containers and defer leaf string conversion until rule preparation; see [membership rule objects](file-validation.md#membership-rule-objects).
 
 `ArrayValidationRule` composes allowed keys and item-count bounds, for example `new ArrayValidationRule("name", "photo").Min(1).Max(2)`. It supports direct native declarations, fluent file policies and string rendering for JSON validation; see [array rule objects](file-validation.md#array-rule-objects).
+
+`ArrayKeysValidationRule` composes a complete `array_keys` token from keys, collections or enums. Native arrays accept it directly, including deferred stringable parameters and unexpected-key messages; see [array-key rule objects](file-validation.md#array-key-rule-objects).

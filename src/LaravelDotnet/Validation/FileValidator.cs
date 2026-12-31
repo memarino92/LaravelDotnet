@@ -161,6 +161,7 @@ internal sealed partial class FilePolicy
             if (name is "exists" or "unique") return new Constraint(name, [], Database: JsonValidator.CompileNativeDatabase(name == "unique", colon < 0 ? null : token[(colon + 1)..]));
             if (name is "regex" or "not_regex") return new Constraint(name, colon < 0 ? [] : [token[(colon + 1)..]], Regex: new NativeRegexRule(name, colon < 0 ? null : token[(colon + 1)..]));
             var parameters = colon < 0 ? [] : JsonValidator.ParseFileParameters(token[(colon + 1)..]);
+            if (name == "array_keys") return new Constraint(name, parameters, MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
             if (IsDateComparison(name)) return new Constraint(name, parameters, MessageParameters: name == "date_equals" && colon >= 0 && JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]) is [null] ? [null] : null);
             if (name == "date_format") return new Constraint(name, parameters, DateFormat: JsonValidator.CompileNativeDateFormat(colon < 0 ? null : token[(colon + 1)..]), DateFormatArguments: colon < 0 ? null : token[(colon + 1)..], MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
             if (name == "timezone") return new Constraint(name, parameters, Timezone: JsonValidator.TimezoneRule.Parse(colon < 0 ? null : token[(colon + 1)..]), MessageParameters: colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(token[(colon + 1)..]));
@@ -209,6 +210,11 @@ internal sealed partial class FilePolicy
             yield return new Constraint(name, parameters.Select(value => value ?? "").ToArray(), Membership: new JsonValidator.MembershipRule(name == "not_in", parameters));
         }
         else if (name == "dimensions") yield return new Constraint(name, colon < 0 ? [] : JsonValidator.ParseFileParameters(declaration[(colon + 1)..]));
+        else if (name == "array_keys")
+        {
+            var parameters = colon < 0 ? [] : JsonValidator.ParseNativeCustomParameters(declaration[(colon + 1)..]);
+            yield return new Constraint(name, parameters.Select(value => value ?? "").ToArray(), MessageParameters: parameters);
+        }
         else yield return new Constraint(name, []);
     }
 
