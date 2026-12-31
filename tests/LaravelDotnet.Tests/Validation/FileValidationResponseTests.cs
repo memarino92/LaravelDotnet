@@ -1244,6 +1244,28 @@ public sealed class FileValidationResponseTests
     }
 
     [Fact]
+    public async Task PerItemFactoriesCompileForEachRequestAndPreserveMultipartUploads()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var handlers = 0; var factories = 0;
+        app.MapLaravelPost("/per-item-upload", async (HttpContext context) =>
+        {
+            handlers++; var input = await context.Request.ReadLaravelInputAsync(context.RequestAborted);
+            using var reader = new StreamReader(Assert.IsAssignableFrom<IFormFile>(input.File("documents.0")).OpenReadStream());
+            return Results.Text(await reader.ReadToEndAsync(context.RequestAborted));
+        }).WithFileValidation(new Dictionary<string, object?> { ["documents.*"] = new ForEachValidationRule(context => { factories++; Assert.IsAssignableFrom<IFormFile>(context.Value); return new FileValidationRule().Extensions("txt").Encoding("UTF-8"); }) });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var invalid = new MultipartFormDataContent(); invalid.Add(new StringContent("original"), "documents[0]", "good.txt"); invalid.Add(new StringContent("bad"), "documents[1]", "bad.jpg");
+        using var rejected = await client.PostAsync("/per-item-upload", invalid);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, handlers); Assert.Equal(2, factories);
+        Assert.Equal(new[] { "documents.1" }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors.Keys);
+        using var valid = new MultipartFormDataContent(); valid.Add(new StringContent("original"), "documents[0]", "good.txt");
+        using var accepted = await client.PostAsync("/per-item-upload", valid);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode); Assert.Equal("original", await accepted.Content.ReadAsStringAsync()); Assert.Equal(1, handlers); Assert.Equal(3, factories);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task NativeFilePolicyObjectsEnforceMetadataAndPreserveContent()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

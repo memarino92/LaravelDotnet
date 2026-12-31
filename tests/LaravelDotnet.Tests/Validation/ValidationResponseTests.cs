@@ -14,6 +14,23 @@ namespace LaravelDotnet.Tests.Validation;
 public class ValidationResponseTests
 {
     [Fact]
+    public async Task PerItemJsonFactoriesRefreshBeforeHandlersRun()
+    {
+        var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");
+        await using var app = builder.Build(); var handlers = 0; var factories = 0; var minimum = 5;
+        app.MapLaravelPost("/per-item", (JsonElement input) => { handlers++; return Results.NoContent(); })
+            .WithJsonValidation(new Dictionary<string, object?> { ["items.*"] = new ForEachValidationRule(_ => { factories++; return new object[] { "integer", "min:" + minimum }; }) });
+        await app.StartAsync(); using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+        using var rejected = await client.PostAsJsonAsync("/per-item", new { items = new[] { 3, 10 } });
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, rejected.StatusCode); Assert.Equal(0, handlers); Assert.Equal(2, factories);
+        Assert.Equal(new[] { "The items.0 field must be at least 5." }, (await rejected.Content.ReadFromJsonAsync<ValidationErrorResponse>())!.Errors["items.0"]);
+        minimum = 1;
+        using var accepted = await client.PostAsJsonAsync("/per-item", new { items = new[] { 3, 10 } });
+        Assert.Equal(HttpStatusCode.NoContent, accepted.StatusCode); Assert.Equal(1, handlers); Assert.Equal(4, factories);
+        await app.StopAsync();
+    }
+
+    [Fact]
     public async Task DateComparisonsValidateBookingRangesBeforeHandlerInvocation()
     {
         var builder = WebApplication.CreateBuilder(); builder.WebHost.UseUrls("http://127.0.0.1:0");

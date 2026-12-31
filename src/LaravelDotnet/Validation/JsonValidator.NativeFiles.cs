@@ -8,7 +8,7 @@ namespace LaravelDotnet.Validation;
 public sealed partial class JsonValidator
 {
     private static readonly string NativeLiteralPlaceholder = Guid.NewGuid().ToString("N");
-    private static string ProtectNativeLiteralKey(string key) => key.Replace(".", "__dot__" + NativeLiteralPlaceholder, StringComparison.Ordinal)
+    internal static string ProtectNativeLiteralKey(string key) => key.Replace(".", "__dot__" + NativeLiteralPlaceholder, StringComparison.Ordinal)
         .Replace("*", "__asterisk__" + NativeLiteralPlaceholder, StringComparison.Ordinal);
     private sealed class FileProjectionConverter : JsonConverter<IFormFile>
     {
@@ -16,18 +16,20 @@ public sealed partial class JsonValidator
         public override IFormFile Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotSupportedException();
         public override void Write(Utf8JsonWriter writer, IFormFile value, JsonSerializerOptions options) => writer.WriteNullValue();
     }
-    private sealed class StringableProjectionConverter : JsonConverter<object>
+    private sealed class NativeObjectProjectionConverter : JsonConverter<object>
     {
-        public override bool CanConvert(Type typeToConvert) => !typeToConvert.IsValueType && typeToConvert != typeof(string)
-            && !typeof(System.Collections.IEnumerable).IsAssignableFrom(typeToConvert)
-            && typeToConvert.GetMethod(nameof(ToString), Type.EmptyTypes)?.DeclaringType != typeof(object);
+        public override bool CanConvert(Type typeToConvert) => !typeToConvert.IsValueType && typeToConvert != typeof(string) && typeToConvert != typeof(object)
+            && !typeof(System.Collections.IDictionary).IsAssignableFrom(typeToConvert)
+            && !typeof(System.Collections.IList).IsAssignableFrom(typeToConvert)
+            && !typeof(IReadOnlyDictionary<string, object?>).IsAssignableFrom(typeToConvert)
+            && !typeof(IReadOnlyList<object?>).IsAssignableFrom(typeToConvert);
         public override object Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotSupportedException();
         public override void Write(Utf8JsonWriter writer, object value, JsonSerializerOptions options) => writer.WriteNullValue();
     }
     private static readonly JsonSerializerOptions FileProjectionOptions = new()
     {
         NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals,
-        Converters = { new FileProjectionConverter(), new StringableProjectionConverter() }
+        Converters = { new FileProjectionConverter(), new NativeObjectProjectionConverter() }
     };
 
     // The projection supplies container paths only. File policies receive original native values; streams are never serialized.
@@ -87,7 +89,7 @@ public sealed partial class JsonValidator
     private static string? FormatNativeClassOverride(string name, string messageClass, object? nativeValue, Field source, string[] path, JsonElement value, ValidationRun run)
     {
         var field = new Field(source.Path, nativeValue is IFormFile ? [new Check(Rule.File)] : source.Rules, false, source.Numeric, source.Array);
-        var messages = run.Messages.WithNativeLiteralLabel(path);
+        var messages = run.NativeLiteralLabelScope ? run.Messages : run.Messages.WithNativeLiteralLabel(path);
         if (messages.ClassTemplate(name, messageClass, field, path, run) is not { } template) return null;
         return messages.Format(new Check(Rule.Custom, Name: messageClass), field, path, value, run, template,
             expandFallback: true, messageClass: messageClass, classAlias: name);
@@ -152,7 +154,7 @@ public sealed partial class JsonValidator
             Name: name, MessageParameters: parameters);
         var numeric = source.Numeric || comparison && NativeNumeric(FilePolicy.NativePlain(nativeValue));
         var field = new Field(source.Path, nativeValue is IFormFile ? [new Check(Rule.File)] : source.Rules, false, numeric, source.Array);
-        var messages = messageClass is null ? run.Messages : run.Messages.WithNativeLiteralLabel(path);
+        var messages = run.NativeLiteralLabelScope ? run.Messages : run.Messages.WithNativeLiteralLabel(path);
         return messages.Format(check, field, path, value, run, fallback, expandFallback: true, messageClass: messageClass);
     }
     internal static string[] ParseFileParameters(string text) => ParseChoiceFields(text).Select(value => value ?? "").ToArray();
