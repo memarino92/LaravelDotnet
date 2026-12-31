@@ -20,7 +20,14 @@
     "illuminate/session": "13.45.0",
     "illuminate/routing": "13.45.0",
     "illuminate/pipeline": "13.45.0",
-    "illuminate/bus": "13.45.0"
+    "illuminate/bus": "13.45.0",
+    "illuminate/queue": "13.45.0",
+    "illuminate/config": "13.45.0",
+    "illuminate/events": "13.45.0",
+    "illuminate/database": "13.45.0",
+    "illuminate/console": "13.45.0",
+    "illuminate/view": "13.45.0",
+    "illuminate/cache": "13.45.0"
   },
   "config": {
     "allow-plugins": false

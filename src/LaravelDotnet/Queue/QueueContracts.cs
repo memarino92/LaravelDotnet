@@ -30,6 +30,10 @@ public abstract class Queueable
     public string? Connection { get => connection; set { connection = value; overrides.Add(nameof(Connection)); } }
     public string? Queue { get => queue; set { queue = value; overrides.Add(nameof(Queue)); } }
     public object? Delay { get => delay; set { delay = value; overrides.Add(nameof(Delay)); } }
+    public bool? AfterCommit { get; set; }
+    public string UniqueLockOwner { get; set; } = "";
+    public Queueable AfterCommitDispatch() { AfterCommit = true; return this; }
+    public Queueable BeforeCommitDispatch() { AfterCommit = false; return this; }
     internal bool Overrides(string name) => overrides.Contains(name);
     public Queueable OnConnection(string? connection) { Connection = connection; return this; }
     public Queueable OnQueue(string? queue) { Queue = queue; return this; }

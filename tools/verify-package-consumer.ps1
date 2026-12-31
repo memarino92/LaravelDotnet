@@ -74,6 +74,12 @@ if (packagedDate.Offset != TimeSpan.FromHours(5.5) || packagedDate.Hour != 12 ||
 var packagedEnumData = new Fluent(new Dictionary<string, object?> { ["day"] = 0, ["days"] = new object?[] { null, false, 1 }, ["invalid"] = "wrong" });
 if (packagedEnumData.Enum<DayOfWeek>("day") != DayOfWeek.Sunday || !Equals(packagedEnumData.Enum("day", typeof(DayOfWeek)), DayOfWeek.Sunday) || packagedEnumData.Enums<DayOfWeek>("days").Count != 3 || !Equals(packagedEnumData.WhenEnum("day", typeof(DayOfWeek), value => value.ToString()), "Sunday")) throw new Exception("Packaged Fluent native enum accessors failed.");
 try { packagedEnumData.Enum<DayOfWeek>("invalid"); throw new Exception("Packaged invalid enum input was silently ignored."); } catch (ArgumentException) { }
+var syncTrace = new PackagedSyncTrace();
+using var syncServices = new ServiceCollection().AddSingleton(syncTrace).AddLaravelSyncQueue().BuildServiceProvider(validateScopes: true);
+using var syncScope = syncServices.CreateScope();
+var syncDriver = syncScope.ServiceProvider.GetRequiredService<SyncQueue>();
+var syncCommand = new PackagedSyncCommand { Value = 42 };
+if (!Equals(syncDriver.Push(syncCommand), 0) || syncTrace.Value != 42 || syncCommand.Value != 42 || syncDriver.Size() != 0) throw new Exception("Packaged synchronous command execution failed.");
 var packagedBusQueue = new PackagedBusQueue();
 using var packagedBusServices = new ServiceCollection().AddSingleton(new PackagedBusDependency()).AddLaravelBus(options =>
 {
@@ -314,6 +320,12 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedSyncTrace { public int Value; }
+sealed class PackagedSyncCommand : IShouldQueue
+{
+    public int Value { get; set; }
+    public async Task Handle(PackagedSyncTrace trace) { await Task.Yield(); trace.Value = Value; Value = 99; }
+}
 sealed class PackagedBusCommand { }
 sealed class PackagedBusDependency { public string Value => "handled"; }
 sealed class PackagedBusHandler(PackagedBusDependency dependency) { public string Handle(PackagedBusCommand command) => dependency.Value; }

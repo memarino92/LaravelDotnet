@@ -1,0 +1,1606 @@
+{
+    "originalMethods": [
+        "testPushShouldFireJobInstantly",
+        "testFailedJobGetsHandledWhenAnExceptionIsThrown",
+        "testDurationIsPassedToJobEvents",
+        "testFailedJobHasAccessToJobInstance",
+        "testCreatesPayloadObject",
+        "testItAddsATransactionCallbackForAfterCommitJobs",
+        "testItAddsATransactionCallbackForInterfaceBasedAfterCommitJobs",
+        "testItAddsATransactionCallbackForAfterCommitUniqueJobs",
+        "testItAddsATransactionCallbackForInterfaceBasedAfterCommitUniqueJobs"
+    ],
+    "cases": [
+        {
+            "source": "testPushShouldFireJobInstantly",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "SyncQueueTestHandler",
+                    "kind": "handler",
+                    "data": {
+                        "foo": "bar"
+                    },
+                    "queue": null,
+                    "transactions": false,
+                    "mode": null
+                },
+                {
+                    "op": "push-result",
+                    "result": 0
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "data": {
+                        "foo": "bar"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "testFailedJobGetsHandledWhenAnExceptionIsThrown",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "FailingSyncQueueTestHandler",
+                    "kind": "handler",
+                    "data": {
+                        "foo": "bar"
+                    },
+                    "queue": null,
+                    "transactions": false,
+                    "mode": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobExceptionOccurred",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "duration": null,
+                    "exception": "Exception",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobFailed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "duration": null,
+                    "exception": "Exception",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "duration": "float",
+                    "exception": "Exception",
+                    "successful": false
+                },
+                {
+                    "op": "push-error",
+                    "class": "Exception",
+                    "message": ""
+                },
+                {
+                    "op": "failed-callback",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "source": "testDurationIsPassedToJobEvents",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "SyncQueueTestHandler",
+                    "kind": "handler",
+                    "data": {
+                        "foo": "bar"
+                    },
+                    "queue": null,
+                    "transactions": false,
+                    "mode": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": true
+                },
+                {
+                    "op": "push-result",
+                    "result": 0
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "foo": "bar"
+                        }
+                    },
+                    "data": {
+                        "foo": "bar"
+                    }
+                }
+            ]
+        },
+        {
+            "source": "testFailedJobHasAccessToJobInstance",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "payload-hook"
+                },
+                {
+                    "op": "push",
+                    "class": "FailingSyncQueueJob",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobFailed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "extra": "extraValue",
+                            "commandName": "Illuminate\\Tests\\Queue\\FailingSyncQueueJob",
+                            "command": "serialized-command"
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "push-error",
+                    "class": "LogicException",
+                    "message": ""
+                },
+                {
+                    "op": "failed-callback",
+                    "value": "extraValue"
+                }
+            ]
+        },
+        {
+            "source": "testCreatesPayloadObject",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "payload-hook"
+                },
+                {
+                    "op": "push",
+                    "class": "SyncQueueJob",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobFailed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "extra": "extraValue",
+                            "commandName": "Illuminate\\Tests\\Queue\\SyncQueueJob",
+                            "command": "serialized-command"
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "push-error",
+                    "class": "LogicException",
+                    "message": "extraValue"
+                }
+            ]
+        },
+        {
+            "source": "testItAddsATransactionCallbackForAfterCommitJobs",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "SyncQueueAfterCommitJob",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": true,
+                    "mode": null
+                },
+                {
+                    "op": "transaction-callback",
+                    "kind": "addCallback"
+                },
+                {
+                    "op": "push-result",
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "testItAddsATransactionCallbackForInterfaceBasedAfterCommitJobs",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "SyncQueueAfterCommitInterfaceJob",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": true,
+                    "mode": null
+                },
+                {
+                    "op": "transaction-callback",
+                    "kind": "addCallback"
+                },
+                {
+                    "op": "push-result",
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "testItAddsATransactionCallbackForAfterCommitUniqueJobs",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "SyncQueueAfterCommitUniqueJob",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": true,
+                    "mode": null
+                },
+                {
+                    "op": "transaction-callback",
+                    "kind": "addCallbackForRollback"
+                },
+                {
+                    "op": "transaction-callback",
+                    "kind": "addCallback"
+                },
+                {
+                    "op": "push-result",
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "testItAddsATransactionCallbackForInterfaceBasedAfterCommitUniqueJobs",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "SyncQueueAfterCommitInterfaceUniqueJob",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": true,
+                    "mode": null
+                },
+                {
+                    "op": "transaction-callback",
+                    "kind": "addCallbackForRollback"
+                },
+                {
+                    "op": "transaction-callback",
+                    "kind": "addCallback"
+                },
+                {
+                    "op": "push-result",
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "job-state-values",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "success"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": true
+                },
+                {
+                    "op": "push-result",
+                    "result": 0
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                }
+            ]
+        },
+        {
+            "source": "job-state-values",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "release"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": true
+                },
+                {
+                    "op": "push-result",
+                    "result": 0
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": true,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                }
+            ]
+        },
+        {
+            "source": "job-state-values",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "delete"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": true
+                },
+                {
+                    "op": "push-result",
+                    "result": 0
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                }
+            ]
+        },
+        {
+            "source": "job-state-values",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "fail"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobFailed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "ManuallyFailedException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": false
+                },
+                {
+                    "op": "push-result",
+                    "result": 0
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                },
+                {
+                    "op": "failed-callback",
+                    "value": "manual"
+                }
+            ]
+        },
+        {
+            "source": "job-state-values",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "throw"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobExceptionOccurred",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobFailed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": "LogicException",
+                    "successful": false
+                },
+                {
+                    "op": "push-error",
+                    "class": "LogicException",
+                    "message": "work"
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                },
+                {
+                    "op": "failed-callback",
+                    "value": "work"
+                }
+            ]
+        },
+        {
+            "source": "job-state-values",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "delete-throw"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobExceptionOccurred",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": "LogicException",
+                    "successful": false
+                },
+                {
+                    "op": "push-error",
+                    "class": "LogicException",
+                    "message": "work"
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                }
+            ]
+        },
+        {
+            "source": "job-state-values",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "failed-throws"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobExceptionOccurred",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobFailed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": "LogicException",
+                    "successful": false
+                },
+                {
+                    "op": "push-error",
+                    "class": "LogicException",
+                    "message": "failure-callback"
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                },
+                {
+                    "op": "failed-callback",
+                    "value": "work"
+                }
+            ]
+        },
+        {
+            "source": "job-event-exceptions",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "setup-listener",
+                    "phase": "before"
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "success"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobExceptionOccurred",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobFailed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": false
+                },
+                {
+                    "op": "push-error",
+                    "class": "LogicException",
+                    "message": "before"
+                },
+                {
+                    "op": "failed-callback",
+                    "value": "before"
+                }
+            ]
+        },
+        {
+            "source": "job-event-exceptions",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "setup-listener",
+                    "phase": "after"
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": false,
+                    "mode": "success"
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessing",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobProcessed",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": null,
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobExceptionOccurred",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": null,
+                    "exception": "LogicException",
+                    "successful": null
+                },
+                {
+                    "op": "event",
+                    "class": "JobAttempted",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "duration": "float",
+                    "exception": "LogicException",
+                    "successful": false
+                },
+                {
+                    "op": "push-error",
+                    "class": "LogicException",
+                    "message": "after"
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\StateSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                }
+            ]
+        },
+        {
+            "source": "after-commit-precedence",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": true
+                },
+                {
+                    "op": "push",
+                    "class": "StateSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": true,
+                    "mode": "success"
+                },
+                {
+                    "op": "transaction-callback",
+                    "kind": "addCallback"
+                },
+                {
+                    "op": "push-result",
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "after-commit-precedence",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": true
+                },
+                {
+                    "op": "push",
+                    "class": "BeforeCommitSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": true,
+                    "mode": "success"
+                },
+                {
+                    "op": "push-result",
+                    "result": 0
+                },
+                {
+                    "op": "fired",
+                    "job": {
+                        "queue": "sync",
+                        "connection": null,
+                        "attempts": 1,
+                        "id": "",
+                        "deleted": true,
+                        "released": false,
+                        "failed": false,
+                        "data": {
+                            "commandName": "Illuminate\\Tests\\Queue\\BeforeCommitSyncCommand",
+                            "command": "serialized-command",
+                            "batchId": null
+                        }
+                    },
+                    "data": "command-data"
+                }
+            ]
+        },
+        {
+            "source": "after-commit-precedence",
+            "events": [
+                {
+                    "op": "new-queue",
+                    "afterCommit": false
+                },
+                {
+                    "op": "push",
+                    "class": "AfterCommitSyncCommand",
+                    "kind": "command",
+                    "data": "",
+                    "queue": null,
+                    "transactions": true,
+                    "mode": "success"
+                },
+                {
+                    "op": "transaction-callback",
+                    "kind": "addCallback"
+                },
+                {
+                    "op": "push-result",
+                    "result": null
+                }
+            ]
+        }
+    ]
+}

@@ -94,6 +94,7 @@ class Assertions {
     public function assertTrue($value) { $this->assertSame(true,$value); }
     public function assertFalse($value) { $this->assertSame(false,$value); }
     public function assertNull($value) { $this->assertSame(null,$value); }
+    public function assertIsFloat($value) { if (!is_float($value)) throw new \RuntimeException('Pinned float assertion failed.'); }
     public function assertCount($count,$value) { $this->assertSame($count,count($value)); }
     public function assertInstanceOf($class,$value) { if (!$value instanceof $class) throw new \RuntimeException('Pinned URI instance assertion failed.'); }
 }
