@@ -31,7 +31,7 @@ public sealed partial class JsonValidator
         ArrayContentRule? Content = null, JsonValidationRule? Custom = null, string?[]? Parameters = null, Segment[]? DistinctPath = null,
         string Name = "", string?[]? MessageParameters = null, DatabaseRule? Database = null, TimezoneRule? Timezone = null, DateFormatRule? DateFormat = null, EmailRule? Email = null,
         Segment[]? NativeBindingPath = null);
-    private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean, bool NativeNumeric = false, bool NativeArray = false, DateFormatRule? NativeDateFormat = null)
+    private sealed record Field(Segment[] Path, Check[] Rules, bool ConvertsBoolean, bool NativeNumeric = false, bool NativeArray = false, DateFormatRule? NativeDateFormat = null, bool NativePrunableArray = false)
     {
         public bool Sometimes { get; } = Rules.Any(r => r.Kind == Rule.Sometimes);
         public bool Nullable { get; } = Rules.Any(r => r.Kind == Rule.Nullable);
@@ -105,7 +105,7 @@ public sealed partial class JsonValidator
         Field CompileField(string attribute, string declaration) => new(ParsePath(attribute),
             declaration.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 .Select(token => ParseRule(token, customRules, databaseRules, emailValidators, options.EmailDnsResolver)).ToArray(), declaration.Split('|').Contains("boolean", StringComparer.Ordinal) || options.NativeBooleanAttributes.Contains(attribute),
-                options.NativeNumericAttributes.Contains(attribute), options.NativeArrayAttributes.Contains(attribute), options.NativeDateFormats.TryGetValue(attribute, out var nativeFormat) ? new DateFormatRule(nativeFormat) : null);
+                options.NativeNumericAttributes.Contains(attribute), options.NativeArrayAttributes.Contains(attribute), options.NativeDateFormats.TryGetValue(attribute, out var nativeFormat) ? new DateFormatRule(nativeFormat) : null, options.NativePrunableArrayAttributes.Contains(attribute));
         fields = rules.Select(pair => CompileField(pair.Key, pair.Value)).ToArray();
         conditions = options.Conditions.Select(condition => new ConditionalRegistration(
             condition.Attributes.Select(attribute => CompileField(attribute, condition.Rules)).ToArray(), condition.Predicate)).ToArray();
@@ -132,7 +132,7 @@ public sealed partial class JsonValidator
         if (input.ValueKind is not (JsonValueKind.Object or JsonValueKind.Array))
             throw new ArgumentException("Validation input must be a JSON object or array.", nameof(input));
         var runFields = nestedPath is null ? fields : [new Field(nestedPath.Select(key => new Segment(key, false)).ToArray(), fields.Single().Rules, fields.Single().ConvertsBoolean,
-            fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat)];
+            fields.Single().NativeNumeric, fields.Single().NativeArray, fields.Single().NativeDateFormat, fields.Single().NativePrunableArray)];
         var run = new ValidationRun(input, runFields, parent is null ? messages : parent.Messages.WithOverrides(messages))
         {
             NativeRoot = nativeInput ?? parent?.NativeRoot,
@@ -389,6 +389,12 @@ public sealed partial class JsonValidator
             return;
         }
 
+        // PHP's wildcard initializer flattens arrays, leaving native objects opaque.
+        // A null projection of an upload must not synthesize missing child attributes.
+        if (run.NativeRoot is not null && field.Path.Take(depth).Any(segment => segment.Wildcard) &&
+            TryReadNativeValue(run.NativeRoot, path[..depth], out var native) && native is not
+            (null or string or bool or byte or sbyte or short or ushort or int or uint or long or ulong or float or double or decimal or JsonElement) &&
+            !Arr.Accessible(native)) return;
         var segment = field.Path[depth];
         void VisitChild(string key, JsonElement child)
         {

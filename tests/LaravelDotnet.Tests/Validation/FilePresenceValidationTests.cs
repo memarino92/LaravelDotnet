@@ -483,7 +483,7 @@ public sealed class FilePresenceValidationTests
         Assert.Equal(new[] { "The address field must be a valid IPv4 address." }, validator.Validate(new Dictionary<string, object?> { ["address"] = System.Net.IPAddress.IPv6Loopback }).All());
     }
     private static object[] Declaration(JsonElement value) => value.ValueKind == JsonValueKind.Array ? value.EnumerateArray().Select(item => (object)item.GetString()!).ToArray() : value.GetString()!.Split('|').Cast<object>().ToArray();
-    private static object? Native(JsonElement value) => Native(value, new Dictionary<string, object?>());
+    internal static object? Native(JsonElement value) => Native(value, new Dictionary<string, object?>());
     private static object? Native(JsonElement value, Dictionary<string, object?> references) => value.ValueKind switch
     {
         JsonValueKind.Object when value.TryGetProperty("$reference", out var reference) => value.TryGetProperty("$value", out var payload)

@@ -21,7 +21,7 @@ public sealed partial class JsonValidator
             var existing = resolved[index];
             resolved[index] = new(new Field(existing.Field.Path, [.. existing.Field.Rules, .. bound.Rules],
                 existing.Field.ConvertsBoolean || bound.ConvertsBoolean, existing.Field.NativeNumeric || bound.NativeNumeric,
-                existing.Field.NativeArray || bound.NativeArray, existing.Field.NativeDateFormat ?? bound.NativeDateFormat), existing.Path);
+                existing.Field.NativeArray || bound.NativeArray, existing.Field.NativeDateFormat ?? bound.NativeDateFormat, existing.Field.NativePrunableArray || bound.NativePrunableArray), existing.Path);
         }
 
         foreach (var source in run.Resolved) Add(source);
@@ -62,6 +62,6 @@ public sealed partial class JsonValidator
             Parameters = check.Custom?.IsDependent == true ? check.Parameters!.Select(parameter => (string?)string.Join('.',
                 ResolveOtherPath(ParsePath(parameter ?? ""), source, path).Select(key => key.Replace(".", @"\.").Replace("*", @"\*")))).ToArray() : check.Parameters
         }).ToArray();
-        return new(path.Select(key => new Segment(key, false)).ToArray(), rules, source.ConvertsBoolean, source.NativeNumeric, source.NativeArray, source.NativeDateFormat);
+        return new(path.Select(key => new Segment(key, false)).ToArray(), rules, source.ConvertsBoolean, source.NativeNumeric, source.NativeArray, source.NativeDateFormat, source.NativePrunableArray);
     }
 }
