@@ -2095,6 +2095,19 @@
         "illuminate/bus/DatabaseBatchRepository.php": "6f9997a44e0726a27d14ee61e50ce4f53fa06f63b7f6c531e94815be746270ad",
         "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9"
       }
+    },
+    "queue-missing-model-batches": {
+      "reference": true,
+      "exporter": "export-queue-missing-model-batches.php",
+      "files": {
+        "tests/Integration/Queue/CallQueuedHandlerTest.php": "9a5ba97595b282dca53327097358a5e5bf82eb7a4465464aaf19cd0113a50a37"
+      },
+      "installedFiles": {
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb",
+        "illuminate/bus/BatchRepository.php": "2bb2f2924d7e14cb97dc426d054f89470901638947ea5db7bbda5fde8c7e22e8",
+        "illuminate/bus/Batchable.php": "28170f49d2ccec0b20319f5e23a970d9af37607bec040ee51d59e66d46fe6e4a"
+      }
     }
   }
 }

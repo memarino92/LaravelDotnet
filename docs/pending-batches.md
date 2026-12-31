@@ -38,7 +38,7 @@ Batch batch = pending.Dispatch();
 
 `Batch.Add` supports adding jobs after dispatch. A batched chain counts every member but submits only its head to the queue. The batch's queue and connection defaults are applied to that head and propagated to later members; a head keeps its own queue when the batch has no queue option.
 
-The queued handler records success only when a command is neither failed nor released. It advances the chain before recording batch success. Failure handling records the failed batch job, invokes chain catch callbacks and then the command's `Failed` callback. Missing-model restoration accounting remains separate follow-up work.
+The queued handler records success only when a command is neither failed nor released. It advances the chain before recording batch success. Failure handling records the failed batch job, invokes chain catch callbacks and then the command's `Failed` callback. [Missing-model restoration accounting](queue-model-restoration.md#batch-accounting-when-restoration-fails) uses payload metadata when a command cannot be restored.
 
 ## Callback and event order
 

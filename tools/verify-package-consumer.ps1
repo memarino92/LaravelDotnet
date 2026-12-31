@@ -145,6 +145,10 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         (Action)(() => PackagedBatchRuntimeTrace.Handled.Add("closure")),
     }).Then((Action<Batch>)(_ => PackagedBatchRuntimeTrace.Callbacks++)).Dispatch();
     if (!PackagedBatchRuntimeTrace.Handled.SequenceEqual(new[] { "first", "second", "closure" }) || PackagedBatchRuntimeTrace.Callbacks != 1 || dispatchedBatch.TotalJobs != 3 || dispatchedBatch.PendingJobs != 0 || !dispatchedBatch.Finished()) throw new Exception("Packaged pending batches lost chain/delegate execution, callbacks or accounting.");
+    var missingBatchRepository = batchScope.ServiceProvider.GetRequiredService<IBatchRepository>(); var missingBatch = missingBatchRepository.Store(); missingBatchRepository.IncrementTotalJobs(missingBatch.Id, 1);
+    var missingBatchJob = new PackagedMissingBatchJob(missingBatch.Id); await new CallQueuedHandler(batchScope.ServiceProvider).CallAsync(missingBatchJob, new PackagedMissingBatchSnapshot());
+    if (!missingBatchJob.IsDeleted || missingBatchJob.HasFailed || missingBatch.Fresh()!.PendingJobs != 0 || !missingBatch.Fresh()!.Finished()) throw new Exception("Packaged missing-model batch success accounting failed.");
+
 
 }
 var batchStage = new LaravelDotnet.Queue.Middleware.SkipIfBatchCancelled(); var batchStageRan = false;
@@ -422,6 +426,17 @@ sealed class PackagedSyncCommand : Queueable, IShouldQueue, IInteractsWithQueue
 sealed class PackagedSyncMiddleware(PackagedSyncTrace trace) : IQueueMiddleware
 {
     public async ValueTask<object?> HandleAsync(object command, QueueNext next) { trace.Steps.Add("before"); var result = await next(command); trace.Steps.Add("after"); return result; }
+}
+sealed class PackagedMissingBatchCommand : IBatchable { public string? BatchId { get; set; } public BatchFake? FakeBatch { get; set; } }
+sealed class PackagedMissingBatchJob(string batchId) : FakeJob
+{
+    public override string? Uuid => "package-missing-uuid";
+    public override Dictionary<string, object?> Payload => new() { ["deleteWhenMissingModels"] = true, ["data"] = new Dictionary<string, object?> { ["batchId"] = batchId } };
+}
+sealed class PackagedMissingBatchSnapshot : IQueueCommandSnapshot
+{
+    public Type CommandType => typeof(PackagedMissingBatchCommand); public string Body => "missing";
+    public object Restore() => throw new LaravelDotnet.Database.Eloquent.ModelNotFoundException(typeof(object));
 }
 sealed class PackagedMissingModelJob : FakeJob { public override Dictionary<string, object?> Payload => new() { ["deleteWhenMissingModels"] = true }; }
 sealed class PackagedMissingModelSnapshot : IQueueCommandSnapshot
