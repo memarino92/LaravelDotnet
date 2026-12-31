@@ -77,3 +77,7 @@ Callback capture follows `QueueCommandSerializer`: constructors are not called, 
 Regenerate/check both suites with `./tools/fixtures.ps1 -Suite <name> -Php <pinned-php> [-Check]`. PDO SQLite must be enabled for `batch-dispatch`.
 
 [Batch JSON](batch-json.md) exports metadata and callback keys without invoking handlers or exposing captured delegate state.
+
+The `batch-lifecycle` fixture executes 18 original SQLite-backed `BusBatchTest` methods. It bootstraps the database/container boundary, preserves native callback logic and validates every queue mock argument and call count. The CLR replay compares the original assertion results, bulk job shapes, final stored rows and callback counts, including event batch identity and exception identity. Carbon timestamp type assertions map to `DateTimeOffset`; PHP serialized chain equality maps to independent CLR command snapshots. The legacy empty PHP bulk-data argument is implicit in `IQueue.Bulk`.
+
+Three source methods remain outside this suite: the pending-chain facade smoke test and the two PostgreSQL option-storage methods. Their names are recorded in the fixture's `remainingMethods` inventory.
