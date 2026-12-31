@@ -1,0 +1,949 @@
+{
+    "originalMethods": [
+        "testRegisterMacro",
+        "testHasMacro",
+        "testRegisterMacroAndCallWithoutStatic",
+        "testWhenCallingMacroClosureIsBoundToObject",
+        "testClassBasedMacros",
+        "testClassBasedMacrosNoReplace",
+        "testFlushMacros",
+        "testFlushMacrosStatic",
+        "testMacroWithArguments",
+        "testMacroWithDefaultArguments",
+        "testCallingUndefinedMacroThrowsException",
+        "testMethodConflictDoesNotThrowException",
+        "testStaticCallOfNonStaticClosure",
+        "testNonStaticCallOfNonStaticClosure",
+        "testStaticCallOfStaticClosure",
+        "testNonStaticCallOfStaticClosure"
+    ],
+    "diagnostics": 1,
+    "cases": [
+        {
+            "source": "testRegisterMacro",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "Illuminate\\Tests\\Support\\SupportMacroableTest",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "Taylor"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "Illuminate\\Tests\\Support\\SupportMacroableTest",
+                    "arguments": [],
+                    "expected": "Taylor"
+                }
+            ]
+        },
+        {
+            "source": "testHasMacro",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "foo",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "Taylor"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "foo",
+                    "expected": true
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "bar",
+                    "expected": false
+                }
+            ]
+        },
+        {
+            "source": "testRegisterMacroAndCallWithoutStatic",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "Illuminate\\Tests\\Support\\SupportMacroableTest",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "Taylor"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "instance",
+                    "name": "Illuminate\\Tests\\Support\\SupportMacroableTest",
+                    "arguments": [],
+                    "expected": "Taylor"
+                }
+            ]
+        },
+        {
+            "source": "testWhenCallingMacroClosureIsBoundToObject",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "tryInstance",
+                    "definition": {
+                        "kind": "receiver"
+                    }
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "tryStatic",
+                    "definition": {
+                        "kind": "staticScope"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "tryInstance",
+                    "arguments": [],
+                    "expected": "instance"
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "static",
+                    "name": "tryStatic",
+                    "arguments": [],
+                    "expected": "static"
+                }
+            ]
+        },
+        {
+            "source": "testClassBasedMacros",
+            "events": [
+                {
+                    "op": "mixin",
+                    "host": "TestMacroable",
+                    "replace": true
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "methodOne",
+                    "arguments": [
+                        "Adam"
+                    ],
+                    "expected": "instance-Adam"
+                }
+            ]
+        },
+        {
+            "source": "testClassBasedMacrosNoReplace",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "methodThree",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "bar"
+                    }
+                },
+                {
+                    "op": "mixin",
+                    "host": "TestMacroable",
+                    "replace": false
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "methodThree",
+                    "arguments": [],
+                    "expected": "bar"
+                },
+                {
+                    "op": "mixin",
+                    "host": "TestMacroable",
+                    "replace": true
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "methodThree",
+                    "arguments": [],
+                    "expected": "foo"
+                }
+            ]
+        },
+        {
+            "source": "testFlushMacros",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "flushMethod",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "flushMethod"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "flushMethod",
+                    "arguments": [],
+                    "expected": "flushMethod"
+                },
+                {
+                    "op": "flush",
+                    "host": "TestMacroable"
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "flushMethod",
+                    "arguments": [],
+                    "error": "Method TestMacroable::flushMethod does not exist."
+                }
+            ]
+        },
+        {
+            "source": "testFlushMacrosStatic",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "flushMethod",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "flushMethod"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "static",
+                    "name": "flushMethod",
+                    "arguments": [],
+                    "expected": "flushMethod"
+                },
+                {
+                    "op": "flush",
+                    "host": "TestMacroable"
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "static",
+                    "name": "flushMethod",
+                    "arguments": [],
+                    "error": "Method TestMacroable::flushMethod does not exist."
+                }
+            ]
+        },
+        {
+            "source": "testMacroWithArguments",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "concatenate",
+                    "definition": {
+                        "kind": "concatenate"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "concatenate",
+                    "arguments": [
+                        "Hello",
+                        "World"
+                    ],
+                    "expected": "Hello World"
+                }
+            ]
+        },
+        {
+            "source": "testMacroWithDefaultArguments",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "greet",
+                    "definition": {
+                        "kind": "greet"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "greet",
+                    "arguments": [],
+                    "expected": "Hello, Guest"
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "greet",
+                    "arguments": [
+                        "Saleh"
+                    ],
+                    "expected": "Hello, Saleh"
+                }
+            ]
+        },
+        {
+            "source": "testCallingUndefinedMacroThrowsException",
+            "events": [
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "nonExistentMacro",
+                    "arguments": [],
+                    "error": "Method EmptyMacroable::nonExistentMacro does not exist."
+                }
+            ]
+        },
+        {
+            "source": "testMethodConflictDoesNotThrowException",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "existingMethod",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "oldMethod"
+                    }
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "existingMethod",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "newMethod"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "existingMethod",
+                    "arguments": [],
+                    "expected": "newMethod"
+                }
+            ]
+        },
+        {
+            "source": "testStaticCallOfNonStaticClosure",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "nonStaticClosure",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "Taylor"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "nonStaticClosure",
+                    "arguments": [],
+                    "expected": "Taylor"
+                }
+            ]
+        },
+        {
+            "source": "testNonStaticCallOfNonStaticClosure",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "nonStaticClosure",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "Taylor"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "instance",
+                    "name": "nonStaticClosure",
+                    "arguments": [],
+                    "expected": "Taylor"
+                }
+            ]
+        },
+        {
+            "source": "testStaticCallOfStaticClosure",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "staticClosure",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "Taylor"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "staticClosure",
+                    "arguments": [],
+                    "expected": "Taylor"
+                }
+            ]
+        },
+        {
+            "source": "testNonStaticCallOfStaticClosure",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "staticClosure",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "Taylor"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "instance",
+                    "name": "staticClosure",
+                    "arguments": [],
+                    "expected": "Taylor"
+                }
+            ]
+        },
+        {
+            "source": "macroLifecycleMatrix",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "same",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "first"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "same",
+                    "expected": true
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "SAME",
+                    "expected": false
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "same",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "second"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "same",
+                    "arguments": [],
+                    "expected": "second"
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "many",
+                    "definition": {
+                        "kind": "variadic"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "many",
+                    "arguments": [
+                        1,
+                        "two",
+                        null
+                    ],
+                    "expected": [
+                        1,
+                        "two",
+                        null
+                    ]
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "callable",
+                    "definition": {
+                        "kind": "invokable"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "callable",
+                    "arguments": [],
+                    "expected": "object:Default"
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "nothing",
+                    "definition": {
+                        "kind": "null"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "nothing",
+                    "expected": false
+                },
+                {
+                    "op": "mixin",
+                    "host": "EmptyMacroable",
+                    "replace": false
+                },
+                {
+                    "op": "mixin",
+                    "host": "EmptyMacroable",
+                    "replace": true
+                },
+                {
+                    "op": "flush",
+                    "host": "EmptyMacroable"
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "same",
+                    "expected": false
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "static",
+                    "name": "same",
+                    "arguments": [],
+                    "error": "Method EmptyMacroable::same does not exist."
+                }
+            ]
+        },
+        {
+            "source": "macroLifecycleMatrix",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "same",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "first"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "same",
+                    "expected": true
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "SAME",
+                    "expected": false
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "same",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "second"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "instance",
+                    "name": "same",
+                    "arguments": [],
+                    "expected": "second"
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "many",
+                    "definition": {
+                        "kind": "variadic"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "instance",
+                    "name": "many",
+                    "arguments": [
+                        1,
+                        "two",
+                        null
+                    ],
+                    "expected": [
+                        1,
+                        "two",
+                        null
+                    ]
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "callable",
+                    "definition": {
+                        "kind": "invokable"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "instance",
+                    "name": "callable",
+                    "arguments": [
+                        "value"
+                    ],
+                    "expected": "object:value"
+                },
+                {
+                    "op": "register",
+                    "host": "EmptyMacroable",
+                    "name": "nothing",
+                    "definition": {
+                        "kind": "null"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "nothing",
+                    "expected": false
+                },
+                {
+                    "op": "mixin",
+                    "host": "EmptyMacroable",
+                    "replace": false
+                },
+                {
+                    "op": "mixin",
+                    "host": "EmptyMacroable",
+                    "replace": true
+                },
+                {
+                    "op": "flush",
+                    "host": "EmptyMacroable"
+                },
+                {
+                    "op": "has",
+                    "host": "EmptyMacroable",
+                    "name": "same",
+                    "expected": false
+                },
+                {
+                    "op": "invoke",
+                    "host": "EmptyMacroable",
+                    "mode": "instance",
+                    "name": "same",
+                    "arguments": [],
+                    "error": "Method EmptyMacroable::same does not exist."
+                }
+            ]
+        },
+        {
+            "source": "macroLifecycleMatrix",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "same",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "first"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "TestMacroable",
+                    "name": "same",
+                    "expected": true
+                },
+                {
+                    "op": "has",
+                    "host": "TestMacroable",
+                    "name": "SAME",
+                    "expected": false
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "same",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "second"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "static",
+                    "name": "same",
+                    "arguments": [],
+                    "expected": "second"
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "many",
+                    "definition": {
+                        "kind": "variadic"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "static",
+                    "name": "many",
+                    "arguments": [
+                        1,
+                        "two",
+                        null
+                    ],
+                    "expected": [
+                        1,
+                        "two",
+                        null
+                    ]
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "callable",
+                    "definition": {
+                        "kind": "invokable"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "static",
+                    "name": "callable",
+                    "arguments": [],
+                    "expected": "object:Default"
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "nothing",
+                    "definition": {
+                        "kind": "null"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "TestMacroable",
+                    "name": "nothing",
+                    "expected": false
+                },
+                {
+                    "op": "mixin",
+                    "host": "TestMacroable",
+                    "replace": false
+                },
+                {
+                    "op": "mixin",
+                    "host": "TestMacroable",
+                    "replace": true
+                },
+                {
+                    "op": "flush",
+                    "host": "TestMacroable"
+                },
+                {
+                    "op": "has",
+                    "host": "TestMacroable",
+                    "name": "same",
+                    "expected": false
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "static",
+                    "name": "same",
+                    "arguments": [],
+                    "error": "Method TestMacroable::same does not exist."
+                }
+            ]
+        },
+        {
+            "source": "macroLifecycleMatrix",
+            "events": [
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "same",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "first"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "TestMacroable",
+                    "name": "same",
+                    "expected": true
+                },
+                {
+                    "op": "has",
+                    "host": "TestMacroable",
+                    "name": "SAME",
+                    "expected": false
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "same",
+                    "definition": {
+                        "kind": "constant",
+                        "value": "second"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "same",
+                    "arguments": [],
+                    "expected": "second"
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "many",
+                    "definition": {
+                        "kind": "variadic"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "many",
+                    "arguments": [
+                        1,
+                        "two",
+                        null
+                    ],
+                    "expected": [
+                        1,
+                        "two",
+                        null
+                    ]
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "callable",
+                    "definition": {
+                        "kind": "invokable"
+                    }
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "callable",
+                    "arguments": [
+                        "value"
+                    ],
+                    "expected": "object:value"
+                },
+                {
+                    "op": "register",
+                    "host": "TestMacroable",
+                    "name": "nothing",
+                    "definition": {
+                        "kind": "null"
+                    }
+                },
+                {
+                    "op": "has",
+                    "host": "TestMacroable",
+                    "name": "nothing",
+                    "expected": false
+                },
+                {
+                    "op": "mixin",
+                    "host": "TestMacroable",
+                    "replace": false
+                },
+                {
+                    "op": "mixin",
+                    "host": "TestMacroable",
+                    "replace": true
+                },
+                {
+                    "op": "flush",
+                    "host": "TestMacroable"
+                },
+                {
+                    "op": "has",
+                    "host": "TestMacroable",
+                    "name": "same",
+                    "expected": false
+                },
+                {
+                    "op": "invoke",
+                    "host": "TestMacroable",
+                    "mode": "instance",
+                    "name": "same",
+                    "arguments": [],
+                    "error": "Method TestMacroable::same does not exist."
+                }
+            ]
+        }
+    ]
+}

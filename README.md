@@ -44,6 +44,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [HTTP requests](https://github.com/memarino92/LaravelDotnet/blob/main/docs/http.md) | Paths, segments, full URLs, query strings, and content negotiation |
 | [Uploaded-file validation](docs/file-validation.md) | Typed uploads, MIME/image/dimension/encoding and extension/size policies, defaults, application callbacks, SVG opt-in, nested file groups, and HTTP rejection |
 | [Validation](https://github.com/memarino92/LaravelDotnet/blob/main/docs/validation.md) | JSON rules, wildcard fields, message bags, and HTTP 422 responses |
+| [Macros and mixins](docs/macros.md) | Named extension callbacks, receiver contexts, protected mixin factories and per-host registries |
 | [Configuration and array helpers](https://github.com/memarino92/LaravelDotnet/blob/main/docs/configuration.md) | Typed configuration, dotted lookups, nested writes, and key selection |
 | [Cache and rate limiting](https://github.com/memarino92/LaravelDotnet/blob/main/docs/cache.md) | In-memory storage, expiration, locks, cache-aside callbacks, and request throttling |
 | [Events and pipelines](https://github.com/memarino92/LaravelDotnet/blob/main/docs/events-and-pipelines.md) | Listeners, subscribers, deferred events, and middleware pipelines |

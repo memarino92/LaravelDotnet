@@ -5,7 +5,7 @@ namespace LaravelDotnet.Support;
 
 public delegate void CollectionAccumulator<T>(ref T result, object? value, string key);
 
-public class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable, IJsonSerializable, IJsonable
+public partial class Collection : IReadOnlyCollection<KeyValuePair<string, object?>>, IArrayable, IJsonSerializable, IJsonable
 {
     private Dictionary<string, object?> items;
     private long? removedNumericFloor;

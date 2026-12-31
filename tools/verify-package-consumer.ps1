@@ -32,6 +32,13 @@ $project = Join-Path $projectDirectory 'Consumer.csproj'
 @'
 using LaravelDotnet.Validation;
 using Microsoft.AspNetCore.Http;
+Rule.Macro("packageLength", (Func<int, StringValidationRule>)(minimum => Rule.String().Min(minimum)));
+try
+{
+    var macroPolicy = new FileValidator(new Dictionary<string, object[]> { ["value"] = [Rule.InvokeMacro("packageLength", 3)!] });
+    if (!Rule.HasMacro("packageLength") || macroPolicy.Validate(new Dictionary<string, object?> { ["value"] = "x" }).Count != 1 || macroPolicy.Validate(new Dictionary<string, object?> { ["value"] = "long" }).Count != 0) throw new Exception("Packaged rule macros did not create their policy.");
+}
+finally { Rule.FlushMacros(); }
 var factoryPlan = Rule.Compile("rows.*", new[] { "distinct", "string" }, new Dictionary<string, object?> { ["rows.0"] = "a", ["rows.1"] = "b" });
 if (factoryPlan.Rules.Count != 2 || factoryPlan.ImplicitAttributes["rows.*"].Count != 2) throw new Exception("Packaged rule compilation lost wildcard associations.");
 var contentFactories = new FileValidator(new Dictionary<string, object[]> { ["roles"] = [Rule.Array(), Rule.Contains("editor"), Rule.DoesntContain("banned")] });
