@@ -82,3 +82,23 @@ Str.Headline("laravel_php");    // "Laravel Php"
 With multiple whitespace-delimited words, Headline titlecases those words. With a single word, it first splits at Unicode uppercase letters using `UcSplit`. It then replaces hyphens and underscores with spaces and removes empty and literal `"0"` segments, matching Laravel's array-filter behavior. Empty input returns an empty string; null input throws `ArgumentNullException`.
 
 The `string-titles` fixture replays both original Laravel methods, including the long title case, then adds Unicode, punctuation, sigma and zero-segment cases. The shared Unicode digest checks title casing in three contexts and uppercase splitting across every scalar. `UcSplit` uses the pinned PCRE uppercase-letter category.
+
+## Replacement and removal
+
+`Str.Replace(search, replacement, subject, caseSensitive: true)` and `Str.Remove(search, subject, caseSensitive: true)` accept scalar strings or iterable inputs:
+
+```csharp
+Str.Replace(new[] { "?1", "?2" }, new[] { "first", "second" }, "?1 ?2");
+Str.Remove(new[] { "o", "a" }, "Foobar"); // "Fbr"
+Str.Replace("ž", "X", "Žltý", caseSensitive: false); // "Xltý"
+```
+
+Search terms run sequentially, so a later term can replace text produced by an earlier term. A scalar replacement is reused for every term. A replacement iterable pairs with search terms by position; missing replacements mean empty strings. A scalar search with an iterable replacement throws `ArgumentException`. Empty search terms are ignored.
+
+Scalar subjects return strings. Iterable subjects return a string array for sequential numeric keys or a dictionary for named keys. Collection and traversable inputs are materialized once before replacement. Replacement values are literal text, including dollar signs and backslashes.
+
+Case-insensitive ASCII searches use PHP's ASCII-only matching and do not equate `s` with `ſ`. Non-ASCII searches in valid text use the pinned PCRE Unicode simple-case equivalences. Full case expansions such as `ß` versus `ss` are not matched. Any invalid UTF-16 string in a batch selects the ASCII fallback while preserving its original code units.
+
+`Str.ReplaceUtf8(searchBytes, replacementBytes, subjectBytes, caseSensitive)` handles scalar raw UTF-8 inputs and returns bytes. Valid case-insensitive inputs use the same Unicode behavior as the string API. If any input is malformed UTF-8, matching falls back to PHP's ASCII rules and preserves the raw bytes. Case-sensitive replacement is byte-oriented. This overload ports the original malformed-UTF-8 test without converting it to replacement characters.
+
+`tools/fixtures.ps1 -Suite string-replacement [-Check]` replays all original Replace/Remove methods, including invalid argument and raw byte cases, then checks scalar/array combinations and Unicode equivalences.
