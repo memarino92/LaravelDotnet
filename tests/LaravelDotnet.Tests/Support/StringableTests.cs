@@ -4,6 +4,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using LaravelDotnet.Support;
+using LaravelDotnet.Encryption;
 using Xunit;
 
 namespace LaravelDotnet.Tests.Support;
@@ -155,7 +156,18 @@ public sealed class StringableTests
                 }
             }
         }
-        Replay(fixture.RootElement.GetProperty("events"));
+        if (source == "testEncryptAndDecrypt")
+        {
+            var ivs = fixture.RootElement.GetProperty("events").EnumerateArray().Where(step => step.TryGetProperty("method", out var method) && method.GetString() == "encrypt").Select(step =>
+            {
+                using var payload = JsonDocument.Parse(Convert.FromBase64String(Encoding.ASCII.GetString(Bytes(step.GetProperty("result")))));
+                return payload.RootElement.GetProperty("iv").GetString()!;
+            }).ToArray();
+            var reference = new ReferenceEncrypter(ivs.Select(Convert.FromBase64String));
+            Crypt.WithEncrypter(reference, () => { Replay(fixture.RootElement.GetProperty("events")); return true; });
+            Assert.Equal(0, reference.Remaining);
+        }
+        else Replay(fixture.RootElement.GetProperty("events"));
         foreach (var check in callbackChecks) check();
     }
 
@@ -250,6 +262,17 @@ public sealed class StringableTests
         return Convert.ChangeType(value, target, CultureInfo.InvariantCulture);
     }
 
+    private sealed class ReferenceEncrypter(IEnumerable<byte[]> ivs) : IEncrypter
+    {
+        private readonly Encrypter inner = new("bbbbbbbbbbbbbbbb");
+        private readonly Queue<byte[]> pending = new(ivs);
+        internal int Remaining => pending.Count;
+        public string Encrypt(object? value, bool serialize = true) => inner.EncryptWithIv(value, serialize, pending.Dequeue());
+        public object? Decrypt(object? payload, bool unserialize = true) => inner.Decrypt(payload, unserialize);
+        public byte[] GetKey() => inner.GetKey();
+        public IReadOnlyList<byte[]> GetAllKeys() => inner.GetAllKeys();
+        public IReadOnlyList<byte[]> GetPreviousKeys() => inner.GetPreviousKeys();
+    }
     private sealed class RecordingMarkdownExtension : Markdig.IMarkdownExtension
     {
         internal bool Configured => ParserCalls > 0;

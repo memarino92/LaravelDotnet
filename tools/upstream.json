@@ -1232,7 +1232,11 @@
         "tests/Support/SupportStringableTest.php": "e42cf0ac2d853049b52e701523f4007835723cd811ad5ed25d8cafc51e525012",
         "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114",
         "src/Illuminate/Support/Str.php": "4b66dbc1fa0f7dbf44a452e31c0433e10ac731df3a190d45c5dd28fa8b827c79",
-        "tests/Support/Fixtures/StringableObjectStub.php": "54afa32724851ad8f35676cd2a95816480c19528ac7c56493f1705aedd42c843"
+        "tests/Support/Fixtures/StringableObjectStub.php": "54afa32724851ad8f35676cd2a95816480c19528ac7c56493f1705aedd42c843",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6"
+      },
+      "sourceNames": {
+        "src/Illuminate/Foundation/helpers.php": "FoundationHelpers.php"
       }
     },
     "stringable-splitting": {
@@ -1554,6 +1558,19 @@
       "files": {
         "tests/Support/SupportStringableTest.php": "e42cf0ac2d853049b52e701523f4007835723cd811ad5ed25d8cafc51e525012",
         "src/Illuminate/Support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114"
+      }
+    },
+    "encryption": {
+      "reference": true,
+      "exporter": "export-encryption.php",
+      "files": {
+        "src/Illuminate/Encryption/Encrypter.php": "2e901ab4ddf25eaa8ac64d70d54af4083903772f4308486eabd507044a929aac",
+        "tests/Encryption/EncrypterTest.php": "363cd2eb80a24d464014932f8c12de12f9e97232b91908c7006445e98bcc7b08",
+        "src/Illuminate/Contracts/Encryption/Encrypter.php": "8b042b5ccbb71bd75550f79478a4b7d4f1cb2397c45a4b41a1f4967675657ea6",
+        "src/Illuminate/Contracts/Encryption/StringEncrypter.php": "bb5bbf2b2f4029c61ba92c62383caa0ebc68babed62c3784b5faa6629c4d33fb"
+      },
+      "sourceNames": {
+        "src/Illuminate/Contracts/Encryption/Encrypter.php": "EncrypterContract.php"
       }
     }
   }

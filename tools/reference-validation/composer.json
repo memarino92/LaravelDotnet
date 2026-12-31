@@ -13,7 +13,8 @@
     "symfony/uid": "8.0.0",
     "ramsey/uuid": "4.10.0",
     "league/commonmark": "2.13.1",
-    "symfony/var-dumper": "8.2.3"
+    "symfony/var-dumper": "8.2.3",
+    "illuminate/encryption": "13.45.0"
   },
   "config": {
     "allow-plugins": false
