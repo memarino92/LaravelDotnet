@@ -113,6 +113,43 @@ public sealed class UriQueryString : IArrayable
         return strict && Arr.IsEmptyField(value) ? fallback : DataBoolean.Read(value) ?? (strict ? fallback : false);
     }
     public double Clamp(string key, double min, double max, double fallback = 0) => PhpNumber.ClampValue(Scalar(Get(key)), min, max, fallback);
+    public Guid? Uuid(string key) => DataIdentifiers.ReadUuid(Scalar(Get(key)), key);
+    public Ulid? Ulid(string key) => DataIdentifiers.ReadUlid(Scalar(Get(key)), key);
+    public T? Enum<T>(string key, T? fallback = null) where T : struct, Enum
+    {
+        return Enum(key, typeof(T), fallback) is T parsed ? parsed : null;
+    }
+    public T? Enum<T>(string key, Func<T?> fallback) where T : struct, Enum => Enum<T>(key) ?? fallback();
+    public object? Enum(string key, Type enumType, object? fallback = null)
+    {
+        ArgumentNullException.ThrowIfNull(enumType);
+        var value = Scalar(Get(key));
+        return (Arr.IsEmptyField(value) || !enumType.IsEnum ? null : DataEnums.Read(enumType, value)) ?? (fallback is Func<object?> factory ? factory() : fallback);
+    }
+    public Dictionary<string, T> Enums<T>(string key) where T : struct, Enum
+    {
+        return Enums(key, typeof(T)).ToDictionary(entry => entry.Key, entry => (T)(object)entry.Value, StringComparer.Ordinal);
+    }
+    public Dictionary<string, Enum> Enums(string key, Type enumType)
+    {
+        ArgumentNullException.ThrowIfNull(enumType);
+        var result = new Dictionary<string, Enum>(StringComparer.Ordinal);
+        if (!enumType.IsEnum || IsNotFilled(key)) return result;
+        foreach (var (name, item) in Array(key)) if (DataEnums.Read(enumType, Scalar(item)) is { } parsed) result[name] = parsed;
+        return result;
+    }
+    public object? WhenEnum<T>(string key, Func<T, object?> callback, Func<object?>? fallback = null) where T : struct, Enum
+    {
+        if (Enum<T>(key) is not { } parsed) return fallback is null ? this : fallback();
+        var result = callback(parsed);
+        return Arr.Truthy(result) ? result : this;
+    }
+    public object? WhenEnum(string key, Type enumType, Func<Enum, object?> callback, Func<object?>? fallback = null)
+    {
+        if (Enum(key, enumType) is not Enum parsed) return fallback is null ? this : fallback();
+        var result = callback(parsed);
+        return Arr.Truthy(result) ? result : this;
+    }
     public bool? BooleanOrElse(string key, Func<bool?> fallback, bool strict = false)
     {
         var missing = new object(); var value = Get(key, missing);

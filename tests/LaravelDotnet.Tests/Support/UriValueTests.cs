@@ -23,6 +23,7 @@ public sealed class UriValueTests
         JsonValueKind.False => false,
         JsonValueKind.Number => value.TryGetInt64(out var integer) ? (object)integer : value.GetDouble(),
         JsonValueKind.Object when value.GetProperty("type").GetString() == "array" => value.GetProperty("entries").EnumerateArray().ToDictionary(entry => entry.GetProperty("key").GetString()!, entry => Decode(entry.GetProperty("value")), StringComparer.Ordinal),
+        JsonValueKind.Object when value.GetProperty("type").GetString() == "enum" => System.Enum.Parse(UriQueryStringTests.ReferenceEnumType(value.GetProperty("class").GetString()!), value.GetProperty("name").GetString()!),
         _ => DecodeBytes(Convert.FromBase64String(value.GetProperty("raw").GetString()!)),
     };
     private static object DecodeBytes(byte[] value) { try { return new UTF8Encoding(false, true).GetString(value); } catch (DecoderFallbackException) { return value; } }
@@ -69,6 +70,16 @@ public sealed class UriValueTests
         if (expected.ValueKind is JsonValueKind.True or JsonValueKind.False) { Assert.Equal(expected.GetBoolean(), actual); return; }
         if (expected.ValueKind == JsonValueKind.Number) { Assert.Equal(expected.GetDouble(), Convert.ToDouble(actual, CultureInfo.InvariantCulture)); return; }
         var type = expected.GetProperty("type").GetString();
+        if (type is "uuid" or "ulid")
+        {
+            Assert.True(type == "uuid" ? actual is Guid : actual is Ulid);
+            Assert.Equal(expected.GetProperty("value").GetString(), actual!.ToString()); return;
+        }
+        if (type == "enum")
+        {
+            Assert.Equal(UriQueryStringTests.ReferenceEnumType(expected.GetProperty("class").GetString()!), actual!.GetType());
+            Assert.Equal(expected.GetProperty("name").GetString(), actual.ToString()); return;
+        }
         if (type == "uri-query") { Compare(JsonSerializer.SerializeToElement(new { type = "bytes", raw = expected.GetProperty("raw").GetString() }), Assert.IsType<UriQueryString>(actual).Value(), context); return; }
         if (type == "uri") { Snapshot(expected.GetProperty("snapshot"), Assert.IsAssignableFrom<UriValue>(actual)); return; }
         if (type is "bytes" or "stringable")
