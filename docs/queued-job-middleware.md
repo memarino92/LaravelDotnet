@@ -30,11 +30,11 @@ A successful short-circuit still allows automatic deletion. A stage that release
 
 ## Unique-job timing
 
-Ordinary `IShouldBeUnique` commands release their lock after middleware unless the job was released. `IShouldBeUniqueUntilProcessing` commands release immediately before the handler runs. If middleware short-circuits or throws before reaching the handler, a finalizer releases that lock unless the job was released. On later attempts, the until-processing lock is released only when a queueable command has a nonempty owner token. Lock acquisition remains part of pending dispatch.
+Ordinary `IShouldBeUnique` commands release their lock after middleware unless the job was released. `IShouldBeUniqueUntilProcessing` commands release immediately before the handler runs. If middleware short-circuits or throws before reaching the handler, a finalizer releases that lock unless the job was released. On later attempts, the until-processing lock is released only when a queueable command has a nonempty owner token. The failure callback skips until-processing locks, avoiding a second release after processing has started. Lock acquisition remains part of pending dispatch.
 
 ## Direct handler use and remaining contracts
 
-`CallQueuedHandler.CallAsync(job, snapshot)` runs a trusted `IQueueCommandSnapshot` against an existing `QueueJob`, independently of a queue driver. It propagates exceptions; the driver is responsible for failure events and callbacks. It accepts the managed snapshot abstraction rather than untrusted PHP serialized text.
+`CallQueuedHandler.CallAsync(job, snapshot)` runs a trusted `IQueueCommandSnapshot` against an existing `QueueJob`, independently of a queue driver. It propagates exceptions; the driver is responsible for failure events and callbacks. It accepts the managed snapshot abstraction rather than untrusted PHP serialized text. `FailedAsync(snapshot, error, job)` restores a fresh command, applies the failure-path unique-lock rule, attaches the optional context and awaits its `Failed` callback.
 
 This ports command restoration, middleware dispatch, mapped-handler context, unique-lock timing and deletion. Model-not-found handling, batch completion, chain dispatch and debounce supersession remain further handler contracts.
 

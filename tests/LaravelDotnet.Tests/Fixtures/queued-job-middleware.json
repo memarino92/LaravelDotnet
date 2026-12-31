@@ -1829,6 +1829,70 @@
                     "message": "middleware"
                 }
             ]
+        },
+        {
+            "source": "failure-callback-values",
+            "kind": "unique",
+            "mode": "throw",
+            "stages": [
+                "pass"
+            ],
+            "invokeFailure": true,
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "handle",
+                        "after:pass",
+                        "unique-release",
+                        "failed:work"
+                    ],
+                    "error": "LogicException",
+                    "message": "work"
+                }
+            ]
+        },
+        {
+            "source": "failure-callback-values",
+            "kind": "until-processing",
+            "mode": "throw",
+            "stages": [
+                "pass"
+            ],
+            "invokeFailure": true,
+            "observed": [
+                {
+                    "state": {
+                        "deleted": false,
+                        "released": false,
+                        "failed": false,
+                        "delay": null,
+                        "failedWith": null
+                    },
+                    "handled": null,
+                    "middlewareMatched": null,
+                    "dispatchMiddleware": false,
+                    "trace": [
+                        "before:pass",
+                        "unique-release",
+                        "handle",
+                        "after:pass",
+                        "failed:work"
+                    ],
+                    "error": "LogicException",
+                    "message": "work"
+                }
+            ]
         }
     ]
 }

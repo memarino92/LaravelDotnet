@@ -33,6 +33,7 @@ class MiddlewareCommand {
     use \Illuminate\Bus\Queueable,\Illuminate\Queue\InteractsWithQueue;
     public static $trace=[];public $providedStages=[];public $mode='handle';
     public function middleware(){return array_map(fn($stage)=>new OrderedMiddleware($stage),$this->providedStages);}
+    public function failed($error){self::$trace[]='failed:'.$error->getMessage();}
     public function handle(){self::$trace[]='handle';if($this->mode==='release')$this->release(10);if($this->mode==='fail')$this->fail('work');if($this->mode==='throw')throw new \LogicException('work');}
 }
 class UniqueMiddlewareCommand extends MiddlewareCommand implements \Illuminate\Contracts\Queue\ShouldBeUnique {}
@@ -65,6 +66,14 @@ foreach(['pass','stop','release','throw'] as $stage) {
     $handler=new ObservedHandler(new \Illuminate\Bus\Dispatcher($container),$container);$job=new \Illuminate\Queue\Jobs\FakeJob;$job->attempts=$attempts;
     try{$handler->call($job,['command'=>serialize($command)]);}catch(\Throwable){}
     $cases[]=['source'=>'unique-middleware-values','kind'=>$kind,'attempts'=>$attempts,'owner'=>$owner,'mode'=>'handle','stages'=>[$stage],'observed'=>$observed];
+}
+foreach(['unique'=>UniqueMiddlewareCommand::class,'until-processing'=>UntilProcessingMiddlewareCommand::class] as $kind=>$class) {
+    $observed=[];MiddlewareCommand::$trace=[];unset($_SERVER['__test.dispatchMiddleware']);$container=new \Illuminate\Container\Container;\Illuminate\Container\Container::setInstance($container);
+    $command=new $class;$command->mode='throw';$command->through([new OrderedMiddleware('pass')]);
+    $handler=new ObservedHandler(new \Illuminate\Bus\Dispatcher($container),$container);$job=new \Illuminate\Queue\Jobs\FakeJob;$data=['command'=>serialize($command)];
+    try{$handler->call($job,$data);}catch(\Throwable $error){$handler->failed($data,$error,'job-uuid',$job);}
+    $observed[0]['trace']=MiddlewareCommand::$trace;
+    $cases[]=['source'=>'failure-callback-values','kind'=>$kind,'mode'=>'throw','stages'=>['pass'],'invokeFailure'=>true,'observed'=>$observed];
 }
 \Illuminate\Container\Container::setInstance(null);
 file_put_contents($argv[2],json_encode(['originalMethods'=>$originalMethods,'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

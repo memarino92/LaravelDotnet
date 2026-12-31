@@ -44,6 +44,24 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         if (!job.IsReleased && !untilProcessing) ReleaseUnique();
         if (!job.IsDeletedOrReleased) job.Delete();
     }
+    public async ValueTask FailedAsync(IQueueCommandSnapshot snapshot, Exception? error, QueueJob? job = null)
+    {
+        ArgumentNullException.ThrowIfNull(snapshot);
+        var command = snapshot.Restore();
+        if (job is not null)
+        {
+            job.ResolvedJob = command;
+            if (command is IInteractsWithQueue aware) aware.Job = job;
+        }
+        if (command is IShouldBeUnique and not IShouldBeUniqueUntilProcessing)
+            services.GetRequiredService<IUniqueJobLock>().Release(command);
+        if (command.GetType().GetMethod("Failed", BindingFlags.Public | BindingFlags.Instance) is { } method)
+        {
+            var parameters = method.GetParameters(); var arguments = new object?[parameters.Length];
+            for (var index = 0; index < arguments.Length; index++) arguments[index] = index == 0 ? error : parameters[index].HasDefaultValue ? parameters[index].DefaultValue : throw new InvalidOperationException("Not enough queue handler arguments.");
+            await AwaitResult(Invoke(command, method, arguments)).ConfigureAwait(false);
+        }
+    }
     private static IEnumerable<object?> Middleware(object command)
     {
         if (command is IQueueMiddlewareProvider provider)
