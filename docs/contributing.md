@@ -26,6 +26,8 @@ String casing uses `unicode-casing` for the embedded runtime mappings and `strin
 
 `string-containment` replays the three original containment methods with their complete providers and exports Unicode/null/empty/generator combinations. Additional CLR tests verify short-circuit enumeration and iterator disposal.
 
+`string-word-initials` replays the original Initials and Ucwords methods. The shared `unicode-casing` fixture also pins PCRE's lowercase-letter categories and includes a Ucwords digest for every scalar with default and overlapping separators.
+
 `tools/fixtures.ps1 -Suite tappable [-Check]` and `-Suite conditionable` replay the pinned shared-helper test methods. Conditionable also exports the callback truthiness and return-value matrix. The typed proxy adaptations and CLR callable constraints are documented in [Tappable](tappable.md) and [Conditionable](conditionable.md).
 
 After the Release build, run `./tools/verify-package.ps1` to pack the library locally and verify that its license notices, corresponding-source archive, README, and NuGet license expression match the repository. It also builds and runs an isolated consumer restored from that package, checking content detection, native/database deployment and stream ownership. The manual GitHub workflow runs the same command. The HTTP component reference is [Symfony HttpFoundation](https://github.com/symfony/http-foundation/tree/aa167b1b33fb3dc934a7a5f88228a448ee483c2f).

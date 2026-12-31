@@ -1,0 +1,1577 @@
+{
+    "originalMethods": [
+        "testStringInitials",
+        "testUcwords"
+    ],
+    "originalAssertions": 15,
+    "cases": [
+        {
+            "method": "initials",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "jb"
+        },
+        {
+            "method": "initials",
+            "text": " james bond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "jb"
+        },
+        {
+            "method": "initials",
+            "text": "james  bond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "jb"
+        },
+        {
+            "method": "initials",
+            "text": "James Bond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "JB"
+        },
+        {
+            "method": "initials",
+            "text": "james bond",
+            "capitalize": true,
+            "separators": "",
+            "expected": "JB"
+        },
+        {
+            "method": "initials",
+            "text": "james bond loves laravel",
+            "capitalize": true,
+            "separators": "",
+            "expected": "JBLL"
+        },
+        {
+            "method": "initials",
+            "text": "\u2764 MULTIByte \u2606",
+            "capitalize": false,
+            "separators": "",
+            "expected": "\u2764M\u2606"
+        },
+        {
+            "method": "initials",
+            "text": "laravel\u00a0rocks!",
+            "capitalize": false,
+            "separators": "",
+            "expected": "lr"
+        },
+        {
+            "method": "initials",
+            "text": "laravel\u00a0rocks!",
+            "capitalize": true,
+            "separators": "",
+            "expected": "LR"
+        },
+        {
+            "method": "ucwords",
+            "text": "laravel",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "Laravel"
+        },
+        {
+            "method": "ucwords",
+            "text": "laravel framework",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "Laravel Framework"
+        },
+        {
+            "method": "ucwords",
+            "text": "laravel-framework",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "Laravel-Framework"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u043c\u0430\u043c\u0430",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "\u041c\u0430\u043c\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u043c\u0430\u043c\u0430 \u043c\u044b\u043b\u0430 \u0440\u0430\u043c\u0443",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "\u041c\u0430\u043c\u0430 \u041c\u044b\u043b\u0430 \u0420\u0430\u043c\u0443"
+        },
+        {
+            "method": "ucwords",
+            "text": "JJ watt",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "JJ Watt"
+        },
+        {
+            "method": "initials",
+            "text": "",
+            "capitalize": false,
+            "separators": "",
+            "expected": ""
+        },
+        {
+            "method": "initials",
+            "text": "",
+            "capitalize": true,
+            "separators": "",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": "-",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": "_",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": "a",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": "",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": ""
+        },
+        {
+            "method": "initials",
+            "text": " ",
+            "capitalize": false,
+            "separators": "",
+            "expected": ""
+        },
+        {
+            "method": "initials",
+            "text": " ",
+            "capitalize": true,
+            "separators": "",
+            "expected": ""
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": " "
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": "-",
+            "expected": " "
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": "_",
+            "expected": " "
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": "a",
+            "expected": " "
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": " "
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": " "
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": " "
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": " "
+        },
+        {
+            "method": "ucwords",
+            "text": " ",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": " "
+        },
+        {
+            "method": "initials",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "jb"
+        },
+        {
+            "method": "initials",
+            "text": "james bond",
+            "capitalize": true,
+            "separators": "",
+            "expected": "JB"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "James Bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "James bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "James bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "JaMes bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "JaMes bOnd"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "James bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "James bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "James bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james bond",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "James bond"
+        },
+        {
+            "method": "initials",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "",
+            "expected": "\u00df\ufb03"
+        },
+        {
+            "method": "initials",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": true,
+            "separators": "",
+            "expected": "SSFFI"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "SSeta FFIrst"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "SSeta \ufb03rst"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "SSeta \ufb03rst"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "SSeta \ufb03rst"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "SSeta \ufb03rst"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "SSeta \ufb03rst"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "SSeta \ufb03rst"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "SSeta \ufb03rst"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u00dfeta \ufb03rst",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "SSeta \ufb03rst"
+        },
+        {
+            "method": "initials",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "",
+            "expected": "\u01c6\u01c5"
+        },
+        {
+            "method": "initials",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": true,
+            "separators": "",
+            "expected": "\u01c4\u01c4"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u01c6uro \u01c5URO",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "\u01c4uro \u01c5URO"
+        },
+        {
+            "method": "initials",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "jb"
+        },
+        {
+            "method": "initials",
+            "text": "james\u00a0bond",
+            "capitalize": true,
+            "separators": "",
+            "expected": "JB"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "James\u00a0bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "James\u00a0bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "James\u00a0bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "JaMes\u00a0bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "JaMes\u00a0bOnd"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "James\u00a0bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "James\u00a0bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "James\u00a0bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u00a0bond",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "James\u00a0bond"
+        },
+        {
+            "method": "initials",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "jb"
+        },
+        {
+            "method": "initials",
+            "text": "james\u2028bond",
+            "capitalize": true,
+            "separators": "",
+            "expected": "JB"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "James\u2028bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "James\u2028bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "James\u2028bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "JaMes\u2028bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "JaMes\u2028bOnd"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "James\u2028bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "James\u2028bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "James\u2028bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u2028bond",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "James\u2028bond"
+        },
+        {
+            "method": "initials",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "jb"
+        },
+        {
+            "method": "initials",
+            "text": "james\u0085bond",
+            "capitalize": true,
+            "separators": "",
+            "expected": "JB"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "James\u0085bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "James\u0085bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "James\u0085bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "JaMes\u0085bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "JaMes\u0085bOnd"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "James\u0085bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "James\u0085bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "James\u0085bond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u0085bond",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "James\u0085bond"
+        },
+        {
+            "method": "initials",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "",
+            "expected": "j"
+        },
+        {
+            "method": "initials",
+            "text": "james\u001cbond",
+            "capitalize": true,
+            "separators": "",
+            "expected": "J"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "James\u001cbond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "James\u001cbond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "James\u001cbond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "JaMes\u001cbond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "JaMes\u001cbOnd"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "James\u001cbond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "James\u001cbond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "James\u001cbond"
+        },
+        {
+            "method": "ucwords",
+            "text": "james\u001cbond",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "James\u001cbond"
+        },
+        {
+            "method": "initials",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "",
+            "expected": "\ud801\udc28e"
+        },
+        {
+            "method": "initials",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": true,
+            "separators": "",
+            "expected": "\ud801\udc00E"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "\ud801\udc00word Emoji\ud83d\ude00"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "\ud801\udc00word emoji\ud83d\ude00"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "\ud801\udc00word emoji\ud83d\ude00"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "\ud801\udc00word emoji\ud83d\ude00"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "\ud801\udc00word emoji\ud83d\ude00"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "\ud801\udc00word emoji\ud83d\ude00"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "\ud801\udc00word emoji\ud83d\ude00"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "\ud801\udc00word emoji\ud83d\ude00"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud801\udc28word emoji\ud83d\ude00",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "\ud801\udc00word emoji\ud83d\ude00"
+        },
+        {
+            "method": "initials",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "",
+            "expected": "\ud83d\ude00n"
+        },
+        {
+            "method": "initials",
+            "text": "\ud83d\ude00 next",
+            "capitalize": true,
+            "separators": "",
+            "expected": "\ud83d\ude00N"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "\ud83d\ude00 Next"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "\ud83d\ude00 next"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "\ud83d\ude00 next"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "\ud83d\ude00 next"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "\ud83d\ude00 next"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "\ud83d\ude00 next"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "\ud83d\ude00 next"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "\ud83d\ude00 next"
+        },
+        {
+            "method": "ucwords",
+            "text": "\ud83d\ude00 next",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "\ud83d\ude00 next"
+        },
+        {
+            "method": "initials",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "",
+            "expected": "f"
+        },
+        {
+            "method": "initials",
+            "text": "foo-bar_baz",
+            "capitalize": true,
+            "separators": "",
+            "expected": "F"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "Foo-bar_baz"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "Foo-Bar_baz"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "Foo-bar_Baz"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "Foo-baR_baZ"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "Foo-bAr_bAz"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "Foo-bar_baz"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "Foo-bar_baz"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "Foo-bar_baz"
+        },
+        {
+            "method": "ucwords",
+            "text": "foo-bar_baz",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "Foo-bar_baz"
+        },
+        {
+            "method": "initials",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "",
+            "expected": "a"
+        },
+        {
+            "method": "initials",
+            "text": "aaa",
+            "capitalize": true,
+            "separators": "",
+            "expected": "A"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "Aaa"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "Aaa"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "Aaa"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "AaA"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "AaA"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "Aaa"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "Aaa"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "Aaa"
+        },
+        {
+            "method": "ucwords",
+            "text": "aaa",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "Aaa"
+        },
+        {
+            "method": "initials",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "",
+            "expected": "a"
+        },
+        {
+            "method": "initials",
+            "text": "aabaca",
+            "capitalize": true,
+            "separators": "",
+            "expected": "A"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "Aabaca"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "Aabaca"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "Aabaca"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "AaBaCa"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "AaBaCa"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "Aabaca"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "Aabaca"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "Aabaca"
+        },
+        {
+            "method": "ucwords",
+            "text": "aabaca",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "Aabaca"
+        },
+        {
+            "method": "initials",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "",
+            "expected": "1"
+        },
+        {
+            "method": "initials",
+            "text": "1lower",
+            "capitalize": true,
+            "separators": "",
+            "expected": "1"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "1lower"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "1lower"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "1lower"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "1lower"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "1lower"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "1lower"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "1lower"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "1lower"
+        },
+        {
+            "method": "ucwords",
+            "text": "1lower",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "1lower"
+        },
+        {
+            "method": "initials",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "",
+            "expected": "a"
+        },
+        {
+            "method": "initials",
+            "text": "a\u0000b",
+            "capitalize": true,
+            "separators": "",
+            "expected": "A"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "A\u0000b"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "A\u0000b"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "A\u0000b"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "A\u0000b"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "A\u0000b"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "A\u0000b"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "A\u0000b"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "A\u0000B"
+        },
+        {
+            "method": "ucwords",
+            "text": "a\u0000b",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "A\u0000b"
+        },
+        {
+            "method": "initials",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "",
+            "expected": "\u03bc\u043c"
+        },
+        {
+            "method": "initials",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": true,
+            "separators": "",
+            "expected": "\u039c\u041c"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u041c\u044b\u043b\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u03bc\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "\u039c\u03b1\u03bc\u03b1 \u043c\u044b\u043b\u0430"
+        },
+        {
+            "method": "initials",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "",
+            "expected": "\u0130i"
+        },
+        {
+            "method": "initials",
+            "text": "\u0130stanbul izmir",
+            "capitalize": true,
+            "separators": "",
+            "expected": "\u0130I"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "\u0130stanbul Izmir"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "\u0130stanbul izmir"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "\u0130stanbul izmir"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "\u0130staNbul izmir"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "\u0130staNbUl izmir"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "\u0130stanbul izmir"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "\u0130stanbul izmir"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "\u0130stanbul izmir"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u0130stanbul izmir",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "\u0130stanbul izmir"
+        },
+        {
+            "method": "initials",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "",
+            "expected": "\u2764"
+        },
+        {
+            "method": "initials",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": true,
+            "separators": "",
+            "expected": "\u2764"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": " \t\r\n\f\u000b",
+            "expected": "\u2764multi\u2606byte"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "-",
+            "expected": "\u2764multi\u2606byte"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "_",
+            "expected": "\u2764multi\u2606byte"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "a",
+            "expected": "\u2764multi\u2606byte"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "ab",
+            "expected": "\u2764multi\u2606bYte"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "\ud83d\ude00",
+            "expected": "\u2764multi\u2606byte"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "\u2764\u2606",
+            "expected": "\u2764Multi\u2606Byte"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "\u0000",
+            "expected": "\u2764multi\u2606byte"
+        },
+        {
+            "method": "ucwords",
+            "text": "\u2764multi\u2606byte",
+            "capitalize": false,
+            "separators": "\u01c6",
+            "expected": "\u2764multi\u2606byte"
+        }
+    ]
+}

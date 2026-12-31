@@ -29,16 +29,19 @@ public sealed class StringCasingTests
         using var source = typeof(Str).Assembly.GetManifestResourceStream("LaravelDotnet.Support.UnicodeCasing")!;
         using var reference = JsonDocument.Parse(source);
         using var digest = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        using var wordDigest = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         var count = 0;
         for (var code = 0; code <= 0x10ffff; code++)
         {
             if (code is >= 0xd800 and <= 0xdfff) continue;
             var text = new Rune(code).ToString();
             digest.AppendData(Encoding.UTF8.GetBytes(Str.Lower(text) + "\0" + Str.Upper(text) + "\0" + Str.Lcfirst(text) + "\0" + Str.Ucfirst(text) + "\0" + Str.Lower("A" + text + "Σ") + "\0" + Str.Lower("AΣ" + text + "A") + "\0"));
+            wordDigest.AppendData(Encoding.UTF8.GetBytes(Str.Ucwords(text) + "\0" + Str.Ucwords("a" + text + "a", "a") + "\0"));
             count++;
         }
         Assert.Equal(reference.RootElement.GetProperty("scalarCount").GetInt32(), count);
         Assert.Equal(reference.RootElement.GetProperty("sha256").GetString(), Convert.ToHexStringLower(digest.GetHashAndReset()));
+        Assert.Equal(reference.RootElement.GetProperty("wordSha256").GetString(), Convert.ToHexStringLower(wordDigest.GetHashAndReset()));
     }
 
     [Fact]

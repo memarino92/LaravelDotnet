@@ -44,3 +44,11 @@ Str.DoesntContain("Taylor", "missing"); // true
 Arrays, dictionaries (values), collections and lazy iterables are supported. Enumeration stops at the first decisive result and disposes the enumerator. A null haystack returns false for containment; `Contains` does not enumerate its needles in that case. `ContainsAll` still visits its first needle before returning false, matching Laravel. Null scalar needles mean an empty needle set for `Contains`; `ContainsAll` rejects null or scalar needle inputs.
 
 Case-insensitive matching lowercases the complete haystack and each needle with pinned mbstring behavior, then compares ordinally. This preserves PHP's contextual casing behavior; it does not equate every pair of Unicode case-fold variants. `tools/fixtures.ps1 -Suite string-containment [-Check]` replays all three original methods and their data providers, then checks null/empty, Unicode and generator cases.
+
+## Word initials and capitalization
+
+`Str.Initials(value, capitalize: false)` takes the first Unicode scalar of each whitespace-delimited word. Set `capitalize: true` to uppercase the resulting initials with the pinned Unicode mappings. Uppercasing can expand a single initial, so `Initials("ßeta ﬃrst", true)` returns `SSFFI`.
+
+`Str.Ucwords(value, separators: " \t\r\n\f\v")` uppercases lowercase letters at the beginning of the string or immediately following a separator scalar. It preserves the remaining text and separator characters. Unlike `Ucfirst`, it uses full uppercasing, so `Ucwords("ßeta")` returns `SSeta`. It only transforms characters in PCRE's pinned lowercase-letter category. Custom separator matches follow Laravel's non-overlapping pattern behavior, including separators that are themselves lowercase letters.
+
+Empty input returns an empty string. Null inputs throw `ArgumentNullException`; null or empty Ucwords separators are rejected. The `string-word-initials` fixture replays both original Laravel methods and a multilingual/custom-separator matrix. The Unicode digest additionally checks Ucwords with default and overlapping separators across every valid Unicode scalar.
