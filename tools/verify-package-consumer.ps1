@@ -42,6 +42,26 @@ using LaravelDotnet.Queue;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+static RegisteredQueueCommandCodec PackagedCodec() => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedBatchedCommand>("packaged-batched-v1");
+if (args.Length == 2 && (args[0] == "--prepare-durable-batch" || args[0] == "--finish-durable-batch"))
+{
+    using var batchDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); batchDb.Open();
+    using var batchServices = new ServiceCollection().AddLaravelBatches().AddLaravelDatabaseQueue(_ => batchDb, _ => PackagedCodec()).AddScoped<IBatchRepository>(provider => new SqliteBatchRepository(batchDb, services: provider)).BuildServiceProvider(validateScopes: true); using var batchScope = batchServices.CreateScope(); var batchProvider = batchScope.ServiceProvider;
+    batchProvider.GetRequiredService<BatchCallbackRegistry>().Register("packaged-batch-done", (Action<Batch>)(_ => PackagedDurableCommand.Trace.Add("batch-done")));
+    var batchWorker = batchProvider.GetRequiredService<Worker>(); var batchQueue = (DatabaseQueue)batchProvider.GetRequiredService<QueueManager>().Connection();
+    if (args[0] == "--prepare-durable-batch")
+    {
+        await batchWorker.RunNextJobAsync("database", "batch-root", new WorkerOptions { Sleep = 0 });
+        using var optionsQuery = batchDb.CreateCommand(); optionsQuery.CommandText = "SELECT options FROM job_batches"; var storedOptions = System.Text.Encoding.UTF8.GetString((byte[])optionsQuery.ExecuteScalar()!);
+        if (batchQueue.TotalSize() != 2 || !storedOptions.Contains("laraveldotnet.chain.resume.v1") || storedOptions.Contains("managed-batch:") || PackagedDurableCommand.Trace.Count != 0) throw new Exception("Durable batch preparation lost persisted continuation state.");
+    }
+    else
+    {
+        await batchWorker.DaemonAsync("database", "batch-work", new WorkerOptions { StopWhenEmpty = true, Sleep = 0, Memory = 0, Timeout = 0, MaxJobs = 10 });
+        if (batchWorker.JobsProcessed != 3 || batchQueue.TotalSize() != 0 || !PackagedDurableCommand.Trace.SequenceEqual(new[] { "batch-one", "batch-two", "batch-done", "after-batch" }) || !batchProvider.GetRequiredService<IBatchRepository>().Get().Single().Finished()) throw new Exception("A fresh process could not resume the persisted batch chain.");
+    }
+    return;
+}
 if (args.Length == 1 && args[0] == "--worker-kill")
 {
     using var killServices = new ServiceCollection().AddLaravelQueues().BuildServiceProvider(validateScopes: true); using var killScope = killServices.CreateScope();
@@ -63,10 +83,10 @@ if (args.Length == 1 && args[0] == "--worker-timeout")
 if (args.Length == 2 && args[0] == "--restore-durable-command")
 {
     using var durableDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); durableDb.Open();
-    var durableQueue = new DatabaseQueue(durableDb, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1"));
+    var durableQueue = new DatabaseQueue(durableDb, codec: PackagedCodec());
     var durableJob = durableQueue.Pop() ?? throw new Exception("A fresh process could not reserve the durable command.");
     if (durableJob.Payload["job"] as string != "LaravelDotnet.Queue.CallQueuedHandler@CallAsync") throw new Exception("The packaged durable command lost its handler marker.");
-    using var durableServices = new ServiceCollection().AddLaravelDatabaseQueue(_ => durableDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1")).BuildServiceProvider(validateScopes: true); using var durableScope = durableServices.CreateScope();
+    using var durableServices = new ServiceCollection().AddLaravelDatabaseQueue(_ => durableDb, _ => PackagedCodec()).BuildServiceProvider(validateScopes: true); using var durableScope = durableServices.CreateScope();
     var durableWorker = durableScope.ServiceProvider.GetRequiredService<Worker>(); await durableWorker.ProcessAsync("database", durableJob);
     await durableWorker.DaemonAsync("database", "follow", new WorkerOptions { StopWhenEmpty = true, Sleep = 0, Memory = 0, Timeout = 0, MaxJobs = 5 });
     if (!PackagedDurableCommand.Trace.SequenceEqual(new[] { "persisted", "second", "third" }) || durableWorker.JobsProcessed != 2 || durableQueue.TotalSize() != 1) throw new Exception("A fresh process could not restore/advance/delete the durable chain.");
@@ -81,7 +101,7 @@ if (args.Length == 2 && args[0] == "--restore-durable-command")
     {
         using (var durableDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + durablePath + ";Pooling=False"))
         {
-            durableDb.Open(); var durableQueue = new DatabaseQueue(durableDb, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1")); durableQueue.CreateRepository();
+            durableDb.Open(); var durableQueue = new DatabaseQueue(durableDb, codec: PackagedCodec()); durableQueue.CreateRepository();
             var durableHead = new PackagedDurableCommand { Message = "persisted" }; durableHead.AllOnConnection("database").AllOnQueue("follow").Chain(new object[] { new PackagedDurableCommand { Message = "second" }, new PackagedDurableCommand { Message = "third" } });
             durableQueue.PushCommand(durableHead);
             var failureHead = new PackagedDurableCommand { Message = "failure-first", ChainCatchCallbacks = new Delegate[] { ChainCatchCallback.Named("package-chain-failure") } };
@@ -92,6 +112,20 @@ if (args.Length == 2 && args[0] == "--restore-durable-command")
         using var child = System.Diagnostics.Process.Start(childInfo) ?? throw new Exception("Could not start durable command consumer.");
         if (!child.WaitForExit(30000)) { child.Kill(entireProcessTree: true); child.WaitForExit(); throw new Exception("Durable command consumer timed out."); }
         if (child.ExitCode != 0) throw new Exception("Durable command consumer failed in a fresh process.");
+        using (var batchDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + durablePath + ";Pooling=False"))
+        {
+            batchDb.Open(); new SqliteBatchRepository(batchDb).CreateRepository(); using var producerServices = new ServiceCollection().BuildServiceProvider();
+            var pending = new PendingBatch(producerServices, new object[] { new PackagedBatchedCommand { Message = "batch-one" }, new PackagedBatchedCommand { Message = "batch-two" } }).WithName("persisted batch").Then(BatchCallback.Named("packaged-batch-done"));
+            var wrapper = new ChainedBatch(pending); wrapper.AllOnConnection("database").AllOnQueue("batch-work").Chain(new object[] { new PackagedDurableCommand { Message = "after-batch" } });
+            new DatabaseQueue(batchDb, codec: PackagedCodec()).PushCommand(wrapper, "batch-root");
+        }
+        foreach (var batchPhase in new[] { "--prepare-durable-batch", "--finish-durable-batch" })
+        {
+            var batchInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true }; batchInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); batchInfo.ArgumentList.Add(batchPhase); batchInfo.ArgumentList.Add(durablePath);
+            using var batchChild = System.Diagnostics.Process.Start(batchInfo) ?? throw new Exception("Could not start durable batch consumer.");
+            if (!batchChild.WaitForExit(30000)) { batchChild.Kill(entireProcessTree: true); batchChild.WaitForExit(); throw new Exception("Durable batch consumer timed out."); }
+            if (batchChild.ExitCode != 0) throw new Exception("Durable batch consumer failed in a fresh process.");
+        }
     }
     finally { if (File.Exists(durablePath)) File.Delete(durablePath); }
 }
@@ -228,7 +262,7 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var deferredDatabaseQueue = new DatabaseQueue(queuedModelsDb, dispatchAfterCommit: true); var databaseTransactionManager = new LaravelDotnet.Database.DatabaseTransactions(queuedModelsDb);
         databaseTransactionManager.Transaction(_ => { if (deferredDatabaseQueue.Push("AfterCommitHandler") != null || deferredDatabaseQueue.TotalSize() != 0) throw new Exception("Packaged database queue inserted before commit."); return 0; });
         var committedDatabaseJob = deferredDatabaseQueue.Pop() ?? throw new Exception("Packaged database queue lost its committed submission."); committedDatabaseJob.Delete();
-        using var registeredQueues = new ServiceCollection().AddLaravelDatabaseQueue(_ => queuedModelsDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedInterruptibleCommand>("interruptible"), table: "registered_jobs").BuildServiceProvider(validateScopes: true);
+        using var registeredQueues = new ServiceCollection().AddLaravelDatabaseQueue(_ => queuedModelsDb, _ => PackagedCodec().RegisterJson<PackagedInterruptibleCommand>("interruptible"), table: "registered_jobs").BuildServiceProvider(validateScopes: true);
         using var registeredQueueScope = registeredQueues.CreateScope(); var registeredQueueManager = registeredQueueScope.ServiceProvider.GetRequiredService<QueueManager>();
         var registeredDatabaseQueue = (DatabaseQueue)registeredQueueManager.Connection(); registeredDatabaseQueue.CreateRepository();
         registeredQueueManager.Pause("database", "emails"); registeredQueueManager.PauseAll(); registeredQueueManager.ResumeAll();
@@ -631,6 +665,7 @@ sealed class PackagedBusCommand { }
 sealed class PackagedBlockingCommand : IShouldQueue, IInterruptible { public PackagedBlockingCommand() { } public void Handle() => Thread.Sleep(System.Threading.Timeout.Infinite); public void Interrupted(int signal) { Console.WriteLine($"signal:{signal}"); Console.Out.Flush(); } }
 sealed class PackagedInterruptibleCommand : IShouldQueue, IInterruptible { public PackagedInterruptibleCommand() { } public static int? Signal; public void Handle(Worker worker) => worker.NotifyJobOfSignal(15); public void Interrupted(int signal) => Signal = signal; }
 sealed class PackagedFailingChainCommand : Queueable, IShouldQueue { public PackagedFailingChainCommand() { } public static bool Caught, FailedCalled; public void Handle() => throw new InvalidOperationException("chain-failure"); public void Failed(Exception? error) { if (!Caught) throw new Exception("The Failed hook ran before its catch callback."); FailedCalled = true; } }
+sealed class PackagedBatchedCommand : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue { public PackagedBatchedCommand() { } public string Message { get; set; } = ""; public string? BatchId { get; set; } [System.Text.Json.Serialization.JsonIgnore] public BatchFake? FakeBatch { get; set; } [System.Text.Json.Serialization.JsonIgnore] public QueueJob? Job { get; set; } public void Handle() => PackagedDurableCommand.Trace.Add(Message); }
 sealed class PackagedDurableCommand : Queueable, IShouldQueue { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public static List<string> Trace = new(); public void Handle() { Observed = Message; Trace.Add(Message); } }
 sealed class PackagedNamedWorkerHandler { public PackagedNamedWorkerHandler() { } public static string? Observed; public void Fire(QueueJob job, object? data) { Observed = ((IReadOnlyDictionary<string, object?>)data!)["value"] as string; job.Delete(); } }
 sealed class PackagedBusDependency { public string Value => "handled"; }

@@ -26,7 +26,7 @@ Delegate submissions through PushCommand, LaterCommand and BulkCommands are wrap
 
 New object payloads identify their handler as `LaravelDotnet.Queue.CallQueuedHandler@CallAsync`. RestoreCommand also accepts the previous `LaravelDotnet.Queue.Command` marker so already persisted registered-schema payloads remain readable. This compatibility does not convert process-local diagnostic snapshot bodies into durable schemas.
 
-See [database queue transactions](database-queue.md#transactions-and-after-commit-submission) for after-commit submission. Built-in durable representations for arbitrary closures, model identifiers and batch callback graphs remain further port work. Applications can supply explicit schemas where appropriate; the default JSON registration does not claim Laravel's PHP serialization format or complete SerializesModels parity.
+See [database queue transactions](database-queue.md#transactions-and-after-commit-submission) for after-commit submission. Built-in durable representations for arbitrary closures and automatically captured model identifiers remain further port work. Chained batches and named callback graphs are supported as described below. Applications can supply explicit schemas where appropriate; the default JSON registration does not claim Laravel's PHP serialization format or complete SerializesModels parity.
 
 ## Durable chains
 
@@ -49,4 +49,14 @@ provider.GetRequiredService<BusDispatcher>().Chain(new object[] { first, second 
 
 Handler factories must resolve scoped services from the supplied consuming provider. The stored callback placeholder captures only its name. For direct calls outside a worker, supply that provider to Queueable.InvokeChainCatchCallbacks(error, provider); invoking a named placeholder without a provider fails explicitly. The separate-process package check also verifies a later job's failure invokes its inherited named callback before Failed and prevents the remaining chain from executing.
 
-ChainedBatch forwards inherited named catch callbacks using its runtime service provider. A disallowed batch failure invokes the chain callback and prevents continuation; an allowed failure continues without invoking that chain callback. Durable representations for complete pending-batch graphs remain separate work.
+ChainedBatch forwards inherited named catch callbacks using its runtime service provider. A disallowed batch failure invokes the chain callback and prevents continuation; an allowed failure continues without invoking that chain callback. Registered schemas now provide a built-in representation for chained batches with registered jobs and named callbacks.
+
+## Durable batches
+
+ChainedBatch uses the built-in `laraveldotnet.chained-batch-v1` alias when an application has not supplied its own schema for that type. Register every application job type; the wrapper, nested batches and arrays of chained batch jobs are encoded by the framework. The built-in representation preserves batch name, options, batch ID, jobs and queue/chain state. The reserved alias cannot be assigned to another schema. Applications can still register ChainedBatch under their own alias with a custom contract.
+
+Batch options use PhpBatchOptionsSerializer and stable BatchCallback.Named references. Unnamed delegates require an explicit application representation and fail before insertion with the default codec. Internal continuation and chain-catch handlers use reserved `laraveldotnet.chain.*.v1` callback names and persist their state in batch options; they do not capture a service provider or depend on a process-local snapshot token. Consumers need AddLaravelBatches, a batch repository and queue connection configuration. IQueueCommandCodecProvider exposes a transport's codec so a later worker can decode the continuation using that connection; DatabaseQueue implements it. An explicitly registered IQueueCommandCodec can serve standalone consumers.
+
+The batch repository and database queue share the tracked connection transaction. Counter changes and inserts roll back together, nested savepoints preserve outer work, and after-commit job submissions run only after the enclosing transaction commits. Explicit repository rollback aborts its complete repository transaction unit.
+
+All 34 original JobChainingTest worker/integration methods now execute against Laravel's SQLite queue/daemon and replay through CLR workers. Together with the nine original builder methods, all 43 methods in that class are covered. Package verification separately starts one child to persist a batch's jobs and continuation, exits it, then starts another child to finish the batch and execute the remaining chain.

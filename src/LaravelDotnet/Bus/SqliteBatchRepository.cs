@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using LaravelDotnet.Encryption;
+using LaravelDotnet.Database;
 using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Bus;
@@ -136,28 +137,31 @@ public sealed class SqliteBatchRepository : IPrunableBatchRepository
             return total;
         }
     }
+    private sealed class RepositoryRollback : Exception { }
     public T Transaction<T>(Func<T> callback)
     {
         ArgumentNullException.ThrowIfNull(callback);
         lock (gate)
         {
-            if (transaction is not null)
+            if (transaction is not null) return DatabaseTransactions.WithSavepoint(transaction, callback);
+            T result = default!;
+            try
             {
-                var active = transaction; var savepoint = "batch_" + Guid.NewGuid().ToString("N"); active.Save(savepoint);
-                try { var result = callback(); if (!rolledBack) active.Release(savepoint); return result; }
-                catch { if (!rolledBack) { active.Rollback(savepoint); active.Release(savepoint); } throw; }
+                return DatabaseTransactions.Execute(connection, null, active =>
+                {
+                    transaction = active; rolledBack = false;
+                    try { result = callback(); if (rolledBack) throw new RepositoryRollback(); return result; }
+                    finally { transaction = null; rolledBack = false; }
+                });
             }
-            using var owned = connection.BeginTransaction(); transaction = owned; rolledBack = false;
-            try { var result = callback(); if (!rolledBack) owned.Commit(); return result; }
-            catch { if (!rolledBack) owned.Rollback(); throw; }
-            finally { transaction = null; rolledBack = false; }
+            catch (RepositoryRollback) { return result; }
         }
     }
-    public void RollBack() { lock (gate) { if (transaction is not null && !rolledBack) { transaction.Rollback(); rolledBack = true; } } }
+    public void RollBack() { lock (gate) { if (transaction is not null) rolledBack = true; } }
     private DbCommand Command(string sql, params (string Name, object? Value)[] values)
     {
         if (rolledBack) throw new InvalidOperationException("The batch transaction has been rolled back.");
-        var command = connection.CreateCommand(); command.Transaction = transaction; command.CommandText = sql;
+        var command = connection.CreateCommand(); command.Transaction = transaction ?? DatabaseTransactions.CurrentTransaction(connection); command.CommandText = sql;
         foreach (var (name, value) in values) { var parameter = command.CreateParameter(); parameter.ParameterName = name; parameter.Value = value ?? DBNull.Value; command.Parameters.Add(parameter); }
         return command;
     }

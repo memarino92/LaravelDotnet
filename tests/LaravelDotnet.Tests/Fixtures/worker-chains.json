@@ -1,8 +1,6 @@
 {
     "reference": "Original integration methods; SQLite schema/application/CLI setup adapter; production queue, dispatcher and daemon worker; original assertions execute before recording",
     "remainingMethods": [
-        "testChainJobsCanBePrependedBatch",
-        "testChainJobsCanBeAppendedBatch",
         "testChainCanBeAppended",
         "testChainCanBeAppendedWithInitialJob",
         "testChainRemovesFalsy",
@@ -10,18 +8,224 @@
         "testChainCanBePrepended",
         "testChainCanBePrependedWithInitialJob",
         "testChainPrependRemovesFalsy",
-        "testBatchCanBeAddedToChain",
-        "testBatchInChainUsesCorrectQueue",
-        "testDynamicBatchCanBeAddedToChain",
-        "testChainBatchChain",
-        "testChainBatchChainBatch",
-        "testBatchCatchCallbacks",
-        "testChainBatchFailureAllowed",
-        "testChainBatchFailureNotAllowed",
         "testChainConditionable",
         "testBatchConditionable"
     ],
     "cases": [
+        {
+            "source": "testChainJobsCanBePrependedBatch",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "j1",
+                        "b1",
+                        "b2",
+                        "j2"
+                    ]
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testChainJobsCanBeAppendedBatch",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "j1",
+                        "j2",
+                        "b1",
+                        "b2"
+                    ]
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testBatchCanBeAddedToChain",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "c1",
+                        "c2",
+                        "b1",
+                        "b2",
+                        "b3",
+                        "b4",
+                        "c3"
+                    ]
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testBatchInChainUsesCorrectQueue",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "c1",
+                        "c2",
+                        "b1",
+                        "b2",
+                        "b3",
+                        "b4",
+                        "c3"
+                    ]
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testDynamicBatchCanBeAddedToChain",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "c1",
+                        "c2",
+                        "b1",
+                        "b2",
+                        "b3",
+                        "b4",
+                        "b2-0",
+                        "b2-1",
+                        "b2-2",
+                        "b2-3",
+                        "c3"
+                    ]
+                ],
+                [
+                    "count",
+                    11
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testChainBatchChain",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "c1",
+                        "c2",
+                        "bc1",
+                        "b1",
+                        "b2",
+                        "b3",
+                        "b4",
+                        "bc2",
+                        "b2-0",
+                        "b2-1",
+                        "b2-2",
+                        "b2-3",
+                        "c3"
+                    ]
+                ],
+                [
+                    "count",
+                    13
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testChainBatchChainBatch",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "c1",
+                        "c2",
+                        "bc1",
+                        "b1",
+                        "b2",
+                        "b3",
+                        "b4",
+                        "bc2",
+                        "b2-0",
+                        "b2-1",
+                        "b2-2",
+                        "b2-3",
+                        "bb1",
+                        "bb2",
+                        "c3"
+                    ]
+                ],
+                [
+                    "count",
+                    15
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testBatchCatchCallbacks",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "c1",
+                        "c2"
+                    ]
+                ],
+                [
+                    "equals",
+                    [
+                        "batch failed",
+                        "chain failed"
+                    ]
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testChainBatchFailureAllowed",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "c1",
+                        "c2",
+                        "b1",
+                        "b3",
+                        "c3"
+                    ]
+                ],
+                [
+                    "equals",
+                    [
+                        "batch failed"
+                    ]
+                ]
+            ],
+            "phase": "batches"
+        },
+        {
+            "source": "testChainBatchFailureNotAllowed",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        "c1",
+                        "c2",
+                        "b1",
+                        "b3"
+                    ]
+                ],
+                [
+                    "equals",
+                    [
+                        "batch failed",
+                        "chain failed"
+                    ]
+                ]
+            ],
+            "phase": "batches"
+        },
         {
             "source": "testCatchCallbackIsCalledOnFailure",
             "assertions": [
