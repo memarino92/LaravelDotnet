@@ -1,8 +1,6 @@
 {
-    "reference": "Original database queue inspection tests with native SQLite",
-    "remainingMethods": [
-        "testPushProperlyPushesJobOntoDatabase"
-    ],
+    "reference": "All original database queue integration methods and provider cases with native SQLite",
+    "remainingMethods": [],
     "cases": [
         {
             "source": "testAvailableAndUnReservedJobsArePopped",
@@ -127,6 +125,108 @@
                     "expected-job-uuid"
                 ]
             ]
+        },
+        {
+            "source": "testPushProperlyPushesJobOntoDatabase",
+            "assertions": [
+                [
+                    "same",
+                    "00000000-0000-4000-8000-000000000001"
+                ],
+                [
+                    "contains",
+                    "MyTestJob"
+                ],
+                [
+                    "contains",
+                    "CallQueuedHandler"
+                ],
+                [
+                    "same",
+                    "default"
+                ],
+                [
+                    "equal",
+                    0
+                ],
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "numeric",
+                    true
+                ]
+            ],
+            "variant": "object"
+        },
+        {
+            "source": "testPushProperlyPushesJobOntoDatabase",
+            "assertions": [
+                [
+                    "same",
+                    "00000000-0000-4000-8000-000000000001"
+                ],
+                [
+                    "contains",
+                    "Closure"
+                ],
+                [
+                    "contains",
+                    "CallQueuedHandler"
+                ],
+                [
+                    "same",
+                    "default"
+                ],
+                [
+                    "equal",
+                    0
+                ],
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "numeric",
+                    true
+                ]
+            ],
+            "variant": "closure"
+        },
+        {
+            "source": "testPushProperlyPushesJobOntoDatabase",
+            "assertions": [
+                [
+                    "same",
+                    "00000000-0000-4000-8000-000000000001"
+                ],
+                [
+                    "contains",
+                    "foo"
+                ],
+                [
+                    "contains",
+                    "foo"
+                ],
+                [
+                    "same",
+                    "default"
+                ],
+                [
+                    "equal",
+                    0
+                ],
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "numeric",
+                    true
+                ]
+            ],
+            "variant": "handler"
         },
         {
             "source": "testDelayedPushProperlyPushesJobOntoDatabase",

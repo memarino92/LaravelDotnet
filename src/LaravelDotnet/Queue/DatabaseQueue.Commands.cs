@@ -5,8 +5,8 @@ namespace LaravelDotnet.Queue;
 
 public partial class DatabaseQueue
 {
-    public long? PushCommand(object command, string? queue = null) => command is string handler ? Push(handler, "", queue) : EnqueueCommand(command, queue, null);
-    public long? LaterCommand(object delay, object command, string? queue = null) => command is string handler ? Later(delay, handler, "", queue) : EnqueueCommand(command, queue, delay);
+    public long? PushCommand(object command, string? queue = null) => command is string handler ? Push(handler, "", queue) : EnqueueCommand(Queueable.AsCommand(command), queue, null);
+    public long? LaterCommand(object delay, object command, string? queue = null) => command is string handler ? Later(delay, handler, "", queue) : EnqueueCommand(Queueable.AsCommand(command), queue, delay);
     object? IQueue.Push(object command, string? queue) => PushCommand(command, queue);
     object? IQueue.Later(object delay, object command, string? queue) => LaterCommand(delay, command, queue);
     void IQueue.Bulk(IReadOnlyList<object> commands, string? queue) => BulkCommands(commands, queue);
@@ -15,7 +15,7 @@ public partial class DatabaseQueue
     {
         ArgumentNullException.ThrowIfNull(commands); var name = GetQueue(queue);
         var immediate = new List<object>(); var deferred = new List<object>(); var canDefer = CanDefer;
-        foreach (var command in commands) { if (canDefer && ShouldDefer(command)) deferred.Add(command); else immediate.Add(command); }
+        foreach (var value in commands) { var command = Queueable.AsCommand(value); if (canDefer && ShouldDefer(command)) deferred.Add(command); else immediate.Add(command); }
         (string Payload, object? Delay) Prepare(object command)
         {
             var delay = command is string ? null : QueueConfiguration.Delay(command);
@@ -43,7 +43,7 @@ public partial class DatabaseQueue
     public IQueueCommandSnapshot RestoreCommand(DatabaseJob job)
     {
         using var json = JsonDocument.Parse(job.RawBody);
-        if (json.RootElement.GetProperty("job").GetString() != "LaravelDotnet.Queue.Command") throw new InvalidOperationException("This payload does not contain an encoded CLR command.");
+        if (json.RootElement.GetProperty("job").GetString() is not ("LaravelDotnet.Queue.Command" or "LaravelDotnet.Queue.CallQueuedHandler@CallAsync")) throw new InvalidOperationException("This payload does not contain an encoded CLR command.");
         return RequireCodec().Decode(json.RootElement.GetProperty("data").GetProperty("command").GetString()!);
     }
     private IQueueCommandCodec RequireCodec() => codec ?? throw new InvalidOperationException("Object database queue submission requires an IQueueCommandCodec with registered durable schemas.");
@@ -59,7 +59,7 @@ public partial class DatabaseQueue
         var data = new Dictionary<string, object?> { ["commandName"] = type.FullName, ["command"] = command, ["batchId"] = Read("BatchId") };
         var payload = new Dictionary<string, object?> {
             ["uuid"] = UuidFactory(), ["displayName"] = type.GetMethod("DisplayName", Type.EmptyTypes)?.Invoke(command, null) ?? type.FullName,
-            ["job"] = "LaravelDotnet.Queue.Command", ["maxTries"] = QueueConfiguration.Tries(command), ["maxExceptions"] = QueueConfiguration.MaxExceptions(command),
+            ["job"] = "LaravelDotnet.Queue.CallQueuedHandler@CallAsync", ["maxTries"] = QueueConfiguration.Tries(command), ["maxExceptions"] = QueueConfiguration.MaxExceptions(command),
             ["failOnTimeout"] = QueueConfiguration.FailOnTimeout(command) ?? false, ["countCrashesAsExceptions"] = QueueConfiguration.CountCrashesAsExceptions(command) ?? false,
             ["backoff"] = FormatBackoff(QueueConfiguration.Backoff(command)), ["timeout"] = QueueConfiguration.Timeout(command), ["retryUntil"] = Read("RetryUntil"),
             ["deleteWhenMissingModels"] = QueueConfiguration.DeleteWhenMissingModels(command) ?? false,
