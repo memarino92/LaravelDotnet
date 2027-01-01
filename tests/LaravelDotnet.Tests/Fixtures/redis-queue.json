@@ -621,6 +621,39 @@
             }
         }
     ],
+    "backoffPolicies": [
+        {
+            "payload": {
+                "delay": 7
+            },
+            "backoff": 7
+        },
+        {
+            "payload": {
+                "backoff": null,
+                "delay": 7
+            },
+            "backoff": 7
+        },
+        {
+            "payload": {
+                "backoff": 0,
+                "delay": 7
+            },
+            "backoff": 0
+        },
+        {
+            "payload": {
+                "backoff": "2,4",
+                "delay": 7
+            },
+            "backoff": "2,4"
+        },
+        {
+            "payload": {},
+            "backoff": null
+        }
+    ],
     "lua": {
         "size": "return redis.call('llen', KEYS[1]) + redis.call('zcard', KEYS[2]) + redis.call('zcard', KEYS[3])",
         "push": "-- Push the job onto the queue...\nredis.call('rpush', KEYS[1], ARGV[1])\n-- Push a notification onto the \"notify\" queue...\nredis.call('rpush', KEYS[2], 1)",

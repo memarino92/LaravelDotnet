@@ -70,5 +70,11 @@ foreach([['attempts'=>0,'id'=>'example'],['attempts'=>4,'id'=>null],[],['attempt
     $jobPolicies[]=['input'=>$payload,'job'=>redisObservation($job)];
 }
 preg_match_all('/^    public function (test\w+)\(/m',file_get_contents($argv[1].'/RedisQueueTest.php'),$integration);
+$backoffPolicies=[];
+foreach([['delay'=>7],['backoff'=>null,'delay'=>7],['backoff'=>0,'delay'=>7],['backoff'=>'2,4','delay'=>7],[]]as$payload){
+    $raw=json_encode((object)$payload,JSON_THROW_ON_ERROR);
+    $job=new \Illuminate\Queue\Jobs\RedisJob(new \Illuminate\Container\Container,new RedisQueueBoundary,$raw,$raw,'redis','emails');
+    $backoffPolicies[]=['payload'=>(object)$payload,'backoff'=>$job->backoff()];
+}
 $lua=[];foreach(['size','push','bulkPush','later','pop','release','migrateExpiredJobs','clear']as$method)$lua[$method]=\Illuminate\Queue\LuaScripts::$method();
-file_put_contents($argv[2],json_encode(['reference'=>'Original Redis queue key/cluster discovery and Redis job unit methods execute unchanged with strict configured service boundaries; the real extension-gated scan case remains explicit when unavailable. Native job metadata policies and exact Lua source supplement the originals. The separate redis-queue-integration fixture executes real-server integration methods; the source inventory here is not an in-memory substitute.','cases'=>$cases,'remainingMethods'=>$remaining,'jobs'=>$jobPolicies,'lua'=>$lua,'integrationMethods'=>$integration[1],'integrationFixture'=>'redis-queue-integration.json'],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2],json_encode(['reference'=>'Original Redis queue key/cluster discovery and Redis job unit methods execute unchanged with strict configured service boundaries; the real extension-gated scan case remains explicit when unavailable. Native job metadata policies and exact Lua source supplement the originals. The separate redis-queue-integration fixture executes real-server integration methods; the source inventory here is not an in-memory substitute.','cases'=>$cases,'remainingMethods'=>$remaining,'jobs'=>$jobPolicies,'backoffPolicies'=>$backoffPolicies,'lua'=>$lua,'integrationMethods'=>$integration[1],'integrationFixture'=>'redis-queue-integration.json'],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

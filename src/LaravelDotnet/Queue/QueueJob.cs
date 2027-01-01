@@ -21,7 +21,7 @@ public class QueueJob
     internal QueueJob(Dictionary<string, object?> payload, string rawBody, string? connection, Action<Exception?> failed, Action<JobFailed> dispatchFailed)
     { this.payload = payload; RawBody = rawBody; ConnectionName = connection; this.failed = failed; this.dispatchFailed = dispatchFailed; }
     protected QueueJob() : this(new(), "", null, _ => { }, _ => { }) { }
-    public virtual object? Backoff => payload.GetValueOrDefault("backoff") ?? payload.GetValueOrDefault("delay");
+    public virtual object? Backoff => Payload.GetValueOrDefault("backoff") ?? Payload.GetValueOrDefault("delay");
     public virtual string Id => "";
     public virtual string? Uuid => Payload.GetValueOrDefault("uuid") is { } value ? DataString.Read(value, false) : null;
     public virtual string? Queue => "sync";

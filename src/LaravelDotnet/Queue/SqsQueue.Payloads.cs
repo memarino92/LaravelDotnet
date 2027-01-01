@@ -49,6 +49,7 @@ public sealed partial class SqsQueue
             if (QueueCommandEncryption.ShouldEncrypt(command) && services?.GetService<LaravelDotnet.Encryption.IEncrypter>() is { } encrypter) { encoded["command"] = encrypter.Encrypt(snapshot.Body); encoded["commandEncrypted"] = true; }
             payload["data"] = encoded;
         }
+        payload["delay"] = delay is null ? null : SecondsUntil(delay);
         return JsonSerializer.Serialize(payload);
     }
     private string? FormatBackoff(object? value) => value is null ? null : string.Join(",", (value is IEnumerable values && value is not string ? values.Cast<object?>() : [value])

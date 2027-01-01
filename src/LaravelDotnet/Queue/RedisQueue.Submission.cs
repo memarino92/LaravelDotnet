@@ -34,7 +34,7 @@ public sealed partial class RedisQueue
     }
     private string? Enqueue(object command, object? data, string? queue, object? delay)
     {
-        var payload = CreatePayload(command, data, queue);
+        var payload = CreatePayload(command, data, queue, delay);
         if (!ShouldDefer(command)) return Send(command, payload, queue, delay);
         RegisterRollback(command); return (string?)transactions!.AddCallback(() => Send(command, payload, queue, delay));
     }
@@ -59,7 +59,7 @@ public sealed partial class RedisQueue
         {
             var command = Queueable.AsCommand(value); var delay = command is string ? null : QueueConfiguration.Delay(command);
             if (transaction is null && (delay is not null || ShouldDefer(command))) { Enqueue(command, data, queue, delay); continue; }
-            var payload = CreatePayload(command, data, queue);
+            var payload = CreatePayload(command, data, queue, delay);
             if (!ShouldDefer(command)) QueueCommand(command, payload, delay);
             else
             {

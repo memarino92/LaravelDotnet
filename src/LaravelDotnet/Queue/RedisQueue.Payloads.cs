@@ -13,7 +13,7 @@ public sealed partial class RedisQueue
     public object? GetJobExpiration(object command) => QueueConfiguration.Expiration(command, time);
     private static object? Read(object value, string name) => value.GetType().GetProperty(name, BindingFlags.Public | BindingFlags.Instance)?.GetValue(value)
         ?? value.GetType().GetField(name, BindingFlags.Public | BindingFlags.Instance)?.GetValue(value);
-    private string CreatePayload(object command, object? data, string? queue)
+    private string CreatePayload(object command, object? data, string? queue, object? delay = null)
     {
         var payload = new Dictionary<string, object?>
         {
@@ -40,6 +40,7 @@ public sealed partial class RedisQueue
             payload["data"] = encoded;
         }
         payload["id"] = IdFactory(); payload["attempts"] = 0;
+        payload["delay"] = delay is null ? null : SecondsUntil(delay);
         return JsonSerializer.Serialize(payload);
     }
     private string? Backoff(object? value) => value is null ? null : string.Join(",", (value is IEnumerable values && value is not string ? values.Cast<object?>() : [value])

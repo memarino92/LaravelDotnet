@@ -39,7 +39,6 @@ public sealed class SqsJob : QueueJob
         try { using var document = JsonDocument.Parse(message.Body); var pointer = document.RootElement.ValueKind == JsonValueKind.Object && document.RootElement.TryGetProperty("@pointer", out var field) && field.ValueKind == JsonValueKind.String ? field.GetString() : null; return Arr.Truthy(pointer) ? pointer : null; }
         catch (JsonException) { return null; }
     }
-    public override object? Backoff => Payload.GetValueOrDefault("backoff");
     public override Dictionary<string, object?> Payload
     {
         get { using var document = JsonDocument.Parse(RawBody); return document.RootElement.EnumerateObject().ToDictionary(property => property.Name, property => Read(property.Value), StringComparer.Ordinal); }

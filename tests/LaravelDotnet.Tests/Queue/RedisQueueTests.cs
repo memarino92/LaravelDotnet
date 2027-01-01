@@ -24,6 +24,47 @@ public sealed class RedisQueueTests : IDisposable
     private RedisQueue Queue(int? retryAfter = 60, bool cluster = false, int migrationBatch = -1) => new(connection, new() { Prefix = prefix, RetryAfter = retryAfter, Cluster = cluster, MigrationBatchSize = migrationBatch }, clock: clock);
     private static string Raw(string id, int attempts = 0) => JsonSerializer.Serialize(new { id, attempts, uuid = id, job = "handler", data = new[] { "data" }, createdAt = 1767225600 });
 
+    // Pinned Queue::createPayload appends delay after payload hooks; Job::backoff falls back to it.
+    [Fact]
+    public void BackoffPoliciesReplayPinnedNativeJobs()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "redis-queue.json")));
+        var queue = Queue();
+        foreach (var row in fixture.RootElement.GetProperty("backoffPolicies").EnumerateArray())
+        {
+            var body = row.GetProperty("payload").GetRawText();
+            var job = new RedisJob(queue, body, body, "emails", "redis", null);
+            Assert.True(JsonNode.DeepEquals(JsonNode.Parse(row.GetProperty("backoff").GetRawText()), JsonSerializer.SerializeToNode(job.Backoff)));
+        }
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SubmissionPayloadDelaySurvivesReservationAndProvidesRetryBackoff(bool command)
+    {
+        var queue = new RedisQueue(connection, new() { Prefix = prefix, Cluster = false },
+            codec: new RegisteredQueueCommandCodec().RegisterJson<Command>("command"), clock: clock);
+        object[] delays = [0, 5, clock.Now.AddSeconds(12), TimeSpan.FromSeconds(9)];
+        long[] expected = [0, 5, 12, 9];
+        for (var index = 0; index < delays.Length; index++)
+        {
+            var name = "delay-" + index;
+            if (command) queue.LaterCommand(delays[index], new Command(), name);
+            else queue.Later(delays[index], "handler", null, name);
+            var payload = Assert.Single(queue.DelayedJobs(name)).Payload;
+            Assert.Equal(expected[index], payload.GetProperty("delay").GetInt64());
+        }
+        if (command) queue.PushCommand(new Command(), "immediate"); else queue.Push("handler", null, "immediate");
+        Assert.Equal(JsonValueKind.Null, Assert.Single(queue.PendingJobs("immediate")).Payload.GetProperty("delay").ValueKind);
+        clock.Now = clock.Now.AddSeconds(20);
+        for (var index = 0; index < delays.Length; index++)
+        {
+            var job = Assert.IsType<RedisJob>(queue.Pop("delay-" + index));
+            Assert.Equal(expected[index], job.Backoff); job.Delete();
+        }
+    }
+
     [Fact]
     public void RawDeliveryPreservesReservedBodyAcrossReleaseRetryAndDelete()
     {
@@ -222,6 +263,18 @@ public sealed class RedisQueueTests : IDisposable
         queue.PushRaw(Raw("secondary"), "low"); Assert.NotNull(await queue.PopAsync("low", 1)); Assert.Null(await queue.PopAsync("high", 0));
         await Assert.ThrowsAsync<InvalidOperationException>(() => queue.PopAsync("high")); Assert.True(connection.IsConnected);
     }
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void BulkPayloadRetainsEachCommandsDelay(bool cluster)
+    {
+        var queue = new RedisQueue(connection, new() { Prefix = prefix, Cluster = cluster },
+            codec: new RegisteredQueueCommandCodec().RegisterJson<DelayedCommand>("delayed"), clock: clock);
+        queue.BulkCommands([new DelayedCommand(), new DelayedCommand().WithDelay(6)]);
+        Assert.Equal(JsonValueKind.Null, Assert.Single(queue.PendingJobs()).Payload.GetProperty("delay").ValueKind);
+        Assert.Equal(6, Assert.Single(queue.DelayedJobs()).Payload.GetProperty("delay").GetInt64());
+    }
+    public sealed class DelayedCommand : Queueable, IShouldQueue { public void Handle() { } }
     public sealed class NamedHandler { public List<(QueueJob Job, object? Data)> Calls { get; } = []; public void Fire(QueueJob job, object? data) => Calls.Add((job, data)); }
     public sealed class Command : IShouldQueue { public int Value { get; set; } public void Handle(Trace trace) => trace.Values.Add(Value); }
     private sealed class Clock : TimeProvider { public DateTimeOffset Now = DateTimeOffset.FromUnixTimeSeconds(1767225600); public override DateTimeOffset GetUtcNow() => Now; }
