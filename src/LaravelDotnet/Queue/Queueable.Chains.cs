@@ -34,12 +34,13 @@ public abstract partial class Queueable
     }
     public void InvokeChainCatchCallbacks(Exception? error, IServiceProvider? services = null)
     {
-        foreach (var callback in ChainCatchCallbacks)
-        {
-            var handler = callback.GetInvocationList().Length == 1 && callback.Target is NamedChainCatchCallback named && callback.Method.Name == nameof(NamedChainCatchCallback.Invoke)
-                ? (services ?? throw new InvalidOperationException("A named chain catch callback requires the consuming service provider.")).GetRequiredService<IChainCatchCallbackRegistry>().Resolve(named.Name, services!) : callback;
-            BatchCallbacks.InvokeAndWait(handler, [error]);
-        }
+        foreach (var callback in ChainCatchCallbacks) InvokeChainCatchCallback(callback, error, services);
+    }
+    internal static void InvokeChainCatchCallback(Delegate callback, Exception? error, IServiceProvider? services)
+    {
+        var handler = callback.GetInvocationList().Length == 1 && callback.Target is NamedChainCatchCallback named && callback.Method.Name == nameof(NamedChainCatchCallback.Invoke)
+            ? (services ?? throw new InvalidOperationException("A named chain catch callback requires the consuming service provider.")).GetRequiredService<IChainCatchCallbackRegistry>().Resolve(named.Name, services!) : callback;
+        BatchCallbacks.InvokeAndWait(handler, [error]);
     }
 }
 
@@ -79,7 +80,7 @@ public sealed class ChainedBatch : Queueable, IShouldQueue, IBatchable, IInterac
         var pending = new PendingBatch(services, Jobs) { Name = Name, Options = Arr.CopyMap(Options) };
         if (Arr.Truthy(Queue)) pending.OnQueue(Queue); if (Arr.Truthy(Connection)) pending.OnConnection(Connection!);
         foreach (var callback in ChainCatchCallbacks)
-            pending.Catch((Action<Batch, Exception?>)((batch, error) => { if (!batch.AllowsFailures()) BatchCallbacks.InvokeAndWait(callback, [error]); }));
+            pending.Catch((Action<Batch, Exception?>)((batch, error) => { if (!batch.AllowsFailures()) InvokeChainCatchCallback(callback, error, batch.RuntimeServices); }));
         if (Chained.Length > 0)
         {
             // The remainder is dispatched by the batch's final callback rather than this wrapper's queue completion.

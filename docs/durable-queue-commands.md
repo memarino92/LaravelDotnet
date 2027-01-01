@@ -48,3 +48,5 @@ provider.GetRequiredService<BusDispatcher>().Chain(new object[] { first, second 
 ```
 
 Handler factories must resolve scoped services from the supplied consuming provider. The stored callback placeholder captures only its name. For direct calls outside a worker, supply that provider to Queueable.InvokeChainCatchCallbacks(error, provider); invoking a named placeholder without a provider fails explicitly. The separate-process package check also verifies a later job's failure invokes its inherited named callback before Failed and prevents the remaining chain from executing.
+
+ChainedBatch forwards inherited named catch callbacks using its runtime service provider. A disallowed batch failure invokes the chain callback and prevents continuation; an allowed failure continues without invoking that chain callback. Durable representations for complete pending-batch graphs remain separate work.
