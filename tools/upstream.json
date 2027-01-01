@@ -2914,6 +2914,34 @@
         "illuminate/queue/LuaScripts.php": "03eee69516a812adf5b7d8a8e42e6148ff88be392be150510e235fadca2c394e",
         "predis/predis/src/Client.php": "be93ae1b3b27f4758ecc1658f6601f3b2db131b9ffee1e47c0b38911c4f2f2a8"
       }
+    },
+    "beanstalkd-queue": {
+      "reference": true,
+      "exporter": "export-beanstalkd-queue.php",
+      "files": {
+        "tests/Queue/Fixtures/TestSyncJob.php": "93abc012fea70bbf43f95c1c2306469145a181299ddda5871ae3479b1b025d7e",
+        "src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php": "542403f6869a61e8b6b3c62ac239979a2f26c0cd3f32b0fc3c0f214aa49bf8cb",
+        "src/Illuminate/Foundation/Providers/FoundationServiceProvider.php": "3998bda507e5d54d9970a949eb316a521243517993216dc2436d7800bad424be",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+        "src/Illuminate/Foundation/Application.php": "4c683e86c637701502ac7dbcbc0b1d8e692e522cf9bb1509518a793666da0f70",
+        "tests/Queue/QueueBeanstalkdQueueTest.php": "a82d9b843f47fb048b21cae80ce43c7204f02a9af599f03144ab752860f8a575",
+        "tests/Queue/QueueBeanstalkdJobTest.php": "21f6ec8cbb2d6c90cae71c9bcca24ff7428638eb31a54dafccd268de8d6a45dc"
+      },
+      "installedFiles": {
+        "illuminate/queue/BeanstalkdQueue.php": "88b9271b58d62f01cb5b8be2dadbfd73e46dc513323c788ac506ec090b435801",
+        "illuminate/queue/Jobs/BeanstalkdJob.php": "2999ff875b64d92f3e5dbf96389757e34fa33cd275a52c0739497ab4a859b13b",
+        "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "pda/pheanstalk/src/Pheanstalk.php": "fc28802af6ab9a7bbcb5fb892a4fa0d9f3c71f8def00221eb5f3ad97ea7d1aae",
+        "pda/pheanstalk/src/Values/Job.php": "dcf677279b85a068bacf07fca9635b336b497e63ef4a51a8c4f61212275ad865",
+        "pda/pheanstalk/src/Values/JobId.php": "4d0c1c9d42f8e0b36e03f573006fce564afe6e8111023a4218031b63eb672a46",
+        "pda/pheanstalk/src/Values/TubeName.php": "87d05811e3484ba7d5469a43e934066b511c812127e8bfa9a09194769e77a20d",
+        "pda/pheanstalk/src/Values/TubeList.php": "fa872363d8b420e31a28dd974ab593b0c98ceb4d3aadb4b50d0f2fae58a6a890",
+        "pda/pheanstalk/src/Contract/JobIdInterface.php": "329c42b140151207293b21434b6e5aac5f0b6e780a7e4e1afccfc1a539b75fb3"
+      }
     }
   }
 }

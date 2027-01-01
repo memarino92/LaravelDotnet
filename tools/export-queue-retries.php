@@ -53,6 +53,7 @@ class RetryAssertions {
     public function assertSame($expected,$actual) { if($expected!==$actual)throw new \RuntimeException('Original assertSame failed.');RetryTrace::$assertions[]=['same',$actual]; }
     public function assertTrue($actual) { if($actual!==true)throw new \RuntimeException('Original assertTrue failed.');RetryTrace::$assertions[]=['true',$actual]; }
     public function assertCount($expected,$actual) { if(count($actual)!==$expected)throw new \RuntimeException('Original assertCount failed.');RetryTrace::$assertions[]=['count',$expected]; }
+    public function assertInstanceOf($expected,$actual) { if(!$actual instanceof $expected)throw new \RuntimeException('Original instance assertion failed.');RetryTrace::$assertions[]=['instance',class_basename($actual)]; }
     public function assertStringContainsString($needle,$actual) { if(!str_contains($actual,$needle))throw new \RuntimeException('Original contains assertion failed: '.$needle);RetryTrace::$assertions[]=['contains',$needle]; }
     public function assertStringNotContainsString($needle,$actual) { if(str_contains($actual,$needle))throw new \RuntimeException('Original not-contains assertion failed: '.$needle);RetryTrace::$assertions[]=['notContains',$needle]; }
     public function assertMatchesRegularExpression($pattern,$actual) { if(preg_match($pattern,$actual)!==1)throw new \RuntimeException('Original output regex assertion failed.');RetryTrace::$assertions[]=['regex',$pattern]; }
