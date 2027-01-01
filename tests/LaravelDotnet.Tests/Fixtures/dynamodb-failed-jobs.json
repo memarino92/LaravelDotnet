@@ -1,0 +1,244 @@
+{
+    "reference": "All original DynamoDbFailedJobProviderTest methods with actual pinned AWS SDK and MockHandler; UUID/time factories and test-namespace time() are deterministic; exception text normalized after original assertions; extra sequence observation normalizes numeric collection keys",
+    "remainingMethods": [],
+    "cases": [
+        {
+            "source": "testCanProperlyLogFailedJob",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "TableName": "table",
+                        "Item": {
+                            "application": {
+                                "S": "application"
+                            },
+                            "uuid": {
+                                "S": "00000000-0000-4000-8000-000000000001"
+                            },
+                            "connection": {
+                                "S": "connection"
+                            },
+                            "queue": {
+                                "S": "queue"
+                            },
+                            "payload": {
+                                "S": "{\"uuid\":\"00000000-0000-4000-8000-000000000001\"}"
+                            },
+                            "exception": {
+                                "S": "<exception>"
+                            },
+                            "failed_at": {
+                                "N": "1767225600"
+                            },
+                            "expires_at": {
+                                "N": "1767830400"
+                            }
+                        }
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testCanRetrieveAllFailedJobs",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        {
+                            "id": "uuid",
+                            "connection": "connection",
+                            "queue": "queue",
+                            "payload": "payload",
+                            "exception": "exception",
+                            "failed_at": "2026-01-01T00:00:00+0000"
+                        }
+                    ]
+                ],
+                [
+                    "equals",
+                    {
+                        "TableName": "table",
+                        "Select": "ALL_ATTRIBUTES",
+                        "KeyConditionExpression": "application = :application",
+                        "ExpressionAttributeValues": {
+                            ":application": {
+                                "S": "application"
+                            }
+                        },
+                        "ScanIndexForward": false
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testASingleJobCanBeFound",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "id": "uuid",
+                        "connection": "connection",
+                        "queue": "queue",
+                        "payload": "payload",
+                        "exception": "exception",
+                        "failed_at": "2026-01-01T00:00:00+0000"
+                    }
+                ],
+                [
+                    "equals",
+                    {
+                        "TableName": "table",
+                        "Key": {
+                            "application": {
+                                "S": "application"
+                            },
+                            "uuid": {
+                                "S": "id"
+                            }
+                        }
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testNullIsReturnedIfJobNotFound",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "TableName": "table",
+                        "Key": {
+                            "application": {
+                                "S": "application"
+                            },
+                            "uuid": {
+                                "S": "id"
+                            }
+                        }
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeDeleted",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "TableName": "table",
+                        "Key": {
+                            "application": {
+                                "S": "application"
+                            },
+                            "uuid": {
+                                "S": "id"
+                            }
+                        }
+                    }
+                ]
+            ]
+        }
+    ],
+    "edges": {
+        "items": [
+            {
+                "uuid": {
+                    "S": "old"
+                },
+                "connection": {
+                    "S": "connection"
+                },
+                "queue": {
+                    "S": "01"
+                },
+                "payload": {
+                    "S": "payload"
+                },
+                "exception": {
+                    "S": "exception"
+                },
+                "failed_at": {
+                    "N": "99"
+                }
+            },
+            {
+                "uuid": {
+                    "S": "new"
+                },
+                "connection": {
+                    "S": "connection"
+                },
+                "queue": {
+                    "S": "1"
+                },
+                "payload": {
+                    "S": "payload"
+                },
+                "exception": {
+                    "S": "exception"
+                },
+                "failed_at": {
+                    "N": "1.0e2"
+                }
+            },
+            {
+                "uuid": {
+                    "S": "tie"
+                },
+                "connection": {
+                    "S": "connection"
+                },
+                "queue": {
+                    "S": "other"
+                },
+                "payload": {
+                    "S": "payload"
+                },
+                "exception": {
+                    "S": "exception"
+                },
+                "failed_at": {
+                    "N": "100"
+                }
+            }
+        ],
+        "ordered": [
+            {
+                "id": "new",
+                "connection": "connection",
+                "queue": "1",
+                "payload": "payload",
+                "exception": "exception",
+                "failed_at": "1970-01-01T00:01:40+0000"
+            },
+            {
+                "id": "tie",
+                "connection": "connection",
+                "queue": "other",
+                "payload": "payload",
+                "exception": "exception",
+                "failed_at": "1970-01-01T00:01:40+0000"
+            },
+            {
+                "id": "old",
+                "connection": "connection",
+                "queue": "01",
+                "payload": "payload",
+                "exception": "exception",
+                "failed_at": "1970-01-01T00:01:39+0000"
+            }
+        ],
+        "ids": [
+            "new",
+            "old"
+        ],
+        "flushMessage": "DynamoDb failed job storage may not be flushed. Please use DynamoDb's TTL features on your expires_at attribute.",
+        "countable": false,
+        "prunable": false
+    }
+}

@@ -16,6 +16,10 @@
         "file": {
             "countable": true,
             "prunable": true
+        },
+        "dynamodb": {
+            "countable": false,
+            "prunable": false
         }
     },
     "null": {

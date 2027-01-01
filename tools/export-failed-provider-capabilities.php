@@ -5,7 +5,7 @@ if(PHP_VERSION!=='8.4.29')throw new \RuntimeException('Pinned PHP required.');
 $manifest=json_decode(file_get_contents(__DIR__.'/upstream.json'),true,flags:JSON_THROW_ON_ERROR);
 foreach($manifest['fixtures']['failed-provider-capabilities']['installedFiles']as$file=>$hash)if(hash_file('sha256',__DIR__.'/reference-validation/vendor/'.$file)!==$hash)throw new \RuntimeException('Pinned source changed: '.$file);
 $capabilities=[];
-foreach(['null'=>\Illuminate\Queue\Failed\NullFailedJobProvider::class,'database'=>\Illuminate\Queue\Failed\DatabaseFailedJobProvider::class,'uuid'=>\Illuminate\Queue\Failed\DatabaseUuidFailedJobProvider::class,'file'=>\Illuminate\Queue\Failed\FileFailedJobProvider::class]as$kind=>$class)
+foreach(['null'=>\Illuminate\Queue\Failed\NullFailedJobProvider::class,'database'=>\Illuminate\Queue\Failed\DatabaseFailedJobProvider::class,'uuid'=>\Illuminate\Queue\Failed\DatabaseUuidFailedJobProvider::class,'file'=>\Illuminate\Queue\Failed\FileFailedJobProvider::class,'dynamodb'=>\Illuminate\Queue\Failed\DynamoDbFailedJobProvider::class]as$kind=>$class)
  $capabilities[$kind]=['countable'=>is_a($class,\Illuminate\Queue\Failed\CountableFailedJobProvider::class,true),'prunable'=>is_a($class,\Illuminate\Queue\Failed\PrunableFailedJobProvider::class,true)];
 $provider=new \Illuminate\Queue\Failed\NullFailedJobProvider;$results=[];
 foreach(['{}','invalid-json','{"uuid":"ignored"}']as$payload)$results[]=$provider->log('db','q',$payload,new \Exception('ignored'));

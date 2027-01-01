@@ -35,6 +35,25 @@ Records are newest first. The default retention limit is 100 and applies when lo
 
 Supply lockProviderResolver: () => cacheRepository to coordinate mutations through the laravel-failed-jobs cache lock: a five-second lease with up to ten seconds of waiting. Reads do not acquire it. Mutations release ownership after failures. The array cache only coordinates instances sharing that cache in the same process; this backend does not introduce an automatic filesystem or cross-process lock. The package consumer verifies sequential reading, logging and forgetting from a fresh process.
 
+## DynamoDB storage
+
+DynamoDbFailedJobProvider accepts an application-owned IAmazonDynamoDB client, application name and table name:
+
+```csharp
+services.AddLaravelFailedJobs(provider => new DynamoDbFailedJobProvider(
+    provider.GetRequiredService<IAmazonDynamoDB>(), "my-application", "failed-jobs"));
+```
+
+Register the SDK client using the application's AWS configuration. Provision a table with string partition key application and string sort key uuid, and enable DynamoDB TTL on the numeric expires_at attribute. The provider does not create tables or dispose the client. Records include the original payload/exception, Unix-second failed_at, and a seven-day UTC expiration.
+
+The official [AWS SDK for .NET package](https://www.nuget.org/packages/AWSSDK.DynamoDBv2/4.0.110.3) is centrally pinned and locked. Its Core dependency and Apache license metadata are checked by package verification; upstream notices are packaged in LICENSE.aws-sdk.md. The PHP reference runtime separately pins aws/aws-sdk-php 3.416.2 to execute the original AWS MockHandler tests.
+
+LogAsync, IdsAsync, AllAsync, FindAsync and ForgetAsync accept cancellation tokens. The synchronous IFailedJobProvider methods bridge to those APIs and restore the caller's synchronization context. SDK exceptions propagate without aggregate wrapping. Application code can use the async methods directly to avoid blocking on SDK I/O.
+
+Queries are scoped to the application partition, request reverse sort-key order and then sort the returned records by descending failure time. Equal timestamps keep service order. Matching Laravel's current implementation, All reads one query response and does not follow LastEvaluatedKey; returned CLR lists have contiguous indexes. Ids filters that response with Laravel's loose queue comparison. Find and Forget address the application/uuid key; successful deletion returns true even when a record is absent.
+
+DynamoDB storage is neither countable nor prunable. Count and Prune throw NotSupportedException, and Flush explains that deletion uses expires_at TTL. Expired entries can remain visible until DynamoDB deletes them. Verification uses the real .NET SDK request/response pipeline with a local HTTP handler and test credentials; no live AWS service is contacted.
+
 ## Disabling persistence and checking capabilities
 
 Register NullFailedJobProvider to explicitly disable failure storage:
@@ -45,7 +64,7 @@ services.AddLaravelFailedJobs(_ => new NullFailedJobProvider());
 
 Logging returns null without parsing payloads. IDs and records are empty, Find returns null, Count returns zero, Flush does nothing and Forget always returns true, including for unknown IDs. Queue failure events, exception reporting and retry behavior continue normally.
 
-ICountableFailedJobProvider and IPrunableFailedJobProvider expose native administration capabilities. Database and file providers implement both; the null provider supports counting and is not prunable. The common IFailedJobProvider keeps its existing Count/Prune members for compatibility; invoking Prune on the null provider throws NotSupportedException. Generic administration can check the capability first:
+ICountableFailedJobProvider and IPrunableFailedJobProvider expose native administration capabilities. Database and file providers implement both; the null provider supports counting and is not prunable. DynamoDB advertises neither capability. The common IFailedJobProvider keeps its existing Count/Prune members for compatibility; invoking Prune on the null provider throws NotSupportedException. Generic administration can check the capability first:
 
 ```csharp
 if (provider is IPrunableFailedJobProvider prunable)
@@ -60,4 +79,6 @@ Additional CLR tests cover reopening file-backed storage, pruning across multipl
 
 The file-failed-jobs fixture executes all 15 original FileFailedJobProviderTest methods against real files with deterministic UUID/time factories. Original object equality checks run before exception-text normalization. Additional native observations cover retention limits, strict ID/filter behavior, loose numeric queue matching, inclusive pruning, future flush boundaries, deep payloads, malformed documents and real cache-lock release after an injected write failure. CLR tests also cover reopening, nullable IDs, extension fields, concurrent mutation through a shared cache and DI failure recording.
 
-The failed-provider-capabilities fixture observes the production null provider and reflects native count/prune interfaces for all four implemented backend kinds. There is no separate original null-provider test class. CLR tests additionally verify unsupported pruning and unchanged queue failure events/propagation; the package consumer checks null storage and its capabilities.
+The failed-provider-capabilities fixture observes the production null provider and reflects native count/prune interfaces for all five implemented backend kinds. There is no separate original null-provider test class. CLR tests additionally verify unsupported pruning and unchanged queue failure events/propagation; the package consumer checks null storage and its capabilities.
+
+The dynamodb-failed-jobs fixture executes all five original DynamoDbFailedJobProviderTest methods with the actual pinned PHP AWS SDK and MockHandler. UUID/time factories and the original test namespace's time function are deterministic; assertions run unchanged before exception normalization. CLR replay checks actual .NET SDK HTTP request bodies and response mapping, plus stable sorting, first-page behavior, cancellation, unwrapped SDK errors, context restoration and DI failure recording. Package verification exercises the public provider with a local SDK client adapter.
