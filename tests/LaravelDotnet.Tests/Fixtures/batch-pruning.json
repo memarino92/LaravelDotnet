@@ -1,0 +1,244 @@
+{
+    "reference": "Both unchanged PruneBatchesCommandTest methods, including original received-call assertions, plus seven production command policy observations. Application bootstrap is bypassed; configured repository boundaries validate cutoff instants and call counts. Unconfigured original spy calls return zero and their NullOutput remains untouched.",
+    "cases": [
+        {
+            "source": "testAllowPruningAllUnfinishedBatches",
+            "runs": [
+                {
+                    "hours": "24",
+                    "unfinished": 0,
+                    "cancelled": null,
+                    "output": null,
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767139200
+                    ]
+                },
+                {
+                    "kind": "pruneUnfinished",
+                    "arguments": [
+                        1767225600
+                    ]
+                }
+            ]
+        },
+        {
+            "source": "testAllowPruningAllCancelledBatches",
+            "runs": [
+                {
+                    "hours": "24",
+                    "unfinished": null,
+                    "cancelled": 0,
+                    "output": null,
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767139200
+                    ]
+                },
+                {
+                    "kind": "pruneCancelled",
+                    "arguments": [
+                        1767225600
+                    ]
+                }
+            ]
+        }
+    ],
+    "policies": [
+        {
+            "name": "default",
+            "capability": "database",
+            "runs": [
+                {
+                    "hours": "24",
+                    "unfinished": null,
+                    "cancelled": null,
+                    "output": "\n   INFO  5 entries deleted.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767139200
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "all-retentions",
+            "capability": "database",
+            "runs": [
+                {
+                    "hours": "12",
+                    "unfinished": "48",
+                    "cancelled": "72",
+                    "output": "\n   INFO  5 entries deleted.  \n\r\n   INFO  3 unfinished entries deleted.  \n\r\n   INFO  2 cancelled entries deleted.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767182400
+                    ]
+                },
+                {
+                    "kind": "pruneUnfinished",
+                    "arguments": [
+                        1767052800
+                    ]
+                },
+                {
+                    "kind": "pruneCancelled",
+                    "arguments": [
+                        1766966400
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "zero-options",
+            "capability": "database",
+            "runs": [
+                {
+                    "hours": "0",
+                    "unfinished": "0",
+                    "cancelled": "0",
+                    "output": "\n   INFO  5 entries deleted.  \n\r\n   INFO  3 unfinished entries deleted.  \n\r\n   INFO  2 cancelled entries deleted.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767225600
+                    ]
+                },
+                {
+                    "kind": "pruneUnfinished",
+                    "arguments": [
+                        1767225600
+                    ]
+                },
+                {
+                    "kind": "pruneCancelled",
+                    "arguments": [
+                        1767225600
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "finished-only",
+            "capability": "finished",
+            "runs": [
+                {
+                    "hours": "0",
+                    "unfinished": "0",
+                    "cancelled": "0",
+                    "output": "\n   INFO  5 entries deleted.  \n\r\n   INFO  0 unfinished entries deleted.  \n\r\n   INFO  0 cancelled entries deleted.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767225600
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "unsupported",
+            "capability": "none",
+            "runs": [
+                {
+                    "hours": "0",
+                    "unfinished": "0",
+                    "cancelled": "0",
+                    "output": "\n   INFO  0 entries deleted.  \n\r\n   INFO  0 unfinished entries deleted.  \n\r\n   INFO  0 cancelled entries deleted.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": []
+        },
+        {
+            "name": "clock-advances",
+            "capability": "database",
+            "runs": [
+                {
+                    "hours": "0",
+                    "unfinished": "0",
+                    "cancelled": "0",
+                    "output": "\n   INFO  5 entries deleted.  \n\r\n   INFO  3 unfinished entries deleted.  \n\r\n   INFO  2 cancelled entries deleted.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767225600
+                    ]
+                },
+                {
+                    "kind": "pruneUnfinished",
+                    "arguments": [
+                        1767229200
+                    ]
+                },
+                {
+                    "kind": "pruneCancelled",
+                    "arguments": [
+                        1767232800
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "error",
+            "capability": "database",
+            "runs": [
+                {
+                    "hours": "0",
+                    "unfinished": "0",
+                    "cancelled": "0",
+                    "output": "",
+                    "exitCode": null,
+                    "error": "prune failed"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767225600
+                    ]
+                }
+            ]
+        }
+    ]
+}
