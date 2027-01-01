@@ -94,7 +94,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         if (command is IShouldBeUnique and not IShouldBeUniqueUntilProcessing)
             services.GetRequiredService<IUniqueJobLock>().Release(command);
         if (command is IBatchable batchable && batchable.Batch(services) is { } batch) batch.RecordFailedJob(uuid ?? job?.Uuid ?? "", error);
-        if (command is Queueable chained) chained.InvokeChainCatchCallbacks(error);
+        if (command is Queueable chained) chained.InvokeChainCatchCallbacks(error, services);
         if (command.GetType().GetMethod("Failed", BindingFlags.Public | BindingFlags.Instance) is { } method)
         {
             var parameters = method.GetParameters(); var arguments = new object?[parameters.Length];

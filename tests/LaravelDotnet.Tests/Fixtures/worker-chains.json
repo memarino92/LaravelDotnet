@@ -1,7 +1,6 @@
 {
     "reference": "Original integration methods; SQLite schema/application/CLI setup adapter; production queue, dispatcher and daemon worker; original assertions execute before recording",
     "remainingMethods": [
-        "testCatchCallbackIsCalledOnFailure",
         "testChainJobsCanBePrependedBatch",
         "testChainJobsCanBeAppendedBatch",
         "testChainCanBeAppended",
@@ -23,6 +22,23 @@
         "testBatchConditionable"
     ],
     "cases": [
+        {
+            "source": "testCatchCallbackIsCalledOnFailure",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
         {
             "source": "testJobsCanBeChainedOnSuccess",
             "assertions": [

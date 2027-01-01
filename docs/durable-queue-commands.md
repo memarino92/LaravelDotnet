@@ -34,4 +34,17 @@ RegisteredQueueCommandCodec captures Queueable.Chained recursively using the sam
 
 The framework envelope preserves connection/queue, chain defaults, typed delay, commit choice, message group, unique/debounce owners and explicit option overrides. Supported delays include numeric values, strings, booleans, DateTime, DateTimeOffset and TimeSpan. Unsupported CLR delay types fail explicitly. Custom Register encode/decode contracts still own command-specific state, middleware and delegates; the envelope supplements those contracts with framework routing and chain state. Existing v1 bodies without the optional queueable envelope remain readable.
 
-Chain catch delegates are not automatically made durable. A custom schema must encode an application-owned callback identity and restore the callback; default JSON serialization rejects unsupported delegate values. This does not serialize arbitrary closures or captured application scopes. Nesting is bounded and unknown nested aliases fail without loading payload-supplied CLR type names.
+Named catch callbacks use ChainCatchCallback.Named(name), stored as stable names in the framework envelope. Register consuming handlers or DI factories with ChainCatchCallbackRegistry (or IChainCatchCallbackRegistry); AddLaravelBus installs a default registry without replacing a custom implementation. Resolution happens in the consuming scope and async callbacks are awaited before the command's Failed hook. Unknown names and callback failures propagate. A custom schema can still encode and restore other application-owned callbacks; default JSON registration rejects unnamed or multicast delegates. This does not serialize arbitrary closures or captured application scopes. Nesting is bounded and unknown nested aliases fail without loading payload-supplied CLR type names.
+
+```csharp
+services.AddLaravelQueues();
+// Configure the application registry before consuming jobs:
+provider.GetRequiredService<ChainCatchCallbackRegistry>()
+    .Register("invoice-failed", consuming =>
+        (Func<Exception?, Task>)(error => consuming.GetRequiredService<InvoiceFailures>().NotifyAsync(error)));
+provider.GetRequiredService<BusDispatcher>().Chain(new object[] { first, second })
+    .Catch(ChainCatchCallback.Named("invoice-failed"))
+    .Dispatch();
+```
+
+Handler factories must resolve scoped services from the supplied consuming provider. The stored callback placeholder captures only its name. For direct calls outside a worker, supply that provider to Queueable.InvokeChainCatchCallbacks(error, provider); invoking a named placeholder without a provider fails explicitly. The separate-process package check also verifies a later job's failure invokes its inherited named callback before Failed and prevents the remaining chain from executing.
