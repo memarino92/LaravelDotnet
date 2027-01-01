@@ -1,0 +1,21 @@
+{
+  "name": "laraveldotnet/reference-framework",
+  "description": "Pinned full Laravel test environment for original integration tests.",
+  "type": "project",
+  "license": "MIT",
+  "require": {
+    "laravel/framework": "13.45.0",
+    "orchestra/testbench-core": "11.6.0",
+    "jasonmccreary/double": "1.2.1",
+    "mockery/mockery": "1.6.12",
+    "phpunit/phpunit": "12.5.8"
+  },
+  "config": {
+    "allow-plugins": false,
+    "policy": {
+      "advisories": {
+        "ignore-id": ["PKSA-t3j2-z489-s8s7", "PKSA-3hwq-8887-7jyg", "PKSA-5dj2-fd25-jhbd", "PKSA-wc5q-4dzj-9kcd", "PKSA-xdzw-wz88-g4fr", "PKSA-h3t8-9js4-fnmt"]
+      }
+    }
+  }
+}

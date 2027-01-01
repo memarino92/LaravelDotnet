@@ -17,8 +17,8 @@ jobs:
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0, Node 24
         with:
           php-version: '8.4.29'
-          extensions: mbstring, intl, fileinfo
-          tools: composer
+          extensions: mbstring, intl, fileinfo, pdo_sqlite, sqlite3, dom, xml, xmlwriter
+          tools: composer:v2.11.4
           coverage: none
         env:
           phpts: nts
@@ -30,6 +30,11 @@ jobs:
           "LARAVELDOTNET_REDIS_CLI=$env:LARAVELDOTNET_REDIS_CLI" >> $env:GITHUB_ENV
       - name: Install pinned Laravel reference dependencies
         run: composer install --working-dir=tools/reference-validation --no-interaction --no-progress --prefer-dist --no-scripts
+      - name: Verify original Laravel integration tests
+        shell: pwsh
+        run: |
+          composer install --working-dir=tools/reference-framework --no-interaction --no-progress --prefer-dist --no-scripts --no-plugins
+          ./tools/test-native-framework.ps1
       - name: Verify Laravel fixtures
         shell: pwsh
         run: |
