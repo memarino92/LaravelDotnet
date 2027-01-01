@@ -142,7 +142,8 @@ public class QueuedListenerTests
     [Fact]
     public void UnsupportedAndConflictingPoliciesFailBeforeSubmitting()
     {
-        Assert.Equal("A debounced listener cannot also implement ShouldBeUnique.", Assert.Throws<InvalidOperationException>(() => Observe<UniqueDebouncedListener>()).Message); Assert.Throws<NotSupportedException>(() => Observe<DeduplicatedListener>());
+        Assert.Equal("A debounced listener cannot also implement ShouldBeUnique.", Assert.Throws<InvalidOperationException>(() => Observe<UniqueDebouncedListener>()).Message);
+        Assert.Equal("key", Assert.IsAssignableFrom<Delegate>(Assert.IsType<QueuedEventListener<Message, DeduplicatedListener>>(Assert.Single(Observe<DeduplicatedListener>().Commands)).Deduplicator).DynamicInvoke("payload", "queue"));
     }
 
     public sealed class Message { public int Value { get; set; } public bool HighPriority { get; set; } }
@@ -170,7 +171,7 @@ public class QueuedListenerTests
     public sealed class UniqueListener : IShouldQueue, IShouldBeUnique, IEventListener<Message> { public object? Handle(Message message) => null; }
     [DebounceFor(5)] public sealed class DebouncedListener : IShouldQueue, IEventListener<Message> { public object? Handle(Message message) => null; }
     [DebounceFor(5)] public sealed class UniqueDebouncedListener : IShouldQueue, IShouldBeUnique, IEventListener<Message> { public object? Handle(Message message) => null; }
-    public sealed class DeduplicatedListener : IShouldQueue, IEventListener<Message> { public string DeduplicationId(Message message) => "key"; public object? Handle(Message message) => null; }
+    public sealed class DeduplicatedListener : IShouldQueue, IEventListener<Message> { public string DeduplicationId(string payload, string? queue) => "key"; public object? Handle(Message message) => null; }
     public sealed class FailingListener(List<string> trace) : IShouldQueue, IEventListener<Message>, IInteractsWithQueue
     {
         public QueueJob? Job { get; set; }

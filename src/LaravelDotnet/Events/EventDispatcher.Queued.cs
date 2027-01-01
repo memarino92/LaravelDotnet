@@ -18,10 +18,6 @@ public sealed partial class EventDispatcher
         var debounceFor = QueueConfiguration.DebounceFor(listener);
         if (debounceFor is not null && listener is IShouldBeUnique)
             throw new InvalidOperationException("A debounced listener cannot also implement ShouldBeUnique.");
-        if (listener.GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance).Any(method => method.Name is "Deduplicator" or "DeduplicationId")
-            || listener.GetType().GetProperty("Deduplicator", BindingFlags.Public | BindingFlags.Instance)?.GetValue(listener) is not null
-            || listener.GetType().GetField("Deduplicator", BindingFlags.Public | BindingFlags.Instance)?.GetValue(listener) is not null)
-            throw new NotSupportedException("Queued listener deduplication callbacks are not supported yet.");
         var bus = provider.GetRequiredService<BusDispatcher>();
         object? Option(string method, Func<object?> fallback) => QueuedListenerInvocation.TryInvoke(listener, method, captured, out var value) ? value : fallback();
         object? Property(string name) => listener.GetType().GetProperty(name, BindingFlags.Public | BindingFlags.Instance)?.GetValue(listener) ?? listener.GetType().GetField(name, BindingFlags.Public | BindingFlags.Instance)?.GetValue(listener);
@@ -43,6 +39,7 @@ public sealed partial class EventDispatcher
             ShouldBeUnique = listener is IShouldBeUnique, ShouldBeUniqueUntilProcessing = listener is IShouldBeUniqueUntilProcessing,
             MessageGroup = QueueOption.Optional(Option("MessageGroup", () => Property("MessageGroup")))
         };
+        command.ConfigureDeduplicator(listener, provider);
         if (debounceFor is not null)
         {
             command.DebounceId = DataString.Read(Option("DebounceId", () => Property("DebounceId")), false) ?? "";
