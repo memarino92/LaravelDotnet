@@ -1,6 +1,8 @@
 # Console input binding port status
 
-The native baseline is captured; CLR binding and the input container are in progress. The full native runner executes all 28 original `CommandInputTest` methods unchanged, with 419 assertions. The shared data-contract trait and enum fixtures retain their original directory layout and relative includes. The original queue-work and signature-parser suites also pass after this runner change.
+The CLR token binder and detached input container are implemented. All 38 native binding vectors and a snapshot/callback regression test pass locally. The shared data-access contract and queue-worker integration still need their complete CLR coverage before this feature can merge. The full native runner executes all 28 original `CommandInputTest` methods unchanged, with 419 assertions. The shared data-contract trait and enum fixtures retain their original directory layout and relative includes. The original queue-work and signature-parser suites also pass after this runner change.
+
+`CommandInputBinder.Bind(signature, tokens)` accepts tokens for an already selected command, excluding the executable and command name. It also accepts a parsed `CommandSignatureDefinition`. The result exposes detached `Arguments()`, `Options()`, `All()`, dot-path access, selections and typed reads. `String()` and `Str()` return the library's `Stringable`. `CommandInputException.Error` distinguishes invalid definitions, invalid options and unexpected arguments, while its message retains the native diagnostic.
 
 The `console-input` fixture contains 38 production Parser/InputDefinition/ArgvInput bindings, five actual CommandInput container observations, and seven bindings using the real WorkCommand signature. It records errors, default versus explicitly supplied values, scalar/array replacement, short-option clusters, end-of-options handling, required arguments and invalid definitions. Two exports match deterministically.
 
