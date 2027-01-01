@@ -35,6 +35,7 @@ jobs:
         run: |
           composer install --working-dir=tools/reference-framework --no-interaction --no-progress --prefer-dist --no-scripts --no-plugins
           ./tools/test-native-framework.ps1
+          ./tools/test-native-framework.ps1 -Suite console-parser
       - name: Verify Laravel fixtures
         shell: pwsh
         run: |

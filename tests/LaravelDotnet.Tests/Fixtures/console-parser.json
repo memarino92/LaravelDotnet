@@ -1,0 +1,813 @@
+{
+    "reference": "Literal Parser::parse inputs are extracted directly from the seven original ConsoleParserTest methods and replayed through the actual production parser/Symfony argument and option models, with full model observations. Additional edge vectors invoke the same native code. This exporter does not execute the original assertions; tools/test-native-framework.ps1 -Suite console-parser separately runs every original method unchanged under the pinned full PHPUnit runtime.",
+    "cases": [
+        {
+            "source": "testBasicParameterParsing",
+            "expression": "command:name",
+            "name": "command:name",
+            "arguments": [],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "testBasicParameterParsing",
+            "expression": "command:name {argument} {--option}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument",
+                    "required": true,
+                    "array": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": false
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testBasicParameterParsing",
+            "expression": "command:name {argument*} {--option=}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument",
+                    "required": true,
+                    "array": true,
+                    "description": "",
+                    "default": []
+                }
+            ],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testBasicParameterParsing",
+            "expression": "command:name {argument?*} {--option=*}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument",
+                    "required": false,
+                    "array": true,
+                    "description": "",
+                    "default": []
+                }
+            ],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "",
+                    "default": []
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testBasicParameterParsing",
+            "expression": "command:name {argument?* : The argument description.}    {--option=* : The option description.}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument",
+                    "required": false,
+                    "array": true,
+                    "description": "The argument description.",
+                    "default": []
+                }
+            ],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "The option description.",
+                    "default": []
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testBasicParameterParsing",
+            "expression": "command:name\n            {argument?* : The argument description.}\n            {--option=* : The option description.}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument",
+                    "required": false,
+                    "array": true,
+                    "description": "The argument description.",
+                    "default": []
+                }
+            ],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "The option description.",
+                    "default": []
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testShortcutNameParsing",
+            "expression": "command:name {--o|option}",
+            "name": "command:name",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": "o",
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": false
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testShortcutNameParsing",
+            "expression": "command:name {--o|option=}",
+            "name": "command:name",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": "o",
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testShortcutNameParsing",
+            "expression": "command:name {--o|option=*}",
+            "name": "command:name",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": "o",
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "",
+                    "default": []
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testShortcutNameParsing",
+            "expression": "command:name {--o|option=* : The option description.}",
+            "name": "command:name",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": "o",
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "The option description.",
+                    "default": []
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testShortcutNameParsing",
+            "expression": "command:name\n            {--o|option=* : The option description.}",
+            "name": "command:name",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": "o",
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "The option description.",
+                    "default": []
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testDefaultValueParsing",
+            "expression": "command:name {argument=defaultArgumentValue} {--option=defaultOptionValue}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument",
+                    "required": false,
+                    "array": false,
+                    "description": "",
+                    "default": "defaultArgumentValue"
+                }
+            ],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": "defaultOptionValue"
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testDefaultValueParsing",
+            "expression": "command:name {argument=*defaultArgumentValue1,defaultArgumentValue2} {--option=*defaultOptionValue1,defaultOptionValue2}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument",
+                    "required": false,
+                    "array": true,
+                    "description": "",
+                    "default": [
+                        "defaultArgumentValue1",
+                        "defaultArgumentValue2"
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "",
+                    "default": [
+                        "defaultOptionValue1",
+                        "defaultOptionValue2"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testArgumentDefaultValue",
+            "expression": "command:name {argument= : The argument description.}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument=",
+                    "required": true,
+                    "array": false,
+                    "description": "The argument description.",
+                    "default": null
+                }
+            ],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "testArgumentDefaultValue",
+            "expression": "command:name {argument=default : The argument description.}",
+            "name": "command:name",
+            "arguments": [
+                {
+                    "name": "argument",
+                    "required": false,
+                    "array": false,
+                    "description": "The argument description.",
+                    "default": "default"
+                }
+            ],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "testOptionDefaultValue",
+            "expression": "command:name {--option= : The option description.}",
+            "name": "command:name",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "The option description.",
+                    "default": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testOptionDefaultValue",
+            "expression": "command:name {--option=default : The option description.}",
+            "name": "command:name",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "The option description.",
+                    "default": "default"
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "testNameIsSpacesException",
+            "expression": " \t\n\r\u000b\f",
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Unable to determine command name from signature."
+            }
+        },
+        {
+            "source": "testNameInEmptyException",
+            "expression": "",
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Unable to determine command name from signature."
+            }
+        },
+        {
+            "source": "policy:unicode",
+            "expression": "\u5de5\u5177:\u8fd0\u884c {\u53c2\u6570? : \u63cf\u8ff0} {--o|\u9009\u9879=\u503c : \u63d0\u793a}",
+            "name": "\u5de5\u5177:\u8fd0\u884c",
+            "arguments": [
+                {
+                    "name": "\u53c2\u6570",
+                    "required": false,
+                    "array": false,
+                    "description": "\u63cf\u8ff0",
+                    "default": null
+                }
+            ],
+            "options": [
+                {
+                    "name": "\u9009\u9879",
+                    "shortcut": "o",
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "\u63d0\u793a",
+                    "default": "\u503c"
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:unicode-space-name",
+            "expression": "\u3000cmd {arg}",
+            "name": "\u3000cmd",
+            "arguments": [
+                {
+                    "name": "arg",
+                    "required": true,
+                    "array": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "policy:unicode-comma-space",
+            "expression": "cmd {arg=*one,\u00a0two}",
+            "name": "cmd",
+            "arguments": [
+                {
+                    "name": "arg",
+                    "required": false,
+                    "array": true,
+                    "description": "",
+                    "default": [
+                        "one",
+                        "\u00a0two"
+                    ]
+                }
+            ],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "policy:multiple-comma-spaces",
+            "expression": "cmd {arg=*one,  two,three,} {--opt=*a, b,}",
+            "name": "cmd",
+            "arguments": [
+                {
+                    "name": "arg",
+                    "required": false,
+                    "array": true,
+                    "description": "",
+                    "default": [
+                        "one",
+                        " two",
+                        "three",
+                        ""
+                    ]
+                }
+            ],
+            "options": [
+                {
+                    "name": "opt",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "",
+                    "default": [
+                        "a",
+                        "b",
+                        ""
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:greedy-default",
+            "expression": "cmd {arg=left=right : description : tail} {--opt=left=right}",
+            "name": "cmd",
+            "arguments": [
+                {
+                    "name": "arg=left",
+                    "required": false,
+                    "array": false,
+                    "description": "description : tail",
+                    "default": "right"
+                }
+            ],
+            "options": [
+                {
+                    "name": "opt=left",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": "right"
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:empty-token",
+            "expression": "cmd {}",
+            "name": "cmd",
+            "arguments": [
+                {
+                    "name": "",
+                    "required": true,
+                    "array": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "policy:unclosed-token",
+            "expression": "cmd {arg",
+            "name": "cmd",
+            "arguments": [],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "policy:internal-newline",
+            "expression": "cmd {ar\ng} {--ok}",
+            "name": "cmd",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "ok",
+                    "shortcut": null,
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": false
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:empty-option",
+            "expression": "cmd {--}",
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "An option name cannot be empty."
+            }
+        },
+        {
+            "source": "policy:zero-option",
+            "expression": "cmd {--0}",
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "An option name cannot be empty."
+            }
+        },
+        {
+            "source": "policy:extra-hyphens",
+            "expression": "cmd {-----verbose}",
+            "name": "cmd",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "verbose",
+                    "shortcut": null,
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": false
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:equals-trimming",
+            "expression": "cmd {--=abc=}",
+            "name": "cmd",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "abc",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:empty-array-default",
+            "expression": "cmd {arg=*} {--opt=*}",
+            "name": "cmd",
+            "arguments": [
+                {
+                    "name": "arg=",
+                    "required": true,
+                    "array": true,
+                    "description": "",
+                    "default": []
+                }
+            ],
+            "options": [
+                {
+                    "name": "opt",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": true,
+                    "negatable": false,
+                    "description": "",
+                    "default": []
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:token-as-name",
+            "expression": "{arg}",
+            "name": "{arg}",
+            "arguments": [
+                {
+                    "name": "arg",
+                    "required": true,
+                    "array": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "policy:leading-modifiers",
+            "expression": "cmd {*arg*} {?arg?*} {?arg?}",
+            "name": "cmd",
+            "arguments": [
+                {
+                    "name": "arg",
+                    "required": true,
+                    "array": true,
+                    "description": "",
+                    "default": []
+                },
+                {
+                    "name": "arg",
+                    "required": false,
+                    "array": true,
+                    "description": "",
+                    "default": []
+                },
+                {
+                    "name": "arg",
+                    "required": false,
+                    "array": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "options": [],
+            "error": null
+        },
+        {
+            "source": "policy:multiple-shortcuts",
+            "expression": "cmd {--x|y|option=}",
+            "name": "cmd",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "y|option",
+                    "shortcut": "x",
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:dashed-shortcut",
+            "expression": "cmd {-- -x|option}",
+            "name": "cmd",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": " -x",
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": false
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:spaced-shortcut",
+            "expression": "cmd {-- -|option}",
+            "name": "cmd",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "option",
+                    "shortcut": " -",
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": false
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:name-prefix-normalization",
+            "expression": "cmd {--=--name=}",
+            "name": "cmd",
+            "arguments": [],
+            "options": [
+                {
+                    "name": "name",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "policy:empty-default",
+            "expression": "cmd {arg= : description} {--opt= : description}",
+            "name": "cmd",
+            "arguments": [
+                {
+                    "name": "arg=",
+                    "required": true,
+                    "array": false,
+                    "description": "description",
+                    "default": null
+                }
+            ],
+            "options": [
+                {
+                    "name": "opt",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "description",
+                    "default": null
+                }
+            ],
+            "error": null
+        }
+    ]
+}

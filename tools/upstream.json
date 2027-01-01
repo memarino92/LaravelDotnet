@@ -3009,6 +3009,18 @@
         "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec"
       }
     },
+    "console-parser": {
+      "reference": true,
+      "exporter": "export-console-parser.php",
+      "files": {
+        "tests/Console/ConsoleParserTest.php": "a461e2e1b1b85761d3f98a0d27a2ef5a01753e9cfca0444b11bf85af9bd02606"
+      },
+      "installedFiles": {
+        "illuminate/console/Parser.php": "094f0c4b9f5e40fa5edd4c30db5e6116e4821a6fd9b218b593d517fad325b9d1",
+        "symfony/console/Input/InputArgument.php": "3631a4194be3b214c1de1009caf6242670843593e5ae43e4b9d3cb371b3a70db",
+        "symfony/console/Input/InputOption.php": "c6ba62225276e62e72020d7c1247776c694dd27e65e0cd07fc76fbf967cae039"
+      }
+    },
     "queue-work-command": {
       "reference": true,
       "exporter": "export-queue-work-command.php",
