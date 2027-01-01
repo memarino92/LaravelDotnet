@@ -1,0 +1,31 @@
+{
+    "reference": "All original FailoverQueueTest methods unchanged, production FailoverQueue and Dispatcher with strict manager/submission expectation adapters",
+    "remainingMethods": [],
+    "cases": [
+        {
+            "source": "test_push_fails_over_on_exception",
+            "assertions": [
+                [
+                    "count",
+                    1
+                ],
+                [
+                    "same",
+                    "redis"
+                ],
+                [
+                    "same",
+                    "some-job"
+                ],
+                [
+                    "same",
+                    "error"
+                ]
+            ]
+        },
+        {
+            "source": "test_bulk_respects_job_delays",
+            "assertions": []
+        }
+    ]
+}

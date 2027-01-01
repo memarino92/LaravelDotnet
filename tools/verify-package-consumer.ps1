@@ -50,6 +50,24 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
     fileFailures.Log("file", "q", "{\"uuid\":\"child-file\"}", new Exception("child-file-error")); if (!fileFailures.Forget("parent-file")) throw new Exception("Could not remove a persisted failure."); return;
 }
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
+{
+    using var failoverDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); failoverDb.Open();
+    var target = new DatabaseQueue(failoverDb); target.CreateRepository();
+    using var failoverServices = new ServiceCollection().AddLaravelQueues(options => options
+        .AddConnection("durable", _ => target).AddFailoverConnection("failover", "unconfigured", "durable")).BuildServiceProvider(validateScopes: true);
+    using var failoverScope = failoverServices.CreateScope(); var provider = failoverScope.ServiceProvider;
+    var transitions = 0; provider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>().Listen<LaravelDotnet.Queue.Events.QueueFailedOver>(_ => { transitions++; });
+    var failover = (FailoverQueue)provider.GetRequiredService<QueueManager>().Connection("failover");
+    if (failover.PushRaw("{\"uuid\":\"packaged-failover\",\"job\":\"handler\"}", "emails") is null || target.Size("emails") != 1 || transitions != 0) throw new Exception("Packaged raw failover lost its payload or emitted a command event.");
+    // Named handlers use the existing object-command IQueue boundary.
+    failover.Push("handler", "emails"); failover.Push("handler", "emails");
+    if (target.Size("emails") != 3 || transitions != 0) throw new Exception("Packaged raw failure state did not suppress repeated connection failures.");
+    var freshFailover = new FailoverQueue(provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>(), ["unconfigured", "durable"]);
+    freshFailover.Push("handler", "emails"); freshFailover.Push("handler", "emails");
+    if (transitions != 1) throw new Exception("Packaged failover transition suppression changed.");
+    var reader = new FailoverQueue(provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>(), ["durable"]);
+    if (reader.PendingSize("emails") != 5 || reader.PendingJobs("emails").Count != 5 || reader.CreationTimeOfOldestPendingJob("emails") is null || reader.Pop("emails") is null || reader.ReservedSize("emails") != 1) throw new Exception("Packaged failover read delegation changed.");
+}
 if (disabledFailures.Log("db", "q", "invalid-json", new Exception("ignored")) != null || disabledFailures.Count() != 0 || disabledFailures.All().Count != 0 || !disabledFailures.Forget("missing") || disabledFailures is not ICountableFailedJobProvider || disabledFailures is IPrunableFailedJobProvider) throw new Exception("The packaged null provider changed its no-op behavior or capabilities.");
 {
     using var dynamoClient = new PackagedDynamoClient(); var dynamoFailures = new DynamoDbFailedJobProvider(dynamoClient, "packaged", "failures");

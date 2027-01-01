@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using LaravelDotnet.Events;
 using LaravelDotnet.Support;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Queue;
 
@@ -24,6 +25,12 @@ public sealed class QueueManagerOptions
         ArgumentNullException.ThrowIfNull(factory);
         AddConnector("delegate", (provider, settings) => ((Func<IServiceProvider, IQueue>)settings["factory"]!)(provider));
         return ConfigureConnection(name, "delegate", new Dictionary<string, object?> { ["factory"] = factory });
+    }
+    public QueueManagerOptions AddFailoverConnection(string name, params string[] connections)
+    {
+        ArgumentNullException.ThrowIfNull(connections); var names = connections.ToArray();
+        return AddConnection(name, provider => new FailoverQueue(
+            provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<EventDispatcher>(), names));
     }
 }
 

@@ -2391,6 +2391,20 @@
         "aws/aws-sdk-php/src/AwsClientTrait.php": "5412b22640eac1ed41df0dedae1a424faa5b685dec612e2f6bb5cfef0064299e",
         "aws/aws-sdk-php/src/data/dynamodb/2012-08-10/api-2.json.php": "9633d518d5ebe48ab50b44fe3868150181cf472e39a0b60fae984f668df9065c"
       }
+    },
+    "failover-queues": {
+      "reference": true,
+      "installedFiles": {
+        "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/Attributes/Delay.php": "18d741856d5946d8874673bf11be315937d2391da7cde8caeeb7711a7b0c34a5",
+        "illuminate/queue/Events/QueueFailedOver.php": "8b3f6232e3b300bea21eb4c65e00f5dd6b7e2b0a476ff14277e7909c393fa59e",
+        "illuminate/queue/FailoverQueue.php": "c977d4067380d544d4b9d5bcec57cb690795e422e53cbec565c766bf9e31e136"
+      },
+      "files": {
+        "tests/Queue/FailoverQueueTest.php": "c797069203cbffb3ed46dd51f65d453a877e9a57786d4606e380a32fe6042761"
+      },
+      "exporter": "export-failover-queues.php"
     }
   }
 }
