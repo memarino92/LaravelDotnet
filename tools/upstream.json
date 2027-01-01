@@ -3106,6 +3106,15 @@
         "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
         "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09"
       }
+    },
+    "console-command": {
+      "reference": true,
+      "referenceFramework": true,
+      "exporter": "export-console-command.php",
+      "files": {
+        "tests/Console/CommandTest.php": "1d7ccca0fee9fa9e23f47435593947e87a12835a48341e309fbb580916c956cf",
+        "tests/Console/Concerns/CreatesAnsweredOutputStyles.php": "237a78baaf2b1aae9bb79cd45e4937609fa256ffb981b7a40af4d5365153a9d2"
+      }
     }
   }
 }

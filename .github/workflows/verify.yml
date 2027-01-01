@@ -37,6 +37,7 @@ jobs:
           ./tools/test-native-framework.ps1
           ./tools/test-native-framework.ps1 -Suite console-parser
           ./tools/test-native-framework.ps1 -Suite console-input
+          ./tools/test-native-framework.ps1 -Suite console-command
       - name: Verify Laravel fixtures
         shell: pwsh
         run: |

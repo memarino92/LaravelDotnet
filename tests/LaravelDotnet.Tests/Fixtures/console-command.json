@@ -1,0 +1,120 @@
+{
+    "reference": "Seven production command metadata observations use the actual base command and named command fixtures declared by the original test source. Metadata observations do not execute handlers or emulate command execution. The separate full native runner executes all sixteen original methods unchanged, including class resolution, manual definitions, fluent input, IO replacement and single/multi choices. CLR command implementation and counterparts remain in progress.",
+    "integrationRunner": "tools/test-native-framework.ps1 -Suite console-command",
+    "integrationMethods": [
+        "testCallingClassCommandResolveCommandViaApplicationResolution",
+        "testGettingCommandArgumentsAndOptionsByClass",
+        "testGettingCommandInputAsFluentData",
+        "testTheInputSetterOverwrite",
+        "testTheOutputSetterOverwrite",
+        "testSetHidden",
+        "testHiddenProperty",
+        "testAliasesProperty",
+        "testChoiceIsSingleSelectByDefault",
+        "testChoiceWithMultiselect",
+        "testSignatureAttributeCanSetAliases",
+        "testAliasesAttributeCanSetAliases",
+        "testAliasesAttributeOverridesSignatureAliases",
+        "testHiddenAttributeHidesCommand",
+        "testHelpAttributeCanSetHelp",
+        "testUsageAttributeCanSetUsages"
+    ],
+    "metadata": [
+        {
+            "source": "base-command",
+            "name": null,
+            "aliases": [],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        },
+        {
+            "source": "SignatureWithAliasesCommand",
+            "name": "foo:bar",
+            "aliases": [
+                "bar:baz",
+                "baz:qux"
+            ],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        },
+        {
+            "source": "HiddenCommand",
+            "name": "foo:bar",
+            "aliases": [],
+            "hidden": true,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        },
+        {
+            "source": "HelpCommand",
+            "name": "foo:bar",
+            "aliases": [],
+            "hidden": false,
+            "description": "",
+            "help": "Extended help text.",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        },
+        {
+            "source": "UsageCommand",
+            "name": "foo:bar",
+            "aliases": [],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [
+                "foo:bar 1",
+                "foo:bar 1 --force"
+            ],
+            "arguments": [
+                {
+                    "name": "user",
+                    "required": true,
+                    "array": false,
+                    "description": "",
+                    "default": null
+                }
+            ],
+            "options": []
+        },
+        {
+            "source": "AliasesAttributeCommand",
+            "name": "foo:bar",
+            "aliases": [
+                "bar:baz",
+                "baz:qux"
+            ],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        },
+        {
+            "source": "AliasesAttributeOverridesSignatureCommand",
+            "name": "foo:bar",
+            "aliases": [
+                "override:alias"
+            ],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        }
+    ]
+}
