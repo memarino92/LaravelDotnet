@@ -1,0 +1,436 @@
+{
+    "reference": "All five original BeforeCommitContractTest methods run unchanged with native traits and their strict assertions. An assertion-host import adapter records false assertions. Forty-four additional observations invoke the genuine production Queue::shouldDispatchAfterCommit through SyncQueue, preserving the native untyped return and its caller truthiness. The marker contract is overridden only by explicit false; other false-like values still defer. No CLR policy or transport behavior is inferred from these reference observations.",
+    "cases": [
+        {
+            "source": "testJobWithoutContractRespectsBeforeCommit",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testJobWithoutContractRespectsAfterCommit",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobWithContractDefaultsToAfterCommit",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobWithContractAndAfterCommitFalseRespectsBeforeCommit",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testJobWithContractAndExplicitAfterCommitTrueStillSchedulesAfterCommit",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        }
+    ],
+    "policies": [
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "unset",
+            "value": null,
+            "nativeValue": false,
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "null",
+            "value": null,
+            "nativeValue": false,
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "false",
+            "value": false,
+            "nativeValue": false,
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "true",
+            "value": true,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "zero",
+            "value": 0,
+            "nativeValue": 0,
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "zeroString",
+            "value": "0",
+            "nativeValue": "0",
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "emptyString",
+            "value": "",
+            "nativeValue": "",
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "emptyArray",
+            "value": [],
+            "nativeValue": [],
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "one",
+            "value": 1,
+            "nativeValue": 1,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": false,
+            "tag": "text",
+            "value": "yes",
+            "nativeValue": "yes",
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "unset",
+            "value": null,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "null",
+            "value": null,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "false",
+            "value": false,
+            "nativeValue": false,
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "true",
+            "value": true,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "zero",
+            "value": 0,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "zeroString",
+            "value": "0",
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "emptyString",
+            "value": "",
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "emptyArray",
+            "value": [],
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "one",
+            "value": 1,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": false,
+            "contract": true,
+            "tag": "text",
+            "value": "yes",
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "unset",
+            "value": null,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "null",
+            "value": null,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "false",
+            "value": false,
+            "nativeValue": false,
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "true",
+            "value": true,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "zero",
+            "value": 0,
+            "nativeValue": 0,
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "zeroString",
+            "value": "0",
+            "nativeValue": "0",
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "emptyString",
+            "value": "",
+            "nativeValue": "",
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "emptyArray",
+            "value": [],
+            "nativeValue": [],
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "one",
+            "value": 1,
+            "nativeValue": 1,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": false,
+            "tag": "text",
+            "value": "yes",
+            "nativeValue": "yes",
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "unset",
+            "value": null,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "null",
+            "value": null,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "false",
+            "value": false,
+            "nativeValue": false,
+            "defer": false
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "true",
+            "value": true,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "zero",
+            "value": 0,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "zeroString",
+            "value": "0",
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "emptyString",
+            "value": "",
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "emptyArray",
+            "value": [],
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "one",
+            "value": 1,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "object",
+            "global": true,
+            "contract": true,
+            "tag": "text",
+            "value": "yes",
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "handler",
+            "global": false,
+            "nativeValue": false,
+            "defer": false
+        },
+        {
+            "kind": "closure",
+            "global": false,
+            "nativeValue": false,
+            "defer": false
+        },
+        {
+            "kind": "handler",
+            "global": true,
+            "nativeValue": true,
+            "defer": true
+        },
+        {
+            "kind": "closure",
+            "global": true,
+            "nativeValue": true,
+            "defer": true
+        }
+    ]
+}
