@@ -22,9 +22,9 @@ Chain snapshots support service-aware restoration. Re-capturing a command retain
 
 ## Reference scope
 
-The pinned fixture runs 20 unchanged original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties, custom queueable IDs, morph maps and relationship restoration. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
+The pinned fixture runs 21 unchanged original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties, custom queueable IDs, morph maps and relationship restoration. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
 
-The fixture explicitly inventories three remaining original methods. Pivot collection restoration, full native PHP serialization byte layout, model boot/initialization attributes and additional relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
+The fixture explicitly inventories two remaining original methods. Pivot collection restoration, full native PHP serialization byte layout, model boot/initialization attributes and additional relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
 
 ## Morph-map aliases
 
@@ -35,3 +35,5 @@ Direct users pass the same map to ModelIdentifierSerializer and ModelIdentifierR
 Relationship replay includes all five original single/collection reload cases and preserves the exact four-query assertion for the single-model default-eager-load scenario. Nested CLR model lists contribute common nested relation paths, matching native Eloquent collections.
 
 Original connection tests replay against separate SQLite databases with conflicting row values, and verify resolver selections. Mixed-connection collections fail before any restoration query. The three original relation-suppression cases retain their native serialization assertions and compare restored CLR state, including ordinary value objects.
+
+The original nested-pivot regression also executes to completion. CLR replay builds real many-to-many rows, attaches cyclic user/role state to loaded pivots, captures a command, and verifies restoration reloads roles without treating pivot-only relationships as model relation paths. This does not yet implement standalone pivot collection restoration.
