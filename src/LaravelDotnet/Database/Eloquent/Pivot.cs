@@ -1,15 +1,15 @@
 namespace LaravelDotnet.Database.Eloquent;
 
-public sealed class Pivot : Model
+public partial class Pivot : Model
 {
     private string? table;
     private string? createdAt;
     private string? updatedAt;
     private TimeProvider clock = TimeProvider.System;
-    public string ForeignKeyName { get; private set; } = "";
-    public string RelatedKeyName { get; private set; } = "";
-    public string? MorphType { get; private set; }
-    public string? MorphDiscriminator { get; private set; }
+    public string ForeignKeyName { get; protected set; } = "";
+    public string RelatedKeyName { get; protected set; } = "";
+    public string? MorphType { get; protected set; }
+    public string? MorphDiscriminator { get; protected set; }
 
     internal Pivot SetMorphScope(string type, string discriminator)
     { MorphType = type; MorphDiscriminator = discriminator; return this; }
@@ -50,7 +50,10 @@ public sealed class Pivot : Model
 
     protected override Model NewInstanceForHydration()
     {
-        var pivot = FromRow(Table, ForeignKeyName, RelatedKeyName, new Dictionary<string, object?>(), createdAt, updatedAt, clock);
+        var pivot = (Pivot)(Activator.CreateInstance(GetType()) ?? throw new InvalidOperationException("A pivot requires a public parameterless constructor."));
+        pivot.table = Table; pivot.ForeignKeyName = ForeignKeyName; pivot.RelatedKeyName = RelatedKeyName;
+        pivot.createdAt = createdAt; pivot.updatedAt = updatedAt; pivot.clock = clock;
+        pivot.InitializeModelLifecycle();
         if (MorphType is not null) pivot.SetMorphScope(MorphType, MorphDiscriminator!);
         return pivot;
     }

@@ -1,0 +1,171 @@
+{
+    "reference": "All four original EloquentPivotSerializationTest methods with native SQLite and assertions",
+    "cases": [
+        {
+            "source": "testPivotCanBeSerializedAndRestored",
+            "assertions": [
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    1
+                ]
+            ],
+            "projectUsers": [
+                {
+                    "user_id": 1,
+                    "project_id": 1
+                }
+            ],
+            "taggables": []
+        },
+        {
+            "source": "testMorphPivotCanBeSerializedAndRestored",
+            "assertions": [
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    "Illuminate\\Tests\\Integration\\Database\\PivotSerializationTestProject"
+                ]
+            ],
+            "projectUsers": [],
+            "taggables": [
+                {
+                    "tag_id": 1,
+                    "taggable_id": 1,
+                    "taggable_type": "Illuminate\\Tests\\Integration\\Database\\PivotSerializationTestProject"
+                }
+            ]
+        },
+        {
+            "source": "testCollectionOfPivotsCanBeSerializedAndRestored",
+            "assertions": [
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    1
+                ]
+            ],
+            "projectUsers": [
+                {
+                    "user_id": 1,
+                    "project_id": 1
+                },
+                {
+                    "user_id": 2,
+                    "project_id": 1
+                }
+            ],
+            "taggables": []
+        },
+        {
+            "source": "testCollectionOfMorphPivotsCanBeSerializedAndRestored",
+            "assertions": [
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    "Illuminate\\Tests\\Integration\\Database\\PivotSerializationTestProject"
+                ],
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "equals",
+                    "Illuminate\\Tests\\Integration\\Database\\PivotSerializationTestProject"
+                ]
+            ],
+            "projectUsers": [],
+            "taggables": [
+                {
+                    "tag_id": 1,
+                    "taggable_id": 1,
+                    "taggable_type": "Illuminate\\Tests\\Integration\\Database\\PivotSerializationTestProject"
+                },
+                {
+                    "tag_id": 2,
+                    "taggable_id": 1,
+                    "taggable_type": "Illuminate\\Tests\\Integration\\Database\\PivotSerializationTestProject"
+                }
+            ]
+        },
+        {
+            "source": "identity-values",
+            "morph": false,
+            "primary": null,
+            "identity": "project_id:1:user_id:2"
+        },
+        {
+            "source": "identity-values",
+            "morph": false,
+            "primary": 0,
+            "identity": 0
+        },
+        {
+            "source": "identity-values",
+            "morph": false,
+            "primary": 7,
+            "identity": 7
+        },
+        {
+            "source": "identity-values",
+            "morph": false,
+            "primary": "0",
+            "identity": "0"
+        },
+        {
+            "source": "identity-values",
+            "morph": true,
+            "primary": null,
+            "identity": "project_id:1:user_id:2:kind:project"
+        },
+        {
+            "source": "identity-values",
+            "morph": true,
+            "primary": 0,
+            "identity": 0
+        },
+        {
+            "source": "identity-values",
+            "morph": true,
+            "primary": 7,
+            "identity": 7
+        },
+        {
+            "source": "identity-values",
+            "morph": true,
+            "primary": "0",
+            "identity": "0"
+        },
+        {
+            "source": "collection-order",
+            "userIds": [
+                1,
+                2
+            ]
+        }
+    ]
+}
