@@ -1,0 +1,460 @@
+{
+    "reference": "Original Redis queue key/cluster discovery and Redis job unit methods execute unchanged with strict configured service boundaries; the real extension-gated scan case remains explicit when unavailable. Native job metadata policies supplement the originals. Real Redis integration methods are inventoried as pending, not replaced by an in-memory simulation.",
+    "cases": [
+        {
+            "source": "testGetQueueRemainsUnchangedForNonCluster",
+            "calls": [],
+            "assertions": [
+                [
+                    "same",
+                    "queues:default"
+                ],
+                [
+                    "same",
+                    "queues:emails"
+                ]
+            ]
+        },
+        {
+            "source": "testGetQueueRemainsUnchangedForCluster",
+            "calls": [],
+            "assertions": [
+                [
+                    "same",
+                    "queues:default"
+                ],
+                [
+                    "same",
+                    "queues:emails"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeyReturnsPlainKeyForNonCluster",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:default"
+                ],
+                [
+                    "same",
+                    "queues:emails"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeyWrapsWithHashTagsForPhpRedisCluster",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:{default}"
+                ],
+                [
+                    "same",
+                    "queues:{emails}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeyWrapsWithHashTagsForPredisCluster",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:{default}"
+                ],
+                [
+                    "same",
+                    "queues:{emails}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeyDoesNotDoubleWrapExistingHashTags",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:{default}"
+                ],
+                [
+                    "same",
+                    "queues:{custom}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeySkipsWrappingWhenQueueNameContainsBraces",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:process-{batch}-results"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeyWrapsEmptyHashTagOnCluster",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:{my{}queue}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeyWrapsUnmatchedOpeningBrace",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:{my{broken}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeyWrapsUnmatchedClosingBrace",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:{broken}queue}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRedisKeyWrapsEmptyFirstHashTagFollowedByValidPair",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "queues:{foo{}{bar}}"
+                ]
+            ]
+        },
+        {
+            "source": "testIsClusterConnectionCachesResult",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "isCluster"
+                }
+            ],
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testAllQueueNamesStripsClusterBraces",
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        null
+                    ]
+                },
+                {
+                    "kind": "command",
+                    "method": "keys",
+                    "arguments": [
+                        "queues:*"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "default",
+                        "emails"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testFireProperlyCallsTheJobHandler",
+            "calls": [],
+            "assertions": [
+                [
+                    "same",
+                    [
+                        [
+                            {
+                                "raw": "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":1}",
+                                "reserved": "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":2}",
+                                "attempts": 2,
+                                "id": null,
+                                "queue": "default",
+                                "connection": "connection-name",
+                                "deleted": false,
+                                "released": false
+                            },
+                            [
+                                "data"
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testDeleteRemovesTheJobFromRedis",
+            "calls": [
+                {
+                    "kind": "deleteReserved",
+                    "arguments": [
+                        "default",
+                        {
+                            "raw": "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":1}",
+                            "reserved": "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":2}",
+                            "attempts": 2,
+                            "id": null,
+                            "queue": "default",
+                            "connection": "connection-name",
+                            "deleted": true,
+                            "released": false
+                        }
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testReleaseProperlyReleasesJobOntoRedis",
+            "calls": [
+                {
+                    "kind": "deleteAndRelease",
+                    "arguments": [
+                        "default",
+                        {
+                            "raw": "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":1}",
+                            "reserved": "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":2}",
+                            "attempts": 2,
+                            "id": null,
+                            "queue": "default",
+                            "connection": "connection-name",
+                            "deleted": false,
+                            "released": true
+                        },
+                        1
+                    ]
+                }
+            ],
+            "assertions": []
+        }
+    ],
+    "remainingMethods": [
+        {
+            "source": "testScanningQueueNamesDoesNotDoublePrefixTheMatchPattern",
+            "reason": "Requires the real redis PHP extension; no replacement Redis class/constants are fabricated."
+        }
+    ],
+    "jobs": [
+        {
+            "input": {
+                "attempts": 0,
+                "id": "example"
+            },
+            "job": {
+                "raw": "{\"attempts\":0,\"id\":\"example\"}",
+                "reserved": "{\"attempts\":1,\"id\":\"example\"}",
+                "attempts": 1,
+                "id": "example",
+                "queue": "emails",
+                "connection": "redis",
+                "deleted": false,
+                "released": false
+            }
+        },
+        {
+            "input": {
+                "attempts": 4,
+                "id": null
+            },
+            "job": {
+                "raw": "{\"attempts\":4,\"id\":null}",
+                "reserved": "{\"attempts\":5,\"id\":null}",
+                "attempts": 5,
+                "id": null,
+                "queue": "emails",
+                "connection": "redis",
+                "deleted": false,
+                "released": false
+            }
+        },
+        {
+            "input": [],
+            "job": {
+                "raw": "[]",
+                "reserved": "{\"attempts\":1,\"id\":null}",
+                "attempts": 1,
+                "id": null,
+                "queue": "emails",
+                "connection": "redis",
+                "deleted": false,
+                "released": false
+            }
+        },
+        {
+            "input": {
+                "attempts": null
+            },
+            "job": {
+                "raw": "{\"attempts\":null}",
+                "reserved": "{\"attempts\":1,\"id\":null}",
+                "attempts": 1,
+                "id": null,
+                "queue": "emails",
+                "connection": "redis",
+                "deleted": false,
+                "released": false
+            }
+        }
+    ],
+    "remainingIntegrationMethods": [
+        "testExpiredJobsArePopped",
+        "testBlockingPop",
+        "testPopProperlyPopsJobOffOfRedis",
+        "testPopProperlyPopsDelayedJobOffOfRedis",
+        "testPopPopsDelayedJobOffOfRedisWhenExpireNull",
+        "testBlockingPopProperlyPopsJobOffOfRedis",
+        "testBlockingPopProperlyPopsExpiredJobs",
+        "testNotExpireJobsWhenExpireNull",
+        "testExpireJobsWhenExpireSet",
+        "testRelease",
+        "testReleaseInThePast",
+        "testDelete",
+        "testClear",
+        "testSize",
+        "testPushJobQueueingAndJobQueuedEvents",
+        "testBulkJobQueuedEvent",
+        "testDelayedJobsWorkWithPhpRedisSerializationEnabled",
+        "testPendingJobs",
+        "testDelayedJobs",
+        "testReservedJobs",
+        "testAllPendingJobs",
+        "testAllDelayedJobs",
+        "testAllReservedJobs",
+        "testTotalSize",
+        "testTotalPendingSize",
+        "testTotalDelayedSize",
+        "testTotalReservedSize",
+        "testBulkPushesAllJobsOntoQueue",
+        "testPayloadHooksAreAppliedToTheQueuedPayload",
+        "testLaterAcceptsADateTimeDelay",
+        "testQueueNamesCanBeEnums",
+        "testBulkPushesDelayedJobsOntoDelayedQueue",
+        "testBulkPushesManyJobsOntoQueue",
+        "testBulkPushScriptCreatesOneNotificationPerJob",
+        "testAllQueueNamesReturnsQueuesAcrossMultipleQueues"
+    ]
+}

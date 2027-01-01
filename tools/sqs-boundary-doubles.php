@@ -7,6 +7,7 @@ class SqsArgument {
  public function matches($value){return($this->predicate)($value);}
  public static function type($type){return new self(fn($value)=>match($type){'string'=>is_string($value),'array'=>is_array($value),'callable'=>is_callable($value),default=>$value instanceof $type});}
  public static function satisfies($predicate){return new self($predicate);}
+ public static function any(){return new self(fn($value)=>true);}
  public static function none(){return new SqsNoArguments;}
 }
 class SqsNoArguments {}
