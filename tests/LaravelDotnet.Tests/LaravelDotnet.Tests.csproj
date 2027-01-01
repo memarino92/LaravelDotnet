@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/LaravelDotnet/LaravelDotnet.csproj" />
+    <ProjectReference Include="../LaravelDotnet.ProcessFixture/LaravelDotnet.ProcessFixture.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="xunit" />

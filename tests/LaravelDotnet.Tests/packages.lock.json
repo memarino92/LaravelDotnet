@@ -182,6 +182,9 @@
           "System.IO.Hashing": "[10.0.16, )"
         }
       },
+      "laraveldotnet.processfixture": {
+        "type": "Project"
+      },
       "AWSSDK.DynamoDBv2": {
         "type": "CentralTransitive",
         "requested": "[4.0.110.3, )",

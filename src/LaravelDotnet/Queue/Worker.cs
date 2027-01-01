@@ -7,7 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Queue;
 
-public sealed class WorkerOptions
+public class WorkerOptions
 {
     public object Backoff { get; set; } = 0;
     public double Sleep { get; set; } = 3;

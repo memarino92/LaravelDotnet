@@ -1,5 +1,5 @@
 #requires -Version 7.3
-param([ValidateSet('Full', 'Windows', 'Beanstalkd')][string] $Profile = 'Full')
+param([ValidateSet('Full', 'Windows', 'Beanstalkd', 'LinuxQueues')][string] $Profile = 'Full')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $root = Join-Path $PSScriptRoot '..'
