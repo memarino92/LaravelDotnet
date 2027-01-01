@@ -2303,7 +2303,12 @@
         "illuminate/queue/WorkerOptions.php": "bad895366d2354d7935cfca0a50041624ceae3c533e318221f485d331202e2b8",
         "illuminate/queue/MaxAttemptsExceededException.php": "ff4e3f7cd7c4eab6447b594639f862f34bfa90e8d830ecb6f0541ee7b990b652",
         "illuminate/support/Testing/Fakes/EventFake.php": "db59bf9d0edb164ed1f2422264fe41360d31ff2ad247fa153d66dbe4943401b1",
-        "illuminate/support/Testing/Fakes/ExceptionHandlerFake.php": "9544353e9bef919fa0373f6a257c0b982d379c277d3127723ca78e11f8e8a571"
+        "illuminate/support/Testing/Fakes/ExceptionHandlerFake.php": "9544353e9bef919fa0373f6a257c0b982d379c277d3127723ca78e11f8e8a571",
+        "illuminate/database/LostConnectionDetector.php": "aa307e6fab9b1cc274568f80e0292d5a9110f14c0073e416c7296eedb775eb59",
+        "illuminate/queue/WorkerStopReason.php": "2f67b22bdf76aec3f9add5d23a02e0d3ff6a6c9dd0489e1007b43fa8b1c8af79",
+        "illuminate/queue/Events/WorkerStarting.php": "f35ac009c411b2c2f4254d2ca42953f2c9fd5cdc69de7f0cfacf0f5750c3f46d",
+        "illuminate/queue/Events/WorkerIdle.php": "ad7d1e0a265654217182b7fc4722059051018606deb3fb90669672404c65091b",
+        "illuminate/queue/Events/WorkerStopping.php": "a3b92b00a8353c35463d7bdb80641044a12e78de9ccbfdaff971866e21cf85bb"
       }
     }
   }

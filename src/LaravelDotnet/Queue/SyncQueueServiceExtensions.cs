@@ -1,5 +1,6 @@
 using LaravelDotnet.Bus;
 using LaravelDotnet.Cache;
+using LaravelDotnet.Database;
 using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -22,6 +23,7 @@ public static class SyncQueueServiceExtensions
         services.TryAddScoped<QueueDispatchContext>();
         services.TryAddScoped<CallQueuedHandler>();
         services.TryAddSingleton<QueueHandlerRegistry>();
+        services.TryAddSingleton<LostConnectionDetector>();
         services.TryAddSingleton<IQueueCommandSerializer, QueueCommandSerializer>();
         services.TryAddScoped<QueueTransactions>();
         services.TryAddScoped<IQueueTransactions>(provider => provider.GetRequiredService<QueueTransactions>());

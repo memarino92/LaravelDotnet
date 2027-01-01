@@ -37,6 +37,24 @@ queue.Push("mail@Send", data);
 
 The registry maps aliases to application types; payload text never loads arbitrary CLR types. Types resolve through DI or ActivatorUtilities, so register disposable/scoped handlers with DI for their ownership policy. A bare alias invokes Fire; alias@Method invokes that public method with `(QueueJob job, object? data)`. Handlers control their own deletion/release, matching named handler behavior. An optional public Failed method receives `(object? data, Exception? error, string? uuid, QueueJob job)`. Task/ValueTask results are awaited. Encoded-command aliases are reserved.
 
-The pinned fixture runs 21 original QueueWorkerTest methods with original setup, native Worker, event/exception fakes, Foundation exception handler and assertions. Exception objects are normalized to type observations only after native comparisons succeed. Twenty remaining methods are explicitly inventoried for daemon, memory/lost-connection controls, custom callbacks and platform signals. CLR tests add database retry/success/failure, async callbacks, failed-job persistence, pause transitions, cancellation, named handlers and date deadlines. The package consumer runs object and named jobs through Worker.
+## Daemon lifecycle
 
-Daemon/hosted-service lifecycle, process memory limits, restart polling and timeout/signal interruption remain further port work. Timeout metadata is recorded but is not enforced by this iteration API. Array cache state is not shared across processes.
+DaemonAsync runs repeated iterations and returns an exit status without exiting the host process:
+
+```csharp
+int status = await worker.DaemonAsync("database", "high,default",
+    new WorkerOptions { StopWhenEmpty = true, Sleep = 1, Memory = 256 },
+    cancellationToken);
+```
+
+WorkerStarting, WorkerIdle and WorkerStopping describe lifecycle transitions. Looping listeners can veto a polling iteration by returning false. An optional constructor maintenance callback also gates polling unless Force is true; local Paused still applies. The optional resetScope callback runs before each polling attempt. It does not create or replace a DI scope automatically. A worker is intended for sequential use within the application's chosen scope/lifetime policy.
+
+StopWhenEmpty exits after an empty poll. StopWhenEmptyFor measures idle seconds since the last processed job or daemon start. MaxJobs counts claimed jobs; MaxTime limits elapsed seconds. Rest sleeps after a processed job. Memory accepts numeric MiB or a percentage such as `"50%"`; nonpositive values disable the limit. CLR memory limits use current managed-memory estimates and GC-reported available memory, adapting PHP's engine-memory/ini limit model. Memory limits are checked between jobs, not as an allocation ceiling. They return status 12 by default; MemoryExceededExitCode is configurable.
+
+Cancellation or ShouldQuit stops gracefully with Interrupted and status zero. A claimed job completes its execution before the next stop check. Idle sleep is cancellable. Paused/maintenance iterations sleep at least one second even when configured Sleep is zero. The async loop yields between continuing iterations. Each invocation resets its counters/timestamps. JobsProcessed, LastJobProcessedAt and LastStopReason expose its final state; WorkerStopping also carries options identity, current managed memory, connection and queue.
+
+The restart signal key is `illuminate:queue:restart`. With Restartable enabled, changing its cached value after daemon start requests a clean exit. Stop priorities match Laravel: lost connection, interruption, memory, restart, empty queue, idle duration, runtime, then job count. Array-cache restart/pause signals remain process-local. StopOnLostConnection controls early clean exit after a detected disconnect. LaravelDotnet.Database.LostConnectionDetector uses all 81 pinned native message patterns and an optional DetectUsing callback for additional cases. The list is generated from native fixture data by tools/generate-queue-lost-connections.py and checked by the local merge gate.
+
+The pinned fixture runs 35 original QueueWorkerTest methods with original setup, native Worker, event/exception fakes, Foundation exception handler and assertions. Exception objects are normalized only after native comparisons succeed. Six remaining methods are explicitly inventoried for custom callbacks and platform signals. CLR tests additionally cover database draining, job/runtime bounds, scope reset callbacks, looping vetoes, restart priority, cancellation, retry/failure, async callbacks, named handlers and deadlines. The package consumer runs object/named jobs and a bounded daemon.
+
+Hosted-service integration, custom pop/kill callbacks and timeout/signal interruption remain further port work. Timeout metadata is recorded but is not yet enforced. Memory controls and exit statuses do not forcibly terminate the .NET process.

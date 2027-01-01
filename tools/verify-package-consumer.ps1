@@ -206,6 +206,9 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         registeredQueueScope.ServiceProvider.GetRequiredService<QueueHandlerRegistry>().Register<PackagedNamedWorkerHandler>("packaged-mail"); registeredDatabaseQueue.Push("packaged-mail", new { value = "named" });
         await registeredQueueScope.ServiceProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
         if (PackagedNamedWorkerHandler.Observed != "named" || registeredDatabaseQueue.TotalSize() != 0) throw new Exception("Packaged named worker handler failed.");
+        registeredDatabaseQueue.BulkCommands(new object[] { new PackagedDurableCommand { Message = "daemon-first" }, new PackagedDurableCommand { Message = "daemon-second" } });
+        var packagedDaemon = registeredQueueScope.ServiceProvider.GetRequiredService<Worker>();
+        if (await packagedDaemon.DaemonAsync("database", "default", new WorkerOptions { StopWhenEmpty = true, Sleep = 0, Memory = 0 }) != 0 || packagedDaemon.LastStopReason != WorkerStopReason.QueueEmpty || packagedDaemon.JobsProcessed != 2 || PackagedDurableCommand.Observed != "daemon-second" || registeredDatabaseQueue.TotalSize() != 0) throw new Exception("Packaged bounded worker lifecycle failed.");
         var failedId = failedJobs.Log("sync", "sync", "{\"uuid\":\"packaged-failure\"}", new InvalidOperationException("package failure"));
         if (!Equals(failedId, "packaged-failure") || failedJobs.Find(failedId)?.Queue != "sync" || failedJobs.Count() != 1 || !failedJobs.Forget(failedId) || failedJobs.Count() != 0) throw new Exception("Packaged failed-job storage lost UUID persistence or deletion.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
