@@ -39,9 +39,16 @@ using LaravelDotnet.Validation;
 using LaravelDotnet.Http;
 using LaravelDotnet.Bus;
 using LaravelDotnet.Queue;
+using LaravelDotnet.Queue.Failed;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+if (args.Length == 2 && args[0] == "--read-file-failures")
+{
+    var fileFailures = new FileFailedJobProvider(args[1]); var failure = fileFailures.Find("parent-file") ?? throw new Exception("A fresh process lost file-backed failures.");
+    if (failure.Payload != "{\"uuid\":\"parent-file\"}" || !failure.Exception.Contains("parent-file-error")) throw new Exception("File-backed failure data changed across processes.");
+    fileFailures.Log("file", "q", "{\"uuid\":\"child-file\"}", new Exception("child-file-error")); if (!fileFailures.Forget("parent-file")) throw new Exception("Could not remove a persisted failure."); return;
+}
 static RegisteredQueueCommandCodec PackagedCodec() => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedBatchedCommand>("packaged-batched-v1");
 if (args.Length == 2 && (args[0] == "--prepare-durable-batch" || args[0] == "--finish-durable-batch"))
 {
@@ -128,6 +135,18 @@ if (args.Length == 2 && args[0] == "--restore-durable-command")
         }
     }
     finally { if (File.Exists(durablePath)) File.Delete(durablePath); }
+}
+{
+    var failurePath = Path.Combine(Path.GetTempPath(), "laravel-package-failures-" + Guid.NewGuid().ToString("N") + ".json");
+    try
+    {
+        var fileFailures = new FileFailedJobProvider(failurePath); fileFailures.Log("file", "q", "{\"uuid\":\"parent-file\"}", new Exception("parent-file-error"));
+        var failureInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true }; failureInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); failureInfo.ArgumentList.Add("--read-file-failures"); failureInfo.ArgumentList.Add(failurePath);
+        using var failureChild = System.Diagnostics.Process.Start(failureInfo) ?? throw new Exception("Could not start the file failure consumer.");
+        if (!failureChild.WaitForExit(30000)) { failureChild.Kill(entireProcessTree: true); failureChild.WaitForExit(); throw new Exception("File failure consumer timed out."); }
+        if (failureChild.ExitCode != 0 || !new FileFailedJobProvider(failurePath).Ids().SequenceEqual(new object?[] { "child-file" })) throw new Exception("File-backed failures did not survive separate-process read/update.");
+    }
+    finally { if (File.Exists(failurePath)) File.Delete(failurePath); }
 }
 if (Str.Markdown("# Hello") != "<h1>Hello</h1>\n" || Str.Of("**Hello**").InlineMarkdown().Value() != "<strong>Hello</strong>\n" || !Str.Markdown("www.example.com").Contains("href=\"http://www.example.com\"")) throw new Exception("Packaged Markdown lost rendering, extensions or embedded URL patterns.");
 foreach (var childMode in new[] { "--worker-kill", "--worker-timeout" })

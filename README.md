@@ -72,7 +72,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Model lifecycle hooks](docs/model-lifecycle.md) | Boot once, initialize hydrated models and apply named global scopes |
 | [Queued pivot identifiers](docs/queued-pivot-identifiers.md) | Restore composite and morph pivot identities and collections |
 | [Queued model identifiers](docs/queued-model-identifiers.md) | Capture model identities and restore current database rows in queue scopes |
-| [Failed-job storage](docs/failed-jobs.md) | Persist, inspect, filter and prune queue failures with numeric or UUID IDs |
+| [Failed-job storage](docs/failed-jobs.md) | Persist, inspect, filter and prune queue failures in SQLite or JSON files |
 | [Database queue](docs/database-queue.md) | Submit named handlers, reserve and release SQLite jobs, inspect states and sizes |
 | [Durable command schemas](docs/durable-queue-commands.md) | Persist registered CLR commands and restore them in a fresh process |
 | [Queue connections](docs/queue-connections.md) | Resolve scoped named queues, register database drivers and monitor job duration |
