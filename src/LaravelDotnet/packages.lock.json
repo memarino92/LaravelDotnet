@@ -2,6 +2,15 @@
   "version": 2,
   "dependencies": {
     "net10.0": {
+      "AWSSDK.DynamoDBv2": {
+        "type": "Direct",
+        "requested": "[4.0.110.3, )",
+        "resolved": "4.0.110.3",
+        "contentHash": "y+P8YImYqSuj1uDaO73WQbWqKWcPYeSFujQhRQJMUAaUmeNyfd7kpN8c5y3YixKGNtc2zelKpaJE2BXxquro3A==",
+        "dependencies": {
+          "AWSSDK.Core": "[4.0.103, 5.0.0)"
+        }
+      },
       "BouncyCastle.Cryptography": {
         "type": "Direct",
         "requested": "[2.7.0, )",
@@ -97,6 +106,11 @@
         "requested": "[10.0.15, )",
         "resolved": "10.0.15",
         "contentHash": "8dyz8adVemyDILwoEFTCq2NsB6XgqOgVHbnv0XgnttQac76XUR3S5L2qcIkJJqOw97mjQttCTWccyk4DKtfm3Q=="
+      },
+      "AWSSDK.Core": {
+        "type": "Transitive",
+        "resolved": "4.0.103",
+        "contentHash": "DCOotOZU/uuGTJHyhdzDaISArck4hYC6Y9OzZM8/PI+G4AhtNaD1hszFG1Giwdpod0Sn7gxxlx6xUfcPKNeQ8Q=="
       },
       "Joveler.DynLoader": {
         "type": "Transitive",

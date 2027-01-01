@@ -3,6 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
+    <PackageVersion Include="AWSSDK.DynamoDBv2" Version="4.0.110.3" />
     <PackageVersion Include="HashLib4CSharp" Version="1.5.0" />
     <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
     <PackageVersion Include="System.IO.Hashing" Version="10.0.15" />

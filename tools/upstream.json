@@ -2368,7 +2368,24 @@
         "illuminate/queue/Failed/DatabaseUuidFailedJobProvider.php": "2f3f1826fe122043f6151f73c6e3fdec752d8c48b08976542cd6c5e718345f1c",
         "illuminate/queue/Failed/FileFailedJobProvider.php": "8f1f8a0d210b9edaf9d7f2f05b1c6156aa23639fabe88e02714630c04c3477ea",
         "illuminate/queue/Failed/PrunableFailedJobProvider.php": "2feb525f3a075358087e53c5a564738836996d3313670bf946e7db18195f4f11",
-        "illuminate/queue/Failed/CountableFailedJobProvider.php": "bacc91233c872d4bed2618f8c48b06111e26c33bb801d9b40d52628af5d1c209"
+        "illuminate/queue/Failed/CountableFailedJobProvider.php": "bacc91233c872d4bed2618f8c48b06111e26c33bb801d9b40d52628af5d1c209",
+        "illuminate/queue/Failed/DynamoDbFailedJobProvider.php": "1120e3349e491a04212ff0453bad491a462ddb1f23adc08e86e7f76f586484c8"
+      }
+    },
+    "dynamodb-failed-jobs": {
+      "reference": true,
+      "exporter": "export-dynamodb-failed-jobs.php",
+      "files": {
+        "tests/Queue/DynamoDbFailedJobProviderTest.php": "6720682f073ceef1441b5ae15f4092b4702c5a8c2f8fcd8569f3c6ccf3e832b5"
+      },
+      "installedFiles": {
+        "illuminate/queue/Failed/DynamoDbFailedJobProvider.php": "1120e3349e491a04212ff0453bad491a462ddb1f23adc08e86e7f76f586484c8",
+        "aws/aws-sdk-php/src/DynamoDb/DynamoDbClient.php": "175a8f6c45aeff26de467331dfede93f3e88fb6b5c4b84bbdf2613778da063ea",
+        "aws/aws-sdk-php/src/MockHandler.php": "cb3f9aa2b3dc40baedebf55ae9109c28bad9e7d111269eececeff66a7ed5a623",
+        "aws/aws-sdk-php/src/Result.php": "1dee5abd70a4e37cd94976c53f751660c0fe04211b7ee18cb3cb90f028c7d669",
+        "aws/aws-sdk-php/src/AwsClient.php": "cb3db362a59f21d2a53a853bab05a9976f0e36f5f8aec048172d6663402841e3",
+        "aws/aws-sdk-php/src/AwsClientTrait.php": "5412b22640eac1ed41df0dedae1a424faa5b685dec612e2f6bb5cfef0064299e",
+        "aws/aws-sdk-php/src/data/dynamodb/2012-08-10/api-2.json.php": "9633d518d5ebe48ab50b44fe3868150181cf472e39a0b60fae984f668df9065c"
       }
     }
   }

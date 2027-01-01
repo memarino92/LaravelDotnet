@@ -1,4 +1,7 @@
 using System.Text.Json;
+using Amazon;
+using Amazon.DynamoDBv2;
+using Amazon.Runtime;
 using System.Text.Json.Nodes;
 using LaravelDotnet.Bus;
 using LaravelDotnet.Events;
@@ -24,8 +27,8 @@ public class NullFailedJobProviderTests
     [Fact]
     public void CountAndPruneCapabilitiesMatchTheNativeProviders()
     {
-        using var fixture = Fixture(); using var db = new SqliteConnection("Data Source=:memory:");
-        var providers = new Dictionary<string, IFailedJobProvider> { ["null"] = new NullFailedJobProvider(), ["database"] = new DatabaseFailedJobProvider(db), ["uuid"] = new DatabaseUuidFailedJobProvider(db), ["file"] = new FileFailedJobProvider(Path.Combine(Path.GetTempPath(), "unused-failures-" + Guid.NewGuid().ToString("N"))) };
+        using var fixture = Fixture(); using var db = new SqliteConnection("Data Source=:memory:"); using var client = new AmazonDynamoDBClient(new AnonymousAWSCredentials(), RegionEndpoint.USEast1);
+        var providers = new Dictionary<string, IFailedJobProvider> { ["null"] = new NullFailedJobProvider(), ["database"] = new DatabaseFailedJobProvider(db), ["uuid"] = new DatabaseUuidFailedJobProvider(db), ["file"] = new FileFailedJobProvider(Path.Combine(Path.GetTempPath(), "unused-failures-" + Guid.NewGuid().ToString("N"))), ["dynamodb"] = new DynamoDbFailedJobProvider(client, "application", "table") };
         var actual = providers.ToDictionary(pair => pair.Key, pair => new { countable = pair.Value is ICountableFailedJobProvider, prunable = pair.Value is IPrunableFailedJobProvider });
         Assert.True(JsonNode.DeepEquals(JsonNode.Parse(fixture.RootElement.GetProperty("capabilities").GetRawText()), JsonSerializer.SerializeToNode(actual)));
     }

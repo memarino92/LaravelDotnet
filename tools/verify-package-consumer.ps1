@@ -51,6 +51,12 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 }
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (disabledFailures.Log("db", "q", "invalid-json", new Exception("ignored")) != null || disabledFailures.Count() != 0 || disabledFailures.All().Count != 0 || !disabledFailures.Forget("missing") || disabledFailures is not ICountableFailedJobProvider || disabledFailures is IPrunableFailedJobProvider) throw new Exception("The packaged null provider changed its no-op behavior or capabilities.");
+{
+    using var dynamoClient = new PackagedDynamoClient(); var dynamoFailures = new DynamoDbFailedJobProvider(dynamoClient, "packaged", "failures");
+    if (!Equals(await dynamoFailures.LogAsync("database", "emails", "{\"uuid\":\"packaged-dynamo\"}", new Exception("packaged DynamoDB")), "packaged-dynamo") || dynamoFailures.Find("packaged-dynamo")?.Queue != "emails" || !((await dynamoFailures.IdsAsync("emails")).SequenceEqual(new object?[] { "packaged-dynamo" })) || !await dynamoFailures.ForgetAsync("packaged-dynamo")) throw new Exception("Packaged DynamoDB failure operations lost SDK interoperability.");
+    var item = dynamoClient.LastPut!.Item; if (long.Parse(item["expires_at"].N) - long.Parse(item["failed_at"].N) != 604800 || item["application"].S != "packaged") throw new Exception("Packaged DynamoDB failure TTL or partition changed.");
+    IFailedJobProvider dynamoCapabilities = dynamoFailures; if (dynamoCapabilities is ICountableFailedJobProvider || dynamoCapabilities is IPrunableFailedJobProvider) throw new Exception("The DynamoDB provider advertised unsupported capabilities.");
+}
 static RegisteredQueueCommandCodec PackagedCodec() => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedBatchedCommand>("packaged-batched-v1");
 if (args.Length == 2 && (args[0] == "--prepare-durable-batch" || args[0] == "--finish-durable-batch"))
 {
@@ -689,6 +695,23 @@ sealed class PackagedBusCommand { }
 sealed class PackagedBlockingCommand : IShouldQueue, IInterruptible { public PackagedBlockingCommand() { } public void Handle() => Thread.Sleep(System.Threading.Timeout.Infinite); public void Interrupted(int signal) { Console.WriteLine($"signal:{signal}"); Console.Out.Flush(); } }
 sealed class PackagedInterruptibleCommand : IShouldQueue, IInterruptible { public PackagedInterruptibleCommand() { } public static int? Signal; public void Handle(Worker worker) => worker.NotifyJobOfSignal(15); public void Interrupted(int signal) => Signal = signal; }
 sealed class PackagedFailingChainCommand : Queueable, IShouldQueue { public PackagedFailingChainCommand() { } public static bool Caught, FailedCalled; public void Handle() => throw new InvalidOperationException("chain-failure"); public void Failed(Exception? error) { if (!Caught) throw new Exception("The Failed hook ran before its catch callback."); FailedCalled = true; } }
+sealed class PackagedDynamoClient : Amazon.DynamoDBv2.AmazonDynamoDBClient
+{
+    public PackagedDynamoClient() : base(new Amazon.Runtime.AnonymousAWSCredentials(), Amazon.RegionEndpoint.USEast1) { }
+    public Amazon.DynamoDBv2.Model.PutItemRequest? LastPut { get; private set; }
+    public override Task<Amazon.DynamoDBv2.Model.PutItemResponse> PutItemAsync(Amazon.DynamoDBv2.Model.PutItemRequest request, CancellationToken cancellationToken = default) { LastPut = request; return Task.FromResult(new Amazon.DynamoDBv2.Model.PutItemResponse()); }
+    public override Task<Amazon.DynamoDBv2.Model.QueryResponse> QueryAsync(Amazon.DynamoDBv2.Model.QueryRequest request, CancellationToken cancellationToken = default)
+    {
+        if (request.TableName != "failures" || request.ExpressionAttributeValues[":application"].S != "packaged" || request.ScanIndexForward != false) throw new Exception("Packaged DynamoDB query changed.");
+        return Task.FromResult(new Amazon.DynamoDBv2.Model.QueryResponse { Items = new List<Dictionary<string, Amazon.DynamoDBv2.Model.AttributeValue>> { LastPut!.Item } });
+    }
+    public override Task<Amazon.DynamoDBv2.Model.GetItemResponse> GetItemAsync(Amazon.DynamoDBv2.Model.GetItemRequest request, CancellationToken cancellationToken = default) => Task.FromResult(new Amazon.DynamoDBv2.Model.GetItemResponse { Item = LastPut!.Item });
+    public override Task<Amazon.DynamoDBv2.Model.DeleteItemResponse> DeleteItemAsync(Amazon.DynamoDBv2.Model.DeleteItemRequest request, CancellationToken cancellationToken = default)
+    {
+        if (request.Key["application"].S != "packaged" || request.Key["uuid"].S != "packaged-dynamo") throw new Exception("Packaged DynamoDB delete key changed.");
+        return Task.FromResult(new Amazon.DynamoDBv2.Model.DeleteItemResponse());
+    }
+}
 sealed class PackagedBatchedCommand : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue { public PackagedBatchedCommand() { } public string Message { get; set; } = ""; public string? BatchId { get; set; } [System.Text.Json.Serialization.JsonIgnore] public BatchFake? FakeBatch { get; set; } [System.Text.Json.Serialization.JsonIgnore] public QueueJob? Job { get; set; } public void Handle() => PackagedDurableCommand.Trace.Add(Message); }
 sealed class PackagedDurableCommand : Queueable, IShouldQueue { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public static List<string> Trace = new(); public void Handle() { Observed = Message; Trace.Add(Message); } }
 sealed class PackagedNamedWorkerHandler { public PackagedNamedWorkerHandler() { } public static string? Observed; public void Fire(QueueJob job, object? data) { Observed = ((IReadOnlyDictionary<string, object?>)data!)["value"] as string; job.Delete(); } }
@@ -742,6 +765,17 @@ foreach ($dependency in @(
     if ((Get-FileHash -LiteralPath $notice).Hash -ne $spec.packageNoticeSha256) { throw "The hashing dependency notice differs from its pin: $($dependency.Package)." }
 }
 Write-Output 'Verified all three pinned hashing dependency notices.'
+$frameworkPackages = (Get-Content (Join-Path $PSScriptRoot '../src/LaravelDotnet/packages.lock.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies['net10.0']
+foreach ($packageName in 'AWSSDK.DynamoDBv2', 'AWSSDK.Core') {
+    $expectedVersion = $frameworkPackages[$packageName].resolved
+    $library = $assets.libraries["$packageName/$expectedVersion"]
+    if (!$library -or $library.type -ne 'package') { throw "The consumer is missing the pinned AWS dependency $packageName/$expectedVersion." }
+    $metadataPath = Join-Path $PackageDirectory "packages/$($library.path)/$($packageName.ToLowerInvariant()).nuspec"
+    $awsLicense = ([xml](Get-Content -LiteralPath $metadataPath -Raw)).package.metadata.license
+    if ($awsLicense.type -ne 'expression' -or $awsLicense.InnerText -ne 'Apache-2.0') { throw "Unexpected AWS dependency license: $packageName." }
+}
+Write-Output 'Verified pinned AWS SDK dependencies and Apache license metadata.'
+
 $runtimeSpec = (Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies['icu-runtime']
 foreach ($rid in 'win-x64', 'win-arm64', 'linux-x64', 'linux-arm64', 'linux-musl-x64', 'linux-musl-arm64', 'osx-x64', 'osx-arm64') {
     $library = $assets.libraries["Icu4C.Runtime.$rid/$($runtimeSpec.release)"]
