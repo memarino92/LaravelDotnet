@@ -26,6 +26,10 @@ public sealed class DelayAttribute(double seconds) : Attribute { public double S
 [AttributeUsage(AttributeTargets.Class, Inherited = true)]
 public sealed class UniqueForAttribute(double seconds) : Attribute { public double Seconds { get; } = seconds; }
 
+[AttributeUsage(AttributeTargets.Class, Inherited = true)]
+public sealed class DebounceForAttribute(int seconds, int maxWait = -1) : Attribute
+{ public int Seconds { get; } = seconds; public int? MaxWait { get; } = maxWait == -1 ? null : maxWait; }
+
 /// <summary>Queue options independent of the IShouldQueue dispatch marker.</summary>
 public abstract partial class Queueable
 {

@@ -18,6 +18,7 @@ public sealed class BusDispatcher(IServiceProvider services, Func<string?, IQueu
     { var prepared = Queueable.Prepare(jobs ?? []).ToArray(); return new PendingChain(services, prepared.FirstOrDefault(), prepared.Skip(1), this); }
     public object? DispatchChain(IEnumerable<object?> jobs) => Chain(jobs).Dispatch();
     public object? DispatchChain(params object?[] jobs) => Chain(jobs).Dispatch();
+    public PendingDispatch Pending(Queueable command) => new(services, command);
     public PendingBatch Batch(IEnumerable<object?> jobs) => new(services, jobs);
     public BusDispatcher Map<TCommand, THandler>() where THandler : class => Map(typeof(TCommand), typeof(THandler));
     public BusDispatcher Map(Type command, Type handler)

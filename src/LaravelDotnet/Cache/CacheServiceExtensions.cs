@@ -9,6 +9,7 @@ public static class CacheServiceExtensions
     {
         services.TryAddSingleton<ArrayCacheStore>();
         services.TryAddSingleton<CacheRepository>();
+        services.TryAddSingleton<CacheStoreRegistry>();
         services.TryAddSingleton<RateLimiter>();
         services.TryAddScoped(provider => provider.GetRequiredService<CacheRepository>().CreateMemoizedStore());
         return services;

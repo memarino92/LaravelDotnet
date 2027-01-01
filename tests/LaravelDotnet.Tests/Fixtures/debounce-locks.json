@@ -1,0 +1,161 @@
+{
+    "reference": "Native DebounceLock with ArrayStore and controlled Carbon clock; owner values normalized to length and identity relationships",
+    "cases": [
+        {
+            "delay": 0,
+            "wait": null,
+            "results": [
+                false,
+                40,
+                false,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 0,
+            "wait": 0,
+            "results": [
+                false,
+                40,
+                true,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 0,
+            "wait": 10,
+            "results": [
+                false,
+                40,
+                true,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 1,
+            "wait": null,
+            "results": [
+                false,
+                40,
+                false,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 1,
+            "wait": 0,
+            "results": [
+                false,
+                40,
+                true,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 1,
+            "wait": 10,
+            "results": [
+                false,
+                40,
+                true,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 5,
+            "wait": null,
+            "results": [
+                false,
+                40,
+                false,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 5,
+            "wait": 0,
+            "results": [
+                false,
+                40,
+                true,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 5,
+            "wait": 10,
+            "results": [
+                false,
+                40,
+                true,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 40,
+            "wait": null,
+            "results": [
+                false,
+                40,
+                false,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 40,
+            "wait": 0,
+            "results": [
+                false,
+                40,
+                true,
+                true,
+                true,
+                false,
+                true
+            ]
+        },
+        {
+            "delay": 40,
+            "wait": 10,
+            "results": [
+                false,
+                40,
+                true,
+                true,
+                true,
+                false,
+                true
+            ]
+        }
+    ]
+}

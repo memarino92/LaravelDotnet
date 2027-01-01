@@ -2166,6 +2166,34 @@
         "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
         "illuminate/queue/Attributes/UniqueFor.php": "6c6f2d6f7a626a8b3f0345e8aacf6df7749d47e5b556e22c906dd91b086bbe18"
       }
+    },
+    "pending-dispatch": {
+      "reference": true,
+      "exporter": "export-pending-dispatch.php",
+      "files": {
+        "tests/Bus/BusPendingDispatchTest.php": "3da940491c6b78e15fec49b5ae67d4547d6ca2dbc5830a87172c2ce597652469",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Queue/Queueable.php": "3f02abd5d38d7cf07e64a46b9cc5e578004e5ff10401432f683ef354bc8f3419",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985"
+      },
+      "installedFiles": {
+        "illuminate/bus/Queueable.php": "cab21df5c45052cbbe17c0f840ef45d0ee32595fc54929dcbcdea5ebbe5b761b",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/bus/UniqueLock.php": "6a34d6dacda6ee1f4a66c4cc8d7ad729fd711708ef93537a05c53c6b4c059fa6",
+        "illuminate/bus/DebounceLock.php": "a36034baf9872342459511a11de126553af7c1da81c93d934a7e40af57e081e1"
+      }
+    },
+    "debounce-locks": {
+      "reference": true,
+      "exporter": "export-debounce-locks.php",
+      "files": {},
+      "installedFiles": {
+        "illuminate/bus/DebounceLock.php": "a36034baf9872342459511a11de126553af7c1da81c93d934a7e40af57e081e1",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/queue/Attributes/DebounceFor.php": "3da4c19069b24ba62f57f3b6030a40ebc8a26fa3bf55588628f88d8d79fc2140",
+        "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d"
+      }
     }
   }
 }
