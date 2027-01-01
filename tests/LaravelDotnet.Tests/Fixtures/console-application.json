@@ -1,0 +1,197 @@
+{
+    "reference": "Native application construction/default definitions and four actual class/property/attribute registration observations are captured. These observations do not emulate execution, prompting or source discovery. The separate native runner executes all fourteen original application methods unchanged, including its isolated kernel discovery case. CLR application implementation remains in progress.",
+    "integrationRunner": "tools/test-native-framework.ps1 -Suite console-application",
+    "integrationMethods": [
+        "testAddSetsLaravelInstance",
+        "testCallFullyStringCommandLine",
+        "testCallMethodCanCallArtisanCommandUsingCommandClassObject",
+        "testCommandInputDoesntPromptWhenRequiredArgumentIsPassed",
+        "testCommandInputDoesntPromptWhenRequiredArgumentsArePassed",
+        "testCommandInputPromptsWhenRequiredArgumentIsMissing",
+        "testCommandInputPromptsWhenRequiredArgumentsAreMissing",
+        "testLaravelNotSetOnSymfonyCommands",
+        "testLoadIgnoresTestFiles",
+        "testResolveAddsCommandViaApplicationResolution",
+        "testResolvingCommandsWithAliasViaAttribute",
+        "testResolvingCommandsWithAliasViaProperty",
+        "testResolvingCommandsWithNoAliasViaAttribute",
+        "testResolvingCommandsWithNoAliasViaProperty"
+    ],
+    "defaults": {
+        "name": "Laravel Framework",
+        "version": "testing",
+        "commands": [
+            "help",
+            "list",
+            "_complete",
+            "completion"
+        ],
+        "definition": {
+            "arguments": [
+                {
+                    "name": "command",
+                    "required": true,
+                    "array": false,
+                    "description": "The command to execute",
+                    "default": null
+                }
+            ],
+            "options": [
+                {
+                    "name": "help",
+                    "shortcut": "h",
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "Display help for the given command. When no command is given display help for the <info>list</info> command",
+                    "default": false
+                },
+                {
+                    "name": "silent",
+                    "shortcut": null,
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "Do not output any message",
+                    "default": false
+                },
+                {
+                    "name": "quiet",
+                    "shortcut": "q",
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "Only errors are displayed. All other output is suppressed",
+                    "default": false
+                },
+                {
+                    "name": "verbose",
+                    "shortcut": "v|vv|vvv",
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug",
+                    "default": false
+                },
+                {
+                    "name": "version",
+                    "shortcut": "V",
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "Display this application version",
+                    "default": false
+                },
+                {
+                    "name": "ansi",
+                    "shortcut": null,
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": true,
+                    "description": "Force (or disable --no-ansi) ANSI output",
+                    "default": null
+                },
+                {
+                    "name": "no-interaction",
+                    "shortcut": "n",
+                    "acceptValue": false,
+                    "valueRequired": false,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "Do not ask any interactive question",
+                    "default": false
+                },
+                {
+                    "name": "env",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "The environment the command should run under",
+                    "default": null
+                }
+            ]
+        }
+    },
+    "registrations": [
+        {
+            "source": "CommandWithNoAliasViaAttribute",
+            "resolveReturnedNull": true,
+            "startingCount": 1,
+            "startingApplicationSame": true,
+            "name": "command-name",
+            "aliases": [],
+            "registeredNames": [
+                "command-name"
+            ],
+            "aliasSame": null,
+            "aliasError": {
+                "type": "CommandNotFoundException",
+                "message": "The command \"command-alias\" does not exist."
+            }
+        },
+        {
+            "source": "CommandWithAliasViaAttribute",
+            "resolveReturnedNull": true,
+            "startingCount": 1,
+            "startingApplicationSame": true,
+            "name": "command-name",
+            "aliases": [
+                "command-alias"
+            ],
+            "registeredNames": [
+                "command-name",
+                "command-alias"
+            ],
+            "aliasSame": true,
+            "aliasError": null
+        },
+        {
+            "source": "CommandWithNoAliasViaProperty",
+            "resolveReturnedNull": false,
+            "startingCount": 1,
+            "startingApplicationSame": true,
+            "name": "command-name",
+            "aliases": [],
+            "registeredNames": [
+                "command-name"
+            ],
+            "aliasSame": null,
+            "aliasError": {
+                "type": "CommandNotFoundException",
+                "message": "The command \"command-alias\" does not exist."
+            }
+        },
+        {
+            "source": "CommandWithAliasViaProperty",
+            "resolveReturnedNull": false,
+            "startingCount": 1,
+            "startingApplicationSame": true,
+            "name": "command-name",
+            "aliases": [
+                "command-alias"
+            ],
+            "registeredNames": [
+                "command-name",
+                "command-alias"
+            ],
+            "aliasSame": true,
+            "aliasError": null
+        }
+    ]
+}

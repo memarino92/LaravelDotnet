@@ -36,20 +36,31 @@ try {
         if ((Get-FileHash $path -Algorithm SHA256).Hash -ine $entry.Value) { throw "Native test source changed: $($entry.Key)" }
     }
     if (!$spec.files.ContainsKey($spec.testFile)) { throw 'The native test file must be a hash-pinned source.' }
-    $source = Get-Content (Resolve-NativeSourcePath $spec.testFile) -Raw
-    $expected = @([regex]::Matches($source, 'public function (test\w+)\(') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
-    if ($expected.Count -eq 0) { throw 'The pinned native test contains no original methods.' }
+    $inventory = Join-Path $scratch.FullName 'inventory.json'
+    $inventoryPhp = @'
+require_once base64_decode('@HELPER@');
+require_once base64_decode('@CHECK@');
+file_put_contents(base64_decode('@OUTPUT@'), json_encode(\LaravelDotnetReference\NativeTestInventory::fromSource(file_get_contents(base64_decode('@SOURCE@')), base64_decode('@CLASS@')), JSON_THROW_ON_ERROR), LOCK_EX);
+'@
+    foreach ($entry in @{
+        '@HELPER@' = Join-Path $PSScriptRoot 'native-test-inventory.php'
+        '@CHECK@' = Join-Path $PSScriptRoot 'test-native-test-inventory.php'
+        '@OUTPUT@' = $inventory
+        '@SOURCE@' = Resolve-NativeSourcePath $spec.testFile
+        '@CLASS@' = [IO.Path]::GetFileNameWithoutExtension($spec.testFile)
+    }.GetEnumerator()) { $inventoryPhp = $inventoryPhp.Replace($entry.Key, [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($entry.Value))) }
     $encodedAutoload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($autoload))
     $bootstrapRequires = (@($spec.bootstrapFiles) | ForEach-Object {
         if (!$spec.files.ContainsKey($_)) { throw "The native bootstrap file must be a hash-pinned source: $_" }
         $encodedSource = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((Resolve-NativeSourcePath $_)))
-        "require base64_decode('$encodedSource');"
+        "require_once base64_decode('$encodedSource');"
     }) -join "`n"
     @"
 <?php
 if (PHP_VERSION !== '8.4.29') throw new RuntimeException('Pinned PHP 8.4.29 required.');
 require base64_decode('$encodedAutoload');
 $bootstrapRequires
+$inventoryPhp
 "@ | Set-Content -LiteralPath (Join-Path $scratch.FullName 'bootstrap.php')
     @"
 <phpunit bootstrap="bootstrap.php" colors="false">
@@ -78,6 +89,8 @@ $bootstrapRequires
     Write-Output $stdout.GetAwaiter().GetResult()
     $errorText = $stderr.GetAwaiter().GetResult(); if ($errorText) { Write-Output $errorText }
     if ($process.ExitCode -ne 0) { throw "Native PHPUnit failed with exit code $($process.ExitCode)." }
+    $expected = @(Get-Content -LiteralPath $inventory -Raw | ConvertFrom-Json)
+    if ($expected.Count -eq 0) { throw 'The pinned native test contains no original public methods.' }
     [xml]$document = Get-Content -LiteralPath $report -Raw
     $cases = @($document.SelectNodes('//testcase'))
     if ($cases.Count -ne $expected.Count -or $document.SelectNodes('//failure|//error|//skipped').Count -gt 0 -or
