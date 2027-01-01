@@ -2515,11 +2515,19 @@
       "reference": true,
       "exporter": "export-sqs-queue.php",
       "files": {
+        "tests/Queue/Fixtures/FakeSqsJob.php": "199be974f9dae61b88845d5293914fee0a6c5aac83034f960cbeeed3c2cf5e87",
+        "tests/Queue/Fixtures/FakeSqsJobWithDeduplication.php": "f4de1887fa3f5dcb9adf9a3f4a88810b70ea4c6853919d97db3ed32b0081e41f",
+        "tests/Queue/Fixtures/FakeSqsJobWithDelayAttribute.php": "a58281584ca4969f45064de610a5ad4461cd45644d19258635cd00bcd734f051",
+        "tests/Queue/Fixtures/FakeSqsJobWithMessageGroup.php": "945024ebaa525fcfd78ce5fb843e3166ffd5a1ec86ede286ffd446a2bbfbfb57",
         "tests/Queue/QueueSqsQueueTest.php": "bee2fd5d8134e0d41cb21c2d04470447612786547e802d0d5f42356102da6b99",
         "src/Illuminate/Foundation/Queue/Queueable.php": "3f02abd5d38d7cf07e64a46b9cc5e578004e5ff10401432f683ef354bc8f3419",
         "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b"
       },
       "installedFiles": {
+        "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/database/DatabaseTransactionsManager.php": "0ddd1b861e507af176c5f628ceda75ab36504930b18250dfd9f1792f37821ed8",
+        "illuminate/bus/Queueable.php": "cab21df5c45052cbbe17c0f840ef45d0ee32595fc54929dcbcdea5ebbe5b761b",
         "illuminate/queue/SqsQueue.php": "c4dabdf2800515f1c3b866851a0b7887f2da3919a996f70e62530a5a51291533",
         "illuminate/queue/Jobs/SqsJob.php": "f018d58f24bf0a54422e4016b2f92fcf92391416a9cd0ee3a3fbc9c31c077368",
         "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",

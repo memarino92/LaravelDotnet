@@ -24,13 +24,20 @@ public sealed partial class SqsQueue
     private void RegisterRollback(object command)
     {
         if (transactions is null) return;
-        var unique = QueueUniqueness.IsUnique(command) && (command is not Queueable options || options.UniqueLockOwner != "");
+        var unique = QueueUniqueness.IsUnique(command);
         var debounceOwner = (command as Queueable)?.DebounceOwner;
         if (!unique && !Arr.Truthy(debounceOwner)) return;
-        var provider = services ?? throw new InvalidOperationException("Deferred lease cleanup requires queue services.");
-        var uniqueLock = unique ? provider.GetRequiredService<IUniqueJobLock>() : null;
-        var debounce = Arr.Truthy(debounceOwner) ? provider.GetRequiredService<LaravelDotnet.Bus.DebounceLock>() : null;
-        transactions.AddCallbackForRollback(() => { uniqueLock?.Release(command); debounce?.Release(command, debounceOwner!); });
+        if (unique)
+        {
+            var owner = (command as Queueable)?.UniqueLockOwner;
+            transactions.AddCallbackForRollback(() =>
+            {
+                if (owner == "") return;
+                (services ?? throw new InvalidOperationException("Deferred lease cleanup requires queue services.")).GetRequiredService<IUniqueJobLock>().Release(command);
+            });
+        }
+        if (Arr.Truthy(debounceOwner)) transactions.AddCallbackForRollback(() =>
+            (services ?? throw new InvalidOperationException("Deferred lease cleanup requires queue services.")).GetRequiredService<LaravelDotnet.Bus.DebounceLock>().Release(command, debounceOwner!));
     }
     private async Task<string?> EnqueueAsync(object command, object? data, string? queue, object? delay, CancellationToken cancellationToken)
     {
@@ -83,9 +90,9 @@ public sealed partial class SqsQueue
                 if (!int.TryParse(success.Id, NumberStyles.None, CultureInfo.InvariantCulture, out var id) || id < 0 || id >= messages.Length) continue;
                 var message = messages[id]; events?.DispatchEvent(new Events.JobQueued(ConnectionName, queue, success.MessageId, message.Command, message.Payload, message.Delay is null ? null : SecondsUntil(message.Delay)));
             }
-            if (response.Failed is { Count: > 0 } failed)
+            if (response.Failed is { Count: > 0 })
             {
-                var first = failed[0]; throw new AmazonSQSException($"SQS SendMessageBatch rejected [{failed.Count}] of [{chunk.Count}] messages. First failure [{first.Code ?? "Unknown"}]: {first.Message ?? ""}") { ErrorCode = first.Code };
+                throw new SqsBatchException(response, chunk.Count);
             }
         }
         foreach (var entry in entries)

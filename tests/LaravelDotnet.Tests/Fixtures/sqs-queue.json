@@ -1,5 +1,5 @@
 {
-    "reference": "Selected original QueueSqsQueueTest methods unchanged; real production SqsQueue/SqsJob and AWS SDK MockHandler verify exact commands/parameters and exhaust all expectations without network requests; original assertions execute before recording",
+    "reference": "Selected original QueueSqsQueueTest methods unchanged; production SqsQueue/SqsJob and AWS SDK MockHandler verify exact commands/parameters and exhaust expectations without network requests; configured container/cache/transaction boundaries validate arguments and exact call counts; original assertions execute before recording",
     "selectedMethods": [
         "testPopProperlyPopsJobOffOfSqs",
         "testPopProperlyHandlesEmptyMessage",
@@ -20,7 +20,22 @@
         "testPopPassesOverflowStorageOptionsToJob",
         "testBulkChunksAtTenMessagesPerBatch",
         "testBulkChunksWhenCumulativePayloadSizeExceedsLimit",
-        "testBulkSendsFifoBatchesSequentiallyUsingTheQueueNameForMessageGroups"
+        "testBulkSendsFifoBatchesSequentiallyUsingTheQueueNameForMessageGroups",
+        "testBulkThrowsWhenSqsReportsFailedEntries",
+        "testBulkStopsSendingFifoBatchesAfterAFailedRequest",
+        "testBulkRethrowsTheOriginalExceptionWhenASingleBatchRequestFails",
+        "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
+        "testBulkRegistersRollbackCallbacksForUniqueAfterCommitJobs",
+        "testPushRawStoresPayloadToCacheWhenExceedingThreshold",
+        "testPushRawDoesNotStoreToCacheWhenBelowThreshold",
+        "testPushRawAlwaysStoresToCacheWhenAlwaysIsTrue",
+        "testPushRawDoesNotStoreToCacheWhenNotEnabled",
+        "testClearFlushesOverflowStoreWhenFlushOnClearEnabled",
+        "testClearDoesNotFlushOverflowStoreWhenFlushOnClearDisabled",
+        "testClearDoesNotFlushOverflowStoreWhenOverflowDisabled",
+        "testClearForwardsConfiguredStoreNameToFactory",
+        "testBulkHonoursPerJobDelay",
+        "testBulkHonoursDelayAttribute"
     ],
     "remainingMethods": [
         "testDelayedPushWithDateTimeProperlyPushesJobOntoSqs",
@@ -45,26 +60,11 @@
         "testDelayedPushProperlyPushesJobStringOntoSqsFifoQueueWithoutDelay",
         "testDelayedPushProperlyPushesJobObjectOntoSqsFifoQueueWithoutDelay",
         "testDelayedPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueueWithoutDelay",
-        "testPushRawStoresPayloadToCacheWhenExceedingThreshold",
-        "testPushRawDoesNotStoreToCacheWhenBelowThreshold",
-        "testPushRawAlwaysStoresToCacheWhenAlwaysIsTrue",
-        "testPushRawDoesNotStoreToCacheWhenNotEnabled",
-        "testClearFlushesOverflowStoreWhenFlushOnClearEnabled",
-        "testClearDoesNotFlushOverflowStoreWhenFlushOnClearDisabled",
-        "testClearDoesNotFlushOverflowStoreWhenOverflowDisabled",
-        "testClearForwardsConfiguredStoreNameToFactory",
         "testBulkSendsAllJobsInASingleBatchRequest",
         "testBulkRaisesQueueingAndQueuedEventsForEachJob",
         "testBulkNormalizesEnumQueueNameInEvents",
-        "testBulkHonoursPerJobDelay",
-        "testBulkHonoursDelayAttribute",
-        "testBulkThrowsWhenSqsReportsFailedEntries",
-        "testBulkStopsSendingFifoBatchesAfterAFailedRequest",
-        "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
-        "testBulkRegistersRollbackCallbacksForUniqueAfterCommitJobs",
         "testBulkComputesQueueableOptionsBeforeApplyingOverflow",
-        "testBulkFiresQueuedEventsForSuccessfulChunksWhenAnotherChunkFails",
-        "testBulkRethrowsTheOriginalExceptionWhenASingleBatchRequestFails"
+        "testBulkFiresQueuedEventsForSuccessfulChunksWhenAnotherChunkFails"
     ],
     "cases": [
         {
@@ -559,6 +559,383 @@
                 [
                     "notEmpty",
                     true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkThrowsWhenSqsReportsFailedEntries",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "same",
+                    "SQS SendMessageBatch rejected [1] of [1] messages. First failure [InternalError]: oops"
+                ],
+                [
+                    "same",
+                    "InternalError"
+                ],
+                [
+                    "same",
+                    "oops"
+                ],
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkStopsSendingFifoBatchesAfterAFailedRequest",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "exception",
+                    "RuntimeException",
+                    "SQS is down"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkRethrowsTheOriginalExceptionWhenASingleBatchRequestFails",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "exception",
+                    "RuntimeException",
+                    "SQS is down"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkRegistersRollbackCallbacksForUniqueAfterCommitJobs",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushRawStoresPayloadToCacheWhenExceedingThreshold",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushRawDoesNotStoreToCacheWhenBelowThreshold",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushRawAlwaysStoresToCacheWhenAlwaysIsTrue",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushRawDoesNotStoreToCacheWhenNotEnabled",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testClearFlushesOverflowStoreWhenFlushOnClearEnabled",
+            "assertions": [
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessages",
+                            "ApproximateNumberOfMessagesDelayed",
+                            "ApproximateNumberOfMessagesNotVisible"
+                        ]
+                    }
+                ],
+                [
+                    "same",
+                    "PurgeQueue"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                    }
+                ],
+                [
+                    "same",
+                    5
+                ],
+                [
+                    "null",
+                    null
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testClearDoesNotFlushOverflowStoreWhenFlushOnClearDisabled",
+            "assertions": [
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessages",
+                            "ApproximateNumberOfMessagesDelayed",
+                            "ApproximateNumberOfMessagesNotVisible"
+                        ]
+                    }
+                ],
+                [
+                    "same",
+                    "PurgeQueue"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                    }
+                ],
+                [
+                    "same",
+                    5
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testClearDoesNotFlushOverflowStoreWhenOverflowDisabled",
+            "assertions": [
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessages",
+                            "ApproximateNumberOfMessagesDelayed",
+                            "ApproximateNumberOfMessagesNotVisible"
+                        ]
+                    }
+                ],
+                [
+                    "same",
+                    "PurgeQueue"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                    }
+                ],
+                [
+                    "same",
+                    5
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testClearForwardsConfiguredStoreNameToFactory",
+            "assertions": [
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessages",
+                            "ApproximateNumberOfMessagesDelayed",
+                            "ApproximateNumberOfMessagesNotVisible"
+                        ]
+                    }
+                ],
+                [
+                    "same",
+                    "PurgeQueue"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                    }
+                ],
+                [
+                    "same",
+                    5
+                ],
+                [
+                    "null",
+                    null
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkHonoursPerJobDelay",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    30
+                ],
+                [
+                    "arrayNotHasKey",
+                    "DelaySeconds"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkHonoursDelayAttribute",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    15
+                ],
+                [
+                    "arrayNotHasKey",
+                    "DelaySeconds"
                 ],
                 [
                     "same",
