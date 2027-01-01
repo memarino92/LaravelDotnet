@@ -9,7 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace LaravelDotnet.Bus;
 
 /// <summary>Dispatches commands immediately or through an application queue connection.</summary>
-public sealed class BusDispatcher(IServiceProvider services, Func<string?, IQueue?>? queueResolver = null, QueueRoutes? routes = null)
+public sealed partial class BusDispatcher(IServiceProvider services, Func<string?, IQueue?>? queueResolver = null, QueueRoutes? routes = null)
 {
     private readonly ConcurrentDictionary<Type, Type> handlers = new();
     private Pipe<object?>[] pipes = [];
