@@ -934,7 +934,7 @@ foreach ($dependency in @(
 }
 Write-Output 'Verified all three pinned hashing dependency notices.'
 $frameworkPackages = (Get-Content (Join-Path $PSScriptRoot '../src/LaravelDotnet/packages.lock.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies['net10.0']
-foreach ($packageName in 'AWSSDK.DynamoDBv2', 'AWSSDK.Core') {
+foreach ($packageName in 'AWSSDK.DynamoDBv2', 'AWSSDK.SQS', 'AWSSDK.Core') {
     $expectedVersion = $frameworkPackages[$packageName].resolved
     $library = $assets.libraries["$packageName/$expectedVersion"]
     if (!$library -or $library.type -ne 'package') { throw "The consumer is missing the pinned AWS dependency $packageName/$expectedVersion." }

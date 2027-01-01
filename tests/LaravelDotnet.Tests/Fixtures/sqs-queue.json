@@ -1,0 +1,570 @@
+{
+    "reference": "Selected original QueueSqsQueueTest methods unchanged; real production SqsQueue/SqsJob and AWS SDK MockHandler verify exact commands/parameters and exhaust all expectations without network requests; original assertions execute before recording",
+    "selectedMethods": [
+        "testPopProperlyPopsJobOffOfSqs",
+        "testPopProperlyHandlesEmptyMessage",
+        "testSizeProperlyReadsSqsQueueSize",
+        "testPendingSizeProperlyReadsSqsQueuePendingSize",
+        "testDelayedSizeProperlyReadsSqsQueueDelayedSize",
+        "testReservedSizeProperlyReadsSqsQueueReservedSize",
+        "testGetQueueProperlyResolvesUrlWithPrefix",
+        "testGetQueueProperlyResolvesFifoUrlWithPrefix",
+        "testGetQueueProperlyResolvesUrlWithoutPrefix",
+        "testGetQueueProperlyResolvesFifoUrlWithoutPrefix",
+        "testGetQueueProperlyResolvesUrlWithSuffix",
+        "testGetQueueProperlyResolvesFifoUrlWithSuffix",
+        "testForwardedQueueNameIsUsedWhenPushing",
+        "testGetQueueEnsuresTheQueueIsOnlySuffixedOnce",
+        "testGetFifoQueueEnsuresTheQueueIsOnlySuffixedOnce",
+        "testBulkDoesNothingWithEmptyInput",
+        "testPopPassesOverflowStorageOptionsToJob",
+        "testBulkChunksAtTenMessagesPerBatch",
+        "testBulkChunksWhenCumulativePayloadSizeExceedsLimit",
+        "testBulkSendsFifoBatchesSequentiallyUsingTheQueueNameForMessageGroups"
+    ],
+    "remainingMethods": [
+        "testDelayedPushWithDateTimeProperlyPushesJobOntoSqs",
+        "testDelayedPushProperlyPushesJobOntoSqs",
+        "testPushProperlyPushesJobOntoSqs",
+        "testPushProperlyPushesJobObjectOntoSqs",
+        "testPendingDispatchProperlyPushesJobObjectOntoSqs",
+        "testPushProperlyPushesJobObjectOntoSqsFairQueue",
+        "testPendingDispatchProperlyPushesJobObjectOntoSqsFairQueue",
+        "testPushProperlyPushesJobStringOntoSqsFifoQueue",
+        "testPushProperlyPushesJobObjectOntoSqsFifoQueue",
+        "testPushProperlyPushesJobObjectWithoutMessageGroupOntoSqsFifoQueue",
+        "testPushProperlyPushesJobObjectWithEmptyMessageGroupOntoSqsFifoQueue",
+        "testPushProperlyPushesJobObjectOntoSqsFifoQueueWithMessageGroupMethod",
+        "testPushProperlyPushesJobObjectOntoSqsFifoQueueWithMessageGroupPropertyOverridingMethod",
+        "testPushProperlyPushesJobObjectOntoSqsFifoQueueWithDeduplicationId",
+        "testPushProperlyPushesJobObjectOntoSqsFifoQueueWithDeduplicator",
+        "testPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueue",
+        "testPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueueWithDeduplicationId",
+        "testPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueueWithDeduplicator",
+        "testJobObjectCanBeSerializedOntoSqsFifoQueueWithDeduplicator",
+        "testDelayedPushProperlyPushesJobStringOntoSqsFifoQueueWithoutDelay",
+        "testDelayedPushProperlyPushesJobObjectOntoSqsFifoQueueWithoutDelay",
+        "testDelayedPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueueWithoutDelay",
+        "testPushRawStoresPayloadToCacheWhenExceedingThreshold",
+        "testPushRawDoesNotStoreToCacheWhenBelowThreshold",
+        "testPushRawAlwaysStoresToCacheWhenAlwaysIsTrue",
+        "testPushRawDoesNotStoreToCacheWhenNotEnabled",
+        "testClearFlushesOverflowStoreWhenFlushOnClearEnabled",
+        "testClearDoesNotFlushOverflowStoreWhenFlushOnClearDisabled",
+        "testClearDoesNotFlushOverflowStoreWhenOverflowDisabled",
+        "testClearForwardsConfiguredStoreNameToFactory",
+        "testBulkSendsAllJobsInASingleBatchRequest",
+        "testBulkRaisesQueueingAndQueuedEventsForEachJob",
+        "testBulkNormalizesEnumQueueNameInEvents",
+        "testBulkHonoursPerJobDelay",
+        "testBulkHonoursDelayAttribute",
+        "testBulkThrowsWhenSqsReportsFailedEntries",
+        "testBulkStopsSendingFifoBatchesAfterAFailedRequest",
+        "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
+        "testBulkRegistersRollbackCallbacksForUniqueAfterCommitJobs",
+        "testBulkComputesQueueableOptionsBeforeApplyingOverflow",
+        "testBulkFiresQueuedEventsForSuccessfulChunksWhenAnotherChunkFails",
+        "testBulkRethrowsTheOriginalExceptionWhenASingleBatchRequestFails"
+    ],
+    "cases": [
+        {
+            "source": "testPopProperlyPopsJobOffOfSqs",
+            "assertions": [
+                [
+                    "same",
+                    "ReceiveMessage"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateReceiveCount"
+                        ]
+                    }
+                ],
+                [
+                    "instanceOf",
+                    "SqsJob"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPopProperlyHandlesEmptyMessage",
+            "assertions": [
+                [
+                    "same",
+                    "ReceiveMessage"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateReceiveCount"
+                        ]
+                    }
+                ],
+                [
+                    "null",
+                    null
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testSizeProperlyReadsSqsQueueSize",
+            "assertions": [
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessages",
+                            "ApproximateNumberOfMessagesDelayed",
+                            "ApproximateNumberOfMessagesNotVisible"
+                        ]
+                    }
+                ],
+                [
+                    "equals",
+                    6
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPendingSizeProperlyReadsSqsQueuePendingSize",
+            "assertions": [
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessages"
+                        ]
+                    }
+                ],
+                [
+                    "equals",
+                    1
+                ],
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessages"
+                        ]
+                    }
+                ],
+                [
+                    "equals",
+                    0
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testDelayedSizeProperlyReadsSqsQueueDelayedSize",
+            "assertions": [
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessagesDelayed"
+                        ]
+                    }
+                ],
+                [
+                    "equals",
+                    2
+                ],
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessagesDelayed"
+                        ]
+                    }
+                ],
+                [
+                    "equals",
+                    0
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testReservedSizeProperlyReadsSqsQueueReservedSize",
+            "assertions": [
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessagesNotVisible"
+                        ]
+                    }
+                ],
+                [
+                    "equals",
+                    3
+                ],
+                [
+                    "same",
+                    "GetQueueAttributes"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "AttributeNames": [
+                            "ApproximateNumberOfMessagesNotVisible"
+                        ]
+                    }
+                ],
+                [
+                    "equals",
+                    0
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetQueueProperlyResolvesUrlWithPrefix",
+            "assertions": [
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/test"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetQueueProperlyResolvesFifoUrlWithPrefix",
+            "assertions": [
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo"
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/test.fifo"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetQueueProperlyResolvesUrlWithoutPrefix",
+            "assertions": [
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/test"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetQueueProperlyResolvesFifoUrlWithoutPrefix",
+            "assertions": [
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo"
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/test.fifo"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetQueueProperlyResolvesUrlWithSuffix",
+            "assertions": [
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails-staging"
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/test-staging"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetQueueProperlyResolvesFifoUrlWithSuffix",
+            "assertions": [
+                [
+                    "same",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails-staging.fifo"
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/test-staging.fifo"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testForwardedQueueNameIsUsedWhenPushing",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/processing",
+                        "MessageBody": "payload"
+                    }
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetQueueEnsuresTheQueueIsOnlySuffixedOnce",
+            "assertions": [
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails-staging"
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/test-staging"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetFifoQueueEnsuresTheQueueIsOnlySuffixedOnce",
+            "assertions": [
+                [
+                    "same",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails-staging.fifo"
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/test-staging.fifo"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkDoesNothingWithEmptyInput",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPopPassesOverflowStorageOptionsToJob",
+            "assertions": [
+                [
+                    "same",
+                    "ReceiveMessage"
+                ],
+                [
+                    "instanceOf",
+                    "SqsJob"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkChunksAtTenMessagesPerBatch",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    [
+                        10,
+                        5
+                    ]
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkChunksWhenCumulativePayloadSizeExceedsLimit",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    [
+                        1,
+                        1
+                    ]
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkSendsFifoBatchesSequentiallyUsingTheQueueNameForMessageGroups",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    [
+                        10,
+                        5
+                    ]
+                ],
+                [
+                    "same",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo"
+                ],
+                [
+                    "same",
+                    "emails.fifo"
+                ],
+                [
+                    "notEmpty",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        }
+    ]
+}
