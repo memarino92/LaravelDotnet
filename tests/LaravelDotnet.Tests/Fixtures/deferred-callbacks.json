@@ -1,0 +1,105 @@
+{
+    "reference": "Pinned production DeferredCallback/Collection observations; not the HTTP integration test methods",
+    "cases": [
+        {
+            "name": "nested",
+            "count": 2,
+            "trace": [
+                "first",
+                "second",
+                "nested"
+            ],
+            "errors": [],
+            "remaining": 0
+        },
+        {
+            "name": "duplicates",
+            "count": 2,
+            "trace": [
+                "middle",
+                "new"
+            ],
+            "errors": [],
+            "remaining": 0
+        },
+        {
+            "name": "renamed",
+            "count": 1,
+            "trace": [
+                "new"
+            ],
+            "errors": [],
+            "remaining": 0
+        },
+        {
+            "name": "forgotten",
+            "count": 1,
+            "trace": [
+                "kept"
+            ],
+            "errors": [],
+            "remaining": 0
+        },
+        {
+            "name": "failure",
+            "count": 2,
+            "trace": [
+                "after"
+            ],
+            "errors": [
+                "callback failed"
+            ],
+            "remaining": 0
+        },
+        {
+            "name": "filtered",
+            "count": 3,
+            "trace": [
+                "always",
+                "parent",
+                "nested-always"
+            ],
+            "errors": [],
+            "remaining": 0
+        },
+        {
+            "name": "numeric-names",
+            "count": 1,
+            "trace": [
+                "scientific"
+            ],
+            "errors": [],
+            "remaining": 0
+        },
+        {
+            "name": "forget-during-invocation",
+            "count": 3,
+            "trace": [
+                "first",
+                "second",
+                "third"
+            ],
+            "errors": [],
+            "remaining": 0
+        },
+        {
+            "name": "replace-during-invocation",
+            "count": 2,
+            "trace": [
+                "first",
+                "second"
+            ],
+            "errors": [],
+            "remaining": 0
+        },
+        {
+            "name": "predicate-error",
+            "count": 1,
+            "trace": [],
+            "errors": [
+                "propagated: predicate failed"
+            ],
+            "remaining": 1
+        }
+    ]
+}
