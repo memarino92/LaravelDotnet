@@ -1,0 +1,163 @@
+{
+    "reference": "Original BusPendingDispatchTest configuration methods; native destructor disabled by original test subclass",
+    "cases": [
+        {
+            "source": "testOnConnection",
+            "assertions": [
+                [
+                    "same",
+                    "test-connection"
+                ]
+            ]
+        },
+        {
+            "source": "testOnQueue",
+            "assertions": [
+                [
+                    "same",
+                    "test-queue"
+                ]
+            ]
+        },
+        {
+            "source": "testAllOnConnection",
+            "assertions": [
+                [
+                    "same",
+                    "test-connection"
+                ],
+                [
+                    "same",
+                    "test-connection"
+                ]
+            ]
+        },
+        {
+            "source": "testAllOnQueue",
+            "assertions": [
+                [
+                    "same",
+                    "test-queue"
+                ],
+                [
+                    "same",
+                    "test-queue"
+                ]
+            ]
+        },
+        {
+            "source": "testDelay",
+            "assertions": [
+                [
+                    "same",
+                    60
+                ]
+            ]
+        },
+        {
+            "source": "testWithoutDelay",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testAfterCommit",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testBeforeCommit",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testChain",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "O:8:\"stdClass\":0:{}"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testAfterResponse",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testGetJob",
+            "assertions": [
+                [
+                    "same",
+                    {
+                        "type": "Illuminate\\Tests\\Bus\\PendingDispatchTestJob"
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testDynamicallyProxyMethods",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "O:8:\"stdClass\":0:{}"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testWhenMethodOfConditionableTraitWithTrue",
+            "assertions": [
+                [
+                    "same",
+                    300
+                ]
+            ]
+        },
+        {
+            "source": "testWhenMethodOfConditionableTraitWithFalse",
+            "assertions": [
+                [
+                    "null",
+                    null
+                ]
+            ]
+        },
+        {
+            "source": "testUnlessMethodOfConditionableTraitWithTrue",
+            "assertions": [
+                [
+                    "null",
+                    null
+                ]
+            ]
+        },
+        {
+            "source": "testUnlessMethodOfConditionableTraitWithFalse",
+            "assertions": [
+                [
+                    "same",
+                    300
+                ]
+            ]
+        }
+    ]
+}

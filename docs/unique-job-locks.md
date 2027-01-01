@@ -8,7 +8,7 @@ if (locks.Acquire(command))
     services.GetRequiredService<BusDispatcher>().Dispatch(command);
 ```
 
-`Acquire` returns false for an active duplicate. On success, a `Queueable` command receives the lock owner token. Queue handlers release successful unique jobs and apply the existing until-processing/failure rules. Direct bus dispatch does not automatically acquire a unique lock. Automatic acquisition belongs to pending dispatch, which remains further work.
+`Acquire` returns false for an active duplicate. On success, a `Queueable` command receives the lock owner token. Queue handlers release successful unique jobs and apply the existing until-processing/failure rules. Direct bus dispatch does not automatically acquire a unique lock. [Pending dispatch](pending-dispatch.md) performs automatic acquisition.
 
 Keys follow `laravel_unique_job:<name>:<id>`. A public `DisplayName()` is hashed using xxh128; otherwise the CLR full type name substitutes for the PHP class name. `UniqueId()` or a public `UniqueId` property/field supplies the suffix. `UniqueLock.GetKey` exposes this calculation.
 

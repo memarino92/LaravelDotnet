@@ -34,7 +34,8 @@ public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommi
                 if (skipUniqueRelease) return;
                 services.GetRequiredService<IUniqueJobLock>().Release(command);
             });
-            return transactions.AddCallback(() => Execute(command, queue));
+            var context = services.GetService<QueueDispatchContext>(); var captured = context?.CaptureHidden();
+            return transactions.AddCallback(() => context is null ? Execute(command, queue) : context.Run(captured!, () => Execute(command, queue)));
         }
         return Execute(command, queue);
     }
@@ -157,6 +158,8 @@ public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommi
             payload["countCrashesAsExceptions"] = Read(command, "CountCrashesAsExceptions") is true;
             payload["retryUntil"] = Read(command, "RetryUntil"); payload["deleteWhenMissingModels"] = QueueConfiguration.DeleteWhenMissingModels(command) ?? false;
         }
+        if (services.GetService<QueueDispatchContext>() is { } dispatchContext)
+            payload["hiddenContext"] = dispatchContext.CaptureHidden();
         foreach (var hook in Hooks.Value ?? []) foreach (var (key, value) in hook(ConnectionName, queue, Arr.CopyMap(payload))) payload[key] = value;
         IQueueCommandSnapshot? snapshot = null;
         if (handler is null)

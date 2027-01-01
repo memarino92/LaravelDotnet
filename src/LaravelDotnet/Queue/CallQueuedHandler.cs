@@ -27,6 +27,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         try { command = snapshot.Restore(); }
         catch (ModelNotFoundException error)
         {
+            ReleaseUniqueViaContext(job);
             if (Arr.Truthy(job.Payload.GetValueOrDefault("deleteWhenMissingModels")))
             {
                 RecordMissingModelSuccess(job, snapshot.CommandType);
@@ -34,6 +35,15 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
             }
             else job.Fail(error);
             return;
+        }
+        if (command is Queueable debounced && Arr.Truthy(debounced.DebounceOwner))
+        {
+            var currentOwner = services.GetRequiredService<DebounceLock>().GetCurrentOwner(command);
+            if (currentOwner is not null && currentOwner != debounced.DebounceOwner)
+            {
+                services.GetService<LaravelDotnet.Events.EventDispatcher>()?.DispatchEvent(new Events.JobDebounced(job.ConnectionName, job, command));
+                job.Delete(); return;
+            }
         }
         job.ResolvedJob = command;
         if (command is IInteractsWithQueue aware) aware.Job = job;
@@ -44,6 +54,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         QueueNext pipeline = async value =>
         {
             if (untilProcessing && CanRelease()) { ReleaseUnique(); released = true; }
+            if (command is Queueable debounceCommand && Arr.Truthy(debounceCommand.DebounceOwner)) services.GetRequiredService<DebounceLock>().ReleaseMaxWait(command);
             var handler = bus.GetCommandHandler(value);
             if (handler is IInteractsWithQueue handlerContext) handlerContext.Job = job;
             return await AwaitResult(bus.DispatchNow(value, handler)).ConfigureAwait(false);
@@ -89,6 +100,18 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
             for (var index = 0; index < arguments.Length; index++) arguments[index] = index == 0 ? error : parameters[index].HasDefaultValue ? parameters[index].DefaultValue : throw new InvalidOperationException("Not enough queue handler arguments.");
             await AwaitResult(Invoke(command, method, arguments)).ConfigureAwait(false);
         }
+    }
+    private void ReleaseUniqueViaContext(QueueJob job)
+    {
+        if (job.Payload.GetValueOrDefault("hiddenContext") is not IReadOnlyDictionary<string, object?> context) return;
+        if (context.GetValueOrDefault("laravel_unique_job_cache_store") is not string store || !Arr.Truthy(store) ||
+            context.GetValueOrDefault("laravel_unique_job_key") is not string key || !Arr.Truthy(key)) return;
+        var registry = services.GetService<LaravelDotnet.Cache.CacheStoreRegistry>();
+        if (registry is null) return;
+        var cache = registry.Store(store).Store;
+        var owner = context.GetValueOrDefault("laravel_unique_job_lock_owner");
+        if (owner is string { Length: > 0 } token) cache.RestoreLock(key, token).Release();
+        else if (owner is null or "") cache.Lock(key).ForceRelease();
     }
     private static IReadOnlyDictionary<string, object?>? PayloadData(QueueJob? job) => job?.Payload.GetValueOrDefault("data") as IReadOnlyDictionary<string, object?>;
     private bool BatchRepositoryIsRegistered() => services.GetService<IServiceProviderIsService>()?.IsService(typeof(IBatchRepository)) ?? true;

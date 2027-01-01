@@ -156,6 +156,14 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
     uniqueLocks.Release(uniqueJob);
     if (uniqueLocks.Acquire(new PackagedUniqueCommand())) throw new Exception("Packaged stale owner removed a replacement lease.");
     uniqueLocks.Release(uniqueReplacement);
+    using (var packagedPending = chainBus.Pending(new PackagedUniqueCommand()).AfterResponse()) packagedPending.Dispatch();
+    if (uniqueLocks.Acquire(new PackagedUniqueCommand())) throw new Exception("Packaged after-response pending dispatch did not hold the unique lease.");
+    if (batchScope.ServiceProvider.GetRequiredService<QueueDispatchContext>().GetHidden("laravel_unique_job_key") is not null) throw new Exception("Packaged pending context leaked.");
+    batchScope.ServiceProvider.GetRequiredService<BatchTermination>().Terminate();
+    var afterPending = new PackagedUniqueCommand();
+    if (!uniqueLocks.Acquire(afterPending)) throw new Exception("Packaged after-response execution did not release uniqueness.");
+    uniqueLocks.Release(afterPending);
+
 
     var pendingChain = chainBus.Chain(new object[] { new PackagedBatchRuntimeCommand { Label = "chain-first" } }).Append(new PackagedBatchRuntimeCommand { Label = "chain-second" });
     if (pendingChain.DispatchIf(false) is not null || PackagedBatchRuntimeTrace.Handled.Count != 0) throw new Exception("Packaged conditional chain dispatched early.");

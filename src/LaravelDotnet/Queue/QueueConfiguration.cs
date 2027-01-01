@@ -10,6 +10,7 @@ internal static class QueueConfiguration
     internal static object? DeleteWhenMissingModels(object command) => Read<DeleteWhenMissingModelsAttribute>(command, "DeleteWhenMissingModels", _ => true);
     internal static object? Delay(object command) => Read<DelayAttribute>(command, "Delay", attribute => attribute.Seconds);
     internal static object? UniqueFor(object command) => Read<UniqueForAttribute>(command, "UniqueFor", attribute => attribute.Seconds);
+    internal static object? DebounceFor(object command) => Read<DebounceForAttribute>(command, "DebounceFor", attribute => attribute.Seconds);
     private static object? Read<T>(object command, string name, Func<T, object?> value) where T : Attribute
     {
         var type = command.GetType();

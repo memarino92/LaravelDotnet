@@ -26,7 +26,7 @@ public sealed class UniqueLock(ArrayCacheStore store) : IUniqueJobLock
         if (command is Queueable options) options.UniqueLockOwner = lease.Owner;
         return true;
     }
-    private ArrayCacheStore SelectStore(object command) => Value(command, "UniqueVia") switch
+    internal ArrayCacheStore SelectStore(object command) => Value(command, "UniqueVia") switch
     {
         null => store,
         ArrayCacheStore cache => cache,
@@ -40,7 +40,7 @@ public sealed class UniqueLock(ArrayCacheStore store) : IUniqueJobLock
         var name = display is null ? command.GetType().FullName! : Str.Of(display).Hash("xxh128").Value();
         return "laravel_unique_job:" + name + ":" + DataString.Read(Value(command, "UniqueId"), false);
     }
-    private static object? Value(object command, string name)
+    internal static object? Value(object command, string name)
     {
         try
         {

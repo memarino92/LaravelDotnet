@@ -240,3 +240,5 @@ Durable named callback tests reuse the eight native `batch-dispatch` function-ca
 `pending-chains` runs nine original JobChainingTest configuration methods and 36 native dispatch observations using the real builder and dispatcher. Queue submission is the recording boundary; 34 remaining worker/integration methods are inventoried explicitly. CLR tests execute synchronous chains, dynamic edits, failure/release stopping, constructor behavior, recursive preparation and nested batches. See [pending chains](pending-chains.md).
 
 `unique-job-locks` observes native UniqueLock acquisition/release against ArrayStore with a controlled clock. CLR replay covers duplicate, expiry and owner sequences; additional tests check attribute precedence and sync queue integration. See [unique job locks](unique-job-locks.md).
+
+`pending-dispatch` preserves all 16 original configuration tests. `debounce-locks` observes 12 native owner/expiry/max-wait sequences with a controlled clock. See [pending dispatch](pending-dispatch.md) for lifecycle adaptations and context boundaries.

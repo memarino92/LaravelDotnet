@@ -15,8 +15,10 @@ public static class SyncQueueServiceExtensions
         services.TryAddSingleton<IQueueExceptionReporter, LoggerQueueExceptionReporter>();
         services.AddLaravelCache();
         services.TryAddSingleton<UniqueLock>();
+        services.TryAddSingleton<DebounceLock>();
         services.TryAddSingleton<IUniqueJobLock>(provider => provider.GetRequiredService<UniqueLock>());
         services.TryAddScoped(provider => new EventDispatcher(provider));
+        services.TryAddScoped<QueueDispatchContext>();
         services.TryAddScoped<CallQueuedHandler>();
         services.TryAddSingleton<IQueueCommandSerializer, QueueCommandSerializer>();
         services.TryAddScoped<QueueTransactions>();
