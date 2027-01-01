@@ -27,6 +27,8 @@ public abstract partial class Model : IQueueableEntity
                 Add(name);
                 if (relation is IQueueableCollection collection)
                     foreach (var child in collection.GetQueueableRelations()) Add(name + "." + child);
+                if (relation is IEnumerable<Model> models && relation is not IQueueableCollection)
+                    foreach (var child in new ModelCollection(models).GetQueueableRelations()) Add(name + "." + child);
                 if (relation is IQueueableEntity entity)
                     foreach (var child in entity.GetQueueableRelations()) Add(name + "." + child);
             }
