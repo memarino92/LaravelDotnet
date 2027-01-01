@@ -21,19 +21,29 @@ foreach ($entry in $spec.runtimeFiles.GetEnumerator()) {
 }
 $scratch = [IO.Directory]::CreateTempSubdirectory('laravel-native-')
 $process = $null
+function Resolve-NativeSourcePath([string] $RelativePath) {
+    $root = [IO.Path]::GetFullPath($scratch.FullName) + [IO.Path]::DirectorySeparatorChar
+    $path = [IO.Path]::GetFullPath((Join-Path $scratch.FullName $RelativePath))
+    $comparison = if ($IsWindows) { [StringComparison]::OrdinalIgnoreCase } else { [StringComparison]::Ordinal }
+    if (!$path.StartsWith($root, $comparison)) { throw "Native source path escapes its scratch directory: $RelativePath" }
+    return $path
+}
 try {
     foreach ($entry in $spec.files.GetEnumerator()) {
-        $path = Join-Path $scratch.FullName ([IO.Path]::GetFileName($entry.Key))
+        $path = Resolve-NativeSourcePath $entry.Key
+        [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path)) | Out-Null
         Invoke-WebRequest "https://raw.githubusercontent.com/$($upstream.repository)/$($upstream.commit)/$($entry.Key)" -OutFile $path -TimeoutSec 30
         if ((Get-FileHash $path -Algorithm SHA256).Hash -ine $entry.Value) { throw "Native test source changed: $($entry.Key)" }
     }
-    $source = Get-Content (Join-Path $scratch.FullName $spec.testFile) -Raw
+    if (!$spec.files.ContainsKey($spec.testFile)) { throw 'The native test file must be a hash-pinned source.' }
+    $source = Get-Content (Resolve-NativeSourcePath $spec.testFile) -Raw
     $expected = @([regex]::Matches($source, 'public function (test\w+)\(') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
     if ($expected.Count -eq 0) { throw 'The pinned native test contains no original methods.' }
     $encodedAutoload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($autoload))
     $bootstrapRequires = (@($spec.bootstrapFiles) | ForEach-Object {
-        if ($_ -ne [IO.Path]::GetFileName($_) -or !(Test-Path -LiteralPath (Join-Path $scratch.FullName $_))) { throw "Invalid native bootstrap file [$_]." }
-        "require __DIR__.'/$_';"
+        if (!$spec.files.ContainsKey($_)) { throw "The native bootstrap file must be a hash-pinned source: $_" }
+        $encodedSource = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((Resolve-NativeSourcePath $_)))
+        "require base64_decode('$encodedSource');"
     }) -join "`n"
     @"
 <?php

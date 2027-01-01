@@ -1,0 +1,2200 @@
+{
+    "reference": "Production Laravel Parser and Symfony InputDefinition/ArgvInput bind tokenized argv for a selected command; only the synthetic program-name token is prepended. Actual CommandInput containers expose argument/option merge, selection and presence semantics. Worker input vectors use the genuine WorkCommand signature. Error categories/messages and PHP numeric-array shapes are preserved. The separate full native console-input suite executes all original shared-data contract methods unchanged. These observations do not emulate binding or data access.",
+    "integrationRunner": "tools/test-native-framework.ps1 -Suite console-input",
+    "integrationMethods": [
+        "testExistsMethod",
+        "testHasMethod",
+        "testHasAnyMethod",
+        "testWhenHasMethod",
+        "testFilledMethod",
+        "testIsNotFilledMethod",
+        "testAnyFilledMethod",
+        "testWhenFilledMethod",
+        "testWhenEnumMethod",
+        "testMissingMethod",
+        "testWhenMissingMethod",
+        "testStrMethod",
+        "testStringMethod",
+        "testBooleanMethod",
+        "testIntegerMethod",
+        "testFloatMethod",
+        "testClampMethod",
+        "testDateMethod",
+        "testIntervalMethod",
+        "testUuidMethod",
+        "testUlidMethod",
+        "testEnumMethod",
+        "testEnumsMethod",
+        "testArrayMethod",
+        "testCollectMethod",
+        "testOnlyMethod",
+        "testExceptMethod",
+        "testNullValues"
+    ],
+    "bindings": [
+        {
+            "source": "defaults",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor"
+            ],
+            "result": {
+                "source": "defaults",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "long-value",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--queue=bulk"
+            ],
+            "result": {
+                "source": "long-value",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "bulk",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "bulk"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "separate-value",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "--queue",
+                "bulk",
+                "Taylor"
+            ],
+            "result": {
+                "source": "separate-value",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "bulk",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "bulk"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "optional-no-value",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--queue"
+            ],
+            "result": {
+                "source": "optional-no-value",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": null,
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": null,
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": null,
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": null
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "explicit-empty",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--queue="
+            ],
+            "result": {
+                "source": "explicit-empty",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": ""
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "flag",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--force"
+            ],
+            "result": {
+                "source": "flag",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": true,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": true,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "short-value",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "-Qbulk"
+            ],
+            "result": {
+                "source": "short-value",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "bulk",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "bulk"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "short-equals",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "-Q=bulk"
+            ],
+            "result": {
+                "source": "short-equals",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "=bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "=bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "=bulk",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "=bulk"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "short-cluster",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "-fv"
+            ],
+            "result": {
+                "source": "short-cluster",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": true,
+                    "verbose": true
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": true,
+                    "verbose": true,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "cluster-with-value",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "-vfQbulk"
+            ],
+            "result": {
+                "source": "cluster-with-value",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": true,
+                    "verbose": true
+                },
+                "all": {
+                    "queue": "bulk",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": true,
+                    "verbose": true,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "bulk",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "bulk"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "array-overrides-default",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--tag=x",
+                "--tag",
+                "y"
+            ],
+            "result": {
+                "source": "array-overrides-default",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        "x",
+                        "y"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        "x",
+                        "y"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "bare-array",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--tag"
+            ],
+            "result": {
+                "source": "bare-array",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        null
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        null
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "bare-array-before-flag",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--tag",
+                "--force"
+            ],
+            "result": {
+                "source": "bare-array-before-flag",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        null
+                    ],
+                    "force": true,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        null
+                    ],
+                    "force": true,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "end-options",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "--",
+                "-dash"
+            ],
+            "result": {
+                "source": "end-options",
+                "arguments": {
+                    "user": "-dash"
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "-dash"
+                },
+                "selection": {
+                    "user": "-dash",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "-dash",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "unknown-option",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--unknown"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"--unknown\" option does not exist."
+            }
+        },
+        {
+            "source": "unknown-shortcut",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "-z"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"-z\" option does not exist."
+            }
+        },
+        {
+            "source": "long-abbreviation",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--que=bulk"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"--que\" option does not exist."
+            }
+        },
+        {
+            "source": "flag-with-value",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--force=yes"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"--force\" option does not accept a value."
+            }
+        },
+        {
+            "source": "missing-argument",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [],
+            "error": {
+                "type": "RuntimeException",
+                "message": "Not enough arguments (missing: \"user\")."
+            }
+        },
+        {
+            "source": "extra-argument",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "extra"
+            ],
+            "error": {
+                "type": "UnexpectedArgumentException",
+                "message": "Too many arguments, expected arguments \"user\"."
+            }
+        },
+        {
+            "source": "required-array",
+            "signature": "demo {files*}",
+            "tokens": [
+                "a",
+                "b"
+            ],
+            "result": {
+                "source": "required-array",
+                "arguments": {
+                    "files": [
+                        "a",
+                        "b"
+                    ]
+                },
+                "options": [],
+                "all": {
+                    "files": [
+                        "a",
+                        "b"
+                    ]
+                },
+                "selection": {
+                    "user": null,
+                    "queue": null,
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": [],
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "missing-required-array",
+            "signature": "demo {files*}",
+            "tokens": [],
+            "error": {
+                "type": "RuntimeException",
+                "message": "Not enough arguments (missing: \"files\")."
+            }
+        },
+        {
+            "source": "optional-array",
+            "signature": "demo {files?*}",
+            "tokens": [],
+            "result": {
+                "source": "optional-array",
+                "arguments": {
+                    "files": []
+                },
+                "options": [],
+                "all": {
+                    "files": []
+                },
+                "selection": {
+                    "user": null,
+                    "queue": null,
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": [],
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "default-array",
+            "signature": "demo {files=*a,b}",
+            "tokens": [],
+            "result": {
+                "source": "default-array",
+                "arguments": {
+                    "files": [
+                        "a",
+                        "b"
+                    ]
+                },
+                "options": [],
+                "all": {
+                    "files": [
+                        "a",
+                        "b"
+                    ]
+                },
+                "selection": {
+                    "user": null,
+                    "queue": null,
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": [],
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "array-values-replace-default",
+            "signature": "demo {files=*a,b}",
+            "tokens": [
+                "x",
+                "y"
+            ],
+            "result": {
+                "source": "array-values-replace-default",
+                "arguments": {
+                    "files": [
+                        "x",
+                        "y"
+                    ]
+                },
+                "options": [],
+                "all": {
+                    "files": [
+                        "x",
+                        "y"
+                    ]
+                },
+                "selection": {
+                    "user": null,
+                    "queue": null,
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": [],
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "negative-token",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "-5"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"-5\" option does not exist."
+            }
+        },
+        {
+            "source": "dash-token",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "-"
+            ],
+            "result": {
+                "source": "dash-token",
+                "arguments": {
+                    "user": "-"
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "-"
+                },
+                "selection": {
+                    "user": "-",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "-",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "negative-option-value",
+            "signature": "demo {--tries=1}",
+            "tokens": [
+                "--tries=-5"
+            ],
+            "result": {
+                "source": "negative-option-value",
+                "arguments": [],
+                "options": {
+                    "tries": "-5"
+                },
+                "all": {
+                    "tries": "-5"
+                },
+                "selection": {
+                    "user": null,
+                    "queue": null,
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": [],
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "separate-negative-option-value",
+            "signature": "demo {--tries=1}",
+            "tokens": [
+                "--tries",
+                "-5"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"-5\" option does not exist."
+            }
+        },
+        {
+            "source": "repeated-scalar",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                "Taylor",
+                "--queue=a",
+                "--queue=b"
+            ],
+            "result": {
+                "source": "repeated-scalar",
+                "arguments": {
+                    "user": "Taylor"
+                },
+                "options": {
+                    "queue": "b",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "b",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": "Taylor"
+                },
+                "selection": {
+                    "user": "Taylor",
+                    "queue": "b",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "Taylor",
+                    "queue": "b"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "empty-argument",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                ""
+            ],
+            "result": {
+                "source": "empty-argument",
+                "arguments": {
+                    "user": ""
+                },
+                "options": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": "default",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": ""
+                },
+                "selection": {
+                    "user": "",
+                    "queue": "default",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "",
+                    "queue": "default"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "preserved-value-spaces",
+            "signature": "demo {user} {--Q|queue=default} {--t|tag=*first, second} {--f|force} {--v|verbose}",
+            "tokens": [
+                " Taylor ",
+                "--queue= bulk "
+            ],
+            "result": {
+                "source": "preserved-value-spaces",
+                "arguments": {
+                    "user": " Taylor "
+                },
+                "options": {
+                    "queue": " bulk ",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false
+                },
+                "all": {
+                    "queue": " bulk ",
+                    "tag": [
+                        "first",
+                        "second"
+                    ],
+                    "force": false,
+                    "verbose": false,
+                    "user": " Taylor "
+                },
+                "selection": {
+                    "user": " Taylor ",
+                    "queue": " bulk ",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": " Taylor ",
+                    "queue": " bulk "
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "numeric-argument-name",
+            "signature": "demo {2}",
+            "tokens": [
+                "value"
+            ],
+            "result": {
+                "source": "numeric-argument-name",
+                "arguments": [
+                    null,
+                    "value"
+                ],
+                "options": [],
+                "all": [
+                    null,
+                    "value"
+                ],
+                "selection": {
+                    "user": null,
+                    "queue": null,
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": [],
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "argument-option-collision",
+            "signature": "demo {user} {--user=option}",
+            "tokens": [
+                "argument"
+            ],
+            "result": {
+                "source": "argument-option-collision",
+                "arguments": {
+                    "user": "argument"
+                },
+                "options": {
+                    "user": "option"
+                },
+                "all": {
+                    "user": "argument"
+                },
+                "selection": {
+                    "user": "argument",
+                    "queue": null,
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "user": "argument"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "queue",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "duplicate-option",
+            "signature": "demo {--same} {--same=}",
+            "tokens": [],
+            "error": {
+                "type": "LogicException",
+                "message": "An option named \"same\" already exists."
+            }
+        },
+        {
+            "source": "shortcut-collision",
+            "signature": "demo {--q|one} {--q|two}",
+            "tokens": [],
+            "error": {
+                "type": "LogicException",
+                "message": "An option with shortcut \"q\" already exists."
+            }
+        },
+        {
+            "source": "argument-after-array",
+            "signature": "demo {names*} {tail}",
+            "tokens": [
+                "a",
+                "b"
+            ],
+            "error": {
+                "type": "LogicException",
+                "message": "Cannot add a required argument \"tail\" after an array argument \"names\"."
+            }
+        },
+        {
+            "source": "required-after-optional",
+            "signature": "demo {first?} {second}",
+            "tokens": [
+                "a",
+                "b"
+            ],
+            "error": {
+                "type": "LogicException",
+                "message": "Cannot add a required argument \"second\" after an optional one \"first\"."
+            }
+        }
+    ],
+    "containers": [
+        {
+            "source": "empty",
+            "arguments": [],
+            "options": [],
+            "all": [],
+            "selection": {
+                "user": null,
+                "queue": null,
+                "nested": {
+                    "owner": null
+                },
+                "missing": null
+            },
+            "only": [],
+            "presence": [
+                {
+                    "key": "user",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "queue",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "force",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "nil",
+                    "exists": false,
+                    "filled": false
+                }
+            ]
+        },
+        {
+            "source": "arguments-only",
+            "arguments": {
+                "user": "Taylor",
+                "nested": {
+                    "owner": "argument"
+                },
+                "nil": null
+            },
+            "options": [],
+            "all": {
+                "user": "Taylor",
+                "nested": {
+                    "owner": "argument"
+                },
+                "nil": null
+            },
+            "selection": {
+                "user": "Taylor",
+                "queue": null,
+                "nested": {
+                    "owner": "argument"
+                },
+                "missing": null
+            },
+            "only": {
+                "user": "Taylor"
+            },
+            "presence": [
+                {
+                    "key": "user",
+                    "exists": true,
+                    "filled": true
+                },
+                {
+                    "key": "queue",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "force",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "nil",
+                    "exists": true,
+                    "filled": false
+                }
+            ]
+        },
+        {
+            "source": "options-only",
+            "arguments": [],
+            "options": {
+                "queue": "bulk",
+                "force": false,
+                "nil": null
+            },
+            "all": {
+                "queue": "bulk",
+                "force": false,
+                "nil": null
+            },
+            "selection": {
+                "user": null,
+                "queue": "bulk",
+                "nested": {
+                    "owner": null
+                },
+                "missing": null
+            },
+            "only": {
+                "queue": "bulk"
+            },
+            "presence": [
+                {
+                    "key": "user",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "queue",
+                    "exists": true,
+                    "filled": true
+                },
+                {
+                    "key": "force",
+                    "exists": true,
+                    "filled": true
+                },
+                {
+                    "key": "nil",
+                    "exists": true,
+                    "filled": false
+                }
+            ]
+        },
+        {
+            "source": "collision",
+            "arguments": {
+                "user": "argument",
+                "nested": {
+                    "owner": "argument"
+                }
+            },
+            "options": {
+                "user": "option",
+                "nested": {
+                    "owner": "option"
+                },
+                "force": false
+            },
+            "all": {
+                "user": "argument",
+                "nested": {
+                    "owner": "argument"
+                },
+                "force": false
+            },
+            "selection": {
+                "user": "argument",
+                "queue": null,
+                "nested": {
+                    "owner": "argument"
+                },
+                "missing": null
+            },
+            "only": {
+                "user": "argument"
+            },
+            "presence": [
+                {
+                    "key": "user",
+                    "exists": true,
+                    "filled": true
+                },
+                {
+                    "key": "queue",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "force",
+                    "exists": true,
+                    "filled": true
+                },
+                {
+                    "key": "nil",
+                    "exists": false,
+                    "filled": false
+                }
+            ]
+        },
+        {
+            "source": "numeric-keys",
+            "arguments": {
+                "2": "argument"
+            },
+            "options": {
+                "5": "option"
+            },
+            "all": [
+                "option",
+                "argument"
+            ],
+            "selection": {
+                "user": null,
+                "queue": null,
+                "nested": {
+                    "owner": null
+                },
+                "missing": null
+            },
+            "only": [],
+            "presence": [
+                {
+                    "key": "user",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "queue",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "force",
+                    "exists": false,
+                    "filled": false
+                },
+                {
+                    "key": "nil",
+                    "exists": false,
+                    "filled": false
+                }
+            ]
+        }
+    ],
+    "workerInputs": [
+        {
+            "tokens": [
+                "--once"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            }
+        },
+        {
+            "tokens": [
+                "--once",
+                "--memory"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": null,
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            }
+        },
+        {
+            "tokens": [
+                "--once",
+                "--memory="
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            }
+        },
+        {
+            "tokens": [
+                "--once",
+                "--timeout"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": null,
+                "tries": "1",
+                "json": false
+            }
+        },
+        {
+            "tokens": [
+                "--once",
+                "--sleep"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": null,
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            }
+        },
+        {
+            "tokens": [
+                "--once",
+                "--backoff"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": null,
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            }
+        },
+        {
+            "tokens": [
+                "--once",
+                "--delay"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": null,
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            }
+        }
+    ]
+}
