@@ -91,6 +91,7 @@ public class QueuedModelRestorationTests
             if (row.GetProperty("kind").GetString() != "original") continue;
             using var db = Open(); using (var clear = db.CreateCommand()) { clear.CommandText = "DELETE FROM records"; clear.ExecuteNonQuery(); }
             var source = row.GetProperty("source").GetString();
+            if (source == "testItCanUnserializeNestedRelationshipsWithoutPivot") continue; // Replayed by QueuedPivotRelationRegressionTests.
             if (source!.StartsWith("test_it_respects_without_relations", StringComparison.Ordinal)) continue; // Replayed by QueuedModelSuppressionReferenceTests.
             if (source is "testItSerializeUserOnDefaultConnection" or "testItSerializeUserOnDifferentConnection" or "testItFailsIfModelsOnMultiConnections") continue; // Replayed by QueuedModelConnectionReferenceTests.
             if (source!.StartsWith("testItReloads", StringComparison.Ordinal)) continue; // Replayed by QueuedModelRelationReferenceTests.
