@@ -20457,5 +20457,421 @@
             "input": "\udbff\udd50",
             "output": "?"
         }
+    ],
+    "helpAudit": [
+        {
+            "kind": "line",
+            "input": "help sample",
+            "status": 0,
+            "error": null,
+            "output": "Usage:\n  sample\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  describe  Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\nsecond line\n  tree      Tree\n"
+        },
+        {
+            "kind": "line",
+            "input": "help sample tree",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Tree\n\nUsage:\n  sample:tree\n  other:tree\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  leaf  Leaf\n"
+        },
+        {
+            "kind": "line",
+            "input": "help --format=json sample tree leaf",
+            "status": 0,
+            "error": null,
+            "output": "{\"name\":\"sample:tree:leaf\",\"description\":\"Leaf\",\"usage\":[\"sample:tree:leaf\"],\"help\":\"Leaf\",\"definition\":{\"arguments\":[],\"options\":{\"help\":{\"name\":\"--help\",\"shortcut\":\"-h\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display help for the given command. When no command is given display help for the <info>list<\\/info> command\",\"default\":false},\"silent\":{\"name\":\"--silent\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not output any message\",\"default\":false},\"quiet\":{\"name\":\"--quiet\",\"shortcut\":\"-q\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Only errors are displayed. All other output is suppressed\",\"default\":false},\"verbose\":{\"name\":\"--verbose\",\"shortcut\":\"-v|-vv|-vvv\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\",\"default\":false},\"version\":{\"name\":\"--version\",\"shortcut\":\"-V\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display this application version\",\"default\":false},\"ansi\":{\"name\":\"--ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Force (or disable --no-ansi) ANSI output\",\"default\":null},\"no-ansi\":{\"name\":\"--no-ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Negate the \\\"--ansi\\\" option\",\"default\":null},\"no-interaction\":{\"name\":\"--no-interaction\",\"shortcut\":\"-n\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not ask any interactive question\",\"default\":false},\"env\":{\"name\":\"--env\",\"shortcut\":\"\",\"accept_value\":true,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"The environment the command should run under\",\"default\":null}}},\"hidden\":false}"
+        },
+        {
+            "kind": "line",
+            "input": "help other:tree leaf",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Leaf\n\nUsage:\n  sample:tree:leaf\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n"
+        },
+        {
+            "kind": "line",
+            "input": "help sample:des",
+            "status": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "Command \"sample:des\" is ambiguous.\nDid you mean one of these?\n    sample:describe       Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\nsecond line\n    sample:describe:child Child",
+                "alternatives": [
+                    "sample:describe",
+                    "sample:describe:child"
+                ]
+            },
+            "output": ""
+        },
+        {
+            "kind": "line",
+            "input": "help sample:tree:l",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Leaf\n\nUsage:\n  sample:tree:leaf\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n"
+        },
+        {
+            "kind": "line",
+            "input": "help SAMPLE:TREE:LE",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Leaf\n\nUsage:\n  sample:tree:leaf\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n"
+        },
+        {
+            "kind": "line",
+            "input": "help --unknown sample",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Display help for a command\n\nUsage:\n  help [options] [--] [<command_name>]\n\nArguments:\n  command_name          The command name [default: \"help\"]\n\nOptions:\n      --format=FORMAT   The output format (txt, xml, json, or md) [default: \"txt\"]\n      --raw             To output raw command help\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  The help command displays help for a given command:\n  \n    php artisan help list\n  \n  You can also output the help in other formats by using the --format option:\n  \n    php artisan help --format=xml list\n  \n  To display the list of available commands, please use the list command.\n"
+        },
+        {
+            "kind": "line",
+            "input": "help sample --unknown tree",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Tree\n\nUsage:\n  sample:tree\n  other:tree\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  leaf  Leaf\n"
+        },
+        {
+            "kind": "line",
+            "input": "help sample tree --format=json",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Tree\n\nUsage:\n  sample:tree\n  other:tree\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  leaf  Leaf\n"
+        },
+        {
+            "kind": "line",
+            "input": "help sample -- tree leaf",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Leaf\n\nUsage:\n  sample:tree:leaf\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n"
+        },
+        {
+            "kind": "line",
+            "input": "help sample:nope",
+            "status": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "Command \"sample:nope\" is not defined.\n\nDid you mean one of these?\n    sample:alias\n    sample:describe\n    sample:describe:child\n    sample:tree\n    sample:tree:leaf",
+                "alternatives": [
+                    "sample:alias",
+                    "sample:describe",
+                    "sample:describe:child",
+                    "sample:tree",
+                    "sample:tree:leaf"
+                ]
+            },
+            "output": ""
+        },
+        {
+            "kind": "line",
+            "input": "help missing:command",
+            "status": null,
+            "error": {
+                "type": "NamespaceNotFoundException",
+                "message": "There are no commands defined in the \"missing\" namespace.",
+                "alternatives": []
+            },
+            "output": ""
+        },
+        {
+            "kind": "line",
+            "input": "help semple",
+            "status": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "Command \"semple\" is not defined.\n\nDid you mean one of these?\n    sample:alias\n    sample:describe\n    sample:describe:child\n    sample:tree\n    sample:tree:leaf",
+                "alternatives": [
+                    "sample:alias",
+                    "sample:describe",
+                    "sample:describe:child",
+                    "sample:tree",
+                    "sample:tree:leaf"
+                ]
+            },
+            "output": ""
+        },
+        {
+            "kind": "line",
+            "input": "help sa",
+            "status": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "Command \"sa\" is not defined.\n\nDid you mean one of these?\n    sample:alias\n    sample:describe\n    sample:describe:child\n    sample:tree\n    sample:tree:leaf",
+                "alternatives": [
+                    "sample:alias",
+                    "sample:describe",
+                    "sample:describe:child",
+                    "sample:tree",
+                    "sample:tree:leaf"
+                ]
+            },
+            "output": ""
+        },
+        {
+            "kind": "line",
+            "input": "help sample:hidden",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Hidden\n\nUsage:\n  sample:hidden\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n"
+        },
+        {
+            "kind": "line",
+            "input": "help sample:tree --format=bad",
+            "status": null,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Unsupported format \"bad\".",
+                "alternatives": []
+            },
+            "output": ""
+        },
+        {
+            "kind": "line",
+            "input": "help sample:alias",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\n  second line\n\nUsage:\n  sample:describe [options] [--] [<name> [<tags>...]]\n  sample:alias\n\nArguments:\n  name                        A name\n                              with whitespace [default: \"caf\u00e9/path\"]\n  tags                        Tags [default: [\"one\",\"\u65e5\u672c\u8a9e\"]]\n\nOptions:\n  -p, --path=PATH             A path caf\u00e9 / \u65e5\u672c\u8a9e \u00a9\n                              second line [default: \"C:\\temp/path\"]\n      --mode[=MODE]           Mode [default: \"fast\"]\n      --feature|--no-feature  Feature\n  -h, --help                  Display help for the given command. When no command is given display help for the list command\n      --silent                Do not output any message\n  -q, --quiet                 Only errors are displayed. All other output is suppressed\n  -V, --version               Display this application version\n      --ansi|--no-ansi        Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction        Do not ask any interactive question\n      --env[=ENV]             The environment the command should run under\n  -v|vv|vvv, --verbose        Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Run php artisan sample:describe with care.\n\nAvailable sub-commands:\n  child  Child\n"
+        },
+        {
+            "kind": "line",
+            "input": "help --format=txt sample:describe",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\n  second line\n\nUsage:\n  sample:describe [options] [--] [<name> [<tags>...]]\n  sample:alias\n\nArguments:\n  name                        A name\n                              with whitespace [default: \"caf\u00e9/path\"]\n  tags                        Tags [default: [\"one\",\"\u65e5\u672c\u8a9e\"]]\n\nOptions:\n  -p, --path=PATH             A path caf\u00e9 / \u65e5\u672c\u8a9e \u00a9\n                              second line [default: \"C:\\temp/path\"]\n      --mode[=MODE]           Mode [default: \"fast\"]\n      --feature|--no-feature  Feature\n  -h, --help                  Display help for the given command. When no command is given display help for the list command\n      --silent                Do not output any message\n  -q, --quiet                 Only errors are displayed. All other output is suppressed\n  -V, --version               Display this application version\n      --ansi|--no-ansi        Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction        Do not ask any interactive question\n      --env[=ENV]             The environment the command should run under\n  -v|vv|vvv, --verbose        Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Run php artisan sample:describe with care.\n\nAvailable sub-commands:\n  child  Child\n"
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--format": "json",
+                "command_name": "sample",
+                "0": "tree",
+                "1": "leaf"
+            },
+            "status": 0,
+            "error": null,
+            "output": "{\"name\":\"sample:tree:leaf\",\"description\":\"Leaf\",\"usage\":[\"sample:tree:leaf\"],\"help\":\"Leaf\",\"definition\":{\"arguments\":[],\"options\":{\"help\":{\"name\":\"--help\",\"shortcut\":\"-h\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display help for the given command. When no command is given display help for the <info>list<\\/info> command\",\"default\":false},\"silent\":{\"name\":\"--silent\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not output any message\",\"default\":false},\"quiet\":{\"name\":\"--quiet\",\"shortcut\":\"-q\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Only errors are displayed. All other output is suppressed\",\"default\":false},\"verbose\":{\"name\":\"--verbose\",\"shortcut\":\"-v|-vv|-vvv\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\",\"default\":false},\"version\":{\"name\":\"--version\",\"shortcut\":\"-V\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display this application version\",\"default\":false},\"ansi\":{\"name\":\"--ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Force (or disable --no-ansi) ANSI output\",\"default\":null},\"no-ansi\":{\"name\":\"--no-ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Negate the \\\"--ansi\\\" option\",\"default\":null},\"no-interaction\":{\"name\":\"--no-interaction\",\"shortcut\":\"-n\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not ask any interactive question\",\"default\":false},\"env\":{\"name\":\"--env\",\"shortcut\":\"\",\"accept_value\":true,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"The environment the command should run under\",\"default\":null}}},\"hidden\":false}"
+        },
+        {
+            "kind": "values",
+            "input": {
+                "command_name": "sample",
+                "0": "tree",
+                "1": "leaf",
+                "--format": "json"
+            },
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Leaf\n\nUsage:\n  sample:tree:leaf\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n"
+        },
+        {
+            "kind": "values",
+            "input": {
+                "command_name": "sample",
+                "node": "tree"
+            },
+            "status": 0,
+            "error": null,
+            "output": "Usage:\n  sample\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  describe  Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\nsecond line\n  tree      Tree\n"
+        },
+        {
+            "kind": "values",
+            "input": [
+                "sample",
+                "--",
+                "tree"
+            ],
+            "status": 0,
+            "error": null,
+            "output": "Usage:\n  sample\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  describe  Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\nsecond line\n  tree      Tree\n"
+        },
+        {
+            "kind": "values",
+            "input": {
+                "command_name": "sample",
+                "--unknown": true,
+                "0": "tree"
+            },
+            "status": 0,
+            "error": null,
+            "output": "Usage:\n  sample\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  describe  Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\nsecond line\n  tree      Tree\n"
+        },
+        {
+            "kind": "values",
+            "input": {
+                "command_name": "sample",
+                "--format": null
+            },
+            "status": 0,
+            "error": null,
+            "output": "Usage:\n  sample\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  describe  Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\nsecond line\n  tree      Tree\n"
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--format": "json",
+                "command_name": "sample",
+                "0": "tree",
+                "--ansi": false,
+                "1": "leaf"
+            },
+            "status": 0,
+            "error": null,
+            "output": "{\"name\":\"sample:tree\",\"description\":\"Tree\",\"usage\":[\"sample:tree\",\"other:tree\"],\"help\":\"Tree\",\"definition\":{\"arguments\":[],\"options\":{\"help\":{\"name\":\"--help\",\"shortcut\":\"-h\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display help for the given command. When no command is given display help for the <info>list<\\/info> command\",\"default\":false},\"silent\":{\"name\":\"--silent\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not output any message\",\"default\":false},\"quiet\":{\"name\":\"--quiet\",\"shortcut\":\"-q\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Only errors are displayed. All other output is suppressed\",\"default\":false},\"verbose\":{\"name\":\"--verbose\",\"shortcut\":\"-v|-vv|-vvv\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\",\"default\":false},\"version\":{\"name\":\"--version\",\"shortcut\":\"-V\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display this application version\",\"default\":false},\"ansi\":{\"name\":\"--ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Force (or disable --no-ansi) ANSI output\",\"default\":null},\"no-ansi\":{\"name\":\"--no-ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Negate the \\\"--ansi\\\" option\",\"default\":null},\"no-interaction\":{\"name\":\"--no-interaction\",\"shortcut\":\"-n\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not ask any interactive question\",\"default\":false},\"env\":{\"name\":\"--env\",\"shortcut\":\"\",\"accept_value\":true,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"The environment the command should run under\",\"default\":null}}},\"hidden\":false}"
+        }
+    ],
+    "findAudit": [
+        {
+            "input": "sample:tree:l",
+            "name": "sample:tree:leaf",
+            "error": null
+        },
+        {
+            "input": "SAMPLE:TREE:LE",
+            "name": "sample:tree:leaf",
+            "error": null
+        },
+        {
+            "input": "sample:hidden",
+            "name": "sample:hidden",
+            "error": null
+        },
+        {
+            "input": "sample:alias",
+            "name": "sample:describe",
+            "error": null
+        },
+        {
+            "input": "other:tr",
+            "name": "sample:tree",
+            "error": null
+        },
+        {
+            "input": "sample:des",
+            "name": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "Command \"sample:des\" is ambiguous.\nDid you mean one of these?\n    sample:describe       Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\nsecond line\n    sample:describe:child Child",
+                "alternatives": [
+                    "sample:describe",
+                    "sample:describe:child"
+                ]
+            }
+        },
+        {
+            "input": "semple",
+            "name": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "Command \"semple\" is not defined.\n\nDid you mean one of these?\n    sample:alias\n    sample:describe\n    sample:describe:child\n    sample:tree\n    sample:tree:leaf",
+                "alternatives": [
+                    "sample:alias",
+                    "sample:describe",
+                    "sample:describe:child",
+                    "sample:tree",
+                    "sample:tree:leaf"
+                ]
+            }
+        },
+        {
+            "input": "missing:command",
+            "name": null,
+            "error": {
+                "type": "NamespaceNotFoundException",
+                "message": "There are no commands defined in the \"missing\" namespace.",
+                "alternatives": []
+            }
+        },
+        {
+            "input": "sample:nope",
+            "name": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "Command \"sample:nope\" is not defined.\n\nDid you mean one of these?\n    sample:alias\n    sample:describe\n    sample:describe:child\n    sample:tree\n    sample:tree:leaf",
+                "alternatives": [
+                    "sample:alias",
+                    "sample:describe",
+                    "sample:describe:child",
+                    "sample:tree",
+                    "sample:tree:leaf"
+                ]
+            }
+        },
+        {
+            "input": "sa",
+            "name": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "Command \"sa\" is not defined.\n\nDid you mean one of these?\n    sample:alias\n    sample:describe\n    sample:describe:child\n    sample:tree\n    sample:tree:leaf",
+                "alternatives": [
+                    "sample:alias",
+                    "sample:describe",
+                    "sample:describe:child",
+                    "sample:tree",
+                    "sample:tree:leaf"
+                ]
+            }
+        },
+        {
+            "input": "completion",
+            "name": "completion",
+            "error": null
+        },
+        {
+            "input": "h",
+            "name": "help",
+            "error": null
+        },
+        {
+            "input": "l",
+            "name": "list",
+            "error": null
+        },
+        {
+            "input": "_co",
+            "name": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "The command \"_co\" does not exist.",
+                "alternatives": []
+            }
+        },
+        {
+            "input": "_complete",
+            "name": "_complete",
+            "error": null
+        }
+    ],
+    "aliasExecution": {
+        "status": 0,
+        "arguments": {
+            "command": "sample:describe",
+            "name": "bound",
+            "tags": [
+                "one",
+                "\u65e5\u672c\u8a9e"
+            ]
+        }
+    },
+    "helpFailureSequence": [
+        {
+            "input": "help sample:tree --format=bad",
+            "status": null,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Unsupported format \"bad\".",
+                "alternatives": []
+            },
+            "output": ""
+        },
+        {
+            "input": "help sample:alias",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Tree\n\nUsage:\n  sample:tree\n  other:tree\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nAvailable sub-commands:\n  leaf  Leaf\n"
+        },
+        {
+            "input": "help sample:alias",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Unicode caf\u00e9 / \u65e5\u672c\u8a9e \ud83d\ude00\n  second line\n\nUsage:\n  sample:describe [options] [--] [<name> [<tags>...]]\n  sample:alias\n\nArguments:\n  name                        A name\n                              with whitespace [default: \"caf\u00e9/path\"]\n  tags                        Tags [default: [\"one\",\"\u65e5\u672c\u8a9e\"]]\n\nOptions:\n  -p, --path=PATH             A path caf\u00e9 / \u65e5\u672c\u8a9e \u00a9\n                              second line [default: \"C:\\temp/path\"]\n      --mode[=MODE]           Mode [default: \"fast\"]\n      --feature|--no-feature  Feature\n  -h, --help                  Display help for the given command. When no command is given display help for the list command\n      --silent                Do not output any message\n  -q, --quiet                 Only errors are displayed. All other output is suppressed\n  -V, --version               Display this application version\n      --ansi|--no-ansi        Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction        Do not ask any interactive question\n      --env[=ENV]             The environment the command should run under\n  -v|vv|vvv, --verbose        Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Run php artisan sample:describe with care.\n\nAvailable sub-commands:\n  child  Child\n"
+        }
     ]
 }

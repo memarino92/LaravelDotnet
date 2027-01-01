@@ -8,6 +8,15 @@ namespace LaravelDotnet.Tests.ConsoleSupport;
 
 public sealed class ConsoleApplicationInvocationTests
 {
+    internal static void RegisterTree(ConsoleApplication application)
+    {
+        application.Add(new DescriptorCommand());
+        application.Add(new ListCommand("sample:describe:child", "Child"));
+        application.Add(new ListCommand("sample:tree", "Tree", aliases: ["other:tree"]));
+        application.Add(new ListCommand("sample:tree:leaf", "Leaf"));
+        application.Add(new ListCommand("sample:hidden", "Hidden", hidden: true));
+        application.Add(new ListCommand("秘密:表示", "Unicode name"));
+    }
     public static IEnumerable<object[]> ListCases()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "console-application.json")));
@@ -78,7 +87,8 @@ public sealed class ConsoleApplicationInvocationTests
         [new("name", description: "A name\nwith whitespace", value: "café/path", suggestedValues: ["alice", "bob"]), new("tags", array: true, description: "Tags", value: new[] { "one", "日本語" }, suggestedValues: ["red", "blue"])];
         protected override IEnumerable<CommandOptionDefinition> GetOptions() =>
         [new("path", "p", valueRequired: true, description: "A path café / 日本語 ©\nsecond line", value: "C:\\temp/path", completion: (_, suggestions) => suggestions.SuggestPaths().SuggestDirectories().SuggestValue("custom/path", "A custom path")), new("mode", acceptsValue: true, description: "Mode", value: "fast", suggestedValues: ["fast", "safe"]), new("feature", negatable: true, description: "Feature", value: true)];
-        protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => ValueTask.FromResult(0);
+        public Dictionary<string, object?>? SeenArguments { get; private set; }
+        protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) { SeenArguments = Arguments(); return ValueTask.FromResult(0); }
     }
 
     public static IEnumerable<object[]> HelpCases()
@@ -106,7 +116,7 @@ public sealed class ConsoleApplicationInvocationTests
         var application = scope.ServiceProvider.GetRequiredService<ConsoleApplication>(); application.Resolve<EchoCommand>();
         var command = Assert.IsType<EchoCommand>(application.Get("echo")); Assert.Same(command, application.Get("say"));
         Assert.Equal(7, await application.CallAsync("say \"Taylor Otwell\"")); Assert.Equal("Taylor Otwell" + Environment.NewLine, application.Output());
-        Assert.Equal("say", command.Argument("command")); Assert.Same(scope.ServiceProvider, command.Services);
+        Assert.Equal("echo", command.Argument("command")); Assert.Same(scope.ServiceProvider, command.Services);
         Assert.Equal(7, await application.CallAsync(command, new Dictionary<string, object?> { ["user"] = "typed", ["--flag"] = false })); Assert.Equal("typed" + Environment.NewLine, application.Output()); Assert.False(command.Input().Boolean("flag"));
         Assert.Equal(7, await application.CallTokensAsync("echo", ["tokens"])); Assert.Equal("tokens" + Environment.NewLine, application.Output());
         Assert.Equal(7, await application.CallAsync<EchoCommand>(new Dictionary<string, object?> { ["user"] = "class" })); Assert.Equal("class" + Environment.NewLine, application.Output());

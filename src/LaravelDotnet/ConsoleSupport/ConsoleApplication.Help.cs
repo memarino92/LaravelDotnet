@@ -47,6 +47,20 @@ public sealed partial class ConsoleApplication
             .Replace("%command.full_name%", Invocation + " " + command.Definition.Name, StringComparison.Ordinal)
             .Replace("%command.invocation%", Invocation + " " + command.Definition.Name, StringComparison.Ordinal);
         if (help.Length > 0 && help != command.Description) text.Append("\nHelp:\n  ").Append(Indent(help)).Append('\n');
+        var prefix = command.Definition.Name + ":"; var children = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var name in registrations.Keys.Where(name => name.StartsWith(prefix, StringComparison.Ordinal)))
+        {
+            var child = Get(name); if (child.IsHidden || child.Definition.Name != name) continue;
+            var segment = name[prefix.Length..].Split(':')[0];
+            if (prefix + segment == name) children[segment] = child.Description; else children.TryAdd(segment, "");
+        }
+        if (children.Count > 0)
+        {
+            var childWidth = children.Keys.Max(Width);
+            text.Append("\nAvailable sub-commands:");
+            foreach (var child in children) text.Append("\n  ").Append(Plain(child.Key)).Append(' ', childWidth - Width(child.Key) + 2).Append(Plain(child.Value));
+            text.Append('\n');
+        }
         return text.ToString();
 
         void Row(string label, string description, int totalWidth) => text.Append("  ").Append(Plain(label)).Append(' ', Math.Max(0, totalWidth - (int)UnicodeTextWidth.Measure(label) + 2)).Append(Plain(description).Replace("\r\n", "\n", StringComparison.Ordinal).Replace("\n", "\n" + new string(' ', totalWidth + 4), StringComparison.Ordinal)).Append('\n');
@@ -80,6 +94,8 @@ public sealed partial class ConsoleApplication
 
     private sealed partial class DefaultCommand(ConsoleApplication application, string key) : Command
     {
+        private IConsoleCommand? helpTarget;
+        public bool IsHelp => key == "help";
         protected override string CommandName => key;
         protected override bool CommandHidden => key == "_complete";
         protected override string CommandDescription => key switch { "help" => "Display help for a command", "list" => "List commands", "_complete" => "Internal command to provide shell completion suggestions", _ => "Dump the shell completion script" };
@@ -115,10 +131,11 @@ public sealed partial class ConsoleApplication
             }
             if (key == "help")
             {
-                var target = application.Get(Input().String("command_name").ToString());
+                var target = helpTarget ??= application.HelpTarget(Input().String("command_name").ToString(), Input().UnparsedTokens);
                 var format = Input().String("format").ToString();
                 var hidden = Arr.Truthy(Option("show-hidden-options"));
                 Output.Write(format switch { "txt" => application.DescribeText(target, Arr.Truthy(Option("raw")), hidden), "json" => application.DescribeJson(target, hidden), "md" => application.DescribeMarkdown(target, hidden), "xml" => application.DescribeXml(target, hidden), "rst" => application.DescribeRst(target, hidden), _ => throw new ArgumentException($"Unsupported format \"{format}\".") });
+                helpTarget = null;
                 return ValueTask.FromResult(0);
             }
             throw new InvalidOperationException($"Unknown builtin command \"{key}\".");

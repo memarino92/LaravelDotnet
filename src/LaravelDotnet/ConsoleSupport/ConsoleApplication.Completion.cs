@@ -84,16 +84,8 @@ public sealed partial class ConsoleApplication
     private IConsoleCommand? FindCompletionCommand(string? name)
     {
         if (name is null) return null;
-        if (Has(name)) return Get(name);
-        var all = All(); var expression = "^" + string.Join("[^:]*:", name.Split(':').Select(Regex.Escape)) + "[^:]*";
-        var matches = all.Keys.Where(key => Regex.IsMatch(key, expression, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1))).ToArray();
-        if (matches.Length == 0) matches = all.Keys.Where(key => Regex.IsMatch(key, expression, RegexOptions.CultureInvariant | RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1))).ToArray();
-        if (!matches.Any(key => Regex.IsMatch(key, expression + "$", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1)))) return null;
-        matches = matches.Order(StringComparer.Ordinal).ToArray();
-        if (matches.Length > 1) matches = matches.Where(key => all[key].Definition.Name == key || !matches.Contains(all[key].Definition.Name, StringComparer.Ordinal)).Distinct(StringComparer.Ordinal).ToArray();
-        if (matches.Select(key => all[key].Definition.Name).Distinct(StringComparer.Ordinal).Count() == 1) matches = [all[matches[0]].Definition.Name];
-        if (matches.Length > 1) matches = matches.Where(key => !all[key].IsHidden).ToArray();
-        return matches.Length == 1 && !all[matches[0]].IsHidden ? all[matches[0]] : null;
+        try { return Find(name); }
+        catch (CommandNotFoundException) { return null; }
     }
 
     private (bool Suggested, IConsoleCommand? Command, CompletionInput? Input) CompleteCommandTree(IConsoleCommand? command, string path, string[] words, int current, CompletionSuggestions suggestions)

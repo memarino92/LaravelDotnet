@@ -76,17 +76,19 @@ public sealed partial class ConsoleApplication
     {
         cancellationToken.ThrowIfCancellationRequested();
         Attach(command);
+        values = CommandInputBinder.NormalizeCommand(values, command.Definition.Name);
         if (command is not Command) CommandInputBinder.Validate(values, command.Definition);
         var quiet = values.TryOption("quiet", out var quietValue) && Arr.Truthy(quietValue);
         var silent = values.TryOption("silent", out var silentValue) && Arr.Truthy(silentValue);
         return command.ExecuteAsync(values, new CommandRunner(services, this, values), quiet || silent ? TextWriter.Null : output, input, cancellationToken);
     }
-    private CommandInput BindTokens(IConsoleCommand command, IEnumerable<string> tokens) => CommandInputBinder.Bind(CombinedDefinition(command), tokens, false);
+    private CommandInput BindTokens(IConsoleCommand command, IEnumerable<string> tokens) => CommandInputBinder.Bind(CombinedDefinition(command), tokens, false,
+        ignoreErrors: command is DefaultCommand { IsHelp: true }, ignoreExtraArguments: command is DefaultCommand { IsHelp: true }, stopOnError: command is DefaultCommand { IsHelp: true });
     private CommandInput BindValues(IConsoleCommand command, string name, IReadOnlyDictionary<string, object?> parameters)
     {
         var values = new Dictionary<string, object?>(StringComparer.Ordinal) { ["0"] = name }; var next = 1;
         foreach (var (key, value) in parameters) values[Arr.TryNumericKey(key, out _) ? (next++).ToString(CultureInfo.InvariantCulture) : key] = value;
-        return CommandInputBinder.BindValues(CombinedDefinition(command), values, false);
+        return CommandInputBinder.BindValues(CombinedDefinition(command), values, false, ignoreErrors: command is DefaultCommand { IsHelp: true }, ignoreExtraArguments: command is DefaultCommand { IsHelp: true });
     }
     private CommandSignatureDefinition CombinedDefinition(IConsoleCommand command) =>
         new(command.Definition.Name, Definition.Arguments.Concat(command.Definition.Arguments), command.Definition.Options.Concat(Definition.Options));
