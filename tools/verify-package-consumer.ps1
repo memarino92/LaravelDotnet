@@ -54,6 +54,12 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
+    var deferredTrace = new List<string>(); var deferredErrors = new List<Exception>();
+    var deferred = new DeferredCallbackCollection(deferredErrors.Add);
+    deferred.Defer(() => deferredTrace.Add("discarded"));
+    deferred.Defer(async () => { await Task.Yield(); deferredTrace.Add("parent"); deferred.Defer(() => deferredTrace.Add("nested"), always: true); }, always: true);
+    await deferred.InvokeWhenAsync(callback => callback.Always);
+    if (!deferredTrace.SequenceEqual(new[] { "parent", "nested" }) || deferredErrors.Count != 0 || deferred.Count != 0) throw new Exception("Packaged deferred callbacks lost async completion, filtering or nested draining.");
     var credentialStore = new LaravelDotnet.Cache.CacheRepository(new LaravelDotnet.Cache.ArrayCacheStore()); var credentialSource = new PackagedCredentialProvider();
     var credentialConnector = SqsConnector.ForRepositories(_ => credentialStore, (_, _) => Task.FromResult<Amazon.Runtime.AWSCredentials>(credentialSource));
     var credentialSelection = credentialConnector.ResolveCredentials(new SqsCredentialOptions { CacheEnabled = true, Region = "us-east-1" }) ?? throw new Exception("A packaged cached provider was not selected.");
