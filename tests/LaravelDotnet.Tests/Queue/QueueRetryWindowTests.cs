@@ -18,7 +18,7 @@ public class QueueRetryWindowTests
     [Theory, MemberData(nameof(NativeCases))]
     public void OriginalRetryWindowAssertionsReplay(string source, string json)
     {
-        using var services = new ServiceCollection().BuildServiceProvider(); var queue = new SyncQueue(services, clock: new Clock()); var assertions = new List<object?[]>();
+        var queue = new NullQueue(new Clock()); var assertions = new List<object?[]>();
         void Same(object? value) => assertions.Add(["same", value]);
         switch (source)
         {

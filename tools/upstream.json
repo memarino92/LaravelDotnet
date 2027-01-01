@@ -2443,6 +2443,16 @@
         "illuminate/mail/Mailable.php": "9ba015480bec9bbb6d98d8126189376c17fa4e773d5c764073f6055649067cb7",
         "illuminate/notifications/Notification.php": "814d2f2adddfccd6d1f077ed967609bbb8e802e112ac5e4ebe07946406dba1ec"
       }
+    },
+    "null-queue": {
+      "reference": true,
+      "exporter": "export-null-queue.php",
+      "files": {},
+      "installedFiles": {
+        "illuminate/queue/NullQueue.php": "d7f6317a7de4595f96d24151e3c46e6183850ba352f0dd7bae66806aedec4efe",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/Connectors/NullConnector.php": "d21bc13a0618493001696da1e68050e0d8850f9bb5433882cdbe4601493f4a05"
+      }
     }
   }
 }

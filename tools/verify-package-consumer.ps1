@@ -52,6 +52,21 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 }
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 {
+    using var nullTransportServices = new ServiceCollection().AddLaravelQueues(options => options.DefaultConnection = "null").BuildServiceProvider(validateScopes: true);
+    using var nullTransportScope = nullTransportServices.CreateScope(); var nullTransportProvider = nullTransportScope.ServiceProvider; var nullTransportManager = nullTransportProvider.GetRequiredService<QueueManager>();
+    using var nullTransportStream = new MemoryStream(); var discardedCommand = new PackagedDiscardedCommand(nullTransportStream);
+    if (nullTransportProvider.GetRequiredService<BusDispatcher>().Dispatch(discardedCommand) is not null) throw new Exception("A discarded dispatch returned an execution result.");
+    var nullTransport = (NullQueue)nullTransportManager.Connection(); nullTransportManager.CreatePayloadUsing((_, _, _) => throw new Exception("The null transport created a payload."));
+    try
+    {
+        nullTransport.Push(discardedCommand); nullTransport.Later(new object(), discardedCommand); nullTransport.PushRaw("{invalid"); nullTransport.Bulk(new object[] { discardedCommand });
+        if (!nullTransportStream.CanRead || nullTransport.TotalSize() != 0 || nullTransport.AllPendingJobs().Count != 0 || nullTransport.Pop() is not null || nullTransport.CreationTimeOfOldestPendingJob() is not null) throw new Exception("The null transport captured resources or exposed stored work.");
+        if (await nullTransportProvider.GetRequiredService<Worker>().RunNextJobAsync("null", "default", new WorkerOptions { Sleep = 0 }) is not null) throw new Exception("A null worker found discarded work.");
+        if (!Equals(new NullQueue(new PackagedRetryClock()).GetJobExpiration(new PackagedRetryCommand()), 1767225690L)) throw new Exception("The null transport lost native retry-window inspection.");
+    }
+    finally { nullTransportManager.CreatePayloadUsing(null); }
+}
+{
     using var failoverDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); failoverDb.Open();
     var target = new DatabaseQueue(failoverDb); target.CreateRepository();
     using var failoverServices = new ServiceCollection().AddLaravelQueues(options => options
@@ -692,6 +707,7 @@ finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedSecretCommand : IShouldQueue, IShouldBeEncrypted { public string Secret { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Secret; }
+sealed class PackagedDiscardedCommand(Stream resource) : IShouldQueue { public Stream Resource { get; } = resource; public bool ShouldBeEncrypted => throw new Exception("A discarded command option was read."); public void Handle() => throw new Exception("A discarded command executed."); }
 [RetryFor(seconds: 30, minutes: 1)] sealed class PackagedRetryCommand { public static bool Ran; public void Handle() => Ran = true; }
 sealed class PackagedRetryClock : TimeProvider { public DateTimeOffset Now = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero); public override DateTimeOffset GetUtcNow() => Now; }
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
