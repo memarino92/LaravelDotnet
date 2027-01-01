@@ -1,0 +1,37 @@
+{
+    "reference": "Production null provider observations and native capability interfaces; no original unit test class exists for the null provider",
+    "capabilities": {
+        "null": {
+            "countable": true,
+            "prunable": false
+        },
+        "database": {
+            "countable": true,
+            "prunable": true
+        },
+        "uuid": {
+            "countable": true,
+            "prunable": true
+        },
+        "file": {
+            "countable": true,
+            "prunable": true
+        }
+    },
+    "null": {
+        "log": [
+            null,
+            null,
+            null
+        ],
+        "ids": [],
+        "filteredIds": [],
+        "all": [],
+        "find": null,
+        "forget": true,
+        "forgetNull": true,
+        "flush": null,
+        "count": 0,
+        "filteredCount": 0
+    }
+}

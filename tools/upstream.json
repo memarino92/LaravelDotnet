@@ -2357,6 +2357,19 @@
         "illuminate/cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147",
         "illuminate/cache/Lock.php": "1ae00d47a87e5e416f81096ae68aece42a992cc2823e680cd927e0e0d537233a"
       }
+    },
+    "failed-provider-capabilities": {
+      "reference": true,
+      "exporter": "export-failed-provider-capabilities.php",
+      "files": {},
+      "installedFiles": {
+        "illuminate/queue/Failed/NullFailedJobProvider.php": "260967ebd394adf736edccdd78f2382cb8f9bbf63bc5ed506313730919e0681f",
+        "illuminate/queue/Failed/DatabaseFailedJobProvider.php": "d33b5823d1b80564dfcd5637ee9110320d92e179caed06e9d4c3b51d8f7ab682",
+        "illuminate/queue/Failed/DatabaseUuidFailedJobProvider.php": "2f3f1826fe122043f6151f73c6e3fdec752d8c48b08976542cd6c5e718345f1c",
+        "illuminate/queue/Failed/FileFailedJobProvider.php": "8f1f8a0d210b9edaf9d7f2f05b1c6156aa23639fabe88e02714630c04c3477ea",
+        "illuminate/queue/Failed/PrunableFailedJobProvider.php": "2feb525f3a075358087e53c5a564738836996d3313670bf946e7db18195f4f11",
+        "illuminate/queue/Failed/CountableFailedJobProvider.php": "bacc91233c872d4bed2618f8c48b06111e26c33bb801d9b40d52628af5d1c209"
+      }
     }
   }
 }

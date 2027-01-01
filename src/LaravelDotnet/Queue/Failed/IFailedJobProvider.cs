@@ -11,3 +11,6 @@ public interface IFailedJobProvider
     long Prune(DateTimeOffset before);
     long Count(string? connection = null, string? queue = null);
 }
+
+public interface ICountableFailedJobProvider { long Count(string? connection = null, string? queue = null); }
+public interface IPrunableFailedJobProvider { long Prune(DateTimeOffset before); }

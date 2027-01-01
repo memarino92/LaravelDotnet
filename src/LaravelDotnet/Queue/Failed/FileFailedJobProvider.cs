@@ -8,7 +8,7 @@ using LaravelDotnet.Support;
 namespace LaravelDotnet.Queue.Failed;
 
 /// <summary>Newest-first JSON failed-job storage with optional cache-coordinated mutations.</summary>
-public sealed class FileFailedJobProvider(string path, int limit = 100, Func<CacheRepository>? lockProviderResolver = null, TimeProvider? clock = null) : IFailedJobProvider
+public sealed class FileFailedJobProvider(string path, int limit = 100, Func<CacheRepository>? lockProviderResolver = null, TimeProvider? clock = null) : IFailedJobProvider, ICountableFailedJobProvider, IPrunableFailedJobProvider
 {
     private readonly string file = !string.IsNullOrEmpty(path) ? path : throw new ArgumentException("A failed-job file path is required.", nameof(path));
     private readonly TimeProvider time = clock ?? TimeProvider.System;
