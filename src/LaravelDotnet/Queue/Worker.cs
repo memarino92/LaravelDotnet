@@ -49,12 +49,19 @@ public partial class Worker(IServiceProvider services, QueueManager manager, Eve
         events.DispatchEvent(new JobPopping(label, queues));
         try
         {
+            QueueJob? Pop(string queue, int index = 0) => consumer is IIndexedQueueConsumer indexed ? indexed.Pop(queue, index) : consumer.Pop(queue);
+            if (PopCallbacks.Value?.GetValueOrDefault(Name ?? "") is { } callback)
+            {
+                job = await callback(Pop, queues).ConfigureAwait(false);
+                if (job is not null) events.DispatchEvent(new JobPopped(label, job));
+                return job;
+            }
             var requested = queues.Split(','); var paused = cache is not null && Pausable ? manager.GetPausedQueues(label, requested) : [];
             foreach (var name in paused.Except(pausedQueues)) events.DispatchEvent(new WorkerQueuePaused(label, name));
             foreach (var name in pausedQueues.Except(paused)) events.DispatchEvent(new WorkerQueueResumed(label, name));
             pausedQueues.Clear(); pausedQueues.UnionWith(paused);
-            foreach (var queue in requested)
-                if (!pausedQueues.Contains(queue) && (job = consumer.Pop(queue)) is not null) { events.DispatchEvent(new JobPopped(label, job)); break; }
+            for (var index = 0; index < requested.Length; index++)
+                if (!pausedQueues.Contains(requested[index]) && (job = Pop(requested[index], index)) is not null) { events.DispatchEvent(new JobPopped(label, job)); break; }
         }
         catch (Exception error) { job = null; reporter.Report(error); DetectLostConnection(error); await SleepAsync(1, cancellationToken).ConfigureAwait(false); }
         return job;

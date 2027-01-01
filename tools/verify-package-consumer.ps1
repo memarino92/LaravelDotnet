@@ -42,6 +42,12 @@ using LaravelDotnet.Queue;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+if (args.Length == 1 && args[0] == "--worker-kill")
+{
+    using var killServices = new ServiceCollection().AddLaravelQueues().BuildServiceProvider(validateScopes: true); using var killScope = killServices.CreateScope();
+    killScope.ServiceProvider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>().Listen<LaravelDotnet.Queue.Events.WorkerStopping>(value => { Console.WriteLine($"worker-stop:{value.Status}:{value.Reason}"); Console.Out.Flush(); });
+    killScope.ServiceProvider.GetRequiredService<Worker>().Kill(124, new WorkerOptions(), WorkerStopReason.TimedOut);
+}
 if (args.Length == 2 && args[0] == "--restore-durable-command")
 {
     using var durableDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); durableDb.Open();
@@ -71,6 +77,14 @@ if (args.Length == 2 && args[0] == "--restore-durable-command")
     finally { if (File.Exists(durablePath)) File.Delete(durablePath); }
 }
 if (Str.Markdown("# Hello") != "<h1>Hello</h1>\n" || Str.Of("**Hello**").InlineMarkdown().Value() != "<strong>Hello</strong>\n" || !Str.Markdown("www.example.com").Contains("href=\"http://www.example.com\"")) throw new Exception("Packaged Markdown lost rendering, extensions or embedded URL patterns.");
+{
+    var killInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+    killInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); killInfo.ArgumentList.Add("--worker-kill");
+    using var killProcess = System.Diagnostics.Process.Start(killInfo) ?? throw new Exception("Could not start isolated worker termination test."); var killOutput = killProcess.StandardOutput.ReadToEndAsync(); var killError = killProcess.StandardError.ReadToEndAsync();
+    if (!killProcess.WaitForExit(30000)) { killProcess.Kill(entireProcessTree: true); killProcess.WaitForExit(); throw new Exception("Isolated worker termination timed out."); }
+    var killOutputText = await killOutput; var killErrorText = await killError;
+    if (killProcess.ExitCode != 124 || !killOutputText.Contains("worker-stop:124:TimedOut")) throw new Exception("Packaged worker termination lost exit status or event ordering: " + killErrorText);
+}
 if (Str.Of("foo").Hash("xxh3").Value() != "ab6e5f64077e7d8a" || Str.Of("foobarbaz").Hash("sha256").Value() != Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData("foobarbaz"u8))) throw new Exception("Packaged string hashing lost algorithms or digest representation.");
 var dumpValues = new List<object?>();
 var oldDumpHandler = VarDumper.SetHandler((value, label) => { dumpValues.Add(value); dumpValues.Add(label); return null; });
@@ -209,6 +223,9 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         registeredDatabaseQueue.BulkCommands(new object[] { new PackagedDurableCommand { Message = "daemon-first" }, new PackagedDurableCommand { Message = "daemon-second" } });
         var packagedDaemon = registeredQueueScope.ServiceProvider.GetRequiredService<Worker>();
         if (await packagedDaemon.DaemonAsync("database", "default", new WorkerOptions { StopWhenEmpty = true, Sleep = 0, Memory = 0 }) != 0 || packagedDaemon.LastStopReason != WorkerStopReason.QueueEmpty || packagedDaemon.JobsProcessed != 2 || PackagedDurableCommand.Observed != "daemon-second" || registeredDatabaseQueue.TotalSize() != 0) throw new Exception("Packaged bounded worker lifecycle failed.");
+        packagedDaemon.SetName("packaged-custom"); registeredDatabaseQueue.PushCommand(new PackagedDurableCommand { Message = "callback" }, "custom"); Worker.PopUsing("packaged-custom", (pop, _) => ValueTask.FromResult(pop("custom")));
+        try { await packagedDaemon.RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 }); if (PackagedDurableCommand.Observed != "callback" || registeredDatabaseQueue.TotalSize() != 0) throw new Exception("Packaged custom pop callback failed."); }
+        finally { Worker.PopUsing("packaged-custom", null); packagedDaemon.SetName(null); }
         var failedId = failedJobs.Log("sync", "sync", "{\"uuid\":\"packaged-failure\"}", new InvalidOperationException("package failure"));
         if (!Equals(failedId, "packaged-failure") || failedJobs.Find(failedId)?.Queue != "sync" || failedJobs.Count() != 1 || !failedJobs.Forget(failedId) || failedJobs.Count() != 0) throw new Exception("Packaged failed-job storage lost UUID persistence or deletion.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
