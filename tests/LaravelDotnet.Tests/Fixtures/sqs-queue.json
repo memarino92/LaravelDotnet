@@ -1,8 +1,11 @@
 {
-    "reference": "Selected original QueueSqsQueueTest methods unchanged; production SqsQueue/SqsJob and AWS SDK MockHandler verify exact commands/parameters and exhaust expectations without network requests; configured container/cache/transaction boundaries validate arguments and exact call counts; original assertions execute before recording",
+    "reference": "All original QueueSqsQueueTest methods unchanged; production SqsQueue/SqsJob and AWS SDK MockHandler verify exact commands/parameters and exhaust expectations without network requests; configured container/cache/transaction boundaries validate arguments and exact call counts; original assertions execute before recording and original-payload dedupe normalization",
     "selectedMethods": [
         "testPopProperlyPopsJobOffOfSqs",
         "testPopProperlyHandlesEmptyMessage",
+        "testDelayedPushWithDateTimeProperlyPushesJobOntoSqs",
+        "testDelayedPushProperlyPushesJobOntoSqs",
+        "testPushProperlyPushesJobOntoSqs",
         "testSizeProperlyReadsSqsQueueSize",
         "testPendingSizeProperlyReadsSqsQueuePendingSize",
         "testDelayedSizeProperlyReadsSqsQueueDelayedSize",
@@ -16,31 +19,6 @@
         "testForwardedQueueNameIsUsedWhenPushing",
         "testGetQueueEnsuresTheQueueIsOnlySuffixedOnce",
         "testGetFifoQueueEnsuresTheQueueIsOnlySuffixedOnce",
-        "testBulkDoesNothingWithEmptyInput",
-        "testPopPassesOverflowStorageOptionsToJob",
-        "testBulkChunksAtTenMessagesPerBatch",
-        "testBulkChunksWhenCumulativePayloadSizeExceedsLimit",
-        "testBulkSendsFifoBatchesSequentiallyUsingTheQueueNameForMessageGroups",
-        "testBulkThrowsWhenSqsReportsFailedEntries",
-        "testBulkStopsSendingFifoBatchesAfterAFailedRequest",
-        "testBulkRethrowsTheOriginalExceptionWhenASingleBatchRequestFails",
-        "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
-        "testBulkRegistersRollbackCallbacksForUniqueAfterCommitJobs",
-        "testPushRawStoresPayloadToCacheWhenExceedingThreshold",
-        "testPushRawDoesNotStoreToCacheWhenBelowThreshold",
-        "testPushRawAlwaysStoresToCacheWhenAlwaysIsTrue",
-        "testPushRawDoesNotStoreToCacheWhenNotEnabled",
-        "testClearFlushesOverflowStoreWhenFlushOnClearEnabled",
-        "testClearDoesNotFlushOverflowStoreWhenFlushOnClearDisabled",
-        "testClearDoesNotFlushOverflowStoreWhenOverflowDisabled",
-        "testClearForwardsConfiguredStoreNameToFactory",
-        "testBulkHonoursPerJobDelay",
-        "testBulkHonoursDelayAttribute"
-    ],
-    "remainingMethods": [
-        "testDelayedPushWithDateTimeProperlyPushesJobOntoSqs",
-        "testDelayedPushProperlyPushesJobOntoSqs",
-        "testPushProperlyPushesJobOntoSqs",
         "testPushProperlyPushesJobObjectOntoSqs",
         "testPendingDispatchProperlyPushesJobObjectOntoSqs",
         "testPushProperlyPushesJobObjectOntoSqsFairQueue",
@@ -60,12 +38,33 @@
         "testDelayedPushProperlyPushesJobStringOntoSqsFifoQueueWithoutDelay",
         "testDelayedPushProperlyPushesJobObjectOntoSqsFifoQueueWithoutDelay",
         "testDelayedPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueueWithoutDelay",
+        "testPushRawStoresPayloadToCacheWhenExceedingThreshold",
+        "testPushRawDoesNotStoreToCacheWhenBelowThreshold",
+        "testPushRawAlwaysStoresToCacheWhenAlwaysIsTrue",
+        "testPushRawDoesNotStoreToCacheWhenNotEnabled",
+        "testClearFlushesOverflowStoreWhenFlushOnClearEnabled",
+        "testClearDoesNotFlushOverflowStoreWhenFlushOnClearDisabled",
+        "testClearDoesNotFlushOverflowStoreWhenOverflowDisabled",
+        "testClearForwardsConfiguredStoreNameToFactory",
         "testBulkSendsAllJobsInASingleBatchRequest",
+        "testBulkChunksAtTenMessagesPerBatch",
+        "testBulkChunksWhenCumulativePayloadSizeExceedsLimit",
         "testBulkRaisesQueueingAndQueuedEventsForEachJob",
         "testBulkNormalizesEnumQueueNameInEvents",
+        "testBulkHonoursPerJobDelay",
+        "testBulkHonoursDelayAttribute",
+        "testBulkThrowsWhenSqsReportsFailedEntries",
+        "testBulkSendsFifoBatchesSequentiallyUsingTheQueueNameForMessageGroups",
+        "testBulkStopsSendingFifoBatchesAfterAFailedRequest",
+        "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
+        "testBulkRegistersRollbackCallbacksForUniqueAfterCommitJobs",
         "testBulkComputesQueueableOptionsBeforeApplyingOverflow",
-        "testBulkFiresQueuedEventsForSuccessfulChunksWhenAnotherChunkFails"
+        "testBulkFiresQueuedEventsForSuccessfulChunksWhenAnotherChunkFails",
+        "testBulkRethrowsTheOriginalExceptionWhenASingleBatchRequestFails",
+        "testBulkDoesNothingWithEmptyInput",
+        "testPopPassesOverflowStorageOptionsToJob"
     ],
+    "remainingMethods": [],
     "cases": [
         {
             "source": "testPopProperlyPopsJobOffOfSqs",
@@ -112,6 +111,89 @@
                 [
                     "null",
                     null
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testDelayedPushWithDateTimeProperlyPushesJobOntoSqs",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "DelaySeconds": 5
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testDelayedPushProperlyPushesJobOntoSqs",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "DelaySeconds": 10
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushProperlyPushesJobOntoSqs",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
                 ],
                 [
                     "same",
@@ -433,56 +515,25 @@
             ]
         },
         {
-            "source": "testBulkDoesNothingWithEmptyInput",
+            "source": "testPushProperlyPushesJobObjectOntoSqs",
             "assertions": [
                 [
                     "same",
-                    0
-                ]
-            ]
-        },
-        {
-            "source": "testPopPassesOverflowStorageOptionsToJob",
-            "assertions": [
-                [
-                    "same",
-                    "ReceiveMessage"
+                    "SendMessage"
                 ],
                 [
-                    "instanceOf",
-                    "SqsJob"
-                ],
-                [
-                    "same",
-                    0
-                ]
-            ]
-        },
-        {
-            "source": "testBulkChunksAtTenMessagesPerBatch",
-            "assertions": [
-                [
-                    "same",
-                    "SendMessageBatch"
-                ],
-                [
-                    "notFalse",
+                    "true",
                     true
                 ],
                 [
-                    "same",
-                    "SendMessageBatch"
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                    }
                 ],
                 [
-                    "notFalse",
-                    true
-                ],
-                [
-                    "same",
-                    [
-                        10,
-                        5
-                    ]
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
                 ],
                 [
                     "same",
@@ -491,30 +542,21 @@
             ]
         },
         {
-            "source": "testBulkChunksWhenCumulativePayloadSizeExceedsLimit",
+            "source": "testPendingDispatchProperlyPushesJobObjectOntoSqs",
             "assertions": [
                 [
                     "same",
-                    "SendMessageBatch"
+                    "SendMessage"
                 ],
                 [
-                    "notFalse",
+                    "true",
                     true
                 ],
                 [
-                    "same",
-                    "SendMessageBatch"
-                ],
-                [
-                    "notFalse",
-                    true
-                ],
-                [
-                    "same",
-                    [
-                        1,
-                        1
-                    ]
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                    }
                 ],
                 [
                     "same",
@@ -523,42 +565,26 @@
             ]
         },
         {
-            "source": "testBulkSendsFifoBatchesSequentiallyUsingTheQueueNameForMessageGroups",
+            "source": "testPushProperlyPushesJobObjectOntoSqsFairQueue",
             "assertions": [
                 [
                     "same",
-                    "SendMessageBatch"
+                    "SendMessage"
                 ],
                 [
-                    "notFalse",
+                    "true",
                     true
                 ],
                 [
-                    "same",
-                    "SendMessageBatch"
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "MessageGroupId": "group-1"
+                    }
                 ],
                 [
-                    "notFalse",
-                    true
-                ],
-                [
-                    "same",
-                    [
-                        10,
-                        5
-                    ]
-                ],
-                [
-                    "same",
-                    "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo"
-                ],
-                [
-                    "same",
-                    "emails.fifo"
-                ],
-                [
-                    "notEmpty",
-                    true
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
                 ],
                 [
                     "same",
@@ -567,45 +593,22 @@
             ]
         },
         {
-            "source": "testBulkThrowsWhenSqsReportsFailedEntries",
+            "source": "testPendingDispatchProperlyPushesJobObjectOntoSqsFairQueue",
             "assertions": [
                 [
                     "same",
-                    "SendMessageBatch"
+                    "SendMessage"
                 ],
                 [
-                    "same",
-                    "SQS SendMessageBatch rejected [1] of [1] messages. First failure [InternalError]: oops"
-                ],
-                [
-                    "same",
-                    "InternalError"
-                ],
-                [
-                    "same",
-                    "oops"
-                ],
-                [
-                    "notNull",
+                    "true",
                     true
                 ],
                 [
-                    "same",
-                    0
-                ]
-            ]
-        },
-        {
-            "source": "testBulkStopsSendingFifoBatchesAfterAFailedRequest",
-            "assertions": [
-                [
-                    "same",
-                    "SendMessageBatch"
-                ],
-                [
-                    "exception",
-                    "RuntimeException",
-                    "SQS is down"
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+                        "MessageGroupId": "group-1"
+                    }
                 ],
                 [
                     "same",
@@ -614,37 +617,209 @@
             ]
         },
         {
-            "source": "testBulkRethrowsTheOriginalExceptionWhenASingleBatchRequestFails",
+            "source": "testPushProperlyPushesJobStringOntoSqsFifoQueue",
             "assertions": [
                 [
                     "same",
-                    "SendMessageBatch"
+                    "SendMessage"
                 ],
                 [
-                    "exception",
-                    "RuntimeException",
-                    "SQS is down"
-                ],
-                [
-                    "same",
-                    0
-                ]
-            ]
-        },
-        {
-            "source": "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
-            "assertions": [
-                [
-                    "notNull",
+                    "true",
                     true
                 ],
                 [
-                    "false",
-                    false
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "emails.fifo",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
                 ],
                 [
                     "same",
-                    "SendMessageBatch"
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushProperlyPushesJobObjectOntoSqsFifoQueue",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushProperlyPushesJobObjectWithoutMessageGroupOntoSqsFifoQueue",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "emails.fifo",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushProperlyPushesJobObjectWithEmptyMessageGroupOntoSqsFifoQueue",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "emails.fifo",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushProperlyPushesJobObjectOntoSqsFifoQueueWithMessageGroupMethod",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushProperlyPushesJobObjectOntoSqsFifoQueueWithMessageGroupPropertyOverridingMethod",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPushProperlyPushesJobObjectOntoSqsFifoQueueWithDeduplicationId",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "count",
+                    1
                 ],
                 [
                     "true",
@@ -652,13 +827,245 @@
                 ],
                 [
                     "same",
+                    "emails.fifo"
+                ],
+                [
+                    "same",
                     0
                 ]
             ]
         },
         {
-            "source": "testBulkRegistersRollbackCallbacksForUniqueAfterCommitJobs",
+            "source": "testPushProperlyPushesJobObjectOntoSqsFifoQueueWithDeduplicator",
             "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueue",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueueWithDeduplicationId",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueueWithDeduplicator",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testJobObjectCanBeSerializedOntoSqsFifoQueueWithDeduplicator",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "isArray",
+                    true
+                ],
+                [
+                    "canonical",
+                    [
+                        "MessageBody",
+                        "MessageDeduplicationId",
+                        "MessageGroupId",
+                        "QueueUrl"
+                    ]
+                ],
+                [
+                    "equals",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo"
+                ],
+                [
+                    "equals",
+                    "group-1"
+                ],
+                [
+                    "equals",
+                    "deduplication-id-1"
+                ],
+                [
+                    "instanceOf",
+                    "FakeSqsJobWithDeduplication"
+                ],
+                [
+                    "instanceOf",
+                    "SerializableClosure"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testDelayedPushProperlyPushesJobStringOntoSqsFifoQueueWithoutDelay",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "emails.fifo",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testDelayedPushProperlyPushesJobObjectOntoSqsFifoQueueWithoutDelay",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
+                [
+                    "equals",
+                    "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testDelayedPendingDispatchProperlyPushesJobObjectOntoSqsFifoQueueWithoutDelay",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessage"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equals",
+                    {
+                        "QueueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo",
+                        "MessageGroupId": "group-1",
+                        "MessageDeduplicationId": "deduplication-id-1"
+                    }
+                ],
                 [
                     "same",
                     0
@@ -894,6 +1301,151 @@
             ]
         },
         {
+            "source": "testBulkSendsAllJobsInASingleBatchRequest",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                ],
+                [
+                    "count",
+                    3
+                ],
+                [
+                    "same",
+                    [
+                        "a",
+                        "b",
+                        "c"
+                    ]
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkChunksAtTenMessagesPerBatch",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    [
+                        10,
+                        5
+                    ]
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkChunksWhenCumulativePayloadSizeExceedsLimit",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    [
+                        1,
+                        1
+                    ]
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkRaisesQueueingAndQueuedEventsForEachJob",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "same",
+                    [
+                        "mid-0",
+                        "mid-1"
+                    ]
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkNormalizesEnumQueueNameInEvents",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "same",
+                    [
+                        "emails",
+                        "emails"
+                    ]
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
             "source": "testBulkHonoursPerJobDelay",
             "assertions": [
                 [
@@ -936,6 +1488,233 @@
                 [
                     "arrayNotHasKey",
                     "DelaySeconds"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkThrowsWhenSqsReportsFailedEntries",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "same",
+                    "SQS SendMessageBatch rejected [1] of [1] messages. First failure [InternalError]: oops"
+                ],
+                [
+                    "same",
+                    "InternalError"
+                ],
+                [
+                    "same",
+                    "oops"
+                ],
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkSendsFifoBatchesSequentiallyUsingTheQueueNameForMessageGroups",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "same",
+                    [
+                        10,
+                        5
+                    ]
+                ],
+                [
+                    "same",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails.fifo"
+                ],
+                [
+                    "same",
+                    "emails.fifo"
+                ],
+                [
+                    "notEmpty",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkStopsSendingFifoBatchesAfterAFailedRequest",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "exception",
+                    "RuntimeException",
+                    "SQS is down"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkRegistersRollbackCallbacksForUniqueAfterCommitJobs",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkComputesQueueableOptionsBeforeApplyingOverflow",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "notFalse",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    "dedupe-<original-payload>"
+                ],
+                [
+                    "same",
+                    "group-1"
+                ],
+                [
+                    "startsWith",
+                    "{\"@pointer\":\"laravel:sqs-payloads:"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkFiresQueuedEventsForSuccessfulChunksWhenAnotherChunkFails",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "same",
+                    "chunk failed"
+                ],
+                [
+                    "count",
+                    10
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkRethrowsTheOriginalExceptionWhenASingleBatchRequestFails",
+            "assertions": [
+                [
+                    "same",
+                    "SendMessageBatch"
+                ],
+                [
+                    "exception",
+                    "RuntimeException",
+                    "SQS is down"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testBulkDoesNothingWithEmptyInput",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testPopPassesOverflowStorageOptionsToJob",
+            "assertions": [
+                [
+                    "same",
+                    "ReceiveMessage"
+                ],
+                [
+                    "instanceOf",
+                    "SqsJob"
                 ],
                 [
                     "same",

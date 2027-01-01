@@ -63,7 +63,7 @@ public sealed partial class SqsQueue
         {
             var value = Read(command, "MessageGroup");
             if (value is null && command.GetType().GetMethod("MessageGroup", Type.EmptyTypes) is { } method) value = Invoke(command, method);
-            group = value is null ? null : DataString.Read(value, false);
+            group = value is null || value is string text && text.Trim(' ', '\t', '\r', '\n', '\v', '\0').Length == 0 ? null : DataString.Read(value, false);
         }
         group ??= fifo ? name : null;
         if (Arr.Truthy(group)) options["MessageGroupId"] = group;

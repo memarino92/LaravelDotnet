@@ -17,7 +17,7 @@ public class SqsQueueTests
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "sqs-queue.json")));
         foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray())
-            if (!SqsQueueBatchTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueFailureTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueTransactionTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueOverflowTests.IsReferenceCase(row.GetProperty("source").GetString()!)) yield return [row.GetProperty("source").GetString()!, row.GetProperty("assertions").GetRawText()];
+            if (!SqsQueueBatchTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueFailureTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueTransactionTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueOverflowTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueSubmissionTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueEventTests.IsReferenceCase(row.GetProperty("source").GetString()!)) yield return [row.GetProperty("source").GetString()!, row.GetProperty("assertions").GetRawText()];
     }
     [Theory, MemberData(nameof(Cases))]
     public void OriginalSqsAssertionsReplayThroughActualSdkRequests(string source, string expected)
@@ -84,6 +84,7 @@ public class SqsQueueTests
         public Queue<string> Replies { get; } = [];
         public List<(string Operation, JsonNode Body)> Requests { get; } = [];
         public Action<string, JsonNode>? Observe { get; set; }
+        public Func<string, JsonNode, string>? ReplyFactory { get; set; }
         public bool Signed { get; private set; }
         public HttpStatusCode Status { get; set; } = HttpStatusCode.OK;
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -91,7 +92,7 @@ public class SqsQueueTests
             cancellationToken.ThrowIfCancellationRequested(); await Task.Yield(); Signed = request.Headers.Contains("Authorization");
             var operation = request.Headers.GetValues("X-Amz-Target").Single().Split('.').Last(); var body = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!;
             Requests.Add((operation, body.DeepClone())); Observe?.Invoke(operation, body);
-            var response = new HttpResponseMessage(Status) { Content = new StringContent(Replies.Dequeue(), Encoding.UTF8, "application/x-amz-json-1.0"), RequestMessage = request };
+            var response = new HttpResponseMessage(Status) { Content = new StringContent(ReplyFactory?.Invoke(operation, body) ?? Replies.Dequeue(), Encoding.UTF8, "application/x-amz-json-1.0"), RequestMessage = request };
             response.Headers.Add("x-amzn-RequestId", "local-test"); return response;
         }
     }
