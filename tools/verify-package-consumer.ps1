@@ -46,6 +46,68 @@ using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+static async Task RunPackagedSignalWorkerAsync(string mode)
+{
+    using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open();
+    using var services = new ServiceCollection().AddLaravelDatabaseQueue(_ => database, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedSignalCommand>("signal-job")).BuildServiceProvider(); using var scope = services.CreateScope();
+    var provider = scope.ServiceProvider; var worker = provider.GetRequiredService<Worker>(); var queue = (DatabaseQueue)provider.GetRequiredService<QueueManager>().Connection(); queue.CreateRepository();
+    var events = provider.GetRequiredService<EventDispatcher>();
+    events.Listen<LaravelDotnet.Queue.Events.WorkerPausing>(_ => Console.WriteLine("paused:" + worker.Paused));
+    events.Listen<LaravelDotnet.Queue.Events.WorkerResuming>(_ => Console.WriteLine("resumed:" + worker.Paused));
+    events.Listen<LaravelDotnet.Queue.Events.WorkerInterrupted>(value => Console.WriteLine("interrupt:" + value.Signal));
+    events.Listen<LaravelDotnet.Queue.Events.JobInterrupted>(value => Console.WriteLine("job:" + value.Signal));
+    events.Listen<LaravelDotnet.Queue.Events.JobProcessed>(_ => Console.WriteLine("processed"));
+    events.Listen<LaravelDotnet.Queue.Events.WorkerStopping>(value => Console.WriteLine("stop:" + value.Reason));
+    if (mode == "job") queue.PushCommand(new PackagedSignalCommand());
+    else events.Listen<LaravelDotnet.Queue.Events.WorkerIdle>(_ => Console.WriteLine("ready:idle"));
+    var options = new WorkerOptions { Sleep = 120, Timeout = 0, Memory = 0 };
+    using var signals = worker.ListenForSignals("database", "default", options);
+    if (mode == "disposed") { signals.Dispose(); Console.WriteLine("ready:disposed"); await Task.Delay(TimeSpan.FromSeconds(20)); throw new Exception("A disposed signal handler suppressed native termination."); }
+    using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+    if (await worker.DaemonAsync("database", "default", options, cancellation.Token) != 0 || worker.LastStopReason != WorkerStopReason.Interrupted || queue.Size() != 0)
+        throw new Exception("The packaged signal worker lost graceful stopping or acknowledgement.");
+}
+static async Task VerifyPackagedWorkerSignalsAsync()
+{
+    if (!OperatingSystem.IsLinux()) return;
+    foreach (var mode in new[] { "idle", "job", "disposed" }) foreach (var signal in mode == "disposed" ? new[] { "TERM" } : new[] { "QUIT", "TERM", "INT" })
+    {
+        var start = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+        foreach (var value in new[] { System.Reflection.Assembly.GetExecutingAssembly().Location, "--worker-signal-child", mode }) start.ArgumentList.Add(value);
+        using var child = System.Diagnostics.Process.Start(start) ?? throw new Exception("Could not start the packaged signal worker.");
+        var errors = child.StandardError.ReadToEndAsync();
+        async Task Expect(string expected)
+        {
+            var actual = await child.StandardOutput.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(5));
+            if (actual != expected) throw new Exception($"Packaged signal worker expected [{expected}], received [{actual}].");
+        }
+        async Task Send(string name)
+        {
+            var command = new System.Diagnostics.ProcessStartInfo("/bin/kill") { UseShellExecute = false, CreateNoWindow = true };
+            command.ArgumentList.Add("-" + name); command.ArgumentList.Add(child.Id.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            using var sender = System.Diagnostics.Process.Start(command) ?? throw new Exception("Could not signal the owned worker.");
+            await sender.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(3)); if (sender.ExitCode != 0) throw new Exception("Could not deliver the worker signal.");
+        }
+        try
+        {
+            await Expect("ready:" + mode);
+            if (mode != "disposed") { await Send("USR2"); await Expect("paused:True"); await Send("CONT"); await Expect("resumed:False"); }
+            await Send(signal);
+            if (mode != "disposed")
+            {
+                var number = signal == "QUIT" ? 3 : signal == "TERM" ? 15 : 2;
+                await Expect("interrupt:" + number);
+                if (mode == "job") { await Expect("job:" + number); await Expect("processed"); }
+                await Expect("stop:Interrupted");
+            }
+            await child.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(5));
+            if (mode == "disposed" ? child.ExitCode == 0 : child.ExitCode != 0) throw new Exception("Packaged signal worker exit failed: " + await errors);
+        }
+        finally { if (!child.HasExited) { child.Kill(entireProcessTree: true); await child.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(5)); } }
+    }
+    Console.WriteLine("Verified real Unix worker pause/resume, three graceful signals, active-job acknowledgement, idle wakeup and signal unregistration in isolated package consumers.");
+}
+if (args.Length == 2 && args[0] == "--worker-signal-child") { await RunPackagedSignalWorkerAsync(args[1]); return; }
 static void VerifyPackagedDatabaseUnitContracts()
 {
     using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open();
@@ -74,6 +136,7 @@ static void VerifyPackagedQueueExceptions()
 static async Task VerifyPackagedQueueCommitPolicyAsync()
 {
     VerifyPackagedQueueExceptions();
+    await VerifyPackagedWorkerSignalsAsync();
     VerifyPackagedDatabaseUnitContracts();
     using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open(); var trace = new List<string>();
     using var services = new ServiceCollection().AddSingleton(trace).AddLaravelDatabaseQueue(_ => database,
@@ -1102,6 +1165,12 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedSignalCommand : IInterruptible
+{
+    private static readonly TaskCompletionSource Finished = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    public Task Handle() { Console.WriteLine("ready:job"); return Finished.Task; }
+    public void Interrupted(int signal) => Finished.TrySetResult();
+}
 sealed class PackagedDatabaseUnitQueue(Microsoft.Data.Sqlite.SqliteConnection database) : DatabaseQueue(database, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedSqsCommand>("encoding"))
 {
     public int MetadataReads;

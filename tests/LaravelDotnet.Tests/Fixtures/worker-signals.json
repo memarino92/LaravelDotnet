@@ -1,0 +1,329 @@
+{
+    "reference": "Twelve observations invoke the unchanged pinned Worker::listenForSignals method and its actual callbacks. A constructor adapter supplies only a real event dispatcher. Namespaced PCNTL boundaries record async registration and capture callbacks without delivering OS signals; event listeners verify options identity and observe state at dispatch. Existing queue-worker fixtures separately execute all original QueueWorkerTest methods. This capture does not claim OS delivery, process shutdown or CLR hosting behavior.",
+    "cases": [
+        {
+            "name": "SIGQUIT",
+            "withContext": false,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerInterrupted",
+                    "connection": null,
+                    "queue": null,
+                    "signal": 3,
+                    "optionsSame": true,
+                    "shouldQuit": true,
+                    "paused": false
+                }
+            ],
+            "shouldQuit": true,
+            "paused": false
+        },
+        {
+            "name": "SIGTERM",
+            "withContext": false,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerInterrupted",
+                    "connection": null,
+                    "queue": null,
+                    "signal": 15,
+                    "optionsSame": true,
+                    "shouldQuit": true,
+                    "paused": false
+                }
+            ],
+            "shouldQuit": true,
+            "paused": false
+        },
+        {
+            "name": "SIGINT",
+            "withContext": false,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerInterrupted",
+                    "connection": null,
+                    "queue": null,
+                    "signal": 2,
+                    "optionsSame": true,
+                    "shouldQuit": true,
+                    "paused": false
+                }
+            ],
+            "shouldQuit": true,
+            "paused": false
+        },
+        {
+            "name": "SIGUSR2",
+            "withContext": false,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerPausing",
+                    "connection": null,
+                    "queue": null,
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": true
+                }
+            ],
+            "shouldQuit": false,
+            "paused": true
+        },
+        {
+            "name": "SIGCONT",
+            "withContext": false,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerResuming",
+                    "connection": null,
+                    "queue": null,
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": false
+                }
+            ],
+            "shouldQuit": false,
+            "paused": false
+        },
+        {
+            "name": "pause-resume-pause",
+            "withContext": false,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerPausing",
+                    "connection": null,
+                    "queue": null,
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": true
+                },
+                {
+                    "type": "WorkerResuming",
+                    "connection": null,
+                    "queue": null,
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": false
+                },
+                {
+                    "type": "WorkerPausing",
+                    "connection": null,
+                    "queue": null,
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": true
+                }
+            ],
+            "shouldQuit": false,
+            "paused": true
+        },
+        {
+            "name": "SIGQUIT",
+            "withContext": true,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerInterrupted",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "signal": 3,
+                    "optionsSame": true,
+                    "shouldQuit": true,
+                    "paused": false
+                }
+            ],
+            "shouldQuit": true,
+            "paused": false
+        },
+        {
+            "name": "SIGTERM",
+            "withContext": true,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerInterrupted",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "signal": 15,
+                    "optionsSame": true,
+                    "shouldQuit": true,
+                    "paused": false
+                }
+            ],
+            "shouldQuit": true,
+            "paused": false
+        },
+        {
+            "name": "SIGINT",
+            "withContext": true,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerInterrupted",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "signal": 2,
+                    "optionsSame": true,
+                    "shouldQuit": true,
+                    "paused": false
+                }
+            ],
+            "shouldQuit": true,
+            "paused": false
+        },
+        {
+            "name": "SIGUSR2",
+            "withContext": true,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerPausing",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": true
+                }
+            ],
+            "shouldQuit": false,
+            "paused": true
+        },
+        {
+            "name": "SIGCONT",
+            "withContext": true,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerResuming",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": false
+                }
+            ],
+            "shouldQuit": false,
+            "paused": false
+        },
+        {
+            "name": "pause-resume-pause",
+            "withContext": true,
+            "registered": [
+                3,
+                15,
+                2,
+                12,
+                18
+            ],
+            "events": [
+                {
+                    "type": "WorkerPausing",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": true
+                },
+                {
+                    "type": "WorkerResuming",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": false
+                },
+                {
+                    "type": "WorkerPausing",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "signal": null,
+                    "optionsSame": true,
+                    "shouldQuit": false,
+                    "paused": true
+                }
+            ],
+            "shouldQuit": false,
+            "paused": true
+        }
+    ]
+}
