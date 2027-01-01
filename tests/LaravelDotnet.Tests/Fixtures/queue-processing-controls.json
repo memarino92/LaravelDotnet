@@ -1,0 +1,940 @@
+{
+    "reference": "Thirty production PauseCommand/ResumeCommand observations using the real manager, parser, cache repository/array store and events. No dedicated upstream command test exists in the pinned tree; the separate queue-pause-resume suite runs all 17 original manager methods. Observed store calls and event-time state validate guards, parsing, global/individual isolation and failure ordering.",
+    "cases": [
+        {
+            "operation": "pause",
+            "name": "missing",
+            "queue": null,
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [],
+            "signals": {},
+            "events": [],
+            "output": "\n   ERROR  A queue name is required unless the --all option is used.  \n\r\n",
+            "exitCode": 1,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "empty",
+            "queue": "",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [],
+            "signals": {},
+            "events": [],
+            "output": "\n   ERROR  A queue name is required unless the --all option is used.  \n\r\n",
+            "exitCode": 1,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "zero",
+            "queue": "0",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [],
+            "signals": {},
+            "events": [],
+            "output": "\n   ERROR  A queue name is required unless the --all option is used.  \n\r\n",
+            "exitCode": 1,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "default",
+            "queue": "emails",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queue:paused:redis:emails",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:redis:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueuePaused",
+                    "data": {
+                        "connection": "redis",
+                        "queue": "emails",
+                        "ttl": null
+                    },
+                    "signals": {
+                        "illuminate:queue:paused:redis:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [redis:emails] has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "qualified",
+            "queue": "database:emails",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queue:paused:database:emails",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueuePaused",
+                    "data": {
+                        "connection": "database",
+                        "queue": "emails",
+                        "ttl": null
+                    },
+                    "signals": {
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [database:emails] has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "zero-component",
+            "queue": "database:0",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queue:paused:database:default",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:database:default": true
+            },
+            "events": [
+                {
+                    "type": "QueuePaused",
+                    "data": {
+                        "connection": "database",
+                        "queue": "default",
+                        "ttl": null
+                    },
+                    "signals": {
+                        "illuminate:queue:paused:database:default": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [database:default] has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "empty-component",
+            "queue": "database:",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queue:paused:database:default",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:database:default": true
+            },
+            "events": [
+                {
+                    "type": "QueuePaused",
+                    "data": {
+                        "connection": "database",
+                        "queue": "default",
+                        "ttl": null
+                    },
+                    "signals": {
+                        "illuminate:queue:paused:database:default": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [database:default] has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "empty-connection",
+            "queue": ":emails",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queue:paused::emails",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused::emails": true
+            },
+            "events": [
+                {
+                    "type": "QueuePaused",
+                    "data": {
+                        "connection": "",
+                        "queue": "emails",
+                        "ttl": null
+                    },
+                    "signals": {
+                        "illuminate:queue:paused::emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [:emails] has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "colons",
+            "queue": "database:tenant:emails",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queue:paused:database:tenant:emails",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:database:tenant:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueuePaused",
+                    "data": {
+                        "connection": "database",
+                        "queue": "tenant:emails",
+                        "ttl": null
+                    },
+                    "signals": {
+                        "illuminate:queue:paused:database:tenant:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [database:tenant:emails] has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "whitespace",
+            "queue": " emails ",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queue:paused:redis: emails ",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:redis: emails ": true
+            },
+            "events": [
+                {
+                    "type": "QueuePaused",
+                    "data": {
+                        "connection": "redis",
+                        "queue": " emails ",
+                        "ttl": null
+                    },
+                    "signals": {
+                        "illuminate:queue:paused:redis: emails ": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [redis: emails ] has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "all",
+            "queue": null,
+            "all": true,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queues:paused",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true
+            },
+            "events": [
+                {
+                    "type": "QueuesPaused",
+                    "data": {},
+                    "signals": {
+                        "illuminate:queues:paused": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on all queues across all connections has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "all-named",
+            "queue": "database:emails",
+            "all": true,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queues:paused",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true
+            },
+            "events": [
+                {
+                    "type": "QueuesPaused",
+                    "data": {},
+                    "signals": {
+                        "illuminate:queues:paused": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on all queues across all connections has been paused.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "disabled",
+            "queue": "emails",
+            "all": false,
+            "enabled": false,
+            "initial": {},
+            "calls": [],
+            "signals": {},
+            "events": [],
+            "output": "\n   ERROR  Queue pausing is currently disabled.  \n\r\n",
+            "exitCode": 1,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "disabled-all",
+            "queue": null,
+            "all": true,
+            "enabled": false,
+            "initial": {},
+            "calls": [],
+            "signals": {},
+            "events": [],
+            "output": "\n   ERROR  Queue pausing is currently disabled.  \n\r\n",
+            "exitCode": 1,
+            "error": null
+        },
+        {
+            "operation": "pause",
+            "name": "listener-failure",
+            "queue": "emails",
+            "all": false,
+            "enabled": true,
+            "initial": {},
+            "calls": [
+                {
+                    "kind": "put",
+                    "key": "illuminate:queue:paused:redis:emails",
+                    "value": true,
+                    "seconds": 0
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:redis:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueuePaused",
+                    "data": {
+                        "connection": "redis",
+                        "queue": "emails",
+                        "ttl": null
+                    },
+                    "signals": {
+                        "illuminate:queue:paused:redis:emails": true
+                    }
+                }
+            ],
+            "output": "",
+            "exitCode": null,
+            "error": "listener failed"
+        },
+        {
+            "operation": "resume",
+            "name": "missing",
+            "queue": null,
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [],
+            "output": "\n   ERROR  A queue name is required unless the --all option is used.  \n\r\n",
+            "exitCode": 1,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "empty",
+            "queue": "",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [],
+            "output": "\n   ERROR  A queue name is required unless the --all option is used.  \n\r\n",
+            "exitCode": 1,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "zero",
+            "queue": "0",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [],
+            "output": "\n   ERROR  A queue name is required unless the --all option is used.  \n\r\n",
+            "exitCode": 1,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "default",
+            "queue": "emails",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused:redis:emails"
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "redis",
+                        "queue": "emails"
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [redis:emails] has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "qualified",
+            "queue": "database:emails",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused:database:emails"
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "database",
+                        "queue": "emails"
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:redis:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [database:emails] has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "zero-component",
+            "queue": "database:0",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused:database:default"
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "database",
+                        "queue": "default"
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:redis:emails": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [database:default] has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "empty-component",
+            "queue": "database:",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused:database:default"
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "database",
+                        "queue": "default"
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:redis:emails": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [database:default] has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "empty-connection",
+            "queue": ":emails",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused::emails"
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "",
+                        "queue": "emails"
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:redis:emails": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [:emails] has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "colons",
+            "queue": "database:tenant:emails",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused:database:tenant:emails"
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "database",
+                        "queue": "tenant:emails"
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:redis:emails": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [database:tenant:emails] has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "whitespace",
+            "queue": " emails ",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused:redis: emails "
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "redis",
+                        "queue": " emails "
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:redis:emails": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [redis: emails ] has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "all",
+            "queue": null,
+            "all": true,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queues:paused"
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueuesResumed",
+                    "data": {},
+                    "signals": {
+                        "illuminate:queue:paused:redis:emails": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on all queues across all connections has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "all-named",
+            "queue": "database:emails",
+            "all": true,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queues:paused"
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueuesResumed",
+                    "data": {},
+                    "signals": {
+                        "illuminate:queue:paused:redis:emails": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on all queues across all connections has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "disabled",
+            "queue": "emails",
+            "all": false,
+            "enabled": false,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused:redis:emails"
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "redis",
+                        "queue": "emails"
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on queue [redis:emails] has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "disabled-all",
+            "queue": null,
+            "all": true,
+            "enabled": false,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queues:paused"
+                }
+            ],
+            "signals": {
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueuesResumed",
+                    "data": {},
+                    "signals": {
+                        "illuminate:queue:paused:redis:emails": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "\n   INFO  Job processing on all queues across all connections has been resumed.  \n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "operation": "resume",
+            "name": "listener-failure",
+            "queue": "emails",
+            "all": false,
+            "enabled": true,
+            "initial": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:redis:emails": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "calls": [
+                {
+                    "kind": "forget",
+                    "key": "illuminate:queue:paused:redis:emails"
+                }
+            ],
+            "signals": {
+                "illuminate:queues:paused": true,
+                "illuminate:queue:paused:database:emails": true
+            },
+            "events": [
+                {
+                    "type": "QueueResumed",
+                    "data": {
+                        "connection": "redis",
+                        "queue": "emails"
+                    },
+                    "signals": {
+                        "illuminate:queues:paused": true,
+                        "illuminate:queue:paused:database:emails": true
+                    }
+                }
+            ],
+            "output": "",
+            "exitCode": null,
+            "error": "listener failed"
+        }
+    ]
+}

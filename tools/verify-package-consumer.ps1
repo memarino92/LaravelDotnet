@@ -104,6 +104,8 @@ if (args.Length == 0)
     if (failureMaintenance.Prune(24) != 0 || retryFailures.Find(maintenanceFlushId) is null) throw new Exception("Packaged pruning did not retain a fresh failure.");
     if (failureMaintenance.Flush(new FailedJobFlushOptions { Hours = 0, Queue = "maintenance" }) != 0 || retryFailures.Find(maintenanceFlushId) is not null) throw new Exception("Packaged failed-job flushing did not apply the queue filter.");
     retryQueue.PushRaw("{}", "package-clear"); retryQueue.PushRaw("{}", "package-keep");
+    var packagedControls = retryProvider.GetRequiredService<QueueProcessingControls>(); var packagedQueueManager = retryProvider.GetRequiredService<QueueManager>();
+    if (packagedControls.Pause("database:package-clear") != 0 || !packagedQueueManager.IsPaused("database", "package-clear") || packagedControls.Resume(all: true) != 0 || !packagedQueueManager.IsPaused("database", "package-clear") || packagedControls.Resume("database:package-clear") != 0 || packagedQueueManager.IsPaused("database", "package-clear")) throw new Exception("Packaged queue processing controls lost signal or global-resume isolation.");
     var packagedMonitor = retryProvider.GetRequiredService<QueueMonitor>(); LaravelDotnet.Queue.Events.QueueBusy? packagedBusy = null;
     retryProvider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>().Listen<LaravelDotnet.Queue.Events.QueueBusy>(value => packagedBusy = value);
     var monitoredQueue = packagedMonitor.Inspect("database:package-clear", 1).Single();
