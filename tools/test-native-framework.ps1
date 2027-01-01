@@ -1,10 +1,11 @@
 #requires -Version 7.3
-param([ValidateSet('queue-work-command')][string] $Suite = 'queue-work-command', [string] $Php = 'php')
+param([string] $Suite = 'queue-work-command', [string] $Php = 'php')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $reference = Join-Path $PSScriptRoot 'reference-framework'
 $upstream = Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable
 $spec = (Get-Content (Join-Path $reference 'suites.json') -Raw | ConvertFrom-Json -AsHashtable)[$Suite]
+if (!$spec) { throw "Unknown full native test suite [$Suite]." }
 $autoload = Join-Path $reference 'vendor/autoload.php'
 if (!(Test-Path -LiteralPath $autoload)) { throw 'Install tools/reference-framework/composer.lock before running the full native tests.' }
 $installed = Get-Content (Join-Path $reference 'vendor/composer/installed.json') -Raw | ConvertFrom-Json
@@ -30,11 +31,15 @@ try {
     $expected = @([regex]::Matches($source, 'public function (test\w+)\(') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
     if ($expected.Count -eq 0) { throw 'The pinned native test contains no original methods.' }
     $encodedAutoload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($autoload))
+    $bootstrapRequires = (@($spec.bootstrapFiles) | ForEach-Object {
+        if ($_ -ne [IO.Path]::GetFileName($_) -or !(Test-Path -LiteralPath (Join-Path $scratch.FullName $_))) { throw "Invalid native bootstrap file [$_]." }
+        "require __DIR__.'/$_';"
+    }) -join "`n"
     @"
 <?php
 if (PHP_VERSION !== '8.4.29') throw new RuntimeException('Pinned PHP 8.4.29 required.');
 require base64_decode('$encodedAutoload');
-require __DIR__.'/QueueTestCase.php';
+$bootstrapRequires
 "@ | Set-Content -LiteralPath (Join-Path $scratch.FullName 'bootstrap.php')
     @"
 <phpunit bootstrap="bootstrap.php" colors="false">
@@ -69,7 +74,7 @@ require __DIR__.'/QueueTestCase.php';
         (Compare-Object $expected @($cases | ForEach-Object name | Sort-Object) -CaseSensitive) -or @($cases | Where-Object { [int]$_.assertions -le 0 }).Count) {
         throw 'Native verification did not execute every original method with assertions and without failures, errors or skips.'
     }
-    Write-Output "Verified all $($cases.Count) original $Suite methods unchanged with pinned Laravel, Testbench, PHPUnit and real SQLite."
+    Write-Output "Verified all $($cases.Count) original $Suite methods unchanged with pinned Laravel and PHPUnit."
 } finally {
     if ($process) { try { if (!$process.HasExited) { $process.Kill($true); if (!$process.WaitForExit(5000)) { throw 'The owned native PHPUnit process did not terminate.' } } } finally { $process.Dispose() } }
     $resolved = [IO.Path]::GetFullPath($scratch.FullName)
