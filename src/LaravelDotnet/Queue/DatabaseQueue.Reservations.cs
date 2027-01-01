@@ -16,13 +16,14 @@ public partial class DatabaseQueue
     public int Clear(string? queue = null) => ForQueue(queue).Delete(database, transaction: ActiveTransaction);
     public DatabaseJob? Pop(string? queue = null)
     {
+        var selectedQueue = GetQueue(queue);
         DatabaseJobRecord? selected = null;
         try
         {
             return DatabaseTransactions.Execute(database, null, transaction =>
             {
                 var now = time.GetUtcNow().ToUnixTimeSeconds();
-                var row = ForQueue(queue).Where(query => query
+                var row = ForQueue(selectedQueue).Where(query => query
                     .Where(available => available.WhereNull("reserved_at").Where("available_at", "<=", now))
                     .OrWhere("reserved_at", "<=", now - retryAfter)).OrderBy("id").Limit(1).Get(database, transaction: transaction).FirstOrDefault();
                 if (row is null) return null;
@@ -30,13 +31,13 @@ public partial class DatabaseQueue
                 var attempts = checked(selected.Attempts + 1);
                 selected = selected with { Attempts = attempts, ReservedAt = now };
                 GetTable().Where("id", selected.Id).Update(database, new Dictionary<string, object?> { ["reserved_at"] = now, ["attempts"] = attempts }, transaction);
-                return Job(selected);
+                return Job(selected, selectedQueue);
             });
         }
         catch (Exception error)
         {
             if (selected is not null && !IsConcurrencyError(error))
-                try { Job(selected).Fail(error); } catch { /* Keep the original reservation error. */ }
+                try { Job(selected, selectedQueue).Fail(error); } catch { /* Keep the original reservation error. */ }
             throw;
         }
     }
@@ -53,7 +54,7 @@ public partial class DatabaseQueue
         return GetTable().InsertGetId(database, new Dictionary<string, object?> { ["queue"] = queue, ["payload"] = payload, ["attempts"] = attempts,
             ["reserved_at"] = null, ["available_at"] = availableAt ?? now.AddSeconds(delay).ToUnixTimeSeconds(), ["created_at"] = now.ToUnixTimeSeconds() }, transaction: transaction);
     }
-    private DatabaseJob Job(DatabaseJobRecord record) => new(this, record, ConnectionName, value => { events?.DispatchEvent(value); });
+    private DatabaseJob Job(DatabaseJobRecord record, string? queue = null) => new(this, record, ConnectionName, value => { events?.DispatchEvent(value); }, queue);
     private static DatabaseJobRecord ReadRecord(IReadOnlyDictionary<string, object?> row) => new(Convert.ToInt64(row["id"], CultureInfo.InvariantCulture), (string)row["queue"]!, (string)row["payload"]!,
         Convert.ToInt32(row["attempts"], CultureInfo.InvariantCulture), row["reserved_at"] is null ? null : Convert.ToInt64(row["reserved_at"], CultureInfo.InvariantCulture),
         Convert.ToInt64(row["available_at"], CultureInfo.InvariantCulture), Convert.ToInt64(row["created_at"], CultureInfo.InvariantCulture));
@@ -65,12 +66,13 @@ public partial class DatabaseQueue
 public sealed class DatabaseJob : QueueJob
 {
     private readonly DatabaseQueue database;
+    private readonly string queue;
     private IServiceProvider? executionServices;
-    internal DatabaseJob(DatabaseQueue database, DatabaseJobRecord record, string? connection, Action<Events.JobFailed> dispatchFailed)
-        : base(new(), record.Payload, connection, _ => { }, dispatchFailed) { this.database = database; Record = record; }
+    internal DatabaseJob(DatabaseQueue database, DatabaseJobRecord record, string? connection, Action<Events.JobFailed> dispatchFailed, string? queue = null)
+        : base(new(), record.Payload, connection, _ => { }, dispatchFailed) { this.database = database; Record = record; this.queue = queue ?? record.Queue; }
     public DatabaseJobRecord Record { get; }
     public override string Id => Record.Id.ToString(CultureInfo.InvariantCulture);
-    public override string Queue => Record.Queue;
+    public override string Queue => queue;
     public override int Attempts => Record.Attempts;
     internal override void PrepareForExecution(IServiceProvider services) => executionServices = services;
     public override ValueTask FireAsync(IServiceProvider services)

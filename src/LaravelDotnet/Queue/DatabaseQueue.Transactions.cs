@@ -16,12 +16,12 @@ public partial class DatabaseQueue
         return command is IShouldQueueAfterCommit ? configured is not false : configured is null ? dispatchAfterCommit : Arr.Truthy(configured);
     }
     private bool CanDefer => transactions is not null || ActiveTransaction is not null;
-    private long? EnqueuePrepared(object command, string? requestedQueue, string name, string raw, object? delay)
+    private long? EnqueuePrepared(object command, string? requestedQueue, string raw, object? delay)
     {
         long Send()
         {
             events?.DispatchEvent(new Events.JobQueueing(ConnectionName, requestedQueue, command, raw, delay is null ? null : SecondsUntil(delay)));
-            var id = InsertPayload(name, raw, StorageDelay(delay), 0, ActiveTransaction, AbsoluteAvailability(delay));
+            var id = InsertPayload(GetQueue(requestedQueue), raw, StorageDelay(delay), 0, ActiveTransaction, AbsoluteAvailability(delay));
             events?.DispatchEvent(new Events.JobQueued(ConnectionName, requestedQueue, id, command, raw, delay is null ? null : SecondsUntil(delay))); return id;
         }
         if (!ShouldDefer(command)) return Send();

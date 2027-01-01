@@ -20,7 +20,7 @@ public partial class DatabaseQueue
         (string Payload, object? Delay) Prepare(object command)
         {
             var delay = command is string ? null : QueueConfiguration.Delay(command);
-            return (command is string handler ? CreateHandlerPayload(handler, data, name, null) : CreateCommandPayload(command, name, null), delay);
+            return (command is string handler ? CreateHandlerPayload(handler, data, GetQueue(name), null) : CreateCommandPayload(command, GetQueue(name), null), delay);
         }
         bool Insert((string Payload, object? Delay)[] jobs)
         {
@@ -55,7 +55,7 @@ public partial class DatabaseQueue
     private long? EnqueueCommand(object command, string? requestedQueue, object? delay)
     {
         var name = GetQueue(requestedQueue); var raw = CreateCommandPayload(command, name, delay);
-        return EnqueuePrepared(command, requestedQueue, name, raw, delay);
+        return EnqueuePrepared(command, requestedQueue, raw, delay);
     }
     private string CreateCommandPayload(object command, string name, object? delay)
     {

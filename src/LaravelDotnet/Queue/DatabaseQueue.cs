@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Text.Json;
 using LaravelDotnet.Database;
 using LaravelDotnet.Support;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Queue;
 
@@ -20,12 +21,16 @@ public sealed record InspectedJob(string? Uuid, string? Queue, string? Name, int
 
 /// <summary>SQLite queue storage on an application-owned connection.</summary>
 public partial class DatabaseQueue(DbConnection database, string table = "jobs", string defaultQueue = "default", TimeProvider? clock = null, int retryAfter = 60, LaravelDotnet.Events.EventDispatcher? events = null, IQueueCommandCodec? codec = null,
-    bool dispatchAfterCommit = false, IQueueTransactions? transactions = null, IServiceProvider? services = null, LaravelDotnet.Encryption.IEncrypter? encrypter = null) : IQueue, IQueueConnection, IQueueConsumer, IQueueCommandCodecProvider
+    bool dispatchAfterCommit = false, IQueueTransactions? transactions = null, IServiceProvider? services = null, LaravelDotnet.Encryption.IEncrypter? encrypter = null, QueueRoutes? routes = null) : IQueue, IQueueConnection, IQueueConsumer, IQueueCommandCodecProvider
 {
     private readonly TimeProvider time = clock ?? TimeProvider.System;
     public SqliteQueryBuilder GetTable() => new(table);
     public IQueueCommandCodec CommandCodec => RequireCodec();
-    public string GetQueue(string? queue = null) => Arr.Truthy(queue) ? queue! : defaultQueue;
+    public string GetQueue(string? queue = null)
+    {
+        var selected = Arr.Truthy(queue) ? queue! : defaultQueue;
+        return (routes ?? services?.GetService<QueueRoutes>())?.ForwardedQueue(selected, ConnectionName) ?? selected;
+    }
     public void CreateRepository()
     {
         using var command = database.CreateCommand();

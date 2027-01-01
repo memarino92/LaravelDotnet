@@ -2497,6 +2497,19 @@
         "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9",
         "laravel/serializable-closure/src/SerializableClosure.php": "4cd73688e3954d96355e9bf13d6da83a36a7372bd40703f288db3b10987784e2"
       }
+    },
+    "database-queue-forwarding": {
+      "reference": true,
+      "exporter": "export-database-queue-forwarding.php",
+      "files": {},
+      "installedFiles": {
+        "illuminate/support/Queue/Concerns/ResolvesQueueRoutes.php": "1d4224a2eac2e62aa1dae7b21d2a164f359ff73d6aebf5db1e6305ba78562ac3",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/DatabaseQueue.php": "4a72d2a02e37ee174e484b73e814aa287141e274a08206f28e602a406a8f4951",
+        "illuminate/queue/QueueRoutes.php": "24870b2681bcf8d90042ba981d4101fbacf083cfbb277d9f3ca45838996c7744",
+        "illuminate/queue/QueueManager.php": "78365cabf033cee037d55dbe7b45ff0aa5c13ccff25f8154345d3d08bc7f3188",
+        "illuminate/queue/Jobs/DatabaseJob.php": "8a4fc764b1b7ee69721e03876d67996ccc1d9ad5837a73e05ae3e6d9e1afb394"
+      }
     }
   }
 }
