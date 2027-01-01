@@ -1,0 +1,60 @@
+using LaravelDotnet.Support;
+
+namespace LaravelDotnet.ConsoleSupport;
+
+public interface IPromptsForMissingInput { }
+
+public partial class Command
+{
+    protected virtual async ValueTask<object?> PromptForMissingArgumentAsync(CommandArgumentDefinition argument, CancellationToken cancellationToken)
+    {
+        var label = argument.Description.Length > 0 ? argument.Description : "the " + argument.Name;
+        if (label[0] is >= 'A' and <= 'Z') label = char.ToLowerInvariant(label[0]) + label[1..];
+        while (true)
+        {
+            var answer = await AskAsync("What is " + label + "?", cancellationToken: cancellationToken).ConfigureAwait(false);
+            if (Arr.Truthy(answer)) return answer;
+            Output.WriteLine($"The {argument.Name} is required.");
+        }
+    }
+    protected virtual ValueTask AfterPromptingForMissingArgumentsAsync(CancellationToken cancellationToken) => ValueTask.CompletedTask;
+
+    public async ValueTask<string?> AskAsync(string question, string? fallback = null, CancellationToken cancellationToken = default)
+    {
+        if (!cancellationToken.CanBeCanceled) cancellationToken = invocationToken;
+        cancellationToken.ThrowIfCancellationRequested(); Output.Write(question + " ");
+        var answer = await Reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
+        if (answer is null && fallback is null) throw new InvalidOperationException("Aborted.");
+        answer = answer?.Trim(' ', '\t', '\n', '\r', '\0', '\v');
+        return string.IsNullOrEmpty(answer) ? fallback : answer;
+    }
+
+    private async ValueTask CompleteMissingArgumentsAsync(CancellationToken cancellationToken)
+    {
+        if (this is not IPromptsForMissingInput || (input.TryOption("no-interaction", out var interactive) && Arr.Truthy(interactive))) return;
+        var definition = input.BoundDefinition ?? Definition;
+        var supplied = input.SuppliedArguments?.ToHashSet(StringComparer.Ordinal) ?? input.Arguments().Keys.ToHashSet(StringComparer.Ordinal);
+        var parameters = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var argument in definition.Arguments)
+        {
+            input.TryArgument(argument.Name, out var value);
+            if (supplied.Contains(argument.Name)) parameters[argument.Name] = value;
+        }
+        var prompted = false;
+        foreach (var argument in definition.Arguments.Where(argument => argument.Name != "command" && argument.IsRequired))
+        {
+            input.TryArgument(argument.Name, out var value);
+            if (argument.IsArray ? Arr.Truthy(value) : value is not null) continue;
+            var answer = await PromptForMissingArgumentAsync(argument, cancellationToken).ConfigureAwait(false);
+            parameters[argument.Name] = argument.IsArray ? Arr.Wrap(answer) : answer; prompted = true;
+        }
+        if (!prompted) return;
+        foreach (var option in definition.Options)
+        {
+            if (input.SuppliedOptions is not null && !input.SuppliedOptions.Contains(option.Name)) continue;
+            if (input.TryOption(option.Name, out var value)) parameters["--" + option.Name] = value;
+        }
+        SetInput(CommandInputBinder.BindValues(definition, parameters));
+        await AfterPromptingForMissingArgumentsAsync(cancellationToken).ConfigureAwait(false);
+    }
+}

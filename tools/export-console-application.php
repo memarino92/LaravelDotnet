@@ -30,4 +30,52 @@ foreach (['CommandWithNoAliasViaAttribute','CommandWithAliasViaAttribute','Comma
     $cases[]=['source'=>$source,'resolveReturnedNull'=>$resolved===null,'startingCount'=>count($started),'startingApplicationSame'=>count($started)===1 && $started[0]===$application,'name'=>$primary->getName(),'aliases'=>$primary->getAliases(),'registeredNames'=>$registered,'aliasSame'=>$alias===null ? null : $alias===$primary,'aliasError'=>$error];
 }
 $methods=NativeTestInventory::fromSource(file_get_contents($argv[1].'/ConsoleApplicationTest.php'),'ConsoleApplicationTest');
-file_put_contents($argv[2],json_encode(['reference'=>'Native application construction/default definitions and four actual class/property/attribute registration observations are captured. These observations do not emulate execution, prompting or source discovery. The separate native runner executes all fourteen original application methods unchanged, including its isolated kernel discovery case. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$bindings=[];
+foreach ([
+    ['argv',['help']], ['argv',['help','--ansi']], ['argv',['help','--no-ansi']],
+    ['argv',['help','--ansi','--no-ansi']], ['argv',['help','--no-ansi','--ansi']],
+    ['argv',['help','--no-ansi=1']], ['argv',['help','--ansi=false']], ['argv',['help','-vvv']],
+    ['argv',['help','--env=testing']], ['argv',['help','-nq']],
+    ['values',['command'=>'help','--no-ansi'=>true]], ['values',['command'=>'help','--ansi'=>null]],
+    ['values',['command'=>'help','--ansi'=>false]], ['values',['command'=>'help','--no-ansi'=>'kept']],
+    ['values',['command'=>'help','--ansi'=>true,'--no-ansi'=>false]], ['values',['command'=>'help','-vvv'=>true]],
+] as [$kind,$values]) {
+    try {
+        $input=$kind==='argv' ? new \Symfony\Component\Console\Input\ArgvInput(['artisan',...$values],$application->getDefinition()) : new \Symfony\Component\Console\Input\ArrayInput($values,$application->getDefinition());
+        $bindings[]=['kind'=>$kind,'input'=>$values,'arguments'=>$input->getArguments(),'options'=>$input->getOptions(),'positive'=>$input->getOption('ansi'),'negative'=>$input->getOption('no-ansi'),'hasNegative'=>$input->hasOption('no-ansi'),'error'=>null];
+    } catch (\LogicException|\RuntimeException $error) { $bindings[]=['kind'=>$kind,'input'=>$values,'error'=>['type'=>class_basename($error),'message'=>$error->getMessage()]]; }
+}
+$policies=[];
+foreach ([
+    [['name'=>'ansi','negatable'=>true]], [['name'=>'ansi','negatable'=>true,'default'=>true]], [['name'=>'ansi','negatable'=>true,'default'=>false]],
+    [['name'=>'ansi','negatable'=>true,'default'=>'bad']], [['name'=>'ansi','negatable'=>true,'acceptsValue'=>true]], [['name'=>'ansi','negatable'=>true,'array'=>true]],
+    [['name'=>'ansi','negatable'=>true],['name'=>'no-ansi']], [['name'=>'no-ansi'],['name'=>'ansi','negatable'=>true]],
+    [['name'=>'ansi','negatable'=>true,'default'=>false],['name'=>'ansi']], [['name'=>'ansi','negatable'=>true],['name'=>'ansi','negatable'=>true]],
+] as $values) {
+    $phase='constructor';
+    try {
+        $options=array_map(fn($value)=>new \Symfony\Component\Console\Input\InputOption($value['name'],null,(!empty($value['acceptsValue']) ? 4 : 1)|(!empty($value['negatable']) ? 16 : 0)|(!empty($value['array']) ? 8 : 0),'',$value['default'] ?? null),$values);
+        $phase='definition'; $definition=new \Symfony\Component\Console\Input\InputDefinition($options);
+        $input=new \Symfony\Component\Console\Input\ArgvInput(['artisan'],$definition);
+        $policies[]=['definitions'=>$values,'options'=>$input->getOptions(),'error'=>null];
+    } catch (\LogicException|\RuntimeException $error) { $policies[]=['definitions'=>$values,'error'=>['phase'=>$phase,'type'=>class_basename($error),'message'=>$error->getMessage()]]; }
+}
+$lines=['','help --raw --format=txt --no-interaction --env=testing','demo "a b" \'c d\'','demo --value="a b"','demo a\\ b','demo "" \'\'','demo unmatched"quote','demo "unterminated','demo trailing\\','\\','demo "\\n\\t\\r\\v\\b\\f\\a\\e"','demo "\\101\\777\\400\\x41\\x0\\xGG\\8"','demo prefix"\\x""41"','demo "\\x""41"',"demo \"a\\\nb\"",'demo 日本語 "😀 café"'];
+foreach (range(0,255) as $byte) { $lines[]='demo a'.chr($byte).'b'; $lines[]='demo "a'.chr($byte).'b"'; $lines[]="demo 'a".chr($byte)."b'"; }
+$tokenization=[];
+foreach ($lines as $line) {
+    $input=new \Symfony\Component\Console\Input\StringInput($line);
+    $tokenization[]=['input'=>base64_encode($line),'tokens'=>array_map(base64_encode(...),$input->getRawTokens())];
+}
+$prompts=[];
+foreach ([['scalar',[]],['scalar',['name'=>'foo']],['scalar',['name'=>null]],['array',[]],['array',['names'=>['foo','bar','baz']]],['array',['names'=>[]]],['scalar',['--no-interaction'=>true]],['array',['--no-interaction'=>true]]] as [$kind,$parameters]) {
+    $container=new \Illuminate\Foundation\Application(__DIR__); $container['env']='testing';
+    $application=new \Illuminate\Console\Application($container,new \Illuminate\Events\Dispatcher($container),'testing');
+    $command=$kind==='scalar' ? new \Illuminate\Tests\Console\Fixtures\FakeCommandWithInputPrompting : new \Illuminate\Tests\Console\Fixtures\FakeCommandWithArrayInputPrompting;
+    $application->add($command); $status=null; $error=null;
+    try { $status=$application->call($command->getName(),$parameters); }
+    catch (\RuntimeException $failure) { $error=['type'=>class_basename($failure),'message'=>$failure->getMessage()]; }
+    $key=$kind==='scalar' ? 'name' : 'names';
+    $prompts[]=['kind'=>$kind,'input'=>$parameters,'prompted'=>$command->prompted,'value'=>$command->argument($key),'options'=>$command->options(),'status'=>$status,'error'=>$error];
+}
+file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute the original scalar/array missing-input fixtures, including no-interaction failures. Other execution and source discovery run in the separate unchanged fourteen-method native suite. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
