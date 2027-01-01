@@ -27,9 +27,13 @@ public partial class ModelQuery<T> where T : Model, new()
         if (new T() is { UsesSoftDeletes: true } model) QueryBuilder.WhereNull(QualifyColumn(model.DeletedAtColumn));
         return this;
     }
+    private bool registeredScopesApplied;
+    private bool skipRegisteredScopes;
+    public ModelQuery<T> WithoutGlobalScopes() { skipRegisteredScopes = true; return this; }
     protected virtual void ApplyScopes()
     {
-        var model = new T();
+        var model = Model.Create<T>();
+        if (!skipRegisteredScopes && !registeredScopesApplied) { registeredScopesApplied = true; Model.ApplyRegisteredScopes(this); }
         QueryBuilder.SetModelNullScope(model.UsesSoftDeletes && !softDeleteScopeRemoved ? QualifyColumn(model.DeletedAtColumn) : null);
     }
     internal void ApplySubqueryScopes() => ApplyScopes();

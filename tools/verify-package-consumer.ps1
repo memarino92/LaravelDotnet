@@ -146,6 +146,8 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var queuedMorphMap = new LaravelDotnet.Database.Eloquent.MorphMap().Register<PackagedQueuedModel>("packaged-model");
         using var modelServices = new ServiceCollection().AddLaravelSyncQueue().AddLaravelQueuedModels((_, _) => queuedModelsDb, queuedMorphMap).BuildServiceProvider(validateScopes: true);
         using var modelScope = modelServices.CreateScope();
+        var lifecycleModel = LaravelDotnet.Database.Eloquent.Model.Create<PackagedLifecycleModel>();
+        if (!lifecycleModel.Initialized || !LaravelDotnet.Database.Eloquent.Model.HasGlobalScope<PackagedLifecycleModel>("package")) throw new Exception("Packaged model lifecycle hooks were not invoked.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
         var queuedIdentifier = (LaravelDotnet.Database.Eloquent.ModelIdentifier)modelScope.ServiceProvider.GetRequiredService<ModelIdentifierSerializer>().Serialize(queuedModel)!;
         if (queuedIdentifier.MorphAlias != "packaged-model" || queuedIdentifier.GetClass(queuedMorphMap) != typeof(PackagedQueuedModel)) throw new Exception("Packaged model aliases were not configured.");
@@ -467,6 +469,12 @@ Console.WriteLine("Verified file policies, image dimensions, encoding tables, na
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
 static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks, NamedCallbacks; }
+sealed class PackagedLifecycleModel : LaravelDotnet.Database.Eloquent.Model
+{
+    public bool Initialized;
+    [LaravelDotnet.Database.Eloquent.Initialize] public void InitializePackage() => Initialized = true;
+    [LaravelDotnet.Database.Eloquent.Boot] public static void BootPackage() => AddGlobalScope<PackagedLifecycleModel>("package", _ => { });
+}
 sealed class PackagedQueuedModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "packaged_models"; }
 sealed class PackagedModelCommand : Queueable, IShouldQueue
 {

@@ -1,8 +1,6 @@
 {
     "reference": "Real SerializesAndRestoresModelIdentifiers with Eloquent models/collections; class names normalized to short names",
-    "remainingMethods": [
-        "testItCanRunModelBootsAndTraitInitializations"
-    ],
+    "remainingMethods": [],
     "cases": [
         {
             "kind": "model",
@@ -701,6 +699,72 @@
                             "collectionClass": null
                         }
                     }
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItCanRunModelBootsAndTraitInitializations",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
                 ]
             ]
         }

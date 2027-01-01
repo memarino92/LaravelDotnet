@@ -20,7 +20,7 @@ public abstract partial class Model
     }
     private static IModelRestorationQuery CreateRestorationQuery<T>(DbConnection connection, IReadOnlyList<object?> ids) where T : Model, new()
     {
-        var query = new ModelQuery<T>(connection).WithTrashed();
+        var query = new ModelQuery<T>(connection).WithoutGlobalScopes().WithTrashed();
         query.QueryBuilder.WhereIn(new T().KeyName, ids);
         return new ModelRestorationQuery<T>(query);
     }

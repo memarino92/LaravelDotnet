@@ -226,7 +226,7 @@ public abstract partial class Model : LaravelDotnet.Routing.IUrlRoutable, IReadO
     public static T Hydrate<T>(IReadOnlyDictionary<string, object?> values,
         LaravelDotnet.Events.EventDispatcher? events = null, IReadOnlyDictionary<string, string>? casts = null) where T : Model, new()
     {
-        var model = new T();
+        var model = Create<T>();
         if (casts is not null) model.MergeCasts(casts);
         model.SetRawAttributes(values, sync: true);
         model.Exists = true;
