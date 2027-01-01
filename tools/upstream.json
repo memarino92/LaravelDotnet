@@ -2234,6 +2234,17 @@
         "illuminate/queue/Failed/DatabaseFailedJobProvider.php": "d33b5823d1b80564dfcd5637ee9110320d92e179caed06e9d4c3b51d8f7ab682",
         "illuminate/queue/Failed/DatabaseUuidFailedJobProvider.php": "2f3f1826fe122043f6151f73c6e3fdec752d8c48b08976542cd6c5e718345f1c"
       }
+    },
+    "database-queue-inspection": {
+      "reference": true,
+      "exporter": "export-database-queue-inspection.php",
+      "files": {
+        "tests/Queue/QueueDatabaseQueueIntegrationTest.php": "149e3e38949ccfb6cc5eded85e5eb85f94ab7197529dede2279d0e475fda2297"
+      },
+      "installedFiles": {
+        "illuminate/queue/DatabaseQueue.php": "4a72d2a02e37ee174e484b73e814aa287141e274a08206f28e602a406a8f4951",
+        "illuminate/queue/Jobs/InspectedJob.php": "f7dcfbfc68dcbea5f70793352f90a3d05676fdcefb0b5eb4951e34e820d89ba6"
+      }
     }
   }
 }

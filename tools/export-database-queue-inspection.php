@@ -1,0 +1,22 @@
+<?php
+namespace LaravelDotnetReference;
+require $argv[3];
+if(PHP_VERSION!=='8.4.29')throw new \RuntimeException('Pinned PHP required.');
+$manifest=json_decode(file_get_contents(__DIR__.'/upstream.json'),true,flags:JSON_THROW_ON_ERROR);
+foreach($manifest['fixtures']['database-queue-inspection']['installedFiles']as$file=>$hash)if(hash_file('sha256',__DIR__.'/reference-validation/vendor/'.$file)!==$hash)throw new \RuntimeException('Pinned source changed: '.$file);
+class Assertions {
+ public function assertSame($expected,$actual){if($expected!==$actual)throw new \RuntimeException('Original assertSame failed.');$GLOBALS['assertions'][]=['same',$actual];}
+ public function assertInstanceOf($expected,$actual){if(!$actual instanceof $expected)throw new \RuntimeException('Original assertInstanceOf failed.');$GLOBALS['assertions'][]=['inspected',true];}
+}
+class_alias(Assertions::class,'PHPUnit\Framework\TestCase');
+require $argv[1].'/QueueDatabaseQueueIntegrationTest.php';
+$selected=['testPendingJobs','testDelayedJobs','testReservedJobs','testAllPendingJobs','testAllDelayedJobs','testAllReservedJobs','testTotalSize','testTotalPendingSize','testTotalDelayedSize','testTotalReservedSize'];
+$cases=[];$remaining=[];$class=\Illuminate\Tests\Queue\QueueDatabaseQueueIntegrationTest::class;
+foreach(get_class_methods($class)as$method){
+ if(!str_starts_with($method,'test'))continue;
+ if(!in_array($method,$selected,true)){$remaining[]=$method;continue;}
+ \Illuminate\Support\Carbon::setTestNow('2026-01-01 00:00:00 UTC');$assertions=[];$test=new$class;
+ (new \ReflectionMethod($class,'setUp'))->invoke($test);$test->$method();
+ $cases[]=['source'=>$method,'assertions'=>$assertions];(new \ReflectionMethod($class,'tearDown'))->invoke($test);
+}
+file_put_contents($argv[2],json_encode(['reference'=>'Original database queue inspection tests with native SQLite','remainingMethods'=>$remaining,'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
