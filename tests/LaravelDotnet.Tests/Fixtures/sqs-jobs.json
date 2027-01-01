@@ -1,0 +1,154 @@
+{
+    "reference": "All original QueueSqsJobTest methods unchanged with production SqsJob and AWS SDK MockHandler; strict configured cache/container boundaries; native identity assertions precede job-marker normalization; additional inactive-pointer and normal-body observations",
+    "remainingMethods": [],
+    "inputs": {
+        "queueUrl": "https://sqs.someregion.amazonaws.com/1234567891011/emails",
+        "messageId": "e3cd03ee-59a3-4ad8-b0aa-ee2e3808ac81",
+        "receiptHandle": "0NNAq8PwvXuWv5gMtS9DJ8qEdyiUwbAjpp45w2m6M4SJ1Y+PxCh7R930NRB8ylSacEmoSnW18bgd4nK\\/O6ctE+VFVul4eD23mA07vVoSnPI4F\\/voI1eNCp6Iax0ktGmhlNVzBwaZHEr91BRtqTRM3QKd2ASF8u+IQaSwyl\\/DGK+P1+dqUOodvOVtExJwdyDLy1glZVgm85Yw9Jf5yZEEErqRwzYz\\/qSigdvW4sm2l7e4phRol\\/+IjMtovOyH\\/ukueYdlVbQ4OshQLENhUKe7RNN5i6bE\\/e5x9bnPhfj2gbM",
+        "payload": "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":1}"
+    },
+    "cases": [
+        {
+            "source": "testFireProperlyCallsTheJobHandler",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        [
+                            {
+                                "sqsJob": true
+                            },
+                            [
+                                "data"
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testDeleteRemovesTheJobFromSqs",
+            "assertions": [
+                [
+                    "same",
+                    "DeleteMessage"
+                ],
+                [
+                    "same",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                ],
+                [
+                    "same",
+                    "0NNAq8PwvXuWv5gMtS9DJ8qEdyiUwbAjpp45w2m6M4SJ1Y+PxCh7R930NRB8ylSacEmoSnW18bgd4nK\\/O6ctE+VFVul4eD23mA07vVoSnPI4F\\/voI1eNCp6Iax0ktGmhlNVzBwaZHEr91BRtqTRM3QKd2ASF8u+IQaSwyl\\/DGK+P1+dqUOodvOVtExJwdyDLy1glZVgm85Yw9Jf5yZEEErqRwzYz\\/qSigdvW4sm2l7e4phRol\\/+IjMtovOyH\\/ukueYdlVbQ4OshQLENhUKe7RNN5i6bE\\/e5x9bnPhfj2gbM"
+                ]
+            ]
+        },
+        {
+            "source": "testReleaseProperlyReleasesTheJobOntoSqs",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    "ChangeMessageVisibility"
+                ],
+                [
+                    "same",
+                    "https://sqs.someregion.amazonaws.com/1234567891011/emails"
+                ],
+                [
+                    "same",
+                    "0NNAq8PwvXuWv5gMtS9DJ8qEdyiUwbAjpp45w2m6M4SJ1Y+PxCh7R930NRB8ylSacEmoSnW18bgd4nK\\/O6ctE+VFVul4eD23mA07vVoSnPI4F\\/voI1eNCp6Iax0ktGmhlNVzBwaZHEr91BRtqTRM3QKd2ASF8u+IQaSwyl\\/DGK+P1+dqUOodvOVtExJwdyDLy1glZVgm85Yw9Jf5yZEEErqRwzYz\\/qSigdvW4sm2l7e4phRol\\/+IjMtovOyH\\/ukueYdlVbQ4OshQLENhUKe7RNN5i6bE\\/e5x9bnPhfj2gbM"
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testGetRawBodyResolvesPointerFromCache",
+            "assertions": [
+                [
+                    "equals",
+                    "{\"job\":\"foo\",\"data\":{\"key\":\"value\"}}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRawBodyReturnsNormalBodyWithoutPointer",
+            "assertions": [
+                [
+                    "equals",
+                    "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":1}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRawBodyReturnsPointerBodyWhenExtendedStoreIsDisabled",
+            "assertions": [
+                [
+                    "equals",
+                    "{\"@pointer\":\"laravel:sqs-payloads:some-uuid\"}"
+                ]
+            ]
+        },
+        {
+            "source": "testGetRawBodyCachesResult",
+            "assertions": [
+                [
+                    "equals",
+                    "{\"job\":\"foo\",\"data\":{\"key\":\"value\"}}"
+                ]
+            ]
+        },
+        {
+            "source": "testDeleteCleansUpCacheKeyWhenCleanupEnabled",
+            "assertions": []
+        },
+        {
+            "source": "testDeleteDoesNotCleanUpWhenCleanupDisabled",
+            "assertions": []
+        },
+        {
+            "source": "testDeleteDoesNotCleanUpWhenNoPointer",
+            "assertions": []
+        }
+    ],
+    "pointerEdges": [
+        {
+            "value": "",
+            "body": "{\"@pointer\":\"\"}"
+        },
+        {
+            "value": "0",
+            "body": "{\"@pointer\":\"0\"}"
+        },
+        {
+            "value": 0,
+            "body": "{\"@pointer\":0}"
+        },
+        {
+            "value": false,
+            "body": "{\"@pointer\":false}"
+        },
+        {
+            "value": null,
+            "body": "{\"@pointer\":null}"
+        },
+        {
+            "value": [],
+            "body": "{\"@pointer\":[]}"
+        },
+        {
+            "value": {},
+            "body": "{\"@pointer\":{}}"
+        }
+    ],
+    "normalReads": [
+        "{\"job\":\"foo\",\"data\":[\"data\"],\"attempts\":1}",
+        "{\"job\":\"changed\",\"data\":[]}"
+    ]
+}

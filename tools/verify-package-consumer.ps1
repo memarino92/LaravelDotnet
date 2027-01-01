@@ -62,8 +62,11 @@ if (args.Length == 0)
     var sqsCommand = new PackagedSqsCommand { Value = "sdk-command" }; sqsCommand.WithDeduplicator(QueueDeduplicators.Named("packaged-sqs-key", new { sqsCommand.Value }));
     var sqsId = sqsProvider.GetRequiredService<BusDispatcher>().Dispatch(sqsCommand); var sqsSent = sqsClient.Sent ?? throw new Exception("A packaged SQS command was not sent.");
     if (!Equals(sqsId, "sqs-id") || sqsSent.QueueUrl != "https://sqs.us-east-1.amazonaws.com/123/orders.fifo" || sqsSent.MessageGroupId != "orders.fifo" || sqsSent.MessageDeduplicationId != "sdk-command:orders.fifo") throw new Exception("Packaged SQS submission lost routing, FIFO options or named callback state.");
-    var sqsJob = await sqsProvider.GetRequiredService<Worker>().RunNextJobAsync("sqs", "source", new WorkerOptions { Sleep = 0 });
-    if (sqsJob is not SqsJob || !sqsJob.IsDeleted || sqsJob.HasFailed || sqsClient.Deleted != 1 || sqsProvider.GetRequiredService<PackagedSqsTrace>().Value != "sdk-command") throw new Exception("Packaged SQS worker execution failed.");
+    var sqsReleased = await ((SqsQueue)sqsManager.Connection()).PopAsync("source") ?? throw new Exception("A packaged SQS message was not received.");
+    await sqsReleased.ReleaseAsync(17);
+    if (!sqsReleased.IsReleased || sqsClient.Visibility != 17) throw new Exception("Packaged SQS receipt release lost its visibility timeout.");
+    var sqsJob = await sqsProvider.GetRequiredService<Worker>().RunNextJobAsync("sqs", "source", new WorkerOptions { Sleep = 0, MaxTries = 2 });
+    if (sqsJob is not SqsJob || !sqsJob.IsDeleted || sqsJob.HasFailed || sqsJob.Attempts != 2 || sqsClient.Deleted != 1 || sqsProvider.GetRequiredService<PackagedSqsTrace>().Value != "sdk-command") throw new Exception("Packaged SQS worker execution failed.");
 }
 {
     using var nullTransportServices = new ServiceCollection().AddLaravelQueues(options => options.DefaultConnection = "null").BuildServiceProvider(validateScopes: true);
@@ -816,10 +819,11 @@ sealed class PackagedSqsTrace { public string? Value; }
 sealed class PackagedSqsCommand : Queueable, IShouldQueue { public string Value { get; set; } = ""; public void Handle(PackagedSqsTrace trace) => trace.Value = Value; }
 sealed class PackagedSqsClient() : Amazon.SQS.AmazonSQSClient("foo", "bar", new Amazon.SQS.AmazonSQSConfig { ServiceURL = "http://sqs.invalid", AuthenticationRegion = "us-east-1" })
 {
-    public Amazon.SQS.Model.SendMessageRequest? Sent; public int Deleted;
+    public Amazon.SQS.Model.SendMessageRequest? Sent; public int Deleted; public int Receives; public int? Visibility;
     public override Task<Amazon.SQS.Model.SendMessageResponse> SendMessageAsync(Amazon.SQS.Model.SendMessageRequest request, CancellationToken cancellationToken = default) { Sent = request; return Task.FromResult(new Amazon.SQS.Model.SendMessageResponse { MessageId = "sqs-id" }); }
-    public override Task<Amazon.SQS.Model.ReceiveMessageResponse> ReceiveMessageAsync(Amazon.SQS.Model.ReceiveMessageRequest request, CancellationToken cancellationToken = default) => Task.FromResult(new Amazon.SQS.Model.ReceiveMessageResponse { Messages = [new Amazon.SQS.Model.Message { Body = Sent!.MessageBody, MessageId = "sqs-id", ReceiptHandle = "receipt", Attributes = new Dictionary<string, string> { ["ApproximateReceiveCount"] = "1" } }] });
-    public override Task<Amazon.SQS.Model.DeleteMessageResponse> DeleteMessageAsync(Amazon.SQS.Model.DeleteMessageRequest request, CancellationToken cancellationToken = default) { if (request.ReceiptHandle != "receipt") throw new Exception("SQS receipt changed."); Deleted++; return Task.FromResult(new Amazon.SQS.Model.DeleteMessageResponse()); }
+    public override Task<Amazon.SQS.Model.ReceiveMessageResponse> ReceiveMessageAsync(Amazon.SQS.Model.ReceiveMessageRequest request, CancellationToken cancellationToken = default) { Receives++; return Task.FromResult(new Amazon.SQS.Model.ReceiveMessageResponse { Messages = [new Amazon.SQS.Model.Message { Body = Sent!.MessageBody, MessageId = "sqs-id", ReceiptHandle = "receipt-" + Receives, Attributes = new Dictionary<string, string> { ["ApproximateReceiveCount"] = Receives.ToString(System.Globalization.CultureInfo.InvariantCulture) } }] }); }
+    public override Task<Amazon.SQS.Model.ChangeMessageVisibilityResponse> ChangeMessageVisibilityAsync(Amazon.SQS.Model.ChangeMessageVisibilityRequest request, CancellationToken cancellationToken = default) { if (request.ReceiptHandle != "receipt-1") throw new Exception("SQS release receipt changed."); Visibility = request.VisibilityTimeout; return Task.FromResult(new Amazon.SQS.Model.ChangeMessageVisibilityResponse()); }
+    public override Task<Amazon.SQS.Model.DeleteMessageResponse> DeleteMessageAsync(Amazon.SQS.Model.DeleteMessageRequest request, CancellationToken cancellationToken = default) { if (request.ReceiptHandle != "receipt-2") throw new Exception("SQS delete receipt changed."); Deleted++; return Task.FromResult(new Amazon.SQS.Model.DeleteMessageResponse()); }
 }
 [RetryFor(seconds: 30, minutes: 1)] sealed class PackagedRetryCommand { public static bool Ran; public void Handle() => Ran = true; }
 sealed class PackagedRetryClock : TimeProvider { public DateTimeOffset Now = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero); public override DateTimeOffset GetUtcNow() => Now; }

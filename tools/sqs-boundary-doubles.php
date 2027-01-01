@@ -53,6 +53,8 @@ class SqsTransactionsDouble extends \Illuminate\Database\DatabaseTransactionsMan
 class SqsCacheDouble extends \Illuminate\Cache\Repository {
  use SqsExpectations;public function __construct(){parent::__construct(new \Illuminate\Cache\ArrayStore);}
  public function put($key,$value,$ttl=null){return$this->boundary('put',func_get_args());}
+ public function get($key,$default=null):mixed{return$this->boundary('get',func_get_args());}
+ public function forget($key){return$this->boundary('forget',func_get_args());}
 }
 class SqsCacheFactoryDouble implements \Illuminate\Contracts\Cache\Factory {
  use SqsExpectations;public function store($name=null){return$this->boundary('store',func_get_args());}
