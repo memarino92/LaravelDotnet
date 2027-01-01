@@ -66,7 +66,7 @@ public partial class DatabaseQueue
             ["uuid"] = UuidFactory(), ["displayName"] = type.GetMethod("DisplayName", Type.EmptyTypes)?.Invoke(command, null) ?? type.FullName,
             ["job"] = "LaravelDotnet.Queue.CallQueuedHandler@CallAsync", ["maxTries"] = QueueConfiguration.Tries(command), ["maxExceptions"] = QueueConfiguration.MaxExceptions(command),
             ["failOnTimeout"] = QueueConfiguration.FailOnTimeout(command) ?? false, ["countCrashesAsExceptions"] = QueueConfiguration.CountCrashesAsExceptions(command) ?? false,
-            ["backoff"] = FormatBackoff(QueueConfiguration.Backoff(command)), ["timeout"] = QueueConfiguration.Timeout(command), ["retryUntil"] = QueueConfiguration.Expiration(command),
+            ["backoff"] = FormatBackoff(QueueConfiguration.Backoff(command)), ["timeout"] = QueueConfiguration.Timeout(command), ["retryUntil"] = GetJobExpiration(command),
             ["deleteWhenMissingModels"] = QueueConfiguration.DeleteWhenMissingModels(command) ?? false,
             ["data"] = data, ["createdAt"] = time.GetUtcNow().ToUnixTimeSeconds() };
         if (services?.GetService<QueueDispatchContext>() is { } context) payload["hiddenContext"] = context.CaptureHidden();

@@ -1,5 +1,7 @@
 # Queue worker iterations
 
+Jobs can declare `[RetryFor(minutes: 10)]` to set an absolute retry deadline when their payload is created. That deadline takes precedence over attempt limits and is not extended by later reservations. See [queue retry windows](queue-retry-windows.md).
+
 AddLaravelQueues and AddLaravelDatabaseQueue register a scoped Worker. Run one polling iteration with:
 
 ```csharp

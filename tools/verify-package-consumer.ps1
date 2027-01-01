@@ -77,6 +77,15 @@ if (disabledFailures.Log("db", "q", "invalid-json", new Exception("ignored")) !=
     IFailedJobProvider dynamoCapabilities = dynamoFailures; if (dynamoCapabilities is ICountableFailedJobProvider || dynamoCapabilities is IPrunableFailedJobProvider) throw new Exception("The DynamoDB provider advertised unsupported capabilities.");
 }
 static RegisteredQueueCommandCodec PackagedCodec() => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedBatchedCommand>("packaged-batched-v1");
+{
+    using var retryWindowDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); retryWindowDb.Open(); var retryWindowClock = new PackagedRetryClock();
+    using var retryWindowServices = new ServiceCollection().AddSingleton<TimeProvider>(retryWindowClock).AddLaravelDatabaseQueue(_ => retryWindowDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedRetryCommand>("retry-v1")).BuildServiceProvider(validateScopes: true);
+    using var retryWindowScope = retryWindowServices.CreateScope(); var retryWindowProvider = retryWindowScope.ServiceProvider; var retryWindowQueue = (DatabaseQueue)retryWindowProvider.GetRequiredService<QueueManager>().Connection(); retryWindowQueue.CreateRepository();
+    if (!Equals(retryWindowQueue.GetJobExpiration(new PackagedRetryCommand()), 1767225690L) || new RetryForAttribute(minutes: 2).Seconds != 120) throw new Exception("Packaged retry-window calculation changed.");
+    retryWindowQueue.PushCommand(new PackagedRetryCommand()); retryWindowClock.Now = retryWindowClock.Now.AddSeconds(91);
+    var retryWindowJob = await retryWindowProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
+    if (retryWindowJob is null || retryWindowJob.RetryUntil != 1767225690L || !retryWindowJob.HasFailed || !retryWindowJob.IsDeleted || PackagedRetryCommand.Ran) throw new Exception("A packaged expired retry window was refreshed or executed.");
+}
 if (args.Length == 2 && args[0] == "--read-encrypted-command")
 {
     var originalKey = Convert.FromBase64String(Environment.GetEnvironmentVariable("LARAVELDOTNET_PACKAGE_QUEUE_KEY") ?? throw new Exception("Missing isolated queue key."));
@@ -683,6 +692,8 @@ finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedSecretCommand : IShouldQueue, IShouldBeEncrypted { public string Secret { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Secret; }
+[RetryFor(seconds: 30, minutes: 1)] sealed class PackagedRetryCommand { public static bool Ran; public void Handle() => Ran = true; }
+sealed class PackagedRetryClock : TimeProvider { public DateTimeOffset Now = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero); public override DateTimeOffset GetUtcNow() => Now; }
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
 static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks, NamedCallbacks; }

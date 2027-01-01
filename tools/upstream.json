@@ -2426,6 +2426,23 @@
         "illuminate/bus/Dispatcher.php": "564a161ed32fb722c93aab91a3c8276b55be650371a70821d124523ee7a74c82",
         "illuminate/contracts/Queue/ShouldBeEncrypted.php": "6232910d6da65fafd1afbf574525c70d7e70f9cca560bbf79ea90aa665a48661"
       }
+    },
+    "queue-retry-windows": {
+      "reference": true,
+      "exporter": "export-queue-retry-windows.php",
+      "files": {
+        "tests/Queue/QueueRetryForAttributeTest.php": "7b1f27e7e3bb7b177761e279011c935ac1376a204c0674a25e4992781a9bc73a"
+      },
+      "installedFiles": {
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/NullQueue.php": "d7f6317a7de4595f96d24151e3c46e6183850ba352f0dd7bae66806aedec4efe",
+        "illuminate/queue/Attributes/RetryFor.php": "841c899b763f69e70644fe4f3bae6ddd2022ea61726d6e13add52977f75cc465",
+        "illuminate/queue/Attributes/ReadsQueueAttributes.php": "842e5e09e3f00fcdda63729265447ea91360df85368df9fa71d572b837dea47b",
+        "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
+        "illuminate/support/InteractsWithTime.php": "ee4ef3a2e714fa539b223287a3a62b618b1d3a9e44f2e1f92981f2c3e2773ad5",
+        "illuminate/mail/Mailable.php": "9ba015480bec9bbb6d98d8126189376c17fa4e773d5c764073f6055649067cb7",
+        "illuminate/notifications/Notification.php": "814d2f2adddfccd6d1f077ed967609bbb8e802e112ac5e4ebe07946406dba1ec"
+      }
     }
   }
 }

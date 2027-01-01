@@ -156,7 +156,7 @@ public sealed partial class SyncQueue(IServiceProvider services, bool dispatchAf
         if (handler is null)
         {
             payload["countCrashesAsExceptions"] = Read(command, "CountCrashesAsExceptions") is true;
-            payload["retryUntil"] = Read(command, "RetryUntil"); payload["deleteWhenMissingModels"] = QueueConfiguration.DeleteWhenMissingModels(command) ?? false;
+            payload["retryUntil"] = GetJobExpiration(command); payload["deleteWhenMissingModels"] = QueueConfiguration.DeleteWhenMissingModels(command) ?? false;
         }
         if (services.GetService<QueueDispatchContext>() is { } dispatchContext)
             payload["hiddenContext"] = dispatchContext.CaptureHidden();

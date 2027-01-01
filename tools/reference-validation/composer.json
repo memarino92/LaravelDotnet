@@ -28,7 +28,10 @@
     "illuminate/console": "13.45.0",
     "illuminate/view": "13.45.0",
     "illuminate/cache": "13.45.0",
-    "aws/aws-sdk-php": "3.416.2"
+    "aws/aws-sdk-php": "3.416.2",
+    "illuminate/mail": "13.45.0",
+    "illuminate/notifications": "13.45.0",
+    "illuminate/broadcasting": "13.45.0"
   },
   "config": {
     "allow-plugins": false
