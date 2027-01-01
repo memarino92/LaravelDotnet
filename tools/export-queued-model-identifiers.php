@@ -25,14 +25,18 @@ foreach(['single','collection','missing']as$kind){
  $cases[]=['kind'=>'restore-'.$kind,'output'=>$output,'error'=>$error];
 }
 
+if(!is_dir($argv[1].'/Fixtures'))mkdir($argv[1].'/Fixtures');copy($argv[1].'/typed-properties.php',$argv[1].'/Fixtures/typed-properties.php');
+eval('namespace Illuminate\\Tests\\Integration\\Queue;function config($key){if($key!=="database.default")throw new \\RuntimeException("Unexpected config key");return "write";}');
 class Assertions {
+ public function assertTrue($actual){if($actual!==true)throw new \RuntimeException('Original assertTrue failed.');$GLOBALS['assertions'][]=['true',$actual];}
  public function assertSame($expected,$actual){if($expected!==$actual)throw new \RuntimeException('Original assertSame failed.');$GLOBALS['assertions'][]=['same',$actual];}
  public function assertCount($expected,$actual){if(count($actual)!==$expected)throw new \RuntimeException('Original assertCount failed.');$GLOBALS['assertions'][]=['count',count($actual)];}
  public function assertInstanceOf($expected,$actual){if(!$actual instanceof $expected)throw new \RuntimeException('Original assertInstanceOf failed.');$GLOBALS['assertions'][]=['instance',substr($expected,strrpos($expected,'\\')+1)];}
 }
 class_alias(Assertions::class,'Orchestra\Testbench\TestCase');eval('namespace Illuminate\Foundation\Testing;trait RefreshDatabase {}');require $argv[1].'/ModelSerializationTest.php';
 $capsule->getDatabaseManager()->setDefaultConnection('write');$db->statement('CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT,email TEXT,ulid TEXT)');
-$methods=['testItSerializesAnEmptyCollection','testItSerializesACollectionInCorrectOrder','testItCanUnserializeACollectionInCorrectOrderAndHandleDeletedModels','testItCanUnserializeCustomCollection'];
-foreach($methods as$method){$db->statement('DELETE FROM users');$assertions=[];(new \Illuminate\Tests\Integration\Queue\ModelSerializationTest)->$method();$cases[]=['kind'=>'original','source'=>$method,'assertions'=>$assertions];}
+$methods=['testItSerializesAnEmptyCollection','testItSerializesACollectionInCorrectOrder','testItCanUnserializeACollectionInCorrectOrderAndHandleDeletedModels','testItCanUnserializeCustomCollection','testItSerializesTypedProperties','test_serialization_types_empty_custom_eloquent_collection','testItSerializesACollectionUsingQueueableIdentifiers'];
+foreach($methods as$method){$db->statement('DELETE FROM users');$db->statement("DELETE FROM sqlite_sequence WHERE name='users'");$assertions=[];(new \Illuminate\Tests\Integration\Queue\ModelSerializationTest)->$method();$cases[]=['kind'=>'original','source'=>$method,'assertions'=>$assertions];}
+unlink($argv[1].'/Fixtures/typed-properties.php');rmdir($argv[1].'/Fixtures');
 $remaining=array_values(array_filter(get_class_methods(\Illuminate\Tests\Integration\Queue\ModelSerializationTest::class),fn($method)=>str_starts_with($method,'test')&&!in_array($method,$methods,true)));
 file_put_contents($argv[2],json_encode(['reference'=>'Real SerializesAndRestoresModelIdentifiers with Eloquent models/collections; class names normalized to short names','remainingMethods'=>$remaining,'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

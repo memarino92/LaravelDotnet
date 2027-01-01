@@ -22,6 +22,6 @@ Chain snapshots support service-aware restoration. Re-capturing a command retain
 
 ## Reference scope
 
-The pinned fixture runs four unchanged original ModelSerializationTest methods for empty collections, ordering, deleted rows and custom collection types. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
+The pinned fixture runs seven unchanged original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties and custom queueable IDs. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
 
-The fixture explicitly inventories 19 remaining original methods. Morph-map aliases, pivot collection restoration, full native PHP serialization byte layout, model boot/initialization attributes and complete relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
+The fixture explicitly inventories 16 remaining original methods. Morph-map aliases, pivot collection restoration, full native PHP serialization byte layout, model boot/initialization attributes and complete relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
