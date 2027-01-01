@@ -1,0 +1,541 @@
+{
+    "reference": "All five original QueueClearCommandTest methods unchanged except application/command import adapters; strict config/manager boundaries and original assertions execute. Ten supplemental production policies cover truthiness, numeric uniqueness, defaults, unsupported/prohibited execution and partial failure.",
+    "cases": [
+        {
+            "source": "testClearingDefaultQueue",
+            "counts": {
+                "default": 2
+            },
+            "cleared": [
+                "default"
+            ],
+            "defaultQueue": "default",
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": null,
+                    "force": false,
+                    "output": "\n   INFO  Cleared 2 jobs from the [default] queue.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Cleared 2 jobs from the [default] queue"
+                ],
+                [
+                    "same",
+                    [
+                        "default"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testClearingMultipleQueues",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "emails": 1
+            },
+            "cleared": [
+                "high",
+                "low",
+                "emails"
+            ],
+            "defaultQueue": "default",
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "high,low,emails",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 4 jobs from the [high, low, emails] queues.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Cleared 4 jobs from the [high, low, emails] queues"
+                ],
+                [
+                    "same",
+                    [
+                        "high",
+                        "low",
+                        "emails"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testClearingMultipleQueuesWithWhitespace",
+            "counts": {
+                "high": 3,
+                "low": 0
+            },
+            "cleared": [
+                "high",
+                "low"
+            ],
+            "defaultQueue": "default",
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "high, low",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 3 jobs from the [high, low] queues.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Cleared 3 jobs from the [high, low] queues"
+                ],
+                [
+                    "same",
+                    [
+                        "high",
+                        "low"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testClearingMultipleQueuesWithEmptyValues",
+            "counts": {
+                "high": 3,
+                "low": 0
+            },
+            "cleared": [
+                "high",
+                "low"
+            ],
+            "defaultQueue": "default",
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "high,,low",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 3 jobs from the [high, low] queues.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Cleared 3 jobs from the [high, low] queues"
+                ],
+                [
+                    "same",
+                    [
+                        "high",
+                        "low"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testClearingMultipleQueuesWithDuplicates",
+            "counts": {
+                "high": 3,
+                "low": 0
+            },
+            "cleared": [
+                "high",
+                "low"
+            ],
+            "defaultQueue": "default",
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "high,low,high",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 3 jobs from the [high, low] queues.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Cleared 3 jobs from the [high, low] queues"
+                ],
+                [
+                    "same",
+                    [
+                        "high",
+                        "low"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "policies": [
+        {
+            "name": "zero-option",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [
+                "default"
+            ],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "0",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 2 jobs from the [default] queue.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "zero-item",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [
+                "high",
+                "low"
+            ],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "high,0,low",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 3 jobs from the [high, low] queues.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "numeric-duplicates",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [
+                "1"
+            ],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "1,01,1e0",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 2 jobs from the [1] queue.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "empty-list",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": " , , ",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 0 jobs from the [] queues.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "singular",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [
+                "emails"
+            ],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "emails",
+                    "force": false,
+                    "output": "\n   INFO  Cleared 1 job from the [emails] queue.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "configured-default",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "emails",
+            "cleared": [
+                "emails"
+            ],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": null,
+                    "force": false,
+                    "output": "\n   INFO  Cleared 1 job from the [emails] queue.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "explicit-connection",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [
+                "default"
+            ],
+            "runs": [
+                {
+                    "connection": "custom",
+                    "queue": null,
+                    "force": false,
+                    "output": "\n   INFO  Cleared 2 jobs from the [default] queue.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "custom"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "unsupported",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": null,
+                    "force": false,
+                    "output": "\n   ERROR  Clearing queues is not supported on [NullQueue].  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "prohibited",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": null,
+                    "force": false,
+                    "output": "\n   WARN  This command is prohibited from running in this environment.  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": []
+        },
+        {
+            "name": "failure",
+            "counts": {
+                "high": 3,
+                "low": 0,
+                "default": 2,
+                "emails": 1,
+                "1": 2,
+                "01": 7
+            },
+            "defaultQueue": "default",
+            "cleared": [
+                "high",
+                "explode"
+            ],
+            "runs": [
+                {
+                    "connection": null,
+                    "queue": "high,explode,low",
+                    "force": false,
+                    "output": "",
+                    "exitCode": null,
+                    "error": "clear failed"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "redis"
+                    ]
+                }
+            ]
+        }
+    ]
+}

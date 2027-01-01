@@ -88,6 +88,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Failed batch retries](docs/failed-batch-retries.md) | Batch failure requeueing, command isolation and worker delivery accounting |
 | [Failed-job maintenance](docs/failed-job-maintenance.md) | Forgetting, queue/retention-filtered flushing and capability-based pruning |
 | [Failed-job listing](docs/failed-job-listing.md) | Safe job-name projections, queue filtering and JSON/text output |
+| [Queue clearing](docs/queue-clearing.md) | Guarded, ordered clearing of configured queues with transport capabilities |
 | [Batch-history pruning](docs/batch-history-pruning.md) | Finished, unfinished and cancelled metadata retention with capability-based cutoffs |
 | [Queue pausing](docs/queue-pausing.md) | Control individual/global pause signals, lifetimes and lifecycle events |
 | [Queue worker](docs/queue-worker.md) | Poll queues, execute object/named jobs and apply retry/failure policy |

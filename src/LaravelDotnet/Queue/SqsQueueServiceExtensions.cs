@@ -17,7 +17,7 @@ public static class SqsQueueServiceExtensions
             {
                 provider.GetRequiredService<QueueFailureListener>();
                 return new SqsQueue(client(provider), defaultQueue, prefix, suffix, afterCommit, provider, codec?.Invoke(provider), provider.GetService<TimeProvider>(), provider.GetRequiredService<EventDispatcher>(), provider.GetRequiredService<IQueueTransactions>(), overflow: overflow);
-            });
+            }, defaultQueue);
             if (makeDefault) options.DefaultConnection = name;
         });
     }
