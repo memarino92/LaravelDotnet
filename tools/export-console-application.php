@@ -92,6 +92,8 @@ foreach ([false,true] as $raw) {
 }
 $descriptorHelp=[];
 $sample=new class extends \Illuminate\Console\Command {
+    public $seenInput;
+    public function handle() { $this->seenInput=$this->arguments(); return 0; }
     protected $name='sample:describe';
     protected $description="Unicode café / 日本語 😀\nsecond line";
     protected $aliases=['sample:alias'];
@@ -182,5 +184,49 @@ foreach ((new \ReflectionClass(\Symfony\Component\String\AbstractUnicodeString::
 foreach (range(0x370,0x52f) as $code) $asciiInputs[]=mb_chr($code,'UTF-8');
 for ($code=128;$code<=0x10ffff;$code+=4093) if ($code<0xd800 || $code>0xdfff) $asciiInputs[]=mb_chr($code,'UTF-8');
 $asciiObservations=array_map(fn($input)=>['input'=>$input,'output'=>(new \Symfony\Component\String\UnicodeString($input))->ascii()->toString()],$asciiInputs);
+function auditApplication($sample) {
+    $container=new \Illuminate\Foundation\Application; $container['env']='testing';
+    $app=new \Illuminate\Console\Application($container,new \Illuminate\Events\Dispatcher($container),'testing');
+    $app->add(clone $sample);
+    foreach ([['sample:describe:child','Child',false,[]],['sample:tree','Tree',false,['other:tree']],['sample:tree:leaf','Leaf',false,[]],['sample:hidden','Hidden',true,[]],['秘密:表示','Unicode name',false,[]]] as [$name,$description,$hidden,$aliases])
+        $app->add((new \Symfony\Component\Console\Command\Command($name))->setDescription($description)->setHidden($hidden)->setAliases($aliases));
+    return $app;
+}
+$helpAudit=[];
+$requests=[
+ ['line','help sample'], ['line','help sample tree'], ['line','help --format=json sample tree leaf'],
+ ['line','help other:tree leaf'], ['line','help sample:des'], ['line','help sample:tree:l'], ['line','help SAMPLE:TREE:LE'],
+ ['line','help --unknown sample'], ['line','help sample --unknown tree'], ['line','help sample tree --format=json'],
+ ['line','help sample -- tree leaf'], ['line','help sample:nope'], ['line','help missing:command'], ['line','help semple'], ['line','help sa'],
+ ['line','help sample:hidden'], ['line','help sample:tree --format=bad'], ['line','help sample:alias'], ['line','help --format=txt sample:describe'],
+ ['values',['--format'=>'json','command_name'=>'sample',0=>'tree',1=>'leaf']],
+ ['values',['command_name'=>'sample',0=>'tree',1=>'leaf','--format'=>'json']],
+ ['values',['command_name'=>'sample','node'=>'tree']], ['values',[0=>'sample',1=>'--',2=>'tree']],
+ ['values',['command_name'=>'sample','--unknown'=>true,0=>'tree']], ['values',['command_name'=>'sample','--format'=>null]],
+ ['values',['--format'=>'json','command_name'=>'sample',0=>'tree','--ansi'=>false,1=>'leaf']],
+];
+foreach ($requests as [$kind,$input]) {
+    $auditApplication=auditApplication($sample);
+    $status=null; $error=null;
+    try { $status=$kind==='line' ? $auditApplication->call($input) : $auditApplication->call('help',$input); }
+    catch (\Symfony\Component\Console\Exception\ExceptionInterface $failure) { $error=['type'=>class_basename($failure),'message'=>$failure->getMessage(),'alternatives'=>method_exists($failure,'getAlternatives') ? $failure->getAlternatives() : []]; }
+    $helpAudit[]=['kind'=>$kind,'input'=>$input,'status'=>$status,'error'=>$error,'output'=>str_replace("\r\n","\n",$auditApplication->output())];
+}
+$helpFailureSequence=[]; $auditApplication=auditApplication($sample);
+foreach (['help sample:tree --format=bad','help sample:alias','help sample:alias'] as $line) {
+    $status=null; $error=null;
+    try { $status=$auditApplication->call($line); }
+    catch (\Symfony\Component\Console\Exception\ExceptionInterface $failure) { $error=['type'=>class_basename($failure),'message'=>$failure->getMessage(),'alternatives'=>[]]; }
+    $helpFailureSequence[]=['input'=>$line,'status'=>$status,'error'=>$error,'output'=>str_replace("\r\n","\n",$auditApplication->output())];
+}
+$findAudit=[];
+foreach (['sample:tree:l','SAMPLE:TREE:LE','sample:hidden','sample:alias','other:tr','sample:des','semple','missing:command','sample:nope','sa','completion','h','l','_co','_complete'] as $name) {
+    $found=null; $error=null;
+    try { $found=$application->find($name)->getName(); }
+    catch (\Symfony\Component\Console\Exception\CommandNotFoundException $failure) { $error=['type'=>class_basename($failure),'message'=>$failure->getMessage(),'alternatives'=>$failure->getAlternatives()]; }
+    $findAudit[]=['input'=>$name,'name'=>$found,'error'=>$error];
+}
+$aliasStatus=$application->call('sample:alias',['name'=>'bound']); $application->output();
+$aliasExecution=['status'=>$aliasStatus,'arguments'=>$sample->seenInput];
 restore_error_handler();
-file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions,'completionScripts'=>$completionScripts,'completionInputs'=>$completionInputs,'completionExecutions'=>$completionExecutions,'asciiObservations'=>$asciiObservations],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions,'completionScripts'=>$completionScripts,'completionInputs'=>$completionInputs,'completionExecutions'=>$completionExecutions,'asciiObservations'=>$asciiObservations,'helpAudit'=>$helpAudit,'findAudit'=>$findAudit,'aliasExecution'=>$aliasExecution,'helpFailureSequence'=>$helpFailureSequence],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

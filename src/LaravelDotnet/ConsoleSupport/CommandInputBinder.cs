@@ -16,57 +16,68 @@ public static class CommandInputBinder
 
     /// <summary>Binds named arguments, prefixed option keys and numeric positional keys without stringifying values.</summary>
     public static CommandInput BindValues(CommandSignatureDefinition definition, IReadOnlyDictionary<string, object?> values) => BindValues(definition, values, true);
-    internal static CommandInput BindValues(CommandSignatureDefinition definition, IReadOnlyDictionary<string, object?> values, bool validateRequired)
+    internal static CommandInput BindValues(CommandSignatureDefinition definition, IReadOnlyDictionary<string, object?> values, bool validateRequired, bool ignoreErrors = false, bool ignoreExtraArguments = false)
     {
         ArgumentNullException.ThrowIfNull(definition); ArgumentNullException.ThrowIfNull(values);
         var (arguments, options, shortcuts) = ValidateDefinition(definition);
         var givenArguments = new Dictionary<string, object?>(StringComparer.Ordinal);
         var givenOptions = new Dictionary<string, object?>(StringComparer.Ordinal);
-        foreach (var (key, supplied) in values)
+        var entries = values.ToArray(); string[] unparsed = [];
+        for (var index = 0; index < entries.Length; index++)
         {
-            if (key == "--") break;
-            var positional = Arr.TryNumericKey(key, out var position);
-            if (!positional && key.StartsWith('-'))
+            var (key, supplied) = entries[index];
+            try
             {
-                var longName = key.StartsWith("--", StringComparison.Ordinal);
-                var name = key[(longName ? 2 : 1)..];
-                var known = (longName ? options : shortcuts).TryGetValue(name, out var option);
-                if (!known && longName && Negation(options, name) is { } negated)
-                { givenOptions[negated.Name] = false; continue; }
-                if (!known) BadOption($"The \"{key}\" option does not exist.");
-                var value = supplied;
-                if (value is null)
+                if (key == "--") break;
+                var positional = Arr.TryNumericKey(key, out var position);
+                if (!positional && key.StartsWith('-'))
                 {
-                    if (option!.IsValueRequired) BadOption($"The \"--{option.Name}\" option requires a value.");
-                    if (!option.IsValueOptional) value = true;
+                    var longName = key.StartsWith("--", StringComparison.Ordinal);
+                    var name = key[(longName ? 2 : 1)..];
+                    var known = (longName ? options : shortcuts).TryGetValue(name, out var option);
+                    if (!known && longName && Negation(options, name) is { } negated)
+                    { givenOptions[negated.Name] = false; continue; }
+                    if (!known) BadOption($"The \"{key}\" option does not exist.");
+                    var value = supplied;
+                    if (value is null)
+                    {
+                        if (option!.IsValueRequired) BadOption($"The \"--{option.Name}\" option requires a value.");
+                        if (!option.IsValueOptional) value = true;
+                    }
+                    givenOptions[option!.Name] = value;
+                    continue;
                 }
-                givenOptions[option!.Name] = value;
-                continue;
+                if (positional && supplied is "--")
+                {
+                    if (ignoreExtraArguments) { unparsed = Unparse(entries[index..], options, shortcuts); break; }
+                    continue;
+                }
+                var argument = positional ? definition.Arguments.FirstOrDefault(argument => argument.IsArray || !givenArguments.ContainsKey(argument.Name)) : arguments.GetValueOrDefault(key);
+                if (argument is null)
+                {
+                    if (ignoreExtraArguments) { unparsed = Unparse(entries[index..], options, shortcuts); break; }
+                    if (positional && position >= 0 && position < definition.Arguments.Count) continue;
+                    throw new CommandInputException(CommandInputError.UnexpectedArgument, $"The \"{key}\" argument does not exist.");
+                }
+                if (positional && argument.IsArray)
+                {
+                    var current = givenArguments.GetValueOrDefault(argument.Name);
+                    if (current is not null && !Arr.Accessible(current)) throw new ArgumentException("Cannot append positional values to a non-array argument.");
+                    var array = new ValidatedInput(current is null ? [] : Arr.Entries(current));
+                    givenArguments[argument.Name] = array.Append(supplied).All();
+                }
+                else givenArguments[argument.Name] = supplied;
             }
-            if (positional && supplied is "--") continue;
-            var argument = positional ? definition.Arguments.FirstOrDefault(argument => argument.IsArray || !givenArguments.ContainsKey(argument.Name)) : arguments.GetValueOrDefault(key);
-            if (argument is null)
-            {
-                if (positional && position >= 0 && position < definition.Arguments.Count) continue;
-                throw new CommandInputException(CommandInputError.UnexpectedArgument, $"The \"{key}\" argument does not exist.");
-            }
-            if (positional && argument.IsArray)
-            {
-                var current = givenArguments.GetValueOrDefault(argument.Name);
-                if (current is not null && !Arr.Accessible(current)) throw new ArgumentException("Cannot append positional values to a non-array argument.");
-                var array = new ValidatedInput(current is null ? [] : Arr.Entries(current));
-                givenArguments[argument.Name] = array.Append(supplied).All();
-            }
-            else givenArguments[argument.Name] = supplied;
+            catch (CommandInputException failure) when (ignoreErrors && failure.Error != CommandInputError.InvalidDefinition) { break; }
         }
         if (validateRequired) ValidateRequired(definition, givenArguments);
-        return CreateInput(arguments, options, givenArguments, givenOptions);
+        return CreateInput(arguments, options, givenArguments, givenOptions, unparsed);
     }
 
     public static CommandInput Bind(string signature, IEnumerable<string> tokens) => Bind(CommandSignatureParser.Parse(signature), tokens);
 
     public static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens) => Bind(definition, tokens, true);
-    internal static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens, bool validateRequired, bool ignoreErrors = false, bool ignoreExtraArguments = false)
+    internal static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens, bool validateRequired, bool ignoreErrors = false, bool ignoreExtraArguments = false, bool stopOnError = false)
     {
         ArgumentNullException.ThrowIfNull(definition);
         ArgumentNullException.ThrowIfNull(tokens);
@@ -135,7 +146,8 @@ public static class CommandInputBinder
                     }
                 }
             }
-            catch (CommandInputException failure) when (ignoreErrors && failure.Error != CommandInputError.InvalidDefinition) { }
+            catch (CommandInputException failure) when (ignoreErrors && failure.Error != CommandInputError.InvalidDefinition)
+            { if (stopOnError) { unparsed = argv[(index + 1)..]; break; } }
         }
         if (validateRequired) ValidateRequired(definition, givenArguments);
         return CreateInput(arguments, options, givenArguments, givenOptions, unparsed);
@@ -187,6 +199,49 @@ public static class CommandInputBinder
             options[option.Name] = option;
         }
         return (arguments, options, shortcuts);
+    }
+
+    private static string[] Unparse(KeyValuePair<string, object?>[] entries, Dictionary<string, CommandOptionDefinition> options, Dictionary<string, CommandOptionDefinition> shortcuts)
+    {
+        var tokens = new List<string>(); var arguments = new List<string>(); var escaped = false;
+        foreach (var (key, value) in entries)
+        {
+            var positional = Arr.TryNumericKey(key, out _);
+            var values = Arr.Accessible(value) ? Arr.Entries(value!).Select(pair => pair.Value) : new[] { value };
+            if (!positional && key.StartsWith('-'))
+            {
+                var shortForm = !key.StartsWith("--", StringComparison.Ordinal);
+                var option = (shortForm ? shortcuts : options).GetValueOrDefault(key[(shortForm ? 1 : 2)..]);
+                foreach (var item in values)
+                {
+                    if (option?.IsNegatable == true) tokens.Add("--" + (Arr.Truthy(item) ? "" : "no-") + option.Name);
+                    else if (option is { AcceptsValue: false }) { if (Arr.Truthy(item)) tokens.Add(key); }
+                    else if (item is null or true) tokens.Add(key);
+                    else if (item is not false)
+                    {
+                        var text = DataString.Read(item, strict: false) ?? "";
+                        if (shortForm) { tokens.Add(key); tokens.Add(text); } else tokens.Add(key + "=" + text);
+                    }
+                }
+                continue;
+            }
+            if (key == "--" || value is "--") { escaped = true; continue; }
+            escaped |= !positional;
+            foreach (var item in values) (escaped ? arguments : tokens).Add(DataString.Read(item, strict: false) ?? "");
+        }
+        if (escaped) { tokens.Add("--"); tokens.AddRange(arguments); }
+        return tokens.ToArray();
+    }
+    internal static CommandInput NormalizeCommand(CommandInput input, string name)
+    {
+        var definition = input.BoundDefinition;
+        if (definition is null || !definition.Arguments.Any(argument => argument.Name == "command") || name.Length == 0) return input;
+        input.TryArgument("command", out var current); if (current is string text && text == name) return input;
+        var (arguments, options, _) = ValidateDefinition(definition);
+        var givenArguments = arguments.Keys.Where(key => input.SuppliedArguments?.Contains(key) == true).ToDictionary(key => key, key => { input.TryArgument(key, out var value); return value; });
+        var givenOptions = options.Keys.Where(key => input.SuppliedOptions?.Contains(key) == true).ToDictionary(key => key, key => { input.TryOption(key, out var value); return value; });
+        givenArguments["command"] = name;
+        return CreateInput(arguments, options, givenArguments, givenOptions, input.UnparsedTokens);
     }
 
     private static Dictionary<string, object?> Merge(IEnumerable<KeyValuePair<string, object?>> defaults, Dictionary<string, object?> given) =>

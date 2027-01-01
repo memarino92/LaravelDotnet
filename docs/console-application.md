@@ -1,37 +1,86 @@
-# Console application port status
+# Console application
 
-The registry, invocation, typed/string inputs, buffered text/JSON/Markdown/XML/RST help and missing-input pipeline are implemented; the application feature remains in progress. `tools/test-native-framework.ps1 -Suite console-application` executes all fourteen original `ConsoleApplicationTest` methods unchanged, with 49 assertions. This includes its genuine isolated-process kernel discovery test and both verified missing-input fixtures.
+`ConsoleApplication` is a scoped registry and execution host for Laravel-style commands. It supports aliases, discovery, string/typed/structured calls, missing-input hooks, buffered output, five help/list formats and Bash/Fish/Zsh completion. ASP.NET Core or another .NET host owns the service provider and invocation loop.
 
-The original cases cover registration and scoped container association, foreign command handling, class resolution, alias/no-alias behavior through attributes and properties, named string versus structured execution with captured help output, missing required scalar/array prompts, supplied values avoiding prompts, command-object invocation and command discovery. Discovery must retain a command subclass named `ExampleCommandTest` and exclude an actual unit-test class; a filename suffix alone is insufficient.
+```csharp
+using LaravelDotnet.ConsoleSupport;
+using LaravelDotnet.ConsoleSupport.Attributes;
+using Microsoft.Extensions.DependencyInjection;
 
-The native runner now uses PHP tokens and the target class's scope to inventory public test methods. The application source embeds a fake `test_command()` declaration inside a PHP string; it is not an additional original test. A regression check also excludes comments, helper/anonymous classes and non-public methods. Tokenization runs inside the existing bounded, owned PHP process. Bootstrap dependencies use `require_once` so PHPUnit's isolated subprocess can load them safely. All four earlier native suites still pass: 19/48 queue-work, 7/79 parser, 28/419 input and 16/41 command tests/assertions.
+using var services = new ServiceCollection().AddLaravelCommand<Greet>().BuildServiceProvider();
+await using var scope = services.CreateAsyncScope();
+var artisan = scope.ServiceProvider.GetRequiredService<ConsoleApplication>();
+artisan.Resolve<Greet>();
+await artisan.CallAsync("hello \"Taylor Otwell\"");
+Console.Write(artisan.Output());
 
-The deterministic `console-application` fixture captures production application name/version, the four default command names, every global argument/option field (including negatable ANSI), and four actual attribute/property alias registrations. Registration observations include startup-event ownership, eager/lazy resolution results, individual names/aliases, registry membership, alias identity and missing-alias diagnostics. Two exports match exactly. This fixture does not claim to execute handlers or emulate prompts/discovery; those run independently in the unchanged native suite.
+[Signature("greet {name=World}", Aliases = ["hello"])]
+sealed class Greet : Command
+{
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        Info("Hello " + Input().String("name"));
+        return ValueTask.FromResult(0);
+    }
+}
+```
 
-All fourteen original methods now have end-to-end CLR counterparts, including scoped association, foreign/keyed commands, aliases, string/structured help equivalence, scalar/array prompts, object invocation and real assembly/namespace discovery. Remaining work includes the final help namespace/error audit, public API docs and fresh-package checks. The completed feature needs a focused PR, full local verification, rebase merge and branch cleanup. The overall framework port remains active beyond this console layer.
+`AddLaravelCommand<T>()` registers a transient command and the scoped runner/application/event dispatcher. `AddLaravelConsole()` registers the host services without adding commands. Constructing `ConsoleApplication` directly also accepts an optional event dispatcher and version; the default name is `Laravel Framework` and version is `1.0.0`. `ConsoleApplicationStarting` runs during construction. Builtin commands initialize lazily.
 
-CLR groundwork is now implemented on this branch: scoped registry, foreign-command contract, attribute/property resolution, alias identity, startup events and complete global definitions. Negatable flags preserve nullable defaults, validate collisions and provide positive/negative individual lookups. Both argv and structured binding retain native semantics.
+## Registration and lookup
 
-`ConsoleCommandLine.TokenizeUtf8` is a linear byte scanner checked against 784 actual StringInput observations, including all 256 byte values in unquoted/single/double positions. `Tokenize(string)` preserves Unicode and rejects decoded invalid UTF-8 rather than silently replacing bytes. Long/unclosed input is covered. This parses command text without launching processes.
+- `Resolve<T>()` / `Resolve(Type)` register an attributed `Command` lazily and return null; other concrete command types resolve eagerly through DI or `ActivatorUtilities`.
+- `Add(IConsoleCommand)` registers a supplied instance and its aliases. `Resolve(string)` resolves a keyed `IConsoleCommand` service.
+- `Discover(IEnumerable<Type>)` accepts concrete, closed `Command` subclasses. `Discover(Assembly, namespacePrefix)` includes the exact namespace and descendants; class-name suffixes have no special meaning.
+- `Get(name)` requires an exact registered name or alias. `Find(name)` also accepts unambiguous namespace-segment abbreviations and an ASCII case-insensitive fallback. Missing/ambiguous lookups expose ordered `Alternatives` on `CommandNotFoundException`; namespace failures derive from it.
+- `All()` returns a detached name-to-command dictionary, including aliases and hidden commands. `Has(name)` checks exact registration.
 
-The missing-input marker and protected prompt/after-prompt hooks are wired into command execution before required-argument validation. Eight actual native application calls now cover missing/present/null/empty scalar and array inputs and no-interaction failures. CLR hook replay preserves both returned values and global option defaults. The earlier groundwork run passed 1,073 tests. Named/tokenized/structured/typed/object invocation and buffered output are now wired, with all fourteen original methods covered end to end. The latest console-focused run passes 2,637 tests. The completion handler now matches its native observations; the final help audit and full package verification still remain before merge.
+Configuration and registry mutation should be serialized within the application scope. The service provider owns registered commands; the application owns only instances it constructs automatically. Supplied instances retain their caller owner.
 
-`CallAsync`, `CallTokensAsync` and `CallValuesAsync` dispatch through the registry; generic and command-object forms use registered instances. `Output()` fetches and clears a buffered writer. Nested named and class calls preserve caller streams, cancellation and context without replacing the outer buffer. Both normal and raw buffered help output match the actual native text byte-for-byte with a controlled launcher. Raw help retains the native escaped-placeholder behavior. Assembly discovery accepts an optional namespace prefix and includes command subclasses ending in Test while excluding non-command unit-test types.
+## Calling commands
 
-Help now supports `--format=txt`, `json`, `md` and `xml`. Twelve additional production observations compare exact non-text output for the help command and a command with aliases, Unicode, multiline descriptions, scalar/array defaults, required/optional option values and negatable flags, both with and without hidden options. The descriptor sources are SHA-pinned alongside the reference runtime. JSON preserves native slash/Unicode escaping and array/object shapes; Markdown preserves default exports and XML preserves its distinct option/default schema. Regeneration with `tools/fixtures.ps1 -Suite console-application -Check` is deterministic.
+| API | Input |
+| --- | --- |
+| `CallAsync("greet \"Taylor Otwell\"")` | A tokenized command line; no shell is executed |
+| `CallTokensAsync("greet", ["Taylor Otwell"])` | Argument/option tokens after the selected command name |
+| `CallValuesAsync("greet", values)` | Named arguments, numeric positional keys and prefixed option keys |
+| `CallAsync<Greet>(values)` | The registered command selected by its CLR type |
+| `CallAsync(command, values)` | The supplied object's registered command name |
 
-The `list` command supports text/raw text, JSON, Markdown and XML, namespace selection/abbreviations and `--short`. Fifteen actual native calls cover hidden commands (included by JSON/XML), same/cross-namespace aliases, command-tree collapse in the full text list, Unicode names, ambiguous/missing namespaces and typo alternatives. Six additional native help observations cover the list metadata and help text. Exact output and namespace error messages/alternatives are checked locally. The final help audit and full package verification still remain before this feature is ready to merge.
+Each returns the exit status. An optional writer/reader remains caller-owned. Without a writer, `Output()` fetches and clears the most recent buffer; a second fetch returns an empty string. A failed command lookup retains the previous buffer. The framework releases internal buffer capacity on fetch, replacement and disposal. The executed input's `command` argument is normalized to the canonical command name, including alias calls.
 
-The `completion` command emits the pinned Bash/Fish/Zsh scripts embedded in the assembly, replacing the executable name and completion API version. Six native calls verify all script bytes and unsupported/empty/detected-shell behavior; six more native descriptor observations verify completion metadata/help. `Invocation` selects the launcher, and `Shell` defaults to the host `SHELL` environment variable and may be configured explicitly. Default commands initialize lazily so host settings are available when their help is built. The Symfony notice includes the embedded templates.
+Within a command, protected named/class calls share streams and selected global input context; silent calls use a null writer. See [console commands](console-commands.md) and [input binding](console-input-binding.md). Implement `IPromptsForMissingInput` to enable the protected `PromptForMissingArgumentAsync` and `AfterPromptingForMissingArgumentsAsync` hooks. `--no-interaction` keeps missing required arguments as validation failures. Input readers and cancellation tokens make prompts deterministic and bounded.
 
-`completion --debug` follows the completion log using an owned asynchronous file reader instead of a subprocess. It streams the existing last ten lines, follows appends and truncation, and honors the invocation cancellation token. The test awaits cancellation, verifies exact output, reuses the application and opens the log exclusively to prove the reader released it. The internal `_complete` handler is now wired as described below; lifecycle hardening is now covered as described below; fresh-package verification remains pending.
+Only one top-level invocation may run on an application at a time. Nested framework calls use its existing context. Cancel and await an active invocation before disposing the application. Disposal attempts every owned command in reverse order, preserving a single failure or aggregating multiple failures; startup-event failures clean commands constructed during startup. Async disposal prefers `IAsyncDisposable`; synchronous disposal bridges async-only instances on the thread pool. Repeated disposal does not repeat cleanup.
 
-`_complete` accepts the native shell/input/current/API-version protocol and returns Bash/Fish/Zsh suggestions. `CompletionInput` exposes the cursor type/name/value and full bound input; it tolerates unfinished/unknown options while regular command binding remains strict. `CompletionSuggestions` preserves value/option order, descriptions, negations, and path/directory hints. Arguments and options accept immutable `suggestedValues` snapshots or a `completion` callback; commands may override `Complete`. The application handles command/alias expansion, global options, builtin values, namespaced trees, aliases and rebased leaf input.
+## Help and lists
 
-The fixture now includes 202 native cursor observations and 246 actual `_complete` calls. These cover cursor positions before later tokens, attached/separate values, clusters, arrays, hidden options, all three protocols, API compatibility, filesystem hints, malformed requests, mixed argument/subcommand nodes and options before nested paths. The exporter records the pinned upstream empty-token warning as observation data using a narrowly scoped handler; it does not change vendor code or the unchanged original PHPUnit suite. Two exports match exactly. Native descriptor completion also exposed the additional `rst` format; its output is now implemented as described below.
+The builtins `help` and `list` support `--format=txt`, `json`, `xml`, `md` and `rst`. `list` supports namespace selection/abbreviations, `--raw` and `--short`; JSON/XML lists include hidden commands, matching the native descriptors. Full text lists collapse descendants below registered parent commands. `help sample tree leaf` walks a spaced command path, including parent aliases; namespace-only nodes display visible subcommands. Place descriptor options before extra path segments when they must bind before the input parser hands those segments to the help handler.
 
-RST command/help/list output now matches eight additional native help observations and four list calls. Its Unicode option descriptions use the actual Symfony String v8.2.3 mappings, the pinned ICU 77.1 Any-Latin transform, normalization/mark removal, and generated Windows PHP 8.4.29 iconv fallback observations. `console-ascii-data` deterministically regenerates the embedded tables from pinned sources/runtime; 1,033 native observations cover every static mapping, Greek/Cyrillic blocks, Unicode samples, mixed scripts, emoji and combining marks. The existing Laravel transliteration pipeline retains its original rules. Source/license notices include Symfony String.
+Help ignores binding/validation errors like its pinned native counterpart, retaining the successfully parsed input and remaining path tokens. An unsupported descriptor leaves the pending native help target until a successful help call clears it; an explicit sequence regression covers this behavior. `TerminalWidth` controls abbreviated-command ambiguity diagnostics and defaults to 80. Buffered help output remains unwrapped.
 
-Application disposal now visits every automatically constructed command in reverse order, preserves single failures or aggregates multiple failures, and clears registry/type/output state even when cleanup fails. Registered and supplied commands retain their DI/caller owners. Startup-event failures clean constructed commands. Active invocations reject disposal; cancel and await them first. Async disposal prefers `IAsyncDisposable`; synchronous disposal bridges async-only commands on the thread pool. Applications and their registries are scoped and should be configured serially.
+`Invocation` selects the displayed launcher and completion executable (its last token). The completion templates target an executable apphost or wrapper. `Shell` defaults to the host `SHELL` environment variable and can be configured explicitly.
 
-Fetching buffered output releases the builder capacity; replacing or disposing the application closes only its own internal buffer and releases that capacity. Caller-provided streams remain open. Six lifecycle tests cover failure cleanup, ownership, startup errors, buffer reclamation, active calls and cancellation. Fresh-package verification now contains public application, namespace, five-descriptor, Unicode-asset and real completion scenarios; executing that full gate remains pending. The unchanged native application suite was rerun successfully: 14 tests, 49 assertions.
+## Completion
+
+`completion bash`, `completion fish` and `completion zsh` emit the embedded pinned scripts. They call `_complete` with `--shell`, repeated `--input`, `--current` and `--api-version`. The handler completes command names/aliases, options/negations, builtin values, namespace trees and rebased leaf input. Shell framing, descriptions and filesystem hints follow the native protocol; API version 2 enables path/directory markers.
+
+`CompletionInput` exposes cursor `Type`, `Name`, `Value`, `FirstArgument`, the original tokens and full typed `Input`. It tolerates unfinished/unknown options while normal binding stays strict. `CompletionSuggestions` preserves ordered values/options and descriptions, with `SuggestPaths()` / `SuggestDirectories()` hints. Arguments/options accept copied `suggestedValues` or a `completion` callback; commands may override `Complete`:
+
+```csharp
+new CommandOptionDefinition("mode", acceptsValue: true, suggestedValues: ["fast", "safe"]);
+new CommandArgumentDefinition("path", completion: (input, suggestions) =>
+    suggestions.SuggestDirectories().SuggestValue("storage", "Application storage"));
+```
+
+`completion --debug` streams the existing last ten lines of the completion log, follows appends/truncation and honors cancellation. It owns an asynchronous file reader and starts no tail process. The lifecycle regression awaits cancellation, reuses the application and opens the log exclusively to prove the reader released it.
+
+## Reference and validation
+
+The reference is Laravel 13.45.0 with pinned Symfony Console/String v8.2.3 and PHP 8.4.29. `tools/test-native-framework.ps1 -Suite console-application` executes all fourteen original application tests unchanged (49 assertions), including actual isolated-process kernel discovery and both original missing-input fixtures. PHP token inventory excludes embedded fake test declarations, comments and helper classes.
+
+The deterministic `console-application` fixture contains registrations/global definitions, 784 tokenizer vectors, actual prompt/help/list calls, 202 native cursor observations, 246 `_complete` calls, help/find error cases and alias execution. The exporter records the pinned upstream empty-token warning as observation data with a narrowly scoped handler; vendor code and the unchanged PHPUnit suite remain untouched. The source suite and fixture regeneration both pass locally. The console-focused suite currently passes 2,680 tests.
+
+RST option descriptions use the actual Symfony String mappings, ICU 77.1 Any-Latin, normalization/mark removal and generated Windows PHP iconv fallback observations. `console-ascii-data` regenerates the embedded table using the pinned Windows PHP runtime; 1,033 observations cover all static mappings, mixed scripts, combining marks, emoji and Unicode samples. The original Laravel transliteration pipeline keeps its original rules. The package includes the Symfony and ICU notices.
+
+The fresh-package verifier exercises public application calls, all five descriptors, Unicode assets, namespaces and real completion protocols. The full local locked-restore/Release/package gate must pass before rebase merge; automatic CI remains manual. Further console slices include host/kernel global dispatch and IO/verbosity behavior, bootstrap/isolation and scheduling. The complete Laravel framework port remains active beyond this application layer.

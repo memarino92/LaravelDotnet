@@ -6,11 +6,13 @@ using Microsoft.Extensions.DependencyInjection;
 namespace LaravelDotnet.ConsoleSupport;
 
 public sealed record ConsoleApplicationStarting(ConsoleApplication Application);
-public sealed class CommandNotFoundException(string name) : ArgumentException($"The command \"{name}\" does not exist.");
-public sealed class NamespaceNotFoundException(string message, IReadOnlyList<string>? alternatives = null) : ArgumentException(message)
+public class CommandNotFoundException : ArgumentException
 {
-    public IReadOnlyList<string> Alternatives { get; } = Array.AsReadOnly(alternatives?.ToArray() ?? []);
+    public CommandNotFoundException(string name) : this($"The command \"{name}\" does not exist.", []) { }
+    internal CommandNotFoundException(string message, IReadOnlyList<string> alternatives) : base(message) { Alternatives = Array.AsReadOnly(alternatives.ToArray()); }
+    public IReadOnlyList<string> Alternatives { get; }
 }
+public sealed class NamespaceNotFoundException(string message, IReadOnlyList<string>? alternatives = null) : CommandNotFoundException(message, alternatives ?? []);
 
 /// <summary>A scoped registry and execution host for console commands.</summary>
 public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
