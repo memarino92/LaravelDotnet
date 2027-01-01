@@ -1,6 +1,6 @@
 # Beanstalkd queue port status
 
-The Beanstalkd transport is in progress on its feature branch. The queue/job APIs and TCP client are implemented locally; owned-server automation, broader integration coverage and package verification remain before merge.
+The Beanstalkd transport is in progress on its feature branch. The queue/job APIs, TCP client, owned-server automation and package delivery are implemented and verified locally. Manual CI portability and the full Release gate remain before merge.
 
 `AddLaravelBeanstalkdQueue` registers a scoped queue using an application-owned `IBeanstalkdClient` and registered durable command schemas. `BeanstalkdClient` supplies the TCP implementation without an additional NuGet dependency:
 
@@ -23,9 +23,13 @@ The original cases cover handler payloads, immediate/delayed submission, delay a
 
 Six additional native production observations capture ready/delayed/reserved counts while excluding buried jobs, unsupported aggregate/browsing capabilities, watch-list replacement with an empty reservation, and attempt counts of zero, one and four. These use the real Pheanstalk statistics classes with pinned source hashes and preserve a uint64-sized job ID as a string. CLR tests replay all 11 original methods and all six observations. PHP serialized command state maps to an explicitly registered CLR schema; handler payloads and backend arguments retain exact structural comparisons.
 
-The current focused suite passes 28 tests: native replay, TCP framing/error/cancellation checks, and real-server worker delivery. The real Beanstalkd 1.13 case verifies durable restoration/acknowledgement, delayed delivery, release/re-reservation, server attempt counts, burying and deletion. Scripted TCP peers additionally verify UTF-8 byte counts, fragmented responses, embedded CRLF/NUL body data, uint64 IDs, malformed-frame closure and reconnect state; these are protocol tests, not substitutes for real-server integration.
+The current focused suite passes 30 tests: native replay, TCP framing/error/cancellation checks, and real-server integration. Real Beanstalkd 1.13 cases verify durable restoration/acknowledgement, delayed delivery, release/re-reservation, server attempt counts, burying, deletion, transaction snapshots/rollback, event order, forwarding, null data and bulk delays. Scripted TCP peers additionally verify UTF-8 byte counts, fragmented responses, embedded CRLF/NUL body data, uint64 IDs, malformed-frame closure and reconnect state; these are protocol tests, not substitutes for real-server integration.
 
-`tools/setup-beanstalkd-reference.ps1` builds the official 1.13 source archive with one compiler process on Linux or WSL Debian. The archive SHA-256, version and upstream commit are pinned in `tools/beanstalkd-reference-runtime.json`; the hash also matches the Homebrew formula. The development server is not redistributed in the NuGet package. The real-server test currently requires an explicitly owned server endpoint in `LARAVELDOTNET_BEANSTALKD_ENDPOINT`; integrating that lifecycle into the central local gate is the next step.
+`tools/setup-beanstalkd-reference.ps1` builds the official 1.13 source archive with one compiler process on Linux or WSL Debian. The archive SHA-256, version and upstream commit are pinned in `tools/beanstalkd-reference-runtime.json`; the hash also matches the Homebrew formula. The development server is not redistributed in the NuGet package.
+
+`tools/test-port.ps1` now owns a separate ephemeral-port Beanstalkd server alongside Redis. `-ReferenceCheck` also checks the Beanstalkd native fixture. `tools/beanstalkd-test-runtime.ps1` bounds startup and validates the exact executable/port before cleaning a WSL server by PID, even after its Windows wrapper dies. A WSL distribution already running before this harness starts is preserved; one started by the harness is stopped during cleanup. Forced-wrapper termination and owned VM shutdown have been checked. `LARAVELDOTNET_BEANSTALKD_SERVER` can select an explicitly installed native binary.
+
+Package verification proves encrypted durable restoration in a fresh consumer process, deletion after worker execution, and a separate producer waking a consumer whose blocked state is confirmed through real server statistics. Child processes have bounded waits, drained diagnostic output and forced cleanup on timeout. The inspection/release probe consumes one attempt, so that verification consumer explicitly allows two attempts.
 
 Further implementation and real-server integration remain necessary for the full transport:
 

@@ -1,4 +1,7 @@
 using LaravelDotnet.Queue;
+using LaravelDotnet.Events;
+using LaravelDotnet.Queue.Events;
+using System.Transactions;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
@@ -6,6 +9,46 @@ namespace LaravelDotnet.Tests.Queue;
 
 public sealed class BeanstalkdQueueIntegrationTests
 {
+    [Fact]
+    public async Task TransactionCommitSnapshotsCommandsAndRollbackDoesNotPublish()
+    {
+        using var client = Client(); var name = "port-" + Guid.NewGuid().ToString("N"); var transactions = new QueueTransactions();
+        var events = new EventDispatcher(); var order = new List<string>(); events.Listen<JobQueueing>(_ => order.Add("queueing")); events.Listen<JobQueued>(_ => order.Add("queued"));
+        var queue = new BeanstalkdQueue(client, new() { DefaultQueue = name, AfterCommit = true }, Codec(), events: events, transactions: transactions);
+        var command = new Command { Value = 10 };
+        using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
+        {
+            Assert.Null(queue.PushCommand(command)); command.Value = 99; Assert.Empty(order); transaction.Complete();
+        }
+        await transactions.Completion; Assert.Equal(new[] { "queueing", "queued" }, order);
+        var job = Assert.IsType<BeanstalkdJob>(queue.Pop());
+        try { Assert.Equal(10, Assert.IsType<Command>(queue.RestoreCommand(job).Restore()).Value); } finally { job.Delete(); }
+        using (var transaction = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled)) queue.PushCommand(new Command());
+        await transactions.Completion; Assert.Equal(0, queue.Size()); Assert.Equal(2, order.Count);
+    }
+
+    [Fact]
+    public void BulkDelaysNullDataAndForwardingKeepNativeQueueIdentity()
+    {
+        using var client = Client(); var target = "port-" + Guid.NewGuid().ToString("N");
+        using var services = new ServiceCollection().AddSingleton(new QueueRoutes().Forward("source", target)).BuildServiceProvider();
+        var settings = new BeanstalkdQueueOptions { DefaultQueue = "source" }; var queue = new BeanstalkdQueue(client, settings, Codec(), services);
+        settings.DefaultQueue = "changed";
+        Assert.Equal(target, queue.GetQueue((object?)null)); Assert.Equal(target, queue.GetQueue("0"));
+        queue.Push("handler", null); var job = Assert.IsType<BeanstalkdJob>(queue.Pop());
+        try { Assert.Equal(target, job.Queue); Assert.Null(job.Payload["data"]); } finally { job.Delete(); }
+        queue.BulkCommands([new Command().WithDelay(30), new Command()]);
+        Assert.Equal(1, queue.PendingSize()); Assert.Equal(1, queue.DelayedSize());
+        job = Assert.IsType<BeanstalkdJob>(queue.Pop()); job.Delete();
+        // Beanstalkd exposes no browsing/clear capability. The owned server teardown removes the isolated delayed job.
+        Assert.Empty(queue.DelayedJobs()); Assert.Equal(0, queue.TotalSize());
+    }
+
+    private static BeanstalkdClient Client()
+    {
+        var endpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_BEANSTALKD_ENDPOINT") ?? throw new InvalidOperationException("Run through the owned Beanstalkd test-server harness.");
+        var separator = endpoint.LastIndexOf(':'); return new(endpoint[..separator], int.Parse(endpoint[(separator + 1)..], System.Globalization.CultureInfo.InvariantCulture));
+    }
     [Fact]
     public async Task RealServerDurableWorkerReleaseBuryAndDelayedDelivery()
     {
@@ -43,6 +86,6 @@ public sealed class BeanstalkdQueueIntegrationTests
         }
     }
     private static RegisteredQueueCommandCodec Codec() => new RegisteredQueueCommandCodec().RegisterJson<Command>("command");
-    public sealed class Command : IShouldQueue { public int Value { get; set; } public void Handle(Trace trace) => trace.Values.Add(Value); }
+    public sealed class Command : Queueable, IShouldQueue { public int Value { get; set; } public void Handle(Trace trace) => trace.Values.Add(Value); }
     public sealed class Trace { public List<int> Values { get; } = []; }
 }

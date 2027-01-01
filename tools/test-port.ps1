@@ -3,20 +3,25 @@ param([string] $Filter, [switch] $NoBuild, [switch] $ReferenceCheck, [string] $P
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 . (Join-Path $PSScriptRoot 'redis-test-runtime.ps1')
-$runtime = $null; $cluster = $null; $results = $null
+. (Join-Path $PSScriptRoot 'beanstalkd-test-runtime.ps1')
+$runtime = $null; $cluster = $null; $beanstalkd = $null; $results = $null
+$previousBeanstalkd = $env:LARAVELDOTNET_BEANSTALKD_ENDPOINT
 $previousEndpoint = $env:LARAVELDOTNET_REDIS_ENDPOINT; $previousCluster = $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS
 $previousHost = $env:REDIS_HOST; $previousPort = $env:REDIS_PORT
 $previousHeap = $env:DOTNET_GCHeapHardLimit; $previousReuse = $env:MSBUILDDISABLENODEREUSE; $previousCompiler = $env:UseSharedCompilation
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
     $env:DOTNET_GCHeapHardLimit = '0x40000000'; $env:MSBUILDDISABLENODEREUSE = '1'; $env:UseSharedCompilation = 'false'
+    $beanstalkd = Start-LaravelBeanstalkdTestServer
     $runtime = Start-LaravelRedisTestServer; $cluster = Start-LaravelRedisTestCluster
+    $env:LARAVELDOTNET_BEANSTALKD_ENDPOINT = $beanstalkd.Endpoint
     $env:LARAVELDOTNET_REDIS_ENDPOINT = $runtime.Endpoint; $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS = $cluster.Endpoints
     $env:REDIS_HOST = '127.0.0.1'; $env:REDIS_PORT = "$($runtime.Port)"
     if ($ReferenceCheck) {
         if (!$Php) { $Php = if ($IsWindows) { Join-Path $env:LOCALAPPDATA 'LaravelDotnet/reference-runtime/php-8.4.29/php.exe' } else { 'php' } }
         ./tools/fixtures.ps1 -Suite redis-queue -Php $Php -Check
         ./tools/fixtures.ps1 -Suite redis-queue-integration -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite beanstalkd-queue -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
     python ./tools/generate-parameterized-rule-builders.py --check
@@ -48,9 +53,13 @@ try {
 } finally {
     try {
         try { Stop-LaravelRedisTestCluster $cluster }
-        finally { try { Stop-LaravelRedisTestServer $runtime } finally { dotnet build-server shutdown } }
+        finally {
+            try { Stop-LaravelRedisTestServer $runtime }
+            finally { try { Stop-LaravelBeanstalkdTestServer $beanstalkd } finally { dotnet build-server shutdown } }
+        }
     } finally {
         $env:LARAVELDOTNET_REDIS_ENDPOINT = $previousEndpoint; $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS = $previousCluster
+        $env:LARAVELDOTNET_BEANSTALKD_ENDPOINT = $previousBeanstalkd
         $env:REDIS_HOST = $previousHost; $env:REDIS_PORT = $previousPort
         $env:DOTNET_GCHeapHardLimit = $previousHeap; $env:MSBUILDDISABLENODEREUSE = $previousReuse; $env:UseSharedCompilation = $previousCompiler
         try {
