@@ -1,0 +1,78 @@
+#requires -Version 7.3
+param([ValidateSet('queue-work-command')][string] $Suite = 'queue-work-command', [string] $Php = 'php')
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$reference = Join-Path $PSScriptRoot 'reference-framework'
+$upstream = Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable
+$spec = (Get-Content (Join-Path $reference 'suites.json') -Raw | ConvertFrom-Json -AsHashtable)[$Suite]
+$autoload = Join-Path $reference 'vendor/autoload.php'
+if (!(Test-Path -LiteralPath $autoload)) { throw 'Install tools/reference-framework/composer.lock before running the full native tests.' }
+$installed = Get-Content (Join-Path $reference 'vendor/composer/installed.json') -Raw | ConvertFrom-Json
+$requirements = (Get-Content (Join-Path $reference 'composer.json') -Raw | ConvertFrom-Json -AsHashtable).require
+foreach ($entry in $requirements.GetEnumerator()) {
+    $package = @($installed.packages | Where-Object name -eq $entry.Key)
+    if ($package.Count -ne 1 -or $package[0].version.TrimStart('v') -cne $entry.Value) { throw "The native test dependency must match its exact pin: $($entry.Key)." }
+}
+$framework = @($installed.packages | Where-Object name -eq 'laravel/framework')
+if ($framework.Count -ne 1 -or $framework[0].source.reference -cne $upstream.commit) { throw 'The full native runtime must use the pinned Laravel commit.' }
+foreach ($entry in $spec.runtimeFiles.GetEnumerator()) {
+    if ((Get-FileHash (Join-Path $reference "vendor/$($entry.Key)") -Algorithm SHA256).Hash -ine $entry.Value) { throw "Native runtime changed: $($entry.Key)" }
+}
+$scratch = [IO.Directory]::CreateTempSubdirectory('laravel-native-')
+$process = $null
+try {
+    foreach ($entry in $spec.files.GetEnumerator()) {
+        $path = Join-Path $scratch.FullName ([IO.Path]::GetFileName($entry.Key))
+        Invoke-WebRequest "https://raw.githubusercontent.com/$($upstream.repository)/$($upstream.commit)/$($entry.Key)" -OutFile $path -TimeoutSec 30
+        if ((Get-FileHash $path -Algorithm SHA256).Hash -ine $entry.Value) { throw "Native test source changed: $($entry.Key)" }
+    }
+    $source = Get-Content (Join-Path $scratch.FullName $spec.testFile) -Raw
+    $expected = @([regex]::Matches($source, 'public function (test\w+)\(') | ForEach-Object { $_.Groups[1].Value } | Sort-Object)
+    if ($expected.Count -eq 0) { throw 'The pinned native test contains no original methods.' }
+    $encodedAutoload = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($autoload))
+    @"
+<?php
+if (PHP_VERSION !== '8.4.29') throw new RuntimeException('Pinned PHP 8.4.29 required.');
+require base64_decode('$encodedAutoload');
+require __DIR__.'/QueueTestCase.php';
+"@ | Set-Content -LiteralPath (Join-Path $scratch.FullName 'bootstrap.php')
+    @"
+<phpunit bootstrap="bootstrap.php" colors="false">
+  <testsuites><testsuite name="$Suite"><file>$($spec.testFile)</file></testsuite></testsuites>
+  <php>
+    <env name="APP_ENV" value="testing" force="true" />
+    <env name="QUEUE_CONNECTION" value="database" force="true" />
+    <env name="DB_CONNECTION" value="sqlite" force="true" />
+    <env name="DB_DATABASE" value=":memory:" force="true" />
+    <env name="CACHE_STORE" value="array" force="true" />
+  </php>
+</phpunit>
+"@ | Set-Content -LiteralPath (Join-Path $scratch.FullName 'phpunit.xml')
+    $report = Join-Path $scratch.FullName 'native.xml'
+    $start = [Diagnostics.ProcessStartInfo]::new((Get-Command $Php -ErrorAction Stop).Source)
+    $start.UseShellExecute = $false; $start.CreateNoWindow = $true
+    $start.RedirectStandardOutput = $true; $start.RedirectStandardError = $true
+    $start.WorkingDirectory = $reference
+    foreach ($argument in @('-d', 'memory_limit=512M', '-d', 'date.timezone=UTC', (Join-Path $reference 'vendor/phpunit/phpunit/phpunit'),
+        '--configuration', (Join-Path $scratch.FullName 'phpunit.xml'), '--no-progress', '--colors=never', '--do-not-cache-result',
+        '--fail-on-warning', '--fail-on-risky', '--fail-on-deprecation', '--fail-on-phpunit-deprecation', '--log-junit', $report)) { $start.ArgumentList.Add($argument) }
+    $process = [Diagnostics.Process]::Start($start)
+    $stdout = $process.StandardOutput.ReadToEndAsync(); $stderr = $process.StandardError.ReadToEndAsync()
+    $deadline = [DateTime]::UtcNow.AddSeconds(180)
+    while (!$process.WaitForExit(1000)) { if ([DateTime]::UtcNow -ge $deadline) { throw 'The owned native PHPUnit process exceeded 180 seconds.' } }
+    Write-Output $stdout.GetAwaiter().GetResult()
+    $errorText = $stderr.GetAwaiter().GetResult(); if ($errorText) { Write-Output $errorText }
+    if ($process.ExitCode -ne 0) { throw "Native PHPUnit failed with exit code $($process.ExitCode)." }
+    [xml]$document = Get-Content -LiteralPath $report -Raw
+    $cases = @($document.SelectNodes('//testcase'))
+    if ($cases.Count -ne $expected.Count -or $document.SelectNodes('//failure|//error|//skipped').Count -gt 0 -or
+        (Compare-Object $expected @($cases | ForEach-Object name | Sort-Object) -CaseSensitive) -or @($cases | Where-Object { [int]$_.assertions -le 0 }).Count) {
+        throw 'Native verification did not execute every original method with assertions and without failures, errors or skips.'
+    }
+    Write-Output "Verified all $($cases.Count) original $Suite methods unchanged with pinned Laravel, Testbench, PHPUnit and real SQLite."
+} finally {
+    if ($process) { try { if (!$process.HasExited) { $process.Kill($true); if (!$process.WaitForExit(5000)) { throw 'The owned native PHPUnit process did not terminate.' } } } finally { $process.Dispose() } }
+    $resolved = [IO.Path]::GetFullPath($scratch.FullName)
+    if ([IO.Path]::GetDirectoryName($resolved) -ne [IO.Path]::GetTempPath().TrimEnd([IO.Path]::DirectorySeparatorChar)) { throw 'Unexpected native test scratch directory.' }
+    Remove-Item -LiteralPath $resolved -Recurse -Force
+}

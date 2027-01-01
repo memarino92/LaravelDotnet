@@ -4,3 +4,4 @@ TestResults/
 .vs/
 *.user
 tools/reference-validation/vendor/
+tools/reference-framework/vendor/
