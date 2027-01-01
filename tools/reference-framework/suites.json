@@ -86,7 +86,15 @@
       "laravel/framework/src/Illuminate/Console/Concerns/PromptsForMissingInput.php": "8c0c476b208b3491c202d05f706a12d8c34d63d958bbdc53b5cad287fcf2368e",
       "laravel/framework/src/Illuminate/Foundation/Console/Kernel.php": "f375ca95a332af4ab9d503e805d834249c7a1ff66437ef865d4c7caa36d2f84d",
       "symfony/console/Application.php": "9b06c1ebeb3d6f837ae66e24f09db192817b749a26fa6716bc199dcc2704b898",
-      "symfony/console/Input/StringInput.php": "cc4375d48d19d63cd51c2b6779909a64afdb244dec492cb49b027069db00646b"
+      "symfony/console/Input/StringInput.php": "cc4375d48d19d63cd51c2b6779909a64afdb244dec492cb49b027069db00646b",
+      "symfony/console/Input/InputDefinition.php": "f210e8445436375a547e999d5fc637e2c833441d8faeb64f12044f16760c4842",
+      "symfony/console/Input/InputOption.php": "c6ba62225276e62e72020d7c1247776c694dd27e65e0cd07fc76fbf967cae039",
+      "symfony/console/Input/ArgvInput.php": "7b416a42b15f052e27f3ccd977449a78bc910390c7317325597b23742e7fdafe",
+      "symfony/console/Input/ArrayInput.php": "b2b1853ed27908717f239f82990f9ca4f6f7d8b1ccdf3fb441743fdbc7869ab0",
+      "symfony/console/Command/HelpCommand.php": "6855b70946436614aa4c333f77333982cab442d6709d4d90152e9e96686e99dc",
+      "symfony/console/Descriptor/TextDescriptor.php": "755c08680120509c88bcbdce469a5cd44765a4f15036abe66914a12b37e2877c",
+      "symfony/console/Helper/DescriptorHelper.php": "be7c0087f4b019952b39b43437deeba76b1f217cf28dcb252a35631ac3cf22c2",
+      "symfony/console/Helper/CommandInvocation.php": "46630c08c869cbdbc4b0c9d7efd402f937e5f6342157746a9daf40ae32307302"
     }
   }
 }

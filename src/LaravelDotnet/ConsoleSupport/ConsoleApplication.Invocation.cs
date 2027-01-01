@@ -1,0 +1,98 @@
+using System.Globalization;
+using LaravelDotnet.Support;
+
+namespace LaravelDotnet.ConsoleSupport;
+
+public sealed partial class ConsoleApplication
+{
+    private TextWriter? lastOutput;
+    private int invoking;
+
+    public ValueTask<int> CallAsync(string commandLine, IReadOnlyDictionary<string, object?>? parameters = null, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(commandLine);
+        if (parameters is { Count: > 0 }) return CallValuesAsync(commandLine, parameters, output, input, cancellationToken);
+        var tokens = ConsoleCommandLine.Tokenize(commandLine);
+        var name = tokens.FirstOrDefault(token => token.Length == 0 || token[0] != '-') ?? "";
+        return InvokeAsync(name, command => BindTokens(command, tokens), output, input, cancellationToken);
+    }
+    public ValueTask<int> CallTokensAsync(string name, IEnumerable<string> tokens, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default) =>
+        InvokeAsync(name, command => BindTokens(command, new[] { name }.Concat(tokens)), output, input, cancellationToken);
+    public ValueTask<int> CallValuesAsync(string name, IReadOnlyDictionary<string, object?> parameters, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default) =>
+        InvokeAsync(name, command => BindValues(command, name, parameters), output, input, cancellationToken);
+    public ValueTask<int> CallAsync(IConsoleCommand command, IReadOnlyDictionary<string, object?>? parameters = null, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        return CallValuesAsync(command.Definition.Name, parameters ?? new Dictionary<string, object?>(), output, input, cancellationToken);
+    }
+    public ValueTask<int> CallAsync<T>(IReadOnlyDictionary<string, object?>? parameters = null, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default) where T : class, IConsoleCommand
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        if (!typeNames.TryGetValue(typeof(T), out var name)) name = Create(typeof(T)).Definition.Name;
+        return CallValuesAsync(name, parameters ?? new Dictionary<string, object?>(), output, input, cancellationToken);
+    }
+
+    /// <summary>Fetches and clears buffered output; an unbuffered caller-owned writer returns no text.</summary>
+    public string Output()
+    {
+        if (lastOutput is not StringWriter buffer) return "";
+        var value = buffer.ToString(); buffer.GetStringBuilder().Clear(); return value;
+    }
+
+    private async ValueTask<int> InvokeAsync(string name, Func<IConsoleCommand, CommandInput> bind, TextWriter? output, TextReader? input, CancellationToken cancellationToken)
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        if (Interlocked.CompareExchange(ref invoking, 1, 0) != 0) throw new InvalidOperationException("This console application is already running a command.");
+        try
+        {
+            var command = Get(name);
+            lastOutput = output ?? new StringWriter(CultureInfo.InvariantCulture);
+            return await ExecuteAsync(command, bind(command), lastOutput, input ?? TextReader.Null, cancellationToken).ConfigureAwait(false);
+        }
+        finally { Volatile.Write(ref invoking, 0); }
+    }
+
+    internal ValueTask<int> RunResolvedAsync(Command command, IEnumerable<string> tokens, TextWriter output, TextReader input, CancellationToken cancellationToken, CommandInput? caller) =>
+        ExecuteAsync(command, Inherit(BindTokens(command, new[] { command.Definition.Name }.Concat(tokens)), caller), output, input, cancellationToken);
+    internal ValueTask<int> RunResolvedValuesAsync(Command command, IReadOnlyDictionary<string, object?> values, TextWriter output, TextReader input, CancellationToken cancellationToken, CommandInput? caller) =>
+        ExecuteAsync(command, Inherit(BindValues(command, command.Definition.Name, values), caller), output, input, cancellationToken);
+    internal ValueTask<int> CallNestedAsync(string name, IReadOnlyDictionary<string, object?> values, TextWriter output, TextReader input, CancellationToken cancellationToken, CommandInput caller)
+    {
+        var command = Get(name);
+        return ExecuteAsync(command, Inherit(BindValues(command, name, values), caller), output, input, cancellationToken);
+    }
+
+    private ValueTask<int> ExecuteAsync(IConsoleCommand command, CommandInput values, TextWriter output, TextReader input, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        Attach(command);
+        if (command is not Command) CommandInputBinder.Validate(values, command.Definition);
+        var quiet = values.TryOption("quiet", out var quietValue) && Arr.Truthy(quietValue);
+        var silent = values.TryOption("silent", out var silentValue) && Arr.Truthy(silentValue);
+        return command.ExecuteAsync(values, new CommandRunner(services, this, values), quiet || silent ? TextWriter.Null : output, input, cancellationToken);
+    }
+    private CommandInput BindTokens(IConsoleCommand command, IEnumerable<string> tokens) => CommandInputBinder.Bind(CombinedDefinition(command), tokens, false);
+    private CommandInput BindValues(IConsoleCommand command, string name, IReadOnlyDictionary<string, object?> parameters)
+    {
+        var values = new Dictionary<string, object?>(StringComparer.Ordinal) { ["0"] = name }; var next = 1;
+        foreach (var (key, value) in parameters) values[Arr.TryNumericKey(key, out _) ? (next++).ToString(CultureInfo.InvariantCulture) : key] = value;
+        return CommandInputBinder.BindValues(CombinedDefinition(command), values, false);
+    }
+    private CommandSignatureDefinition CombinedDefinition(IConsoleCommand command) =>
+        new(command.Definition.Name, Definition.Arguments.Concat(command.Definition.Arguments), command.Definition.Options.Concat(Definition.Options));
+
+    private static CommandInput Inherit(CommandInput input, CommandInput? caller)
+    {
+        if (caller is null) return input;
+        var definition = input.BoundDefinition!;
+        var parameters = new Dictionary<string, object?>(StringComparer.Ordinal);
+        foreach (var argument in definition.Arguments)
+            if (input.SuppliedArguments!.Contains(argument.Name) && input.TryArgument(argument.Name, out var value)) parameters[argument.Name] = value;
+        foreach (var option in definition.Options)
+            if (input.SuppliedOptions!.Contains(option.Name) && input.TryOption(option.Name, out var value)) parameters["--" + option.Name] = value;
+        var context = caller.Options();
+        foreach (var name in new[] { "ansi", "no-ansi", "no-interaction", "quiet", "verbose" })
+            if (!input.SuppliedOptions!.Contains(name) && context.TryGetValue(name, out var value) && Arr.Truthy(value)) parameters["--" + name] = value;
+        return CommandInputBinder.BindValues(definition, parameters, false);
+    }
+}

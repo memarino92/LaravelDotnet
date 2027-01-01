@@ -6,6 +6,12 @@ namespace LaravelDotnet.ConsoleSupport;
 /// <summary>Resolves commands within its host scope; supplied streams remain owned by the application.</summary>
 public sealed class CommandRunner(IServiceProvider services)
 {
+    private readonly ConsoleApplication? application;
+    private readonly CommandInput? caller;
+    internal IServiceProvider Services => services;
+    internal ConsoleApplication? Application => application;
+    internal CommandRunner ForCaller(CommandInput input) => application is null ? this : new CommandRunner(services, application, input);
+    internal CommandRunner(IServiceProvider services, ConsoleApplication application, CommandInput caller) : this(services) { this.application = application; this.caller = caller; }
     public ValueTask<int> RunAsync<T>(IEnumerable<string> tokens, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default) where T : Command =>
         RunResolvedAsync<T>(command => RunAsync(command, tokens, output, input, cancellationToken));
 
@@ -30,12 +36,14 @@ public sealed class CommandRunner(IServiceProvider services)
     public ValueTask<int> RunAsync(Command command, IEnumerable<string> tokens, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(command);
+        if (application is not null) return application.RunResolvedAsync(command, tokens, output ?? TextWriter.Null, input ?? TextReader.Null, cancellationToken, caller);
         return command.ExecuteAsync(CommandInputBinder.Bind(command.Definition, tokens, command is not IPromptsForMissingInput), this, output ?? TextWriter.Null, input ?? TextReader.Null, cancellationToken);
     }
 
     public ValueTask<int> RunValuesAsync(Command command, IReadOnlyDictionary<string, object?> values, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(command);
+        if (application is not null) return application.RunResolvedValuesAsync(command, values, output ?? TextWriter.Null, input ?? TextReader.Null, cancellationToken, caller);
         return command.ExecuteAsync(CommandInputBinder.BindValues(command.Definition, values, command is not IPromptsForMissingInput), this, output ?? TextWriter.Null, input ?? TextReader.Null, cancellationToken);
     }
 }
