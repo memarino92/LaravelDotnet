@@ -1,0 +1,27 @@
+# Queued model identifiers
+
+Direct queueable command fields and auto-properties containing `IQueueableEntity` or `IQueueableCollection` are captured as model identifiers. Snapshots retain class, ID, loaded relation names, connection name and custom collection class. Model attributes are reloaded at execution time.
+
+```csharp
+services.AddLaravelSyncQueue();
+services.AddLaravelQueuedModels((provider, name) =>
+    provider.GetRequiredService<MyWriteConnections>().Get(name));
+```
+
+The resolver returns an open application-owned write connection. The framework does not dispose it. Keep the service scope alive for execution. `ModelIdentifierRestorer` can also be constructed directly and passed to `QueueCommandSerializer`; otherwise service-aware snapshots resolve it from the handler scope. Unconfigured model restoration throws a clear exception. Managed snapshot bodies remain diagnostic, process-local representations, not a durable transport format.
+
+`Model` implements `IQueueableEntity`. Its default identity is the primary key and `ConnectionName` supplies the named connection. `GetQueueableRelations` includes loaded relationships with corresponding model methods and nested queueable relations, deduplicates paths and prevents recursion. Models using the explicit `BuildRelationship` API may override `IsQueueableRelation` to declare valid relationship names.
+
+`ModelCollection` implements `IQueueableCollection`. It preserves ID order and duplicates, intersects loaded relation names, and rejects mixed model types or connections. Custom collections derive from ModelCollection. Restored collections expose original numeric positions through `RestoredKeys`, including gaps left by deleted rows; normal CLR list indexing remains contiguous.
+
+Default restoration uses the primary key and includes soft-deleted models. A missing single model throws `ModelNotFoundException` with an empty ID list, matching native first-or-fail restoration. Collection restoration drops missing rows and reorders remaining models to requested queueable IDs. Override `Model.NewQueryForRestoration(connection, ids)` and `GetQueueableId` together for alternate keys. Return an `IModelRestorationQuery`, for example a `ModelRestorationQuery<T>` wrapping a configured model query.
+
+Relations reload through the model's existing `BuildRelationship` definitions. Repeated paths reuse loaded relationships. `[WithoutRelations]` applies to a command class, inherited class, field or auto-property. Ordinary arrays of models are not treated as a queueable collection; use ModelCollection. Nested ordinary objects retain managed graph-copy behavior.
+
+Chain snapshots support service-aware restoration. Re-capturing a command retains already captured immutable snapshots rather than copying live database resources. The queued handler applies existing missing-model deletion/failure, batch accounting and hidden unique-lock cleanup policies when database restoration fails.
+
+## Reference scope
+
+The pinned fixture runs four unchanged original ModelSerializationTest methods for empty collections, ordering, deleted rows and custom collection types. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
+
+The fixture explicitly inventories 19 remaining original methods. Morph-map aliases, pivot collection restoration, full native PHP serialization byte layout, model boot/initialization attributes and complete relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.

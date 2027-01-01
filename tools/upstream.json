@@ -2194,6 +2194,19 @@
         "illuminate/queue/Attributes/DebounceFor.php": "3da4c19069b24ba62f57f3b6030a40ebc8a26fa3bf55588628f88d8d79fc2140",
         "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d"
       }
+    },
+    "queued-model-identifiers": {
+      "reference": true,
+      "exporter": "export-queued-model-identifiers.php",
+      "files": {
+        "tests/Integration/Queue/ModelSerializationTest.php": "00c7bd77a851e9f9dbaea8b32d3f655782a72ab584c8174f3dfff7673f8a10f4"
+      },
+      "installedFiles": {
+        "illuminate/queue/SerializesAndRestoresModelIdentifiers.php": "56a39f6f1d0c823fc423066506ead6a5323342a39386a959e59326085be3f834",
+        "illuminate/contracts/Database/ModelIdentifier.php": "a45137810fcd05d877096f5aff17ab759b3232182cfb2c077ce8550e09e72d2e",
+        "illuminate/database/Eloquent/Collection.php": "faad7e947e4d7db85b63aa870eb5943b396b99dffd1b42c23f7b26434b1140e8",
+        "illuminate/database/Eloquent/Model.php": "6cc643f12225f160a2005735cb33a33ac248d6834cd396ae99cfd4d1e2b2d4b2"
+      }
     }
   }
 }

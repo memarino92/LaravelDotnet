@@ -24,7 +24,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
     {
         ArgumentNullException.ThrowIfNull(job); ArgumentNullException.ThrowIfNull(snapshot);
         object command;
-        try { command = snapshot.Restore(); }
+        try { command = snapshot is IServiceAwareQueueCommandSnapshot scoped ? scoped.Restore(services) : snapshot.Restore(); }
         catch (ModelNotFoundException error)
         {
             ReleaseUniqueViaContext(job);
@@ -79,7 +79,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         object command;
-        try { command = snapshot.Restore(); }
+        try { command = snapshot is IServiceAwareQueueCommandSnapshot scoped ? scoped.Restore(services) : snapshot.Restore(); }
         catch (ModelNotFoundException)
         {
             RecordMissingModelFailure(data ?? PayloadData(job), uuid ?? job?.Uuid ?? "", error);

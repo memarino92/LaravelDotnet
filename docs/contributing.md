@@ -242,3 +242,5 @@ Durable named callback tests reuse the eight native `batch-dispatch` function-ca
 `unique-job-locks` observes native UniqueLock acquisition/release against ArrayStore with a controlled clock. CLR replay covers duplicate, expiry and owner sequences; additional tests check attribute precedence and sync queue integration. See [unique job locks](unique-job-locks.md).
 
 `pending-dispatch` preserves all 16 original configuration tests. `debounce-locks` observes 12 native owner/expiry/max-wait sequences with a controlled clock. See [pending dispatch](pending-dispatch.md) for lifecycle adaptations and context boundaries.
+
+`queued-model-identifiers` executes four original ModelSerializationTest methods, ten native identity observations and three SQLite restoration observations. The other 19 original methods are inventoried explicitly. See [queued model identifiers](queued-model-identifiers.md) for CLR adaptations and remaining parity.
