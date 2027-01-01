@@ -3009,6 +3009,22 @@
         "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec"
       }
     },
+    "worker-signals": {
+      "reference": true,
+      "exporter": "export-worker-signals.php",
+      "files": {
+        "src/Illuminate/Queue/Worker.php": "e8c0d16e6efa93021d3fd34700b2c9ab65d22b3340a2b20d22be5ef398fd6090",
+        "src/Illuminate/Queue/Events/WorkerInterrupted.php": "10404c98a29d8922d067f5c441b5958c6c5cacbda6270440388fd06e7f014d7b",
+        "src/Illuminate/Queue/Events/WorkerPausing.php": "34737031df2797efbd0adaf8f8fa4976de7a153d4da3fb8f2e392c2eb0db231e",
+        "src/Illuminate/Queue/Events/WorkerResuming.php": "13599c81d6f7a114772c7f5c3c9073ab76a9f306a70e5dba1210a62496745db2"
+      },
+      "installedFiles": {
+        "illuminate/queue/Worker.php": "e8c0d16e6efa93021d3fd34700b2c9ab65d22b3340a2b20d22be5ef398fd6090",
+        "illuminate/queue/Events/WorkerInterrupted.php": "10404c98a29d8922d067f5c441b5958c6c5cacbda6270440388fd06e7f014d7b",
+        "illuminate/queue/Events/WorkerPausing.php": "34737031df2797efbd0adaf8f8fa4976de7a153d4da3fb8f2e392c2eb0db231e",
+        "illuminate/queue/Events/WorkerResuming.php": "13599c81d6f7a114772c7f5c3c9073ab76a9f306a70e5dba1210a62496745db2"
+      }
+    },
     "database-queue-unit": {
       "reference": true,
       "exporter": "export-database-queue-unit.php",

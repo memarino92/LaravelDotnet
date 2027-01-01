@@ -35,7 +35,10 @@ public partial class Worker
     public WorkerStopReason? LastStopReason { get; private set; }
     public async ValueTask<int> DaemonAsync(string connectionName, string queues, WorkerOptions? options = null, CancellationToken cancellationToken = default)
     {
+        using var interruption = BeginDaemonInterruption();
         options ??= new(); var lastRestart = RestartTimestamp(); var start = CurrentTime(); JobsProcessed = 0; LastJobProcessedAt = null; LastStopReason = null;
+        using var polling = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, interruption.Token);
+        var pollingToken = polling.Token;
         using var cancellation = cancellationToken.Register(() => { try { Interrupt(15, options, connectionName, queues); } catch (Exception error) { reporter.Report(error); } });
         events.DispatchEvent(new WorkerStarting(connectionName, queues, options));
         try
@@ -44,10 +47,10 @@ public partial class Worker
             {
                 if (cancellationToken.IsCancellationRequested || ShouldQuit) return Stop(0, options, LostConnection ? WorkerStopReason.LostConnection : WorkerStopReason.Interrupted, connectionName, queues);
                 QueueJob? job = null;
-                if (!DaemonShouldRun(options, connectionName, queues)) await SleepAsync(options.Sleep > 0 ? options.Sleep : 1, cancellationToken).ConfigureAwait(false);
+                if (!DaemonShouldRun(options, connectionName, queues)) await SleepAsync(options.Sleep > 0 ? options.Sleep : 1, pollingToken).ConfigureAwait(false);
                 else
                 {
-                    resetScope?.Invoke(); job = await GetNextJobAsync(connectionName, queues, cancellationToken).ConfigureAwait(false);
+                    resetScope?.Invoke(); job = await GetNextJobAsync(connectionName, queues, pollingToken).ConfigureAwait(false);
                     using var alarmCancellation = new CancellationTokenSource();
                     var alarm = WatchTimeoutAsync(connectionName, queues, job, options, alarmCancellation.Token);
                     try
@@ -55,9 +58,9 @@ public partial class Worker
                         if (job is not null)
                         {
                             JobsProcessed++; await RunJobAsync(connectionName, job, options).ConfigureAwait(false); LastJobProcessedAt = CurrentTime();
-                            if (options.Rest > 0) await SleepAsync(options.Rest, cancellationToken).ConfigureAwait(false);
+                            if (options.Rest > 0) await SleepAsync(options.Rest, pollingToken).ConfigureAwait(false);
                         }
-                        else { events.DispatchEvent(new WorkerIdle(connectionName, queues, options)); await SleepAsync(options.Sleep, cancellationToken).ConfigureAwait(false); }
+                        else { events.DispatchEvent(new WorkerIdle(connectionName, queues, options)); await SleepAsync(options.Sleep, pollingToken).ConfigureAwait(false); }
                     }
                     finally
                     {
@@ -70,7 +73,7 @@ public partial class Worker
                 await Task.Yield();
             }
         }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { return Stop(0, options, LostConnection ? WorkerStopReason.LostConnection : WorkerStopReason.Interrupted, connectionName, queues); }
+        catch (OperationCanceledException) when (pollingToken.IsCancellationRequested) { return Stop(0, options, LostConnection ? WorkerStopReason.LostConnection : WorkerStopReason.Interrupted, connectionName, queues); }
     }
     protected virtual bool DaemonShouldRun(WorkerOptions options, string connectionName, string queues) =>
         (options.Force || !(isDownForMaintenance?.Invoke() ?? false)) && !Paused && events.UntilEvent(new Looping(connectionName, queues, options)) is not false;
