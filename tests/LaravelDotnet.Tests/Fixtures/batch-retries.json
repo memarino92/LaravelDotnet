@@ -1,0 +1,323 @@
+{
+    "reference": "All three unchanged RetryBatchCommandTest methods plus seven native command policy observations. Application constructor bypasses bootstrap; only child command invocation is an explicit configured boundary. Original assertions and strict repository/mutex expectations execute before duration/padding normalization.",
+    "cases": [
+        {
+            "source": "testItFailsWhenTheBatchCannotBeFound",
+            "runs": [
+                {
+                    "ids": [
+                        "missing-batch-id"
+                    ],
+                    "isolated": false,
+                    "output": "\n   INFO  Pushing failed batch jobs back onto the queue.  \n\r\n   ERROR  Unable to find a batch with ID [missing-batch-id].  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": [
+                [
+                    "find",
+                    "missing-batch-id",
+                    null
+                ]
+            ],
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "contains",
+                    "Unable to find a batch with ID [missing-batch-id]."
+                ]
+            ]
+        },
+        {
+            "source": "testItFailsWhenTheBatchHasNoFailedJobs",
+            "runs": [
+                {
+                    "ids": [
+                        "batch-id"
+                    ],
+                    "isolated": false,
+                    "output": "\n   INFO  Pushing failed batch jobs back onto the queue.  \n\r\n   ERROR  The batch with ID [batch-id] does not contain any failed jobs.  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": [
+                [
+                    "find",
+                    "batch-id",
+                    []
+                ]
+            ],
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "contains",
+                    "The batch with ID [batch-id] does not contain any failed jobs."
+                ],
+                [
+                    "notContains",
+                    "Pushing failed queue jobs of the batch"
+                ]
+            ]
+        },
+        {
+            "source": "testItCanBeRunInIsolation",
+            "runs": [
+                {
+                    "ids": [
+                        "batch-id"
+                    ],
+                    "isolated": true,
+                    "output": "\n   INFO  Pushing failed batch jobs back onto the queue.  \n\r\n   ERROR  Unable to find a batch with ID [batch-id].  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": [
+                [
+                    "create",
+                    "batch-id"
+                ],
+                [
+                    "find",
+                    "batch-id",
+                    null
+                ],
+                [
+                    "forget",
+                    "batch-id"
+                ]
+            ],
+            "assertions": [
+                [
+                    "same",
+                    1
+                ]
+            ]
+        }
+    ],
+    "policies": [
+        {
+            "name": "success",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "isolated": false,
+                    "output": "\n   INFO  Pushing failed batch jobs back onto the queue.  \n\r\n   INFO  Pushing failed queue jobs of the batch [batch] back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                [
+                    "find",
+                    "batch",
+                    [
+                        "job-1",
+                        "job-2"
+                    ]
+                ],
+                [
+                    "child",
+                    "queue:retry",
+                    {
+                        "id": "job-1"
+                    }
+                ],
+                [
+                    "child",
+                    "queue:retry",
+                    {
+                        "id": "job-2"
+                    }
+                ]
+            ]
+        },
+        {
+            "name": "child-failure",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "isolated": false,
+                    "output": "\n   INFO  Pushing failed batch jobs back onto the queue.  \n\r\n   INFO  Pushing failed queue jobs of the batch [batch] back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                [
+                    "find",
+                    "batch",
+                    [
+                        "job-1",
+                        "job-2"
+                    ]
+                ],
+                [
+                    "child",
+                    "queue:retry",
+                    {
+                        "id": "job-1"
+                    }
+                ],
+                [
+                    "child",
+                    "queue:retry",
+                    {
+                        "id": "job-2"
+                    }
+                ]
+            ]
+        },
+        {
+            "name": "mixed-batches",
+            "runs": [
+                {
+                    "ids": [
+                        "missing",
+                        "batch",
+                        "batch",
+                        "",
+                        "0"
+                    ],
+                    "isolated": false,
+                    "output": "\n   INFO  Pushing failed batch jobs back onto the queue.  \n\r\n   ERROR  Unable to find a batch with ID [missing].  \n\r\n   INFO  Pushing failed queue jobs of the batch [batch] back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": [
+                [
+                    "find",
+                    "missing",
+                    null
+                ],
+                [
+                    "find",
+                    "batch",
+                    [
+                        "job-1",
+                        "job-2"
+                    ]
+                ],
+                [
+                    "child",
+                    "queue:retry",
+                    {
+                        "id": "job-1"
+                    }
+                ],
+                [
+                    "child",
+                    "queue:retry",
+                    {
+                        "id": "job-2"
+                    }
+                ]
+            ]
+        },
+        {
+            "name": "contended",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "isolated": true,
+                    "output": "The [queue:retry-batch] command is already running.\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                [
+                    "create",
+                    "batch"
+                ]
+            ]
+        },
+        {
+            "name": "contended-exit",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "isolated": "12",
+                    "output": "The [queue:retry-batch] command is already running.\r\n",
+                    "exitCode": 12,
+                    "error": null
+                }
+            ],
+            "calls": [
+                [
+                    "create",
+                    "batch"
+                ]
+            ]
+        },
+        {
+            "name": "child-error",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "isolated": true,
+                    "output": "\n   INFO  Pushing failed batch jobs back onto the queue.  \n\r\n   INFO  Pushing failed queue jobs of the batch [batch] back onto the queue.  \n\r\n  job-1 ... <duration> FAIL\r\n",
+                    "exitCode": null,
+                    "error": "child retry failed"
+                }
+            ],
+            "calls": [
+                [
+                    "create",
+                    "batch"
+                ],
+                [
+                    "find",
+                    "batch",
+                    [
+                        "job-1",
+                        "job-2"
+                    ]
+                ],
+                [
+                    "child",
+                    "queue:retry",
+                    {
+                        "id": "job-1"
+                    }
+                ],
+                [
+                    "forget",
+                    "batch"
+                ]
+            ]
+        },
+        {
+            "name": "empty-selection",
+            "runs": [
+                {
+                    "ids": [],
+                    "isolated": false,
+                    "output": "",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": []
+        }
+    ]
+}
