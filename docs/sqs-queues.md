@@ -1,5 +1,7 @@
 # SQS queues
 
+Generated payloads retain `delay`: null for immediate submissions, or the resolved seconds for delayed submissions, including delayed bulk commands. Workers use it as retry backoff when `backoff` is absent or null. Explicit backoff values, including zero, take precedence. Raw submissions retain the supplied body.
+
 The SQS driver uses an application-owned AWS SDK client and the existing bus, durable codec and worker. Its fixtures execute all 62 unchanged methods from the pinned `QueueSqsQueueTest` and all ten methods from `QueueSqsJobTest`. [AWS credential caching](aws-credential-cache.md) covers the 15 original connector cases. Broader subsystem parity remains further port work.
 
 Register an application-owned AWS SDK `IAmazonSQS` client and a durable command schema:

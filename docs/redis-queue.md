@@ -1,5 +1,7 @@
 # Redis queue transport
 
+Generated payloads retain `delay`: null for immediate submissions, or the resolved seconds for delayed submissions, including delayed bulk commands. Workers use this value as retry backoff when `backoff` is absent or null; an explicit zero backoff takes precedence. Raw submissions preserve the supplied payload unchanged.
+
 `AddLaravelRedisQueue` registers a scoped Redis transport over an application-owned StackExchange.Redis multiplexer and explicitly registered durable command schemas.
 
 The pinned `redis-queue` reference suite now executes all 14 original queue key/cluster-discovery methods and all three original Redis job methods unchanged, including the scan-prefix regression with the real PhpRedis extension. Strict service-boundary adapters verify configured arguments and call counts. Four native metadata observations cover attempts, missing attempts and IDs, and preservation of the exact reserved body. CLR tests replay all 17 original methods.

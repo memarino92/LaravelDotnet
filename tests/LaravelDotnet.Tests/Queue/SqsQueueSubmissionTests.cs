@@ -10,6 +10,53 @@ namespace LaravelDotnet.Tests.Queue;
 
 public class SqsQueueSubmissionTests
 {
+    [Fact]
+    public void BulkPayloadRetainsEachCommandsDelay()
+    {
+        using var handler = new SqsQueueTests.ScriptedHandler(); using var client = SqsQueueTests.Client(handler);
+        var queue = new SqsQueue(client, "emails", codec: Codec());
+        handler.ReplyFactory = (_, request) => JsonSerializer.Serialize(new
+        {
+            Successful = request["Entries"]!.AsArray().Select(entry => new
+            {
+                Id = entry!["Id"]!.GetValue<string>(), MessageId = "message-" + entry["Id"]!.GetValue<string>(),
+                MD5OfMessageBody = Convert.ToHexStringLower(System.Security.Cryptography.MD5.HashData(System.Text.Encoding.UTF8.GetBytes(entry["MessageBody"]!.GetValue<string>())))
+            }).ToArray()
+        });
+        queue.BulkCommands([new Command(), new Command().WithDelay(6)]);
+        var entries = Assert.Single(handler.Requests).Body["Entries"]!.AsArray();
+        using var immediate = JsonDocument.Parse(entries[0]!["MessageBody"]!.GetValue<string>());
+        using var delayed = JsonDocument.Parse(entries[1]!["MessageBody"]!.GetValue<string>());
+        Assert.Equal(JsonValueKind.Null, immediate.RootElement.GetProperty("delay").ValueKind);
+        Assert.Equal(6, delayed.RootElement.GetProperty("delay").GetInt64());
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void SubmissionRetainsPayloadDelayForWorkerBackoff(bool command)
+    {
+        using var handler = new SqsQueueTests.ScriptedHandler(); using var client = SqsQueueTests.Client(handler);
+        var clock = new Clock(); var queue = new SqsQueue(client, "emails", codec: Codec(), clock: clock);
+        object?[] delays = [null, 0, 5, clock.GetUtcNow().AddSeconds(12), TimeSpan.FromSeconds(9)];
+        long?[] expected = [null, 0, 5, 12, 9];
+        for (var index = 0; index < delays.Length; index++)
+        {
+            handler.Replies.Enqueue("{\"MessageId\":\"id\"}");
+            if (command)
+            {
+                if (delays[index] is { } delay) queue.LaterCommand(delay, new Command()); else queue.PushCommand(new Command());
+            }
+            else if (delays[index] is { } delay) queue.Later(delay, "handler"); else queue.Push("handler");
+            var body = handler.Requests[index].Body["MessageBody"]!.GetValue<string>();
+            using var payload = JsonDocument.Parse(body);
+            var value = payload.RootElement.GetProperty("delay");
+            Assert.Equal(expected[index], value.ValueKind == JsonValueKind.Null ? (long?)null : value.GetInt64());
+            var job = new SqsJob(queue, new() { Body = body }, "emails", "sqs", null, new());
+            Assert.Equal(expected[index], job.Backoff);
+        }
+    }
+
     internal static bool IsReferenceCase(string source) => source.StartsWith("testPushProperly", StringComparison.Ordinal) || source.StartsWith("testDelayedPush", StringComparison.Ordinal) || source.StartsWith("testPendingDispatch", StringComparison.Ordinal) || source.StartsWith("testDelayedPendingDispatch", StringComparison.Ordinal) || source == "testJobObjectCanBeSerializedOntoSqsFifoQueueWithDeduplicator";
     public static IEnumerable<object[]> Cases()
     {

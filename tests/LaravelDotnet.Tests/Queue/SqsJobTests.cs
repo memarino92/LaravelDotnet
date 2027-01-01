@@ -10,6 +10,20 @@ namespace LaravelDotnet.Tests.Queue;
 
 public class SqsJobTests
 {
+    [Theory]
+    [InlineData("{\"delay\":7}", 7L)]
+    [InlineData("{\"backoff\":null,\"delay\":7}", 7L)]
+    [InlineData("{\"backoff\":0,\"delay\":7}", 0L)]
+    [InlineData("{\"backoff\":\"2,4\",\"delay\":7}", "2,4")]
+    [InlineData("{}", null)]
+    public void BackoffUsesNullCoalescingDelayFallback(string body, object? expected)
+    {
+        using var handler = new SqsQueueTests.ScriptedHandler(); using var client = SqsQueueTests.Client(handler);
+        var queue = new SqsQueue(client, "emails");
+        var job = new SqsJob(queue, new() { Body = body }, "emails", "sqs", null, new());
+        Assert.Equal(expected, job.Backoff);
+    }
+
     public static IEnumerable<object[]> Cases()
     {
         using var fixture = Fixture(); foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetProperty("assertions").GetRawText()];
