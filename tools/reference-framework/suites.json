@@ -92,6 +92,9 @@
       "symfony/console/Input/ArgvInput.php": "7b416a42b15f052e27f3ccd977449a78bc910390c7317325597b23742e7fdafe",
       "symfony/console/Input/ArrayInput.php": "b2b1853ed27908717f239f82990f9ca4f6f7d8b1ccdf3fb441743fdbc7869ab0",
       "symfony/console/Command/HelpCommand.php": "6855b70946436614aa4c333f77333982cab442d6709d4d90152e9e96686e99dc",
+      "symfony/console/Descriptor/MarkdownDescriptor.php": "0235a3e9396633993ee2433cee6c7ccb430660dcbc88dd4d9e46f48516f2fd9e",
+      "symfony/console/Descriptor/XmlDescriptor.php": "b3d5114916b2a5981f1bc36e02bea14e2036842c6507347ab59cd4dd4ca7db75",
+      "symfony/console/Descriptor/JsonDescriptor.php": "e76a81226da2ecb77e9b6d578e467fd20ca82b1828c95f69dffc899780e045a6",
       "symfony/console/Descriptor/TextDescriptor.php": "755c08680120509c88bcbdce469a5cd44765a4f15036abe66914a12b37e2877c",
       "symfony/console/Helper/DescriptorHelper.php": "be7c0087f4b019952b39b43437deeba76b1f217cf28dcb252a35631ac3cf22c2",
       "symfony/console/Helper/CommandInvocation.php": "46630c08c869cbdbc4b0c9d7efd402f937e5f6342157746a9daf40ae32307302"

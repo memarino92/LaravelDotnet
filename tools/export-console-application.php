@@ -90,4 +90,27 @@ foreach ([false,true] as $raw) {
     $line=$application->call('help --format=txt --no-interaction --env=testing'.($raw ? ' --raw' : ''));
     $help[]=['raw'=>$raw,'status'=>$status,'output'=>$text,'secondFetch'=>$empty,'lineStatus'=>$line,'lineOutput'=>str_replace("\r\n","\n",$application->output())];
 }
-file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$descriptorHelp=[];
+$sample=new class extends \Illuminate\Console\Command {
+    protected $name='sample:describe';
+    protected $description="Unicode café / 日本語 😀\nsecond line";
+    protected $aliases=['sample:alias'];
+    protected $help='Run %command.invocation% with <info>care</info>.';
+    protected function getArguments() { return [
+        ['name', \Symfony\Component\Console\Input\InputArgument::OPTIONAL, "A name\nwith whitespace", 'café/path'],
+        ['tags', \Symfony\Component\Console\Input\InputArgument::OPTIONAL | \Symfony\Component\Console\Input\InputArgument::IS_ARRAY, 'Tags', ['one', '日本語']],
+    ]; }
+    protected function getOptions() { return [
+        ['path','p',\Symfony\Component\Console\Input\InputOption::VALUE_REQUIRED,'A path','C:\\temp/path'],
+        ['mode',null,\Symfony\Component\Console\Input\InputOption::VALUE_OPTIONAL,'Mode','fast'],
+        ['feature',null,\Symfony\Component\Console\Input\InputOption::VALUE_NEGATABLE,'Feature',true],
+    ]; }
+};
+$application->add($sample);
+foreach (['json','md','xml'] as $format) foreach (['help','sample:describe'] as $target) foreach ([false,true] as $hidden) {
+    $parameters=['command_name'=>$target,'--format'=>$format];
+    if ($hidden) $parameters['--show-hidden-options']=true;
+    $status=$application->call('help',$parameters);
+    $descriptorHelp[]=['format'=>$format,'command'=>$target,'hidden'=>$hidden,'status'=>$status,'output'=>$application->output()];
+}
+file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

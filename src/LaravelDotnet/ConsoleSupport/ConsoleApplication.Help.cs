@@ -13,7 +13,7 @@ public sealed partial class ConsoleApplication
 
     private string DescribeText(IConsoleCommand command, bool raw, bool showHidden)
     {
-        var options = command.Definition.Options.Concat(Definition.Options).GroupBy(option => option.Name, StringComparer.Ordinal).Select(group => group.Last()).Where(option => showHidden || !option.IsHidden).ToArray();
+        var options = DescriptorOptions(command, showHidden);
         var arguments = command.Definition.Arguments;
         var text = new StringBuilder();
         string Plain(string value) => raw ? new Stringable(value).StripTags().ToString() : Styles.Replace(value, "").Replace("\\<", "<", StringComparison.Ordinal);
@@ -58,11 +58,17 @@ public sealed partial class ConsoleApplication
     }
     private static int OptionWidth(CommandOptionDefinition option) => checked(1 + Math.Max((int)UnicodeTextWidth.Measure(option.Shortcut ?? ""), 1) + 4 + (int)UnicodeTextWidth.Measure(option.Name) +
         (option.IsNegatable ? 6 + (int)UnicodeTextWidth.Measure(option.Name) : option.AcceptsValue ? 1 + (int)UnicodeTextWidth.Measure(option.Name) + (option.IsValueOptional ? 2 : 0) : 0));
-    private static string Synopsis(IConsoleCommand command)
+    private static string Synopsis(IConsoleCommand command, bool shortForm = true)
     {
         var elements = new List<string> { command.Definition.Name }; var tail = "";
-        if (command.Definition.Options.Count > 0) elements.Add("[options]");
-        if (command.Definition.Options.Count > 0 && command.Definition.Arguments.Count > 0) elements.Add("[--]");
+        if (shortForm && command.Definition.Options.Count > 0) elements.Add("[options]");
+        else if (!shortForm)
+            foreach (var option in command.Definition.Options.Where(option => !option.IsHidden))
+            {
+                var value = option.AcceptsValue ? " " + (option.IsValueOptional ? "[" : "") + option.Name.ToUpperInvariant() + (option.IsValueOptional ? "]" : "") : "";
+                elements.Add("[" + (option.Shortcut is null ? "" : "-" + option.Shortcut + "|") + "--" + option.Name + value + (option.IsNegatable ? "|--no-" + option.Name : "") + "]");
+            }
+        if ((shortForm ? command.Definition.Options.Count > 0 : command.Definition.Options.Any(option => !option.IsHidden)) && command.Definition.Arguments.Count > 0) elements.Add("[--]");
         foreach (var argument in command.Definition.Arguments)
         {
             var value = "<" + argument.Name + ">" + (argument.IsArray ? "..." : "");
@@ -96,8 +102,8 @@ public sealed partial class ConsoleApplication
             {
                 var target = application.Get(Input().String("command_name").ToString());
                 var format = Input().String("format").ToString();
-                if (format != "txt") throw new NotSupportedException($"Console descriptor format \"{format}\" is not implemented yet.");
-                Output.Write(application.DescribeText(target, Arr.Truthy(Option("raw")), Arr.Truthy(Option("show-hidden-options"))));
+                var hidden = Arr.Truthy(Option("show-hidden-options"));
+                Output.Write(format switch { "txt" => application.DescribeText(target, Arr.Truthy(Option("raw")), hidden), "json" => application.DescribeJson(target, hidden), "md" => application.DescribeMarkdown(target, hidden), "xml" => application.DescribeXml(target, hidden), _ => throw new ArgumentException($"Unsupported format \"{format}\".") });
                 return ValueTask.FromResult(0);
             }
             throw new NotSupportedException($"The {key} builtin handler is still being ported.");
