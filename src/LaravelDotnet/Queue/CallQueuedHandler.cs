@@ -59,14 +59,15 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
             if (handler is IInteractsWithQueue handlerContext) handlerContext.Job = job;
             return await AwaitResult(bus.DispatchNow(value, handler)).ConfigureAwait(false);
         };
-        var stages = Middleware(command).ToArray();
-        for (var index = stages.Length - 1; index >= 0; index--)
+        job.SetRunningCommand(command);
+        try
         {
-            var stage = stages[index]; var next = pipeline;
-            pipeline = value => InvokeStage(stage, value, next);
+            var stages = Middleware(command).ToArray();
+            for (var index = stages.Length - 1; index >= 0; index--) { var stage = stages[index]; var next = pipeline; pipeline = value => InvokeStage(stage, value, next); }
+            try { await pipeline(command).ConfigureAwait(false); }
+            finally { if (!released && untilProcessing && !job.IsReleased && CanRelease()) ReleaseUnique(); }
         }
-        try { await pipeline(command).ConfigureAwait(false); }
-        finally { if (!released && untilProcessing && !job.IsReleased && CanRelease()) ReleaseUnique(); }
+        finally { await job.ClearRunningCommandAsync().ConfigureAwait(false); }
         if (!job.IsReleased && !untilProcessing) ReleaseUnique();
         if (!job.HasFailed && !job.IsReleased)
         {

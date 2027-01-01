@@ -1,8 +1,6 @@
 {
-    "reference": "Original single-iteration worker tests and original native event/exception fakes; exception types normalized after assertions",
+    "reference": "Original worker methods and native event/exception fakes; handler getter double uses production getter and verifies one call; exceptions normalized after assertions",
     "remainingMethods": [
-        "testInterruptibleJobIsNotifiedOnSignal",
-        "testJobInterruptedEventIsDispatchedForInterruptibleJobs",
         "testInterruptibleJobIsNotifiedWhenTheJobTimesOut",
         "testTimeoutIsStillHandledWhenNotifyingTheJobFails"
     ],
@@ -709,6 +707,30 @@
                     true
                 ]
             ]
+        },
+        {
+            "source": "testInterruptibleJobIsNotifiedOnSignal",
+            "assertions": [
+                [
+                    "same",
+                    15
+                ]
+            ],
+            "phase": "interruption"
+        },
+        {
+            "source": "testJobInterruptedEventIsDispatchedForInterruptibleJobs",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ],
+            "phase": "interruption"
         }
     ],
     "lostConnectionPatterns": [

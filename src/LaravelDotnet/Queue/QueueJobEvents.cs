@@ -12,6 +12,7 @@ public sealed record JobQueued(string? ConnectionName, string? Queue, long Id, o
 public sealed record JobProcessing(string? ConnectionName, QueueJob Job);
 public sealed record JobPopping(string? ConnectionName, string Queue);
 public sealed record JobPopped(string? ConnectionName, QueueJob Job);
+public sealed record JobInterrupted(string? ConnectionName, QueueJob Job, int Signal);
 public sealed record JobReleased(string? ConnectionName, QueueJob Job);
 public sealed record JobReleasedAfterException(string? ConnectionName, QueueJob Job, int Backoff, Exception Exception);
 public sealed record WorkerQueuePaused(string? ConnectionName, string Queue);

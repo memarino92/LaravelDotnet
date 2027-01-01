@@ -2308,7 +2308,10 @@
         "illuminate/queue/WorkerStopReason.php": "2f67b22bdf76aec3f9add5d23a02e0d3ff6a6c9dd0489e1007b43fa8b1c8af79",
         "illuminate/queue/Events/WorkerStarting.php": "f35ac009c411b2c2f4254d2ca42953f2c9fd5cdc69de7f0cfacf0f5750c3f46d",
         "illuminate/queue/Events/WorkerIdle.php": "ad7d1e0a265654217182b7fc4722059051018606deb3fb90669672404c65091b",
-        "illuminate/queue/Events/WorkerStopping.php": "a3b92b00a8353c35463d7bdb80641044a12e78de9ccbfdaff971866e21cf85bb"
+        "illuminate/queue/Events/WorkerStopping.php": "a3b92b00a8353c35463d7bdb80641044a12e78de9ccbfdaff971866e21cf85bb",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/contracts/Queue/Interruptible.php": "9368f2537658e54d460815022c3328d3443f4e4acca6c3bfd578e8314dae8d5d",
+        "illuminate/queue/Events/JobInterrupted.php": "9e23483e733966eedb874236871271eb335eed0e9237809d50b8077c05536b80"
       }
     }
   }
