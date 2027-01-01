@@ -15,6 +15,7 @@ public static class QueueManagerServiceExtensions
         services.Configure<QueueManagerOptions>(options =>
         {
             options.Connectors.TryAdd("sync", (provider, settings) => SyncQueueServiceExtensions.CreateQueue(provider, LaravelDotnet.Support.Arr.Truthy(settings.GetValueOrDefault("after_commit"))));
+            options.Connectors.TryAdd("null", (provider, _) => new NullQueue(provider.GetService<TimeProvider>()));
             if (!options.Connections.ContainsKey("sync")) options.ConfigureConnection("sync", "sync");
         });
         if (configure is not null) services.Configure(configure);

@@ -2,6 +2,8 @@
 
 Register the queue manager and default sync driver with `services.AddLaravelQueues()`. QueueManager and its resolved connection cache are scoped. Resolve QueueManager to select a connection, or IQueue to forward Push/Later/Bulk to the scope's default connection. Registration preserves an existing IQueue service and an explicitly configured BusOptions.QueueResolver.
 
+The built-in `null` driver discards submissions. Select `options.DefaultConnection = "null"`, resolve `manager.Connection("null")`, or configure a named connection with driver `"null"`. See [null queue transport](null-queue.md).
+
 For database queues:
 
 ```csharp

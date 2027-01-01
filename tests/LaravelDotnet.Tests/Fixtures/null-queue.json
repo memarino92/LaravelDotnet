@@ -1,0 +1,29 @@
+{
+    "reference": "Production native NullConnector/NullQueue observations, not original unit-test methods; forbidden capture/clone/execute and payload hooks remain untouched",
+    "observed": {
+        "connection": "disabled",
+        "push": null,
+        "later": null,
+        "pushOn": null,
+        "laterOn": null,
+        "raw": null,
+        "bulk": null,
+        "pop": null,
+        "size": 0,
+        "pendingSize": 0,
+        "delayedSize": 0,
+        "reservedSize": 0,
+        "totalSize": 0,
+        "totalPendingSize": 0,
+        "totalDelayedSize": 0,
+        "totalReservedSize": 0,
+        "creationTimeOfOldestPendingJob": null,
+        "pendingJobs": [],
+        "delayedJobs": [],
+        "reservedJobs": [],
+        "allPendingJobs": [],
+        "allDelayedJobs": [],
+        "allReservedJobs": [],
+        "payloadHooks": 0
+    }
+}
