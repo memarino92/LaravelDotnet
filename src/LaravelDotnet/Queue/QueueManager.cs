@@ -28,7 +28,7 @@ public sealed class QueueManagerOptions
 }
 
 /// <summary>Resolves named connections lazily within an application service scope.</summary>
-public sealed class QueueManager : IQueue
+public sealed partial class QueueManager : IQueue
 {
     private readonly IServiceProvider services;
     private readonly EventDispatcher? events;

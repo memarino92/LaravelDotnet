@@ -2272,6 +2272,23 @@
         "illuminate/queue/Connectors/SyncConnector.php": "a8b753f0a7c32b97f9a931882d8602667acc03253ab1151280d46f799916db81",
         "illuminate/queue/Connectors/DatabaseConnector.php": "2cf68c1340c23a60ccac6751c7c5e2d07a0eac3531193d3c7e5eba60ef0a6c88"
       }
+    },
+    "queue-pause-resume": {
+      "reference": true,
+      "exporter": "export-queue-pause-resume.php",
+      "files": {
+        "tests/Queue/QueuePauseResumeTest.php": "b524ee7cba166ba57b9ffe008329b568a01d1208ca2a1a2ef6f0c3e13d16c127"
+      },
+      "installedFiles": {
+        "illuminate/queue/QueueManager.php": "78365cabf033cee037d55dbe7b45ff0aa5c13ccff25f8154345d3d08bc7f3188",
+        "illuminate/queue/Console/Concerns/ParsesQueue.php": "c7aa1ca0a9c5c59e32ba2d033d045ae04443d3ae8cc28cb182e9440fb245ca29",
+        "illuminate/queue/Events/QueuePaused.php": "186b914e10a6dde62b4aeea7df5c6b382e3dea641e7dc2d8718f21d6b3138a5f",
+        "illuminate/queue/Events/QueueResumed.php": "4d9ae79c52931b08b62089892e0e73f4e254307a187f3a87aca9941afafdc1e7",
+        "illuminate/queue/Events/QueuesPaused.php": "42836664b6d6d8c48578e2d5ae99ac0c3581761b91bcb7c3c1cf03db51150fba",
+        "illuminate/queue/Events/QueuesResumed.php": "0ed7c470a360f48cd928f7be027e8065c29aaeaf701f3c836c5823225f0c6d3b",
+        "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d"
+      }
     }
   }
 }

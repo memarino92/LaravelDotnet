@@ -1,0 +1,339 @@
+{
+    "reference": "All original pause/resume methods; native cache-factory test-double boundary replaced by a real single-repository Factory implementation",
+    "remainingMethods": [],
+    "cases": [
+        {
+            "source": "testPauseQueueWithConnection",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testPauseQueueWithTTL",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testPauseQueueIndefinitely",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testResumeQueue",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testPausingQueueOnOneConnectionDoesNotAffectAnother",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testPausingDifferentQueuesOnSameConnection",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testResumingOnlyAffectsSpecificQueue",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testPauseDispatchesQueuePausedEvent",
+            "assertions": [
+                [
+                    "instance",
+                    "QueuePaused"
+                ],
+                [
+                    "same",
+                    "redis"
+                ],
+                [
+                    "same",
+                    "default"
+                ],
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testPauseForDispatchesQueuePausedEventWithTTL",
+            "assertions": [
+                [
+                    "instance",
+                    "QueuePaused"
+                ],
+                [
+                    "same",
+                    "redis"
+                ],
+                [
+                    "same",
+                    "emails"
+                ],
+                [
+                    "same",
+                    60
+                ]
+            ]
+        },
+        {
+            "source": "testResumeDispatchesQueueResumedEvent",
+            "assertions": [
+                [
+                    "instance",
+                    "QueueResumed"
+                ],
+                [
+                    "same",
+                    "database"
+                ],
+                [
+                    "same",
+                    "notifications"
+                ]
+            ]
+        },
+        {
+            "source": "testGetPausedQueues",
+            "assertions": [
+                [
+                    "same",
+                    []
+                ],
+                [
+                    "same",
+                    [
+                        "emails",
+                        "notifications"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testPauseAllPausesEveryQueueAndResumeAllResumesThem",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    [
+                        "default",
+                        "emails"
+                    ]
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    []
+                ]
+            ]
+        },
+        {
+            "source": "testPauseChecksDoNotBatchTheGlobalKeyWithQueueKeys",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    []
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    [
+                        "default"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testPauseAllDispatchesQueuesPausedEvent",
+            "assertions": [
+                [
+                    "instance",
+                    "QueuesPaused"
+                ]
+            ]
+        },
+        {
+            "source": "testParsingQueueString",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "redis",
+                        "default"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "redis",
+                        "emails"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "database",
+                        "notifications"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "redis",
+                        "foo:bar"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testEnumsAreAccepted",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testEnumsAreAcceptedWhenCheckingIfAQueueIsPaused",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        }
+    ],
+    "parsing": [
+        {
+            "argument": "0",
+            "result": [
+                "redis",
+                "default"
+            ]
+        },
+        {
+            "argument": "redis:0",
+            "result": [
+                "redis",
+                "default"
+            ]
+        },
+        {
+            "argument": ":emails",
+            "result": [
+                "",
+                "emails"
+            ]
+        },
+        {
+            "argument": ":",
+            "result": [
+                "",
+                "default"
+            ]
+        },
+        {
+            "argument": "redis:",
+            "result": [
+                "redis",
+                "default"
+            ]
+        },
+        {
+            "argument": " emails ",
+            "result": [
+                "redis",
+                " emails "
+            ]
+        }
+    ]
+}
