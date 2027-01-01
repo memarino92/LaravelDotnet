@@ -60,11 +60,10 @@ static async Task RunPackagedSignalWorkerAsync(string mode)
     events.Listen<LaravelDotnet.Queue.Events.WorkerStopping>(value => Console.WriteLine("stop:" + value.Reason));
     if (mode == "job") queue.PushCommand(new PackagedSignalCommand());
     else events.Listen<LaravelDotnet.Queue.Events.WorkerIdle>(_ => Console.WriteLine("ready:idle"));
-    var options = new WorkerOptions { Sleep = 120, Timeout = 0, Memory = 0 };
-    using var signals = worker.ListenForSignals("database", "default", options);
-    if (mode == "disposed") { signals.Dispose(); Console.WriteLine("ready:disposed"); await Task.Delay(TimeSpan.FromSeconds(20)); throw new Exception("A disposed signal handler suppressed native termination."); }
+    var options = new QueueWorkCommandOptions { Connection = "database", Queue = "default", Sleep = 120, Timeout = 0, Memory = 0, Quiet = true, ListenForSignals = true };
+    if (mode == "disposed") { using var signals = worker.ListenForSignals("database", "default", options); signals.Dispose(); Console.WriteLine("ready:disposed"); await Task.Delay(TimeSpan.FromSeconds(20)); throw new Exception("A disposed signal handler suppressed native termination."); }
     using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15));
-    if (await worker.DaemonAsync("database", "default", options, cancellation.Token) != 0 || worker.LastStopReason != WorkerStopReason.Interrupted || queue.Size() != 0)
+    if (await provider.GetRequiredService<QueueWorkCommand>().ExecuteAsync(options, cancellationToken: cancellation.Token) != 0 || worker.LastStopReason != WorkerStopReason.Interrupted || queue.Size() != 0)
         throw new Exception("The packaged signal worker lost graceful stopping or acknowledgement.");
 }
 static async Task VerifyPackagedWorkerSignalsAsync()
@@ -137,6 +136,7 @@ static async Task VerifyPackagedQueueCommitPolicyAsync()
 {
     VerifyPackagedQueueExceptions();
     await VerifyPackagedWorkerSignalsAsync();
+    await VerifyPackagedQueueWorkCommandAsync();
     VerifyPackagedDatabaseUnitContracts();
     using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open(); var trace = new List<string>();
     using var services = new ServiceCollection().AddSingleton(trace).AddLaravelDatabaseQueue(_ => database,
@@ -160,6 +160,57 @@ static async Task VerifyPackagedQueueCommitPolicyAsync()
 static ServiceProvider PackagedProcessListenerServices(Microsoft.Data.Sqlite.SqliteConnection connection)
     => new ServiceCollection().AddLaravelDatabaseQueue(_ => connection,
         _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedProcessListenerCommand>("process-listener")).BuildServiceProvider(validateScopes: true);
+static ServiceProvider PackagedWorkCommandServices(Microsoft.Data.Sqlite.SqliteConnection connection)
+    => new ServiceCollection().AddLaravelDatabaseQueue(_ => connection,
+        _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedWorkCommandItem>("work-command")).BuildServiceProvider(validateScopes: true);
+if (args.Length == 3 && args[0] == "--queue-work-child")
+{
+    using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); database.Open();
+    using var services = PackagedWorkCommandServices(database); using var scope = services.CreateScope(); var provider = scope.ServiceProvider;
+    var worker = provider.GetRequiredService<Worker>(); worker.FlushStickyConnections = args[2] == "daemon";
+    var options = QueueWorkCommandOptions.FromOptions(new Dictionary<string, object?> {
+        ["connection"] = "database", ["--queue"] = "command queue", ["--name"] = "packaged-work-command", ["--once"] = args[2] == "once",
+        ["--stop-when-empty"] = true, ["--sleep"] = "0", ["--timeout"] = "0", ["--memory"] = "0", ["--json"] = true });
+    if (await provider.GetRequiredService<QueueWorkCommand>().ExecuteAsync(options) != 0 || worker.Name != "packaged-work-command") throw new Exception("Packaged command dispatch lost its exit status or worker name.");
+    if (LaravelDotnet.Database.DatabaseConnectionState.HasModifiedRecords(database) != (args[2] == "once")) throw new Exception("Packaged command lost opt-in scoped modification-state reset.");
+    return;
+}
+static async Task VerifyPackagedQueueWorkCommandAsync()
+{
+    var databasePath = Path.GetTempFileName(); var tracePath = Path.GetTempFileName();
+    try
+    {
+        using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + databasePath + ";Pooling=False"); database.Open();
+        using var services = PackagedWorkCommandServices(database); using var scope = services.CreateScope(); var provider = scope.ServiceProvider;
+        var queue = (DatabaseQueue)provider.GetRequiredService<QueueManager>().Connection(); queue.CreateRepository();
+        queue.PushCommand(new PackagedWorkCommandItem { TracePath = tracePath, Message = "first" }, "command queue");
+        queue.PushCommand(new PackagedWorkCommandItem { TracePath = tracePath, Message = "second" }, "command queue");
+        foreach (var mode in new[] { "once", "daemon" })
+        {
+            var stdout = new System.Text.StringBuilder(); var stderr = new System.Text.StringBuilder();
+            var process = new QueueListenerProcess("dotnet", [System.Reflection.Assembly.GetExecutingAssembly().Location, "--queue-work-child", databasePath, mode], AppContext.BaseDirectory, TimeSpan.FromSeconds(15));
+            var status = await process.RunAsync(value => (value.Stream == QueueListenerOutputStream.StandardOutput ? stdout : stderr).Append(value.Data));
+            if (status != 0) throw new Exception("Fresh packaged queue work command failed: " + stderr);
+            var logs = stdout.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(value => System.Text.Json.JsonDocument.Parse(value)).ToArray();
+            try
+            {
+                if (!logs.Select(value => value.RootElement.GetProperty("status").GetString()).SequenceEqual(mode == "once" ? new[] { "starting", "success" } : new[] { "starting", "success", "stopped" }))
+                    throw new Exception("Packaged command output lost one-job/daemon lifecycle states.");
+                if (logs.Any(value => value.RootElement.GetProperty("connection").GetString() != "database" || value.RootElement.GetProperty("queue").GetString() != "command queue" || !value.RootElement.GetProperty("timestamp").TryGetDateTimeOffset(out _)))
+                    throw new Exception("Packaged command output lost connection, queue or timestamp fields.");
+                if (mode == "daemon" && (logs[^1].RootElement.GetProperty("reason").GetString() != "empty" || logs[^1].RootElement.GetProperty("exit_code").GetInt32() != 0))
+                    throw new Exception("Packaged command output lost its stop reason or exit code.");
+            }
+            finally { foreach (var log in logs) log.Dispose(); }
+            if (queue.Size("command queue") != (mode == "once" ? 1 : 0)) throw new Exception("Packaged one-job/daemon dispatch acknowledged the wrong number of jobs.");
+        }
+        var trace = File.ReadAllLines(tracePath).Select(value => value.Split('|')).ToArray();
+        if (!trace.Select(value => value[1]).SequenceEqual(new[] { "first", "second" }) || trace.Any(value => int.Parse(value[0], System.Globalization.CultureInfo.InvariantCulture) == Environment.ProcessId || value[2] != "packaged-work-command"))
+            throw new Exception("Packaged command lost fresh-process restoration, ordered delivery or worker naming.");
+        Console.WriteLine("Verified fresh packaged queue work commands for one-job/daemon delivery, JSON output, naming, scoped state reset and acknowledgement.");
+    }
+    finally { File.Delete(databasePath); File.Delete(tracePath); }
+}
 if (args.Length > 2 && args[0] == "--listener-worker")
 {
     Console.OutputEncoding = new System.Text.UTF8Encoding(false);
@@ -1213,6 +1264,12 @@ sealed class PackagedProcessListenerCommand : IShouldQueue
     public string TracePath { get; set; } = "";
     public string Message { get; set; } = "";
     public void Handle() => File.WriteAllText(TracePath, Environment.ProcessId + "|" + Message);
+}
+sealed class PackagedWorkCommandItem
+{
+    public string TracePath { get; set; } = "";
+    public string Message { get; set; } = "";
+    public void Handle(Worker worker) => File.AppendAllText(TracePath, Environment.ProcessId + "|" + Message + "|" + worker.Name + Environment.NewLine);
 }
 sealed class PackagedCommitContractCommand : Queueable, IShouldQueueAfterCommit
 {

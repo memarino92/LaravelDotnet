@@ -27,6 +27,10 @@ public partial class Worker
     public bool ShouldQuit { get => shouldQuit; set => shouldQuit = value; }
     public bool Paused { get => paused; set => paused = value; }
     public bool Restartable { get; set; } = true;
+    public bool FlushStickyConnections { get; set; }
+    private DatabaseConnectionRegistry? databaseConnections;
+    public Worker SetDatabaseConnections(DatabaseConnectionRegistry connections)
+    { databaseConnections = connections ?? throw new ArgumentNullException(nameof(connections)); return this; }
     public bool StopOnLostConnection { get; set; } = true;
     public bool LostConnection { get; private set; }
     public int MemoryExceededExitCode { get; set; } = 12;
@@ -50,7 +54,9 @@ public partial class Worker
                 if (!DaemonShouldRun(options, connectionName, queues)) await SleepAsync(options.Sleep > 0 ? options.Sleep : 1, pollingToken).ConfigureAwait(false);
                 else
                 {
-                    resetScope?.Invoke(); job = await GetNextJobAsync(connectionName, queues, pollingToken).ConfigureAwait(false);
+                    resetScope?.Invoke();
+                    if (FlushStickyConnections) databaseConnections?.ForgetRecordModificationState();
+                    job = await GetNextJobAsync(connectionName, queues, pollingToken).ConfigureAwait(false);
                     using var alarmCancellation = new CancellationTokenSource();
                     var alarm = WatchTimeoutAsync(connectionName, queues, job, options, alarmCancellation.Token);
                     try
