@@ -40,6 +40,7 @@ public sealed partial class RegisteredQueueCommandCodec : IQueueCommandCodec
             for (var index = info.Properties.Count - 1; index >= 0; index--)
                 if (info.Properties[index].AttributeProvider is PropertyInfo { DeclaringType: { } owner, Name: nameof(Queueable.Chained) or nameof(Queueable.ChainCatchCallbacks) or nameof(Queueable.Deduplicator) } && owner == typeof(Queueable)) info.Properties.RemoveAt(index);
         });
+        QueueJson.ConfigureStrings(configuration);
         configuration.MakeReadOnly(populateMissingResolver: true);
         return RegisterSchema<T>(alias, value => JsonSerializer.SerializeToElement(value, configuration), value => value.Deserialize<T>(configuration) ?? throw new InvalidOperationException("The command JSON decoded to null."), true);
     }
@@ -51,7 +52,7 @@ public sealed partial class RegisteredQueueCommandCodec : IQueueCommandCodec
         lock (gate) schema = types.GetValueOrDefault(command.GetType()) ?? (command is ChainedBatch ? chainedBatchSchema : throw new InvalidOperationException("No durable schema is registered for " + command.GetType().FullName + "."));
         if (schema.Json && command is IDurableQueueCallbackCommand callbacks) callbacks.ValidateDurableCallbacks();
         if (schema.Json && command is Queueable queueable && command is not IDurableQueueCallbackCommand) EncodeDeduplicator(queueable.Deduplicator, true);
-        var body = JsonSerializer.Serialize(new { format = "laraveldotnet-command-v1", alias = schema.Alias, data = schema.Write(command, depth), queueable = command is Queueable options ? CaptureQueueable(options, depth, schema.Json) : null });
+        var body = QueueJson.SerializeCommand(new { format = "laraveldotnet-command-v1", alias = schema.Alias, data = schema.Write(command, depth), queueable = command is Queueable options ? CaptureQueueable(options, depth, schema.Json) : null });
         return new Snapshot(this, schema, body);
     }
     public IQueueCommandSnapshot Decode(string body)

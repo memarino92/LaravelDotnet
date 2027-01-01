@@ -68,7 +68,7 @@ public partial class SyncQueue(IServiceProvider services, bool dispatchAfterComm
     private object? Execute(object command, string? requestedQueue)
     {
         var (payload, snapshot, handler) = CreatePayload(command, requestedQueue);
-        var raw = JsonSerializer.Serialize(payload, new JsonSerializerOptions { IncludeFields = true });
+        var raw = QueueJson.Serialize(payload, requestedQueue ?? "sync", includeFields: true);
         var body = (Dictionary<string, object?>)JsonData.Decode(raw)!;
         QueueJob? job = null;
         job = new QueueJob(body, raw, ConnectionName, error =>
@@ -160,7 +160,7 @@ public partial class SyncQueue(IServiceProvider services, bool dispatchAfterComm
         IQueueCommandSnapshot? snapshot = null;
         if (handler is null)
         {
-            snapshot = commandSerializer.Capture(command);
+            snapshot = QueueJson.Capture(commandSerializer, command, payload, queue ?? "sync");
             var values = payload["data"] as Dictionary<string, object?> ?? (payload["data"] is IReadOnlyDictionary<string, object?> map ? new(map) : throw new ArgumentException("Object queue payload data must be a dictionary."));
             values.Remove("commandEncrypted");
             if (QueueCommandEncryption.ShouldEncrypt(command) && services.GetService<LaravelDotnet.Encryption.IEncrypter>() is { } encryption)

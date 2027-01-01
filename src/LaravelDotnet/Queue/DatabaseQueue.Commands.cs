@@ -71,7 +71,7 @@ public partial class DatabaseQueue
             ["data"] = data, ["createdAt"] = time.GetUtcNow().ToUnixTimeSeconds() };
         if (services?.GetService<QueueDispatchContext>() is { } context) payload["hiddenContext"] = context.CaptureHidden();
         QueuePayloadHooks.Apply(ConnectionName, name, payload);
-        var snapshot = serializer.Capture(command);
+        var snapshot = QueueJson.Capture(serializer, command, payload, name);
         if (payload["data"] is not IReadOnlyDictionary<string, object?> hookedData) throw new ArgumentException("Object queue payload data must be a dictionary.");
         var encoded = new Dictionary<string, object?>(hookedData) { ["commandName"] = type.FullName, ["command"] = snapshot.Body };
         // Keep arbitrary application codec bodies valid; the explicit flag avoids guessing their format.
@@ -81,7 +81,7 @@ public partial class DatabaseQueue
             encoded["command"] = encryption.Encrypt(snapshot.Body); encoded["commandEncrypted"] = true;
         }
         payload["data"] = encoded; payload["delay"] = delay is null ? null : SecondsUntil(delay);
-        return JsonSerializer.Serialize(payload);
+        return QueueJson.Serialize(payload, name);
     }
     private string? FormatBackoff(object? value) => value is null ? null : string.Join(",", (value is System.Collections.IEnumerable values && value is not string ? values.Cast<object?>() : [value])
         .Select(item => item is DateTime or DateTimeOffset ? SecondsUntil(item).ToString(System.Globalization.CultureInfo.InvariantCulture) : LaravelDotnet.Support.DataString.Read(item, false)));
