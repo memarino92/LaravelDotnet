@@ -50,7 +50,7 @@ public sealed class PhpBatchOptionsSerializer : IBatchOptionsSerializer
 }
 
 /// <summary>Durable SQLite batch metadata and atomic job counters over an application-owned connection.</summary>
-public sealed class SqliteBatchRepository : IPrunableBatchRepository
+public sealed class SqliteBatchRepository : IPrunableBatchRepository, IPrunableBatchHistory
 {
     private DbConnection connection;
     private readonly IServiceProvider? services;

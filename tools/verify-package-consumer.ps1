@@ -101,6 +101,12 @@ if (args.Length == 0)
     if (failureMaintenance.Flush(new FailedJobFlushOptions { Prohibited = true }) != 0 || retryFailures.Find(maintenanceFlushId) is null) throw new Exception("Packaged flush prohibition did not preserve stored failures.");
     if (failureMaintenance.Prune(24) != 0 || retryFailures.Find(maintenanceFlushId) is null) throw new Exception("Packaged pruning did not retain a fresh failure.");
     if (failureMaintenance.Flush(new FailedJobFlushOptions { Hours = 0, Queue = "maintenance" }) != 0 || retryFailures.Find(maintenanceFlushId) is not null) throw new Exception("Packaged failed-job flushing did not apply the queue filter.");
+    using (var ageBatchHistory = retryDatabase.CreateCommand())
+    {
+        ageBatchHistory.CommandText = "UPDATE job_batches SET created_at=created_at-172800, finished_at=finished_at-172800 WHERE id=@id";
+        ageBatchHistory.Parameters.AddWithValue("@id", retryBatch.Id); ageBatchHistory.ExecuteNonQuery();
+    }
+    if (retryProvider.GetRequiredService<BatchHistoryPruner>().Prune(new BatchPruningOptions { Hours = 24 }) != 0 || retryBatches.Find(retryBatch.Id) is not null) throw new Exception("Packaged batch-history pruning did not remove old finished metadata.");
     var credentialStore = new LaravelDotnet.Cache.CacheRepository(new LaravelDotnet.Cache.ArrayCacheStore()); var credentialSource = new PackagedCredentialProvider();
     var credentialConnector = SqsConnector.ForRepositories(_ => credentialStore, (_, _) => Task.FromResult<Amazon.Runtime.AWSCredentials>(credentialSource));
     var credentialSelection = credentialConnector.ResolveCredentials(new SqsCredentialOptions { CacheEnabled = true, Region = "us-east-1" }) ?? throw new Exception("A packaged cached provider was not selected.");

@@ -17,6 +17,7 @@ public static class BatchServiceCollectionExtensions
         services.TryAddSingleton<IBatchCallbackRegistry>(provider => provider.GetRequiredService<BatchCallbackRegistry>());
         services.TryAddScoped(provider => new EventDispatcher(provider));
         services.TryAddScoped<IBatchLookup>(provider => provider.GetRequiredService<IBatchRepository>());
+        services.TryAddScoped(provider => new BatchHistoryPruner(provider.GetRequiredService<IBatchRepository>(), provider.GetService<TimeProvider>()));
         services.TryAddScoped<BatchTermination>();
         services.TryAddScoped<IBatchTermination>(provider => provider.GetRequiredService<BatchTermination>());
         return services;
