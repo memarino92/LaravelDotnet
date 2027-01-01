@@ -107,6 +107,21 @@ static async Task VerifyPackagedWorkerSignalsAsync()
     Console.WriteLine("Verified real Unix worker pause/resume, three graceful signals, active-job acknowledgement, idle wakeup and signal unregistration in isolated package consumers.");
 }
 if (args.Length == 2 && args[0] == "--worker-signal-child") { await RunPackagedSignalWorkerAsync(args[1]); return; }
+static void VerifyPackagedConsoleSignatures()
+{
+    var signature = LaravelDotnet.ConsoleSupport.CommandSignatureParser.Parse("mail:send {users?* : Recipient names} {--Q|queue=default} {--tag=*first, second} {--force}");
+    if (signature.Name != "mail:send" || signature.Arguments.Count != 1 || signature.Arguments[0].Name != "users" || signature.Arguments[0].IsRequired || !signature.Arguments[0].IsArray || signature.Arguments[0].Description != "Recipient names")
+        throw new Exception("Packaged command signature lost argument metadata.");
+    var queue = signature.Options[0]; var tags = signature.Options[1]; var force = signature.Options[2];
+    if (queue.Name != "queue" || queue.Shortcut != "Q" || !queue.IsValueOptional || queue.IsValueRequired || !Equals(queue.DefaultValue, "default") ||
+        tags.DefaultValue is not IReadOnlyList<string> values || !values.SequenceEqual(new[] { "first", "second" }) || force.AcceptsValue || !Equals(force.DefaultValue, false))
+        throw new Exception("Packaged command signature lost option modes, shortcuts or defaults.");
+    var empty = LaravelDotnet.ConsoleSupport.CommandSignatureParser.Parse("sample {argument= : Description} {--option=}");
+    if (empty.Arguments[0].Name != "argument=" || !empty.Arguments[0].IsRequired || empty.Arguments[0].DefaultValue is not null || empty.Options[0].DefaultValue is not null)
+        throw new Exception("Packaged command signature changed native empty-default behavior.");
+    try { LaravelDotnet.ConsoleSupport.CommandSignatureParser.Parse(" \t\n\r\v\f"); throw new Exception("Packaged signature accepted a missing command name."); }
+    catch (ArgumentException error) { if (error.Message != "Unable to determine command name from signature.") throw; }
+}
 static void VerifyPackagedDatabaseUnitContracts()
 {
     using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open();
@@ -135,6 +150,7 @@ static void VerifyPackagedQueueExceptions()
 static async Task VerifyPackagedQueueCommitPolicyAsync()
 {
     VerifyPackagedQueueExceptions();
+    VerifyPackagedConsoleSignatures();
     await VerifyPackagedWorkerSignalsAsync();
     await VerifyPackagedQueueWorkCommandAsync();
     VerifyPackagedDatabaseUnitContracts();
