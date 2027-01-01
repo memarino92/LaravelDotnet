@@ -1,8 +1,6 @@
 {
-    "reference": "Original failed-job provider tests with real native SQLite; exception strings normalized after exact assertions",
-    "remainingMethods": [
-        "testNonIntegerFailedJobIdsAreCastToStrings"
-    ],
+    "reference": "All original failed-job provider tests; real SQLite except the Stringable-ID case with verified read/resolver expectations and production conditional/ordering logic; exception strings normalized after exact assertions",
+    "remainingMethods": [],
     "cases": [
         {
             "kind": "numeric",
@@ -23,6 +21,19 @@
                         3,
                         2,
                         1
+                    ]
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testNonIntegerFailedJobIdsAreCastToStrings",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "4",
+                        3
                     ]
                 ]
             ]
