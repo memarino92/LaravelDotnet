@@ -1,5 +1,5 @@
 {
-    "reference": "Both original QueueExceptionTest methods run unchanged, exercising genuine Laravel factories and strict message/job-identity assertions. Job normalization happens only after those assertions pass. Four native production observations additionally record factory subtype preservation and timeout/max-attempts family relationships, including subclasses. No backend Redis connection is created.",
+    "reference": "Both original QueueExceptionTest methods run unchanged, exercising genuine Laravel factories and strict message/job-identity assertions. Job normalization happens only after those assertions pass. Five native production observations additionally record factory subtype preservation, timeout/max-attempts family relationships and restoration of the supplied job after a custom constructor replaces it. No backend Redis connection is created.",
     "cases": [
         {
             "source": "test_it_can_create_timeout_exception_for_job",
@@ -64,6 +64,14 @@
             "sameJob": true,
             "maxFamily": true,
             "timeoutFamily": true
+        },
+        {
+            "kind": "overwriteJob",
+            "class": "NativeOverwriteJob",
+            "message": "App\\Jobs\\UnderlyingJob has been attempted too many times.",
+            "sameJob": true,
+            "maxFamily": true,
+            "timeoutFamily": false
         }
     ]
 }

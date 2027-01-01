@@ -46,8 +46,21 @@ using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+static void VerifyPackagedQueueExceptions()
+{
+    var job = new PackagedExceptionJob(); var attempts = MaxAttemptsExceededException.ForJob(job); var timeout = TimeoutExceededException.ForJob(job);
+    if (attempts.Message != "packaged-job has been attempted too many times." || timeout.Message != "packaged-job has timed out." || !ReferenceEquals(attempts.Job, job) || !ReferenceEquals(timeout.Job, job))
+        throw new Exception("Packaged queue exception factories lost their message or job identity.");
+    if (timeout is not MaxAttemptsExceededException || MaxAttemptsExceededException.ForJob<PackagedCustomAttemptsException>(job).GetType() != typeof(PackagedCustomAttemptsException) ||
+        TimeoutExceededException.ForJob<PackagedCustomTimeoutException>(job).GetType() != typeof(PackagedCustomTimeoutException)) throw new Exception("Packaged queue exception families or typed factories changed.");
+    using var services = new ServiceCollection().AddLaravelQueues().BuildServiceProvider(); using var scope = services.CreateScope();
+    var worker = scope.ServiceProvider.GetRequiredService<Worker>(); worker.KillOnTimeout = false;
+    try { worker.HandleJobTimeout("sync", "default", job, new() { Timeout = 0 }); throw new Exception("A non-killing packaged timeout was not thrown."); }
+    catch (TimeoutExceededException error) { if (error is not MaxAttemptsExceededException || !ReferenceEquals(job, error.Job) || !job.HasFailed) throw new Exception("The packaged timeout lost worker failure/family behavior."); }
+}
 static async Task VerifyPackagedQueueCommitPolicyAsync()
 {
+    VerifyPackagedQueueExceptions();
     using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open(); var trace = new List<string>();
     using var services = new ServiceCollection().AddSingleton(trace).AddLaravelDatabaseQueue(_ => database,
         _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedCommitContractCommand>("commit-contract"), afterCommit: true).BuildServiceProvider(validateScopes: true);
@@ -1116,6 +1129,9 @@ sealed class PackagedCommitContractCommand : Queueable, IShouldQueueAfterCommit
     public string Message { get; set; } = "";
     public void Handle(List<string> trace) => trace.Add(Message);
 }
+sealed class PackagedExceptionJob : QueueJob { public override string ResolveName() => "packaged-job"; public override bool ShouldFailOnTimeout => true; }
+sealed class PackagedCustomAttemptsException(QueueJob job) : MaxAttemptsExceededException(job);
+sealed class PackagedCustomTimeoutException(QueueJob job) : TimeoutExceededException(job);
 [RetryFor(minutes: 10)] sealed class PackagedRetriedCommand : Queueable, IShouldQueue { public void Handle(List<string> trace) => trace.Add("retried"); }
 sealed class PackagedBatchRetriedCommand : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue
 {

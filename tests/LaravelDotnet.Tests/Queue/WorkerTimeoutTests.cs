@@ -31,6 +31,7 @@ public class WorkerTimeoutTests
         using var services = new ServiceCollection().BuildServiceProvider(); var events = new EventDispatcher(); var worker = new TestWorker(services, events, new Reporter()) { KillOnTimeout = false }; var job = new Job(new Command(), fail: true); JobTimedOut? emitted = null; events.Listen<JobTimedOut>(value => emitted = value);
         var error = Assert.Throws<TimeoutExceededException>(() => worker.HandleJobTimeout("default", "queue", job, new WorkerOptions { Timeout = 9 })); Assert.Same(job, error.Job); Assert.True(job.HasFailed); Assert.Same(job, emitted!.Job); Assert.Equal(7, emitted.Timeout); Assert.Null(worker.LastStopReason);
         Assert.Equal(9, Worker.TimeoutForJob(null, new WorkerOptions { Timeout = 9 }));
+        Assert.IsAssignableFrom<MaxAttemptsExceededException>(error);
     }
     private sealed class Reporter : IQueueExceptionReporter { public List<Exception> Errors = []; public void Report(Exception error) => Errors.Add(error); }
     private sealed class Command : IInterruptible { public int? Signal; public bool Throw; public void Interrupted(int signal) { if (Throw) throw new Exception("Failed to interrupt."); Signal = signal; } }

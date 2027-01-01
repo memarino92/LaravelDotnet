@@ -3,8 +3,6 @@ using LaravelDotnet.Support;
 
 namespace LaravelDotnet.Queue;
 
-public sealed class TimeoutExceededException(QueueJob job) : Exception(job.ResolveName() + " has timed out.")
-{ public QueueJob Job { get; } = job; }
 
 public partial class Worker
 {
@@ -31,7 +29,7 @@ public partial class Worker
         if (job is not null)
         {
             try { NotifyJobOfSignal(14); } catch (Exception error) { reporter.Report(error); }
-            var exceeded = new TimeoutExceededException(job);
+            var exceeded = TimeoutExceededException.ForJob(job);
             var until = job.RetryUntil; var maximum = job.MaxTries ?? options.MaxTries;
             if (until is not null and not 0 ? until.Value <= time.GetUtcNow().ToUnixTimeSeconds() : maximum > 0 && job.Attempts >= maximum) job.Fail(exceeded);
             CountException(job, exceeded);

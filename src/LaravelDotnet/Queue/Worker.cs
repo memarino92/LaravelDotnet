@@ -22,8 +22,6 @@ public class WorkerOptions
     public int Timeout { get; set; } = 60;
 }
 public interface IQueueExceptionRetryPolicy { bool ShouldStopRetries(Exception error); }
-public sealed class MaxAttemptsExceededException(QueueJob job) : Exception(job.ResolveName() + " has been attempted too many times.")
-{ public QueueJob Job { get; } = job; }
 
 /// <summary>Runs individual polling iterations and executes queue jobs with Laravel retry policy.</summary>
 public partial class Worker(IServiceProvider services, QueueManager manager, EventDispatcher events, IQueueExceptionReporter reporter, TimeProvider? clock = null,
@@ -80,7 +78,7 @@ public partial class Worker(IServiceProvider services, QueueManager manager, Eve
         {
             events.DispatchEvent(new JobProcessing(connectionName, job));
             var maxTries = job.MaxTries ?? options.MaxTries; var until = job.RetryUntil; var now = time.GetUtcNow().ToUnixTimeSeconds();
-            if (until is not null and not 0 ? now > until.Value : maxTries != 0 && job.Attempts > maxTries) { var exceeded = new MaxAttemptsExceededException(job); job.Fail(exceeded); throw exceeded; }
+            if (until is not null and not 0 ? now > until.Value : maxTries != 0 && job.Attempts > maxTries) { var exceeded = MaxAttemptsExceededException.ForJob(job); job.Fail(exceeded); throw exceeded; }
             CheckPreviousCrash(job);
             if (job.IsDeleted) { events.DispatchEvent(new JobProcessed(connectionName, job)); return; }
             var started = time.GetTimestamp();
@@ -120,7 +118,7 @@ public partial class Worker(IServiceProvider services, QueueManager manager, Eve
     {
         if (cache is null || !Arr.Truthy(job.Payload.GetValueOrDefault("countCrashesAsExceptions")) || job.Uuid is null || job.MaxExceptions is null) return;
         if (cache.Add("job-processing:" + job.Uuid, true, TimeSpan.FromDays(1))) return;
-        var error = new MaxAttemptsExceededException(job); CountException(job, error); if (job.HasFailed) throw error;
+        var error = MaxAttemptsExceededException.ForJob(job); CountException(job, error); if (job.HasFailed) throw error;
     }
     private void CountException(QueueJob job, Exception error)
     {
