@@ -2,6 +2,7 @@ using System.Data.Common;
 using System.Globalization;
 using System.Text.Json;
 using LaravelDotnet.Database;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Queue;
 
@@ -10,6 +11,7 @@ public sealed record DatabaseJobRecord(long Id, string Queue, string Payload, in
 public partial class DatabaseQueue
 {
     public string? ConnectionName { get; set; }
+    QueueJob? IQueueConsumer.Pop(string? queue) => Pop(queue);
     public long PushRaw(string payload, string? queue = null) => InsertPayload(GetQueue(queue), payload, 0, 0, ActiveTransaction);
     public int Clear(string? queue = null) => ForQueue(queue).Delete(database, transaction: ActiveTransaction);
     public DatabaseJob? Pop(string? queue = null)
@@ -63,12 +65,26 @@ public partial class DatabaseQueue
 public sealed class DatabaseJob : QueueJob
 {
     private readonly DatabaseQueue database;
+    private IServiceProvider? executionServices;
     internal DatabaseJob(DatabaseQueue database, DatabaseJobRecord record, string? connection, Action<Events.JobFailed> dispatchFailed)
         : base(new(), record.Payload, connection, _ => { }, dispatchFailed) { this.database = database; Record = record; }
     public DatabaseJobRecord Record { get; }
     public override string Id => Record.Id.ToString(CultureInfo.InvariantCulture);
     public override string Queue => Record.Queue;
     public override int Attempts => Record.Attempts;
+    internal override void PrepareForExecution(IServiceProvider services) => executionServices = services;
+    public override ValueTask FireAsync(IServiceProvider services)
+    {
+        executionServices = services;
+        return DatabaseQueue.IsObjectCommand(this) ? new CallQueuedHandler(services).CallAsync(this, database.RestoreCommand(this)) : services.GetRequiredService<QueueHandlerRegistry>().FireAsync(this, services);
+    }
+    protected override void OnFailed(Exception? error)
+    {
+        if (executionServices is not { } provider) return;
+        var context = SynchronizationContext.Current;
+        try { SynchronizationContext.SetSynchronizationContext(null); (DatabaseQueue.IsObjectCommand(this) ? new CallQueuedHandler(provider).FailedAsync(database.RestoreCommand(this), error, this) : provider.GetRequiredService<QueueHandlerRegistry>().FailedAsync(this, error, provider)).AsTask().GetAwaiter().GetResult(); }
+        finally { SynchronizationContext.SetSynchronizationContext(context); }
+    }
     public override object? Backoff => Payload.GetValueOrDefault("backoff") ?? Payload.GetValueOrDefault("delay");
     public override Dictionary<string, object?> Payload
     {

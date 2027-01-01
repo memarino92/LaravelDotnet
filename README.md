@@ -77,6 +77,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Durable command schemas](docs/durable-queue-commands.md) | Persist registered CLR commands and restore them in a fresh process |
 | [Queue connections](docs/queue-connections.md) | Resolve scoped named queues, register database drivers and monitor job duration |
 | [Queue pausing](docs/queue-pausing.md) | Control individual/global pause signals, lifetimes and lifecycle events |
+| [Queue worker](docs/queue-worker.md) | Poll queues, execute object/named jobs and apply retry/failure policy |
 | [Pending dispatch](docs/pending-dispatch.md) | Deterministic dispatch lifetime, uniqueness, debounce and hidden queue context |
 | [Unique job locks](docs/unique-job-locks.md) | Acquire owner-aware command leases, expiry and safe release |
 | [Pending chains](docs/pending-chains.md) | Build, conditionally dispatch, prepend and append chains with queue defaults |

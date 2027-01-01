@@ -21,6 +21,7 @@ public static class SyncQueueServiceExtensions
         services.TryAddScoped(provider => new QueueFailureListener(provider, provider.GetRequiredService<EventDispatcher>()));
         services.TryAddScoped<QueueDispatchContext>();
         services.TryAddScoped<CallQueuedHandler>();
+        services.TryAddSingleton<QueueHandlerRegistry>();
         services.TryAddSingleton<IQueueCommandSerializer, QueueCommandSerializer>();
         services.TryAddScoped<QueueTransactions>();
         services.TryAddScoped<IQueueTransactions>(provider => provider.GetRequiredService<QueueTransactions>());

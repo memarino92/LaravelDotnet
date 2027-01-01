@@ -201,9 +201,11 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         if (!registeredQueueManager.IsPaused("database", "emails") || registeredQueueManager.IsPaused("database", "default") || !registeredQueueManager.GetPausedQueues("database", new[] { "default", "emails" }).SequenceEqual(new[] { "emails" })) throw new Exception("Packaged queue pause state lost global/individual isolation.");
         registeredQueueManager.Resume("database", "emails"); if (registeredQueueManager.IsPaused("database", "emails") || registeredQueueManager.ParseQueue("database:foo:bar") != ("database", "foo:bar")) throw new Exception("Packaged queue resume or parsing failed.");
         registeredQueueScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedDurableCommand { Message = "registered" });
-        var registeredJob = registeredDatabaseQueue.Pop() ?? throw new Exception("Packaged registered database queue did not receive bus dispatch.");
-        await registeredQueueScope.ServiceProvider.GetRequiredService<CallQueuedHandler>().CallAsync(registeredJob, registeredDatabaseQueue.RestoreCommand(registeredJob));
+        var registeredJob = await registeredQueueScope.ServiceProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 }) ?? throw new Exception("Packaged worker did not receive bus dispatch.");
         if (PackagedDurableCommand.Observed != "registered" || registeredDatabaseQueue.TotalSize() != 0 || !ReferenceEquals(registeredDatabaseQueue, registeredQueueManager.Connection())) throw new Exception("Packaged queue registration lost handling or connection caching.");
+        registeredQueueScope.ServiceProvider.GetRequiredService<QueueHandlerRegistry>().Register<PackagedNamedWorkerHandler>("packaged-mail"); registeredDatabaseQueue.Push("packaged-mail", new { value = "named" });
+        await registeredQueueScope.ServiceProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
+        if (PackagedNamedWorkerHandler.Observed != "named" || registeredDatabaseQueue.TotalSize() != 0) throw new Exception("Packaged named worker handler failed.");
         var failedId = failedJobs.Log("sync", "sync", "{\"uuid\":\"packaged-failure\"}", new InvalidOperationException("package failure"));
         if (!Equals(failedId, "packaged-failure") || failedJobs.Find(failedId)?.Queue != "sync" || failedJobs.Count() != 1 || !failedJobs.Forget(failedId) || failedJobs.Count() != 0) throw new Exception("Packaged failed-job storage lost UUID persistence or deletion.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
@@ -584,6 +586,7 @@ sealed class PackagedMissingModelSnapshot : IQueueCommandSnapshot
 }
 sealed class PackagedBusCommand { }
 sealed class PackagedDurableCommand : IShouldQueue { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Message; }
+sealed class PackagedNamedWorkerHandler { public PackagedNamedWorkerHandler() { } public static string? Observed; public void Fire(QueueJob job, object? data) { Observed = ((IReadOnlyDictionary<string, object?>)data!)["value"] as string; job.Delete(); } }
 sealed class PackagedBusDependency { public string Value => "handled"; }
 sealed class PackagedBusHandler(PackagedBusDependency dependency) { public string Handle(PackagedBusCommand command) => dependency.Value; }
 [LaravelDotnet.Queue.Queue("mail"), Delay(10)]

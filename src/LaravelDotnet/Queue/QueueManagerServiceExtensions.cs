@@ -20,6 +20,7 @@ public static class QueueManagerServiceExtensions
         if (configure is not null) services.Configure(configure);
         services.TryAddScoped(provider => new QueueManager(provider, provider.GetRequiredService<IOptions<QueueManagerOptions>>().Value, provider.GetRequiredService<EventDispatcher>()));
         services.TryAddScoped<IQueue>(provider => provider.GetRequiredService<QueueManager>());
+        services.TryAddScoped(provider => { var worker = new Worker(provider, provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<EventDispatcher>(), provider.GetRequiredService<IQueueExceptionReporter>(), provider.GetService<TimeProvider>()); worker.SetCache(provider.GetRequiredService<LaravelDotnet.Cache.CacheRepository>()); return worker; });
         services.Configure<BusOptions>(options => options.SetDefaultQueueResolver((provider, connection) => provider.GetRequiredService<QueueManager>().Connection(connection), priority: 1));
         return services;
     }
