@@ -77,6 +77,7 @@ class ObservedRetryCommand extends \Illuminate\Queue\Console\RetryCommand {
         }
     }
 }
+if($batchRetryReplay??false)return;
 $source=file_get_contents($argv[1].'/QueueRetryCommandTest.php');
 // Instrument only command construction; the original test methods and assertions remain intact.
 $source=str_replace('use Illuminate\\Queue\\Console\\RetryCommand;','use LaravelDotnetReference\\ObservedRetryCommand as RetryCommand;',$source);
