@@ -3009,6 +3009,24 @@
         "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec"
       }
     },
+    "console-input": {
+      "reference": true,
+      "exporter": "export-console-input.php",
+      "files": {
+        "tests/Console/CommandInputTest.php": "3523a708beb494849c3bf2b4d18af4173b7a477c31d79dbb7b6c36ad66463f34"
+      },
+      "installedFiles": {
+        "illuminate/console/CommandInput.php": "6abd9fc6ad1c87e870c418e59a7b99437734360792ea3f99733a033c385afd88",
+        "illuminate/console/Parser.php": "094f0c4b9f5e40fa5edd4c30db5e6116e4821a6fd9b218b593d517fad325b9d1",
+        "illuminate/queue/Console/WorkCommand.php": "5fada6844726530c12479ecb89f1e3192117595fcc12e74ab22a1a325f7e001b",
+        "illuminate/support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8",
+        "symfony/console/Input/ArgvInput.php": "7b416a42b15f052e27f3ccd977449a78bc910390c7317325597b23742e7fdafe",
+        "symfony/console/Input/InputDefinition.php": "f210e8445436375a547e999d5fc637e2c833441d8faeb64f12044f16760c4842",
+        "symfony/console/Input/InputArgument.php": "3631a4194be3b214c1de1009caf6242670843593e5ae43e4b9d3cb371b3a70db",
+        "symfony/console/Input/InputOption.php": "c6ba62225276e62e72020d7c1247776c694dd27e65e0cd07fc76fbf967cae039",
+        "symfony/console/Input/Input.php": "106b9da42e44219bba82bb9262b6287e7756ec9270926aaa2e5a324974296594"
+      }
+    },
     "console-parser": {
       "reference": true,
       "exporter": "export-console-parser.php",

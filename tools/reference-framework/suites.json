@@ -1,7 +1,7 @@
 {
   "queue-work-command": {
-    "testFile": "WorkCommandTest.php",
-    "bootstrapFiles": ["QueueTestCase.php"],
+    "testFile": "tests/Integration/Queue/WorkCommandTest.php",
+    "bootstrapFiles": ["tests/Integration/Queue/QueueTestCase.php"],
     "files": {
       "tests/Integration/Queue/QueueTestCase.php": "531db8f09d966565ddf29f53522612df94e0f875b10cde8a66d0c07984637647",
       "tests/Integration/Queue/WorkCommandTest.php": "1b37f5b9077ce4fb80916520dc23d7599e93050aee3479c559f40caf7da683b7"
@@ -13,13 +13,26 @@
     }
   },
   "console-parser": {
-    "testFile": "ConsoleParserTest.php",
+    "testFile": "tests/Console/ConsoleParserTest.php",
     "bootstrapFiles": [],
     "files": {
       "tests/Console/ConsoleParserTest.php": "a461e2e1b1b85761d3f98a0d27a2ef5a01753e9cfca0444b11bf85af9bd02606"
     },
     "runtimeFiles": {
       "laravel/framework/src/Illuminate/Console/Parser.php": "094f0c4b9f5e40fa5edd4c30db5e6116e4821a6fd9b218b593d517fad325b9d1"
+    }
+  },
+  "console-input": {
+    "testFile": "tests/Console/CommandInputTest.php",
+    "bootstrapFiles": ["tests/Support/Concerns/TestsInteractsWithDataContract.php"],
+    "files": {
+      "tests/Console/CommandInputTest.php": "3523a708beb494849c3bf2b4d18af4173b7a477c31d79dbb7b6c36ad66463f34",
+      "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+      "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09"
+    },
+    "runtimeFiles": {
+      "laravel/framework/src/Illuminate/Console/CommandInput.php": "6abd9fc6ad1c87e870c418e59a7b99437734360792ea3f99733a033c385afd88",
+      "laravel/framework/src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8"
     }
   }
 }
