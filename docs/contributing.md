@@ -243,4 +243,4 @@ Durable named callback tests reuse the eight native `batch-dispatch` function-ca
 
 `pending-dispatch` preserves all 16 original configuration tests. `debounce-locks` observes 12 native owner/expiry/max-wait sequences with a controlled clock. See [pending dispatch](pending-dispatch.md) for lifecycle adaptations and context boundaries.
 
-`queued-model-identifiers` executes 22 original ModelSerializationTest methods, ten native identity observations and three SQLite restoration observations. The remaining original method are inventoried explicitly. See [queued model identifiers](queued-model-identifiers.md) for CLR adaptations and remaining parity.
+`queued-model-identifiers` executes all 23 original ModelSerializationTest methods, ten native identity observations and three SQLite restoration observations. No methods remain in that test-class inventory. See [queued model identifiers](queued-model-identifiers.md) for CLR adaptations and remaining parity.

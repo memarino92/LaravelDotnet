@@ -22,9 +22,9 @@ Chain snapshots support service-aware restoration. Re-capturing a command retain
 
 ## Reference scope
 
-The pinned fixture runs 22 unchanged original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties, custom queueable IDs, morph maps and relationship restoration. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
+The pinned fixture runs all 23 original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties, custom queueable IDs, morph maps and relationship restoration. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
 
-The fixture explicitly inventories one remaining original method. Pivot collection restoration, full native PHP serialization byte layout, model boot/initialization attributes and additional relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
+The fixture has no remaining methods from this upstream test class. Pivot collection restoration, full native PHP serialization byte layout and additional relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
 
 ## Morph-map aliases
 
@@ -39,3 +39,5 @@ Original connection tests replay against separate SQLite databases with conflict
 The original nested-pivot regression also executes to completion. CLR replay builds real many-to-many rows, attaches cyclic user/role state to loaded pivots, captures a command, and verifies restoration reloads roles without treating pivot-only relationships as model relation paths. This does not yet implement standalone pivot collection restoration.
 
 `ModelIdentifierSerializer.SerializeProperties(command)` exposes serialized property values with public names, protected `\0*\0` keys and leaf-private `\0<CLR full name>\0` keys. It recognizes auto-property backing fields and excludes inherited private members. The native parent-property layout test retains its exact byte assertion before metadata normalization. Command snapshots exclude inherited private model references; ordinary managed base state continues to use the existing graph-copy rules. This view does not reproduce PHP object bytes.
+
+[Model lifecycle hooks](model-lifecycle.md) provide the factory/hydration and snapshot wake-up adaptation used by the final original method. Complete coverage of this test class does not establish complete framework or durable-worker parity.

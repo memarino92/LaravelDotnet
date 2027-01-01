@@ -91,6 +91,7 @@ public class QueuedModelRestorationTests
             if (row.GetProperty("kind").GetString() != "original") continue;
             using var db = Open(); using (var clear = db.CreateCommand()) { clear.CommandText = "DELETE FROM records"; clear.ExecuteNonQuery(); }
             var source = row.GetProperty("source").GetString();
+            if (source == "testItCanRunModelBootsAndTraitInitializations") continue; // Replayed by ModelLifecycleTests.
             if (source == "test_model_serialization_structure") continue; // Replayed by QueuedModelVisibilityTests.
             if (source == "testItCanUnserializeNestedRelationshipsWithoutPivot") continue; // Replayed by QueuedPivotRelationRegressionTests.
             if (source!.StartsWith("test_it_respects_without_relations", StringComparison.Ordinal)) continue; // Replayed by QueuedModelSuppressionReferenceTests.

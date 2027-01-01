@@ -48,6 +48,7 @@ public sealed class QueueCommandSerializer(ModelIdentifierRestorer? modelRestore
             var result = Copy(template);
             if (identifiers.Count > 0 && resolver is null) throw new InvalidOperationException("Queued model restoration requires a ModelIdentifierRestorer with an application write-connection resolver.");
             foreach (var entry in identifiers) entry.Key.SetValue(result, resolver!.Restore(entry.Value));
+            if (result is LaravelDotnet.Database.Eloquent.Model model) model.InitializeModelLifecycle();
             return result;
         }
     }
