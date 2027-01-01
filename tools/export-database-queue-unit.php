@@ -43,4 +43,26 @@ foreach(get_class_methods($class)as$method){
         $cases[]=['source'=>$method,'exception'=>$caught,'calls'=>DatabaseUnitTrace::$calls,'records'=>DatabaseUnitTrace::$records,'locks'=>DatabaseUnitTrace::$locks,'assertions'=>RetryTrace::$assertions];
     }finally{\Illuminate\Support\Carbon::setTestNow();\Illuminate\Support\Str::createUuidsNormally();}
 }
-file_put_contents($argv[2],json_encode(['reference'=>'All four original QueueDatabaseQueueUnitTest methods execute without body changes. Import adapters observe actual production record/lock methods and supply expected-exception/key assertions. Invalid payload cases throw genuine production exceptions; the record case uses a real SQLite PDO connection. The cache case retains original configured PDO/connection boundaries and strict call counts, and invokes the real cached lock selector. Clock/UUID are fixed before original execution. No CLR encoding or non-SQLite backend behavior is inferred.','cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$policies=[];
+foreach([
+    ['sqlite','3.50.0'],['mysql','8.0.0'],['mysql','8.0.1'],['mysql','8.0.36'],
+    ['mysql','8.0.1-rc1'],['mysql','8.0.1-pl1'],['mysql','8.0.1.1'],
+    ['mysql','5.5.5-10.5.9-MariaDB'],['mysql','5.5.5-10.6.0-MariaDB'],['mysql','11.4.0-MariaDB'],
+    ['pgsql','9.4'],['pgsql','9.5'],['pgsql','16.1'],
+    ['mysql','18.0.0-vitess'],['mysql','19.0.0-vitess'],['mysql','19.0.0-PlanetScale'],
+    ['sqlsrv','16.0.1'],['mysql','5.7.0','8.0.36'],['mysql','8.0.36','5.7.0']
+]as$input){
+    [$driver,$version]=$input;$configured=$input[2]??null;
+    DatabaseUnitTrace::$calls=[];DatabaseUnitTrace::$locks=[];SqsDoubles::$created=[];
+    $pdo=new DatabaseUnitPdoDouble;$connection=new DatabaseUnitConnectionDouble;
+    $pdo->expects('getAttribute')->with(\PDO::ATTR_DRIVER_NAME)->returns($driver);
+    if($configured===null)$pdo->expects('getAttribute')->with(\PDO::ATTR_SERVER_VERSION)->returns($version);
+    $connection->expects('getPdo')->times($configured===null?2:1)->returns($pdo);
+    $connection->expects('getConfig')->with('version')->returns($configured);
+    $queue=new ObservedDatabaseUnitQueue($connection,'jobs','default');$method=new \ReflectionMethod($queue,'getLockForPopping');
+    $first=$method->invoke($queue);$second=$method->invoke($queue);
+    if($first!==$second)throw new \RuntimeException('Native lock cache changed.');
+    SqsDoubles::verifyAll();
+    $policies[]=['driver'=>$driver,'version'=>$version,'configuredVersion'=>$configured,'lock'=>$first,'calls'=>DatabaseUnitTrace::$calls];
+}
+file_put_contents($argv[2],json_encode(['reference'=>'All four original QueueDatabaseQueueUnitTest methods execute without body changes. Import adapters observe actual production record/lock methods and supply expected-exception/key assertions. Invalid payload cases throw genuine production exceptions; the record case uses a real SQLite PDO connection. The cache case retains original configured PDO/connection boundaries and strict call counts, and invokes the real cached lock selector. Nineteen additional driver/version observations invoke the same actual production selector twice with verified configured metadata boundaries. Clock/UUID are fixed before original execution. No CLR encoding or non-SQLite backend behavior is inferred.','cases'=>$cases,'lockPolicies'=>$policies],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

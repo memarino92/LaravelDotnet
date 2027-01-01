@@ -1,6 +1,6 @@
 # Database queue unit-contract port status
 
-The remaining database queue unit contracts are in progress. The existing .NET queue provides SQLite storage; this reference capture does not claim broader SQL provider support or completed CLR replay.
+The four original database queue unit contracts have CLR coverage. The existing .NET queue provides SQLite storage; selector and SQL compilation coverage does not establish broader SQL provider support.
 
 The `database-queue-unit` fixture executes all four original `QueueDatabaseQueueUnitTest` methods without changing their bodies. Production Laravel code creates genuine malformed-payload exceptions, builds the database record with a real SQLite PDO connection, and selects/caches the MySQL 8.0.36 pop-lock strategy through the original strict configured connection/PDO boundaries.
 
@@ -18,4 +18,8 @@ Generated JSON payloads and registered JSON command codecs now reject malformed 
 
 The shared validation applies to database, Redis, Beanstalkd, SQS and synchronous generated payloads. Valid surrogate pairs and non-ASCII text round-trip. Explicit application string converters own their encoding contract. The in-process managed command snapshot deliberately stores raw UTF-16 as base64 and can preserve unpaired surrogates through valid JSON; that lossless representation remains supported. Raw submission continues to accept application-owned payloads without generated-payload validation.
 
-The focused Windows run passes 288 database, Redis, SQS, synchronous and encoding tests. Cached lock selection still needs to be connected to supported database provider behavior. That CLR contract and package verification remain necessary before merge; this feature branch is not ready for its PR yet.
+Reservation now goes through protected `GetNextAvailableJob`, `CreatePopCommand` and cached `GetLockForPopping` methods. The default SQLite path executes a parameterized SELECT in the existing reservation transaction and relies on SQLite transaction locking. Repeated empty and successful pops reuse metadata. Protected driver, configured-version and server-version boundaries let provider adapters supply metadata; configured versions avoid server-version access. The native MySQL cache case replays both return values and verifies each corresponding CLR metadata boundary is read once.
+
+Nineteen additional observations invoke Laravel's actual selector twice, checking strict native metadata call counts. CLR replay covers MySQL, PostgreSQL, MariaDB, Vitess/PlanetScale, SQL Server, SQLite, configured overrides and prerelease/patch version thresholds. Reservation command checks verify identifier quoting, bound values, transaction ownership and provider-specific lock placement. Other queue storage operations remain SQLite-specific; these protected extension points do not turn the queue into a complete MySQL/PostgreSQL/SQL Server backend.
+
+The focused database and encoding run passes 81 tests, including existing native SQLite integration and chained queue-forwarding replay. A fresh NuGet consumer also verifies payload-last records, malformed-command rejection before publication, valid Unicode reservation and metadata caching. Full local/package verification is required before merge.
