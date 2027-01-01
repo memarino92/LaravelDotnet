@@ -72,6 +72,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Model lifecycle hooks](docs/model-lifecycle.md) | Boot once, initialize hydrated models and apply named global scopes |
 | [Queued pivot identifiers](docs/queued-pivot-identifiers.md) | Restore composite and morph pivot identities and collections |
 | [Queued model identifiers](docs/queued-model-identifiers.md) | Capture model identities and restore current database rows in queue scopes |
+| [Failed-job storage](docs/failed-jobs.md) | Persist, inspect, filter and prune queue failures with numeric or UUID IDs |
 | [Pending dispatch](docs/pending-dispatch.md) | Deterministic dispatch lifetime, uniqueness, debounce and hidden queue context |
 | [Unique job locks](docs/unique-job-locks.md) | Acquire owner-aware command leases, expiry and safe release |
 | [Pending chains](docs/pending-chains.md) | Build, conditionally dispatch, prepend and append chains with queue defaults |

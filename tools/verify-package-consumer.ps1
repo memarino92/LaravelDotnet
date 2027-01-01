@@ -153,6 +153,9 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var pivotSnapshot = modelScope.ServiceProvider.GetRequiredService<IQueueCommandSerializer>().Capture(new PackagedPivotCommand { Pivot = packagedPivot });
         var restoredPivot = ((PackagedPivotCommand)pivotSnapshot.Restore()).Pivot;
         if (restoredPivot.GetQueueableId()?.ToString() != "project_id:1:user_id:2" || !restoredPivot.Save(queuedModelsDb)) throw new Exception("Packaged composite pivot restoration failed.");
+        var failedJobs = new LaravelDotnet.Queue.Failed.DatabaseUuidFailedJobProvider(queuedModelsDb); failedJobs.CreateRepository();
+        var failedId = failedJobs.Log("sync", "sync", "{\"uuid\":\"packaged-failure\"}", new InvalidOperationException("package failure"));
+        if (!Equals(failedId, "packaged-failure") || failedJobs.Find(failedId)?.Queue != "sync" || failedJobs.Count() != 1 || !failedJobs.Forget(failedId) || failedJobs.Count() != 0) throw new Exception("Packaged failed-job storage lost UUID persistence or deletion.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
         var queuedIdentifier = (LaravelDotnet.Database.Eloquent.ModelIdentifier)modelScope.ServiceProvider.GetRequiredService<ModelIdentifierSerializer>().Serialize(queuedModel)!;
         if (queuedIdentifier.MorphAlias != "packaged-model" || queuedIdentifier.GetClass(queuedMorphMap) != typeof(PackagedQueuedModel)) throw new Exception("Packaged model aliases were not configured.");
