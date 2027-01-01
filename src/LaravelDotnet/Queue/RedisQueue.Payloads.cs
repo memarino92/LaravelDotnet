@@ -33,7 +33,7 @@ public sealed partial class RedisQueue
         QueuePayloadHooks.Apply(ConnectionName, GetQueue(queue), payload);
         if (command is not string)
         {
-            var snapshot = CommandCodec.Capture(command);
+            var snapshot = QueueJson.Capture(CommandCodec, command, payload, GetQueue(queue));
             if (payload["data"] is not IReadOnlyDictionary<string, object?> hookedData) throw new ArgumentException("Object queue payload data must be a dictionary.");
             var encoded = new Dictionary<string, object?>(hookedData) { ["commandName"] = command.GetType().FullName, ["command"] = snapshot.Body }; encoded.Remove("commandEncrypted");
             if (QueueCommandEncryption.ShouldEncrypt(command) && services?.GetService<IEncrypter>() is { } encrypter) { encoded["command"] = encrypter.Encrypt(snapshot.Body); encoded["commandEncrypted"] = true; }
@@ -41,7 +41,7 @@ public sealed partial class RedisQueue
         }
         payload["id"] = IdFactory(); payload["attempts"] = 0;
         payload["delay"] = delay is null ? null : SecondsUntil(delay);
-        return JsonSerializer.Serialize(payload);
+        return QueueJson.Serialize(payload, GetQueue(queue));
     }
     private string? Backoff(object? value) => value is null ? null : string.Join(",", (value is IEnumerable values && value is not string ? values.Cast<object?>() : [value])
         .Select(item => item is DateTime or DateTimeOffset ? SecondsUntil(item).ToString(CultureInfo.InvariantCulture) : DataString.Read(item, false)));

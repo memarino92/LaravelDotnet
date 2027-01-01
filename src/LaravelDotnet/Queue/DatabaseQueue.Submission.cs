@@ -31,7 +31,7 @@ public partial class DatabaseQueue
             ["data"] = data, ["createdAt"] = time.GetUtcNow().ToUnixTimeSeconds() };
         QueuePayloadHooks.Apply(ConnectionName, queue, payload);
         payload["delay"] = delay is null ? null : SecondsUntil(delay);
-        return JsonSerializer.Serialize(payload);
+        return QueueJson.Serialize(payload, queue);
     }
     private double StorageDelay(object? delay) => delay switch {
         null => 0, DateTimeOffset instant => (instant - time.GetUtcNow()).TotalSeconds,

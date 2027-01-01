@@ -34,7 +34,7 @@ public sealed class QueueCommandSerializer(ModelIdentifierRestorer? modelRestore
             if (ReferenceEquals(serialized, value)) return value;
             identifiers[field] = serialized; return null;
         });
-        var body = identifiers.Count == 0 ? Describe(template) : JsonSerializer.Serialize(new { format = "laraveldotnet-managed-model-command-v1", command = Describe(template), models = identifiers.Select(entry => new { owner = entry.Key.DeclaringType?.AssemblyQualifiedName, field = entry.Key.Name, identifier = Describe(entry.Value!) }).ToArray() });
+        var body = identifiers.Count == 0 ? Describe(template) : QueueJson.SerializeCommand(new { format = "laraveldotnet-managed-model-command-v1", command = Describe(template), models = identifiers.Select(entry => new { owner = entry.Key.DeclaringType?.AssemblyQualifiedName, field = entry.Key.Name, identifier = Describe(entry.Value!) }).ToArray() });
         return new Snapshot(template, body, identifiers, modelRestorer);
     }
     private sealed class Snapshot(object template, string body, Dictionary<FieldInfo, object?> identifiers, ModelIdentifierRestorer? restorer) : IServiceAwareQueueCommandSnapshot
@@ -104,7 +104,7 @@ public sealed class QueueCommandSerializer(ModelIdentifierRestorer? modelRestore
         var ids = new Dictionary<object, int>(ReferenceEqualityComparer.Instance);
         var nodes = new List<object?>();
         var root = DescribeValue(command);
-        return JsonSerializer.Serialize(new { format = "laraveldotnet-managed-command-v1", root, nodes }, new JsonSerializerOptions { NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals });
+        return QueueJson.SerializeCommand(new { format = "laraveldotnet-managed-command-v1", root, nodes }, new JsonSerializerOptions { NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals });
         object? DescribeValue(object? value)
         {
             if (value is null) return null;

@@ -29,6 +29,7 @@ try {
         ./tools/fixtures.ps1 -Suite queue-listener -Php $Php -Check
         ./tools/fixtures.ps1 -Suite queue-commit-policy -Php $Php -Check
         ./tools/fixtures.ps1 -Suite queue-exceptions -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite database-queue-unit -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
     python ./tools/generate-parameterized-rule-builders.py --check
