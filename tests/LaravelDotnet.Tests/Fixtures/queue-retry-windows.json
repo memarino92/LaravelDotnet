@@ -1,0 +1,93 @@
+{
+    "reference": "Original queue RetryFor job/attribute methods unchanged, production NullQueue deadline calculation and Carbon clock; mail/notification/listener wrappers remain inventoried",
+    "remainingMethods": [
+        "testQueuedMailableUsesTheAttribute",
+        "testQueuedNotificationUsesTheAttribute",
+        "testQueuedListenerUsesTheAttribute"
+    ],
+    "cases": [
+        {
+            "source": "testJobExpirationIsCalculatedFromTheAttribute",
+            "assertions": [
+                [
+                    "same",
+                    1767225690
+                ]
+            ]
+        },
+        {
+            "source": "testAttributeAcceptsMinutesAndHours",
+            "assertions": [
+                [
+                    "same",
+                    90
+                ],
+                [
+                    "same",
+                    90
+                ],
+                [
+                    "same",
+                    600
+                ],
+                [
+                    "same",
+                    36000
+                ],
+                [
+                    "same",
+                    5430
+                ]
+            ]
+        },
+        {
+            "source": "testJobExpirationIsCalculatedFromNamedUnits",
+            "assertions": [
+                [
+                    "same",
+                    1767226200
+                ],
+                [
+                    "same",
+                    1767240000
+                ]
+            ]
+        },
+        {
+            "source": "testJobExpirationIsInheritedFromAParentClassAttribute",
+            "assertions": [
+                [
+                    "same",
+                    1767225690
+                ]
+            ]
+        },
+        {
+            "source": "testRetryUntilMethodTakesPrecedenceOverTheAttribute",
+            "assertions": [
+                [
+                    "same",
+                    1767225605
+                ]
+            ]
+        },
+        {
+            "source": "testRetryUntilPropertyTakesPrecedenceOverTheAttribute",
+            "assertions": [
+                [
+                    "same",
+                    1234567890
+                ]
+            ]
+        },
+        {
+            "source": "testJobExpirationIsNullWithoutTheAttribute",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ]
+            ]
+        }
+    ]
+}
