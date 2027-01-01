@@ -1,0 +1,374 @@
+{
+    "reference": "Original integration methods; SQLite schema/application/CLI setup adapter; production queue, dispatcher and daemon worker; original assertions execute before recording",
+    "remainingMethods": [
+        "testCatchCallbackIsCalledOnFailure",
+        "testChainJobsCanBePrependedBatch",
+        "testChainJobsCanBeAppendedBatch",
+        "testChainCanBeAppended",
+        "testChainCanBeAppendedWithInitialJob",
+        "testChainRemovesFalsy",
+        "testChainAppendRemovesFalsy",
+        "testChainCanBePrepended",
+        "testChainCanBePrependedWithInitialJob",
+        "testChainPrependRemovesFalsy",
+        "testBatchCanBeAddedToChain",
+        "testBatchInChainUsesCorrectQueue",
+        "testDynamicBatchCanBeAddedToChain",
+        "testChainBatchChain",
+        "testChainBatchChainBatch",
+        "testBatchCatchCallbacks",
+        "testChainBatchFailureAllowed",
+        "testChainBatchFailureNotAllowed",
+        "testChainConditionable",
+        "testBatchConditionable"
+    ],
+    "cases": [
+        {
+            "source": "testJobsCanBeChainedOnSuccess",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeChainedOnSuccessUsingPendingChain",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeChainedOnSuccessUsingBusFacade",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeChainedOnSuccessUsingBusFacadeAsArguments",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsChainedOnExplicitDelete",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeChainedOnSuccessWithSeveralJobs",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeChainedOnSuccessUsingHelper",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeChainedViaQueue",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testSecondJobIsNotFiredIfFirstFailed",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testSecondJobIsNotFiredIfFirstReleased",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testThirdJobIsNotFiredIfSecondFails",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testChainJobsUseSameConfig",
+            "assertions": [
+                [
+                    "same",
+                    "some_queue"
+                ],
+                [
+                    "same",
+                    "sync1"
+                ],
+                [
+                    "same",
+                    "some_queue"
+                ],
+                [
+                    "same",
+                    "sync1"
+                ],
+                [
+                    "same",
+                    "some_queue"
+                ],
+                [
+                    "same",
+                    "sync1"
+                ]
+            ]
+        },
+        {
+            "source": "testChainJobsUseOwnConfig",
+            "assertions": [
+                [
+                    "same",
+                    "some_queue"
+                ],
+                [
+                    "same",
+                    "sync1"
+                ],
+                [
+                    "same",
+                    "another_queue"
+                ],
+                [
+                    "same",
+                    "sync2"
+                ],
+                [
+                    "same",
+                    "some_queue"
+                ],
+                [
+                    "same",
+                    "sync1"
+                ]
+            ]
+        },
+        {
+            "source": "testChainJobsUseDefaultConfig",
+            "assertions": [
+                [
+                    "same",
+                    "some_queue"
+                ],
+                [
+                    "same",
+                    "sync1"
+                ],
+                [
+                    "same",
+                    "another_queue"
+                ],
+                [
+                    "same",
+                    "sync2"
+                ],
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testChainJobRemovesFalsy",
+            "assertions": [
+                [
+                    "count",
+                    1
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testChainJobsCanBePrepended",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testChainJobsCanBePrependedWithoutExistingChain",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testChainJobsCanBeAppended",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testChainJobsCanBeAppendedWithoutExistingChain",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsAreChainedWhenDispatchIfIsTrue",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsAreNotChainedWhenDispatchIfIsFalse",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testJobsAreChainedWhenDispatchUnlessIsFalse",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsAreNotChainedWhenDispatchUnlessIsTrue",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        }
+    ]
+}
