@@ -7,6 +7,10 @@ namespace LaravelDotnet.ConsoleSupport;
 
 public sealed record ConsoleApplicationStarting(ConsoleApplication Application);
 public sealed class CommandNotFoundException(string name) : ArgumentException($"The command \"{name}\" does not exist.");
+public sealed class NamespaceNotFoundException(string message, IReadOnlyList<string>? alternatives = null) : ArgumentException(message)
+{
+    public IReadOnlyList<string> Alternatives { get; } = Array.AsReadOnly(alternatives?.ToArray() ?? []);
+}
 
 /// <summary>A scoped registry and execution host for console commands.</summary>
 public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
