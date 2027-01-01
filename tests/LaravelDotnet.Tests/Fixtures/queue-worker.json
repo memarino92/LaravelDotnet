@@ -1,9 +1,6 @@
 {
-    "reference": "Original worker methods and native event/exception fakes; handler getter double uses production getter and verifies one call; exceptions normalized after assertions",
-    "remainingMethods": [
-        "testInterruptibleJobIsNotifiedWhenTheJobTimesOut",
-        "testTimeoutIsStillHandledWhenNotifyingTheJobFails"
-    ],
+    "reference": "Original worker methods and native event/exception fakes; handler getter double uses production getter and verifies one call; timeout tests use deterministic signal registration on Windows (no OS signal delivery); exceptions normalized after assertions",
+    "remainingMethods": [],
     "cases": [
         {
             "source": "testJobCanBeFired",
@@ -731,6 +728,30 @@
                 ]
             ],
             "phase": "interruption"
+        },
+        {
+            "source": "testInterruptibleJobIsNotifiedWhenTheJobTimesOut",
+            "assertions": [
+                [
+                    "same",
+                    14
+                ]
+            ],
+            "phase": "timeouts"
+        },
+        {
+            "source": "testTimeoutIsStillHandledWhenNotifyingTheJobFails",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ],
+            "phase": "timeouts"
         }
     ],
     "lostConnectionPatterns": [

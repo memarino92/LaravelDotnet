@@ -48,12 +48,22 @@ public partial class Worker
                 else
                 {
                     resetScope?.Invoke(); job = await GetNextJobAsync(connectionName, queues, cancellationToken).ConfigureAwait(false);
-                    if (job is not null)
+                    using var alarmCancellation = new CancellationTokenSource();
+                    var alarm = WatchTimeoutAsync(connectionName, queues, job, options, alarmCancellation.Token);
+                    try
                     {
-                        JobsProcessed++; await RunJobAsync(connectionName, job, options).ConfigureAwait(false); LastJobProcessedAt = CurrentTime();
-                        if (options.Rest > 0) await SleepAsync(options.Rest, cancellationToken).ConfigureAwait(false);
+                        if (job is not null)
+                        {
+                            JobsProcessed++; await RunJobAsync(connectionName, job, options).ConfigureAwait(false); LastJobProcessedAt = CurrentTime();
+                            if (options.Rest > 0) await SleepAsync(options.Rest, cancellationToken).ConfigureAwait(false);
+                        }
+                        else { events.DispatchEvent(new WorkerIdle(connectionName, queues, options)); await SleepAsync(options.Sleep, cancellationToken).ConfigureAwait(false); }
                     }
-                    else { events.DispatchEvent(new WorkerIdle(connectionName, queues, options)); await SleepAsync(options.Sleep, cancellationToken).ConfigureAwait(false); }
+                    finally
+                    {
+                        alarmCancellation.Cancel();
+                        try { await alarm.ConfigureAwait(false); } catch (OperationCanceledException) when (alarmCancellation.IsCancellationRequested) { }
+                    }
                 }
                 var stop = StopIfNecessary(options, lastRestart, start, job);
                 if (stop is { } result) return Stop(result.Status, options, result.Reason, connectionName, queues);

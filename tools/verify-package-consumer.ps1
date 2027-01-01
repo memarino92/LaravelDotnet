@@ -48,6 +48,18 @@ if (args.Length == 1 && args[0] == "--worker-kill")
     killScope.ServiceProvider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>().Listen<LaravelDotnet.Queue.Events.WorkerStopping>(value => { Console.WriteLine($"worker-stop:{value.Status}:{value.Reason}"); Console.Out.Flush(); });
     killScope.ServiceProvider.GetRequiredService<Worker>().Kill(124, new WorkerOptions(), WorkerStopReason.TimedOut);
 }
+if (args.Length == 1 && args[0] == "--worker-timeout")
+{
+    using var timeoutDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); timeoutDb.Open();
+    using var timeoutServices = new ServiceCollection().AddLaravelDatabaseQueue(_ => timeoutDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedBlockingCommand>("blocking")).BuildServiceProvider(validateScopes: true); using var timeoutScope = timeoutServices.CreateScope();
+    var timeoutEvents = timeoutScope.ServiceProvider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>();
+    timeoutEvents.Listen<LaravelDotnet.Queue.Events.JobTimedOut>(_ => { Console.WriteLine("job-timeout"); Console.Out.Flush(); });
+    timeoutEvents.Listen<LaravelDotnet.Queue.Events.WorkerStopping>(value => { Console.WriteLine($"worker-stop:{value.Status}:{value.Reason}"); Console.Out.Flush(); });
+    var timeoutQueue = (DatabaseQueue)timeoutScope.ServiceProvider.GetRequiredService<QueueManager>().Connection(); timeoutQueue.CreateRepository(); timeoutQueue.PushCommand(new PackagedBlockingCommand());
+    var timeoutWorker = timeoutScope.ServiceProvider.GetRequiredService<Worker>(); timeoutWorker.TimedOutExitCode = 125;
+    await timeoutWorker.DaemonAsync("database", "default", new WorkerOptions { Timeout = 1, MaxTries = 0, Memory = 0 });
+    throw new Exception("A blocking job escaped automatic timeout.");
+}
 if (args.Length == 2 && args[0] == "--restore-durable-command")
 {
     using var durableDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); durableDb.Open();
@@ -77,13 +89,14 @@ if (args.Length == 2 && args[0] == "--restore-durable-command")
     finally { if (File.Exists(durablePath)) File.Delete(durablePath); }
 }
 if (Str.Markdown("# Hello") != "<h1>Hello</h1>\n" || Str.Of("**Hello**").InlineMarkdown().Value() != "<strong>Hello</strong>\n" || !Str.Markdown("www.example.com").Contains("href=\"http://www.example.com\"")) throw new Exception("Packaged Markdown lost rendering, extensions or embedded URL patterns.");
+foreach (var childMode in new[] { "--worker-kill", "--worker-timeout" })
 {
     var killInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
-    killInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); killInfo.ArgumentList.Add("--worker-kill");
+    killInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); killInfo.ArgumentList.Add(childMode);
     using var killProcess = System.Diagnostics.Process.Start(killInfo) ?? throw new Exception("Could not start isolated worker termination test."); var killOutput = killProcess.StandardOutput.ReadToEndAsync(); var killError = killProcess.StandardError.ReadToEndAsync();
     if (!killProcess.WaitForExit(30000)) { killProcess.Kill(entireProcessTree: true); killProcess.WaitForExit(); throw new Exception("Isolated worker termination timed out."); }
     var killOutputText = await killOutput; var killErrorText = await killError;
-    if (killProcess.ExitCode != 124 || !killOutputText.Contains("worker-stop:124:TimedOut")) throw new Exception("Packaged worker termination lost exit status or event ordering: " + killErrorText);
+    if (killProcess.ExitCode != (childMode == "--worker-kill" ? 124 : 125) || !killOutputText.Contains(childMode == "--worker-kill" ? "worker-stop:124:TimedOut" : "worker-stop:125:TimedOut") || (childMode == "--worker-timeout" && (killOutputText.IndexOf("signal:14", StringComparison.Ordinal) < 0 || killOutputText.IndexOf("job-timeout", StringComparison.Ordinal) < killOutputText.IndexOf("signal:14", StringComparison.Ordinal) || killOutputText.IndexOf("worker-stop:", StringComparison.Ordinal) < killOutputText.IndexOf("job-timeout", StringComparison.Ordinal)))) throw new Exception("Packaged worker termination lost exit status or event ordering: " + killErrorText);
 }
 if (Str.Of("foo").Hash("xxh3").Value() != "ab6e5f64077e7d8a" || Str.Of("foobarbaz").Hash("sha256").Value() != Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData("foobarbaz"u8))) throw new Exception("Packaged string hashing lost algorithms or digest representation.");
 var dumpValues = new List<object?>();
@@ -608,6 +621,7 @@ sealed class PackagedMissingModelSnapshot : IQueueCommandSnapshot
     public object Restore() => throw new LaravelDotnet.Database.Eloquent.ModelNotFoundException(typeof(PackagedSyncCommand));
 }
 sealed class PackagedBusCommand { }
+sealed class PackagedBlockingCommand : IShouldQueue, IInterruptible { public PackagedBlockingCommand() { } public void Handle() => Thread.Sleep(System.Threading.Timeout.Infinite); public void Interrupted(int signal) { Console.WriteLine($"signal:{signal}"); Console.Out.Flush(); } }
 sealed class PackagedInterruptibleCommand : IShouldQueue, IInterruptible { public PackagedInterruptibleCommand() { } public static int? Signal; public void Handle(Worker worker) => worker.NotifyJobOfSignal(15); public void Interrupted(int signal) => Signal = signal; }
 sealed class PackagedDurableCommand : IShouldQueue { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Message; }
 sealed class PackagedNamedWorkerHandler { public PackagedNamedWorkerHandler() { } public static string? Observed; public void Fire(QueueJob job, object? data) { Observed = ((IReadOnlyDictionary<string, object?>)data!)["value"] as string; job.Delete(); } }

@@ -22,3 +22,5 @@ public sealed record JobExceptionOccurred(string? ConnectionName, QueueJob Job, 
 public sealed record JobFailed(string? ConnectionName, QueueJob Job, Exception Exception);
 public sealed record JobAttempted(string? ConnectionName, QueueJob Job, Exception? Exception = null, double? Duration = null, double? MemoryUsage = null)
 { public bool Successful() => !Job.HasFailed && Exception is null; }
+
+public sealed record JobTimedOut(string? ConnectionName, QueueJob Job, int Timeout);
