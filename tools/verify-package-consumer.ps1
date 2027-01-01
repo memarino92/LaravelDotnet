@@ -47,6 +47,7 @@ if (args.Length == 2 && args[0] == "--restore-durable-command")
     using var durableDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); durableDb.Open();
     var durableQueue = new DatabaseQueue(durableDb, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1"));
     var durableJob = durableQueue.Pop() ?? throw new Exception("A fresh process could not reserve the durable command.");
+    if (durableJob.Payload["job"] as string != "LaravelDotnet.Queue.CallQueuedHandler@CallAsync") throw new Exception("The packaged durable command lost its handler marker.");
     using var durableServices = new ServiceCollection().AddLaravelBus().BuildServiceProvider();
     await new CallQueuedHandler(durableServices).CallAsync(durableJob, durableQueue.RestoreCommand(durableJob));
     if (PackagedDurableCommand.Observed != "persisted" || durableQueue.TotalSize() != 0) throw new Exception("A fresh process could not execute/delete the durable command.");
