@@ -153,6 +153,35 @@ static async Task VerifyPackagedConsoleCommandsAsync()
     try { CommandInputBinder.Bind(definition, new[] { "Taylor", "--token" }); throw new Exception("Packaged required-value option accepted a missing value."); }
     catch (CommandInputException error) { if (error.Message != "The \"--token\" option requires a value.") throw; }
     Console.WriteLine("Verified packaged command metadata, scoped class calls, silent output, typed input and real pre-fed choices.");
+    await VerifyPackagedConsoleApplicationAsync();
+}
+static async Task VerifyPackagedConsoleApplicationAsync()
+{
+    using var services = new ServiceCollection().AddScoped<PackagedConsoleMarker>().AddLaravelCommand<PackagedApplicationCommand>().AddLaravelCommand<PackagedNamedCaller>().BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+    await using var scope = services.CreateAsyncScope(); var application = scope.ServiceProvider.GetRequiredService<ConsoleApplication>();
+    application.Invocation = "packaged-app"; application.Shell = ""; application.Resolve<PackagedApplicationCommand>(); application.Resolve<PackagedNamedCaller>();
+    if (!ReferenceEquals(application.Get("package:echo"), application.Get("pkg:echo"))) throw new Exception("Packaged aliases resolved different commands.");
+    if (await application.CallAsync("pkg:echo \"hello world\"") != 9 || application.Output() != "hello world" + Environment.NewLine || application.Output() != "") throw new Exception("Packaged application lost tokenization, status or destructive output fetch.");
+    if (await application.CallAsync<PackagedApplicationCommand>(new Dictionary<string, object?> { ["word"] = "typed" }) != 9 || application.Output() != "typed" + Environment.NewLine) throw new Exception("Packaged typed application call failed.");
+    if (await application.CallAsync("package:call") != 9 || application.Output() != "nested" + Environment.NewLine) throw new Exception("Packaged nested named call failed.");
+    foreach (var format in new[] { "txt", "json", "xml", "md", "rst" })
+    {
+        if (await application.CallAsync("help package:echo --format=" + format) != 0) throw new Exception("Packaged help failed: " + format);
+        var help = application.Output();
+        if (!help.Contains("package:echo", StringComparison.Ordinal)) throw new Exception("Packaged descriptor omitted the command: " + format);
+        if (format == "json") { using var document = System.Text.Json.JsonDocument.Parse(help); if (document.RootElement.GetProperty("name").GetString() != "package:echo") throw new Exception("Packaged JSON help is invalid."); }
+        if (format == "xml" && System.Xml.Linq.XDocument.Parse(help).Root?.Attribute("name")?.Value != "package:echo") throw new Exception("Packaged XML help is invalid.");
+        if (format == "rst" && !help.Contains("cafe ri ben yu (C)", StringComparison.Ordinal)) throw new Exception("Packaged RST lost the Symfony ASCII tables or native ICU assets.");
+    }
+    if (await application.CallAsync("list package --format=json --short") != 0) throw new Exception("Packaged command listing failed.");
+    using (var list = System.Text.Json.JsonDocument.Parse(application.Output()))
+        if (!list.RootElement.GetProperty("commands").EnumerateArray().Select(command => command.GetProperty("name").GetString()).SequenceEqual(new[] { "package:call", "package:echo" })) throw new Exception("Packaged namespace listing is incorrect.");
+    var parameters = new Dictionary<string, object?> { ["--shell"] = "fish", ["--input"] = new[] { "packaged-app", "pkg:echo", "r" }, ["--current"] = "2", ["--api-version"] = "2" };
+    if (await application.CallValuesAsync("_complete", parameters) != 0 || application.Output() != ":directories\nready\tdescription") throw new Exception("Packaged completion lost callbacks, paths or Fish framing.");
+    parameters["--shell"] = "zsh"; parameters["--input"] = new[] { "packaged-app", "package:echo", "--mode=" };
+    if (await application.CallValuesAsync("_complete", parameters) != 0 || application.Output() != "fast\nsafe\n") throw new Exception("Packaged option completion failed.");
+    if (await application.CallAsync("completion bash") != 0 || !application.Output().Contains("_sf_packaged-app()", StringComparison.Ordinal)) throw new Exception("Packaged completion script is missing.");
+    Console.WriteLine("Verified packaged application aliases, typed/string/named calls, five descriptors, Unicode ASCII assets, namespaces and real completion protocols.");
 }
 static void VerifyPackagedDatabaseUnitContracts()
 {
@@ -1292,6 +1321,25 @@ sealed class PackagedConsoleChild(PackagedConsoleTrace trace, PackagedConsoleMar
         var user = (string)Argument("user")!; trace.Calls.Add("child:" + user); trace.Markers.Add(marker); Info("hello " + user);
         return ValueTask.FromResult(2);
     }
+}
+[LaravelDotnet.ConsoleSupport.Attributes.Signature("package:echo {word=default} {--mode=fast : café 日本語 ©}", Aliases = new[] { "pkg:echo" })]
+sealed class PackagedApplicationCommand(PackagedConsoleMarker marker) : Command
+{
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        if (!ReferenceEquals(marker, Services?.GetRequiredService<PackagedConsoleMarker>())) throw new Exception("Packaged application lost scoped services.");
+        Info((string)Argument("word")!); return ValueTask.FromResult(9);
+    }
+    public override void Complete(CompletionInput input, CompletionSuggestions suggestions)
+    {
+        if (input.MustSuggestArgumentValuesFor("word")) suggestions.SuggestDirectories().SuggestValue("ready", "description");
+        else if (input.MustSuggestOptionValuesFor("mode")) suggestions.SuggestValues(new[] { "fast", "safe" });
+    }
+}
+[LaravelDotnet.ConsoleSupport.Attributes.Signature("package:call")]
+sealed class PackagedNamedCaller : Command
+{
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => CallAsync("pkg:echo", new Dictionary<string, object?> { ["word"] = "nested" }, cancellationToken: cancellationToken);
 }
 sealed class PackagedSignalCommand : IInterruptible
 {
