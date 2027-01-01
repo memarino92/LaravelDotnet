@@ -11,6 +11,12 @@ internal static class QueueConfiguration
     internal static object? Delay(object command) => Read<DelayAttribute>(command, "Delay", attribute => attribute.Seconds);
     internal static object? UniqueFor(object command) => Read<UniqueForAttribute>(command, "UniqueFor", attribute => attribute.Seconds);
     internal static object? DebounceFor(object command) => Read<DebounceForAttribute>(command, "DebounceFor", attribute => attribute.Seconds);
+    internal static object? Tries(object command) => command.GetType().GetMethod("Tries", Type.EmptyTypes) is { } method ? method.Invoke(command, null) : Read<TriesAttribute>(command, "Tries", attribute => attribute.Tries);
+    internal static object? Timeout(object command) => Read<TimeoutAttribute>(command, "Timeout", attribute => attribute.Seconds);
+    internal static object? MaxExceptions(object command) => Read<MaxExceptionsAttribute>(command, "MaxExceptions", attribute => attribute.Count);
+    internal static object? FailOnTimeout(object command) => Read<FailOnTimeoutAttribute>(command, "FailOnTimeout", _ => true);
+    internal static object? CountCrashesAsExceptions(object command) => Read<CountCrashesAsExceptionsAttribute>(command, "CountCrashesAsExceptions", _ => true);
+    internal static object? Backoff(object command) => command.GetType().GetMethod("Backoff", Type.EmptyTypes) is { } method ? method.Invoke(command, null) : Read<BackoffAttribute>(command, "Backoff", attribute => attribute.Seconds);
     private static object? Read<T>(object command, string name, Func<T, object?> value) where T : Attribute
     {
         var type = command.GetType();

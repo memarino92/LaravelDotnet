@@ -2249,7 +2249,13 @@
         "illuminate/database/ConcurrencyErrorDetector.php": "d2e8b04b6d87b880c13aa6ba3d04dedd38316a91cc321d0c2b55239c79272921",
         "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
         "illuminate/queue/Events/JobQueueing.php": "5384243b994b564711861688d1aa9129e71bb08d3fb14c4287c3142faaa86110",
-        "illuminate/queue/Events/JobQueued.php": "2042d9814730e7ca52701861df3cd2e188c38a3e416d83c9e44f52667afdae77"
+        "illuminate/queue/Events/JobQueued.php": "2042d9814730e7ca52701861df3cd2e188c38a3e416d83c9e44f52667afdae77",
+        "illuminate/queue/Attributes/Tries.php": "ea6714aa7d12df701b159147d60228f38084eff9329cf9ac07a115c487f39599",
+        "illuminate/queue/Attributes/Timeout.php": "ba27434fb8e544826fb724411627b2a8c6923ea1b882eb7db157f24c6589d791",
+        "illuminate/queue/Attributes/MaxExceptions.php": "d538727fb726ed9c27384df83f4563c018398851f3e498ec95a83e03a1d226ae",
+        "illuminate/queue/Attributes/Backoff.php": "ec95d001fab368ab5dda25f513d4101d8825437beb6084e398ba86662277ed68",
+        "illuminate/queue/Attributes/FailOnTimeout.php": "1d1fb6f2eef7cc250ad99e28b087910bb3443a273dbc4f07c7c7e78c65979658",
+        "illuminate/queue/Attributes/CountCrashesAsExceptions.php": "6607cbb61c5076789d248b70cfc1b6a4aa9a18412f19595f999b1535faf06c5f"
       }
     }
   }

@@ -42,6 +42,33 @@ using LaravelDotnet.Queue;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+if (args.Length == 2 && args[0] == "--restore-durable-command")
+{
+    using var durableDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); durableDb.Open();
+    var durableQueue = new DatabaseQueue(durableDb, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1"));
+    var durableJob = durableQueue.Pop() ?? throw new Exception("A fresh process could not reserve the durable command.");
+    using var durableServices = new ServiceCollection().AddLaravelBus().BuildServiceProvider();
+    await new CallQueuedHandler(durableServices).CallAsync(durableJob, durableQueue.RestoreCommand(durableJob));
+    if (PackagedDurableCommand.Observed != "persisted" || durableQueue.TotalSize() != 0) throw new Exception("A fresh process could not execute/delete the durable command.");
+    return;
+}
+{
+    var durablePath = Path.Combine(Path.GetTempPath(), "laravel-package-command-" + Guid.NewGuid().ToString("N") + ".db");
+    try
+    {
+        using (var durableDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + durablePath + ";Pooling=False"))
+        {
+            durableDb.Open(); var durableQueue = new DatabaseQueue(durableDb, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1")); durableQueue.CreateRepository();
+            ((IQueue)durableQueue).Push(new PackagedDurableCommand { Message = "persisted" });
+        }
+        var childInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true };
+        childInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); childInfo.ArgumentList.Add("--restore-durable-command"); childInfo.ArgumentList.Add(durablePath);
+        using var child = System.Diagnostics.Process.Start(childInfo) ?? throw new Exception("Could not start durable command consumer.");
+        if (!child.WaitForExit(30000)) { child.Kill(entireProcessTree: true); child.WaitForExit(); throw new Exception("Durable command consumer timed out."); }
+        if (child.ExitCode != 0) throw new Exception("Durable command consumer failed in a fresh process.");
+    }
+    finally { if (File.Exists(durablePath)) File.Delete(durablePath); }
+}
 if (Str.Markdown("# Hello") != "<h1>Hello</h1>\n" || Str.Of("**Hello**").InlineMarkdown().Value() != "<strong>Hello</strong>\n" || !Str.Markdown("www.example.com").Contains("href=\"http://www.example.com\"")) throw new Exception("Packaged Markdown lost rendering, extensions or embedded URL patterns.");
 if (Str.Of("foo").Hash("xxh3").Value() != "ab6e5f64077e7d8a" || Str.Of("foobarbaz").Hash("sha256").Value() != Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData("foobarbaz"u8))) throw new Exception("Packaged string hashing lost algorithms or digest representation.");
 var dumpValues = new List<object?>();
@@ -542,6 +569,7 @@ sealed class PackagedMissingModelSnapshot : IQueueCommandSnapshot
     public object Restore() => throw new LaravelDotnet.Database.Eloquent.ModelNotFoundException(typeof(PackagedSyncCommand));
 }
 sealed class PackagedBusCommand { }
+sealed class PackagedDurableCommand { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Message; }
 sealed class PackagedBusDependency { public string Value => "handled"; }
 sealed class PackagedBusHandler(PackagedBusDependency dependency) { public string Handle(PackagedBusCommand command) => dependency.Value; }
 [LaravelDotnet.Queue.Queue("mail"), Delay(10)]
