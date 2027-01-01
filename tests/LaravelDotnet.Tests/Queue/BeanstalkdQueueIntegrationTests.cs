@@ -1,0 +1,48 @@
+using LaravelDotnet.Queue;
+using Microsoft.Extensions.DependencyInjection;
+using Xunit;
+
+namespace LaravelDotnet.Tests.Queue;
+
+public sealed class BeanstalkdQueueIntegrationTests
+{
+    [Fact]
+    public async Task RealServerDurableWorkerReleaseBuryAndDelayedDelivery()
+    {
+        var endpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_BEANSTALKD_ENDPOINT") ?? throw new InvalidOperationException("Run through the owned Beanstalkd test-server harness.");
+        var separator = endpoint.LastIndexOf(':'); var host = endpoint[..separator]; var port = int.Parse(endpoint[(separator + 1)..], System.Globalization.CultureInfo.InvariantCulture);
+        using var producer = new BeanstalkdClient(host, port); using var consumer = new BeanstalkdClient(host, port);
+        var name = "port-" + Guid.NewGuid().ToString("N"); var ids = new List<string>();
+        using var services = new ServiceCollection().AddScoped<Trace>()
+            .AddLaravelBeanstalkdQueue(_ => consumer, _ => Codec(), configuration: new() { DefaultQueue = name, BlockFor = 2 }).BuildServiceProvider();
+        using var scope = services.CreateScope(); var provider = scope.ServiceProvider;
+        var queue = (BeanstalkdQueue)provider.GetRequiredService<QueueManager>().Connection();
+        var writer = new BeanstalkdQueue(producer, new() { DefaultQueue = name }, Codec());
+        try
+        {
+            ids.Add(writer.PushCommand(new Command { Value = 10 })!);
+            Assert.Equal(1, queue.PendingSize()); var job = Assert.IsType<BeanstalkdJob>(await queue.PopAsync());
+            Assert.Equal(1, job.Attempts); Assert.Equal(1, queue.ReservedSize());
+            await provider.GetRequiredService<Worker>().ProcessAsync("beanstalkd", job);
+            Assert.Equal(new[] { 10 }, provider.GetRequiredService<Trace>().Values); Assert.True(job.IsDeleted); Assert.Equal(0, queue.Size());
+
+            ids.Add(writer.Push("foo", new[] { "data" })!); job = Assert.IsType<BeanstalkdJob>(await queue.PopAsync()); var body = job.RawBody;
+            job.Release(1); Assert.True(job.IsReleased); Assert.Equal(1, queue.DelayedSize());
+            job = Assert.IsType<BeanstalkdJob>(await queue.PopAsync()); Assert.Equal(2, job.Attempts); Assert.Equal(body, job.RawBody);
+            job.Bury(); Assert.True(job.IsReleased); Assert.False(job.IsDeleted); Assert.Equal(0, queue.Size());
+            Assert.Equal(1, consumer.StatsTube(new(name)).Buried); queue.DeleteMessage(name, job.Id); Assert.Equal(0, consumer.StatsTube(new(name)).Buried);
+
+            ids.Add(writer.LaterCommand(1, new Command { Value = 20 })!); Assert.Equal(1, queue.DelayedSize());
+            job = Assert.IsType<BeanstalkdJob>(await queue.PopAsync()); Assert.Equal(1L, job.Backoff);
+            await provider.GetRequiredService<Worker>().ProcessAsync("beanstalkd", job); Assert.Equal(new[] { 10, 20 }, provider.GetRequiredService<Trace>().Values);
+            Assert.Equal(0, queue.Size());
+        }
+        finally
+        {
+            foreach (var id in ids) try { producer.Delete(new(id, "")); } catch (BeanstalkdException error) when (error.Response == "NOT_FOUND") { }
+        }
+    }
+    private static RegisteredQueueCommandCodec Codec() => new RegisteredQueueCommandCodec().RegisterJson<Command>("command");
+    public sealed class Command : IShouldQueue { public int Value { get; set; } public void Handle(Trace trace) => trace.Values.Add(Value); }
+    public sealed class Trace { public List<int> Values { get; } = []; }
+}
