@@ -15,12 +15,20 @@ public sealed partial class ConsoleApplication
         if (parameters is { Count: > 0 }) return CallValuesAsync(commandLine, parameters, output, input, cancellationToken);
         var tokens = ConsoleCommandLine.Tokenize(commandLine);
         var name = tokens.FirstOrDefault(token => token.Length == 0 || token[0] != '-') ?? "";
-        return InvokeAsync(name, command => BindTokens(command, tokens), output, input, cancellationToken);
+        return InvokeAsync(name, command => BindTokens(command, tokens), output, input, cancellationToken, DispatchOptions.FromTokens(tokens));
     }
-    public ValueTask<int> CallTokensAsync(string name, IEnumerable<string> tokens, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default) =>
-        InvokeAsync(name, command => BindTokens(command, new[] { name }.Concat(tokens)), output, input, cancellationToken);
-    public ValueTask<int> CallValuesAsync(string name, IReadOnlyDictionary<string, object?> parameters, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default) =>
-        InvokeAsync(name, command => BindValues(command, name, parameters), output, input, cancellationToken);
+    public ValueTask<int> CallTokensAsync(string name, IEnumerable<string> tokens, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(tokens);
+        var values = new[] { name }.Concat(tokens).ToArray();
+        return InvokeAsync(name, command => BindTokens(command, values), output, input, cancellationToken, DispatchOptions.FromTokens(values));
+    }
+    public ValueTask<int> CallValuesAsync(string name, IReadOnlyDictionary<string, object?> parameters, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(parameters);
+        var values = parameters.ToDictionary();
+        return InvokeAsync(name, command => BindValues(command, name, values), output, input, cancellationToken, DispatchOptions.FromValues(name, values));
+    }
     public ValueTask<int> CallAsync(IConsoleCommand command, IReadOnlyDictionary<string, object?>? parameters = null, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(command);
@@ -41,7 +49,7 @@ public sealed partial class ConsoleApplication
         var value = buffer.ToString(); var builder = buffer.GetStringBuilder(); builder.Clear(); builder.Capacity = 0; return value;
     }
 
-    private async ValueTask<int> InvokeAsync(string name, Func<IConsoleCommand, CommandInput> bind, TextWriter? output, TextReader? input, CancellationToken cancellationToken)
+    private async ValueTask<int> InvokeAsync(string name, Func<IConsoleCommand, CommandInput> bind, TextWriter? output, TextReader? input, CancellationToken cancellationToken, DispatchOptions options)
     {
         lock (lifetimeGate)
         {
@@ -50,9 +58,21 @@ public sealed partial class ConsoleApplication
         }
         try
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var command = Get(name);
             ReleaseOwnedOutput(); lastOutput = output ?? (ownedOutput = new StringWriter(CultureInfo.InvariantCulture));
-            return await ExecuteAsync(command, bind(command), lastOutput, input ?? TextReader.Null, cancellationToken).ConfigureAwait(false);
+            if (options.Version)
+            {
+                if (!options.SuppressOutput) lastOutput.WriteLine(PlainMarkdown(Version == "UNKNOWN" ? Name : Name + " " + Version));
+                return 0;
+            }
+            if (options.Help)
+            {
+                var help = Get("help");
+                if (help is DefaultCommand builtin) builtin.SetHelpTarget(command);
+                command = help;
+            }
+            return await ExecuteAsync(command, bind(command), lastOutput, input ?? TextReader.Null, cancellationToken, options.SuppressOutput).ConfigureAwait(false);
         }
         finally { Volatile.Write(ref invoking, 0); }
     }
@@ -72,7 +92,7 @@ public sealed partial class ConsoleApplication
         return ExecuteAsync(command, Inherit(BindValues(command, name, values), caller), output, input, cancellationToken);
     }
 
-    private ValueTask<int> ExecuteAsync(IConsoleCommand command, CommandInput values, TextWriter output, TextReader input, CancellationToken cancellationToken)
+    private ValueTask<int> ExecuteAsync(IConsoleCommand command, CommandInput values, TextWriter output, TextReader input, CancellationToken cancellationToken, bool? suppressOutput = null)
     {
         cancellationToken.ThrowIfCancellationRequested();
         Attach(command);
@@ -80,7 +100,7 @@ public sealed partial class ConsoleApplication
         if (command is not Command) CommandInputBinder.Validate(values, command.Definition);
         var quiet = values.TryOption("quiet", out var quietValue) && Arr.Truthy(quietValue);
         var silent = values.TryOption("silent", out var silentValue) && Arr.Truthy(silentValue);
-        return command.ExecuteAsync(values, new CommandRunner(services, this, values), quiet || silent ? TextWriter.Null : output, input, cancellationToken);
+        return command.ExecuteAsync(values, new CommandRunner(services, this, values), (suppressOutput ?? (quiet || silent)) ? TextWriter.Null : output, input, cancellationToken);
     }
     private CommandInput BindTokens(IConsoleCommand command, IEnumerable<string> tokens) => CommandInputBinder.Bind(CombinedDefinition(command), tokens, false,
         ignoreErrors: command is DefaultCommand { IsHelp: true }, ignoreExtraArguments: command is DefaultCommand { IsHelp: true }, stopOnError: command is DefaultCommand { IsHelp: true });

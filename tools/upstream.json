@@ -3173,6 +3173,14 @@
         "AbstractUnicodeString.php": "78541a0c8797e4b674e28dabf465438d12d82408795bed9f866058b882b75245"
       }
     },
+    "console-dispatch": {
+      "exporter": "export-console-dispatch.php",
+      "reference": true,
+      "referenceFramework": true,
+      "files": {
+        "src/Illuminate/Console/Application.php": "93b0139168da8817ffd730513ad4ef625b5cb0c3abd1b4cdfe8bd1a5ed0d9f3c"
+      }
+    },
     "console-application": {
       "reference": true,
       "referenceFramework": true,

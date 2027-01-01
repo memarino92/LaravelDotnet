@@ -78,7 +78,12 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
     public IConsoleCommand Resolve(string serviceKey) => Add(services.GetRequiredKeyedService<IConsoleCommand>(serviceKey));
     public IConsoleCommand Resolve(IConsoleCommand command) => Add(command);
 
-    public bool Has(string name) { ObjectDisposedException.ThrowIf(disposed, this); return !string.IsNullOrEmpty(name) && registrations.ContainsKey(name); }
+    public bool Has(string name)
+    {
+        ObjectDisposedException.ThrowIf(disposed, this);
+        if (string.IsNullOrEmpty(name) || !registrations.ContainsKey(name)) return false;
+        Get(name); return true;
+    }
     public IConsoleCommand Get(string name)
     {
         ObjectDisposedException.ThrowIf(disposed, this);

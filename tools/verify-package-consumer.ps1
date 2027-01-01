@@ -164,6 +164,10 @@ static async Task VerifyPackagedConsoleApplicationAsync()
     if (await application.CallAsync("pkg:echo \"hello world\"") != 9 || application.Output() != "hello world" + Environment.NewLine || application.Output() != "") throw new Exception("Packaged application lost tokenization, status or destructive output fetch.");
     if (await application.CallAsync<PackagedApplicationCommand>(new Dictionary<string, object?> { ["word"] = "typed" }) != 9 || application.Output() != "typed" + Environment.NewLine) throw new Exception("Packaged typed application call failed.");
     if (await application.CallAsync("package:call") != 9 || application.Output() != "nested" + Environment.NewLine) throw new Exception("Packaged nested named call failed.");
+    if (await application.CallAsync("pkg:echo --version") != 0 || application.Output() != "Laravel Framework 1.0.0" + Environment.NewLine) throw new Exception("Packaged application version dispatch failed.");
+    if (await application.CallValuesAsync("package:echo", new Dictionary<string, object?> { ["--version"] = false }) != 0 || application.Output() != "Laravel Framework 1.0.0" + Environment.NewLine) throw new Exception("Packaged structured version presence differs from native input.");
+    if (await application.CallValuesAsync("package:echo", new Dictionary<string, object?> { ["--version"] = true, ["--quiet"] = false }) != 0 || application.Output() != "") throw new Exception("Packaged raw quiet presence lost precedence.");
+    if (await application.CallTokensAsync("package:echo", new[] { "--help" }) != 0 || !application.Output().Contains("Usage:", StringComparison.Ordinal)) throw new Exception("Packaged token help dispatch executed the handler.");
     foreach (var format in new[] { "txt", "json", "xml", "md", "rst" })
     {
         if (await application.CallAsync("help package:echo --format=" + format) != 0) throw new Exception("Packaged help failed: " + format);

@@ -95,6 +95,7 @@ public sealed partial class ConsoleApplication
     private sealed partial class DefaultCommand(ConsoleApplication application, string key) : Command
     {
         private IConsoleCommand? helpTarget;
+        public void SetHelpTarget(IConsoleCommand command) => helpTarget = command;
         public bool IsHelp => key == "help";
         protected override string CommandName => key;
         protected override bool CommandHidden => key == "_complete";

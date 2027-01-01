@@ -33,7 +33,7 @@ sealed class Greet : Command
 - `Add(IConsoleCommand)` registers a supplied instance and its aliases. `Resolve(string)` resolves a keyed `IConsoleCommand` service.
 - `Discover(IEnumerable<Type>)` accepts concrete, closed `Command` subclasses. `Discover(Assembly, namespacePrefix)` includes the exact namespace and descendants; class-name suffixes have no special meaning.
 - `Get(name)` requires an exact registered name or alias. `Find(name)` also accepts unambiguous namespace-segment abbreviations and an ASCII case-insensitive fallback. Missing/ambiguous lookups expose ordered `Alternatives` on `CommandNotFoundException`; namespace failures derive from it.
-- `All()` returns a detached name-to-command dictionary, including aliases and hidden commands. `Has(name)` checks exact registration.
+- `All()` returns a detached name-to-command dictionary, including aliases and hidden commands. `Has(name)` checks exact registration and materializes a lazy command. Successful construction is cached; failed construction can be retried.
 
 Configuration and registry mutation should be serialized within the application scope. The service provider owns registered commands; the application owns only instances it constructs automatically. Supplied instances retain their caller owner.
 
@@ -52,6 +52,19 @@ Each returns the exit status. An optional writer/reader remains caller-owned. Wi
 Within a command, protected named/class calls share streams and selected global input context; silent calls use a null writer. See [console commands](console-commands.md) and [input binding](console-input-binding.md). Implement `IPromptsForMissingInput` to enable the protected `PromptForMissingArgumentAsync` and `AfterPromptingForMissingArgumentsAsync` hooks. `--no-interaction` keeps missing required arguments as validation failures. Input readers and cancellation tokens make prompts deterministic and bounded.
 
 Only one top-level invocation may run on an application at a time. Nested framework calls use its existing context. Cancel and await an active invocation before disposing the application. Disposal attempts every owned command in reverse order, preserving a single failure or aggregating multiple failures; startup-event failures clean commands constructed during startup. Async disposal prefers `IAsyncDisposable`; synchronous disposal bridges async-only instances on the thread pool. Repeated disposal does not repeat cleanup.
+
+## Application directives
+
+Calls selecting a registered command honor `--version` / `-V` and `--help` / `-h` before normal command binding. Version takes precedence over help and bypasses normal argument validation. Help selects the help handler with the original command as its target; it supports descriptor options even when the selected handler does not define them. The selected command still resolves first, so DI constructor failures propagate before either directive produces output.
+
+Raw option presence follows the native input form: argv short-option prefixes and long `--option=value` forms are recognized, while structured parameters use exact keys and native positional comparisons. A `--` marker stops directive detection. Structured `--version`, `--help`, quiet and silent keys remain present even with false/null values; their supplied values still appear unchanged in bound input. Quiet/silent suppression is configured from raw presence before binding. Cancellation before invocation leaves lazy commands and prior output untouched, and token inputs are enumerated once.
+
+```csharp
+await artisan.CallAsync("hello --version"); // application name/version, status 0
+await artisan.CallTokensAsync("greet", ["--help"]); // command help, status 0
+```
+
+The deterministic `console-dispatch` fixture records 58 real calls, three lazy-lookup sequences and four version-format cases. Tests compare status, output, handler runs, constructor attempts and input snapshots. PHP's PSR activation wrapper is retained in the reference data; the .NET adapter propagates the original activation exception and compares its root-cause message. Missing-name diagnostics stay exact. These directives apply to the call APIs; the standalone host/kernel entry point remains a further slice.
 
 ## Help and lists
 
@@ -79,8 +92,8 @@ new CommandArgumentDefinition("path", completion: (input, suggestions) =>
 
 The reference is Laravel 13.45.0 with pinned Symfony Console/String v8.2.3 and PHP 8.4.29. `tools/test-native-framework.ps1 -Suite console-application` executes all fourteen original application tests unchanged (49 assertions), including actual isolated-process kernel discovery and both original missing-input fixtures. PHP token inventory excludes embedded fake test declarations, comments and helper classes.
 
-The deterministic `console-application` fixture contains registrations/global definitions, 784 tokenizer vectors, actual prompt/help/list calls, 202 native cursor observations, 246 `_complete` calls, help/find error cases and alias execution. The exporter records the pinned upstream empty-token warning as observation data with a narrowly scoped handler; vendor code and the unchanged PHPUnit suite remain untouched. The source suite and fixture regeneration both pass locally. The console-focused suite currently passes 2,680 tests.
+The deterministic `console-application` fixture contains registrations/global definitions, 784 tokenizer vectors, actual prompt/help/list calls, 202 native cursor observations, 246 `_complete` calls, help/find error cases and alias execution. The exporter records the pinned upstream empty-token warning as observation data with a narrowly scoped handler; vendor code and the unchanged PHPUnit suite remain untouched. The source suite and fixture regeneration both pass locally. The console-focused suite currently passes 2,747 tests.
 
 RST option descriptions use the actual Symfony String mappings, ICU 77.1 Any-Latin, normalization/mark removal and generated Windows PHP iconv fallback observations. `console-ascii-data` regenerates the embedded table using the pinned Windows PHP runtime; 1,033 observations cover all static mappings, mixed scripts, combining marks, emoji and Unicode samples. The original Laravel transliteration pipeline keeps its original rules. The package includes the Symfony and ICU notices.
 
-The fresh-package verifier exercises public application calls, all five descriptors, Unicode assets, namespaces and real completion protocols. The full local locked-restore/Release/package gate must pass before rebase merge; automatic CI remains manual. Further console slices include host/kernel global dispatch and IO/verbosity behavior, bootstrap/isolation and scheduling. The complete Laravel framework port remains active beyond this application layer.
+The fresh-package verifier exercises public application calls, all five descriptors, Unicode assets, namespaces and real completion protocols. The full local locked-restore/Release/package gate must pass before rebase merge; automatic CI remains manual. Further console slices include the host/kernel entry point, runtime command-tree dispatch, IO/verbosity behavior, bootstrap/isolation and scheduling. The complete Laravel framework port remains active beyond this application layer.
