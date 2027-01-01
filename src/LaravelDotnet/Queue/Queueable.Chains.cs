@@ -32,7 +32,15 @@ public abstract partial class Queueable
         options.ChainConnection = ChainConnection; options.ChainQueue = ChainQueue; options.ChainCatchCallbacks = ChainCatchCallbacks.ToArray();
         services.GetRequiredService<BusDispatcher>().Dispatch(next);
     }
-    public void InvokeChainCatchCallbacks(Exception? error) { foreach (var callback in ChainCatchCallbacks) BatchCallbacks.InvokeAndWait(callback, [error]); }
+    public void InvokeChainCatchCallbacks(Exception? error, IServiceProvider? services = null)
+    {
+        foreach (var callback in ChainCatchCallbacks)
+        {
+            var handler = callback.GetInvocationList().Length == 1 && callback.Target is NamedChainCatchCallback named && callback.Method.Name == nameof(NamedChainCatchCallback.Invoke)
+                ? (services ?? throw new InvalidOperationException("A named chain catch callback requires the consuming service provider.")).GetRequiredService<IChainCatchCallbackRegistry>().Resolve(named.Name, services!) : callback;
+            BatchCallbacks.InvokeAndWait(handler, [error]);
+        }
+    }
 }
 
 public sealed class CallQueuedClosure(Delegate callback) : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue

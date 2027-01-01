@@ -23,6 +23,8 @@ public static class BusServiceCollectionExtensions
     public static IServiceCollection AddLaravelBus(this IServiceCollection services, Action<BusOptions>? configure = null)
     {
         services.AddOptions<BusOptions>();
+        services.TryAddSingleton<ChainCatchCallbackRegistry>();
+        services.TryAddSingleton<IChainCatchCallbackRegistry>(provider => provider.GetRequiredService<ChainCatchCallbackRegistry>());
         services.TryAddScoped<BatchTermination>();
         services.TryAddScoped<IBatchTermination>(provider => provider.GetRequiredService<BatchTermination>());
         if (configure is not null) services.Configure(configure);

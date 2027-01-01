@@ -24,7 +24,12 @@ public class WorkerChainIntegrationTests
         var queue = (DatabaseQueue)provider.GetRequiredService<QueueManager>().Connection(); queue.CreateRepository(); var bus = provider.GetRequiredService<BusDispatcher>(); var assertions = new List<object?[]>();
         var first = new Command { Name = "first" }; var second = new Command { Name = "second" }; var third = new Command { Name = "third" };
         var dynamic = source.Contains("CanBePrepended", StringComparison.Ordinal) || source.Contains("CanBeAppended", StringComparison.Ordinal);
-        if (dynamic)
+        if (source == "testCatchCallbackIsCalledOnFailure")
+        {
+            provider.GetRequiredService<ChainCatchCallbackRegistry>().Register("chain-failed", consuming => (Action<Exception?>)(_ => consuming.GetRequiredService<Recorder>().CallbackRan = true));
+            bus.Chain(new object[] { first, new Command { Name = "failing", Mode = "fail" }, second }).Catch(ChainCatchCallback.Named("chain-failed")).Dispatch();
+        }
+        else if (dynamic)
         {
             first.Mode = source.Contains("Prepended", StringComparison.Ordinal) ? "prepend" : "append";
             bus.Chain(source.Contains("WithoutExistingChain", StringComparison.Ordinal) ? new object[] { first } : [first, new Command { Name = "existing" }]).Dispatch();
@@ -58,7 +63,8 @@ public class WorkerChainIntegrationTests
         var worker = provider.GetRequiredService<Worker>();
         Assert.Equal(0, await worker.DaemonAsync("database", "default", new WorkerOptions { StopWhenEmpty = true, Sleep = 0, Memory = 0, Timeout = 0, MaxJobs = 10 })); Assert.Equal(WorkerStopReason.QueueEmpty, worker.LastStopReason);
         void Ran(string name) { var ran = recorder.Values.ContainsKey(name); assertions.Add([ran ? "true" : "false", ran]); }
-        if (dynamic)
+        if (source == "testCatchCallbackIsCalledOnFailure") { Ran("first"); assertions.Add(["true", recorder.CallbackRan]); Ran("second"); }
+        else if (dynamic)
         {
             assertions.Add(["notNull", recorder.Values.ContainsKey("added")]);
             if (!source.Contains("WithoutExistingChain", StringComparison.Ordinal))
@@ -105,7 +111,7 @@ public class WorkerChainIntegrationTests
     }
     internal static RegisteredQueueCommandCodec Codec() => new RegisteredQueueCommandCodec().RegisterJson<Command>("command");
     private static ServiceProvider Services(SqliteConnection db, Recorder recorder) => new ServiceCollection().AddSingleton(recorder).AddLaravelQueues(options => { options.ConfigureConnection("sync1", "sync"); options.ConfigureConnection("sync2", "sync"); }).AddLaravelDatabaseQueue(_ => db, _ => Codec()).BuildServiceProvider(validateScopes: true);
-    public sealed class Recorder { public Dictionary<string, (string? Queue, string? Connection)> Values { get; } = []; public List<string> Order { get; } = []; }
+    public sealed class Recorder { public bool CallbackRan; public Dictionary<string, (string? Queue, string? Connection)> Values { get; } = []; public List<string> Order { get; } = []; }
     public sealed class Command : Queueable, IShouldQueue, IInteractsWithQueue
     {
         public string Name { get; set; } = ""; public string Mode { get; set; } = ""; [JsonIgnore] public QueueJob? Job { get; set; }

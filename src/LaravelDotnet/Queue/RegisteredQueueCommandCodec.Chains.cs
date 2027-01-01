@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LaravelDotnet.Bus;
 
 namespace LaravelDotnet.Queue;
 
@@ -6,21 +7,33 @@ public sealed partial class RegisteredQueueCommandCodec
 {
     private sealed record QueueableState(string? Connection, string? Queue, DelayState? Delay, bool? AfterCommit,
         string? ChainConnection, string? ChainQueue, string? MessageGroup, string UniqueLockOwner, string DebounceOwner,
-        string[] ExplicitOptions, JsonElement[] Chained);
+        string[] ExplicitOptions, JsonElement[] Chained, string[]? CatchCallbacks);
     private sealed record DelayState(string Kind, JsonElement Value);
-    private QueueableState CaptureQueueable(Queueable command, int depth) => new(command.Connection, command.Queue,
+    private QueueableState CaptureQueueable(Queueable command, int depth, bool json) => new(command.Connection, command.Queue,
         EncodeDelay(command.Delay), command.AfterCommit, command.ChainConnection, command.ChainQueue, command.MessageGroup,
         command.UniqueLockOwner, command.DebounceOwner, command.ExplicitOptions(), command.Chained.Select(snapshot =>
         {
             using var json = JsonDocument.Parse(Capture(snapshot.Restore(), depth + 1).Body);
             return json.RootElement.Clone();
-        }).ToArray());
+        }).ToArray(), EncodeCatchCallbacks(command.ChainCatchCallbacks, json));
+    private static string[]? EncodeCatchCallbacks(Delegate[] callbacks, bool json)
+    {
+        var names = new List<string>();
+        foreach (var callback in callbacks)
+        {
+            if (callback.GetInvocationList().Length == 1 && callback.Target is NamedChainCatchCallback named && callback.Method.Name == nameof(NamedChainCatchCallback.Invoke)) names.Add(named.Name);
+            else if (json) throw new InvalidOperationException("Durable chain catch callbacks require registered names or an explicit application schema.");
+            else return null;
+        }
+        return names.ToArray();
+    }
     private void RestoreQueueable(Queueable command, JsonElement state)
     {
         var saved = state.Deserialize<QueueableState>() ?? throw new InvalidDataException("Missing durable queue options.");
         command.Connection = saved.Connection; command.Queue = saved.Queue; command.Delay = DecodeDelay(saved.Delay); command.AfterCommit = saved.AfterCommit;
         command.ChainConnection = saved.ChainConnection; command.ChainQueue = saved.ChainQueue; command.MessageGroup = saved.MessageGroup;
         command.UniqueLockOwner = saved.UniqueLockOwner; command.DebounceOwner = saved.DebounceOwner;
+        if (saved.CatchCallbacks is not null) command.ChainCatchCallbacks = saved.CatchCallbacks.Select(name => (Delegate)ChainCatchCallback.Named(name)).ToArray();
         command.RestoreExplicitOptions(saved.ExplicitOptions); command.Chained = saved.Chained.Select(body => Decode(body.GetRawText())).ToArray();
     }
     private static DelayState? EncodeDelay(object? value) => value is null ? null : new(value switch
