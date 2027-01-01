@@ -25,8 +25,8 @@ public partial class DatabaseQueue
         bool Insert((string Payload, object? Delay)[] jobs)
         {
             var now = time.GetUtcNow();
-            var rows = jobs.Select(job => (IReadOnlyDictionary<string, object?>)new Dictionary<string, object?> { ["queue"] = name, ["payload"] = job.Payload, ["attempts"] = 0, ["reserved_at"] = null,
-                ["available_at"] = AbsoluteAvailability(job.Delay) ?? now.AddSeconds(StorageDelay(job.Delay)).ToUnixTimeSeconds(), ["created_at"] = time.GetUtcNow().ToUnixTimeSeconds() }).ToArray();
+            var rows = jobs.Select(job => BuildDatabaseRecord(name, job.Payload,
+                AbsoluteAvailability(job.Delay) ?? now.AddSeconds(StorageDelay(job.Delay)).ToUnixTimeSeconds())).ToArray();
             return GetTable().Insert(database, rows, ActiveTransaction);
         }
         bool? result = null;

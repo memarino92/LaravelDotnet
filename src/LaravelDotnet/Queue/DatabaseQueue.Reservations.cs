@@ -52,9 +52,11 @@ public partial class DatabaseQueue : IClearableQueue
     private long InsertPayload(string queue, string payload, double delay, int attempts, DbTransaction? transaction, long? availableAt = null)
     {
         var now = time.GetUtcNow();
-        return GetTable().InsertGetId(database, new Dictionary<string, object?> { ["queue"] = queue, ["payload"] = payload, ["attempts"] = attempts,
-            ["reserved_at"] = null, ["available_at"] = availableAt ?? now.AddSeconds(delay).ToUnixTimeSeconds(), ["created_at"] = now.ToUnixTimeSeconds() }, transaction: transaction);
+        return GetTable().InsertGetId(database, BuildDatabaseRecord(queue, payload, availableAt ?? now.AddSeconds(delay).ToUnixTimeSeconds(), attempts), transaction: transaction);
     }
+    protected virtual IReadOnlyDictionary<string, object?> BuildDatabaseRecord(string queue, string payload, long availableAt, int attempts = 0)
+        => new Dictionary<string, object?> { ["queue"] = queue, ["attempts"] = attempts, ["reserved_at"] = null,
+            ["available_at"] = availableAt, ["created_at"] = time.GetUtcNow().ToUnixTimeSeconds(), ["payload"] = payload };
     private DatabaseJob Job(DatabaseJobRecord record, string? queue = null) => new(this, record, ConnectionName, value => { events?.DispatchEvent(value); }, queue);
     private static DatabaseJobRecord ReadRecord(IReadOnlyDictionary<string, object?> row) => new(Convert.ToInt64(row["id"], CultureInfo.InvariantCulture), (string)row["queue"]!, (string)row["payload"]!,
         Convert.ToInt32(row["attempts"], CultureInfo.InvariantCulture), row["reserved_at"] is null ? null : Convert.ToInt64(row["reserved_at"], CultureInfo.InvariantCulture),
