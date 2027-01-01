@@ -308,3 +308,6 @@ The failed-job-providers fixture now also runs the original Stringable-ID method
 
 
 `queue-processing-controls` observes 30 native pause/resume command cases with real manager, parser, cache and events. It supplements the existing 17 original manager tests rather than claiming upstream command methods. CLR replay verifies guards, parsing, signal changes and event-time state; daemon, shared-scope and cancellation checks cover delivery behavior. Package verification checks selected signals and global-resume isolation. See [queue pausing](queue-pausing.md).
+
+
+`redis-queue` currently captures 16 unchanged original unit methods and four metadata observations. One extension-gated unit method and all 35 real-server integration methods are explicitly pending; no .NET Redis transport is claimed yet. The reference dependency is pinned without updating existing packages. See [Redis queue port status](redis-queue.md).

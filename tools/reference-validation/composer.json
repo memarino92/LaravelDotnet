@@ -31,7 +31,8 @@
     "aws/aws-sdk-php": "3.416.2",
     "illuminate/mail": "13.45.0",
     "illuminate/notifications": "13.45.0",
-    "illuminate/broadcasting": "13.45.0"
+    "illuminate/broadcasting": "13.45.0",
+    "illuminate/redis": "13.45.0"
   },
   "config": {
     "allow-plugins": false
