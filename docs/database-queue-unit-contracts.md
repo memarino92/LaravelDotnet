@@ -12,4 +12,6 @@ The reference records:
 
 Clock/UUID are fixed before native execution. Original exception, key-order and call-count assertions pass before observations are exported; no CLR encoding or non-SQLite behavior is synthesized.
 
-Further work must define the faithful .NET text/byte representation for malformed payloads, align record construction, and connect cached lock selection to supported database provider behavior. CLR replay and real storage/package checks remain necessary before merge.
+Record construction now uses a shared protected `BuildDatabaseRecord` method with `payload` last. Native record replay checks every field and its order; real SQLite tests verify raw, delayed, bulk and released jobs all use that builder. The focused database queue suite passes 50 cases.
+
+Further work must define the faithful .NET text/byte representation for malformed payloads and connect cached lock selection to supported database provider behavior. Those CLR cases and package verification remain necessary before merge; this feature branch is not ready for its PR yet.
