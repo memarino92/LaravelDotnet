@@ -38,6 +38,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 
 | Guide | Coverage |
 | --- | --- |
+| [Console input](docs/console-input-binding.md) | Command signatures, argv binding, typed reads and queue worker options |
 | [Database](docs/database.md) | SQLite select queries, migration history, and batch ordering |
 | [Authentication and authorization](docs/auth.md) | ASP.NET Core guards, credential providers, abilities, policies, and endpoint filters |
 | [Routing and model binding](https://github.com/memarino92/LaravelDotnet/blob/main/docs/routing.md) | HTTP methods, named URLs, model resolution, constraints, redirects, and fallback routes |

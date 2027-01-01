@@ -1761,6 +1761,197 @@
                 "type": "LogicException",
                 "message": "Cannot add a required argument \"second\" after an optional one \"first\"."
             }
+        },
+        {
+            "source": "duplicate-argument",
+            "signature": "demo {name} {name}",
+            "tokens": [
+                "a",
+                "b"
+            ],
+            "error": {
+                "type": "LogicException",
+                "message": "An argument with name \"name\" already exists."
+            }
+        },
+        {
+            "source": "equal-options",
+            "signature": "demo {--q|queue=one} {--q|queue=one}",
+            "tokens": [],
+            "result": {
+                "source": "equal-options",
+                "arguments": [],
+                "options": {
+                    "queue": "one"
+                },
+                "all": {
+                    "queue": "one"
+                },
+                "selection": {
+                    "user": null,
+                    "queue": "one",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "queue": "one"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "equal-options-different-descriptions",
+            "signature": "demo {--q|queue=one : First} {--q|queue=one : Second}",
+            "tokens": [],
+            "result": {
+                "source": "equal-options-different-descriptions",
+                "arguments": [],
+                "options": {
+                    "queue": "one"
+                },
+                "all": {
+                    "queue": "one"
+                },
+                "selection": {
+                    "user": null,
+                    "queue": "one",
+                    "nested": {
+                        "owner": null
+                    },
+                    "missing": null
+                },
+                "only": {
+                    "queue": "one"
+                },
+                "presence": [
+                    {
+                        "key": "user",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "queue",
+                        "exists": true,
+                        "filled": true
+                    },
+                    {
+                        "key": "force",
+                        "exists": false,
+                        "filled": false
+                    },
+                    {
+                        "key": "nil",
+                        "exists": false,
+                        "filled": false
+                    }
+                ]
+            },
+            "error": null
+        },
+        {
+            "source": "no-arguments",
+            "signature": "demo",
+            "tokens": [
+                "extra"
+            ],
+            "error": {
+                "type": "UnexpectedArgumentException",
+                "message": "No arguments expected, got \"extra\"."
+            }
+        },
+        {
+            "source": "command-extra",
+            "signature": "demo {command} {user}",
+            "tokens": [
+                "run",
+                "Taylor",
+                "extra"
+            ],
+            "error": {
+                "type": "UnexpectedArgumentException",
+                "message": "Too many arguments to \"run\" command, expected arguments \"user\"."
+            }
+        },
+        {
+            "source": "command-no-arguments",
+            "signature": "demo {command}",
+            "tokens": [
+                "run",
+                "extra"
+            ],
+            "error": {
+                "type": "UnexpectedArgumentException",
+                "message": "No arguments expected for \"run\" command, got \"extra\"."
+            }
+        },
+        {
+            "source": "zero-command",
+            "signature": "demo {command}",
+            "tokens": [
+                "0",
+                "extra"
+            ],
+            "error": {
+                "type": "UnexpectedArgumentException",
+                "message": "No arguments expected, got \"extra\"."
+            }
+        },
+        {
+            "source": "unicode-shortcut",
+            "signature": "demo {--\u00e9|queue=}",
+            "tokens": [
+                "-\u00e9"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"-\u00e9\" option does not exist."
+            }
+        },
+        {
+            "source": "unknown-emoji-shortcut",
+            "signature": "demo",
+            "tokens": [
+                "-\ud83d\ude00"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"-\ud83d\ude00\" option does not exist."
+            }
+        },
+        {
+            "source": "cluster-emoji-shortcut",
+            "signature": "demo {--f|force}",
+            "tokens": [
+                "-f\ud83d\ude00"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"-\ud83d\ude00\" option does not exist."
+            }
         }
     ],
     "containers": [
@@ -2000,6 +2191,7 @@
             ]
         }
     ],
+    "workerSignature": "queue:work\n                            {connection? : The name of the queue connection to work}\n                            {--name=default : The name of the worker}\n                            {--queue= : The names of the queues to work}\n                            {--daemon : Run the worker in daemon mode (Deprecated)}\n                            {--once : Only process the next job on the queue}\n                            {--stop-when-empty : Stop when the queue is empty}\n                            {--stop-when-empty-for=0 : Stop when no jobs have been processed for the given number of seconds}\n                            {--delay=0 : The number of seconds to delay failed jobs (Deprecated)}\n                            {--backoff=0 : The number of seconds to wait before retrying a job that encountered an uncaught exception}\n                            {--max-jobs=0 : The number of jobs to process before stopping}\n                            {--max-time=0 : The maximum number of seconds the worker should run}\n                            {--force : Force the worker to run even in maintenance mode}\n                            {--memory=128 : The memory limit in megabytes, or as a percentage of the PHP memory limit}\n                            {--sleep=3 : The number of seconds to sleep when no job is available}\n                            {--rest=0 : The number of seconds to rest between jobs}\n                            {--timeout=60 : The number of seconds a child process can run}\n                            {--tries=1 : The number of times to attempt a job before logging it failed}\n                            {--json : Output the queue worker information as JSON}",
     "workerInputs": [
         {
             "tokens": [
@@ -2026,7 +2218,22 @@
                 "timeout": "60",
                 "tries": "1",
                 "json": false
-            }
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
         },
         {
             "tokens": [
@@ -2054,7 +2261,22 @@
                 "timeout": "60",
                 "tries": "1",
                 "json": false
-            }
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": null,
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
         },
         {
             "tokens": [
@@ -2082,7 +2304,22 @@
                 "timeout": "60",
                 "tries": "1",
                 "json": false
-            }
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
         },
         {
             "tokens": [
@@ -2110,7 +2347,22 @@
                 "timeout": null,
                 "tries": "1",
                 "json": false
-            }
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": null,
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
         },
         {
             "tokens": [
@@ -2138,7 +2390,22 @@
                 "timeout": "60",
                 "tries": "1",
                 "json": false
-            }
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": null,
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
         },
         {
             "tokens": [
@@ -2166,7 +2433,22 @@
                 "timeout": "60",
                 "tries": "1",
                 "json": false
-            }
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
         },
         {
             "tokens": [
@@ -2194,7 +2476,409 @@
                 "timeout": "60",
                 "tries": "1",
                 "json": false
-            }
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--timeout="
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "",
+                "tries": "1",
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--sleep="
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--tries"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": null,
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": null,
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--max-jobs"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": null,
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": null,
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--max-time"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": null,
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": null
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--rest"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": null,
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": null,
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--stop-when-empty-for"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": null,
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "128",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "128",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": null,
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--memory=not-a-number"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "not-a-number",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "not-a-number",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": false
+        },
+        {
+            "tokens": [
+                "--once",
+                "--memory=12MB"
+            ],
+            "arguments": {
+                "connection": null
+            },
+            "options": {
+                "name": "default",
+                "queue": null,
+                "daemon": false,
+                "once": true,
+                "stop-when-empty": false,
+                "stop-when-empty-for": "0",
+                "delay": "0",
+                "backoff": "0",
+                "max-jobs": "0",
+                "max-time": "0",
+                "force": false,
+                "memory": "12MB",
+                "sleep": "3",
+                "rest": "0",
+                "timeout": "60",
+                "tries": "1",
+                "json": false
+            },
+            "workerOptions": {
+                "name": "default",
+                "backoff": "0",
+                "memory": "12MB",
+                "timeout": "60",
+                "sleep": "3",
+                "rest": "0",
+                "maxTries": "1",
+                "force": false,
+                "stopWhenEmpty": false,
+                "stopWhenEmptyFor": "0",
+                "maxJobs": "0",
+                "maxTime": "0"
+            },
+            "memoryExceeded": true
         }
     ]
 }

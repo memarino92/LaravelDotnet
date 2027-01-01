@@ -99,10 +99,10 @@ public partial class Worker
     {
         LastStopReason = reason; events.DispatchEvent(new WorkerStopping(status, options, reason, JobsProcessed, LastJobProcessedAt, CurrentMemoryUsage(), connectionName, queues)); return status;
     }
-    public virtual bool MemoryExceeded(object memoryLimit)
+    public virtual bool MemoryExceeded(object? memoryLimit)
     {
         var value = DataString.Read(memoryLimit, false) ?? "0";
-        var limit = value.EndsWith('%') ? AvailableMemoryLimit() * double.Parse(value[..^1], CultureInfo.InvariantCulture) / 100 : Math.Truncate(Convert.ToDouble(memoryLimit, CultureInfo.InvariantCulture));
+        var limit = value.EndsWith('%') ? AvailableMemoryLimit() * (DataNumber.Float(value[..^1], 0, false) ?? 0) / 100 : DataNumber.Integer(memoryLimit, 0, false) ?? 0;
         return limit > 0 && CurrentMemoryUsage() >= limit;
     }
     protected virtual double CurrentMemoryUsage() => GC.GetTotalMemory(false) / 1048576d;

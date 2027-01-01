@@ -121,6 +121,18 @@ static void VerifyPackagedConsoleSignatures()
         throw new Exception("Packaged command signature changed native empty-default behavior.");
     try { LaravelDotnet.ConsoleSupport.CommandSignatureParser.Parse(" \t\n\r\v\f"); throw new Exception("Packaged signature accepted a missing command name."); }
     catch (ArgumentException error) { if (error.Message != "Unable to determine command name from signature.") throw; }
+    var input = LaravelDotnet.ConsoleSupport.CommandInputBinder.Bind(signature, new[] { "Taylor", "-Qbulk", "--tag=next", "--force" });
+    if (input.String("queue").ToString() != "bulk" || input.Boolean("force") != true || !input.Array("tag").Values.SequenceEqual(new object?[] { "next" }) || !input.Array("users").Values.SequenceEqual(new object?[] { "Taylor" }))
+        throw new Exception("Packaged console binding lost short options, array replacement or arguments.");
+    var callbacks = 0;
+    if (!ReferenceEquals(input.WhenMissing("absent", _ => { callbacks++; return null; }), input) || callbacks != 1)
+        throw new Exception("Packaged command input lost callback ownership.");
+    var work = LaravelDotnet.ConsoleSupport.CommandInputBinder.Bind(QueueWorkCommand.Signature, new[] { "database", "--once", "--memory", "--timeout=" });
+    var options = QueueWorkCommandOptions.FromInput(work);
+    if (options.Connection != "database" || !options.Once || options.Memory is not null || options.Timeout != 0)
+        throw new Exception("Packaged work input lost explicit null/empty option values.");
+    try { LaravelDotnet.ConsoleSupport.CommandInputBinder.Bind("sample {user}", Array.Empty<string>()); throw new Exception("Packaged binding accepted a missing argument."); }
+    catch (LaravelDotnet.ConsoleSupport.CommandInputException error) { if (error.Error != LaravelDotnet.ConsoleSupport.CommandInputError.InvalidOption || error.Message != "Not enough arguments (missing: \"user\").") throw; }
 }
 static void VerifyPackagedDatabaseUnitContracts()
 {

@@ -3024,7 +3024,10 @@
         "symfony/console/Input/InputDefinition.php": "f210e8445436375a547e999d5fc637e2c833441d8faeb64f12044f16760c4842",
         "symfony/console/Input/InputArgument.php": "3631a4194be3b214c1de1009caf6242670843593e5ae43e4b9d3cb371b3a70db",
         "symfony/console/Input/InputOption.php": "c6ba62225276e62e72020d7c1247776c694dd27e65e0cd07fc76fbf967cae039",
-        "symfony/console/Input/Input.php": "106b9da42e44219bba82bb9262b6287e7756ec9270926aaa2e5a324974296594"
+        "symfony/console/Input/Input.php": "106b9da42e44219bba82bb9262b6287e7756ec9270926aaa2e5a324974296594",
+        "illuminate/queue/Worker.php": "e8c0d16e6efa93021d3fd34700b2c9ab65d22b3340a2b20d22be5ef398fd6090",
+        "illuminate/queue/WorkerOptions.php": "bad895366d2354d7935cfca0a50041624ceae3c533e318221f485d331202e2b8",
+        "illuminate/console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d"
       }
     },
     "console-parser": {
@@ -3092,6 +3095,16 @@
         "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
         "illuminate/database/Connection.php": "ea3e6fc85c67d289caa25bfde3bb324d6809f30f38f51098178c3d28de5a945a",
         "illuminate/queue/InvalidPayloadException.php": "edd298dc47752bd6e318d572fbd722402281e9be1c25f27574e30e89c199d100"
+      }
+    },
+    "console-input-contract": {
+      "reference": true,
+      "referenceFramework": true,
+      "exporter": "export-console-input-contract.php",
+      "files": {
+        "tests/Console/CommandInputTest.php": "3523a708beb494849c3bf2b4d18af4173b7a477c31d79dbb7b6c36ad66463f34",
+        "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
+        "tests/Support/Fixtures/Enums.php": "088bac52fc5a89030fa5d223b900bbd329078aa1bdea0c7c17c339d0f2a54b09"
       }
     }
   }

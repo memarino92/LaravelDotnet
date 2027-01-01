@@ -30,7 +30,7 @@ public sealed class QueueWorkCommandTests
         using var services = new ServiceCollection().BuildServiceProvider(); var manager = new QueueManager(services, new QueueManagerOptions().ConfigureConnection("database", "null", Map(row.GetProperty("settings"))));
         var command = new QueueWorkCommand(new Worker(services, manager, new(), new Reporter()), manager, new(), new(new()));
         Assert.Equal(row.GetProperty("queue").GetString(), command.GetQueue("database", options));
-        var actual = QueueWorkCommand.GatherWorkerOptions(options); string Text(object value) => Convert.ToString(value, CultureInfo.InvariantCulture)!;
+        var actual = QueueWorkCommand.GatherWorkerOptions(options); string Text(object? value) => Convert.ToString(value, CultureInfo.InvariantCulture)!;
         var observed = new { name = options.Name, backoff = DataString.Read(actual.Backoff, false), memory = Text(actual.Memory), timeout = Text(actual.Timeout), sleep = Text(actual.Sleep), rest = Text(actual.Rest), maxTries = Text(actual.MaxTries), force = actual.Force, stopWhenEmpty = actual.StopWhenEmpty, stopWhenEmptyFor = Text(actual.StopWhenEmptyFor), maxJobs = Text(actual.MaxJobs), maxTime = Text(actual.MaxTime) };
         Assert.True(JsonNode.DeepEquals(JsonNode.Parse(row.GetProperty("calls")[0].GetProperty("options").GetRawText()), JsonSerializer.SerializeToNode(observed)), name);
     }
@@ -153,7 +153,8 @@ public sealed class QueueWorkCommandTests
     public async Task OutputFailureAndQuietRunsReleaseOnlyTheirOwnListeners()
     {
         using var database = new SqliteConnection("Data Source=:memory:"); database.Open();
-        using var services = new ServiceCollection().AddSingleton(new Trace()).AddSingleton(new Clock()).AddLaravelDatabaseQueue(_ => database, _ => new RegisteredQueueCommandCodec().RegisterJson<WorkItem>("work-item")).BuildServiceProvider(); using var scope = services.CreateScope();
+        using var services = new ServiceCollection().AddSingleton(new Trace()).AddSingleton(new Clock()).AddLaravelDatabaseQueue(_ => database, _ => new RegisteredQueueCommandCodec().RegisterJson<WorkItem>("work-item"))
+            .AddScoped<Worker>(provider => new ControlledWorker(provider, provider.GetRequiredService<Clock>())).BuildServiceProvider(); using var scope = services.CreateScope();
         var provider = scope.ServiceProvider; var queue = (DatabaseQueue)provider.GetRequiredService<QueueManager>().Connection(); queue.CreateRepository(); queue.PushCommand(new WorkItem { Kind = "first" });
         var events = provider.GetRequiredService<EventDispatcher>(); var unrelated = 0; events.Listen<JobProcessing>(_ => unrelated++); var count = events.GetListeners<JobProcessing>().Count;
         var command = provider.GetRequiredService<QueueWorkCommand>();
@@ -162,7 +163,9 @@ public sealed class QueueWorkCommandTests
         queue.PushCommand(new WorkItem { Kind = "second" }); var output = new StringWriter(); await command.ExecuteAsync(new() { Once = true, Quiet = true }, output);
         Assert.Equal("", output.ToString()); Assert.Equal(2, unrelated); Assert.Equal(count, events.GetListeners<JobProcessing>().Count);
         queue.PushCommand(new WorkItem { Kind = "third" });
-        await Assert.ThrowsAsync<FormatException>(() => command.ExecuteAsync(new() { Memory = "invalid", Sleep = 0, Timeout = 0 }, new StringWriter()).AsTask());
+        var worker = Assert.IsType<ControlledWorker>(provider.GetRequiredService<Worker>()); worker.FailMemoryCheck = true;
+        await Assert.ThrowsAsync<InvalidOperationException>(() => command.ExecuteAsync(new() { Sleep = 0, Timeout = 0 }, new StringWriter()).AsTask());
+        worker.FailMemoryCheck = false;
         Assert.Equal(count, events.GetListeners<JobProcessing>().Count); Assert.Equal(3, unrelated);
         queue.PushCommand(new WorkItem { Kind = "fourth" }); await command.ExecuteAsync(new() { Once = true, Quiet = true }, output);
         Assert.Equal(4, unrelated); Assert.Equal(0, queue.Size());
@@ -171,9 +174,10 @@ public sealed class QueueWorkCommandTests
     private sealed class Reporter : IQueueExceptionReporter { public List<Exception> Errors { get; } = []; public void Report(Exception error) => Errors.Add(error); }
     private sealed class ControlledWorker : Worker
     {
+        public bool FailMemoryCheck { get; set; }
         public ControlledWorker(IServiceProvider provider, Clock clock) : base(provider, provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<EventDispatcher>(), provider.GetRequiredService<IQueueExceptionReporter>(), clock)
         { SetDatabaseConnections(provider.GetRequiredService<DatabaseConnectionRegistry>()); }
-        protected override double CurrentMemoryUsage() => 64;
+        protected override double CurrentMemoryUsage() => FailMemoryCheck ? throw new InvalidOperationException("Memory probe failed.") : 64;
     }
     public sealed class Clock : TimeProvider { public DateTimeOffset Now = new(2023, 1, 18, 10, 10, 11, TimeSpan.Zero); public override DateTimeOffset GetUtcNow() => Now; }
     public sealed class Trace { public List<string> Runs { get; } = []; }

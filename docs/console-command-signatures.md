@@ -17,4 +17,4 @@ These observations preserve behaviors that a generic split/trim implementation w
 
 CLR replay compares every observed model field and error across the 39 native cases. Additional tests verify independent read-only snapshots and long/unclosed input. Matching uses nonbacktracking regular expressions with explicit native ASCII whitespace rules. All 42 parser tests and fresh NuGet verification pass; the consumer checks real public definitions, array/scalar/flag defaults, shortcuts, empty-default behavior and diagnostics.
 
-The native runner supports suite-specific bootstrap files and verifies both the original queue-work and parser suites. The full local merge gate is required before merge. Argument binding and the general console kernel are later parts of the shared console layer.
+The native runner supports suite-specific bootstrap files and verifies both the original queue-work and parser suites. The full local merge gate is required before merge. [Argument binding and the input container](console-input-binding.md) now build on these definitions. The general console kernel remains later work.

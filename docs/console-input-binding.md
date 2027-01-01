@@ -1,11 +1,36 @@
-# Console input binding port status
+# Console input binding
 
-The CLR token binder and detached input container are implemented. All 38 native binding vectors and a snapshot/callback regression test pass locally. The shared data-access contract and queue-worker integration still need their complete CLR coverage before this feature can merge. The full native runner executes all 28 original `CommandInputTest` methods unchanged, with 419 assertions. The shared data-contract trait and enum fixtures retain their original directory layout and relative includes. The original queue-work and signature-parser suites also pass after this runner change.
+`CommandInputBinder` binds Laravel signatures to tokens for an already selected command. Exclude the executable and command name; pass each shell-decoded argument separately. Binding also accepts an immutable `CommandSignatureDefinition` returned by `CommandSignatureParser`.
 
-`CommandInputBinder.Bind(signature, tokens)` accepts tokens for an already selected command, excluding the executable and command name. It also accepts a parsed `CommandSignatureDefinition`. The result exposes detached `Arguments()`, `Options()`, `All()`, dot-path access, selections and typed reads. `String()` and `Str()` return the library's `Stringable`. `CommandInputException.Error` distinguishes invalid definitions, invalid options and unexpected arguments, while its message retains the native diagnostic.
+```csharp
+var input = CommandInputBinder.Bind(
+    "mail:send {users?*} {--Q|queue=default} {--tag=*first, second} {--force}",
+    ["Taylor", "-Qbulk", "--tag=next", "--force"]);
+var queue = input.String("queue").ToString(); // bulk
+var users = input.Array("users");            // 0 => Taylor
+var force = input.Boolean("force");          // true
+```
 
-The `console-input` fixture contains 38 production Parser/InputDefinition/ArgvInput bindings, five actual CommandInput container observations, and seven bindings using the real WorkCommand signature. It records errors, default versus explicitly supplied values, scalar/array replacement, short-option clusters, end-of-options handling, required arguments and invalid definitions. Two exports match deterministically.
+The binder validates duplicate names, conflicting shortcuts, required-after-optional ordering and arguments after an array. It supports long options, short clusters, attached/separate values, repeated scalar options, replacement of array defaults, required and array arguments, and `--` to end option parsing. Long option names are exact. Value options do not consume a following token starting with `-`; use `--tries=-5` to supply a negative value. A bare optional-value option retains null, while `--option=` retains an empty string. An absent option uses its definition's default.
 
-The input container's production merge gives arguments precedence over options for colliding keys. Numeric PHP array shapes and reindexing are retained in observations. A present optional-value flag without a value is distinct from an absent flag: for example, bare `--memory` binds null, while an absent memory option binds its default. These results need to remain visible through CLR binding and worker-option integration.
+`CommandInputException.Error` distinguishes invalid definitions, invalid options and unexpected arguments. Messages preserve native diagnostics. Native short-option lookup uses byte keys; non-ASCII shortcut declarations do not make Unicode short tokens bindable. Error messages preserve the offending Unicode character.
 
-The CLR implementation must cover the shared data-access contract, binding vectors, definition validation, error categories/messages, detached argument/option access and merge/selection behavior. Worker mapping must preserve nullable and empty option values. Public API documentation, fresh-package checks and the full local PR completion gate remain required before merge. The general console kernel and dispatch layer remain later work.
+`CommandInput` can also be constructed directly from argument and option dictionaries. Both inputs and returned snapshots are detached. `Arguments()` and `Options()` keep their separate values; `All()` performs a shallow root merge with arguments taking precedence over options. PHP numeric root keys are appended and renumbered by binding/default merges and by the combined view. CLR numeric-key dictionaries expose the same key/value graph as PHP sequential arrays.
+
+The shared data contract includes dot-path presence and emptiness tests, conditional callbacks, scalar and strict conversions, identifiers, dates, intervals, enums, arrays, collections, `Only()` and `Except()`. `String()` and `Str()` return `Stringable`. `StringOrElse`, `IntegerOrElse`, `FloatOrElse` and `BooleanOrElse` provide lazy fallbacks. Conditional callbacks preserve the command-input owner when native behavior returns the receiver. `All(keys)` includes missing selected paths with null; `Only(keys)` omits missing paths. The read-only indexer supplies direct value access.
+
+For an application-owned queue console entry point:
+
+```csharp
+var input = CommandInputBinder.Bind(QueueWorkCommand.Signature, tokens);
+var options = QueueWorkCommandOptions.FromInput(input);
+return await command.ExecuteAsync(options, Console.Out, stoppingToken);
+```
+
+`QueueWorkCommand.Signature` exposes the native argument/option defaults. `FromInput` preserves memory and backoff's supplied values, including null and empty strings. Numeric CLR options convert native null/empty values to zero. The worker's memory check uses native numeric casts, so null, empty and nonnumeric limits disable that limit; they do not restore the default. The general console kernel, command discovery and application-wide options remain later work.
+
+The `console-input` fixture records 48 production Parser/InputDefinition/ArgvInput bindings, five direct containers and sixteen real WorkCommand bindings/worker-option constructions. Native worker observations use a fixed 100 MiB probe. Two exports match deterministically. Additional vectors cover definition equality, command-aware errors and Unicode shortcut diagnostics.
+
+`console-input-contract` instruments the container factory used by all 28 original `CommandInputTest` methods, retaining real PHPUnit assertions. It records production reads, argument values, return types, errors, callback inputs/results/counts and owner identity. Stable observation IDs and a frozen clock make export deterministic. CLR tests replay every recorded interaction. Independently, `tools/test-native-framework.ps1 -Suite console-input` runs the original source unchanged: 28 tests and 419 assertions pass. This separates observation instrumentation from original-suite verification.
+
+Fresh NuGet verification exercises public binding, selections, array replacement, callback ownership, diagnostics and worker mapping. The full local completion gate remains required before merge; automatic CI stays manual.

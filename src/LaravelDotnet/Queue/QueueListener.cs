@@ -44,10 +44,10 @@ public class QueueListener
         if (options.Environment is not null) arguments.Add("--env=" + options.Environment);
         return new(executable, arguments, commandPath, TimeSpan.FromSeconds(options.Timeout));
     }
-    private static string Text(object value) => DataString.Read(value, false) ?? "";
-    public virtual bool MemoryExceeded(object memoryLimit) => memoryUsage() >= Convert.ToDouble(memoryLimit, System.Globalization.CultureInfo.InvariantCulture);
+    private static string Text(object? value) => DataString.Read(value, false) ?? "";
+    public virtual bool MemoryExceeded(object? memoryLimit) => memoryUsage() >= Convert.ToDouble(memoryLimit, System.Globalization.CultureInfo.InvariantCulture);
     public virtual void Stop() => Interlocked.Exchange(ref stopped, 1);
-    public virtual async Task RunProcessAsync(IQueueListenerProcess process, object memoryLimit, CancellationToken cancellationToken = default)
+    public virtual async Task RunProcessAsync(IQueueListenerProcess process, object? memoryLimit, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(process);
         await process.RunAsync(value => OutputHandler?.Invoke(value), cancellationToken).ConfigureAwait(false);

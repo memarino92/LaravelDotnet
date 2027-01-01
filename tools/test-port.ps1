@@ -33,6 +33,8 @@ try {
         ./tools/fixtures.ps1 -Suite worker-signals -Php $Php -Check
         ./tools/fixtures.ps1 -Suite queue-work-command -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-parser -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-input -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-input-contract -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
     python ./tools/generate-parameterized-rule-builders.py --check
@@ -43,7 +45,7 @@ try {
     dotnet restore --locked-mode
     if ($Profile -eq 'Beanstalkd') { $Filter = if ($Filter) { "($Filter)&(FullyQualifiedName~Beanstalkd)" } else { 'FullyQualifiedName~Beanstalkd' } }
     elseif ($Profile -eq 'LinuxQueues') {
-        $queueFilter = '(FullyQualifiedName~Beanstalkd|FullyQualifiedName~QueueListener|FullyQualifiedName~QueueExceptionTests|FullyQualifiedName~WorkerSignalTests|FullyQualifiedName~QueueWorkCommandTests|FullyQualifiedName~CommandSignatureParserTests|RequiresBeanstalkd=true)'
+        $queueFilter = '(FullyQualifiedName~Beanstalkd|FullyQualifiedName~QueueListener|FullyQualifiedName~QueueExceptionTests|FullyQualifiedName~WorkerSignalTests|FullyQualifiedName~QueueWorkCommandTests|FullyQualifiedName~CommandSignatureParserTests|FullyQualifiedName~CommandInput|RequiresBeanstalkd=true)'
         $Filter = if ($Filter) { "($Filter)&$queueFilter" } else { $queueFilter }
     }
     $partitions = @(if ($Filter) { @{ Name = 'focused'; Filter = $Filter } } else {
