@@ -9,7 +9,7 @@ namespace LaravelDotnet.Queue.Failed;
 public sealed record FailedJob(object? Id, string Connection, string Queue, string Payload, string Exception, DateTimeOffset FailedAt);
 
 /// <summary>SQLite failed-job persistence on an application-owned connection.</summary>
-public class DatabaseFailedJobProvider(DbConnection database, string table = "failed_jobs", TimeProvider? clock = null) : IFailedJobProvider
+public class DatabaseFailedJobProvider(DbConnection database, string table = "failed_jobs", TimeProvider? clock = null) : IFailedJobProvider, ICountableFailedJobProvider, IPrunableFailedJobProvider
 {
     private readonly TimeProvider time = clock ?? TimeProvider.System;
     protected virtual bool UsesUuid => false;

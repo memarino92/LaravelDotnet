@@ -35,6 +35,23 @@ Records are newest first. The default retention limit is 100 and applies when lo
 
 Supply lockProviderResolver: () => cacheRepository to coordinate mutations through the laravel-failed-jobs cache lock: a five-second lease with up to ten seconds of waiting. Reads do not acquire it. Mutations release ownership after failures. The array cache only coordinates instances sharing that cache in the same process; this backend does not introduce an automatic filesystem or cross-process lock. The package consumer verifies sequential reading, logging and forgetting from a fresh process.
 
+## Disabling persistence and checking capabilities
+
+Register NullFailedJobProvider to explicitly disable failure storage:
+
+```csharp
+services.AddLaravelFailedJobs(_ => new NullFailedJobProvider());
+```
+
+Logging returns null without parsing payloads. IDs and records are empty, Find returns null, Count returns zero, Flush does nothing and Forget always returns true, including for unknown IDs. Queue failure events, exception reporting and retry behavior continue normally.
+
+ICountableFailedJobProvider and IPrunableFailedJobProvider expose native administration capabilities. Database and file providers implement both; the null provider supports counting and is not prunable. The common IFailedJobProvider keeps its existing Count/Prune members for compatibility; invoking Prune on the null provider throws NotSupportedException. Generic administration can check the capability first:
+
+```csharp
+if (provider is IPrunableFailedJobProvider prunable)
+    prunable.Prune(before);
+```
+
 ## Reference coverage
 
 The pinned fixture executes 25 original tests with native SQLite: 14 numeric-provider methods and all 11 UUID-provider methods. Assertions run unchanged. Exact native exception string equality is validated before normalizing exception representations for CLR replay. One original test uses JMac doubles to return a Stringable ID and remains explicitly inventoried. A CLR database test covers non-integer ID normalization against real SQLite instead.
@@ -42,3 +59,5 @@ The pinned fixture executes 25 original tests with native SQLite: 14 numeric-pro
 Additional CLR tests cover reopening file-backed storage, pruning across multiple chunks, quoted table names and end-to-end synchronous failure recording. The database providers currently support SQLite; other database drivers remain further work.
 
 The file-failed-jobs fixture executes all 15 original FileFailedJobProviderTest methods against real files with deterministic UUID/time factories. Original object equality checks run before exception-text normalization. Additional native observations cover retention limits, strict ID/filter behavior, loose numeric queue matching, inclusive pruning, future flush boundaries, deep payloads, malformed documents and real cache-lock release after an injected write failure. CLR tests also cover reopening, nullable IDs, extension fields, concurrent mutation through a shared cache and DI failure recording.
+
+The failed-provider-capabilities fixture observes the production null provider and reflects native count/prune interfaces for all four implemented backend kinds. There is no separate original null-provider test class. CLR tests additionally verify unsupported pruning and unchanged queue failure events/propagation; the package consumer checks null storage and its capabilities.

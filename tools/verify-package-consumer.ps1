@@ -49,6 +49,8 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
     if (failure.Payload != "{\"uuid\":\"parent-file\"}" || !failure.Exception.Contains("parent-file-error")) throw new Exception("File-backed failure data changed across processes.");
     fileFailures.Log("file", "q", "{\"uuid\":\"child-file\"}", new Exception("child-file-error")); if (!fileFailures.Forget("parent-file")) throw new Exception("Could not remove a persisted failure."); return;
 }
+IFailedJobProvider disabledFailures = new NullFailedJobProvider();
+if (disabledFailures.Log("db", "q", "invalid-json", new Exception("ignored")) != null || disabledFailures.Count() != 0 || disabledFailures.All().Count != 0 || !disabledFailures.Forget("missing") || disabledFailures is not ICountableFailedJobProvider || disabledFailures is IPrunableFailedJobProvider) throw new Exception("The packaged null provider changed its no-op behavior or capabilities.");
 static RegisteredQueueCommandCodec PackagedCodec() => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedBatchedCommand>("packaged-batched-v1");
 if (args.Length == 2 && (args[0] == "--prepare-durable-batch" || args[0] == "--finish-durable-batch"))
 {
