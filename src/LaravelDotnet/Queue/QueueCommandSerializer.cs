@@ -27,8 +27,8 @@ public sealed class QueueCommandSerializer(ModelIdentifierRestorer? modelRestore
         var withoutRelations = command.GetType().IsDefined(typeof(WithoutRelationsAttribute), true);
         var template = Copy(command, (field, value) =>
         {
-            var propertyName = field.Name.StartsWith('<') && field.Name.Contains('>') ? field.Name[1..field.Name.IndexOf('>')] : null;
-            var property = propertyName is null ? null : field.DeclaringType?.GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            var property = ModelIdentifierSerializer.BackingProperty(field);
+            if (value is IQueueableEntity or IQueueableCollection && !ModelIdentifierSerializer.Visible(field, command.GetType(), property)) return null;
             var withRelations = !withoutRelations && !field.IsDefined(typeof(WithoutRelationsAttribute), true) && property?.IsDefined(typeof(WithoutRelationsAttribute), true) != true;
             var serialized = converter.Serialize(value, withRelations);
             if (ReferenceEquals(serialized, value)) return value;
