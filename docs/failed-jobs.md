@@ -73,7 +73,7 @@ if (provider is IPrunableFailedJobProvider prunable)
 
 ## Reference coverage
 
-The pinned fixture executes 25 original tests with native SQLite: 14 numeric-provider methods and all 11 UUID-provider methods. Assertions run unchanged. Exact native exception string equality is validated before normalizing exception representations for CLR replay. One original test uses JMac doubles to return a Stringable ID and remains explicitly inventoried. A CLR database test covers non-integer ID normalization against real SQLite instead.
+The pinned fixture executes all 26 original database-provider tests: 15 numeric-provider methods and all 11 UUID-provider methods. All but the Stringable-ID read-boundary case use real native SQLite. Assertions run unchanged. Exact native exception string equality is validated before normalizing exception representations for CLR replay. The original JMac Stringable-ID case now runs with narrow read/resolver adapters that verify every configured argument and exact call count. Production conditional and ordering behavior still runs; the original strict assertion verifies that the Stringable becomes a string and the integer stays an integer. CLR replay uses real SQLite commands with a read-boundary adapter for the Stringable value and checks runtime types as well as order. No methods remain in either database-provider class.
 
 Additional CLR tests cover reopening file-backed storage, pruning across multiple chunks, quoted table names and end-to-end synchronous failure recording. The database providers currently support SQLite; other database drivers remain further work.
 

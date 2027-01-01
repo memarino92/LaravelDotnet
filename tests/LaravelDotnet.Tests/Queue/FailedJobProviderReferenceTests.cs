@@ -35,6 +35,13 @@ public class FailedJobProviderReferenceTests
         void Four() { Add("connection-1", "queue-1"); Add("connection-1", "queue-1"); Add("connection-2", "queue-2"); Add("connection-2", "queue-2"); }
         switch (source)
         {
+            case "testNonIntegerFailedJobIdsAreCastToStrings":
+                using (var adapted = new StringableIdConnection(new SqliteConnection("Data Source=:memory:")))
+                {
+                    adapted.Open(); using (var setup = adapted.CreateCommand()) { setup.CommandText = "CREATE TABLE failed_jobs(id INTEGER); INSERT INTO failed_jobs VALUES(3),(4)"; setup.ExecuteNonQuery(); }
+                    var ids = new DatabaseFailedJobProvider(adapted).Ids(); Assert.Equal("4", Assert.IsType<string>(ids[0])); Assert.Equal(3L, Assert.IsType<long>(ids[1])); Assert.Equal(1, adapted.ConvertedIds); Same(ids); Assert.Contains("order by \"id\" desc", Assert.Single(adapted.Queries), StringComparison.OrdinalIgnoreCase);
+                }
+                break;
             case "testCanGetAllFailedJobIds": Empty(provider.Ids()); Records(4); Count(provider.Ids().Count); Same(provider.Ids()); break;
             case "testCanGetAllFailedJobs": Empty(provider.All()); Records(4); Count(provider.All().Count); Same(provider.All()[1].Id); Same(provider.All()[1].Queue); break;
             case "testCanRetrieveFailedJobsById": Records(2); NotNull(provider.Find(1)); NotNull(provider.Find(2)); Null(provider.Find(3)); break;

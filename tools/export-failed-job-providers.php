@@ -15,9 +15,9 @@ class Assertions {
  public function assertFalse($actual){if($actual!==false)throw new \RuntimeException('Original assertFalse failed.');$GLOBALS['assertions'][]=['false',false];}
 }
 class_alias(Assertions::class,'PHPUnit\Framework\TestCase');eval('namespace JMac\Testing\Integrations\PHPUnit;trait VerifiesDoubles {}');
-require $argv[1].'/DatabaseFailedJobProviderTest.php';require $argv[1].'/DatabaseUuidFailedJobProviderTest.php';$cases=[];$remaining=[];
+require __DIR__.'/failed-job-id-doubles.php';require $argv[1].'/DatabaseFailedJobProviderTest.php';require $argv[1].'/DatabaseUuidFailedJobProviderTest.php';$cases=[];$remaining=[];
 foreach(['numeric'=>\Illuminate\Tests\Queue\DatabaseFailedJobProviderTest::class,'uuid'=>\Illuminate\Tests\Queue\DatabaseUuidFailedJobProviderTest::class]as$kind=>$class)foreach(get_class_methods($class)as$method){
- if(!str_starts_with($method,'test'))continue;if($method==='testNonIntegerFailedJobIdsAreCastToStrings'){$remaining[]=$method;continue;}
- \Illuminate\Support\Carbon::setTestNow('2026-01-01 00:00:00 UTC');$assertions=[];$test=new$class;if(method_exists($class,'setUp'))(new \ReflectionMethod($class,'setUp'))->invoke($test);$test->$method();$cases[]=['kind'=>$kind,'source'=>$method,'assertions'=>$assertions];
+ if(!str_starts_with($method,'test'))continue;IdDoubles::$created=[];
+ \Illuminate\Support\Carbon::setTestNow('2026-01-01 00:00:00 UTC');$assertions=[];$test=new$class;if(method_exists($class,'setUp'))(new \ReflectionMethod($class,'setUp'))->invoke($test);$test->$method();foreach(IdDoubles::$created as$double)$double->verify();$cases[]=['kind'=>$kind,'source'=>$method,'assertions'=>$assertions];
 }
-\Illuminate\Support\Carbon::setTestNow();file_put_contents($argv[2],json_encode(['reference'=>'Original failed-job provider tests with real native SQLite; exception strings normalized after exact assertions','remainingMethods'=>$remaining,'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+\Illuminate\Support\Carbon::setTestNow();file_put_contents($argv[2],json_encode(['reference'=>'All original failed-job provider tests; real SQLite except the Stringable-ID case with verified read/resolver expectations and production conditional/ordering logic; exception strings normalized after exact assertions','remainingMethods'=>$remaining,'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
