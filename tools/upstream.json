@@ -2945,6 +2945,27 @@
         "pda/pheanstalk/src/Values/JobStats.php": "90088813d04691071247c80c0dc0a20c3a2e2b272c04c79e0401319b99e115fa",
         "pda/pheanstalk/src/Values/JobState.php": "7b83c6e32979abcb94e5e02a79bb74f2cb105c1ccac03a2e41941b6cef4139e4"
       }
+    },
+    "queue-listener": {
+      "reference": true,
+      "exporter": "export-queue-listener.php",
+      "files": {
+        "tests/Queue/Fixtures/TestSyncJob.php": "93abc012fea70bbf43f95c1c2306469145a181299ddda5871ae3479b1b025d7e",
+        "src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php": "542403f6869a61e8b6b3c62ac239979a2f26c0cd3f32b0fc3c0f214aa49bf8cb",
+        "src/Illuminate/Foundation/Providers/FoundationServiceProvider.php": "3998bda507e5d54d9970a949eb316a521243517993216dc2436d7800bad424be",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+        "src/Illuminate/Foundation/Application.php": "4c683e86c637701502ac7dbcbc0b1d8e692e522cf9bb1509518a793666da0f70",
+        "tests/Queue/QueueListenerTest.php": "6d76613434bf7efd04b184d8b80274cc55b86f2adc6a42c865cc09e985b19772"
+      },
+      "installedFiles": {
+        "illuminate/queue/Listener.php": "0f0b309d459fd21c1b6a4aa1a0a5256ff59f12e84084cdf1a008d463757a89e8",
+        "illuminate/queue/ListenerOptions.php": "67a28eda12ba6478e8d3ada60b14956ca731e9b71af61f91c06b698f495b65ef",
+        "illuminate/queue/WorkerOptions.php": "bad895366d2354d7935cfca0a50041624ceae3c533e318221f485d331202e2b8",
+        "symfony/process/Process.php": "72fef67e29b30a3a5bd8cd7fa2093a7d9c796f6a6b75ae51b022bd00c9043620"
+      }
     }
   }
 }
