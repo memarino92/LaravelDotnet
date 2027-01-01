@@ -97,6 +97,8 @@ if (args.Length == 0)
     var failureMaintenance = retryProvider.GetRequiredService<FailedJobMaintenance>();
     var maintenanceForgetId = retryFailures.Log("database", "maintenance", "{\"uuid\":\"packaged-maintenance-forget\"}", new Exception("maintenance"));
     var maintenanceFlushId = retryFailures.Log("database", "maintenance", "{\"uuid\":\"packaged-maintenance-flush\"}", new Exception("maintenance"));
+    var listedFailures = retryProvider.GetRequiredService<FailedJobListing>().Get("maintenance");
+    if (listedFailures.Count != 2 || !Equals(listedFailures[0].Id, maintenanceFlushId) || listedFailures.Any(row => row.ClassName != "")) throw new Exception("Packaged failed-job listing lost order, filtering or empty-name projection.");
     if (failureMaintenance.Forget(new[] { maintenanceForgetId }) != 0 || retryFailures.Find(maintenanceForgetId) is not null) throw new Exception("Packaged failed-job forgetting did not remove the selected record.");
     if (failureMaintenance.Flush(new FailedJobFlushOptions { Prohibited = true }) != 0 || retryFailures.Find(maintenanceFlushId) is null) throw new Exception("Packaged flush prohibition did not preserve stored failures.");
     if (failureMaintenance.Prune(24) != 0 || retryFailures.Find(maintenanceFlushId) is null) throw new Exception("Packaged pruning did not retain a fresh failure.");
