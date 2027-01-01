@@ -2,6 +2,7 @@ using LaravelDotnet.Bus;
 using LaravelDotnet.Cache;
 using LaravelDotnet.Database;
 using LaravelDotnet.Events;
+using LaravelDotnet.Support;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -12,6 +13,7 @@ public static class SyncQueueServiceExtensions
     public static IServiceCollection AddLaravelSyncQueue(this IServiceCollection services, bool dispatchAfterCommit = false)
     {
         services.AddLaravelBus();
+        services.AddLaravelDeferredCallbacks();
         services.AddLogging();
         services.TryAddSingleton<IQueueExceptionReporter, LoggerQueueExceptionReporter>();
         services.AddLaravelCache();
