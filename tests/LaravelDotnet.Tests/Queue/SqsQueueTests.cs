@@ -72,7 +72,7 @@ public class SqsQueueTests
         Assert.True(JsonNode.DeepEquals(JsonNode.Parse(expected), JsonSerializer.SerializeToNode(observations)), source + "\n" + JsonSerializer.Serialize(observations));
     }
 
-    internal static AmazonSQSClient Client(ScriptedHandler handler) => new(new BasicAWSCredentials("foo", "bar"), new AmazonSQSConfig { ServiceURL = "http://sqs.invalid", AuthenticationRegion = "us-east-1", MaxErrorRetry = 0, HttpClientFactory = new LocalHttpFactory(handler) });
+    internal static AmazonSQSClient Client(ScriptedHandler handler, AWSCredentials? credentials = null) => new(credentials ?? new BasicAWSCredentials("foo", "bar"), new AmazonSQSConfig { ServiceURL = "http://sqs.invalid", AuthenticationRegion = "us-east-1", MaxErrorRetry = 0, HttpClientFactory = new LocalHttpFactory(handler) });
     private sealed class LocalHttpFactory(HttpMessageHandler handler) : HttpClientFactory
     {
         public override HttpClient CreateHttpClient(IClientConfig clientConfig) => new(handler, disposeHandler: false);
@@ -85,11 +85,13 @@ public class SqsQueueTests
         public List<(string Operation, JsonNode Body)> Requests { get; } = [];
         public Action<string, JsonNode>? Observe { get; set; }
         public Func<string, JsonNode, string>? ReplyFactory { get; set; }
+        public Action<HttpRequestMessage>? InspectRequest { get; set; }
         public bool Signed { get; private set; }
         public HttpStatusCode Status { get; set; } = HttpStatusCode.OK;
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested(); await Task.Yield(); Signed = request.Headers.Contains("Authorization");
+            InspectRequest?.Invoke(request);
             var operation = request.Headers.GetValues("X-Amz-Target").Single().Split('.').Last(); var body = JsonNode.Parse(await request.Content!.ReadAsStringAsync(cancellationToken))!;
             Requests.Add((operation, body.DeepClone())); Observe?.Invoke(operation, body);
             var response = new HttpResponseMessage(Status) { Content = new StringContent(ReplyFactory?.Invoke(operation, body) ?? Replies.Dequeue(), Encoding.UTF8, "application/x-amz-json-1.0"), RequestMessage = request };

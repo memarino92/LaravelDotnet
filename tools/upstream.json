@@ -2555,6 +2555,24 @@
         "aws/aws-sdk-php/src/Sqs/SqsClient.php": "4c7b3678aa47336ff9eeb9f812f33db9c6a29ee1319125fbd2bfadb66c405fa6",
         "aws/aws-sdk-php/src/MockHandler.php": "cb3f9aa2b3dc40baedebf55ae9109c28bad9e7d111269eececeff66a7ed5a623"
       }
+    },
+    "aws-credential-cache": {
+      "reference": true,
+      "exporter": "export-aws-credential-cache.php",
+      "files": {
+        "tests/Queue/QueueSqsConnectorTest.php": "f1428982801ec7068791e32118f04954c3db0112bf1c98dee0ccce87b562e965"
+      },
+      "installedFiles": {
+        "illuminate/queue/Connectors/SqsConnector.php": "4c8144a04d7afbc583a72b8991c8a917e8f2932cd0dae083228fb8c2e6860aec",
+        "illuminate/queue/AwsCredentialCache.php": "dc0c7394677fc08b26cee93718c13056c87740cd2e27b88bed31b201764834f2",
+        "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147",
+        "illuminate/cache/Lock.php": "1ae00d47a87e5e416f81096ae68aece42a992cc2823e680cd927e0e0d537233a",
+        "aws/aws-sdk-php/src/Credentials/Credentials.php": "67424ba6fdd300a90d303c061afe24d183aa4faa5318ebc816c7e87f3ac8e98d",
+        "aws/aws-sdk-php/src/Credentials/CredentialProvider.php": "059165fa31f8b1a1edafbd251fdbc0a1e9d9f8d47cf9b491db804cab0359b4d3",
+        "guzzlehttp/promises/src/Create.php": "d6f9f6ddf543197f46870db56c19ef8609c409c55246e75dd6c12a94736c498f"
+      }
     }
   }
 }
