@@ -46,7 +46,7 @@ jobs:
         shell: pwsh
         run: |
           ./tools/test-port.ps1 -Profile Windows -VerifyPackage
-  beanstalkd:
+  queue-processes:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -56,6 +56,6 @@ jobs:
       - name: Build hash-pinned Beanstalkd test server
         shell: pwsh
         run: ./tools/setup-beanstalkd-reference.ps1
-      - name: Verify Beanstalkd tests and package delivery
+      - name: Verify Beanstalkd and listener tests and package delivery
         shell: pwsh
-        run: ./tools/test-port.ps1 -Profile Beanstalkd -VerifyPackage
+        run: ./tools/test-port.ps1 -Profile LinuxQueues -VerifyPackage

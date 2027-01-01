@@ -1,6 +1,6 @@
 #requires -Version 7.3
 param([Parameter(Mandatory)][string] $PackageDirectory, [Parameter(Mandatory)][string] $Version,
-    [ValidateSet('Full', 'Windows', 'Beanstalkd')][string] $Profile = 'Full')
+    [ValidateSet('Full', 'Windows', 'Beanstalkd', 'LinuxQueues')][string] $Profile = 'Full')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $projectDirectory = Join-Path $PackageDirectory 'consumer'
@@ -46,6 +46,43 @@ using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+static ServiceProvider PackagedProcessListenerServices(Microsoft.Data.Sqlite.SqliteConnection connection)
+    => new ServiceCollection().AddLaravelDatabaseQueue(_ => connection,
+        _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedProcessListenerCommand>("process-listener")).BuildServiceProvider(validateScopes: true);
+if (args.Length > 2 && args[0] == "--listener-worker")
+{
+    Console.OutputEncoding = new System.Text.UTF8Encoding(false);
+    var expected = new[] { "queue:work", "database", "--once", "--name=packaged-listener", "--queue=listener queue", "--backoff=0", "--memory=0", "--sleep=0", "--tries=1", "--force", "--env=packaged" };
+    if (!args.Skip(2).SequenceEqual(expected)) throw new Exception("The packaged listener lost its worker argument vector.");
+    using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); database.Open();
+    using var services = PackagedProcessListenerServices(database); using var scope = services.CreateScope();
+    var job = await scope.ServiceProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "listener queue", new() { Sleep = 0 });
+    if (job is null || !job.IsDeleted) throw new Exception("The packaged listener worker did not acknowledge its durable job.");
+    Console.Write("worker output 日本語"); Console.Error.Write("worker error channel"); return;
+}
+static async Task VerifyPackagedProcessListenerAsync()
+{
+    var databasePath = Path.GetTempFileName(); var tracePath = Path.GetTempFileName();
+    try
+    {
+        using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + databasePath + ";Pooling=False"); database.Open();
+        using var services = PackagedProcessListenerServices(database); using var scope = services.CreateScope();
+        var queue = (DatabaseQueue)scope.ServiceProvider.GetRequiredService<QueueManager>().Connection(); queue.CreateRepository();
+        queue.PushCommand(new PackagedProcessListenerCommand { TracePath = tracePath, Message = "restored" }, "listener queue");
+        var output = new List<QueueListenerOutput>();
+        var listener = new QueueListener(AppContext.BaseDirectory, "dotnet", [System.Reflection.Assembly.GetExecutingAssembly().Location, "--listener-worker", databasePath], memoryUsageMiB: () => 1)
+        { OutputHandler = output.Add };
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+        await listener.ListenAsync("database", "listener queue", new() { Name = "packaged-listener", Environment = "packaged", Force = true, Memory = 0, Sleep = 0, Timeout = 10 }, cancellation.Token);
+        var trace = File.ReadAllText(tracePath).Split('|');
+        if (!listener.IsStopped || queue.Size("listener queue") != 0 || trace.Length != 2 || trace[1] != "restored" || int.Parse(trace[0], System.Globalization.CultureInfo.InvariantCulture) == Environment.ProcessId)
+            throw new Exception("The packaged listener lost fresh-process restoration, acknowledgement or parent-memory stopping.");
+        if (string.Concat(output.Where(value => value.Stream == QueueListenerOutputStream.StandardOutput).Select(value => value.Data)) != "worker output 日本語" ||
+            string.Concat(output.Where(value => value.Stream == QueueListenerOutputStream.StandardError).Select(value => value.Data)) != "worker error channel")
+            throw new Exception("The packaged listener lost stream selection or UTF-8 output.");
+    }
+    finally { File.Delete(databasePath); File.Delete(tracePath); }
+}
 static BeanstalkdClient PackagedBeanstalkdClient()
 {
     var endpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_BEANSTALKD_ENDPOINT") ?? throw new Exception("Package verification requires its owned Beanstalkd server.");
@@ -134,6 +171,7 @@ static ServiceProvider PackagedRedisServices(StackExchange.Redis.IConnectionMult
             BlockingConnectionFactory = async () => await StackExchange.Redis.ConnectionMultiplexer.ConnectAsync(endpoint + ",abortConnect=true,connectTimeout=2000,asyncTimeout=10000")
         }).BuildServiceProvider(validateScopes: true);
 if (args.Length == 1 && args[0] == "--beanstalkd-only") { await VerifyPackagedBeanstalkdAsync(); return; }
+if (args.Length == 1 && args[0] == "--linux-queues") { await VerifyPackagedProcessListenerAsync(); await VerifyPackagedBeanstalkdAsync(); return; }
 var verifyBeanstalkd = true;
 if (args.Length == 1 && args[0] == "--windows-partition") { verifyBeanstalkd = false; args = []; }
 if (args.Length == 3 && args[0] is "--read-redis-command" or "--write-redis-command")
@@ -162,6 +200,7 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
+    await VerifyPackagedProcessListenerAsync();
     if (verifyBeanstalkd) await VerifyPackagedBeanstalkdAsync();
     var redisEndpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_REDIS_ENDPOINT") ?? throw new Exception("Package verification requires the owned Redis server harness.");
     var redisPrefix = "packaged:" + Guid.NewGuid().ToString("N") + ":"; var redisTracePath = Path.GetTempFileName(); var redisKey = Encrypter.GenerateKey("aes-256-gcm");
@@ -1044,6 +1083,12 @@ sealed class PackagedRedisCommand : IShouldQueue, IShouldBeEncrypted
     public string TracePath { get; set; } = "";
     public void Handle() => File.AppendAllText(TracePath, Message + Environment.NewLine);
 }
+sealed class PackagedProcessListenerCommand : IShouldQueue
+{
+    public string TracePath { get; set; } = "";
+    public string Message { get; set; } = "";
+    public void Handle() => File.WriteAllText(TracePath, Environment.ProcessId + "|" + Message);
+}
 [RetryFor(minutes: 10)] sealed class PackagedRetriedCommand : Queueable, IShouldQueue { public void Handle(List<string> trace) => trace.Add("retried"); }
 sealed class PackagedBatchRetriedCommand : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue
 {
@@ -1240,4 +1285,5 @@ Write-Output 'Verified pinned ICU native assets and notices for all eight runtim
 $consumerArguments = @('run', '--project', $project, '--configuration', 'Release', '--no-restore')
 if ($Profile -eq 'Windows') { $consumerArguments += @('--', '--windows-partition') }
 elseif ($Profile -eq 'Beanstalkd') { $consumerArguments += @('--', '--beanstalkd-only') }
+elseif ($Profile -eq 'LinuxQueues') { $consumerArguments += @('--', '--linux-queues') }
 dotnet @consumerArguments

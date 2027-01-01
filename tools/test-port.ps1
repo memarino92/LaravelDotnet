@@ -1,6 +1,6 @@
 #requires -Version 7.3
 param([string] $Filter, [switch] $NoBuild, [switch] $ReferenceCheck, [string] $Php, [switch] $VerifyPackage,
-    [ValidateSet('Full', 'Windows', 'Beanstalkd')][string] $Profile = 'Full')
+    [ValidateSet('Full', 'Windows', 'Beanstalkd', 'LinuxQueues')][string] $Profile = 'Full')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 . (Join-Path $PSScriptRoot 'redis-test-runtime.ps1')
@@ -14,18 +14,19 @@ Push-Location (Join-Path $PSScriptRoot '..')
 try {
     $env:DOTNET_GCHeapHardLimit = '0x40000000'; $env:MSBUILDDISABLENODEREUSE = '1'; $env:UseSharedCompilation = 'false'
     if ($Profile -ne 'Windows') { $beanstalkd = Start-LaravelBeanstalkdTestServer; $env:LARAVELDOTNET_BEANSTALKD_ENDPOINT = $beanstalkd.Endpoint }
-    if ($Profile -ne 'Beanstalkd') {
+    if ($Profile -notin @('Beanstalkd', 'LinuxQueues')) {
         $runtime = Start-LaravelRedisTestServer; $cluster = Start-LaravelRedisTestCluster
         $env:LARAVELDOTNET_REDIS_ENDPOINT = $runtime.Endpoint; $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS = $cluster.Endpoints
         $env:REDIS_HOST = '127.0.0.1'; $env:REDIS_PORT = "$($runtime.Port)"
     }
     if ($ReferenceCheck) {
         if (!$Php) { $Php = if ($IsWindows) { Join-Path $env:LOCALAPPDATA 'LaravelDotnet/reference-runtime/php-8.4.29/php.exe' } else { 'php' } }
-        if ($Profile -ne 'Beanstalkd') {
+        if ($Profile -notin @('Beanstalkd', 'LinuxQueues')) {
             ./tools/fixtures.ps1 -Suite redis-queue -Php $Php -Check
             ./tools/fixtures.ps1 -Suite redis-queue-integration -Php $Php -Check
         }
         ./tools/fixtures.ps1 -Suite beanstalkd-queue -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite queue-listener -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
     python ./tools/generate-parameterized-rule-builders.py --check
@@ -35,6 +36,10 @@ try {
     python ./tools/generate-redis-queue-lua.py --check
     dotnet restore --locked-mode
     if ($Profile -eq 'Beanstalkd') { $Filter = if ($Filter) { "($Filter)&(FullyQualifiedName~Beanstalkd)" } else { 'FullyQualifiedName~Beanstalkd' } }
+    elseif ($Profile -eq 'LinuxQueues') {
+        $queueFilter = '(FullyQualifiedName~Beanstalkd|FullyQualifiedName~QueueListener)'
+        $Filter = if ($Filter) { "($Filter)&$queueFilter" } else { $queueFilter }
+    }
     $partitions = @(if ($Filter) { @{ Name = 'focused'; Filter = $Filter } } else {
         @{ Name = 'support'; Filter = 'FullyQualifiedName~LaravelDotnet.Tests.Support.' }
         @{ Name = 'framework'; Filter = 'FullyQualifiedName!~LaravelDotnet.Tests.Support.' }
