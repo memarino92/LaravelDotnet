@@ -45,11 +45,11 @@ public partial class DatabaseQueue
         GetTable().Where("id", job.Record.Id).Delete(database, transaction: transaction);
         return InsertPayload(GetQueue(queue), job.Record.Payload, delay, job.Attempts, transaction);
     });
-    private long InsertPayload(string queue, string payload, double delay, int attempts, DbTransaction? transaction)
+    private long InsertPayload(string queue, string payload, double delay, int attempts, DbTransaction? transaction, long? availableAt = null)
     {
         var now = time.GetUtcNow();
         return GetTable().InsertGetId(database, new Dictionary<string, object?> { ["queue"] = queue, ["payload"] = payload, ["attempts"] = attempts,
-            ["reserved_at"] = null, ["available_at"] = now.AddSeconds(delay).ToUnixTimeSeconds(), ["created_at"] = now.ToUnixTimeSeconds() }, transaction: transaction);
+            ["reserved_at"] = null, ["available_at"] = availableAt ?? now.AddSeconds(delay).ToUnixTimeSeconds(), ["created_at"] = now.ToUnixTimeSeconds() }, transaction: transaction);
     }
     private DatabaseJob Job(DatabaseJobRecord record) => new(this, record, ConnectionName, value => { events?.DispatchEvent(value); });
     private static DatabaseJobRecord ReadRecord(IReadOnlyDictionary<string, object?> row) => new(Convert.ToInt64(row["id"], CultureInfo.InvariantCulture), (string)row["queue"]!, (string)row["payload"]!,

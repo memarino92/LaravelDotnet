@@ -1,5 +1,14 @@
 namespace LaravelDotnet.Queue.Events;
 
+public sealed record JobQueueing(string? ConnectionName, string? Queue, object Job, string RawPayload, long? Delay)
+{
+    public System.Text.Json.JsonElement Payload() { using var json = System.Text.Json.JsonDocument.Parse(RawPayload); return json.RootElement.Clone(); }
+}
+public sealed record JobQueued(string? ConnectionName, string? Queue, long Id, object Job, string RawPayload, long? Delay)
+{
+    public System.Text.Json.JsonElement Payload() { using var json = System.Text.Json.JsonDocument.Parse(RawPayload); return json.RootElement.Clone(); }
+}
+
 public sealed record JobProcessing(string? ConnectionName, QueueJob Job);
 public sealed record JobProcessed(string? ConnectionName, QueueJob Job, double? Duration = null);
 public sealed record JobExceptionOccurred(string? ConnectionName, QueueJob Job, Exception Exception);

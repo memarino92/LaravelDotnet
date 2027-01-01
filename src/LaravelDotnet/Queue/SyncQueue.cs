@@ -16,12 +16,11 @@ public delegate IReadOnlyDictionary<string, object?> QueuePayloadHook(string? co
 public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommit = false, EventDispatcher? events = null,
     IQueueTransactions? transactions = null, IQueueCommandSerializer? serializer = null, TimeProvider? clock = null) : IQueue
 {
-    private static readonly AsyncLocal<QueuePayloadHook[]?> Hooks = new();
     private readonly IQueueCommandSerializer commandSerializer = serializer ?? new QueueCommandSerializer();
     private readonly TimeProvider time = clock ?? TimeProvider.System;
     private sealed record Handler(Type Type, string Method, object? Data);
     public string? ConnectionName { get; set; }
-    public static void CreatePayloadUsing(QueuePayloadHook? callback) => Hooks.Value = callback is null ? [] : [.. Hooks.Value ?? [], callback];
+    public static void CreatePayloadUsing(QueuePayloadHook? callback) => QueuePayloadHooks.Register(callback);
     public object? Push(object command, string? queue = null)
     {
         ArgumentNullException.ThrowIfNull(command);
@@ -160,7 +159,7 @@ public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommi
         }
         if (services.GetService<QueueDispatchContext>() is { } dispatchContext)
             payload["hiddenContext"] = dispatchContext.CaptureHidden();
-        foreach (var hook in Hooks.Value ?? []) foreach (var (key, value) in hook(ConnectionName, queue, Arr.CopyMap(payload))) payload[key] = value;
+        QueuePayloadHooks.Apply(ConnectionName, queue, payload);
         IQueueCommandSnapshot? snapshot = null;
         if (handler is null)
         {
