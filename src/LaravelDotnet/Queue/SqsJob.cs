@@ -3,6 +3,7 @@ using System.Text.Json;
 using Amazon.SQS;
 using Amazon.SQS.Model;
 using LaravelDotnet.Events;
+using LaravelDotnet.Support;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Queue;
@@ -23,13 +24,19 @@ public sealed class SqsJob : QueueJob
     public override int Attempts => int.TryParse(message.Attributes?.GetValueOrDefault("ApproximateReceiveCount"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var attempts) ? attempts : 0;
     public IAmazonSQS GetSqs() => transport.GetSqs();
     public Message GetSqsJob() => message;
-    public override string RawBody => rawBody ??= OverflowPointer() is { } pointer
-        ? transport.OverflowStore().Get(pointer) as string ?? throw new InvalidOperationException("The SQS overflow payload is missing: " + pointer)
-        : message.Body ?? "";
+    public override string RawBody
+    {
+        get
+        {
+            if (rawBody is not null) return rawBody;
+            if (OverflowPointer() is { } pointer) return rawBody = transport.OverflowStore().Get(pointer) as string ?? throw new InvalidOperationException("The SQS overflow payload is missing: " + pointer);
+            return message.Body ?? "";
+        }
+    }
     private string? OverflowPointer()
     {
         if (!overflow.Enabled || string.IsNullOrEmpty(message.Body)) return null;
-        try { using var document = JsonDocument.Parse(message.Body); return document.RootElement.ValueKind == JsonValueKind.Object && document.RootElement.TryGetProperty("@pointer", out var pointer) && pointer.ValueKind == JsonValueKind.String ? pointer.GetString() : null; }
+        try { using var document = JsonDocument.Parse(message.Body); var pointer = document.RootElement.ValueKind == JsonValueKind.Object && document.RootElement.TryGetProperty("@pointer", out var field) && field.ValueKind == JsonValueKind.String ? field.GetString() : null; return Arr.Truthy(pointer) ? pointer : null; }
         catch (JsonException) { return null; }
     }
     public override object? Backoff => Payload.GetValueOrDefault("backoff");

@@ -2540,6 +2540,21 @@
         "aws/aws-sdk-php/src/Sqs/SqsClient.php": "4c7b3678aa47336ff9eeb9f812f33db9c6a29ee1319125fbd2bfadb66c405fa6",
         "aws/aws-sdk-php/src/MockHandler.php": "cb3f9aa2b3dc40baedebf55ae9109c28bad9e7d111269eececeff66a7ed5a623"
       }
+    },
+    "sqs-jobs": {
+      "reference": true,
+      "exporter": "export-sqs-jobs.php",
+      "files": {
+        "tests/Queue/QueueSqsJobTest.php": "01e5a37a9ea560848025a50336b959db1b418e79b7c0be0be271fa406f12a529"
+      },
+      "installedFiles": {
+        "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec",
+        "illuminate/queue/Jobs/SqsJob.php": "f018d58f24bf0a54422e4016b2f92fcf92391416a9cd0ee3a3fbc9c31c077368",
+        "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "aws/aws-sdk-php/src/Sqs/SqsClient.php": "4c7b3678aa47336ff9eeb9f812f33db9c6a29ee1319125fbd2bfadb66c405fa6",
+        "aws/aws-sdk-php/src/MockHandler.php": "cb3f9aa2b3dc40baedebf55ae9109c28bad9e7d111269eececeff66a7ed5a623"
+      }
     }
   }
 }
