@@ -2831,6 +2831,35 @@
         "illuminate/config/Repository.php": "d8c36414838206b72976ab6a67e4e962bc0dece8afd1ba11c37be879d3a3ae2a",
         "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe"
       }
+    },
+    "queue-processing-controls": {
+      "reference": true,
+      "exporter": "export-queue-processing-controls.php",
+      "files": {
+        "tests/Queue/Fixtures/TestSyncJob.php": "93abc012fea70bbf43f95c1c2306469145a181299ddda5871ae3479b1b025d7e",
+        "src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php": "542403f6869a61e8b6b3c62ac239979a2f26c0cd3f32b0fc3c0f214aa49bf8cb",
+        "src/Illuminate/Foundation/Providers/FoundationServiceProvider.php": "3998bda507e5d54d9970a949eb316a521243517993216dc2436d7800bad424be",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+        "src/Illuminate/Foundation/Application.php": "4c683e86c637701502ac7dbcbc0b1d8e692e522cf9bb1509518a793666da0f70"
+      },
+      "installedFiles": {
+        "illuminate/queue/Console/PauseCommand.php": "789de9eed1b56a508839672094c821ca14b7f6203067c871bec261ffcb0076f6",
+        "illuminate/queue/Console/ResumeCommand.php": "5455e298e44f352a4f3834dadc659c26b372b27dbb8aee0976aa4a2d6974eedd",
+        "illuminate/queue/Console/Concerns/ParsesQueue.php": "c7aa1ca0a9c5c59e32ba2d033d045ae04443d3ae8cc28cb182e9440fb245ca29",
+        "illuminate/queue/QueueManager.php": "78365cabf033cee037d55dbe7b45ff0aa5c13ccff25f8154345d3d08bc7f3188",
+        "illuminate/queue/Worker.php": "e8c0d16e6efa93021d3fd34700b2c9ab65d22b3340a2b20d22be5ef398fd6090",
+        "illuminate/queue/Events/QueuePaused.php": "186b914e10a6dde62b4aeea7df5c6b382e3dea641e7dc2d8718f21d6b3138a5f",
+        "illuminate/queue/Events/QueueResumed.php": "4d9ae79c52931b08b62089892e0e73f4e254307a187f3a87aca9941afafdc1e7",
+        "illuminate/queue/Events/QueuesPaused.php": "42836664b6d6d8c48578e2d5ae99ac0c3581761b91bcb7c3c1cf03db51150fba",
+        "illuminate/queue/Events/QueuesResumed.php": "0ed7c470a360f48cd928f7be027e8065c29aaeaf701f3c836c5823225f0c6d3b",
+        "illuminate/console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d",
+        "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe"
+      }
     }
   }
 }

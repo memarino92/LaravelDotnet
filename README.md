@@ -92,7 +92,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Queue restart signals](docs/queue-restarts.md) | Permanent cooperative restart timestamps and worker restart guards |
 | [Queue monitoring](docs/queue-monitoring.md) | Transport metrics, threshold snapshots, JSON/text output and busy events |
 | [Batch-history pruning](docs/batch-history-pruning.md) | Finished, unfinished and cancelled metadata retention with capability-based cutoffs |
-| [Queue pausing](docs/queue-pausing.md) | Control individual/global pause signals, lifetimes and lifecycle events |
+| [Queue pausing](docs/queue-pausing.md) | Individual/global signals, lifetimes, events and command-level pause/resume controls |
 | [Queue worker](docs/queue-worker.md) | Poll queues, execute object/named jobs and apply retry/failure policy |
 | [Pending dispatch](docs/pending-dispatch.md) | Deterministic dispatch lifetime, uniqueness, debounce and hidden queue context |
 | [Unique job locks](docs/unique-job-locks.md) | Acquire owner-aware command leases, expiry and safe release |

@@ -305,3 +305,6 @@ The failed-job-providers fixture now also runs the original Stringable-ID method
 
 
 `queue-monitoring` records 21 native production observations because the pinned tree has no dedicated monitor command test. CLR replay checks ordered metrics/resolutions, nullable counts, JSON/text, thresholds and alerts. Real SQLite, cancellation, writer failures and unsupported transports supplement replay; the package consumer verifies real metrics and event delivery. See [queue monitoring](queue-monitoring.md).
+
+
+`queue-processing-controls` observes 30 native pause/resume command cases with real manager, parser, cache and events. It supplements the existing 17 original manager tests rather than claiming upstream command methods. CLR replay verifies guards, parsing, signal changes and event-time state; daemon, shared-scope and cancellation checks cover delivery behavior. Package verification checks selected signals and global-resume isolation. See [queue pausing](queue-pausing.md).
