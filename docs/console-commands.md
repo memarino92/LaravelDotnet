@@ -1,0 +1,9 @@
+# Console commands port status
+
+The native baseline is ready; the CLR command abstraction remains in progress. `tools/test-native-framework.ps1 -Suite console-command` runs all sixteen original `CommandTest` methods unchanged under pinned Laravel, PHPUnit and Double: 16 tests and 41 assertions pass. The original answered-output helper is loaded from its verified source path.
+
+The tests cover DI resolution when calling another command by class, manual argument/option definitions (including required option values), fluent command input with colliding argument/option names, input/output replacement, visibility and aliases, single/multiple choices, and signature/aliases/hidden/help/repeatable usage attributes. The existing signature parser and command-input binder supply the foundation; they do not yet constitute command execution.
+
+The deterministic `console-command` fixture records the actual production base command and the six named command fixtures declared in the original source. It compares full argument/option definitions, names, aliases, visibility, descriptions, help and usages. It does not claim to execute handlers or cover the interactive/execution tests; the separate unchanged native suite supplies that evidence. Two exports match exactly.
+
+Remaining work is the idiomatic .NET command abstraction and scoped DI execution, manual definition support, command input/output access, metadata attributes and command calls, interactive choice behavior with owned input/output, CLR counterparts for every original method, additional native observations where needed, API documentation and fresh-package checks. A focused PR must pass the full local completion gate before rebase merge and branch cleanup. The general console application/kernel and command isolation remain further work.

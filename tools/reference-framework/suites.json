@@ -1,7 +1,9 @@
 {
   "queue-work-command": {
     "testFile": "tests/Integration/Queue/WorkCommandTest.php",
-    "bootstrapFiles": ["tests/Integration/Queue/QueueTestCase.php"],
+    "bootstrapFiles": [
+      "tests/Integration/Queue/QueueTestCase.php"
+    ],
     "files": {
       "tests/Integration/Queue/QueueTestCase.php": "531db8f09d966565ddf29f53522612df94e0f875b10cde8a66d0c07984637647",
       "tests/Integration/Queue/WorkCommandTest.php": "1b37f5b9077ce4fb80916520dc23d7599e93050aee3479c559f40caf7da683b7"
@@ -24,7 +26,9 @@
   },
   "console-input": {
     "testFile": "tests/Console/CommandInputTest.php",
-    "bootstrapFiles": ["tests/Support/Concerns/TestsInteractsWithDataContract.php"],
+    "bootstrapFiles": [
+      "tests/Support/Concerns/TestsInteractsWithDataContract.php"
+    ],
     "files": {
       "tests/Console/CommandInputTest.php": "3523a708beb494849c3bf2b4d18af4173b7a477c31d79dbb7b6c36ad66463f34",
       "tests/Support/Concerns/TestsInteractsWithDataContract.php": "0d22a943fa2053c5b533ca70159370950ff71d00eea25c905d9769f6dd5a3fdf",
@@ -33,6 +37,28 @@
     "runtimeFiles": {
       "laravel/framework/src/Illuminate/Console/CommandInput.php": "6abd9fc6ad1c87e870c418e59a7b99437734360792ea3f99733a033c385afd88",
       "laravel/framework/src/Illuminate/Support/Traits/InteractsWithData.php": "f1b06f1fbc14e3c6205b8ed06560bea3a364bed40e35cd6495dd8ac0e964bdf8"
+    }
+  },
+  "console-command": {
+    "testFile": "tests/Console/CommandTest.php",
+    "bootstrapFiles": [
+      "tests/Console/Concerns/CreatesAnsweredOutputStyles.php"
+    ],
+    "files": {
+      "tests/Console/CommandTest.php": "1d7ccca0fee9fa9e23f47435593947e87a12835a48341e309fbb580916c956cf",
+      "tests/Console/Concerns/CreatesAnsweredOutputStyles.php": "237a78baaf2b1aae9bb79cd45e4937609fa256ffb981b7a40af4d5365153a9d2"
+    },
+    "runtimeFiles": {
+      "laravel/framework/src/Illuminate/Console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d",
+      "laravel/framework/src/Illuminate/Console/OutputStyle.php": "6bbb7e1fd19da44690344576282912041a42b2ce830c1067691c99ee0fdb139c",
+      "laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php": "5d183902da1b6e9ac7f07b573c98094f514f0fc9edd96ae7fecf3cc7e4d9fc62",
+      "laravel/framework/src/Illuminate/Console/Concerns/InteractsWithIO.php": "a57c56a1c9ceb05ab5fef133438640fc94488c1105021f7874399f2b892fa795",
+      "laravel/framework/src/Illuminate/Console/Attributes/Signature.php": "9d0a72368f719f3082662942325943d0028de96f2d4a01ea04960c90e476f452",
+      "laravel/framework/src/Illuminate/Console/Attributes/Aliases.php": "e40f76803953b4feae4e78b78b336d09d236a98d029e63a2ca9d7b95fa536d45",
+      "laravel/framework/src/Illuminate/Console/Attributes/Hidden.php": "f72caeb6105c15a6b305d0d6d0dd8c0190108e00fb79f5b2df65146217c739ab",
+      "laravel/framework/src/Illuminate/Console/Attributes/Help.php": "71a4fde70d4c2c9c706b80fb10275074e8f4a86673a24f489eb574c8093b8225",
+      "laravel/framework/src/Illuminate/Console/Attributes/Usage.php": "19b80d6d59844ccb2e47af0e9ffad54d14502845045f626242e6d276aba71832",
+      "laravel/framework/src/Illuminate/Console/Attributes/Description.php": "ccbe3a01bd2daea2d38480d7bf545049db622c4bdcce51ab4a5bcd2a0d7a97bd"
     }
   }
 }
