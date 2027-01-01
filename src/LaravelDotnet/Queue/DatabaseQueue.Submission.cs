@@ -7,27 +7,20 @@ public partial class DatabaseQueue
 {
     public Func<string> UuidFactory { get; set; } = () => Guid.NewGuid().ToString();
     public static void CreatePayloadUsing(QueuePayloadHook? callback) => QueuePayloadHooks.Register(callback);
-    public long Push(string handler) => Enqueue(handler, "", null, null);
-    public long Push(string handler, object? data, string? queue = null) => Enqueue(handler, data, queue, null);
-    public long Later(object delay, string handler) => Enqueue(handler, "", null, delay);
-    public long Later(object delay, string handler, object? data, string? queue = null) => Enqueue(handler, data, queue, delay);
-    public bool Bulk(IReadOnlyList<string> handlers) => Bulk(handlers, "");
-    public bool Bulk(IReadOnlyList<string> handlers, object? data, string? queue = null)
+    public long? Push(string handler) => Enqueue(handler, "", null, null);
+    public long? Push(string handler, object? data, string? queue = null) => Enqueue(handler, data, queue, null);
+    public long? Later(object delay, string handler) => Enqueue(handler, "", null, delay);
+    public long? Later(object delay, string handler, object? data, string? queue = null) => Enqueue(handler, data, queue, delay);
+    public bool? Bulk(IReadOnlyList<string> handlers) => Bulk(handlers, "");
+    public bool? Bulk(IReadOnlyList<string> handlers, object? data, string? queue = null)
     {
         ArgumentNullException.ThrowIfNull(handlers);
-        var name = GetQueue(queue); var now = time.GetUtcNow().ToUnixTimeSeconds();
-        var rows = handlers.Select(handler => (IReadOnlyDictionary<string, object?>)new Dictionary<string, object?> {
-            ["queue"] = name, ["payload"] = CreateHandlerPayload(handler, data, name, null), ["attempts"] = 0,
-            ["reserved_at"] = null, ["available_at"] = now, ["created_at"] = now }).ToArray();
-        return GetTable().Insert(database, rows);
+        return BulkPrepared(handlers.Cast<object>().ToArray(), data, queue);
     }
-    private long Enqueue(string handler, object? data, string? requestedQueue, object? delay)
+    private long? Enqueue(string handler, object? data, string? requestedQueue, object? delay)
     {
         var name = GetQueue(requestedQueue); var raw = CreateHandlerPayload(handler, data, name, delay);
-        events?.DispatchEvent(new Events.JobQueueing(ConnectionName, requestedQueue, handler, raw, delay is null ? null : SecondsUntil(delay)));
-        var id = InsertPayload(name, raw, StorageDelay(delay), 0, null, AbsoluteAvailability(delay));
-        events?.DispatchEvent(new Events.JobQueued(ConnectionName, requestedQueue, id, handler, raw, delay is null ? null : SecondsUntil(delay)));
-        return id;
+        return EnqueuePrepared(handler, requestedQueue, name, raw, delay);
     }
     private string CreateHandlerPayload(string handler, object? data, string queue, object? delay)
     {

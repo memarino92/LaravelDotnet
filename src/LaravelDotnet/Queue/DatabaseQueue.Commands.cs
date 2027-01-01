@@ -5,21 +5,40 @@ namespace LaravelDotnet.Queue;
 
 public partial class DatabaseQueue
 {
-    public long PushCommand(object command, string? queue = null) => command is string handler ? Push(handler, "", queue) : EnqueueCommand(command, queue, null);
-    public long LaterCommand(object delay, object command, string? queue = null) => command is string handler ? Later(delay, handler, "", queue) : EnqueueCommand(command, queue, delay);
+    public long? PushCommand(object command, string? queue = null) => command is string handler ? Push(handler, "", queue) : EnqueueCommand(command, queue, null);
+    public long? LaterCommand(object delay, object command, string? queue = null) => command is string handler ? Later(delay, handler, "", queue) : EnqueueCommand(command, queue, delay);
     object? IQueue.Push(object command, string? queue) => PushCommand(command, queue);
     object? IQueue.Later(object delay, object command, string? queue) => LaterCommand(delay, command, queue);
     void IQueue.Bulk(IReadOnlyList<object> commands, string? queue) => BulkCommands(commands, queue);
-    public bool BulkCommands(IReadOnlyList<object> commands, string? queue = null)
+    public bool? BulkCommands(IReadOnlyList<object> commands, string? queue = null) => BulkPrepared(commands, "", queue);
+    private bool? BulkPrepared(IReadOnlyList<object> commands, object? data, string? queue)
     {
-        var name = GetQueue(queue); var now = time.GetUtcNow();
-        var rows = commands.Select(command => {
+        ArgumentNullException.ThrowIfNull(commands); var name = GetQueue(queue);
+        var immediate = new List<object>(); var deferred = new List<object>(); var canDefer = CanDefer;
+        foreach (var command in commands) { if (canDefer && ShouldDefer(command)) deferred.Add(command); else immediate.Add(command); }
+        (string Payload, object? Delay) Prepare(object command)
+        {
             var delay = command is string ? null : QueueConfiguration.Delay(command);
-            var payload = command is string handler ? CreateHandlerPayload(handler, "", name, null) : CreateCommandPayload(command, name, null);
-            return (IReadOnlyDictionary<string, object?>)new Dictionary<string, object?> { ["queue"] = name, ["payload"] = payload, ["attempts"] = 0, ["reserved_at"] = null,
-                ["available_at"] = AbsoluteAvailability(delay) ?? now.AddSeconds(StorageDelay(delay)).ToUnixTimeSeconds(), ["created_at"] = time.GetUtcNow().ToUnixTimeSeconds() };
-        }).ToArray();
-        return GetTable().Insert(database, rows);
+            return (command is string handler ? CreateHandlerPayload(handler, data, name, null) : CreateCommandPayload(command, name, null), delay);
+        }
+        bool Insert((string Payload, object? Delay)[] jobs)
+        {
+            var now = time.GetUtcNow();
+            var rows = jobs.Select(job => (IReadOnlyDictionary<string, object?>)new Dictionary<string, object?> { ["queue"] = name, ["payload"] = job.Payload, ["attempts"] = 0, ["reserved_at"] = null,
+                ["available_at"] = AbsoluteAvailability(job.Delay) ?? now.AddSeconds(StorageDelay(job.Delay)).ToUnixTimeSeconds(), ["created_at"] = time.GetUtcNow().ToUnixTimeSeconds() }).ToArray();
+            return GetTable().Insert(database, rows, ActiveTransaction);
+        }
+        bool? result = null;
+        if (immediate.Count > 0 || deferred.Count == 0) result = Insert(immediate.Select(Prepare).ToArray());
+        if (deferred.Count > 0)
+        {
+            foreach (var command in deferred)
+                if (RollbackAction(command) is { } rollback) { if (transactions is not null) transactions.AddCallbackForRollback(rollback); else LaravelDotnet.Database.DatabaseTransactions.TryOnRollback(database, rollback); }
+            var jobs = deferred.Select(Prepare).ToArray();
+            if (transactions is not null) transactions.AddCallback(() => Insert(jobs));
+            else if (!LaravelDotnet.Database.DatabaseTransactions.TryDefer(database, () => Insert(jobs))) Insert(jobs);
+        }
+        return result;
     }
     public IQueueCommandSnapshot RestoreCommand(DatabaseJob job)
     {
@@ -28,13 +47,10 @@ public partial class DatabaseQueue
         return RequireCodec().Decode(json.RootElement.GetProperty("data").GetProperty("command").GetString()!);
     }
     private IQueueCommandCodec RequireCodec() => codec ?? throw new InvalidOperationException("Object database queue submission requires an IQueueCommandCodec with registered durable schemas.");
-    private long EnqueueCommand(object command, string? requestedQueue, object? delay)
+    private long? EnqueueCommand(object command, string? requestedQueue, object? delay)
     {
         var name = GetQueue(requestedQueue); var raw = CreateCommandPayload(command, name, delay);
-        events?.DispatchEvent(new Events.JobQueueing(ConnectionName, requestedQueue, command, raw, delay is null ? null : SecondsUntil(delay)));
-        var id = InsertPayload(name, raw, StorageDelay(delay), 0, null, AbsoluteAvailability(delay));
-        events?.DispatchEvent(new Events.JobQueued(ConnectionName, requestedQueue, id, command, raw, delay is null ? null : SecondsUntil(delay)));
-        return id;
+        return EnqueuePrepared(command, requestedQueue, name, raw, delay);
     }
     private string CreateCommandPayload(object command, string name, object? delay)
     {
