@@ -30,7 +30,7 @@ public class QueuedListenerTests
     public static IEnumerable<object[]> NativeOptionCases()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "queued-listeners.json")));
-        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) if (row.GetProperty("source").GetString() != "testListenersCanBeQueuedOptionally" && !UniqueQueuedListenerTests.IsReferenceCase(row.GetProperty("source").GetString()!)) yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
+        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) if (row.GetProperty("source").GetString() != "testListenersCanBeQueuedOptionally" && !UniqueQueuedListenerTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !DebouncedQueuedListenerTests.IsReferenceCase(row.GetProperty("source").GetString()!)) yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
     }
     [Theory, MemberData(nameof(NativeOptionCases))]
     public void OriginalQueueOptionAssertionsReplay(string source, string json)
@@ -54,6 +54,10 @@ public class QueuedListenerTests
             case "testQueuePropagateMessageGroupProperty": True(Assert.IsType<QueuedEventListener<Message, GroupPropertyListener>>(Assert.Single(Observe<GroupPropertyListener>().Commands)).MessageGroup == "group-property"); break;
             case "testQueuePropagateMessageGroupMethodOverProperty": True(Assert.IsType<QueuedEventListener<Message, GroupMethodListener>>(Assert.Single(Observe<GroupMethodListener>().Commands)).MessageGroup == "group-method"); break;
             case "testDispatchesOnQueueDefinedWithEnum": True(Assert.Single(Observe<EnumQueueListener>().Queues) == "enumerated-queue"); break;
+            case "testQueueIsSetByGetConnection": var connection = Observe<ConnectionMethodListener>(); Assert.Equal("some_other_connection", connection.ConnectionName); Assert.Null(Assert.Single(connection.Queues)); Assert.IsType<QueuedEventListener<Message, ConnectionMethodListener>>(Assert.Single(connection.Commands)); break;
+            case "testQueueIsSetByGetConnectionDynamically": var dynamicConnection = Observe<DynamicConnectionListener>(message: new Message { HighPriority = true }); Assert.Equal("redis", dynamicConnection.ConnectionName); Assert.Null(Assert.Single(dynamicConnection.Queues)); Assert.IsType<QueuedEventListener<Message, DynamicConnectionListener>>(Assert.Single(dynamicConnection.Commands)); break;
+            case "testDelayIsSetByWithDelay": var delayed = Observe<DelayMethodListener>(); Assert.Equal(20, Assert.Single(delayed.Delays)); Assert.Null(Assert.Single(delayed.Queues)); Assert.IsType<QueuedEventListener<Message, DelayMethodListener>>(Assert.Single(delayed.Commands)); break;
+            case "testDelayIsSetByWithDelayDynamically": var dynamicDelay = Observe<DynamicDelayListener>(message: new Message { HighPriority = true }); Assert.Equal(60, Assert.Single(dynamicDelay.Delays)); Assert.Null(Assert.Single(dynamicDelay.Queues)); Assert.IsType<QueuedEventListener<Message, DynamicDelayListener>>(Assert.Single(dynamicDelay.Commands)); break;
             default: throw new InvalidOperationException(source);
         }
         using var expected = JsonDocument.Parse(json); Assert.True(JsonNode.DeepEquals(JsonNode.Parse(expected.RootElement.GetProperty("assertions").GetRawText()), JsonSerializer.SerializeToNode(assertions)));
@@ -63,7 +67,7 @@ public class QueuedListenerTests
     {
         var queue = new RecordingQueue(); using var root = new ServiceCollection().AddScoped<TListener>().AddLaravelQueues(options =>
         {
-            foreach (var name in new[] { "recording", "my_connection", "event-connection", "cloud" }) options.AddConnection(name, _ => queue);
+            foreach (var name in new[] { "recording", "my_connection", "event-connection", "cloud", "some_other_connection", "redis" }) options.AddConnection(name, _ => queue);
             options.DefaultConnection = "recording";
         }).AddLaravelEvents(events => events.Listen<Message, TListener>()).BuildServiceProvider(validateScopes: true);
         using var scope = root.CreateScope(); configure?.Invoke(scope.ServiceProvider.GetRequiredService<QueueRoutes>());
@@ -136,9 +140,9 @@ public class QueuedListenerTests
     }
 
     [Fact]
-    public void UnsupportedLockAndCallbackPoliciesFailBeforeSubmitting()
+    public void UnsupportedAndConflictingPoliciesFailBeforeSubmitting()
     {
-        Assert.Throws<NotSupportedException>(() => Observe<DebouncedListener>()); Assert.Throws<NotSupportedException>(() => Observe<DeduplicatedListener>());
+        Assert.Equal("A debounced listener cannot also implement ShouldBeUnique.", Assert.Throws<InvalidOperationException>(() => Observe<UniqueDebouncedListener>()).Message); Assert.Throws<NotSupportedException>(() => Observe<DeduplicatedListener>());
     }
 
     public sealed class Message { public int Value { get; set; } public bool HighPriority { get; set; } }
@@ -148,6 +152,8 @@ public class QueuedListenerTests
     public class CustomizedListener : IShouldQueue, IEventListener<Message> { public string Queue => "my_queue"; public string Connection => "my_connection"; public object? Handle(Message message) => throw new InvalidOperationException(); }
     public sealed class QueueMethodListener : CustomizedListener { public string ViaQueue() => "some_other_queue"; }
     public sealed class DynamicQueueListener : IShouldQueue, IEventListener<Message> { public string ViaQueue(Message message) => message.HighPriority ? "p0" : "p1"; public object? Handle(Message message) => throw new InvalidOperationException(); }
+    public sealed class ConnectionMethodListener : IShouldQueue, IEventListener<Message> { public string Connection => "my_connection"; public string ViaConnection() => "some_other_connection"; public object? Handle(Message message) => throw new InvalidOperationException(); }
+    public sealed class DynamicConnectionListener : IShouldQueue, IEventListener<Message> { public string? ViaConnection(Message message) => message.HighPriority ? "redis" : null; public object? Handle(Message message) => throw new InvalidOperationException(); }
     public sealed class RouteListener : IShouldQueue, IEventListener<Message> { public object? Handle(Message message) => throw new InvalidOperationException(); }
     public sealed class ForwardedListener : IShouldQueue, IEventListener<Message> { public string Queue => "reports"; public object? Handle(Message message) => throw new InvalidOperationException(); }
     public sealed class OptionsListener : IShouldQueue, IEventListener<Message> { public int MaxExceptions => 1; public DateTimeOffset RetryUntil() => DateTimeOffset.UtcNow.AddHours(1); public int Tries() => 5; public object? Handle(Message message) => throw new InvalidOperationException(); }
@@ -163,6 +169,7 @@ public class QueuedListenerTests
     public sealed class NamedListener(List<string> seen) : IShouldQueue, IEventListener<EventContext> { public object? Handle(EventContext message) { seen.Add(message.Name + ":" + message.Payload[0]); return null; } }
     public sealed class UniqueListener : IShouldQueue, IShouldBeUnique, IEventListener<Message> { public object? Handle(Message message) => null; }
     [DebounceFor(5)] public sealed class DebouncedListener : IShouldQueue, IEventListener<Message> { public object? Handle(Message message) => null; }
+    [DebounceFor(5)] public sealed class UniqueDebouncedListener : IShouldQueue, IShouldBeUnique, IEventListener<Message> { public object? Handle(Message message) => null; }
     public sealed class DeduplicatedListener : IShouldQueue, IEventListener<Message> { public string DeduplicationId(Message message) => "key"; public object? Handle(Message message) => null; }
     public sealed class FailingListener(List<string> trace) : IShouldQueue, IEventListener<Message>, IInteractsWithQueue
     {

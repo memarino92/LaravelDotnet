@@ -70,7 +70,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Encrypted queue commands](docs/encrypted-queue-commands.md) | Encrypted command bodies, scoped restoration, key rotation and managed sync execution |
 | [Queue retry windows](docs/queue-retry-windows.md) | Relative retry deadlines, explicit overrides, queue clocks and worker expiration |
 | [Null queue transport](docs/null-queue.md) | Discarded submissions, empty inspection and scoped connection configuration |
-| [Queued event listeners](docs/queued-event-listeners.md) | Optional queueing, typed durable event schemas, scoped execution, failure callbacks and unique leases |
+| [Queued event listeners](docs/queued-event-listeners.md) | Optional queueing, typed durable event schemas, scoped execution, failure callbacks, unique leases and debouncing |
 | [Missing queued models](docs/queue-model-restoration.md) | Restoration delete/fail policy and inherited queue attributes |
 | [Batch JSON](docs/batch-json.md) | Native metadata shape, callback projection, UTC timestamps and HTTP/MVC converters |
 | [Named batch callbacks](docs/named-batch-callbacks.md) | Durable callback keys, scoped handler factories and PHP option storage |

@@ -1,18 +1,9 @@
 {
-    "reference": "Original optional integration and selected option/uniqueness unit methods unchanged; production Dispatcher/CallQueuedListener/UniqueLock/QueueFake/queued handler, strict cache/lock boundary expectations; original assertions precede CLR-name normalization and native lock names remain recorded",
+    "reference": "Original optional integration and selected option/uniqueness/debounce unit methods unchanged; production dispatcher/listener/unique/debounce locks/queue fake/queued handler; strict cache/lock/connection/submission expectations including call order and predicates; original assertions precede CLR-name/owner normalization and native lock names remain recorded",
     "remainingMethods": [
-        "testQueueIsSetByGetConnection",
-        "testDelayIsSetByWithDelay",
-        "testQueueIsSetByGetConnectionDynamically",
-        "testDelayIsSetByWithDelayDynamically",
         "testQueuePropagateDeduplicationIdMethod",
         "testQueuePropagateDeduplicatorMethodOverDeduplicationIdMethod",
-        "testQueuePropagateMiddleware",
-        "testQueuePropagatesDebounceOptions",
-        "testExplicitListenerDelayTakesPrecedenceOverDebounceDelay",
-        "testDebouncedListenerMaxWaitForcesImmediateExecution",
-        "testDebounceViaUsesListenerCacheRepository",
-        "testDebouncedListenerCannotAlsoBeUnique"
+        "testQueuePropagateMiddleware"
     ],
     "cases": [
         {
@@ -250,6 +241,66 @@
                     true
                 ]
             ]
+        },
+        {
+            "source": "testQueuePropagatesDebounceOptions",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "source": "testExplicitListenerDelayTakesPrecedenceOverDebounceDelay",
+            "assertions": []
+        },
+        {
+            "source": "testDebouncedListenerMaxWaitForcesImmediateExecution",
+            "assertions": []
+        },
+        {
+            "source": "testDebounceViaUsesListenerCacheRepository",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "same",
+                    "<debounce-owner>"
+                ]
+            ]
+        },
+        {
+            "source": "testDebouncedListenerCannotAlsoBeUnique",
+            "assertions": [
+                [
+                    "exception",
+                    "LogicException",
+                    "A debounced listener cannot also implement ShouldBeUnique."
+                ]
+            ]
+        },
+        {
+            "source": "testQueueIsSetByGetConnection",
+            "assertions": []
+        },
+        {
+            "source": "testDelayIsSetByWithDelay",
+            "assertions": []
+        },
+        {
+            "source": "testQueueIsSetByGetConnectionDynamically",
+            "assertions": []
+        },
+        {
+            "source": "testDelayIsSetByWithDelayDynamically",
+            "assertions": []
         }
     ]
 }

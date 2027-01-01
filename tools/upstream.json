@@ -2476,7 +2476,11 @@
         "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
         "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
         "illuminate/cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147",
-        "illuminate/cache/Lock.php": "1ae00d47a87e5e416f81096ae68aece42a992cc2823e680cd927e0e0d537233a"
+        "illuminate/cache/Lock.php": "1ae00d47a87e5e416f81096ae68aece42a992cc2823e680cd927e0e0d537233a",
+        "illuminate/bus/DebounceLock.php": "a36034baf9872342459511a11de126553af7c1da81c93d934a7e40af57e081e1",
+        "illuminate/queue/Attributes/DebounceFor.php": "3da4c19069b24ba62f57f3b6030a40ebc8a26fa3bf55588628f88d8d79fc2140",
+        "illuminate/queue/SyncQueue.php": "38c2c9aca4a3558d83157851f32e8018c1bbf3cb0041bfae1952251f112d445e",
+        "illuminate/queue/QueueManager.php": "78365cabf033cee037d55dbe7b45ff0aa5c13ccff25f8154345d3d08bc7f3188"
       }
     }
   }
