@@ -2441,7 +2441,10 @@
         "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
         "illuminate/support/InteractsWithTime.php": "ee4ef3a2e714fa539b223287a3a62b618b1d3a9e44f2e1f92981f2c3e2773ad5",
         "illuminate/mail/Mailable.php": "9ba015480bec9bbb6d98d8126189376c17fa4e773d5c764073f6055649067cb7",
-        "illuminate/notifications/Notification.php": "814d2f2adddfccd6d1f077ed967609bbb8e802e112ac5e4ebe07946406dba1ec"
+        "illuminate/notifications/Notification.php": "814d2f2adddfccd6d1f077ed967609bbb8e802e112ac5e4ebe07946406dba1ec",
+        "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe",
+        "illuminate/events/CallQueuedListener.php": "87bde250028a7889226cb00182f744480c2b47208b76ccf4a567ee527c78fb6e",
+        "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9"
       }
     },
     "null-queue": {
@@ -2452,6 +2455,21 @@
         "illuminate/queue/NullQueue.php": "d7f6317a7de4595f96d24151e3c46e6183850ba352f0dd7bae66806aedec4efe",
         "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
         "illuminate/queue/Connectors/NullConnector.php": "d21bc13a0618493001696da1e68050e0d8850f9bb5433882cdbe4601493f4a05"
+      }
+    },
+    "queued-listeners": {
+      "reference": true,
+      "exporter": "export-queued-listeners.php",
+      "files": {
+        "tests/Integration/Queue/QueuedListenersTest.php": "4bd23cfe61d15d566e1151742951f9a0b18d03317962245938f2001c41c7f589",
+        "tests/Events/QueuedEventsTest.php": "b034c704fe79dc7f4149c221076faffa99af09ac7c23526462ae2676faf15431"
+      },
+      "installedFiles": {
+        "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe",
+        "illuminate/events/CallQueuedListener.php": "87bde250028a7889226cb00182f744480c2b47208b76ccf4a567ee527c78fb6e",
+        "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9",
+        "illuminate/queue/Attributes/ReadsQueueAttributes.php": "842e5e09e3f00fcdda63729265447ea91360df85368df9fa71d572b837dea47b",
+        "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d"
       }
     }
   }

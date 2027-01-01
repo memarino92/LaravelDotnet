@@ -1,0 +1,173 @@
+{
+    "reference": "Original optional integration method and selected queue-option unit methods unchanged; container/facade setup adapter, production Dispatcher/CallQueuedListener/QueueFake, original assertions and filtering callbacks execute; no JMac calls in selected methods",
+    "remainingMethods": [
+        "testQueueIsSetByGetConnection",
+        "testDelayIsSetByWithDelay",
+        "testQueueIsSetByGetConnectionDynamically",
+        "testDelayIsSetByWithDelayDynamically",
+        "testQueuePropagateDeduplicationIdMethod",
+        "testQueuePropagateDeduplicatorMethodOverDeduplicationIdMethod",
+        "testQueuePropagateMiddleware",
+        "testQueuePropagatesShouldBeUnique",
+        "testUniqueListenerNotQueuedWhenLockNotAcquired",
+        "testQueuePropagatesShouldBeUniqueUntilProcessing",
+        "testQueuePropagatesUniqueIdFromMethod",
+        "testUniqueLockKeyUsesListenerClassName",
+        "testUniqueLockIsAcquiredWithListenerClassName",
+        "testUniqueViaUsesListenerCacheRepository",
+        "testUniqueLockIsReleasedOnProcessingWithListenerClassName",
+        "testUniqueUntilProcessingLockIsReleasedBeforeHandling",
+        "testQueuePropagatesDebounceOptions",
+        "testExplicitListenerDelayTakesPrecedenceOverDebounceDelay",
+        "testDebouncedListenerMaxWaitForcesImmediateExecution",
+        "testDebounceViaUsesListenerCacheRepository",
+        "testDebouncedListenerCannotAlsoBeUnique"
+    ],
+    "cases": [
+        {
+            "source": "testListenersCanBeQueuedOptionally",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "count",
+                    1
+                ],
+                [
+                    "count",
+                    0
+                ],
+                [
+                    "count",
+                    1
+                ],
+                [
+                    "count",
+                    0
+                ],
+                [
+                    "count",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testQueuedEventHandlersAreQueued",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testCustomizedQueuedEventHandlersAreQueued",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueueIsSetByGetQueue",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueueIsSetByGetQueueDynamically",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueueIsSetUsingQueueRoutes",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testConnectionIsSetUsingForwardedQueue",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagateRetryUntilAndMaxExceptions",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagatesCountCrashesAsExceptions",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagateTries",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagateMessageGroupProperty",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagateMessageGroupMethodOverProperty",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testDispatchesOnQueueDefinedWithEnum",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        }
+    ]
+}

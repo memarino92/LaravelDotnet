@@ -29,6 +29,13 @@ public class QueueRetryWindowTests
             case "testRetryUntilMethodTakesPrecedenceOverTheAttribute": Same(queue.GetJobExpiration(new MethodJob())); break;
             case "testRetryUntilPropertyTakesPrecedenceOverTheAttribute": Same(queue.GetJobExpiration(new TimedJob { RetryUntil = 1234567890L })); break;
             case "testJobExpirationIsNullWithoutTheAttribute": Assert.Null(queue.GetJobExpiration(new object())); assertions.Add(["null", true]); break;
+            case "testQueuedListenerUsesTheAttribute":
+                var recording = new RecordingQueue(); using (var root = new ServiceCollection().AddTransient<RetryListener>().AddSingleton<TimeProvider>(new Clock()).AddLaravelQueues(options => { options.AddConnection("recording", _ => recording); options.DefaultConnection = "recording"; }).AddLaravelEvents(events => events.Listen<RetryMessage, RetryListener>()).BuildServiceProvider(validateScopes: true))
+                {
+                    using var scope = root.CreateScope(); scope.ServiceProvider.GetRequiredService<EventDispatcher>().DispatchEvent(new RetryMessage());
+                    Assert.Equal(1767225690L, Assert.IsType<QueuedEventListener<RetryMessage, RetryListener>>(Assert.Single(recording.Commands)).RetryUntil); assertions.Add(["true", true]);
+                }
+                break;
             default: throw new InvalidOperationException(source);
         }
         using var expected = JsonDocument.Parse(json); Assert.True(JsonNode.DeepEquals(JsonNode.Parse(expected.RootElement.GetProperty("assertions").GetRawText()), JsonSerializer.SerializeToNode(assertions)));
@@ -92,4 +99,13 @@ public class QueueRetryWindowTests
     [RetryFor(90)] public sealed class MethodJob { public long RetryUntil() => 1767225605L; }
     [RetryFor(90)] public sealed class NullMethodJob { public object? RetryUntil() => null; }
     private sealed class Clock : TimeProvider { public DateTimeOffset Now { get; set; } = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero); public override DateTimeOffset GetUtcNow() => Now; }
+    public sealed class RetryMessage;
+    [RetryFor(90)] public sealed class RetryListener : IShouldQueue, IEventListener<RetryMessage> { public object? Handle(RetryMessage message) => throw new InvalidOperationException(); }
+    private sealed class RecordingQueue : IQueue
+    {
+        public List<object> Commands { get; } = [];
+        public object? Push(object command, string? queue = null) { Commands.Add(command); return null; }
+        public object? Later(object delay, object command, string? queue = null) => Push(command, queue);
+        public void Bulk(IReadOnlyList<object> commands, string? queue = null) { foreach (var command in commands) Push(command, queue); }
+    }
 }

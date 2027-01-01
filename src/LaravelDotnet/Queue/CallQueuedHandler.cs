@@ -15,6 +15,8 @@ public interface IQueueMiddleware { ValueTask<object?> HandleAsync(object comman
 public interface IQueueMiddlewareWithServices { ValueTask<object?> HandleAsync(object command, QueueNext next, IServiceProvider services); }
 public interface IQueueMiddlewareProvider { IEnumerable<object?> GetMiddleware(); }
 public interface IShouldBeUniqueUntilProcessing : IShouldBeUnique { }
+internal interface IQueueRuntimeAwareCommand { void SetQueueServices(IServiceProvider services); }
+internal interface IQueueFailureCallback { ValueTask InvokeFailedAsync(Exception? error); }
 
 /// <summary>Restores a captured command and executes its queue middleware and bus handler.</summary>
 public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? dispatcher = null)
@@ -36,6 +38,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
             else job.Fail(error);
             return;
         }
+        if (command is IQueueRuntimeAwareCommand runtime) runtime.SetQueueServices(services);
         if (command is Queueable debounced && Arr.Truthy(debounced.DebounceOwner))
         {
             var currentOwner = services.GetRequiredService<DebounceLock>().GetCurrentOwner(command);
@@ -86,6 +89,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
             RecordMissingModelFailure(data ?? PayloadData(job), uuid ?? job?.Uuid ?? "", error);
             throw;
         }
+        if (command is IQueueRuntimeAwareCommand runtime) runtime.SetQueueServices(services);
         if (job is not null)
         {
             job.ResolvedJob = command;
@@ -95,6 +99,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
             services.GetRequiredService<IUniqueJobLock>().Release(command);
         if (command is IBatchable batchable && batchable.Batch(services) is { } batch) batch.RecordFailedJob(uuid ?? job?.Uuid ?? "", error);
         if (command is Queueable chained) chained.InvokeChainCatchCallbacks(error, services);
+        if (command is IQueueFailureCallback callback) { await callback.InvokeFailedAsync(error).ConfigureAwait(false); return; }
         if (command.GetType().GetMethod("Failed", BindingFlags.Public | BindingFlags.Instance) is { } method)
         {
             var parameters = method.GetParameters(); var arguments = new object?[parameters.Length];

@@ -12,6 +12,8 @@ Use `LaravelDotnet.Pipeline.Pipeline.Send(value)` to pass a value through synchr
 
 ## Events
 
+Conventional `IEventListener<TEvent>` services implementing `IShouldQueue` are queued by `Listen<TEvent, TListener>()`. Register typed durable schemas with `RegisterQueuedListener<TEvent, TListener>(alias)` and resolve handlers in the consuming scope. See [queued event listeners](queued-event-listeners.md) for selection, routing, middleware and failure callbacks.
+
 `DispatchAfterCommitAsync(message)` dispatches an object event after the ambient .NET transaction commits. Capture the returned task inside the transaction and await it after disposing the outer scope. Joined scopes wait for the same commit. Rollback yields an empty response list. With no ambient transaction, listeners run immediately.
 
 To dispatch to a specific method of a registered service, use `events.Listen<AuditLog>("order.created", (log, context) => log.Record(context))` or `events.Listen<OrderCreated, AuditLog>((log, order) => log.Record(order))`. Each registration resolves its service when reached and supplies the method's return value to the dispatcher.
