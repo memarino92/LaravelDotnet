@@ -1,5 +1,5 @@
 {
-    "reference": "All four original QueueDatabaseQueueUnitTest methods execute without body changes. Import adapters observe actual production record/lock methods and supply expected-exception/key assertions. Invalid payload cases throw genuine production exceptions; the record case uses a real SQLite PDO connection. The cache case retains original configured PDO/connection boundaries and strict call counts, and invokes the real cached lock selector. Clock/UUID are fixed before original execution. No CLR encoding or non-SQLite backend behavior is inferred.",
+    "reference": "All four original QueueDatabaseQueueUnitTest methods execute without body changes. Import adapters observe actual production record/lock methods and supply expected-exception/key assertions. Invalid payload cases throw genuine production exceptions; the record case uses a real SQLite PDO connection. The cache case retains original configured PDO/connection boundaries and strict call counts, and invokes the real cached lock selector. Nineteen additional driver/version observations invoke the same actual production selector twice with verified configured metadata boundaries. Clock/UUID are fixed before original execution. No CLR encoding or non-SQLite backend behavior is inferred.",
     "cases": [
         {
             "source": "testFailureToCreatePayloadFromObject",
@@ -89,6 +89,543 @@
                     "same",
                     "FOR UPDATE SKIP LOCKED"
                 ]
+            ]
+        }
+    ],
+    "lockPolicies": [
+        {
+            "driver": "sqlite",
+            "version": "3.50.0",
+            "configuredVersion": null,
+            "lock": true,
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "sqlite"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "3.50.0"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "8.0.0",
+            "configuredVersion": null,
+            "lock": true,
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "8.0.0"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "8.0.1",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "8.0.1"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "8.0.36",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "8.0.36"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "8.0.1-rc1",
+            "configuredVersion": null,
+            "lock": true,
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "8.0.1-rc1"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "8.0.1-pl1",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "8.0.1-pl1"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "8.0.1.1",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "8.0.1.1"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "5.5.5-10.5.9-MariaDB",
+            "configuredVersion": null,
+            "lock": true,
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "5.5.5-10.5.9-MariaDB"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "5.5.5-10.6.0-MariaDB",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "5.5.5-10.6.0-MariaDB"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "11.4.0-MariaDB",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "11.4.0-MariaDB"
+                }
+            ]
+        },
+        {
+            "driver": "pgsql",
+            "version": "9.4",
+            "configuredVersion": null,
+            "lock": true,
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "pgsql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "9.4"
+                }
+            ]
+        },
+        {
+            "driver": "pgsql",
+            "version": "9.5",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "pgsql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "9.5"
+                }
+            ]
+        },
+        {
+            "driver": "pgsql",
+            "version": "16.1",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "pgsql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "16.1"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "18.0.0-vitess",
+            "configuredVersion": null,
+            "lock": true,
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "18.0.0-vitess"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "19.0.0-vitess",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "19.0.0-vitess"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "19.0.0-PlanetScale",
+            "configuredVersion": null,
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "19.0.0-PlanetScale"
+                }
+            ]
+        },
+        {
+            "driver": "sqlsrv",
+            "version": "16.0.1",
+            "configuredVersion": null,
+            "lock": "with(rowlock,updlock,readpast)",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "sqlsrv"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "16.0.1"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "5.7.0",
+            "configuredVersion": "8.0.36",
+            "lock": "FOR UPDATE SKIP LOCKED",
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": "8.0.36"
+                }
+            ]
+        },
+        {
+            "driver": "mysql",
+            "version": "8.0.36",
+            "configuredVersion": "5.7.0",
+            "lock": true,
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": "5.7.0"
+                }
             ]
         }
     ]

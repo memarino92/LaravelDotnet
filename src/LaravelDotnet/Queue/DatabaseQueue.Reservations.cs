@@ -24,11 +24,8 @@ public partial class DatabaseQueue : IClearableQueue
             return DatabaseTransactions.Execute(database, null, transaction =>
             {
                 var now = time.GetUtcNow().ToUnixTimeSeconds();
-                var row = ForQueue(selectedQueue).Where(query => query
-                    .Where(available => available.WhereNull("reserved_at").Where("available_at", "<=", now))
-                    .OrWhere("reserved_at", "<=", now - retryAfter)).OrderBy("id").Limit(1).Get(database, transaction: transaction).FirstOrDefault();
-                if (row is null) return null;
-                selected = ReadRecord(row);
+                selected = GetNextAvailableJob(selectedQueue, now, transaction);
+                if (selected is null) return null;
                 var attempts = checked(selected.Attempts + 1);
                 selected = selected with { Attempts = attempts, ReservedAt = now };
                 GetTable().Where("id", selected.Id).Update(database, new Dictionary<string, object?> { ["reserved_at"] = now, ["attempts"] = attempts }, transaction);

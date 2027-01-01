@@ -46,6 +46,19 @@ using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+static void VerifyPackagedDatabaseUnitContracts()
+{
+    using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open();
+    var queue = new PackagedDatabaseUnitQueue(database); queue.CreateRepository();
+    if (queue.Record().Keys.Last() != "payload") throw new Exception("Packaged database record lost payload-last ordering.");
+    try { queue.PushCommand(new PackagedSqsCommand { Value = "\uD800" }, "encoding"); throw new Exception("Packaged JSON command silently replaced malformed text."); }
+    catch (InvalidPayloadException error) { if (error.Value is null || error.InnerException is null || !error.Message.Contains("encoding") || queue.Size("encoding") != 0) throw new Exception("Packaged encoding failure lost context or published a row."); }
+    if (queue.Pop() is not null) throw new Exception("Packaged empty reservation returned a job.");
+    queue.Push("handler", new[] { "日本語 😀" }); var job = queue.Pop() ?? throw new Exception("Packaged reservation lost the valid job.");
+    if (((object?[])job.Payload["data"]!)[0]?.ToString() != "日本語 😀") throw new Exception("Packaged Unicode payload did not round-trip.");
+    job.Delete();
+    if (queue.Pop() is not null || queue.MetadataReads != 2) throw new Exception("Packaged reservations failed to cache provider metadata.");
+}
 static void VerifyPackagedQueueExceptions()
 {
     var job = new PackagedExceptionJob(); var attempts = MaxAttemptsExceededException.ForJob(job); var timeout = TimeoutExceededException.ForJob(job);
@@ -61,6 +74,7 @@ static void VerifyPackagedQueueExceptions()
 static async Task VerifyPackagedQueueCommitPolicyAsync()
 {
     VerifyPackagedQueueExceptions();
+    VerifyPackagedDatabaseUnitContracts();
     using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open(); var trace = new List<string>();
     using var services = new ServiceCollection().AddSingleton(trace).AddLaravelDatabaseQueue(_ => database,
         _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedCommitContractCommand>("commit-contract"), afterCommit: true).BuildServiceProvider(validateScopes: true);
@@ -1088,6 +1102,13 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedDatabaseUnitQueue(Microsoft.Data.Sqlite.SqliteConnection database) : DatabaseQueue(database, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedSqsCommand>("encoding"))
+{
+    public int MetadataReads;
+    public IReadOnlyDictionary<string, object?> Record() => BuildDatabaseRecord("default", "body", 0);
+    protected override string GetDatabaseDriver() { MetadataReads++; return "sqlite"; }
+    protected override string GetDatabaseVersion() { MetadataReads++; return base.GetDatabaseVersion(); }
+}
 sealed class PackagedSecretCommand : IShouldQueue, IShouldBeEncrypted { public string Secret { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Secret; }
 sealed class PackagedListenerEvent { public string Value { get; set; } = ""; }
 sealed class PackagedDebouncedEvent { public string Id { get; set; } = ""; public int Value { get; set; } }
