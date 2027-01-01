@@ -36,6 +36,8 @@ try {
         ./tools/fixtures.ps1 -Suite console-input -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-input-contract -Php $Php -Check
         ./tools/fixtures.ps1 -Suite console-command -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-application -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
     python ./tools/generate-parameterized-rule-builders.py --check
