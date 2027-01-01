@@ -36,6 +36,7 @@ public partial class Worker
     public async ValueTask<int> DaemonAsync(string connectionName, string queues, WorkerOptions? options = null, CancellationToken cancellationToken = default)
     {
         options ??= new(); var lastRestart = RestartTimestamp(); var start = CurrentTime(); JobsProcessed = 0; LastJobProcessedAt = null; LastStopReason = null;
+        using var cancellation = cancellationToken.Register(() => { try { Interrupt(15, options, connectionName, queues); } catch (Exception error) { reporter.Report(error); } });
         events.DispatchEvent(new WorkerStarting(connectionName, queues, options));
         try
         {

@@ -68,8 +68,9 @@ public partial class Worker(IServiceProvider services, QueueManager manager, Eve
     }
     protected virtual async ValueTask RunJobAsync(string connectionName, QueueJob job, WorkerOptions options)
     {
-        try { await ProcessAsync(connectionName, job, options).ConfigureAwait(false); }
-        catch (Exception error) { if (ReportJobExceptions) reporter.Report(error); DetectLostConnection(error); }
+        CurrentJob = job;
+        try { try { await ProcessAsync(connectionName, job, options).ConfigureAwait(false); } catch (Exception error) { if (ReportJobExceptions) reporter.Report(error); DetectLostConnection(error); } }
+        finally { CurrentJob = null; }
     }
     public async ValueTask ProcessAsync(string connectionName, QueueJob job, WorkerOptions? options = null)
     {
