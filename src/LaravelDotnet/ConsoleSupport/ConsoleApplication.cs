@@ -19,6 +19,7 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
     private readonly Dictionary<string, Registration> registrations = new(StringComparer.Ordinal);
     private readonly List<object> owned = [];
     private readonly Dictionary<Type, string> typeNames = [];
+    private readonly Lock lifetimeGate = new();
     private bool disposed;
 
     public ConsoleApplication(IServiceProvider services, EventDispatcher? events = null, string version = "1.0.0")
@@ -26,7 +27,13 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
         ArgumentNullException.ThrowIfNull(services);
         this.services = services; Version = version;
         foreach (var name in new[] { "help", "list", "_complete", "completion" }) Register(name, [], new Registration(() => new DefaultCommand(this, name)));
-        events?.DispatchEvent(new ConsoleApplicationStarting(this));
+        try { events?.DispatchEvent(new ConsoleApplicationStarting(this)); }
+        catch (Exception startupFailure)
+        {
+            try { Dispose(); }
+            catch (Exception cleanupFailure) { throw new AggregateException("Console application startup and cleanup failed.", startupFailure, cleanupFailure); }
+            throw;
+        }
     }
 
     public string Name => "Laravel Framework";
@@ -69,7 +76,7 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
     public IConsoleCommand Resolve(string serviceKey) => Add(services.GetRequiredKeyedService<IConsoleCommand>(serviceKey));
     public IConsoleCommand Resolve(IConsoleCommand command) => Add(command);
 
-    public bool Has(string name) => !string.IsNullOrEmpty(name) && registrations.ContainsKey(name);
+    public bool Has(string name) { ObjectDisposedException.ThrowIf(disposed, this); return !string.IsNullOrEmpty(name) && registrations.ContainsKey(name); }
     public IConsoleCommand Get(string name)
     {
         ObjectDisposedException.ThrowIf(disposed, this);
@@ -77,10 +84,11 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
         var command = registration.Get();
         Attach(command); return command;
     }
-    public Dictionary<string, IConsoleCommand> All() => registrations.Keys.ToArray().ToDictionary(name => name, Get, StringComparer.Ordinal);
+    public Dictionary<string, IConsoleCommand> All() { ObjectDisposedException.ThrowIf(disposed, this); return registrations.Keys.ToArray().ToDictionary(name => name, Get, StringComparer.Ordinal); }
 
     public ConsoleApplication Discover(IEnumerable<Type> types)
     {
+        ObjectDisposedException.ThrowIf(disposed, this); ArgumentNullException.ThrowIfNull(types);
         foreach (var type in types.Where(type => typeof(Command).IsAssignableFrom(type) && type != typeof(Command) && !type.IsAbstract && !type.ContainsGenericParameters)) Resolve(type);
         return this;
     }
@@ -102,23 +110,48 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
     private void Attach(IConsoleCommand command) { if (command is Command framework) framework.Attach(this, services); }
     public void Dispose()
     {
-        if (disposed) return; disposed = true;
-        foreach (var value in owned.AsEnumerable().Reverse())
+        List<Exception> failures = [];
+        foreach (var value in TakeOwned())
         {
-            if (value is IDisposable disposable) disposable.Dispose();
-            else if (value is IAsyncDisposable asynchronous) asynchronous.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            try
+            {
+                if (value is IDisposable disposable) disposable.Dispose();
+                else if (value is IAsyncDisposable asynchronous) Task.Run(async () => await asynchronous.DisposeAsync().ConfigureAwait(false)).GetAwaiter().GetResult();
+            }
+            catch (Exception failure) { failures.Add(failure); }
         }
-        owned.Clear(); registrations.Clear();
+        ThrowDisposalFailures(failures);
     }
     public async ValueTask DisposeAsync()
     {
-        if (disposed) return; disposed = true;
-        foreach (var value in owned.AsEnumerable().Reverse())
+        List<Exception> failures = [];
+        foreach (var value in TakeOwned())
         {
-            if (value is IAsyncDisposable asynchronous) await asynchronous.DisposeAsync().ConfigureAwait(false);
-            else if (value is IDisposable disposable) disposable.Dispose();
+            try
+            {
+                if (value is IAsyncDisposable asynchronous) await asynchronous.DisposeAsync().ConfigureAwait(false);
+                else if (value is IDisposable disposable) disposable.Dispose();
+            }
+            catch (Exception failure) { failures.Add(failure); }
         }
-        owned.Clear(); registrations.Clear();
+        ThrowDisposalFailures(failures);
+    }
+    private object[] TakeOwned()
+    {
+        lock (lifetimeGate)
+        {
+            if (disposed) return [];
+            if (Volatile.Read(ref invoking) != 0) throw new InvalidOperationException("Cannot dispose a console application while a command is running. Cancel and await the invocation first.");
+            disposed = true;
+            var values = owned.AsEnumerable().Reverse().ToArray(); owned.Clear(); registrations.Clear(); typeNames.Clear();
+            ReleaseOwnedOutput(); lastOutput = null;
+            return values;
+        }
+    }
+    private static void ThrowDisposalFailures(List<Exception> failures)
+    {
+        if (failures.Count == 1) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(failures[0]).Throw();
+        if (failures.Count > 1) throw new AggregateException("Console command disposal failed.", failures);
     }
     private sealed class Registration(Func<IConsoleCommand> factory)
     {
