@@ -47,6 +47,7 @@ public partial class DatabaseQueue
         if (json.RootElement.GetProperty("job").GetString() is not ("LaravelDotnet.Queue.Command" or "LaravelDotnet.Queue.CallQueuedHandler@CallAsync")) throw new InvalidOperationException("This payload does not contain an encoded CLR command.");
         return RequireCodec().Decode(json.RootElement.GetProperty("data").GetProperty("command").GetString()!);
     }
+    internal static bool IsObjectCommand(DatabaseJob job) => job.Payload.GetValueOrDefault("job") is "LaravelDotnet.Queue.Command" or "LaravelDotnet.Queue.CallQueuedHandler@CallAsync";
     private IQueueCommandCodec RequireCodec() => codec ?? throw new InvalidOperationException("Object database queue submission requires an IQueueCommandCodec with registered durable schemas.");
     private long? EnqueueCommand(object command, string? requestedQueue, object? delay)
     {
@@ -62,7 +63,7 @@ public partial class DatabaseQueue
             ["uuid"] = UuidFactory(), ["displayName"] = type.GetMethod("DisplayName", Type.EmptyTypes)?.Invoke(command, null) ?? type.FullName,
             ["job"] = "LaravelDotnet.Queue.CallQueuedHandler@CallAsync", ["maxTries"] = QueueConfiguration.Tries(command), ["maxExceptions"] = QueueConfiguration.MaxExceptions(command),
             ["failOnTimeout"] = QueueConfiguration.FailOnTimeout(command) ?? false, ["countCrashesAsExceptions"] = QueueConfiguration.CountCrashesAsExceptions(command) ?? false,
-            ["backoff"] = FormatBackoff(QueueConfiguration.Backoff(command)), ["timeout"] = QueueConfiguration.Timeout(command), ["retryUntil"] = Read("RetryUntil"),
+            ["backoff"] = FormatBackoff(QueueConfiguration.Backoff(command)), ["timeout"] = QueueConfiguration.Timeout(command), ["retryUntil"] = QueueConfiguration.Expiration(command),
             ["deleteWhenMissingModels"] = QueueConfiguration.DeleteWhenMissingModels(command) ?? false,
             ["data"] = data, ["createdAt"] = time.GetUtcNow().ToUnixTimeSeconds() };
         if (services?.GetService<QueueDispatchContext>() is { } context) payload["hiddenContext"] = context.CaptureHidden();

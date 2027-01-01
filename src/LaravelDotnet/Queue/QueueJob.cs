@@ -23,6 +23,12 @@ public class QueueJob
     public virtual string? Queue => "sync";
     public string? ConnectionName { get; }
     public virtual int Attempts => 1;
+    public virtual int? MaxTries => Payload.GetValueOrDefault("maxTries") is { } value ? Convert.ToInt32(value, System.Globalization.CultureInfo.InvariantCulture) : null;
+    public virtual int? MaxExceptions => Payload.GetValueOrDefault("maxExceptions") is { } value ? Convert.ToInt32(value, System.Globalization.CultureInfo.InvariantCulture) : null;
+    public virtual long? RetryUntil => Payload.GetValueOrDefault("retryUntil") is { } value ? Convert.ToInt64(value, System.Globalization.CultureInfo.InvariantCulture) : null;
+    public virtual string ResolveName() => DataString.Read(Payload.GetValueOrDefault("displayName") ?? GetType().Name, false) ?? "";
+    internal virtual void PrepareForExecution(IServiceProvider services) { }
+    public virtual ValueTask FireAsync(IServiceProvider services) => throw new NotSupportedException("This job does not implement worker execution.");
     public bool IsDeleted { get; protected set; }
     public bool IsReleased { get; protected set; }
     public bool HasFailed { get; protected set; }
@@ -37,7 +43,8 @@ public class QueueJob
     public virtual void Fail(Exception? error = null)
     {
         MarkAsFailed(); if (IsDeleted) return;
-        try { Delete(); failed(error); }
+        try { Delete(); OnFailed(error); }
         finally { dispatchFailed(new(ConnectionName, this, error ?? new ManuallyFailedException())); }
     }
+    protected virtual void OnFailed(Exception? error) => failed(error);
 }

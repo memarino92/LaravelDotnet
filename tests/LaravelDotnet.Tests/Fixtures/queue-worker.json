@@ -1,0 +1,458 @@
+{
+    "reference": "Original single-iteration worker tests and original native event/exception fakes; exception types normalized after assertions",
+    "remainingMethods": [
+        "testWorkerCanWorkUntilQueueIsEmpty",
+        "testWorkerStopsWhenQueueIsEmptyForConfiguredSeconds",
+        "testWorkerResetsQueueEmptyTimerAfterProcessingJob",
+        "testWorkerStopsWhenMemoryExceeded",
+        "testWorkerMemoryExceededWhenMemoryIsZero",
+        "testWorkerMemoryExceededWhenMemoryGreaterThanZero",
+        "testWorkerMemoryExceededWhenMemoryIsNegative",
+        "testWorkerMemoryExceededWhenMemoryIsAPercentage",
+        "testJobRunsIfAppIsNotInMaintenanceMode",
+        "testWorkerPicksJobUsingCustomCallbacks",
+        "testWorkerCanBeKilledUsingCustomCallback",
+        "testWorkerStartingIsDispatched",
+        "testWorkerIdleIsDispatched",
+        "testWorkerStoppingIsDispatched",
+        "testWorkerStopsWithLostConnectionReason",
+        "testWorkerDoesNotStopOnLostConnectionWhenDisabled",
+        "testInterruptibleJobIsNotifiedOnSignal",
+        "testJobInterruptedEventIsDispatchedForInterruptibleJobs",
+        "testInterruptibleJobIsNotifiedWhenTheJobTimesOut",
+        "testTimeoutIsStillHandledWhenNotifyingTheJobFails"
+    ],
+    "cases": [
+        {
+            "source": "testJobCanBeFired",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobPoppingEvent",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobCanBeFiredBasedOnPriority",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testExceptionIsReportedIfConnectionThrowsExceptionOnJobPop",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testWorkerSleepsWhenQueueIsEmpty",
+            "assertions": [
+                [
+                    "equal",
+                    5
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsReleasedOnException",
+            "assertions": [
+                [
+                    "equal",
+                    10
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "count",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testJobAttemptedEventIsDispatched",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsFailedIfExceptionHandlerSaysItShouldntRetry",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equal",
+                    {
+                        "exception": "RuntimeException"
+                    }
+                ],
+                [
+                    "count",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testExceptionIsNotReportedIfReportJobExceptionsIsDisabled",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsNotReleasedIfItHasExceededMaxAttempts",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equal",
+                    {
+                        "exception": "RuntimeException"
+                    }
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "count",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsNotReleasedIfItHasExpired",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "equal",
+                    {
+                        "exception": "RuntimeException"
+                    }
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "count",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsFailedIfItHasAlreadyExceededMaxAttempts",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "instance",
+                    "MaxAttemptsExceededException"
+                ],
+                [
+                    "contains",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "count",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testCrashesAreNotCountedUnlessTheJobCountsCrashesAsExceptions",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsFailedIfTheWorkerDiedWhileProcessingItAndItHasExceededMaxExceptions",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "instance",
+                    "MaxAttemptsExceededException"
+                ],
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testAttemptsThatFinishDoNotLeaveTheirMarkerBehind",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobIsFailedIfItHasAlreadyExpired",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "instance",
+                    "MaxAttemptsExceededException"
+                ],
+                [
+                    "contains",
+                    true
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "count",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testJobBasedMaxRetries",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobBasedFailedDelay",
+            "assertions": [
+                [
+                    "equal",
+                    10
+                ]
+            ]
+        },
+        {
+            "source": "testJobDoesNotFireIfDeleted",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobReleasedEventIsRaisedWhenJobReleasesItself",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "source": "testJobReleasedEvent",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        }
+    ]
+}

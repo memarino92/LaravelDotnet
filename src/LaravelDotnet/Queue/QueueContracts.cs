@@ -9,6 +9,8 @@ public interface IQueue
     void Bulk(IReadOnlyList<object> commands, string? queue = null);
 }
 
+public interface IQueueConsumer { QueueJob? Pop(string? queue = null); }
+
 public interface ICustomQueueable
 {
     object? Queue(IQueue queue, object command);

@@ -17,6 +17,13 @@ internal static class QueueConfiguration
     internal static object? FailOnTimeout(object command) => Read<FailOnTimeoutAttribute>(command, "FailOnTimeout", _ => true);
     internal static object? CountCrashesAsExceptions(object command) => Read<CountCrashesAsExceptionsAttribute>(command, "CountCrashesAsExceptions", _ => true);
     internal static object? Backoff(object command) => command.GetType().GetMethod("Backoff", Type.EmptyTypes) is { } method ? method.Invoke(command, null) : Read<BackoffAttribute>(command, "Backoff", attribute => attribute.Seconds);
+    internal static object? Expiration(object command)
+    {
+        var type = command.GetType(); var value = type.GetProperty("RetryUntil", BindingFlags.Public | BindingFlags.Instance)?.GetValue(command) ?? type.GetField("RetryUntil", BindingFlags.Public | BindingFlags.Instance)?.GetValue(command);
+        if (value is null && type.GetMethod("RetryUntil", Type.EmptyTypes) is { } method)
+            try { value = method.Invoke(command, null); } catch (TargetInvocationException error) when (error.InnerException is not null) { System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error.InnerException).Throw(); throw; }
+        return value switch { DateTimeOffset instant => instant.ToUnixTimeSeconds(), DateTime instant => new DateTimeOffset(instant).ToUnixTimeSeconds(), _ => value };
+    }
     private static object? Read<T>(object command, string name, Func<T, object?> value) where T : Attribute
     {
         var type = command.GetType();
