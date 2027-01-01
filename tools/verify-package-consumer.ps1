@@ -157,6 +157,10 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var databaseQueue = new LaravelDotnet.Queue.DatabaseQueue(queuedModelsDb); databaseQueue.CreateRepository();
         databaseQueue.GetTable().Insert(queuedModelsDb, new Dictionary<string, object?> { ["queue"] = "default", ["payload"] = "{\"uuid\":\"package-job\",\"displayName\":\"PackageJob\"}", ["attempts"] = 0, ["reserved_at"] = null, ["available_at"] = 0, ["created_at"] = 0 });
         if (databaseQueue.PendingSize() != 1 || databaseQueue.TotalSize() != 1 || databaseQueue.PendingJobs().Single().Uuid != "package-job") throw new Exception("Packaged database queue inspection failed.");
+        var reservedDatabaseJob = databaseQueue.Pop() ?? throw new Exception("Packaged database queue reservation failed.");
+        if (reservedDatabaseJob.Attempts != 1 || reservedDatabaseJob.Uuid != "package-job" || databaseQueue.Pop() != null) throw new Exception("Packaged database queue reservation metadata failed.");
+        reservedDatabaseJob.Release(); var releasedDatabaseJob = databaseQueue.Pop() ?? throw new Exception("Packaged database queue release failed.");
+        if (releasedDatabaseJob.Attempts != 2 || releasedDatabaseJob.RawBody != reservedDatabaseJob.RawBody) throw new Exception("Packaged database queue release lost metadata."); releasedDatabaseJob.Delete();
         var failedId = failedJobs.Log("sync", "sync", "{\"uuid\":\"packaged-failure\"}", new InvalidOperationException("package failure"));
         if (!Equals(failedId, "packaged-failure") || failedJobs.Find(failedId)?.Queue != "sync" || failedJobs.Count() != 1 || !failedJobs.Forget(failedId) || failedJobs.Count() != 0) throw new Exception("Packaged failed-job storage lost UUID persistence or deletion.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
