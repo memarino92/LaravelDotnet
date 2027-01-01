@@ -1,0 +1,753 @@
+{
+    "reference": "All eight original ListFailedCommandTest/QueueListFailedCommandTest methods plus nine native listing policies. Import adapters observe native projection/output and bypass application bootstrap; original JSON/text assertions and strict provider calls execute unchanged. Structured row keys are normalized to values for replay.",
+    "cases": [
+        {
+            "source": "testItDisplaysEmptyFailedJobsAsJson",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": true,
+                    "output": "[]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [],
+            "rows": [],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": [
+                [
+                    "json"
+                ],
+                [
+                    "jsonEquals",
+                    []
+                ]
+            ]
+        },
+        {
+            "source": "testItDisplaysFailedJobsAsJson",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": true,
+                    "output": "[{\"id\":\"failed-job-id\",\"connection\":\"redis\",\"queue\":\"default\",\"class\":\"Illuminate\\\\Tests\\\\Queue\\\\ExampleJob\",\"failed_at\":\"2026-05-18 12:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": "failed-job-id",
+                    "connection": "redis",
+                    "queue": "default",
+                    "payload": "{\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"data\":{\"command\":\"O:32:\\\"Illuminate\\\\Tests\\\\Queue\\\\ExampleJob\\\":0:{}\"}}",
+                    "exception": "Exception stack trace",
+                    "failed_at": "2026-05-18 12:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    "failed-job-id",
+                    "redis",
+                    "default",
+                    "Illuminate\\Tests\\Queue\\ExampleJob",
+                    "2026-05-18 12:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": [
+                [
+                    "json"
+                ],
+                [
+                    "jsonEquals",
+                    [
+                        {
+                            "id": "failed-job-id",
+                            "connection": "redis",
+                            "queue": "default",
+                            "class": "Illuminate\\Tests\\Queue\\ExampleJob",
+                            "failed_at": "2026-05-18 12:00:00"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testItFiltersFailedJobsByQueue",
+            "runs": [
+                {
+                    "queue": "emails",
+                    "json": true,
+                    "output": "[{\"id\":\"emails-job-id\",\"connection\":\"redis\",\"queue\":\"emails\",\"class\":\"Illuminate\\\\Tests\\\\Queue\\\\ExampleJob\",\"failed_at\":\"2026-05-18 12:05:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": "default-job-id",
+                    "connection": "redis",
+                    "queue": "default",
+                    "payload": "{\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"data\":{\"command\":\"O:32:\\\"Illuminate\\\\Tests\\\\Queue\\\\ExampleJob\\\":0:{}\"}}",
+                    "exception": "Exception stack trace",
+                    "failed_at": "2026-05-18 12:00:00"
+                },
+                {
+                    "id": "emails-job-id",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "payload": "{\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"data\":{\"command\":\"O:32:\\\"Illuminate\\\\Tests\\\\Queue\\\\ExampleJob\\\":0:{}\"}}",
+                    "exception": "Exception stack trace",
+                    "failed_at": "2026-05-18 12:05:00"
+                }
+            ],
+            "rows": [
+                [
+                    "emails-job-id",
+                    "redis",
+                    "emails",
+                    "Illuminate\\Tests\\Queue\\ExampleJob",
+                    "2026-05-18 12:05:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": [
+                [
+                    "json"
+                ],
+                [
+                    "jsonEquals",
+                    [
+                        {
+                            "id": "emails-job-id",
+                            "connection": "redis",
+                            "queue": "emails",
+                            "class": "Illuminate\\Tests\\Queue\\ExampleJob",
+                            "failed_at": "2026-05-18 12:05:00"
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testQueuedListenerShowsUnderlyingListenerClassNotWrapper",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": false,
+                    "output": "\r\n  2026-01-01 00:00:00 1 .................................... database@default App\\Listeners\\HandleStripeWebhookHandled  \r\n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"displayName\":\"App\\\\Listeners\\\\HandleStripeWebhookHandled\",\"data\":{\"commandName\":\"Illuminate\\\\Events\\\\CallQueuedListener\",\"command\":\"O:42:\\\"Illuminate\\\\Events\\\\CallQueuedListener\\\":3:{s:5:\\\"class\\\";s:43:\\\"App\\\\Listeners\\\\HandleStripeWebhookHandled\\\";s:6:\\\"method\\\";s:6:\\\"handle\\\";s:4:\\\"data\\\";a:0:{}}\"},\"uuid\":\"fake-uuid\"}",
+                    "exception": "Exception: boom",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Listeners\\HandleStripeWebhookHandled",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "App\\Listeners\\HandleStripeWebhookHandled"
+                ],
+                [
+                    "notContains",
+                    "CallQueuedListener"
+                ]
+            ]
+        },
+        {
+            "source": "testRegularQueuedJobStillShowsJobClass",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": false,
+                    "output": "\r\n  2026-01-01 00:00:00 1 ..................................................... database@default App\\Jobs\\ProcessPodcast  \r\n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"displayName\":\"App\\\\Jobs\\\\ProcessPodcast\",\"data\":{\"commandName\":\"App\\\\Jobs\\\\ProcessPodcast\",\"command\":\"O:25:\\\"App\\\\Jobs\\\\ProcessPodcast\\\":0:{}\"},\"uuid\":\"fake-uuid\"}",
+                    "exception": "Exception: boom",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Jobs\\ProcessPodcast",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "App\\Jobs\\ProcessPodcast"
+                ]
+            ]
+        },
+        {
+            "source": "testLegacyPayloadWithoutDisplayNameFallsBackToRegex",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": false,
+                    "output": "\r\n  2026-01-01 00:00:00 1 .......................................................... database@default App\\Jobs\\LegacyJob  \r\n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"data\":{\"commandName\":\"App\\\\Jobs\\\\LegacyJob\",\"command\":\"O:18:\\\"App\\\\Jobs\\\\LegacyJob\\\":0:{}\"},\"uuid\":\"fake-uuid\"}",
+                    "exception": "Exception: boom",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Jobs\\LegacyJob",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "App\\Jobs\\LegacyJob"
+                ]
+            ]
+        },
+        {
+            "source": "testEncryptedJobShowsUnderlyingClass",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": false,
+                    "output": "\r\n  2026-01-01 00:00:00 1 ....................................................... database@default App\\Jobs\\ProcessOrder  \r\n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"displayName\":\"App\\\\Jobs\\\\ProcessOrder\",\"job\":\"Illuminate\\\\Queue\\\\CallQueuedHandler@call\",\"data\":{\"commandName\":\"Illuminate\\\\Queue\\\\CallEncryptedQueuedHandler\",\"command\":\"eyJpdiI6IlhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFg9IiwidmFsdWUiOiJjaXBoZXJ0ZXh0LWJsb2Itd2l0aC1uby1jbGFzcy1uYW1lcyIsIm1hYyI6ImZha2UifQ==\"},\"uuid\":\"fake-uuid\"}",
+                    "exception": "Exception: boom",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Jobs\\ProcessOrder",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "App\\Jobs\\ProcessOrder"
+                ],
+                [
+                    "notContains",
+                    "CallQueuedHandler"
+                ]
+            ]
+        },
+        {
+            "source": "testMalformedPayloadDoesNotThrow",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": false,
+                    "output": "\r\n  2026-01-01 00:00:00 1 ............................................................................. database@default  \r\n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "not-json-at-all",
+                    "exception": "Exception: boom",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "1"
+                ]
+            ]
+        }
+    ],
+    "policies": [
+        {
+            "name": "empty-text",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": false,
+                    "output": "\n   INFO  No failed jobs found.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [],
+            "rows": [],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "name": "raw-handler",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": true,
+                    "output": "[{\"id\":1,\"connection\":\"database\",\"queue\":\"default\",\"class\":\"App\\\\Handler@fire\",\"failed_at\":\"2026-01-01 00:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"IgnoredDisplay\"}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Handler@fire",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "name": "zero-display-name",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": true,
+                    "output": "[{\"id\":1,\"connection\":\"database\",\"queue\":\"default\",\"class\":\"App\\\\Legacy\",\"failed_at\":\"2026-01-01 00:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"0\",\"data\":{\"command\":\"O:10:\\\"App\\\\Legacy\\\":0:{}\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Legacy",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "name": "missing-name",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": true,
+                    "output": "[{\"id\":1,\"connection\":\"database\",\"queue\":\"default\",\"class\":\"\",\"failed_at\":\"2026-01-01 00:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "[]",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "name": "numeric-queue",
+            "runs": [
+                {
+                    "queue": "01",
+                    "json": true,
+                    "output": "[{\"id\":1,\"connection\":\"database\",\"queue\":\"1\",\"class\":\"IgnoredDisplay\",\"failed_at\":\"2026-01-01 00:00:00\"},{\"id\":2,\"connection\":\"database\",\"queue\":\"01\",\"class\":\"IgnoredDisplay\",\"failed_at\":\"2026-01-01 00:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "1",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"IgnoredDisplay\",\"data\":{\"command\":\"O:10:\\\"App\\\\Legacy\\\":0:{}\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                },
+                {
+                    "id": 2,
+                    "connection": "database",
+                    "queue": "01",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"IgnoredDisplay\",\"data\":{\"command\":\"O:10:\\\"App\\\\Legacy\\\":0:{}\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                },
+                {
+                    "id": 3,
+                    "connection": "database",
+                    "queue": "other",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"IgnoredDisplay\",\"data\":{\"command\":\"O:10:\\\"App\\\\Legacy\\\":0:{}\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "1",
+                    "IgnoredDisplay",
+                    "2026-01-01 00:00:00"
+                ],
+                [
+                    2,
+                    "database",
+                    "01",
+                    "IgnoredDisplay",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "name": "zero-queue",
+            "runs": [
+                {
+                    "queue": "0",
+                    "json": true,
+                    "output": "[{\"id\":1,\"connection\":\"database\",\"queue\":\"1\",\"class\":\"IgnoredDisplay\",\"failed_at\":\"2026-01-01 00:00:00\"},{\"id\":2,\"connection\":\"database\",\"queue\":\"01\",\"class\":\"IgnoredDisplay\",\"failed_at\":\"2026-01-01 00:00:00\"},{\"id\":3,\"connection\":\"database\",\"queue\":\"other\",\"class\":\"IgnoredDisplay\",\"failed_at\":\"2026-01-01 00:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "1",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"IgnoredDisplay\",\"data\":{\"command\":\"O:10:\\\"App\\\\Legacy\\\":0:{}\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                },
+                {
+                    "id": 2,
+                    "connection": "database",
+                    "queue": "01",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"IgnoredDisplay\",\"data\":{\"command\":\"O:10:\\\"App\\\\Legacy\\\":0:{}\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                },
+                {
+                    "id": 3,
+                    "connection": "database",
+                    "queue": "other",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"IgnoredDisplay\",\"data\":{\"command\":\"O:10:\\\"App\\\\Legacy\\\":0:{}\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "1",
+                    "IgnoredDisplay",
+                    "2026-01-01 00:00:00"
+                ],
+                [
+                    2,
+                    "database",
+                    "01",
+                    "IgnoredDisplay",
+                    "2026-01-01 00:00:00"
+                ],
+                [
+                    3,
+                    "database",
+                    "other",
+                    "IgnoredDisplay",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "name": "null-command",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": true,
+                    "output": "[{\"id\":1,\"connection\":\"database\",\"queue\":\"default\",\"class\":\"App\\\\Handler@fire\",\"failed_at\":\"2026-01-01 00:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"IgnoredDisplay\",\"data\":{\"command\":null}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Handler@fire",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "name": "nonstring-display-name",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": true,
+                    "output": "[{\"id\":1,\"connection\":\"database\",\"queue\":\"default\",\"class\":\"App\\\\Legacy\",\"failed_at\":\"2026-01-01 00:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":42,\"data\":{\"command\":\"O:10:\\\"App\\\\Legacy\\\":0:{}\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Legacy",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "name": "opaque-command",
+            "runs": [
+                {
+                    "queue": null,
+                    "json": true,
+                    "output": "[{\"id\":1,\"connection\":\"database\",\"queue\":\"default\",\"class\":\"App\\\\Handler@fire\",\"failed_at\":\"2026-01-01 00:00:00\"}]\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "providerRows": [
+                {
+                    "id": 1,
+                    "connection": "database",
+                    "queue": "default",
+                    "payload": "{\"job\":\"App\\\\Handler@fire\",\"displayName\":\"\",\"data\":{\"command\":\"opaque-ciphertext-without-quotes\"}}",
+                    "exception": "Exception: example",
+                    "failed_at": "2026-01-01 00:00:00"
+                }
+            ],
+            "rows": [
+                [
+                    1,
+                    "database",
+                    "default",
+                    "App\\Handler@fire",
+                    "2026-01-01 00:00:00"
+                ]
+            ],
+            "calls": [
+                {
+                    "kind": "all",
+                    "arguments": []
+                }
+            ],
+            "assertions": []
+        }
+    ]
+}
