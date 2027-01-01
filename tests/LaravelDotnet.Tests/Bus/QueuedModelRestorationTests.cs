@@ -90,7 +90,9 @@ public class QueuedModelRestorationTests
         {
             if (row.GetProperty("kind").GetString() != "original") continue;
             using var db = Open(); using (var clear = db.CreateCommand()) { clear.CommandText = "DELETE FROM records"; clear.ExecuteNonQuery(); }
-            var source = row.GetProperty("source").GetString(); var assertions = new List<object[]>();
+            var source = row.GetProperty("source").GetString();
+            if (source is "testItSerializesTypedProperties" or "test_serialization_types_empty_custom_eloquent_collection" or "testItSerializesACollectionUsingQueueableIdentifiers") continue; // Replayed by TypedPropertyAssertionsReplay.
+            var assertions = new List<object[]>();
             var emails = source == "testItCanUnserializeACollectionInCorrectOrderAndHandleDeletedModels" ? new[] { "2@laravel.com", "3@laravel.com", "1@laravel.com" } : source == "testItSerializesAnEmptyCollection" ? [] : new[] { "mohamed@laravel.com", "taylor@laravel.com" };
             foreach (var email in emails) { using var add = db.CreateCommand(); add.CommandText = "INSERT INTO records(name) VALUES ($email)"; add.Parameters.AddWithValue("$email", email); add.ExecuteNonQuery(); }
             var models = new ModelQuery<Record>(db).Get().OrderByDescending(model => model.GetAttribute("name")?.ToString()).ToArray();
@@ -188,6 +190,48 @@ public class QueuedModelRestorationTests
         public Record Model { get; set; } = null!;
         public void Handle() => Seen = Model.GetAttribute("name");
     }
+    [Fact]
+    public void TypedPropertyAssertionsReplay()
+    {
+        using var db = Open(); var serializer = new QueueCommandSerializer(new ModelIdentifierRestorer(_ => db));
+        using (var update = db.CreateCommand()) { update.CommandText = "UPDATE records SET name='mohamed@laravel.com' WHERE id=1; UPDATE records SET name='taylor@laravel.com' WHERE id=2"; update.ExecuteNonQuery(); }
+        var models = new ModelQuery<Record>(db).WithTrashed().Get(); foreach (var model in models) model.ConnectionName = "write";
+        var restored = Assert.IsType<TypedCommand>(serializer.Capture(new TypedCommand(models[0], 5, new[] { "James", "Taylor", "Mohamed" })).Restore());
+        var collection = Assert.IsType<TypedCollectionCommand>(serializer.Capture(new TypedCollectionCommand { Models = new ModelCollection(models) }).Restore());
+        var assertions = new List<object?[]> { new object?[] { "same", restored.Model.ConnectionName }, new object?[] { "same", restored.Model.GetAttribute("name") }, new object?[] { "same", restored.GetId() }, new object?[] { "same", restored.GetNames() } };
+        foreach (var model in collection.Models) { assertions.Add(["same", model.ConnectionName]); assertions.Add(["same", model.GetAttribute("name")]); }
+        Assert.Null(restored.UninitializedModel);
+        using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "queued-model-identifiers.json")));
+        var row = fixture.RootElement.GetProperty("cases").EnumerateArray().Single(row => row.TryGetProperty("source", out var source) && source.GetString() == "testItSerializesTypedProperties");
+        Assert.True(System.Text.Json.Nodes.JsonNode.DeepEquals(System.Text.Json.Nodes.JsonNode.Parse(row.GetProperty("assertions").GetRawText()), System.Text.Json.JsonSerializer.SerializeToNode(assertions)));
+        var empty = Assert.IsType<TypedCustomCommand>(serializer.Capture(new TypedCustomCommand()).Restore()); Assert.IsType<CustomModels>(empty.Models); Assert.Empty(empty.Models);
+        var emptyRow = fixture.RootElement.GetProperty("cases").EnumerateArray().Single(row => row.TryGetProperty("source", out var source) && source.GetString() == "test_serialization_types_empty_custom_eloquent_collection");
+        Assert.True(System.Text.Json.Nodes.JsonNode.DeepEquals(System.Text.Json.Nodes.JsonNode.Parse(emptyRow.GetProperty("assertions").GetRawText()), System.Text.Json.JsonSerializer.SerializeToNode(new object[] { new object[] { "true", true } })));
+    }
+    [Fact]
+    public void OriginalQueueableIdentifierOrderingAssertionReplays()
+    {
+        using var db = Open();
+        using (var update = db.CreateCommand()) { update.CommandText = "UPDATE records SET name='01KAV6RF9H3W4X7C2QPMJ8N5TY' WHERE id=1; UPDATE records SET name='01KAV6S3E6F8R9V2Z7YCN4MPTW' WHERE id=2"; update.ExecuteNonQuery(); }
+        var users = new ModelQuery<NamedRecord>(db).Get();
+        var identifier = new ModelIdentifierSerializer().Serialize(new ModelCollection([users[1], users[0]]));
+        var restored = Assert.IsType<ModelCollection>(new ModelIdentifierRestorer(_ => db).Restore(identifier));
+        var assertions = new object[] { new object[] { "same", restored.Select(model => model.GetKey()).ToArray() } };
+        using var fixture = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "queued-model-identifiers.json")));
+        var row = fixture.RootElement.GetProperty("cases").EnumerateArray().Single(row => row.TryGetProperty("source", out var source) && source.GetString() == "testItSerializesACollectionUsingQueueableIdentifiers");
+        Assert.True(System.Text.Json.Nodes.JsonNode.DeepEquals(System.Text.Json.Nodes.JsonNode.Parse(row.GetProperty("assertions").GetRawText()), System.Text.Json.JsonSerializer.SerializeToNode(assertions)));
+    }
+    private class TypedCommand(Record model, int id, string[] names) : Queueable
+    {
+        public Record Model { get; set; } = model;
+        public Record? UninitializedModel { get; set; }
+        protected int Id = id;
+        private string[] names = names;
+        public int GetId() => Id;
+        public string[] GetNames() => names;
+    }
+    private sealed class TypedCollectionCommand : Queueable { public ModelCollection Models { get; set; } = new(); }
+    private sealed class TypedCustomCommand : Queueable { public CustomModels Models { get; set; } = new(); }
     private static SqliteConnection Open()
     {
         var db = new SqliteConnection("Data Source=:memory:"); db.Open();

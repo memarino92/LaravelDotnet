@@ -2199,7 +2199,8 @@
       "reference": true,
       "exporter": "export-queued-model-identifiers.php",
       "files": {
-        "tests/Integration/Queue/ModelSerializationTest.php": "00c7bd77a851e9f9dbaea8b32d3f655782a72ab584c8174f3dfff7673f8a10f4"
+        "tests/Integration/Queue/ModelSerializationTest.php": "00c7bd77a851e9f9dbaea8b32d3f655782a72ab584c8174f3dfff7673f8a10f4",
+        "tests/Integration/Queue/Fixtures/typed-properties.php": "5416b56fd1fda4282eee10e6f00cc49e9eb6e50e65bf5dfafa8abceb13f57e1e"
       },
       "installedFiles": {
         "illuminate/queue/SerializesAndRestoresModelIdentifiers.php": "56a39f6f1d0c823fc423066506ead6a5323342a39386a959e59326085be3f834",

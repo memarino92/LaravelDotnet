@@ -11,13 +11,10 @@
         "testItReloadsNestedRelationshipsForCollections",
         "testItCanRunModelBootsAndTraitInitializations",
         "testItCanUnserializeNestedRelationshipsWithoutPivot",
-        "testItSerializesACollectionUsingQueueableIdentifiers",
-        "testItSerializesTypedProperties",
         "test_model_serialization_structure",
         "test_it_respects_without_relations_attribute",
         "test_it_respects_without_relations_attribute_applied_to_class",
         "test_it_respects_without_relations_attribute_applied_to_parent_class",
-        "test_serialization_types_empty_custom_eloquent_collection",
         "test_it_users_morphmap_for_serialization",
         "test_it_users_morphmap_for_serialization_of_collection"
     ],
@@ -219,6 +216,71 @@
                 [
                     "instance",
                     "ModelSerializationTestCustomUserCollection"
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItSerializesTypedProperties",
+            "assertions": [
+                [
+                    "same",
+                    "write"
+                ],
+                [
+                    "same",
+                    "mohamed@laravel.com"
+                ],
+                [
+                    "same",
+                    5
+                ],
+                [
+                    "same",
+                    [
+                        "James",
+                        "Taylor",
+                        "Mohamed"
+                    ]
+                ],
+                [
+                    "same",
+                    "write"
+                ],
+                [
+                    "same",
+                    "mohamed@laravel.com"
+                ],
+                [
+                    "same",
+                    "write"
+                ],
+                [
+                    "same",
+                    "taylor@laravel.com"
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "test_serialization_types_empty_custom_eloquent_collection",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItSerializesACollectionUsingQueueableIdentifiers",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        2,
+                        1
+                    ]
                 ]
             ]
         }
