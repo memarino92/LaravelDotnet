@@ -34,7 +34,8 @@
     "illuminate/broadcasting": "13.45.0",
     "illuminate/redis": "13.45.0",
     "predis/predis": "3.9.0",
-    "vlucas/phpdotenv": "5.8.1"
+    "vlucas/phpdotenv": "5.8.1",
+    "pda/pheanstalk": "8.0.2"
   },
   "config": {
     "allow-plugins": false

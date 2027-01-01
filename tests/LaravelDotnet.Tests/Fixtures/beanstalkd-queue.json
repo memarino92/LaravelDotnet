@@ -1,0 +1,491 @@
+{
+    "reference": "All six original QueueBeanstalkdQueueTest and five QueueBeanstalkdJobTest methods execute unchanged with real production queue/job and Pheanstalk 8.0.2 value classes. Strict configured client boundaries validate argument values/types and call counts. The typed job-ID double uses the original mock string-default behavior when no result is configured. Clock/UUID are fixed before originals; inert serialized state normalizes only after original assertions pass.",
+    "cases": [
+        {
+            "source": "testPushProperlyPushesJobOntoBeanstalkd",
+            "calls": [
+                {
+                    "kind": "useTube",
+                    "arguments": [
+                        {
+                            "tube": "stack"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "put",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "00000000-0000-4000-8000-000000000001",
+                                "displayName": "foo",
+                                "job": "foo",
+                                "maxTries": null,
+                                "maxExceptions": null,
+                                "failOnTimeout": false,
+                                "backoff": null,
+                                "timeout": null,
+                                "data": [
+                                    "data"
+                                ],
+                                "createdAt": 1767225600,
+                                "delay": null
+                            }
+                        },
+                        1024,
+                        0,
+                        60
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "useTube",
+                    "arguments": [
+                        {
+                            "tube": "default"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "put",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "00000000-0000-4000-8000-000000000001",
+                                "displayName": "foo",
+                                "job": "foo",
+                                "maxTries": null,
+                                "maxExceptions": null,
+                                "failOnTimeout": false,
+                                "backoff": null,
+                                "timeout": null,
+                                "data": [
+                                    "data"
+                                ],
+                                "createdAt": 1767225600,
+                                "delay": null
+                            }
+                        },
+                        1024,
+                        0,
+                        60
+                    ],
+                    "result": null
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testDelayedPushProperlyPushesJobOntoBeanstalkd",
+            "calls": [
+                {
+                    "kind": "useTube",
+                    "arguments": [
+                        {
+                            "tube": "stack"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "put",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "00000000-0000-4000-8000-000000000001",
+                                "displayName": "foo",
+                                "job": "foo",
+                                "maxTries": null,
+                                "maxExceptions": null,
+                                "failOnTimeout": false,
+                                "backoff": null,
+                                "timeout": null,
+                                "data": [
+                                    "data"
+                                ],
+                                "createdAt": 1767225600,
+                                "delay": 5
+                            }
+                        },
+                        1024,
+                        5,
+                        60
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "useTube",
+                    "arguments": [
+                        {
+                            "tube": "default"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "put",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "00000000-0000-4000-8000-000000000001",
+                                "displayName": "foo",
+                                "job": "foo",
+                                "maxTries": null,
+                                "maxExceptions": null,
+                                "failOnTimeout": false,
+                                "backoff": null,
+                                "timeout": null,
+                                "data": [
+                                    "data"
+                                ],
+                                "createdAt": 1767225600,
+                                "delay": 5
+                            }
+                        },
+                        1024,
+                        5,
+                        60
+                    ],
+                    "result": null
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testBulkRespectsDelayAttributeWhenPushingOntoBeanstalkd",
+            "calls": [
+                {
+                    "kind": "useTube",
+                    "arguments": [
+                        {
+                            "tube": "default"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "put",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "00000000-0000-4000-8000-000000000001",
+                                "displayName": "Illuminate\\Tests\\Queue\\BeanstalkdJobWithDelayAttribute",
+                                "job": "Illuminate\\Queue\\CallQueuedHandler@call",
+                                "maxTries": null,
+                                "maxExceptions": null,
+                                "failOnTimeout": false,
+                                "countCrashesAsExceptions": false,
+                                "backoff": null,
+                                "timeout": null,
+                                "retryUntil": null,
+                                "deleteWhenMissingModels": false,
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\BeanstalkdJobWithDelayAttribute",
+                                    "command": {
+                                        "serializedState": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\BeanstalkdJobWithDelayAttribute"
+                                        }
+                                    },
+                                    "batchId": null
+                                },
+                                "createdAt": 1767225600,
+                                "delay": 15
+                            }
+                        },
+                        1024,
+                        15,
+                        60
+                    ],
+                    "result": null
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testPopProperlyPopsJobOffOfBeanstalkd",
+            "calls": [
+                {
+                    "kind": "getId",
+                    "arguments": [],
+                    "result": ""
+                },
+                {
+                    "kind": "watch",
+                    "arguments": [
+                        {
+                            "tube": "default"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "listTubesWatched",
+                    "arguments": [],
+                    "result": {
+                        "tubes": [
+                            {
+                                "tube": "default"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "kind": "reserveWithTimeout",
+                    "arguments": [
+                        0
+                    ],
+                    "result": {
+                        "id": "",
+                        "body": ""
+                    }
+                }
+            ],
+            "assertions": [
+                [
+                    "instance",
+                    "BeanstalkdJob"
+                ]
+            ]
+        },
+        {
+            "source": "testBlockingPopProperlyPopsJobOffOfBeanstalkd",
+            "calls": [
+                {
+                    "kind": "getId",
+                    "arguments": [],
+                    "result": ""
+                },
+                {
+                    "kind": "watch",
+                    "arguments": [
+                        {
+                            "tube": "default"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "listTubesWatched",
+                    "arguments": [],
+                    "result": {
+                        "tubes": [
+                            {
+                                "tube": "default"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "kind": "reserveWithTimeout",
+                    "arguments": [
+                        60
+                    ],
+                    "result": {
+                        "id": "",
+                        "body": ""
+                    }
+                }
+            ],
+            "assertions": [
+                [
+                    "instance",
+                    "BeanstalkdJob"
+                ]
+            ]
+        },
+        {
+            "source": "testDeleteProperlyRemoveJobsOffBeanstalkd",
+            "calls": [
+                {
+                    "kind": "useTube",
+                    "arguments": [
+                        {
+                            "tube": "default"
+                        }
+                    ],
+                    "result": {
+                        "client": "pheanstalk"
+                    }
+                },
+                {
+                    "kind": "delete",
+                    "arguments": [
+                        {
+                            "id": "1",
+                            "body": ""
+                        }
+                    ],
+                    "result": null
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testFireProperlyCallsTheJobHandler",
+            "calls": [],
+            "assertions": [
+                [
+                    "same",
+                    [
+                        [
+                            {
+                                "raw": {
+                                    "payload": {
+                                        "job": "foo",
+                                        "data": [
+                                            "data"
+                                        ]
+                                    }
+                                },
+                                "id": "1",
+                                "queue": "default",
+                                "connection": "connection-name",
+                                "deleted": false,
+                                "released": false,
+                                "failed": false
+                            },
+                            [
+                                "data"
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testFailProperlyCallsTheJobHandler",
+            "calls": [
+                {
+                    "kind": "delete",
+                    "arguments": [
+                        {
+                            "id": "1",
+                            "body": {
+                                "payload": {
+                                    "job": "foo",
+                                    "uuid": "test-uuid",
+                                    "data": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    ],
+                    "result": {
+                        "client": "pheanstalk"
+                    }
+                }
+            ],
+            "assertions": [
+                [
+                    "count",
+                    1
+                ],
+                [
+                    "same",
+                    [
+                        "data"
+                    ]
+                ],
+                [
+                    "same",
+                    {
+                        "class": "Exception",
+                        "message": ""
+                    }
+                ],
+                [
+                    "same",
+                    "test-uuid"
+                ],
+                [
+                    "instance",
+                    "BeanstalkdJob"
+                ],
+                [
+                    "count",
+                    1
+                ],
+                [
+                    "same",
+                    {
+                        "raw": {
+                            "payload": {
+                                "job": "foo",
+                                "uuid": "test-uuid",
+                                "data": [
+                                    "data"
+                                ]
+                            }
+                        },
+                        "id": "1",
+                        "queue": "default",
+                        "connection": "connection-name",
+                        "deleted": true,
+                        "released": false,
+                        "failed": true
+                    }
+                ],
+                [
+                    "same",
+                    {
+                        "class": "Exception",
+                        "message": ""
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testDeleteRemovesTheJobFromBeanstalkd",
+            "calls": [
+                {
+                    "kind": "delete",
+                    "arguments": [
+                        {
+                            "id": "1",
+                            "body": ""
+                        }
+                    ],
+                    "result": null
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testReleaseProperlyReleasesJobOntoBeanstalkd",
+            "calls": [
+                {
+                    "kind": "release",
+                    "arguments": [
+                        {
+                            "id": "1",
+                            "body": ""
+                        },
+                        1024,
+                        0
+                    ],
+                    "result": null
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testBuryProperlyBuryTheJobFromBeanstalkd",
+            "calls": [
+                {
+                    "kind": "bury",
+                    "arguments": [
+                        {
+                            "id": "1",
+                            "body": ""
+                        }
+                    ],
+                    "result": null
+                }
+            ],
+            "assertions": []
+        }
+    ]
+}
