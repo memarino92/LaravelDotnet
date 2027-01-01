@@ -45,6 +45,86 @@ using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+static BeanstalkdClient PackagedBeanstalkdClient()
+{
+    var endpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_BEANSTALKD_ENDPOINT") ?? throw new Exception("Package verification requires its owned Beanstalkd server.");
+    var separator = endpoint.LastIndexOf(':'); return new(endpoint[..separator], int.Parse(endpoint[(separator + 1)..], System.Globalization.CultureInfo.InvariantCulture));
+}
+static ServiceProvider PackagedBeanstalkdServices(IBeanstalkdClient client, string tube, byte[] key)
+    => new ServiceCollection().AddLaravelEncryption(new Encrypter(key, "aes-256-gcm"))
+        .AddLaravelBeanstalkdQueue(_ => client, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedRedisCommand>("packaged-beanstalkd"),
+            configuration: new() { DefaultQueue = tube, BlockFor = 5 }).BuildServiceProvider(validateScopes: true);
+if (args.Length == 3 && args[0] is "--read-beanstalkd-command" or "--write-beanstalkd-command")
+{
+    var key = Convert.FromBase64String(Environment.GetEnvironmentVariable("LARAVELDOTNET_PACKAGE_BEANSTALKD_KEY") ?? throw new Exception("Missing package test encryption key."));
+    using var client = PackagedBeanstalkdClient(); using var services = PackagedBeanstalkdServices(client, args[1], key); using var scope = services.CreateScope(); var provider = scope.ServiceProvider;
+    var queue = (BeanstalkdQueue)provider.GetRequiredService<QueueManager>().Connection();
+    if (args[0] == "--write-beanstalkd-command") queue.PushCommand(new PackagedRedisCommand { Message = "child-created", TracePath = args[2] });
+    else
+    {
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        var job = await queue.PopAsync(cancellationToken: cancellation.Token) ?? throw new Exception("A fresh Beanstalkd consumer lost its command.");
+        await provider.GetRequiredService<Worker>().ProcessAsync("beanstalkd", job, new WorkerOptions { MaxTries = 2 });
+        if (!job.IsDeleted) throw new Exception("The packaged Beanstalkd consumer did not acknowledge delivery.");
+    }
+    return;
+}
+static async Task VerifyPackagedBeanstalkdAsync()
+{
+    var tube = "packaged-" + Guid.NewGuid().ToString("N"); var trace = Path.GetTempFileName(); var key = Encrypter.GenerateKey("aes-256-gcm");
+    using var publisher = PackagedBeanstalkdClient(); using var consumer = PackagedBeanstalkdClient();
+    using var services = PackagedBeanstalkdServices(consumer, tube, key); using var scope = services.CreateScope(); var provider = scope.ServiceProvider;
+    var queue = (BeanstalkdQueue)provider.GetRequiredService<QueueManager>().Connection();
+    using var publisherServices = PackagedBeanstalkdServices(publisher, tube, key); using var publisherScope = publisherServices.CreateScope();
+    var writer = (BeanstalkdQueue)publisherScope.ServiceProvider.GetRequiredService<QueueManager>().Connection();
+    string? id = null;
+    var childOutput = new Dictionary<int, (Task<string> Output, Task<string> Error)>();
+    System.Diagnostics.Process StartChild(string mode)
+    {
+        var info = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+        info.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); info.ArgumentList.Add(mode); info.ArgumentList.Add(tube); info.ArgumentList.Add(trace);
+        info.Environment["LARAVELDOTNET_PACKAGE_BEANSTALKD_KEY"] = Convert.ToBase64String(key);
+        var process = System.Diagnostics.Process.Start(info) ?? throw new Exception("Could not start the packaged Beanstalkd child.");
+        childOutput[process.Id] = (process.StandardOutput.ReadToEndAsync(), process.StandardError.ReadToEndAsync()); return process;
+    }
+    async Task FinishChild(System.Diagnostics.Process child)
+    {
+        try { await child.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(30)); }
+        finally { if (!child.HasExited) { child.Kill(true); await child.WaitForExitAsync(); } }
+        var output = childOutput[child.Id];
+        if (child.ExitCode != 0) throw new Exception("Packaged Beanstalkd child failed (" + child.ExitCode + "): " + await output.Error + await output.Output);
+    }
+    try
+    {
+        id = writer.PushCommand(new PackagedRedisCommand { Message = "stored-secret", TracePath = trace });
+        var stored = await queue.PopAsync() ?? throw new Exception("Missing stored Beanstalkd command.");
+        if (stored.RawBody.Contains("stored-secret", StringComparison.Ordinal)) throw new Exception("The packaged Beanstalkd command was not encrypted.");
+        stored.Release(0);
+        using (var reader = StartChild("--read-beanstalkd-command")) await FinishChild(reader);
+        if (!File.ReadAllLines(trace).SequenceEqual(new[] { "stored-secret" }) || queue.Size() != 0) throw new Exception("Fresh-process Beanstalkd restoration or acknowledgement failed.");
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15)); var waiting = queue.PopAsync(cancellationToken: cancellation.Token);
+        try
+        {
+            var deadline = DateTime.UtcNow.AddSeconds(3); var blocked = false;
+            while (DateTime.UtcNow < deadline)
+            {
+                if (publisher.StatsTube(new(tube)).Waiting > 0) { blocked = true; break; }
+                await Task.Delay(25);
+            }
+            if (!blocked || waiting.IsCompleted) throw new Exception("Packaged Beanstalkd consumer did not enter a real server wait.");
+            using (var childWriter = StartChild("--write-beanstalkd-command")) await FinishChild(childWriter);
+            var job = await waiting.WaitAsync(TimeSpan.FromSeconds(10)) ?? throw new Exception("A separate producer did not wake the Beanstalkd consumer.");
+            await provider.GetRequiredService<Worker>().ProcessAsync("beanstalkd", job);
+            if (!File.ReadAllLines(trace).SequenceEqual(new[] { "stored-secret", "child-created" }) || queue.Size() != 0) throw new Exception("Cross-process Beanstalkd wake-up or acknowledgement failed.");
+        }
+        finally { cancellation.Cancel(); try { await waiting; } catch (OperationCanceledException) { } }
+    }
+    finally
+    {
+        if (id is not null) try { publisher.Delete(new(id, "")); } catch (BeanstalkdException error) when (error.Response == "NOT_FOUND") { }
+        File.Delete(trace);
+    }
+}
 static ServiceProvider PackagedRedisServices(StackExchange.Redis.IConnectionMultiplexer connection, string endpoint, string prefix, byte[] key)
     => new ServiceCollection().AddLaravelEncryption(new Encrypter(key, "aes-256-gcm"))
         .AddLaravelRedisQueue(_ => connection, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedRedisCommand>("packaged-redis"), configuration: new RedisQueueOptions
@@ -78,6 +158,7 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
+    await VerifyPackagedBeanstalkdAsync();
     var redisEndpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_REDIS_ENDPOINT") ?? throw new Exception("Package verification requires the owned Redis server harness.");
     var redisPrefix = "packaged:" + Guid.NewGuid().ToString("N") + ":"; var redisTracePath = Path.GetTempFileName(); var redisKey = Encrypter.GenerateKey("aes-256-gcm");
     using var redisConnection = await StackExchange.Redis.ConnectionMultiplexer.ConnectAsync(redisEndpoint + ",abortConnect=true,connectTimeout=2000,asyncTimeout=10000,allowAdmin=true");

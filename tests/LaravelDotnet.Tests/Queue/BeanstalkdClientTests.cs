@@ -33,7 +33,7 @@ public sealed class BeanstalkdClientTests
             Assert.Equal("reserve-with-timeout 0", await Line(stream, token));
             await Send(stream, "RESERVED 18446744073709551615 " + Encoding.UTF8.GetByteCount(payload) + "\r\n" + payload + "\r\n", token);
             Assert.Equal("stats-job 18446744073709551615", await Line(stream, token)); await Yaml(stream, "---\nreserves: 4\n", token);
-            Assert.Equal("stats-tube emails", await Line(stream, token)); await Yaml(stream, "---\ncurrent-jobs-ready: 3\ncurrent-jobs-delayed: 5\ncurrent-jobs-reserved: 2\ncurrent-jobs-buried: 9\n", token);
+            Assert.Equal("stats-tube emails", await Line(stream, token)); await Yaml(stream, "---\ncurrent-jobs-ready: 3\ncurrent-jobs-delayed: 5\ncurrent-jobs-reserved: 2\ncurrent-jobs-buried: 9\ncurrent-waiting: 0\n", token);
             Assert.Equal("release 18446744073709551615 1024 7", await Line(stream, token)); await Send(stream, "RELEASED\r\n", token);
             Assert.Equal("bury 18446744073709551615 1024", await Line(stream, token)); await Send(stream, "BURIED\r\n", token);
             Assert.Equal("delete 18446744073709551615", await Line(stream, token)); await Send(stream, "DELETED\r\n", token);

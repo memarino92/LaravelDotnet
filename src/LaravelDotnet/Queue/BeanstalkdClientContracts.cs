@@ -17,7 +17,7 @@ public sealed record BeanstalkdTubeName
 
 /// <summary>Server identity stays a string so uint64 job IDs round-trip without signed conversion.</summary>
 public sealed record BeanstalkdMessage(string Id, string Body);
-public sealed record BeanstalkdTubeStatistics(long Ready, long Delayed, long Reserved, long Buried = 0);
+public sealed record BeanstalkdTubeStatistics(long Ready, long Delayed, long Reserved, long Buried = 0, long Waiting = 0);
 public sealed record BeanstalkdJobStatistics(int Reserves);
 
 /// <summary>An application-owned, stateful Beanstalkd session. Queue operations serialize tube selection and reservation on this instance.</summary>

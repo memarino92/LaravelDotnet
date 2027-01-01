@@ -146,7 +146,7 @@ public sealed class BeanstalkdClient : IBeanstalkdClient, IDisposable
     public BeanstalkdTubeStatistics StatsTube(BeanstalkdTubeName tube) => Execute(async token =>
     {
         var values = Statistics(await QueryBodyAsync("stats-tube " + tube.Value, token).ConfigureAwait(false));
-        return new BeanstalkdTubeStatistics(Counter(values, "current-jobs-ready"), Counter(values, "current-jobs-delayed"), Counter(values, "current-jobs-reserved"), Counter(values, "current-jobs-buried"));
+        return new BeanstalkdTubeStatistics(Counter(values, "current-jobs-ready"), Counter(values, "current-jobs-delayed"), Counter(values, "current-jobs-reserved"), Counter(values, "current-jobs-buried"), Counter(values, "current-waiting"));
     });
     public BeanstalkdJobStatistics StatsJob(BeanstalkdMessage message)
     {
