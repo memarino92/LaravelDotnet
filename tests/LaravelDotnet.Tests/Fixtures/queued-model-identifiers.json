@@ -14,9 +14,7 @@
         "test_model_serialization_structure",
         "test_it_respects_without_relations_attribute",
         "test_it_respects_without_relations_attribute_applied_to_class",
-        "test_it_respects_without_relations_attribute_applied_to_parent_class",
-        "test_it_users_morphmap_for_serialization",
-        "test_it_users_morphmap_for_serialization_of_collection"
+        "test_it_respects_without_relations_attribute_applied_to_parent_class"
     ],
     "cases": [
         {
@@ -281,6 +279,59 @@
                         2,
                         1
                     ]
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "test_it_users_morphmap_for_serialization",
+            "assertions": [
+                [
+                    "serialized",
+                    {
+                        "user": {
+                            "class": "user",
+                            "id": 1,
+                            "relations": [],
+                            "connection": "testing",
+                            "collectionClass": null
+                        },
+                        "value": {
+                            "value": "hello"
+                        }
+                    }
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "test_it_users_morphmap_for_serialization_of_collection",
+            "assertions": [
+                [
+                    "serialized",
+                    {
+                        "users": {
+                            "class": "user",
+                            "id": [
+                                1
+                            ],
+                            "relations": [],
+                            "connection": "testing",
+                            "collectionClass": null
+                        }
+                    }
+                ],
+                [
+                    "instance",
+                    "Collection"
+                ],
+                [
+                    "true",
+                    true
                 ]
             ]
         }

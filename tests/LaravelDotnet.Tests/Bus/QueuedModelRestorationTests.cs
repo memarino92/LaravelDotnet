@@ -91,6 +91,7 @@ public class QueuedModelRestorationTests
             if (row.GetProperty("kind").GetString() != "original") continue;
             using var db = Open(); using (var clear = db.CreateCommand()) { clear.CommandText = "DELETE FROM records"; clear.ExecuteNonQuery(); }
             var source = row.GetProperty("source").GetString();
+            if (source!.StartsWith("test_it_users_morphmap", StringComparison.Ordinal)) continue; // Replayed by QueuedModelMorphAliasTests.
             if (source is "testItSerializesTypedProperties" or "test_serialization_types_empty_custom_eloquent_collection" or "testItSerializesACollectionUsingQueueableIdentifiers") continue; // Replayed by TypedPropertyAssertionsReplay.
             var assertions = new List<object[]>();
             var emails = source == "testItCanUnserializeACollectionInCorrectOrderAndHandleDeletedModels" ? new[] { "2@laravel.com", "3@laravel.com", "1@laravel.com" } : source == "testItSerializesAnEmptyCollection" ? [] : new[] { "mohamed@laravel.com", "taylor@laravel.com" };
