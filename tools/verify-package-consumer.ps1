@@ -194,6 +194,13 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var deferredDatabaseQueue = new DatabaseQueue(queuedModelsDb, dispatchAfterCommit: true); var databaseTransactionManager = new LaravelDotnet.Database.DatabaseTransactions(queuedModelsDb);
         databaseTransactionManager.Transaction(_ => { if (deferredDatabaseQueue.Push("AfterCommitHandler") != null || deferredDatabaseQueue.TotalSize() != 0) throw new Exception("Packaged database queue inserted before commit."); return 0; });
         var committedDatabaseJob = deferredDatabaseQueue.Pop() ?? throw new Exception("Packaged database queue lost its committed submission."); committedDatabaseJob.Delete();
+        using var registeredQueues = new ServiceCollection().AddLaravelDatabaseQueue(_ => queuedModelsDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1"), table: "registered_jobs").BuildServiceProvider(validateScopes: true);
+        using var registeredQueueScope = registeredQueues.CreateScope(); var registeredQueueManager = registeredQueueScope.ServiceProvider.GetRequiredService<QueueManager>();
+        var registeredDatabaseQueue = (DatabaseQueue)registeredQueueManager.Connection(); registeredDatabaseQueue.CreateRepository();
+        registeredQueueScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedDurableCommand { Message = "registered" });
+        var registeredJob = registeredDatabaseQueue.Pop() ?? throw new Exception("Packaged registered database queue did not receive bus dispatch.");
+        await registeredQueueScope.ServiceProvider.GetRequiredService<CallQueuedHandler>().CallAsync(registeredJob, registeredDatabaseQueue.RestoreCommand(registeredJob));
+        if (PackagedDurableCommand.Observed != "registered" || registeredDatabaseQueue.TotalSize() != 0 || !ReferenceEquals(registeredDatabaseQueue, registeredQueueManager.Connection())) throw new Exception("Packaged queue registration lost handling or connection caching.");
         var failedId = failedJobs.Log("sync", "sync", "{\"uuid\":\"packaged-failure\"}", new InvalidOperationException("package failure"));
         if (!Equals(failedId, "packaged-failure") || failedJobs.Find(failedId)?.Queue != "sync" || failedJobs.Count() != 1 || !failedJobs.Forget(failedId) || failedJobs.Count() != 0) throw new Exception("Packaged failed-job storage lost UUID persistence or deletion.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
@@ -573,7 +580,7 @@ sealed class PackagedMissingModelSnapshot : IQueueCommandSnapshot
     public object Restore() => throw new LaravelDotnet.Database.Eloquent.ModelNotFoundException(typeof(PackagedSyncCommand));
 }
 sealed class PackagedBusCommand { }
-sealed class PackagedDurableCommand { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Message; }
+sealed class PackagedDurableCommand : IShouldQueue { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Message; }
 sealed class PackagedBusDependency { public string Value => "handled"; }
 sealed class PackagedBusHandler(PackagedBusDependency dependency) { public string Handle(PackagedBusCommand command) => dependency.Value; }
 [LaravelDotnet.Queue.Queue("mail"), Delay(10)]

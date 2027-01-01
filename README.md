@@ -75,6 +75,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Failed-job storage](docs/failed-jobs.md) | Persist, inspect, filter and prune queue failures with numeric or UUID IDs |
 | [Database queue](docs/database-queue.md) | Submit named handlers, reserve and release SQLite jobs, inspect states and sizes |
 | [Durable command schemas](docs/durable-queue-commands.md) | Persist registered CLR commands and restore them in a fresh process |
+| [Queue connections](docs/queue-connections.md) | Resolve scoped named queues, register database drivers and monitor job duration |
 | [Pending dispatch](docs/pending-dispatch.md) | Deterministic dispatch lifetime, uniqueness, debounce and hidden queue context |
 | [Unique job locks](docs/unique-job-locks.md) | Acquire owner-aware command leases, expiry and safe release |
 | [Pending chains](docs/pending-chains.md) | Build, conditionally dispatch, prepend and append chains with queue defaults |

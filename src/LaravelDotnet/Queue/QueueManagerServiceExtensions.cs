@@ -1,0 +1,43 @@
+using System.Data.Common;
+using LaravelDotnet.Bus;
+using LaravelDotnet.Events;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
+
+namespace LaravelDotnet.Queue;
+
+public static class QueueManagerServiceExtensions
+{
+    public static IServiceCollection AddLaravelQueues(this IServiceCollection services, Action<QueueManagerOptions>? configure = null)
+    {
+        services.AddLaravelSyncQueue(); services.AddOptions<QueueManagerOptions>();
+        services.Configure<QueueManagerOptions>(options =>
+        {
+            options.Connectors.TryAdd("sync", (provider, settings) => SyncQueueServiceExtensions.CreateQueue(provider, LaravelDotnet.Support.Arr.Truthy(settings.GetValueOrDefault("after_commit"))));
+            if (!options.Connections.ContainsKey("sync")) options.ConfigureConnection("sync", "sync");
+        });
+        if (configure is not null) services.Configure(configure);
+        services.TryAddScoped(provider => new QueueManager(provider, provider.GetRequiredService<IOptions<QueueManagerOptions>>().Value, provider.GetRequiredService<EventDispatcher>()));
+        services.TryAddScoped<IQueue>(provider => provider.GetRequiredService<QueueManager>());
+        services.Configure<BusOptions>(options => options.SetDefaultQueueResolver((provider, connection) => provider.GetRequiredService<QueueManager>().Connection(connection), priority: 1));
+        return services;
+    }
+    public static IServiceCollection AddLaravelDatabaseQueue(this IServiceCollection services, Func<IServiceProvider, DbConnection> connection,
+        Func<IServiceProvider, IQueueCommandCodec> codec, string name = "database", string table = "jobs", string defaultQueue = "default", int retryAfter = 60, bool afterCommit = false, bool makeDefault = true)
+    {
+        ArgumentNullException.ThrowIfNull(connection); ArgumentNullException.ThrowIfNull(codec); ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        services.AddLaravelQueues(options =>
+        {
+            options.AddConnection(name, provider =>
+            {
+                provider.GetRequiredService<QueueFailureListener>();
+                return new DatabaseQueue(connection(provider), table, defaultQueue, provider.GetService<TimeProvider>(), retryAfter, provider.GetRequiredService<EventDispatcher>(), codec(provider),
+                    afterCommit, provider.GetRequiredService<IQueueTransactions>(), provider);
+            });
+            if (makeDefault) options.DefaultConnection = name;
+        });
+        services.TryAddKeyedScoped<IQueue>(name, (provider, _) => provider.GetRequiredService<QueueManager>().Connection(name));
+        return services;
+    }
+}

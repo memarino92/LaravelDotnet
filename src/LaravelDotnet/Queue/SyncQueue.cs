@@ -14,12 +14,13 @@ public delegate IReadOnlyDictionary<string, object?> QueuePayloadHook(string? co
 
 /// <summary>Executes jobs synchronously, preserving queue job state and lifecycle events.</summary>
 public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommit = false, EventDispatcher? events = null,
-    IQueueTransactions? transactions = null, IQueueCommandSerializer? serializer = null, TimeProvider? clock = null) : IQueue
+    IQueueTransactions? transactions = null, IQueueCommandSerializer? serializer = null, TimeProvider? clock = null) : IQueue, IQueueConnection
 {
     private readonly IQueueCommandSerializer commandSerializer = serializer ?? new QueueCommandSerializer();
     private readonly TimeProvider time = clock ?? TimeProvider.System;
     private sealed record Handler(Type Type, string Method, object? Data);
     public string? ConnectionName { get; set; }
+    public IServiceProvider Services => services;
     public static void CreatePayloadUsing(QueuePayloadHook? callback) => QueuePayloadHooks.Register(callback);
     public object? Push(object command, string? queue = null)
     {

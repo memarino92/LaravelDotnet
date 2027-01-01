@@ -2,6 +2,8 @@
 
 `LaravelDotnet.Queue.DatabaseQueue` provides SQLite named-handler submission, raw-payload persistence, reservation and inspection. Supply an open application-owned DbConnection and optionally a table, default queue, TimeProvider, retryAfter seconds (default 60), and EventDispatcher:
 
+For dependency injection and bus dispatch, see [queue connection registration](queue-connections.md).
+
 ```csharp
 var queue = new DatabaseQueue(connection, table: "jobs");
 queue.CreateRepository();
