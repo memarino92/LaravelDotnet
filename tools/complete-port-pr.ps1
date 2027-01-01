@@ -28,6 +28,7 @@ try {
         python ./tools/generate-parameterized-rule-builders.py --check
         python ./tools/generate-macro-hosts.py --check
         python ./tools/generate-stringable.py --check
+        python ./tools/generate-queue-lost-connections.py --check
         dotnet restore --locked-mode
         $testResults = Join-Path ([IO.Path]::GetTempPath()) ('laravel-tests-' + [guid]::NewGuid().ToString('N'))
         try {

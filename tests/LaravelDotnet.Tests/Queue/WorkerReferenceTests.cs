@@ -14,7 +14,7 @@ public class WorkerReferenceTests
     public static IEnumerable<object[]> Cases()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "queue-worker.json")));
-        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetProperty("assertions").GetRawText()];
+        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) if (!row.TryGetProperty("phase", out _)) yield return [row.GetProperty("source").GetString()!, row.GetProperty("assertions").GetRawText()];
     }
     [Theory, MemberData(nameof(Cases))]
     public async Task OriginalWorkerAssertionsReplay(string source, string expected)

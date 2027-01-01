@@ -12,13 +12,21 @@ public sealed class WorkerOptions
     public object Backoff { get; set; } = 0;
     public double Sleep { get; set; } = 3;
     public int MaxTries { get; set; } = 1;
+    public object Memory { get; set; } = 128;
+    public bool StopWhenEmpty { get; set; }
+    public double StopWhenEmptyFor { get; set; }
+    public int MaxJobs { get; set; }
+    public double MaxTime { get; set; }
+    public double Rest { get; set; }
+    public bool Force { get; set; }
 }
 public interface IQueueExceptionRetryPolicy { bool ShouldStopRetries(Exception error); }
 public sealed class MaxAttemptsExceededException(QueueJob job) : Exception(job.ResolveName() + " has been attempted too many times.")
 { public QueueJob Job { get; } = job; }
 
 /// <summary>Runs individual polling iterations and executes queue jobs with Laravel retry policy.</summary>
-public class Worker(IServiceProvider services, QueueManager manager, EventDispatcher events, IQueueExceptionReporter reporter, TimeProvider? clock = null)
+public partial class Worker(IServiceProvider services, QueueManager manager, EventDispatcher events, IQueueExceptionReporter reporter, TimeProvider? clock = null,
+    Func<bool>? isDownForMaintenance = null, Action? resetScope = null)
 {
     private readonly TimeProvider time = clock ?? TimeProvider.System;
     private CacheRepository? cache;
@@ -29,7 +37,13 @@ public class Worker(IServiceProvider services, QueueManager manager, EventDispat
     public virtual ValueTask SleepAsync(double seconds, CancellationToken cancellationToken = default) => seconds <= 0 ? ValueTask.CompletedTask : new(Task.Delay(TimeSpan.FromSeconds(seconds), time, cancellationToken));
     public async ValueTask<QueueJob?> RunNextJobAsync(string connectionName, string queues, WorkerOptions? options = null, CancellationToken cancellationToken = default)
     {
-        cancellationToken.ThrowIfCancellationRequested(); options ??= new(); var connection = manager.Connection(connectionName);
+        cancellationToken.ThrowIfCancellationRequested(); options ??= new(); var job = await GetNextJobAsync(connectionName, queues, cancellationToken).ConfigureAwait(false);
+        if (job is null) { await SleepAsync(options.Sleep, cancellationToken).ConfigureAwait(false); return null; }
+        await RunJobAsync(connectionName, job, options).ConfigureAwait(false); return job;
+    }
+    protected virtual async ValueTask<QueueJob?> GetNextJobAsync(string connectionName, string queues, CancellationToken cancellationToken)
+    {
+        var connection = manager.Connection(connectionName);
         if (connection is not IQueueConsumer consumer) throw new InvalidOperationException("This queue connection does not support worker polling.");
         var label = (connection as IQueueConnection)?.ConnectionName ?? connectionName; QueueJob? job = null;
         events.DispatchEvent(new JobPopping(label, queues));
@@ -42,11 +56,13 @@ public class Worker(IServiceProvider services, QueueManager manager, EventDispat
             foreach (var queue in requested)
                 if (!pausedQueues.Contains(queue) && (job = consumer.Pop(queue)) is not null) { events.DispatchEvent(new JobPopped(label, job)); break; }
         }
-        catch (Exception error) { job = null; reporter.Report(error); await SleepAsync(1, cancellationToken).ConfigureAwait(false); }
-        if (job is null) { await SleepAsync(options.Sleep, cancellationToken).ConfigureAwait(false); return null; }
-        try { await ProcessAsync(connectionName, job, options).ConfigureAwait(false); }
-        catch (Exception error) { if (ReportJobExceptions) reporter.Report(error); }
+        catch (Exception error) { job = null; reporter.Report(error); DetectLostConnection(error); await SleepAsync(1, cancellationToken).ConfigureAwait(false); }
         return job;
+    }
+    protected virtual async ValueTask RunJobAsync(string connectionName, QueueJob job, WorkerOptions options)
+    {
+        try { await ProcessAsync(connectionName, job, options).ConfigureAwait(false); }
+        catch (Exception error) { if (ReportJobExceptions) reporter.Report(error); DetectLostConnection(error); }
     }
     public async ValueTask ProcessAsync(string connectionName, QueueJob job, WorkerOptions? options = null)
     {
