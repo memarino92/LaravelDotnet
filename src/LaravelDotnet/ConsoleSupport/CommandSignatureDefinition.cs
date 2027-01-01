@@ -1,9 +1,16 @@
+using System.Collections;
+using System.Collections.ObjectModel;
+using LaravelDotnet.Support;
+
 namespace LaravelDotnet.ConsoleSupport;
 
 public sealed class CommandSignatureDefinition
 {
-    internal CommandSignatureDefinition(string name, IEnumerable<CommandArgumentDefinition> arguments, IEnumerable<CommandOptionDefinition> options)
-    { Name = name; Arguments = Array.AsReadOnly(arguments.ToArray()); Options = Array.AsReadOnly(options.ToArray()); }
+    public CommandSignatureDefinition(string name, IEnumerable<CommandArgumentDefinition> arguments, IEnumerable<CommandOptionDefinition> options)
+    {
+        ArgumentNullException.ThrowIfNull(name); ArgumentNullException.ThrowIfNull(arguments); ArgumentNullException.ThrowIfNull(options);
+        Name = name; Arguments = Array.AsReadOnly(arguments.ToArray()); Options = Array.AsReadOnly(options.ToArray());
+    }
     public string Name { get; }
     public IReadOnlyList<CommandArgumentDefinition> Arguments { get; }
     public IReadOnlyList<CommandOptionDefinition> Options { get; }
@@ -11,32 +18,60 @@ public sealed class CommandSignatureDefinition
 
 public sealed class CommandArgumentDefinition
 {
-    internal CommandArgumentDefinition(string name, bool required, bool array, string description, object? value = null)
+    private readonly object? defaultValue;
+    public CommandArgumentDefinition(string name, bool required = false, bool array = false, string description = "", object? value = null)
     {
+        ArgumentNullException.ThrowIfNull(name);
+        if (required && value is not null) throw new InvalidOperationException("Cannot set a default value except for InputArgument::OPTIONAL mode.");
         Name = name; IsRequired = required; IsArray = array; Description = description;
-        DefaultValue = array ? Array.AsReadOnly(value is IEnumerable<string> values ? values.ToArray() : []) : value;
+        defaultValue = CommandDefinitionDefaults.Snapshot(value, array, "argument");
     }
     public string Name { get; }
     public bool IsRequired { get; }
     public bool IsArray { get; }
     public string Description { get; }
-    public object? DefaultValue { get; }
+    public object? DefaultValue => CommandDefinitionDefaults.Snapshot(defaultValue, IsArray, "argument");
 }
 
 public sealed class CommandOptionDefinition
 {
-    internal CommandOptionDefinition(string name, string? shortcut, bool acceptsValue, bool array, string description, object? value = null)
+    private readonly object? defaultValue;
+    public CommandOptionDefinition(string name, string? shortcut = null, bool acceptsValue = false, bool array = false, string description = "", object? value = null, bool valueRequired = false)
     {
-        Name = name; Shortcut = shortcut; AcceptsValue = acceptsValue; IsArray = array; Description = description;
-        DefaultValue = array ? Array.AsReadOnly(value is IEnumerable<string> values ? values.ToArray() : []) : acceptsValue ? value : false;
+        ArgumentNullException.ThrowIfNull(name);
+        if (name.StartsWith("--", StringComparison.Ordinal)) name = name[2..];
+        if (name is "" or "0") throw new ArgumentException("An option name cannot be empty.");
+        if (shortcut == "") shortcut = null;
+        if (shortcut is not null)
+        {
+            shortcut = string.Join('|', shortcut.TrimStart('-').Split('|').Select(part => part.StartsWith('-') ? part[1..] : part).Where(part => part.Length > 0));
+            if (shortcut.Length == 0) throw new ArgumentException("An option shortcut cannot be empty.");
+        }
+        Name = name; Shortcut = shortcut; AcceptsValue = acceptsValue || valueRequired; IsArray = array; Description = description; IsValueRequired = valueRequired;
+        if (array && !AcceptsValue) throw new ArgumentException("Impossible to have an option mode VALUE_IS_ARRAY if the option does not accept a value.");
+        if (!AcceptsValue && value is not null) throw new InvalidOperationException("Cannot set a default value when using InputOption::VALUE_NONE mode.");
+        defaultValue = AcceptsValue ? CommandDefinitionDefaults.Snapshot(value, array, "option") : false;
     }
     public string Name { get; }
     public string? Shortcut { get; }
     public bool AcceptsValue { get; }
-    public bool IsValueRequired => false;
-    public bool IsValueOptional => AcceptsValue;
+    public bool IsValueRequired { get; }
+    public bool IsValueOptional => AcceptsValue && !IsValueRequired;
     public bool IsArray { get; }
     public bool IsNegatable => false;
     public string Description { get; }
-    public object? DefaultValue { get; }
+    public object? DefaultValue => CommandDefinitionDefaults.Snapshot(defaultValue, IsArray, "option");
+}
+
+internal static class CommandDefinitionDefaults
+{
+    internal static object? Snapshot(object? value, bool array, string kind)
+    {
+        if (!array) return Arr.Copy(value);
+        if (value is null) return Array.AsReadOnly<string>([]);
+        if (value is IEnumerable<string> strings) return Array.AsReadOnly(strings.ToArray());
+        if (value is IEnumerable<KeyValuePair<string, object?>> map) return new ReadOnlyDictionary<string, object?>(new Fluent(map).ToDictionary());
+        if (value is IEnumerable items && value is not string) return Array.AsReadOnly(items.Cast<object?>().Select(Arr.Copy).ToArray());
+        throw new InvalidOperationException($"A default value for an array {kind} must be an array.");
+    }
 }

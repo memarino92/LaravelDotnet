@@ -1,5 +1,5 @@
 {
-    "reference": "Seven production command metadata observations use the actual base command and named command fixtures declared by the original test source. Metadata observations do not execute handlers or emulate command execution. The separate full native runner executes all sixteen original methods unchanged, including class resolution, manual definitions, fluent input, IO replacement and single/multi choices. CLR command implementation and counterparts remain in progress.",
+    "reference": "Production command metadata uses the base command and every named/anonymous command fixture extracted from the original source. Six genuine Symfony argv bindings exercise its manual required-value option; twenty genuine choice validators capture selection/ambiguity policies. Twelve production definition constructors capture mixed/associative defaults, normalization and invalid modes. Eleven actual Command/OutputStyle questions consume owned pre-fed streams to observe retries, defaults, EOF and attempt limits. Plain info output uses a real buffered OutputStyle, with platform line endings normalized. Twenty-two production ArrayInput bindings preserve structured values and positional/named semantics. Handler execution is verified separately by the full native runner, which executes all sixteen original methods unchanged.",
     "integrationRunner": "tools/test-native-framework.ps1 -Suite console-command",
     "integrationMethods": [
         "testCallingClassCommandResolveCommandViaApplicationResolution",
@@ -115,6 +115,1872 @@
             "usages": [],
             "arguments": [],
             "options": []
+        },
+        {
+            "source": "testCallingClassCommandResolveCommandViaApplicationResolution",
+            "name": null,
+            "aliases": [],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        },
+        {
+            "source": "testGettingCommandArgumentsAndOptionsByClass",
+            "name": null,
+            "aliases": [],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [
+                {
+                    "name": "argument-one",
+                    "required": true,
+                    "array": false,
+                    "description": "first test argument",
+                    "default": null
+                },
+                {
+                    "name": "argument-two",
+                    "required": false,
+                    "array": false,
+                    "description": "a second test argument",
+                    "default": null
+                },
+                {
+                    "name": "argument-three",
+                    "required": false,
+                    "array": false,
+                    "description": "a third test argument",
+                    "default": "third-argument-default"
+                }
+            ],
+            "options": [
+                {
+                    "name": "option-one",
+                    "shortcut": "o",
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "first test option",
+                    "default": null
+                },
+                {
+                    "name": "option-two",
+                    "shortcut": "t",
+                    "acceptValue": true,
+                    "valueRequired": true,
+                    "valueOptional": false,
+                    "array": false,
+                    "negatable": false,
+                    "description": "second test option",
+                    "default": null
+                },
+                {
+                    "name": "option-three",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "a third test option",
+                    "default": "third-option-default"
+                }
+            ]
+        },
+        {
+            "source": "testGettingCommandInputAsFluentData",
+            "name": null,
+            "aliases": [],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [
+                {
+                    "name": "type",
+                    "required": false,
+                    "array": false,
+                    "description": "a backed enum argument",
+                    "default": null
+                },
+                {
+                    "name": "when",
+                    "required": false,
+                    "array": false,
+                    "description": "a date argument",
+                    "default": null
+                },
+                {
+                    "name": "role",
+                    "required": false,
+                    "array": false,
+                    "description": "a colliding argument",
+                    "default": null
+                }
+            ],
+            "options": [
+                {
+                    "name": "limit",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "an integer option",
+                    "default": null
+                },
+                {
+                    "name": "role",
+                    "shortcut": null,
+                    "acceptValue": true,
+                    "valueRequired": false,
+                    "valueOptional": true,
+                    "array": false,
+                    "negatable": false,
+                    "description": "a colliding option",
+                    "default": null
+                }
+            ]
+        },
+        {
+            "source": "testSetHidden",
+            "name": null,
+            "aliases": [],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        },
+        {
+            "source": "testHiddenProperty",
+            "name": null,
+            "aliases": [],
+            "hidden": true,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        },
+        {
+            "source": "testAliasesProperty",
+            "name": "foo:bar",
+            "aliases": [
+                "bar:baz",
+                "baz:qux"
+            ],
+            "hidden": false,
+            "description": "",
+            "help": "",
+            "usages": [],
+            "arguments": [],
+            "options": []
+        }
+    ],
+    "manualBindings": [
+        {
+            "tokens": [
+                "first",
+                "--option-two"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"--option-two\" option requires a value."
+            }
+        },
+        {
+            "tokens": [
+                "first",
+                "--option-two="
+            ],
+            "arguments": {
+                "argument-one": "first",
+                "argument-two": null,
+                "argument-three": "third-argument-default"
+            },
+            "options": {
+                "option-one": null,
+                "option-two": "",
+                "option-three": "third-option-default"
+            },
+            "error": null
+        },
+        {
+            "tokens": [
+                "first",
+                "-tvalue"
+            ],
+            "arguments": {
+                "argument-one": "first",
+                "argument-two": null,
+                "argument-three": "third-argument-default"
+            },
+            "options": {
+                "option-one": null,
+                "option-two": "value",
+                "option-three": "third-option-default"
+            },
+            "error": null
+        },
+        {
+            "tokens": [
+                "first",
+                "--option-two",
+                "--option-one=value"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"--option-two\" option requires a value."
+            }
+        },
+        {
+            "tokens": [
+                "first",
+                "--option-two",
+                "-2"
+            ],
+            "error": {
+                "type": "RuntimeException",
+                "message": "The \"--option-two\" option requires a value."
+            }
+        },
+        {
+            "tokens": [
+                "first",
+                "--option-two=-2"
+            ],
+            "arguments": {
+                "argument-one": "first",
+                "argument-two": null,
+                "argument-three": "third-argument-default"
+            },
+            "options": {
+                "option-one": null,
+                "option-two": "-2",
+                "option-three": "third-option-default"
+            },
+            "error": null
+        }
+    ],
+    "choices": [
+        {
+            "choices": [
+                "yes",
+                "no"
+            ],
+            "answer": "yes",
+            "multiple": false,
+            "result": "yes",
+            "error": null
+        },
+        {
+            "choices": [
+                "yes",
+                "no"
+            ],
+            "answer": "0",
+            "multiple": false,
+            "result": "yes",
+            "error": null
+        },
+        {
+            "choices": [
+                "yes",
+                "no"
+            ],
+            "answer": "1",
+            "multiple": false,
+            "result": "no",
+            "error": null
+        },
+        {
+            "choices": [
+                "yes",
+                "no"
+            ],
+            "answer": "01",
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"01\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "yes",
+                "no"
+            ],
+            "answer": " yes ",
+            "multiple": false,
+            "result": "yes",
+            "error": null
+        },
+        {
+            "choices": [
+                "yes",
+                "no"
+            ],
+            "answer": "\u00a0yes\u00a0",
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"\u00a0yes\u00a0\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "yes",
+                "no"
+            ],
+            "answer": "missing",
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"missing\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "a",
+                "b",
+                "c"
+            ],
+            "answer": "a,b",
+            "multiple": true,
+            "result": [
+                "a",
+                "b"
+            ],
+            "error": null
+        },
+        {
+            "choices": [
+                "a",
+                "b",
+                "c"
+            ],
+            "answer": "0,2",
+            "multiple": true,
+            "result": [
+                "a",
+                "c"
+            ],
+            "error": null
+        },
+        {
+            "choices": [
+                "a",
+                "b",
+                "c"
+            ],
+            "answer": "2, 0,2",
+            "multiple": true,
+            "result": [
+                "c",
+                "a",
+                "c"
+            ],
+            "error": null
+        },
+        {
+            "choices": [
+                "a",
+                "b"
+            ],
+            "answer": "a,",
+            "multiple": true,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"a,\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "a",
+                "b"
+            ],
+            "answer": ",a",
+            "multiple": true,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \",a\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "a",
+                "b"
+            ],
+            "answer": "a,,b",
+            "multiple": true,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"a,,b\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "a",
+                "b"
+            ],
+            "answer": "",
+            "multiple": true,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "same",
+                "same"
+            ],
+            "answer": "same",
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "The provided answer is ambiguous. Value should be one of \"0\" or \"1\"."
+            }
+        },
+        {
+            "choices": [
+                "same",
+                "same"
+            ],
+            "answer": "1",
+            "multiple": false,
+            "result": "same",
+            "error": null
+        },
+        {
+            "choices": [
+                "1",
+                "0"
+            ],
+            "answer": "0",
+            "multiple": false,
+            "result": "0",
+            "error": null
+        },
+        {
+            "choices": [
+                "a",
+                "b"
+            ],
+            "answer": "-1",
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"-1\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "a",
+                "b"
+            ],
+            "answer": "a,b",
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"a,b\" is invalid"
+            }
+        },
+        {
+            "choices": [
+                "",
+                "b"
+            ],
+            "answer": " ",
+            "multiple": false,
+            "result": "",
+            "error": null
+        }
+    ],
+    "definitionDefaults": [
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": false,
+                "array": false,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": false,
+                "kind": "argument"
+            },
+            "name": "field",
+            "default": false,
+            "shortcut": null,
+            "error": null
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": true,
+                "array": false,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": "bad",
+                "kind": "argument"
+            },
+            "error": {
+                "type": "LogicException",
+                "message": "Cannot set a default value except for InputArgument::OPTIONAL mode."
+            }
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": false,
+                "array": true,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": [
+                    "first",
+                    2,
+                    false
+                ],
+                "kind": "argument"
+            },
+            "name": "field",
+            "default": [
+                "first",
+                2,
+                false
+            ],
+            "shortcut": null,
+            "error": null
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": false,
+                "array": true,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": "scalar",
+                "kind": "argument"
+            },
+            "error": {
+                "type": "LogicException",
+                "message": "A default value for an array argument must be an array."
+            }
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": false,
+                "array": false,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": false,
+                "kind": "option"
+            },
+            "error": {
+                "type": "LogicException",
+                "message": "Cannot set a default value when using InputOption::VALUE_NONE mode."
+            }
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": false,
+                "array": true,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": null,
+                "kind": "option"
+            },
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Impossible to have an option mode VALUE_IS_ARRAY if the option does not accept a value."
+            }
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": false,
+                "array": true,
+                "acceptsValue": true,
+                "valueRequired": false,
+                "default": "scalar",
+                "kind": "option"
+            },
+            "error": {
+                "type": "LogicException",
+                "message": "A default value for an array option must be an array."
+            }
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": false,
+                "array": false,
+                "acceptsValue": false,
+                "valueRequired": true,
+                "default": "fallback",
+                "kind": "option"
+            },
+            "name": "field",
+            "default": "fallback",
+            "shortcut": null,
+            "error": null
+        },
+        {
+            "input": {
+                "name": "--native",
+                "shortcut": "-q|--v",
+                "required": false,
+                "array": false,
+                "acceptsValue": true,
+                "valueRequired": false,
+                "default": null,
+                "kind": "option"
+            },
+            "name": "native",
+            "default": null,
+            "shortcut": "q|-v",
+            "error": null
+        },
+        {
+            "input": {
+                "name": "0",
+                "shortcut": null,
+                "required": false,
+                "array": false,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": null,
+                "kind": "option"
+            },
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "An option name cannot be empty."
+            }
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": "--",
+                "required": false,
+                "array": false,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": null,
+                "kind": "option"
+            },
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "An option shortcut cannot be empty."
+            }
+        },
+        {
+            "input": {
+                "name": "field",
+                "shortcut": null,
+                "required": false,
+                "array": true,
+                "acceptsValue": false,
+                "valueRequired": false,
+                "default": {
+                    "named": 2
+                },
+                "kind": "argument"
+            },
+            "name": "field",
+            "default": {
+                "named": 2
+            },
+            "shortcut": null,
+            "error": null
+        }
+    ],
+    "prompts": [
+        {
+            "input": "yes\n",
+            "fallback": null,
+            "attempts": null,
+            "multiple": false,
+            "result": "yes",
+            "error": null
+        },
+        {
+            "input": "yes,no\n",
+            "fallback": null,
+            "attempts": null,
+            "multiple": true,
+            "result": [
+                "yes",
+                "no"
+            ],
+            "error": null
+        },
+        {
+            "input": "wrong\n1\n",
+            "fallback": null,
+            "attempts": null,
+            "multiple": false,
+            "result": "no",
+            "error": null
+        },
+        {
+            "input": "\n",
+            "fallback": "0",
+            "attempts": null,
+            "multiple": false,
+            "result": "yes",
+            "error": null
+        },
+        {
+            "input": "",
+            "fallback": "1",
+            "attempts": null,
+            "multiple": false,
+            "result": "no",
+            "error": null
+        },
+        {
+            "input": "",
+            "fallback": null,
+            "attempts": null,
+            "multiple": false,
+            "error": {
+                "type": "MissingInputException",
+                "message": "Aborted."
+            }
+        },
+        {
+            "input": "wrong\n",
+            "fallback": null,
+            "attempts": 1,
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"wrong\" is invalid"
+            }
+        },
+        {
+            "input": "yes\n",
+            "fallback": null,
+            "attempts": 0,
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Maximum number of attempts must be a positive value."
+            }
+        },
+        {
+            "input": "wrong\n",
+            "fallback": null,
+            "attempts": 2,
+            "multiple": false,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Value \"wrong\" is invalid"
+            }
+        },
+        {
+            "input": "\n",
+            "fallback": "no",
+            "attempts": null,
+            "multiple": false,
+            "result": "no",
+            "error": null
+        },
+        {
+            "input": " \n",
+            "fallback": "0",
+            "attempts": null,
+            "multiple": false,
+            "result": "yes",
+            "error": null
+        }
+    ],
+    "plainInfo": "foo\n",
+    "structuredSignature": "sample {first} {second?} {rest?*} {--f|force} {--q|queue=default} {--tag=*one,two}",
+    "structuredInputs": [
+        {
+            "source": "false-flag",
+            "definition": "base",
+            "input": {
+                "first": "named",
+                "--force": false
+            },
+            "arguments": {
+                "first": "named",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": false,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "named"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "null-flag",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "--force": null
+            },
+            "arguments": {
+                "first": "x",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": true,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "x"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": true
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "string-flag",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "--force": "kept"
+            },
+            "arguments": {
+                "first": "x",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": "kept",
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "x"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": "kept"
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "null-required-argument",
+            "definition": "base",
+            "input": {
+                "first": null
+            },
+            "arguments": {
+                "first": null,
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": false,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "typed-values",
+            "definition": "base",
+            "input": {
+                "first": false,
+                "--queue": 12,
+                "--tag": [
+                    "a",
+                    "b"
+                ]
+            },
+            "arguments": {
+                "first": false,
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": false,
+                "queue": 12,
+                "tag": [
+                    "a",
+                    "b"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": 12
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "a",
+                        "b"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "array-option-scalar",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "--tag": "scalar"
+            },
+            "arguments": {
+                "first": "x",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": false,
+                "queue": "default",
+                "tag": "scalar"
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "x"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": "scalar"
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "short-option",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "-q": "bulk"
+            },
+            "arguments": {
+                "first": "x",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": false,
+                "queue": "bulk",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "x"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "bulk"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "short-cluster-is-not-shortcut",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "-fq": "bulk"
+            },
+            "error": {
+                "type": "InvalidOptionException",
+                "message": "The \"-fq\" option does not exist."
+            }
+        },
+        {
+            "source": "positional-array",
+            "definition": "base",
+            "input": [
+                "a",
+                "b",
+                "c",
+                "d"
+            ],
+            "arguments": {
+                "first": "a",
+                "second": "b",
+                "rest": [
+                    "c",
+                    "d"
+                ]
+            },
+            "options": {
+                "force": false,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "a"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": "b"
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": [
+                        "c",
+                        "d"
+                    ]
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "mixed-argument-keys",
+            "definition": "base",
+            "input": {
+                "second": "named",
+                "0": "first",
+                "1": "last"
+            },
+            "arguments": {
+                "first": "first",
+                "second": "named",
+                "rest": [
+                    "last"
+                ]
+            },
+            "options": {
+                "force": false,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "first"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": "named"
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": [
+                        "last"
+                    ]
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "negative-positional-key",
+            "definition": "base",
+            "input": {
+                "-1": "first"
+            },
+            "arguments": {
+                "first": "first",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": false,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "first"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "append-after-named-array",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "second": "y",
+                "rest": {
+                    "5": "named"
+                },
+                "0": "last"
+            },
+            "arguments": {
+                "first": "x",
+                "second": "y",
+                "rest": {
+                    "5": "named",
+                    "6": "last"
+                }
+            },
+            "options": {
+                "force": false,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "x"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": "y"
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": {
+                        "5": "named",
+                        "6": "last"
+                    }
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "stop-key",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "--": null,
+                "unknown": "ignored"
+            },
+            "arguments": {
+                "first": "x",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": false,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "x"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "separator-value",
+            "definition": "base",
+            "input": {
+                "0": "--",
+                "1": "x",
+                "--force": true
+            },
+            "arguments": {
+                "first": "x",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": true,
+                "queue": "default",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "x"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": true
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "default"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "unknown-argument",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "unknown": "x"
+            },
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "The \"unknown\" argument does not exist."
+            }
+        },
+        {
+            "source": "unknown-option",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "--bad": true
+            },
+            "error": {
+                "type": "InvalidOptionException",
+                "message": "The \"--bad\" option does not exist."
+            }
+        },
+        {
+            "source": "alias-last-wins",
+            "definition": "base",
+            "input": {
+                "first": "x",
+                "--queue": "first",
+                "-q": "last"
+            },
+            "arguments": {
+                "first": "x",
+                "second": null,
+                "rest": []
+            },
+            "options": {
+                "force": false,
+                "queue": "last",
+                "tag": [
+                    "one",
+                    "two"
+                ]
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "first",
+                    "exists": true,
+                    "value": "x"
+                },
+                {
+                    "kind": "argument",
+                    "key": "second",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "argument",
+                    "key": "rest",
+                    "exists": true,
+                    "value": []
+                },
+                {
+                    "kind": "option",
+                    "key": "force",
+                    "exists": true,
+                    "value": false
+                },
+                {
+                    "kind": "option",
+                    "key": "queue",
+                    "exists": true,
+                    "value": "last"
+                },
+                {
+                    "kind": "option",
+                    "key": "tag",
+                    "exists": true,
+                    "value": [
+                        "one",
+                        "two"
+                    ]
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "required-option-null",
+            "definition": "manual",
+            "input": {
+                "argument-one": "x",
+                "--option-two": null
+            },
+            "error": {
+                "type": "InvalidOptionException",
+                "message": "The \"--option-two\" option requires a value."
+            }
+        },
+        {
+            "source": "filled-positional-key-ignored",
+            "definition": "manual",
+            "input": {
+                "argument-one": "a",
+                "argument-two": "b",
+                "argument-three": "c",
+                "0": "extra"
+            },
+            "arguments": {
+                "argument-one": "a",
+                "argument-two": "b",
+                "argument-three": "c"
+            },
+            "options": {
+                "option-one": null,
+                "option-two": null,
+                "option-three": "third-option-default"
+            },
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "argument-one",
+                    "exists": true,
+                    "value": "a"
+                },
+                {
+                    "kind": "argument",
+                    "key": "argument-two",
+                    "exists": true,
+                    "value": "b"
+                },
+                {
+                    "kind": "argument",
+                    "key": "argument-three",
+                    "exists": true,
+                    "value": "c"
+                },
+                {
+                    "kind": "option",
+                    "key": "option-one",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "option",
+                    "key": "option-two",
+                    "exists": true,
+                    "value": null
+                },
+                {
+                    "kind": "option",
+                    "key": "option-three",
+                    "exists": true,
+                    "value": "third-option-default"
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "unknown-positional-key",
+            "definition": "manual",
+            "input": {
+                "argument-one": "a",
+                "argument-two": "b",
+                "argument-three": "c",
+                "5": "extra"
+            },
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "The \"5\" argument does not exist."
+            }
+        },
+        {
+            "source": "numeric-argument-name",
+            "definition": "numeric",
+            "input": {
+                "2": "value",
+                "--2": "option"
+            },
+            "arguments": [
+                null,
+                "value"
+            ],
+            "options": [
+                "default",
+                "option"
+            ],
+            "reads": [
+                {
+                    "kind": "argument",
+                    "key": "2",
+                    "exists": true,
+                    "value": "value"
+                },
+                {
+                    "kind": "option",
+                    "key": "2",
+                    "exists": true,
+                    "value": "option"
+                }
+            ],
+            "error": null
+        },
+        {
+            "source": "missing-required",
+            "definition": "base",
+            "input": [],
+            "error": {
+                "type": "RuntimeException",
+                "message": "Not enough arguments (missing: \"first\")."
+            }
         }
     ]
 }

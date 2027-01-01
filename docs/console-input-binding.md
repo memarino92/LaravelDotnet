@@ -34,3 +34,5 @@ The `console-input` fixture records 48 production Parser/InputDefinition/ArgvInp
 `console-input-contract` instruments the container factory used by all 28 original `CommandInputTest` methods, retaining real PHPUnit assertions. It records production reads, argument values, return types, errors, callback inputs/results/counts and owner identity. Stable observation IDs and a frozen clock make export deterministic. CLR tests replay every recorded interaction. Independently, `tools/test-native-framework.ps1 -Suite console-input` runs the original source unchanged: 28 tests and 419 assertions pass. This separates observation instrumentation from original-suite verification.
 
 Fresh NuGet verification exercises public binding, selections, array replacement, callback ownership, diagnostics and worker mapping. The full local completion gate remains required before merge; automatic CI stays manual.
+
+For structured named/typed values, use `CommandInputBinder.BindValues`. For scoped handlers and command calls, see [console commands](console-commands.md).

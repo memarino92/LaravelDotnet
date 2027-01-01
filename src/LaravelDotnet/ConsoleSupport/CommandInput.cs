@@ -10,12 +10,28 @@ public sealed class CommandInput : IReadOnlyCollection<KeyValuePair<string, obje
     private readonly Fluent arguments;
     private readonly Fluent options;
     private readonly Fluent data;
+    private readonly Fluent boundArguments;
+    private readonly Fluent boundOptions;
 
     public CommandInput(IEnumerable<KeyValuePair<string, object?>>? arguments = null, IEnumerable<KeyValuePair<string, object?>>? options = null)
     {
         this.arguments = new Fluent(arguments ?? []);
         this.options = new Fluent(options ?? []);
+        boundArguments = this.arguments; boundOptions = this.options;
         data = new Fluent(Arr.Collapse(new object[] { this.options.ToDictionary(), this.arguments.ToDictionary() }));
+    }
+
+    internal CommandInput(IEnumerable<KeyValuePair<string, object?>> arguments, IEnumerable<KeyValuePair<string, object?>> options,
+        IEnumerable<KeyValuePair<string, object?>> boundArguments, IEnumerable<KeyValuePair<string, object?>> boundOptions) : this(arguments, options)
+    { this.boundArguments = new Fluent(boundArguments); this.boundOptions = new Fluent(boundOptions); }
+
+    internal bool TryArgument(string key, out object? value) => TryValue(boundArguments, key, out value);
+    internal bool TryOption(string key, out object? value) => TryValue(boundOptions, key, out value);
+    private static bool TryValue(Fluent values, string key, out object? value)
+    {
+        var missing = new object(); value = values.Value(key, missing);
+        if (!ReferenceEquals(value, missing)) return true;
+        value = null; return false;
     }
 
     public int Count => data.Count;
