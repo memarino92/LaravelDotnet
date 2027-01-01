@@ -139,6 +139,16 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
     using var batchCodec = new ManagedBatchOptionsSerializer();
     using var batchServices = new ServiceCollection().AddLaravelBatches().AddLaravelSyncQueue()
         .AddScoped<IBatchRepository>(provider => new SqliteBatchRepository(batchDatabase, serializer: batchCodec, services: provider)).BuildServiceProvider(validateScopes: true);
+    using (var queuedModelsDb = new SqliteConnection("Data Source=:memory:"))
+    {
+        queuedModelsDb.Open();
+        using (var setupModels = queuedModelsDb.CreateCommand()) { setupModels.CommandText = "CREATE TABLE packaged_models (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO packaged_models VALUES (1,'current')"; setupModels.ExecuteNonQuery(); }
+        using var modelServices = new ServiceCollection().AddLaravelSyncQueue().AddLaravelQueuedModels((_, _) => queuedModelsDb).BuildServiceProvider(validateScopes: true);
+        using var modelScope = modelServices.CreateScope();
+        var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
+        modelScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedModelCommand { Model = queuedModel });
+        if (PackagedModelCommand.Seen != "current") throw new Exception("Packaged model queue did not reload current database values.");
+    }
     using var batchScope = batchServices.CreateScope();
     var dispatchedBatch = new PendingBatch(batchScope.ServiceProvider, new object[] {
         new object[] { new PackagedBatchRuntimeCommand { Label = "first" }, new PackagedBatchRuntimeCommand { Label = "second" } },
@@ -452,6 +462,12 @@ Console.WriteLine("Verified file policies, image dimensions, encoding tables, na
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
 static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks, NamedCallbacks; }
+sealed class PackagedQueuedModel : LaravelDotnet.Database.Eloquent.Model { public override string Table => "packaged_models"; }
+sealed class PackagedModelCommand : Queueable, IShouldQueue
+{
+    public static string? Seen; public PackagedQueuedModel Model { get; set; } = null!;
+    public void Handle() => Seen = Model.GetAttribute("name")?.ToString();
+}
 [UniqueFor(30)]
 sealed class PackagedUniqueCommand : Queueable, IShouldQueue, IShouldBeUnique { public string UniqueId => "package"; public void Handle() { } }
 sealed class PackagedBatchRuntimeCommand : Queueable, IBatchable, IInteractsWithQueue, IShouldQueue

@@ -25,7 +25,7 @@ public abstract partial class Queueable
     public void DispatchNextJobInChain(IServiceProvider services)
     {
         if (Chained.Length == 0) return;
-        var next = Chained[0].Restore(); Chained = Chained[1..];
+        var next = Chained[0] is IServiceAwareQueueCommandSnapshot scoped ? scoped.Restore(services) : Chained[0].Restore(); Chained = Chained[1..];
         if (next is not Queueable options) throw new InvalidOperationException("A chained command must derive from Queueable.");
         options.Chained = Chained.ToArray(); options.OnConnection(Arr.Truthy(options.Connection) ? options.Connection : ChainConnection);
         options.OnQueue(Arr.Truthy(options.Queue) ? options.Queue : ChainQueue);

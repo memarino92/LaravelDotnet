@@ -1,0 +1,226 @@
+{
+    "reference": "Real SerializesAndRestoresModelIdentifiers with Eloquent models/collections; class names normalized to short names",
+    "remainingMethods": [
+        "testItSerializeUserOnDefaultConnection",
+        "testItSerializeUserOnDifferentConnection",
+        "testItFailsIfModelsOnMultiConnections",
+        "testItReloadsRelationships",
+        "testItReloadsRelationshipsOnlyOnce",
+        "testItReloadsNestedRelationships",
+        "testItReloadsRelationshipsForCollections",
+        "testItReloadsNestedRelationshipsForCollections",
+        "testItCanRunModelBootsAndTraitInitializations",
+        "testItCanUnserializeNestedRelationshipsWithoutPivot",
+        "testItSerializesACollectionUsingQueueableIdentifiers",
+        "testItSerializesTypedProperties",
+        "test_model_serialization_structure",
+        "test_it_respects_without_relations_attribute",
+        "test_it_respects_without_relations_attribute_applied_to_class",
+        "test_it_respects_without_relations_attribute_applied_to_parent_class",
+        "test_serialization_types_empty_custom_eloquent_collection",
+        "test_it_users_morphmap_for_serialization",
+        "test_it_users_morphmap_for_serialization_of_collection"
+    ],
+    "cases": [
+        {
+            "kind": "model",
+            "withRelations": true,
+            "output": {
+                "class": "Record",
+                "id": 2,
+                "relations": [
+                    "Child",
+                    "Parent"
+                ],
+                "connection": "jobs",
+                "collectionClass": null
+            }
+        },
+        {
+            "kind": "model",
+            "withRelations": false,
+            "output": {
+                "class": "Record",
+                "id": 2,
+                "relations": [],
+                "connection": "jobs",
+                "collectionClass": null
+            }
+        },
+        {
+            "kind": "collection",
+            "withRelations": true,
+            "output": {
+                "class": "Record",
+                "id": [
+                    2,
+                    1,
+                    2
+                ],
+                "relations": [
+                    "Parent"
+                ],
+                "connection": "jobs",
+                "collectionClass": null
+            }
+        },
+        {
+            "kind": "collection",
+            "withRelations": false,
+            "output": {
+                "class": "Record",
+                "id": [
+                    2,
+                    1,
+                    2
+                ],
+                "relations": [],
+                "connection": "jobs",
+                "collectionClass": null
+            }
+        },
+        {
+            "kind": "custom",
+            "withRelations": true,
+            "output": {
+                "class": "Record",
+                "id": [
+                    2
+                ],
+                "relations": [
+                    "Child",
+                    "Parent"
+                ],
+                "connection": "jobs",
+                "collectionClass": "CustomModels"
+            }
+        },
+        {
+            "kind": "custom",
+            "withRelations": false,
+            "output": {
+                "class": "Record",
+                "id": [
+                    2
+                ],
+                "relations": [],
+                "connection": "jobs",
+                "collectionClass": "CustomModels"
+            }
+        },
+        {
+            "kind": "empty",
+            "withRelations": true,
+            "output": {
+                "class": null,
+                "id": [],
+                "relations": [],
+                "connection": null,
+                "collectionClass": null
+            }
+        },
+        {
+            "kind": "empty",
+            "withRelations": false,
+            "output": {
+                "class": null,
+                "id": [],
+                "relations": [],
+                "connection": null,
+                "collectionClass": null
+            }
+        },
+        {
+            "kind": "types",
+            "error": "Queueing collections with multiple model types is not supported."
+        },
+        {
+            "kind": "connections",
+            "error": "Queueing collections with multiple model connections is not supported."
+        },
+        {
+            "kind": "restore-single",
+            "output": {
+                "id": 2,
+                "name": "deleted",
+                "connection": "write"
+            },
+            "error": null
+        },
+        {
+            "kind": "restore-collection",
+            "output": {
+                "0": {
+                    "id": 2,
+                    "name": "deleted",
+                    "connection": "write"
+                },
+                "2": {
+                    "id": 1,
+                    "name": "first",
+                    "connection": "write"
+                },
+                "3": {
+                    "id": 2,
+                    "name": "deleted",
+                    "connection": "write"
+                }
+            },
+            "error": null
+        },
+        {
+            "kind": "restore-missing",
+            "output": null,
+            "error": {
+                "ids": []
+            }
+        },
+        {
+            "kind": "original",
+            "source": "testItSerializesAnEmptyCollection",
+            "assertions": []
+        },
+        {
+            "kind": "original",
+            "source": "testItSerializesACollectionInCorrectOrder",
+            "assertions": [
+                [
+                    "same",
+                    "taylor@laravel.com"
+                ],
+                [
+                    "same",
+                    "mohamed@laravel.com"
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItCanUnserializeACollectionInCorrectOrderAndHandleDeletedModels",
+            "assertions": [
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "same",
+                    "3@laravel.com"
+                ],
+                [
+                    "same",
+                    "1@laravel.com"
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItCanUnserializeCustomCollection",
+            "assertions": [
+                [
+                    "instance",
+                    "ModelSerializationTestCustomUserCollection"
+                ]
+            ]
+        }
+    ]
+}

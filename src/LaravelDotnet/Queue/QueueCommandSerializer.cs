@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Queue;
 
@@ -12,22 +13,43 @@ public interface IQueueCommandSnapshot
     string Body { get; }
     object Restore();
 }
+public interface IServiceAwareQueueCommandSnapshot : IQueueCommandSnapshot { object Restore(IServiceProvider services); }
 public interface IQueueCommandSerializer { IQueueCommandSnapshot Capture(object command); }
 
 /// <summary>Captures managed command fields without calling constructors, preserving reference identity.</summary>
-public sealed class QueueCommandSerializer : IQueueCommandSerializer
+public sealed class QueueCommandSerializer(ModelIdentifierRestorer? modelRestorer = null) : IQueueCommandSerializer
 {
     public IQueueCommandSnapshot Capture(object command)
     {
         ArgumentNullException.ThrowIfNull(command);
-        var template = Copy(command);
-        return new Snapshot(template, Describe(template));
+        var identifiers = new Dictionary<FieldInfo, object?>();
+        var converter = new ModelIdentifierSerializer();
+        var withoutRelations = command.GetType().IsDefined(typeof(WithoutRelationsAttribute), true);
+        var template = Copy(command, (field, value) =>
+        {
+            var propertyName = field.Name.StartsWith('<') && field.Name.Contains('>') ? field.Name[1..field.Name.IndexOf('>')] : null;
+            var property = propertyName is null ? null : field.DeclaringType?.GetProperty(propertyName, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            var withRelations = !withoutRelations && !field.IsDefined(typeof(WithoutRelationsAttribute), true) && property?.IsDefined(typeof(WithoutRelationsAttribute), true) != true;
+            var serialized = converter.Serialize(value, withRelations);
+            if (ReferenceEquals(serialized, value)) return value;
+            identifiers[field] = serialized; return null;
+        });
+        var body = identifiers.Count == 0 ? Describe(template) : JsonSerializer.Serialize(new { format = "laraveldotnet-managed-model-command-v1", command = Describe(template), models = identifiers.Select(entry => new { owner = entry.Key.DeclaringType?.AssemblyQualifiedName, field = entry.Key.Name, identifier = Describe(entry.Value!) }).ToArray() });
+        return new Snapshot(template, body, identifiers, modelRestorer);
     }
-    private sealed class Snapshot(object template, string body) : IQueueCommandSnapshot
+    private sealed class Snapshot(object template, string body, Dictionary<FieldInfo, object?> identifiers, ModelIdentifierRestorer? restorer) : IServiceAwareQueueCommandSnapshot
     {
         public Type CommandType => template.GetType();
         public string Body => body;
-        public object Restore() => Copy(template);
+        public object Restore() => RestoreUsing(restorer);
+        public object Restore(IServiceProvider services) => RestoreUsing(services.GetService<ModelIdentifierRestorer>() ?? restorer);
+        private object RestoreUsing(ModelIdentifierRestorer? resolver)
+        {
+            var result = Copy(template);
+            if (identifiers.Count > 0 && resolver is null) throw new InvalidOperationException("Queued model restoration requires a ModelIdentifierRestorer with an application write-connection resolver.");
+            foreach (var entry in identifiers) entry.Key.SetValue(result, resolver!.Restore(entry.Value));
+            return result;
+        }
     }
     private static bool Atomic(object value) => value.GetType().IsPrimitive || value.GetType().IsEnum || value is string or decimal or DateTime or DateTimeOffset or TimeSpan or DateOnly or TimeOnly or Guid or Type or MemberInfo or System.Uri or System.Numerics.BigInteger;
     private static IEnumerable<FieldInfo> Fields(Type type)
@@ -36,7 +58,7 @@ public sealed class QueueCommandSerializer : IQueueCommandSerializer
             foreach (var field in current.GetFields(BindingFlags.DeclaredOnly | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).OrderBy(field => field.MetadataToken))
                 if (!field.IsDefined(typeof(NonSerializedAttribute), false) && !typeof(QueueJob).IsAssignableFrom(field.FieldType)) yield return field;
     }
-    private static object Copy(object value)
+    private static object Copy(object value, Func<FieldInfo, object?, object?>? rootField = null)
     {
         var copies = new Dictionary<object, object>(ReferenceEqualityComparer.Instance);
         return Clone(value)!;
@@ -45,7 +67,7 @@ public sealed class QueueCommandSerializer : IQueueCommandSerializer
             if (source is null) return null;
             if (source is IntPtr or UIntPtr or Task or Stream or WaitHandle or Thread or CancellationTokenSource or SafeHandle or IServiceProvider)
                 throw new NotSupportedException($"Runtime resource {source.GetType().FullName} cannot be captured as a queue command.");
-            if (Atomic(source)) return source;
+            if (Atomic(source) || source is Snapshot) return source;
             if (copies.TryGetValue(source, out var prior)) return prior;
             if (source is Delegate callback)
             {
@@ -67,7 +89,12 @@ public sealed class QueueCommandSerializer : IQueueCommandSerializer
                 }
             }
             var clone = RuntimeHelpers.GetUninitializedObject(source.GetType()); copies[source] = clone;
-            foreach (var field in Fields(source.GetType())) field.SetValue(clone, Clone(field.GetValue(source)));
+            foreach (var field in Fields(source.GetType()))
+            {
+                var fieldValue = field.GetValue(source);
+                if (ReferenceEquals(source, value) && rootField is not null) fieldValue = rootField(field, fieldValue);
+                field.SetValue(clone, Clone(fieldValue));
+            }
             return clone;
         }
     }
@@ -90,6 +117,7 @@ public sealed class QueueCommandSerializer : IQueueCommandSerializer
             var id = nodes.Count; ids[value] = id; nodes.Add(null);
             object data = value switch
             {
+                IQueueCommandSnapshot snapshot => new { commandType = snapshot.CommandType.AssemblyQualifiedName, snapshot.Body },
                 Delegate callback => callback.GetInvocationList().Select(entry => new { method = entry.Method.ToString(), owner = entry.Method.DeclaringType?.AssemblyQualifiedName, target = DescribeValue(entry.Target) }).ToArray(),
                 Array array => new { lengths = Enumerable.Range(0, array.Rank).Select(array.GetLength).ToArray(), lowerBounds = Enumerable.Range(0, array.Rank).Select(array.GetLowerBound).ToArray(), items = array.Cast<object?>().Select(DescribeValue).ToArray() },
                 _ => Fields(value.GetType()).Select(field => new { owner = field.DeclaringType?.AssemblyQualifiedName, field.Name, value = DescribeValue(field.GetValue(value)) }).ToArray()
