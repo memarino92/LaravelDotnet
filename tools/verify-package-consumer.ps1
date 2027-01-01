@@ -72,8 +72,9 @@ if (args.Length == 0)
     await deferredScope.ServiceProvider.GetRequiredService<HttpApplicationTermination>().TerminateAsync(200);
     if (!deferredTrace.SequenceEqual(new[] { "parent", "nested", "queued", "terminating", "request-deferred", "after-response", "application" })) throw new Exception("Packaged HTTP termination lost event, deferred callback or after-response dispatch order.");
     using var retryDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); retryDatabase.Open(); var retryTrace = new List<string>();
-    using var retryServices = new ServiceCollection().AddSingleton(retryTrace).AddLaravelDatabaseQueue(_ => retryDatabase, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedRetriedCommand>("packaged-retried-v1"))
-        .AddLaravelFailedJobs(_ => new DatabaseFailedJobProvider(retryDatabase)).BuildServiceProvider(validateScopes: true);
+    using var retryServices = new ServiceCollection().AddSingleton(retryTrace).AddLaravelBatches().AddScoped<IBatchRepository>(provider => new SqliteBatchRepository(retryDatabase, services: provider))
+        .AddLaravelDatabaseQueue(_ => retryDatabase, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedRetriedCommand>("packaged-retried-v1").RegisterJson<PackagedBatchRetriedCommand>("packaged-batch-retried-v1"))
+        .AddLaravelFailedJobs(_ => new DatabaseUuidFailedJobProvider(retryDatabase)).BuildServiceProvider(validateScopes: true);
     using var retryScope = retryServices.CreateScope(); var retryProvider = retryScope.ServiceProvider;
     var retryQueue = (DatabaseQueue)retryProvider.GetRequiredService<QueueManager>().Connection(); retryQueue.CreateRepository();
     var retryFailures = (DatabaseFailedJobProvider)retryProvider.GetRequiredService<IFailedJobProvider>(); retryFailures.CreateRepository();
@@ -85,6 +86,14 @@ if (args.Length == 0)
     if (retryDelivery.RetryUntil is not { } retryDeadline || retryDeadline <= DateTimeOffset.UtcNow.ToUnixTimeSeconds() || System.Text.Json.Nodes.JsonNode.Parse(retryDelivery.RawBody)!["attempts"]!.GetValue<int>() != 0) throw new Exception("Packaged retry metadata was not refreshed.");
     await retryProvider.GetRequiredService<Worker>().ProcessAsync("database", retryDelivery);
     if (!retryTrace.SequenceEqual(new[] { "retried" })) throw new Exception("The packaged retried command did not execute.");
+    var retryBatches = (SqliteBatchRepository)retryProvider.GetRequiredService<IBatchRepository>(); retryBatches.CreateRepository();
+    var retryBatch = retryProvider.GetRequiredService<BusDispatcher>().Batch([new PackagedBatchRetriedCommand()]).Dispatch();
+    var failedBatchDelivery = retryQueue.Pop() ?? throw new Exception("A packaged batch retry input was not queued."); var batchRetryUuid = failedBatchDelivery.Uuid!;
+    var failedBatchPayload = failedBatchDelivery.RawBody; failedBatchDelivery.Delete(); retryBatches.IncrementFailedJobs(retryBatch.Id, batchRetryUuid);
+    retryFailures.Log("database", "default", failedBatchPayload, new Exception("packaged batch failure"));
+    if (retryProvider.GetRequiredService<BatchFailedJobRetrier>().Retry(new BatchFailedJobRetryOptions { Ids = [retryBatch.Id], Isolated = true }) != 0 || retryFailures.Find(batchRetryUuid) is not null) throw new Exception("Packaged batch retry did not requeue its stored failure.");
+    await retryProvider.GetRequiredService<Worker>().ProcessAsync("database", retryQueue.Pop() ?? throw new Exception("A packaged batch retry was not delivered."));
+    if (!retryTrace.SequenceEqual(new[] { "retried", "batch-retried" }) || retryBatches.Find(retryBatch.Id)!.FailedJobIds.Length != 0) throw new Exception("Packaged batch retry lost successful delivery accounting.");
     var credentialStore = new LaravelDotnet.Cache.CacheRepository(new LaravelDotnet.Cache.ArrayCacheStore()); var credentialSource = new PackagedCredentialProvider();
     var credentialConnector = SqsConnector.ForRepositories(_ => credentialStore, (_, _) => Task.FromResult<Amazon.Runtime.AWSCredentials>(credentialSource));
     var credentialSelection = credentialConnector.ResolveCredentials(new SqsCredentialOptions { CacheEnabled = true, Region = "us-east-1" }) ?? throw new Exception("A packaged cached provider was not selected.");
@@ -854,6 +863,12 @@ sealed class PackagedSqsTrace { public string? Value; }
 sealed class PackagedDeferredCommand : IShouldQueue { public void Handle(List<string> trace) => trace.Add("queued"); }
 sealed class PackagedAfterResponseCommand : Queueable, IShouldQueue { public void Handle(List<string> trace) => trace.Add("after-response"); }
 [RetryFor(minutes: 10)] sealed class PackagedRetriedCommand : Queueable, IShouldQueue { public void Handle(List<string> trace) => trace.Add("retried"); }
+sealed class PackagedBatchRetriedCommand : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue
+{
+    public string? BatchId { get; set; } public BatchFake? FakeBatch { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore] public QueueJob? Job { get; set; }
+    public void Handle(List<string> trace) => trace.Add("batch-retried");
+}
 sealed class PackagedCredentialProvider : Amazon.Runtime.AWSCredentials
 {
     public int Calls;

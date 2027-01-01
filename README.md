@@ -85,6 +85,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [AWS credential caching](docs/aws-credential-cache.md) | Refresh windows, primary/fallback stores, SDK credential providers and distributed-cache integration |
 | [Deferred callbacks](docs/deferred-callbacks.md) | Named callbacks, scoped HTTP/job completion, filtering, nested draining and async invocation |
 | [Failed-job retries](docs/failed-job-retries.md) | Failed payload requeueing, lazy keyed groups, refreshed deadlines and provider acknowledgement |
+| [Failed batch retries](docs/failed-batch-retries.md) | Batch failure requeueing, command isolation and worker delivery accounting |
 | [Queue pausing](docs/queue-pausing.md) | Control individual/global pause signals, lifetimes and lifecycle events |
 | [Queue worker](docs/queue-worker.md) | Poll queues, execute object/named jobs and apply retry/failure policy |
 | [Pending dispatch](docs/pending-dispatch.md) | Deterministic dispatch lifetime, uniqueness, debounce and hidden queue context |
