@@ -7,7 +7,8 @@ public sealed partial class RegisteredQueueCommandCodec
 {
     private sealed record QueueableState(string? Connection, string? Queue, DelayState? Delay, bool? AfterCommit,
         string? ChainConnection, string? ChainQueue, string? MessageGroup, string UniqueLockOwner, string DebounceOwner,
-        string[] ExplicitOptions, JsonElement[] Chained, string[]? CatchCallbacks);
+        string[] ExplicitOptions, JsonElement[] Chained, string[]? CatchCallbacks, DeduplicatorState? Deduplicator);
+    private sealed record DeduplicatorState(string Name, JsonElement State);
     private sealed record DelayState(string Kind, JsonElement Value);
     private QueueableState CaptureQueueable(Queueable command, int depth, bool json) => new(command.Connection, command.Queue,
         EncodeDelay(command.Delay), command.AfterCommit, command.ChainConnection, command.ChainQueue, command.MessageGroup,
@@ -15,7 +16,14 @@ public sealed partial class RegisteredQueueCommandCodec
         {
             using var json = JsonDocument.Parse(Capture(snapshot.Restore(), depth + 1).Body);
             return json.RootElement.Clone();
-        }).ToArray(), EncodeCatchCallbacks(command.ChainCatchCallbacks, json));
+        }).ToArray(), EncodeCatchCallbacks(command.ChainCatchCallbacks, json), EncodeDeduplicator(command.Deduplicator, json && command is not IDurableQueueCallbackCommand));
+    private static DeduplicatorState? EncodeDeduplicator(Delegate? callback, bool json)
+    {
+        if (callback is null) return null;
+        if (callback.GetInvocationList().Length == 1 && callback.Target is NamedQueueDeduplicator named && callback.Method.Name == nameof(NamedQueueDeduplicator.Invoke)) return new(named.Name, named.State);
+        if (json) throw new InvalidOperationException("Durable deduplicator callbacks require QueueDeduplicators.Named or an explicit application schema.");
+        return null;
+    }
     private static string[]? EncodeCatchCallbacks(Delegate[] callbacks, bool json)
     {
         var names = new List<string>();
@@ -34,6 +42,7 @@ public sealed partial class RegisteredQueueCommandCodec
         command.ChainConnection = saved.ChainConnection; command.ChainQueue = saved.ChainQueue; command.MessageGroup = saved.MessageGroup;
         command.UniqueLockOwner = saved.UniqueLockOwner; command.DebounceOwner = saved.DebounceOwner;
         if (saved.CatchCallbacks is not null) command.ChainCatchCallbacks = saved.CatchCallbacks.Select(name => (Delegate)ChainCatchCallback.Named(name)).ToArray();
+        if (saved.Deduplicator is { } deduplicator) command.Deduplicator = QueueDeduplicators.Named(deduplicator.Name, deduplicator.State);
         command.RestoreExplicitOptions(saved.ExplicitOptions); command.Chained = saved.Chained.Select(body => Decode(body.GetRawText())).ToArray();
     }
     private static DelayState? EncodeDelay(object? value) => value is null ? null : new(value switch

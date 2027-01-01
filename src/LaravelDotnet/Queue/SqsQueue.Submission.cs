@@ -53,7 +53,7 @@ public sealed partial class SqsQueue
     }
     private sealed record PreparedMessage(object Command, object? Delay, string Payload);
     public void Bulk(IReadOnlyList<string> handlers) => Bulk(handlers, "");
-    public void Bulk(IReadOnlyList<string> handlers, object? data, string? queue = null) => Sync(async () => { await BulkPreparedAsync(handlers.Cast<object>().ToArray(), data, queue, default).ConfigureAwait(false); return true; });
+    public void Bulk(IReadOnlyList<string> handlers, object? data, object? queue = null) => Sync(async () => { await BulkPreparedAsync(handlers.Cast<object>().ToArray(), data, QueueOption.Optional(queue), default).ConfigureAwait(false); return true; });
     public void BulkCommands(IReadOnlyList<object> commands, string? queue = null) => Sync(async () => { await BulkCommandsAsync(commands, queue).ConfigureAwait(false); return true; });
     public Task BulkCommandsAsync(IReadOnlyList<object> commands, string? queue = null, CancellationToken cancellationToken = default) => BulkPreparedAsync(commands, "", queue, cancellationToken);
     private async Task BulkPreparedAsync(IReadOnlyList<object> commands, object? data, string? queue, CancellationToken cancellationToken)

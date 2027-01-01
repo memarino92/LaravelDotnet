@@ -52,6 +52,19 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
     fileFailures.Log("file", "q", "{\"uuid\":\"child-file\"}", new Exception("child-file-error")); if (!fileFailures.Forget("parent-file")) throw new Exception("Could not remove a persisted failure."); return;
 }
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
+if (args.Length == 0)
+{
+    using var sqsClient = new PackagedSqsClient();
+    using var sqsServices = new ServiceCollection().AddSingleton<PackagedSqsTrace>().AddLaravelSqsQueue(_ => sqsClient, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedSqsCommand>("packaged-sqs-v1"), prefix: "https://sqs.us-east-1.amazonaws.com/123").BuildServiceProvider(validateScopes: true);
+    sqsServices.GetRequiredService<QueueDeduplicatorRegistry>().Register("packaged-sqs-key", (_, state, payload, queue) => state.GetProperty("Value").GetString() + ":" + queue);
+    using var sqsScope = sqsServices.CreateScope(); var sqsProvider = sqsScope.ServiceProvider; var sqsManager = sqsProvider.GetRequiredService<QueueManager>();
+    sqsManager.Route<PackagedSqsCommand>("source", "sqs"); sqsManager.Forward("source", "orders.fifo", "sqs");
+    var sqsCommand = new PackagedSqsCommand { Value = "sdk-command" }; sqsCommand.WithDeduplicator(QueueDeduplicators.Named("packaged-sqs-key", new { sqsCommand.Value }));
+    var sqsId = sqsProvider.GetRequiredService<BusDispatcher>().Dispatch(sqsCommand); var sqsSent = sqsClient.Sent ?? throw new Exception("A packaged SQS command was not sent.");
+    if (!Equals(sqsId, "sqs-id") || sqsSent.QueueUrl != "https://sqs.us-east-1.amazonaws.com/123/orders.fifo" || sqsSent.MessageGroupId != "orders.fifo" || sqsSent.MessageDeduplicationId != "sdk-command:orders.fifo") throw new Exception("Packaged SQS submission lost routing, FIFO options or named callback state.");
+    var sqsJob = await sqsProvider.GetRequiredService<Worker>().RunNextJobAsync("sqs", "source", new WorkerOptions { Sleep = 0 });
+    if (sqsJob is not SqsJob || !sqsJob.IsDeleted || sqsJob.HasFailed || sqsClient.Deleted != 1 || sqsProvider.GetRequiredService<PackagedSqsTrace>().Value != "sdk-command") throw new Exception("Packaged SQS worker execution failed.");
+}
 {
     using var nullTransportServices = new ServiceCollection().AddLaravelQueues(options => options.DefaultConnection = "null").BuildServiceProvider(validateScopes: true);
     using var nullTransportScope = nullTransportServices.CreateScope(); var nullTransportProvider = nullTransportScope.ServiceProvider; var nullTransportManager = nullTransportProvider.GetRequiredService<QueueManager>();
@@ -799,6 +812,15 @@ sealed class PackagedListenerScope { public string Id { get; } = Guid.NewGuid().
     private async Task HandleAsync(PackagedListenerEvent message) { await Task.Yield(); if (Job is null) throw new Exception("Queued listener lost its job context."); Observed = scope.Id + ":" + message.Value; }
 }
 sealed class PackagedDiscardedCommand(Stream resource) : IShouldQueue { public Stream Resource { get; } = resource; public bool ShouldBeEncrypted => throw new Exception("A discarded command option was read."); public void Handle() => throw new Exception("A discarded command executed."); }
+sealed class PackagedSqsTrace { public string? Value; }
+sealed class PackagedSqsCommand : Queueable, IShouldQueue { public string Value { get; set; } = ""; public void Handle(PackagedSqsTrace trace) => trace.Value = Value; }
+sealed class PackagedSqsClient() : Amazon.SQS.AmazonSQSClient("foo", "bar", new Amazon.SQS.AmazonSQSConfig { ServiceURL = "http://sqs.invalid", AuthenticationRegion = "us-east-1" })
+{
+    public Amazon.SQS.Model.SendMessageRequest? Sent; public int Deleted;
+    public override Task<Amazon.SQS.Model.SendMessageResponse> SendMessageAsync(Amazon.SQS.Model.SendMessageRequest request, CancellationToken cancellationToken = default) { Sent = request; return Task.FromResult(new Amazon.SQS.Model.SendMessageResponse { MessageId = "sqs-id" }); }
+    public override Task<Amazon.SQS.Model.ReceiveMessageResponse> ReceiveMessageAsync(Amazon.SQS.Model.ReceiveMessageRequest request, CancellationToken cancellationToken = default) => Task.FromResult(new Amazon.SQS.Model.ReceiveMessageResponse { Messages = [new Amazon.SQS.Model.Message { Body = Sent!.MessageBody, MessageId = "sqs-id", ReceiptHandle = "receipt", Attributes = new Dictionary<string, string> { ["ApproximateReceiveCount"] = "1" } }] });
+    public override Task<Amazon.SQS.Model.DeleteMessageResponse> DeleteMessageAsync(Amazon.SQS.Model.DeleteMessageRequest request, CancellationToken cancellationToken = default) { if (request.ReceiptHandle != "receipt") throw new Exception("SQS receipt changed."); Deleted++; return Task.FromResult(new Amazon.SQS.Model.DeleteMessageResponse()); }
+}
 [RetryFor(seconds: 30, minutes: 1)] sealed class PackagedRetryCommand { public static bool Ran; public void Handle() => Ran = true; }
 sealed class PackagedRetryClock : TimeProvider { public DateTimeOffset Now = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero); public override DateTimeOffset GetUtcNow() => Now; }
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
