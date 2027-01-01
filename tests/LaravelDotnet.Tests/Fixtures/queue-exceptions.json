@@ -1,0 +1,69 @@
+{
+    "reference": "Both original QueueExceptionTest methods run unchanged, exercising genuine Laravel factories and strict message/job-identity assertions. Job normalization happens only after those assertions pass. Four native production observations additionally record factory subtype preservation and timeout/max-attempts family relationships, including subclasses. No backend Redis connection is created.",
+    "cases": [
+        {
+            "source": "test_it_can_create_timeout_exception_for_job",
+            "assertions": [
+                [
+                    "same",
+                    "App\\Jobs\\UnderlyingJob has timed out."
+                ],
+                [
+                    "same",
+                    {
+                        "jobName": "App\\Jobs\\UnderlyingJob"
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "test_it_can_create_max_attempts_exception_for_job",
+            "assertions": [
+                [
+                    "same",
+                    "App\\Jobs\\UnderlyingJob has been attempted too many times."
+                ],
+                [
+                    "same",
+                    {
+                        "jobName": "App\\Jobs\\UnderlyingJob"
+                    }
+                ]
+            ]
+        }
+    ],
+    "policies": [
+        {
+            "kind": "max",
+            "class": "MaxAttemptsExceededException",
+            "message": "App\\Jobs\\UnderlyingJob has been attempted too many times.",
+            "sameJob": true,
+            "maxFamily": true,
+            "timeoutFamily": false
+        },
+        {
+            "kind": "timeout",
+            "class": "TimeoutExceededException",
+            "message": "App\\Jobs\\UnderlyingJob has timed out.",
+            "sameJob": true,
+            "maxFamily": true,
+            "timeoutFamily": true
+        },
+        {
+            "kind": "customMax",
+            "class": "NativeCustomMax",
+            "message": "App\\Jobs\\UnderlyingJob has been attempted too many times.",
+            "sameJob": true,
+            "maxFamily": true,
+            "timeoutFamily": false
+        },
+        {
+            "kind": "customTimeout",
+            "class": "NativeCustomTimeout",
+            "message": "App\\Jobs\\UnderlyingJob has timed out.",
+            "sameJob": true,
+            "maxFamily": true,
+            "timeoutFamily": true
+        }
+    ]
+}
