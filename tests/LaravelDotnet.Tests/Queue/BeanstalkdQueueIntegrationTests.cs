@@ -7,6 +7,7 @@ using Xunit;
 
 namespace LaravelDotnet.Tests.Queue;
 
+[Trait("RequiresBeanstalkd", "true")]
 public sealed class BeanstalkdQueueIntegrationTests
 {
     [Fact]
