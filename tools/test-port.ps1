@@ -5,6 +5,7 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 . (Join-Path $PSScriptRoot 'redis-test-runtime.ps1')
 . (Join-Path $PSScriptRoot 'beanstalkd-test-runtime.ps1')
+. (Join-Path $PSScriptRoot 'test-result-verification.ps1')
 $runtime = $null; $cluster = $null; $beanstalkd = $null; $results = $null
 $previousBeanstalkd = $env:LARAVELDOTNET_BEANSTALKD_ENDPOINT
 $previousEndpoint = $env:LARAVELDOTNET_REDIS_ENDPOINT; $previousCluster = $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS
@@ -40,6 +41,7 @@ try {
         ./tools/fixtures.ps1 -Suite console-ascii-data -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
+    ./tools/test-test-result-verification.ps1
     python ./tools/generate-parameterized-rule-builders.py --check
     python ./tools/generate-macro-hosts.py --check
     python ./tools/generate-stringable.py --check
@@ -68,10 +70,8 @@ try {
         $built = $true
         $report = Join-Path $results "$($partition.Name).trx"
         if (!(Test-Path -LiteralPath $report)) { throw "The $($partition.Name) test partition produced no verification report." }
-        [xml]$document = Get-Content -LiteralPath $report -Raw
-        $summary = $document.TestRun.ResultSummary
-        if (!$summary -or [int]$summary.Counters.executed -le 0 -or [int]$summary.Counters.failed -ne 0 -or $summary.outcome -ne 'Completed' -or
-            @($summary.RunInfos.RunInfo | Where-Object { $_.outcome -eq 'Error' }).Count) { throw "Test verification did not complete successfully: $report" }
+        $verification = Assert-LaravelTestReport -Path $report
+        Write-Output "Verified $($verification.Passed) passed results in the $($partition.Name) partition without loading the report into memory."
     }
     if (@(Get-ChildItem -LiteralPath $results -Filter '*.trx' -File).Count -ne $partitions.Count) { throw 'Test partitions did not produce exactly one verification report each.' }
     if ($VerifyPackage) { ./tools/verify-package.ps1 -Profile $Profile }
