@@ -4,11 +4,6 @@
         "testItSerializeUserOnDefaultConnection",
         "testItSerializeUserOnDifferentConnection",
         "testItFailsIfModelsOnMultiConnections",
-        "testItReloadsRelationships",
-        "testItReloadsRelationshipsOnlyOnce",
-        "testItReloadsNestedRelationships",
-        "testItReloadsRelationshipsForCollections",
-        "testItReloadsNestedRelationshipsForCollections",
         "testItCanRunModelBootsAndTraitInitializations",
         "testItCanUnserializeNestedRelationshipsWithoutPivot",
         "test_model_serialization_structure",
@@ -328,6 +323,227 @@
                 [
                     "instance",
                     "Collection"
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItReloadsRelationships",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "line": {
+                            "id": 1,
+                            "order_id": 1,
+                            "product_id": 1
+                        },
+                        "lines": [
+                            {
+                                "id": 1,
+                                "order_id": 1,
+                                "product_id": 1
+                            },
+                            {
+                                "id": 2,
+                                "order_id": 1,
+                                "product_id": 2
+                            }
+                        ],
+                        "products": [
+                            {
+                                "id": 1,
+                                "pivot": {
+                                    "order_id": 1,
+                                    "product_id": 1
+                                }
+                            },
+                            {
+                                "id": 2,
+                                "pivot": {
+                                    "order_id": 1,
+                                    "product_id": 2
+                                }
+                            }
+                        ]
+                    }
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItReloadsRelationshipsOnlyOnce",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "line": {
+                            "id": 1,
+                            "order_id": 1,
+                            "product_id": 1
+                        },
+                        "lines": [
+                            {
+                                "id": 1,
+                                "order_id": 1,
+                                "product_id": 1
+                            },
+                            {
+                                "id": 2,
+                                "order_id": 1,
+                                "product_id": 2
+                            }
+                        ],
+                        "products": [
+                            {
+                                "id": 1,
+                                "pivot": {
+                                    "order_id": 1,
+                                    "product_id": 1
+                                }
+                            },
+                            {
+                                "id": 2,
+                                "pivot": {
+                                    "order_id": 1,
+                                    "product_id": 2
+                                }
+                            }
+                        ]
+                    }
+                ],
+                [
+                    "queries",
+                    4
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItReloadsNestedRelationships",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "line": {
+                            "id": 1,
+                            "order_id": 1,
+                            "product_id": 1,
+                            "product": {
+                                "id": 1
+                            }
+                        },
+                        "lines": [
+                            {
+                                "id": 1,
+                                "order_id": 1,
+                                "product_id": 1,
+                                "product": {
+                                    "id": 1
+                                }
+                            },
+                            {
+                                "id": 2,
+                                "order_id": 1,
+                                "product_id": 2,
+                                "product": {
+                                    "id": 2
+                                }
+                            }
+                        ],
+                        "products": [
+                            {
+                                "id": 1,
+                                "pivot": {
+                                    "order_id": 1,
+                                    "product_id": 1
+                                }
+                            },
+                            {
+                                "id": 2,
+                                "pivot": {
+                                    "order_id": 1,
+                                    "product_id": 2
+                                }
+                            }
+                        ]
+                    }
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItReloadsRelationshipsForCollections",
+            "assertions": [
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "original",
+            "source": "testItReloadsNestedRelationshipsForCollections",
+            "assertions": [
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
                 ],
                 [
                     "true",
