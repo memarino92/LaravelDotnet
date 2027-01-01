@@ -139,7 +139,7 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
     using var batchCodec = new ManagedBatchOptionsSerializer();
     using var batchServices = new ServiceCollection().AddLaravelBatches().AddLaravelSyncQueue()
         .AddScoped<IBatchRepository>(provider => new SqliteBatchRepository(batchDatabase, serializer: batchCodec, services: provider)).BuildServiceProvider(validateScopes: true);
-    using (var queuedModelsDb = new SqliteConnection("Data Source=:memory:"))
+    using (var queuedModelsDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"))
     {
         queuedModelsDb.Open();
         using (var setupModels = queuedModelsDb.CreateCommand()) { setupModels.CommandText = "CREATE TABLE packaged_models (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO packaged_models VALUES (1,'current')"; setupModels.ExecuteNonQuery(); }
