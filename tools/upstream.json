@@ -3009,6 +3009,20 @@
         "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec"
       }
     },
+    "queue-work-command": {
+      "reference": true,
+      "exporter": "export-queue-work-command.php",
+      "files": {
+        "tests/Integration/Queue/WorkCommandTest.php": "1b37f5b9077ce4fb80916520dc23d7599e93050aee3479c559f40caf7da683b7",
+        "src/Illuminate/Queue/Console/WorkCommand.php": "5fada6844726530c12479ecb89f1e3192117595fcc12e74ab22a1a325f7e001b"
+      },
+      "installedFiles": {
+        "illuminate/queue/Console/WorkCommand.php": "5fada6844726530c12479ecb89f1e3192117595fcc12e74ab22a1a325f7e001b",
+        "illuminate/queue/Worker.php": "e8c0d16e6efa93021d3fd34700b2c9ab65d22b3340a2b20d22be5ef398fd6090",
+        "illuminate/queue/WorkerOptions.php": "bad895366d2354d7935cfca0a50041624ceae3c533e318221f485d331202e2b8",
+        "illuminate/console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d"
+      }
+    },
     "worker-signals": {
       "reference": true,
       "exporter": "export-worker-signals.php",

@@ -1,0 +1,363 @@
+{
+    "reference": "Ten observations execute the pinned production WorkCommand constructor, Symfony option binding, getQueue, runWorker and gatherWorkerOptions. A worker boundary records polling-mode dispatch and verifies name/options/cache configuration; daemon returns a controlled exit status and one-job polling returns native null. These observations do not execute jobs, console output or the original integration test methods. All original integration methods remain explicitly inventoried for later replay.",
+    "remainingMethods": [
+        "testRunningOneJob",
+        "testRunTimestampOutputWithDefaultAppTimezone",
+        "testRunTimestampOutputWithDifferentLogTimezone",
+        "testRunTimestampOutputWithSameAppDefaultAndQueueLogDefault",
+        "testDaemon",
+        "testWorkerDoesNotFlushStickyConnectionsByDefault",
+        "testWorkerCanFlushStickyConnections",
+        "testMemoryExceeded",
+        "testMaxJobsExceeded",
+        "testMaxTimeExceeded",
+        "testMemoryExitCode",
+        "testDisableLastRestartCheck",
+        "testDisablePauseQueueCheck",
+        "testFailedJobListenerOnlyRunsOnce",
+        "testReleasedJobIsWrittenAsReleased",
+        "testManuallyFailedJobIsOnlyWrittenAsFailed",
+        "testStopReasonIsWritten",
+        "testStopReasonIsWrittenAsJson",
+        "testPausedQueueStatusIsWrittenAsJson"
+    ],
+    "cases": [
+        {
+            "name": "defaults",
+            "input": {},
+            "settings": {},
+            "queue": "default",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "default",
+                    "name": "default",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "default",
+                        "backoff": "0",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "configured-queue",
+            "input": {},
+            "settings": {
+                "queue": "configured"
+            },
+            "queue": "configured",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "configured",
+                    "name": "default",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "default",
+                        "backoff": "0",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "explicit-queues",
+            "input": {
+                "--queue": "high,default"
+            },
+            "settings": {
+                "queue": "configured"
+            },
+            "queue": "high,default",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "high,default",
+                    "name": "default",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "default",
+                        "backoff": "0",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "false-like-zero-queue",
+            "input": {
+                "--queue": "0"
+            },
+            "settings": {
+                "queue": "configured"
+            },
+            "queue": "configured",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "configured",
+                    "name": "default",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "default",
+                        "backoff": "0",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "empty-queue",
+            "input": {
+                "--queue": ""
+            },
+            "settings": {
+                "queue": "configured"
+            },
+            "queue": "configured",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "configured",
+                    "name": "default",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "default",
+                        "backoff": "0",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "once",
+            "input": {
+                "--once": true,
+                "--name": "one-job"
+            },
+            "settings": {},
+            "queue": "default",
+            "status": null,
+            "calls": [
+                {
+                    "method": "runNextJob",
+                    "connection": "database",
+                    "queue": "default",
+                    "name": "one-job",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "one-job",
+                        "backoff": "0",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "deprecated-daemon",
+            "input": {
+                "--daemon": true
+            },
+            "settings": {},
+            "queue": "default",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "default",
+                    "name": "default",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "default",
+                        "backoff": "0",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "deprecated-delay",
+            "input": {
+                "--backoff": "3",
+                "--delay": "7"
+            },
+            "settings": {},
+            "queue": "default",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "default",
+                    "name": "default",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "default",
+                        "backoff": "7",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "backoff-list",
+            "input": {
+                "--backoff": "2,10,30"
+            },
+            "settings": {},
+            "queue": "default",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "default",
+                    "name": "default",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "default",
+                        "backoff": "2,10,30",
+                        "memory": "128",
+                        "timeout": "60",
+                        "sleep": "3",
+                        "rest": "0",
+                        "maxTries": "1",
+                        "force": false,
+                        "stopWhenEmpty": false,
+                        "stopWhenEmptyFor": "0",
+                        "maxJobs": "0",
+                        "maxTime": "0"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "all-options",
+            "input": {
+                "--name": "custom",
+                "--backoff": "9",
+                "--memory": "25%",
+                "--timeout": "13",
+                "--sleep": "2",
+                "--tries": "5",
+                "--force": true,
+                "--stop-when-empty": true,
+                "--max-jobs": "7",
+                "--max-time": "11",
+                "--rest": "4",
+                "--stop-when-empty-for": "6"
+            },
+            "settings": {},
+            "queue": "default",
+            "status": 12,
+            "calls": [
+                {
+                    "method": "daemon",
+                    "connection": "database",
+                    "queue": "default",
+                    "name": "custom",
+                    "cacheSame": true,
+                    "options": {
+                        "name": "custom",
+                        "backoff": "9",
+                        "memory": "25%",
+                        "timeout": "13",
+                        "sleep": "2",
+                        "rest": "4",
+                        "maxTries": "5",
+                        "force": true,
+                        "stopWhenEmpty": true,
+                        "stopWhenEmptyFor": "6",
+                        "maxJobs": "7",
+                        "maxTime": "11"
+                    }
+                }
+            ]
+        }
+    ]
+}
