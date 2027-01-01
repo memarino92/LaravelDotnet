@@ -2,10 +2,6 @@
     "reference": "Original database queue inspection tests with native SQLite",
     "remainingMethods": [
         "testPushProperlyPushesJobOntoDatabase",
-        "testPushIncludesBatchIdInPayloadForBatchableJob",
-        "testPushUsesPropertiesDeclaredOnChildClassOverInheritedAttributes",
-        "testPushStillUsesAttributesDeclaredOnSameClassOverDefaultProperties",
-        "testDelayAttributeIsRespectedWhenBulkPushing",
         "testBulkDefersAfterCommitJobsUntilTheTransactionCommits"
     ],
     "cases": [
@@ -169,6 +165,73 @@
             ]
         },
         {
+            "source": "testPushIncludesBatchIdInPayloadForBatchableJob",
+            "assertions": [
+                [
+                    "same",
+                    "test-batch-id"
+                ]
+            ]
+        },
+        {
+            "source": "testPushUsesPropertiesDeclaredOnChildClassOverInheritedAttributes",
+            "assertions": [
+                [
+                    "same",
+                    1700
+                ],
+                [
+                    "same",
+                    7
+                ],
+                [
+                    "same",
+                    "13"
+                ],
+                [
+                    "same",
+                    11
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ]
+            ]
+        },
+        {
+            "source": "testPushStillUsesAttributesDeclaredOnSameClassOverDefaultProperties",
+            "assertions": [
+                [
+                    "same",
+                    40
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    "9"
+                ],
+                [
+                    "same",
+                    3
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
             "source": "testBulkBatchPushesOntoDatabase",
             "assertions": [
                 [
@@ -242,6 +305,19 @@
                 [
                     "equal",
                     1767225600
+                ],
+                [
+                    "equal",
+                    1767225600
+                ]
+            ]
+        },
+        {
+            "source": "testDelayAttributeIsRespectedWhenBulkPushing",
+            "assertions": [
+                [
+                    "equal",
+                    1767225615
                 ],
                 [
                     "equal",

@@ -7,6 +7,8 @@ foreach($manifest['fixtures']['database-queue-inspection']['installedFiles']as$f
 class Assertions {
  public function assertIsArray($actual){if(!is_array($actual))throw new \RuntimeException('Original array assertion failed.');$GLOBALS['assertions'][]=['array',true];}
  public function assertCount($expected,$actual){if(count($actual)!==$expected)throw new \RuntimeException('Original count assertion failed.');$GLOBALS['assertions'][]=['count',count($actual)];}
+ public function assertTrue($actual){if($actual!==true)throw new \RuntimeException('Original true assertion failed.');$GLOBALS['assertions'][]=['true',true];}
+ public function assertFalse($actual){if($actual!==false)throw new \RuntimeException('Original false assertion failed.');$GLOBALS['assertions'][]=['false',false];}
  public function assertSame($expected,$actual){if($expected!==$actual)throw new \RuntimeException('Original assertSame failed.');$GLOBALS['assertions'][]=['same',$actual];}
  public function assertEquals($expected,$actual,$message=''){if($expected!=$actual)throw new \RuntimeException('Original assertEquals failed. '.$message);$GLOBALS['assertions'][]=['equal',$actual];}
  public function assertNull($actual){if($actual!==null)throw new \RuntimeException('Original assertNull failed.');$GLOBALS['assertions'][]=['null',true];}
@@ -17,7 +19,7 @@ class Assertions {
 }
 class_alias(Assertions::class,'PHPUnit\Framework\TestCase');
 require $argv[1].'/QueueDatabaseQueueIntegrationTest.php';
-$selected=['testCustomPayloadIsExposedOnInspectedJob','testJobPayloadIsAvailableOnEvents','testDelayedPushProperlyPushesJobOntoDatabase','testBulkBatchPushesOntoDatabase','testAvailableAndUnReservedJobsArePopped','testPoppedJobsIncrementAttempts','testJobIsNotFailedWhenReservingItThrowsAConcurrencyError','testJobIsFailedWhenReservingItThrowsAnotherError','testThatQueueCanBeCleared','testUnavailableJobsAreNotPopped','testThatReservedAndExpiredJobsArePopped','testThatReservedJobsAreNotPopped','testPendingJobs','testDelayedJobs','testReservedJobs','testAllPendingJobs','testAllDelayedJobs','testAllReservedJobs','testTotalSize','testTotalPendingSize','testTotalDelayedSize','testTotalReservedSize'];
+$selected=['testPushIncludesBatchIdInPayloadForBatchableJob','testPushUsesPropertiesDeclaredOnChildClassOverInheritedAttributes','testPushStillUsesAttributesDeclaredOnSameClassOverDefaultProperties','testDelayAttributeIsRespectedWhenBulkPushing','testCustomPayloadIsExposedOnInspectedJob','testJobPayloadIsAvailableOnEvents','testDelayedPushProperlyPushesJobOntoDatabase','testBulkBatchPushesOntoDatabase','testAvailableAndUnReservedJobsArePopped','testPoppedJobsIncrementAttempts','testJobIsNotFailedWhenReservingItThrowsAConcurrencyError','testJobIsFailedWhenReservingItThrowsAnotherError','testThatQueueCanBeCleared','testUnavailableJobsAreNotPopped','testThatReservedAndExpiredJobsArePopped','testThatReservedJobsAreNotPopped','testPendingJobs','testDelayedJobs','testReservedJobs','testAllPendingJobs','testAllDelayedJobs','testAllReservedJobs','testTotalSize','testTotalPendingSize','testTotalDelayedSize','testTotalReservedSize'];
 $cases=[];$remaining=[];$class=\Illuminate\Tests\Queue\QueueDatabaseQueueIntegrationTest::class;
 foreach(get_class_methods($class)as$method){
  if(!str_starts_with($method,'test'))continue;
