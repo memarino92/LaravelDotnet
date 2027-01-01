@@ -1,0 +1,236 @@
+{
+    "reference": "Original database queue inspection tests with native SQLite",
+    "remainingMethods": [
+        "testAvailableAndUnReservedJobsArePopped",
+        "testPoppedJobsIncrementAttempts",
+        "testJobIsNotFailedWhenReservingItThrowsAConcurrencyError",
+        "testJobIsFailedWhenReservingItThrowsAnotherError",
+        "testThatQueueCanBeCleared",
+        "testUnavailableJobsAreNotPopped",
+        "testThatReservedAndExpiredJobsArePopped",
+        "testThatReservedJobsAreNotPopped",
+        "testCustomPayloadIsExposedOnInspectedJob",
+        "testJobPayloadIsAvailableOnEvents",
+        "testPushProperlyPushesJobOntoDatabase",
+        "testDelayedPushProperlyPushesJobOntoDatabase",
+        "testPushIncludesBatchIdInPayloadForBatchableJob",
+        "testPushUsesPropertiesDeclaredOnChildClassOverInheritedAttributes",
+        "testPushStillUsesAttributesDeclaredOnSameClassOverDefaultProperties",
+        "testBulkBatchPushesOntoDatabase",
+        "testDelayAttributeIsRespectedWhenBulkPushing",
+        "testBulkDefersAfterCommitJobsUntilTheTransactionCommits"
+    ],
+    "cases": [
+        {
+            "source": "testPendingJobs",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "default-pending"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "emails-pending"
+                    ]
+                ],
+                [
+                    "inspected",
+                    true
+                ],
+                [
+                    "same",
+                    "default-pending-uuid"
+                ],
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    "default"
+                ],
+                [
+                    "same",
+                    1000000
+                ]
+            ]
+        },
+        {
+            "source": "testDelayedJobs",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "default-delayed"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "emails-delayed"
+                    ]
+                ],
+                [
+                    "inspected",
+                    true
+                ],
+                [
+                    "same",
+                    "default-delayed-uuid"
+                ],
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    "default"
+                ],
+                [
+                    "same",
+                    1000000
+                ]
+            ]
+        },
+        {
+            "source": "testReservedJobs",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "default-reserved"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "emails-reserved"
+                    ]
+                ],
+                [
+                    "inspected",
+                    true
+                ],
+                [
+                    "same",
+                    "default-reserved-uuid"
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    "default"
+                ],
+                [
+                    "same",
+                    1000000
+                ]
+            ]
+        },
+        {
+            "source": "testAllPendingJobs",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "default-pending",
+                        "emails-pending"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "default",
+                        "emails"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testAllDelayedJobs",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "default-delayed",
+                        "emails-delayed"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "default",
+                        "emails"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testAllReservedJobs",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "default-reserved",
+                        "emails-reserved"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "default",
+                        "emails"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        1,
+                        2
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testTotalSize",
+            "assertions": [
+                [
+                    "same",
+                    6
+                ]
+            ]
+        },
+        {
+            "source": "testTotalPendingSize",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ]
+            ]
+        },
+        {
+            "source": "testTotalDelayedSize",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ]
+            ]
+        },
+        {
+            "source": "testTotalReservedSize",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ]
+            ]
+        }
+    ]
+}

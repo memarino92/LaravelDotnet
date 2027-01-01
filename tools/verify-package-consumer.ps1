@@ -154,6 +154,9 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         var restoredPivot = ((PackagedPivotCommand)pivotSnapshot.Restore()).Pivot;
         if (restoredPivot.GetQueueableId()?.ToString() != "project_id:1:user_id:2" || !restoredPivot.Save(queuedModelsDb)) throw new Exception("Packaged composite pivot restoration failed.");
         var failedJobs = new LaravelDotnet.Queue.Failed.DatabaseUuidFailedJobProvider(queuedModelsDb); failedJobs.CreateRepository();
+        var databaseQueue = new LaravelDotnet.Queue.DatabaseQueue(queuedModelsDb); databaseQueue.CreateRepository();
+        databaseQueue.GetTable().Insert(queuedModelsDb, new Dictionary<string, object?> { ["queue"] = "default", ["payload"] = "{\"uuid\":\"package-job\",\"displayName\":\"PackageJob\"}", ["attempts"] = 0, ["reserved_at"] = null, ["available_at"] = 0, ["created_at"] = 0 });
+        if (databaseQueue.PendingSize() != 1 || databaseQueue.TotalSize() != 1 || databaseQueue.PendingJobs().Single().Uuid != "package-job") throw new Exception("Packaged database queue inspection failed.");
         var failedId = failedJobs.Log("sync", "sync", "{\"uuid\":\"packaged-failure\"}", new InvalidOperationException("package failure"));
         if (!Equals(failedId, "packaged-failure") || failedJobs.Find(failedId)?.Queue != "sync" || failedJobs.Count() != 1 || !failedJobs.Forget(failedId) || failedJobs.Count() != 0) throw new Exception("Packaged failed-job storage lost UUID persistence or deletion.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
