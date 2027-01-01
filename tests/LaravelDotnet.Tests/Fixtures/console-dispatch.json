@@ -1,0 +1,926 @@
+{
+    "reference": "Actual pinned Laravel Application::call through Symfony Application::run/doRun. Help/version detection, aliases, separators, option ordering and lazy constructor failures are observed with fresh application/container instances.",
+    "executions": [
+        {
+            "kind": "line",
+            "input": "dispatch",
+            "status": 9,
+            "error": null,
+            "output": "handled:(null)\n",
+            "runs": 1,
+            "constructed": 0,
+            "arguments": {
+                "command": "dispatch",
+                "name": null
+            },
+            "options": {
+                "flag": false,
+                "value": null,
+                "help": false,
+                "silent": false,
+                "quiet": false,
+                "verbose": false,
+                "version": false,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "line",
+            "input": "dispatch-alias target",
+            "status": 9,
+            "error": null,
+            "output": "handled:target\n",
+            "runs": 1,
+            "constructed": 0,
+            "arguments": {
+                "command": "dispatch",
+                "name": "target"
+            },
+            "options": {
+                "flag": false,
+                "value": null,
+                "help": false,
+                "silent": false,
+                "quiet": false,
+                "verbose": false,
+                "version": false,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --version",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch-alias --version",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "-V dispatch",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --version --help",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help --version",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --version=bad",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch -Vextra",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch target extra --unknown --version",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --version --quiet",
+            "status": 0,
+            "error": null,
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --version --silent",
+            "status": 0,
+            "error": null,
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch-alias --help",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "-h dispatch",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch target --help",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help --format=json",
+            "status": 0,
+            "error": null,
+            "output": "{\"name\":\"dispatch\",\"description\":\"Run a tracked command\",\"usage\":[\"dispatch [--flag] [--value [VALUE]] [--] [<name>]\",\"dispatch-alias\"],\"help\":\"Tracks execution of dispatch.\",\"definition\":{\"arguments\":{\"name\":{\"name\":\"name\",\"is_required\":false,\"is_array\":false,\"description\":\"\",\"default\":null}},\"options\":{\"flag\":{\"name\":\"--flag\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"\",\"default\":false},\"value\":{\"name\":\"--value\",\"shortcut\":\"\",\"accept_value\":true,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"\",\"default\":null},\"help\":{\"name\":\"--help\",\"shortcut\":\"-h\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display help for the given command. When no command is given display help for the <info>list<\\/info> command\",\"default\":false},\"silent\":{\"name\":\"--silent\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not output any message\",\"default\":false},\"quiet\":{\"name\":\"--quiet\",\"shortcut\":\"-q\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Only errors are displayed. All other output is suppressed\",\"default\":false},\"verbose\":{\"name\":\"--verbose\",\"shortcut\":\"-v|-vv|-vvv\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\",\"default\":false},\"version\":{\"name\":\"--version\",\"shortcut\":\"-V\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display this application version\",\"default\":false},\"ansi\":{\"name\":\"--ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Force (or disable --no-ansi) ANSI output\",\"default\":null},\"no-ansi\":{\"name\":\"--no-ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Negate the \\\"--ansi\\\" option\",\"default\":null},\"no-interaction\":{\"name\":\"--no-interaction\",\"shortcut\":\"-n\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not ask any interactive question\",\"default\":false},\"env\":{\"name\":\"--env\",\"shortcut\":\"\",\"accept_value\":true,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"The environment the command should run under\",\"default\":null}}},\"hidden\":false}",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help --format=bad",
+            "status": null,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Unsupported format \"bad\".",
+                "cause": "Unsupported format \"bad\"."
+            },
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help=false",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch -hello",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch -qh",
+            "status": 9,
+            "error": null,
+            "output": "",
+            "runs": 1,
+            "constructed": 0,
+            "arguments": {
+                "command": "dispatch",
+                "name": null
+            },
+            "options": {
+                "flag": false,
+                "value": null,
+                "help": true,
+                "silent": false,
+                "quiet": true,
+                "verbose": false,
+                "version": false,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "line",
+            "input": "dispatch -hq",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help --quiet",
+            "status": 0,
+            "error": null,
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help --silent",
+            "status": 0,
+            "error": null,
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch -- --help",
+            "status": 9,
+            "error": null,
+            "output": "handled:--help\n",
+            "runs": 1,
+            "constructed": 0,
+            "arguments": {
+                "command": "dispatch",
+                "name": "--help"
+            },
+            "options": {
+                "flag": false,
+                "value": null,
+                "help": false,
+                "silent": false,
+                "quiet": false,
+                "verbose": false,
+                "version": false,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "line",
+            "input": "dispatch -- --version",
+            "status": 9,
+            "error": null,
+            "output": "handled:--version\n",
+            "runs": 1,
+            "constructed": 0,
+            "arguments": {
+                "command": "dispatch",
+                "name": "--version"
+            },
+            "options": {
+                "flag": false,
+                "value": null,
+                "help": false,
+                "silent": false,
+                "quiet": false,
+                "verbose": false,
+                "version": false,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help -- --format=json",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "broken --version",
+            "status": null,
+            "error": {
+                "type": "EntryNotFoundException",
+                "message": "LaravelDotnetReference\\BrokenDispatchCommand",
+                "cause": "broken constructor"
+            },
+            "output": "",
+            "runs": 0,
+            "constructed": 1,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "broken --help",
+            "status": null,
+            "error": {
+                "type": "EntryNotFoundException",
+                "message": "LaravelDotnetReference\\BrokenDispatchCommand",
+                "cause": "broken constructor"
+            },
+            "output": "",
+            "runs": 0,
+            "constructed": 1,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "broken",
+            "status": null,
+            "error": {
+                "type": "EntryNotFoundException",
+                "message": "LaravelDotnetReference\\BrokenDispatchCommand",
+                "cause": "broken constructor"
+            },
+            "output": "",
+            "runs": 0,
+            "constructed": 1,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "missing --version",
+            "status": null,
+            "error": {
+                "type": "CommandNotFoundException",
+                "message": "The command \"missing\" does not exist.",
+                "cause": "The command \"missing\" does not exist."
+            },
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --version -- --quiet",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --quiet -- --version",
+            "status": 9,
+            "error": null,
+            "output": "",
+            "runs": 1,
+            "constructed": 0,
+            "arguments": {
+                "command": "dispatch",
+                "name": "--version"
+            },
+            "options": {
+                "flag": false,
+                "value": null,
+                "help": false,
+                "silent": false,
+                "quiet": true,
+                "verbose": false,
+                "version": false,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "line",
+            "input": "dispatch --help -- --version",
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "lazy --version",
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 1,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "lazy --help",
+            "status": 0,
+            "error": null,
+            "output": "Usage:\n  lazy\n\nOptions:\n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n",
+            "runs": 0,
+            "constructed": 1,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "line",
+            "input": "lazy",
+            "status": 0,
+            "error": null,
+            "output": "",
+            "runs": 1,
+            "constructed": 1,
+            "arguments": {
+                "command": "lazy"
+            },
+            "options": {
+                "help": false,
+                "silent": false,
+                "quiet": false,
+                "verbose": false,
+                "version": false,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--version": true
+            },
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--version": false
+            },
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--version": null
+            },
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--version": "0"
+            },
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--version": "bad"
+            },
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--version": true,
+                "--help": true
+            },
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--version": false,
+                "--quiet": false
+            },
+            "status": 0,
+            "error": null,
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--help": true
+            },
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--help": false
+            },
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--help": null
+            },
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--help": "0"
+            },
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--help": true,
+                "--quiet": false
+            },
+            "status": 0,
+            "error": null,
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--help": true,
+                "--format": "json"
+            },
+            "status": 0,
+            "error": null,
+            "output": "{\"name\":\"dispatch\",\"description\":\"Run a tracked command\",\"usage\":[\"dispatch [--flag] [--value [VALUE]] [--] [<name>]\",\"dispatch-alias\"],\"help\":\"Tracks execution of dispatch.\",\"definition\":{\"arguments\":{\"name\":{\"name\":\"name\",\"is_required\":false,\"is_array\":false,\"description\":\"\",\"default\":null}},\"options\":{\"flag\":{\"name\":\"--flag\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"\",\"default\":false},\"value\":{\"name\":\"--value\",\"shortcut\":\"\",\"accept_value\":true,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"\",\"default\":null},\"help\":{\"name\":\"--help\",\"shortcut\":\"-h\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display help for the given command. When no command is given display help for the <info>list<\\/info> command\",\"default\":false},\"silent\":{\"name\":\"--silent\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not output any message\",\"default\":false},\"quiet\":{\"name\":\"--quiet\",\"shortcut\":\"-q\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Only errors are displayed. All other output is suppressed\",\"default\":false},\"verbose\":{\"name\":\"--verbose\",\"shortcut\":\"-v|-vv|-vvv\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\",\"default\":false},\"version\":{\"name\":\"--version\",\"shortcut\":\"-V\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Display this application version\",\"default\":false},\"ansi\":{\"name\":\"--ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Force (or disable --no-ansi) ANSI output\",\"default\":null},\"no-ansi\":{\"name\":\"--no-ansi\",\"shortcut\":\"\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Negate the \\\"--ansi\\\" option\",\"default\":null},\"no-interaction\":{\"name\":\"--no-interaction\",\"shortcut\":\"-n\",\"accept_value\":false,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"Do not ask any interactive question\",\"default\":false},\"env\":{\"name\":\"--env\",\"shortcut\":\"\",\"accept_value\":true,\"is_value_required\":false,\"is_multiple\":false,\"is_deprecated\":false,\"is_hidden\":false,\"description\":\"The environment the command should run under\",\"default\":null}}},\"hidden\":false}",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--help": true,
+                "--format": "bad"
+            },
+            "status": null,
+            "error": {
+                "type": "InvalidArgumentException",
+                "message": "Unsupported format \"bad\".",
+                "cause": "Unsupported format \"bad\"."
+            },
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--help": true,
+                "name": "target"
+            },
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": [
+                "--version"
+            ],
+            "status": 0,
+            "error": null,
+            "output": "Laravel Framework testing\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": [
+                "--help"
+            ],
+            "status": 0,
+            "error": null,
+            "output": "Description:\n  Run a tracked command\n\nUsage:\n  dispatch [options] [--] [<name>]\n  dispatch-alias\n\nArguments:\n  name                  \n\nOptions:\n      --flag            \n      --value[=VALUE]   \n  -h, --help            Display help for the given command. When no command is given display help for the list command\n      --silent          Do not output any message\n  -q, --quiet           Only errors are displayed. All other output is suppressed\n  -V, --version         Display this application version\n      --ansi|--no-ansi  Force (or disable --no-ansi) ANSI output\n  -n, --no-interaction  Do not ask any interactive question\n      --env[=ENV]       The environment the command should run under\n  -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug\n\nHelp:\n  Tracks execution of dispatch.\n",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": [
+                true
+            ],
+            "status": 0,
+            "error": null,
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--": true,
+                "--version": true
+            },
+            "status": 9,
+            "error": null,
+            "output": "handled:(null)\n",
+            "runs": 1,
+            "constructed": 0,
+            "arguments": {
+                "command": "dispatch",
+                "name": null
+            },
+            "options": {
+                "flag": false,
+                "value": null,
+                "help": false,
+                "silent": false,
+                "quiet": false,
+                "verbose": false,
+                "version": false,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "values",
+            "input": {
+                "0": "--",
+                "--version": true
+            },
+            "status": 9,
+            "error": null,
+            "output": "handled:(null)\n",
+            "runs": 1,
+            "constructed": 0,
+            "arguments": {
+                "command": "dispatch",
+                "name": null
+            },
+            "options": {
+                "flag": false,
+                "value": null,
+                "help": false,
+                "silent": false,
+                "quiet": false,
+                "verbose": false,
+                "version": true,
+                "ansi": null,
+                "no-interaction": false,
+                "env": null
+            }
+        },
+        {
+            "kind": "values",
+            "input": {
+                "--version=bad": true
+            },
+            "status": null,
+            "error": {
+                "type": "InvalidOptionException",
+                "message": "The \"--version=bad\" option does not exist.",
+                "cause": "The \"--version=bad\" option does not exist."
+            },
+            "output": "",
+            "runs": 0,
+            "constructed": 0,
+            "arguments": null,
+            "options": null
+        }
+    ],
+    "lookups": [
+        [
+            {
+                "method": "has",
+                "name": "lazy",
+                "value": true,
+                "error": null,
+                "constructed": 1
+            },
+            {
+                "method": "has",
+                "name": "lazy",
+                "value": true,
+                "error": null,
+                "constructed": 1
+            },
+            {
+                "method": "get",
+                "name": "lazy",
+                "value": "lazy",
+                "error": null,
+                "constructed": 1
+            }
+        ],
+        [
+            {
+                "method": "has",
+                "name": "missing",
+                "value": false,
+                "error": null,
+                "constructed": 0
+            }
+        ],
+        [
+            {
+                "method": "has",
+                "name": "broken",
+                "value": null,
+                "error": {
+                    "type": "EntryNotFoundException",
+                    "cause": "broken constructor"
+                },
+                "constructed": 1
+            },
+            {
+                "method": "has",
+                "name": "broken",
+                "value": null,
+                "error": {
+                    "type": "EntryNotFoundException",
+                    "cause": "broken constructor"
+                },
+                "constructed": 2
+            }
+        ]
+    ],
+    "versions": [
+        {
+            "version": "UNKNOWN",
+            "status": 0,
+            "output": "Laravel Framework\n",
+            "runs": 0
+        },
+        {
+            "version": "",
+            "status": 0,
+            "output": "Laravel Framework \n",
+            "runs": 0
+        },
+        {
+            "version": "<comment>dev</comment>",
+            "status": 0,
+            "output": "Laravel Framework dev\n",
+            "runs": 0
+        },
+        {
+            "version": "caf\u00e9/\u65e5\u672c\u8a9e",
+            "status": 0,
+            "output": "Laravel Framework caf\u00e9/\u65e5\u672c\u8a9e\n",
+            "runs": 0
+        }
+    ]
+}
