@@ -92,6 +92,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Queue restart signals](docs/queue-restarts.md) | Permanent cooperative restart timestamps and worker restart guards |
 | [Queue monitoring](docs/queue-monitoring.md) | Transport metrics, threshold snapshots, JSON/text output and busy events |
 | [Redis queue](docs/redis-queue.md) | Atomic Lua storage, durable delivery, cluster keys, blocking polls and inspection |
+| [Beanstalkd queue](docs/beanstalkd-queue.md) | Stateful TCP sessions, durable jobs, delayed delivery, reservation, release and burying |
 | [Batch-history pruning](docs/batch-history-pruning.md) | Finished, unfinished and cancelled metadata retention with capability-based cutoffs |
 | [Queue pausing](docs/queue-pausing.md) | Individual/global signals, lifetimes, events and command-level pause/resume controls |
 | [Queue worker](docs/queue-worker.md) | Poll queues, execute object/named jobs and apply retry/failure policy |

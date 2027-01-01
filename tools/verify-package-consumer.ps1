@@ -1,5 +1,6 @@
 #requires -Version 7.3
-param([Parameter(Mandatory)][string] $PackageDirectory, [Parameter(Mandatory)][string] $Version)
+param([Parameter(Mandatory)][string] $PackageDirectory, [Parameter(Mandatory)][string] $Version,
+    [ValidateSet('Full', 'Windows', 'Beanstalkd')][string] $Profile = 'Full')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $projectDirectory = Join-Path $PackageDirectory 'consumer'
@@ -132,6 +133,9 @@ static ServiceProvider PackagedRedisServices(StackExchange.Redis.IConnectionMult
             Prefix = prefix, BlockFor = 5,
             BlockingConnectionFactory = async () => await StackExchange.Redis.ConnectionMultiplexer.ConnectAsync(endpoint + ",abortConnect=true,connectTimeout=2000,asyncTimeout=10000")
         }).BuildServiceProvider(validateScopes: true);
+if (args.Length == 1 && args[0] == "--beanstalkd-only") { await VerifyPackagedBeanstalkdAsync(); return; }
+var verifyBeanstalkd = true;
+if (args.Length == 1 && args[0] == "--windows-partition") { verifyBeanstalkd = false; args = []; }
 if (args.Length == 3 && args[0] is "--read-redis-command" or "--write-redis-command")
 {
     var endpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_REDIS_ENDPOINT") ?? throw new Exception("The package Redis child needs the owned server endpoint.");
@@ -158,7 +162,7 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
-    await VerifyPackagedBeanstalkdAsync();
+    if (verifyBeanstalkd) await VerifyPackagedBeanstalkdAsync();
     var redisEndpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_REDIS_ENDPOINT") ?? throw new Exception("Package verification requires the owned Redis server harness.");
     var redisPrefix = "packaged:" + Guid.NewGuid().ToString("N") + ":"; var redisTracePath = Path.GetTempFileName(); var redisKey = Encrypter.GenerateKey("aes-256-gcm");
     using var redisConnection = await StackExchange.Redis.ConnectionMultiplexer.ConnectAsync(redisEndpoint + ",abortConnect=true,connectTimeout=2000,asyncTimeout=10000,allowAdmin=true");
@@ -1233,4 +1237,7 @@ foreach ($rid in 'win-x64', 'win-arm64', 'linux-x64', 'linux-arm64', 'linux-musl
     }
 }
 Write-Output 'Verified pinned ICU native assets and notices for all eight runtime identifiers.'
-dotnet run --project $project --configuration Release --no-restore
+$consumerArguments = @('run', '--project', $project, '--configuration', 'Release', '--no-restore')
+if ($Profile -eq 'Windows') { $consumerArguments += @('--', '--windows-partition') }
+elseif ($Profile -eq 'Beanstalkd') { $consumerArguments += @('--', '--beanstalkd-only') }
+dotnet @consumerArguments

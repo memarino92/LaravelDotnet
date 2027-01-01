@@ -1,4 +1,5 @@
 #requires -Version 7.3
+param([ValidateSet('Full', 'Windows', 'Beanstalkd')][string] $Profile = 'Full')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $root = Join-Path $PSScriptRoot '..'
@@ -30,7 +31,7 @@ try {
         }
     } finally { $zip.Dispose() }
     Write-Output 'Verified the package license metadata, license notices, corresponding source, and the README.'
-    & (Join-Path $PSScriptRoot 'verify-package-consumer.ps1') -PackageDirectory $outputDir.FullName -Version $metadata.version
+    & (Join-Path $PSScriptRoot 'verify-package-consumer.ps1') -PackageDirectory $outputDir.FullName -Version $metadata.version -Profile $Profile
 } finally {
     $target = [IO.Path]::GetFullPath($outputDir.FullName)
     $temporaryRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar)

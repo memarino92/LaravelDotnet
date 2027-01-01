@@ -1,5 +1,6 @@
 #requires -Version 7.3
-param([string] $Filter, [switch] $NoBuild, [switch] $ReferenceCheck, [string] $Php, [switch] $VerifyPackage)
+param([string] $Filter, [switch] $NoBuild, [switch] $ReferenceCheck, [string] $Php, [switch] $VerifyPackage,
+    [ValidateSet('Full', 'Windows', 'Beanstalkd')][string] $Profile = 'Full')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 . (Join-Path $PSScriptRoot 'redis-test-runtime.ps1')
@@ -12,15 +13,18 @@ $previousHeap = $env:DOTNET_GCHeapHardLimit; $previousReuse = $env:MSBUILDDISABL
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
     $env:DOTNET_GCHeapHardLimit = '0x40000000'; $env:MSBUILDDISABLENODEREUSE = '1'; $env:UseSharedCompilation = 'false'
-    $beanstalkd = Start-LaravelBeanstalkdTestServer
-    $runtime = Start-LaravelRedisTestServer; $cluster = Start-LaravelRedisTestCluster
-    $env:LARAVELDOTNET_BEANSTALKD_ENDPOINT = $beanstalkd.Endpoint
-    $env:LARAVELDOTNET_REDIS_ENDPOINT = $runtime.Endpoint; $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS = $cluster.Endpoints
-    $env:REDIS_HOST = '127.0.0.1'; $env:REDIS_PORT = "$($runtime.Port)"
+    if ($Profile -ne 'Windows') { $beanstalkd = Start-LaravelBeanstalkdTestServer; $env:LARAVELDOTNET_BEANSTALKD_ENDPOINT = $beanstalkd.Endpoint }
+    if ($Profile -ne 'Beanstalkd') {
+        $runtime = Start-LaravelRedisTestServer; $cluster = Start-LaravelRedisTestCluster
+        $env:LARAVELDOTNET_REDIS_ENDPOINT = $runtime.Endpoint; $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS = $cluster.Endpoints
+        $env:REDIS_HOST = '127.0.0.1'; $env:REDIS_PORT = "$($runtime.Port)"
+    }
     if ($ReferenceCheck) {
         if (!$Php) { $Php = if ($IsWindows) { Join-Path $env:LOCALAPPDATA 'LaravelDotnet/reference-runtime/php-8.4.29/php.exe' } else { 'php' } }
-        ./tools/fixtures.ps1 -Suite redis-queue -Php $Php -Check
-        ./tools/fixtures.ps1 -Suite redis-queue-integration -Php $Php -Check
+        if ($Profile -ne 'Beanstalkd') {
+            ./tools/fixtures.ps1 -Suite redis-queue -Php $Php -Check
+            ./tools/fixtures.ps1 -Suite redis-queue-integration -Php $Php -Check
+        }
         ./tools/fixtures.ps1 -Suite beanstalkd-queue -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
@@ -30,10 +34,15 @@ try {
     python ./tools/generate-queue-lost-connections.py --check
     python ./tools/generate-redis-queue-lua.py --check
     dotnet restore --locked-mode
+    if ($Profile -eq 'Beanstalkd') { $Filter = if ($Filter) { "($Filter)&(FullyQualifiedName~Beanstalkd)" } else { 'FullyQualifiedName~Beanstalkd' } }
     $partitions = @(if ($Filter) { @{ Name = 'focused'; Filter = $Filter } } else {
         @{ Name = 'support'; Filter = 'FullyQualifiedName~LaravelDotnet.Tests.Support.' }
         @{ Name = 'framework'; Filter = 'FullyQualifiedName!~LaravelDotnet.Tests.Support.' }
     })
+    if ($Profile -eq 'Windows') {
+        foreach ($partition in $partitions) { $partition.Filter = "($($partition.Filter))&(FullyQualifiedName!~BeanstalkdQueueIntegrationTests)" }
+        Write-Output 'Windows CI partition excludes real Beanstalkd integration; the complementary Linux job verifies it and its package delivery.'
+    }
     $results = [IO.Directory]::CreateTempSubdirectory('laravel-tests-').FullName
     $built = [bool]$NoBuild
     foreach ($partition in $partitions) {
@@ -49,7 +58,7 @@ try {
             @($summary.RunInfos.RunInfo | Where-Object { $_.outcome -eq 'Error' }).Count) { throw "Test verification did not complete successfully: $report" }
     }
     if (@(Get-ChildItem -LiteralPath $results -Filter '*.trx' -File).Count -ne $partitions.Count) { throw 'Test partitions did not produce exactly one verification report each.' }
-    if ($VerifyPackage) { ./tools/verify-package.ps1 }
+    if ($VerifyPackage) { ./tools/verify-package.ps1 -Profile $Profile }
 } finally {
     try {
         try { Stop-LaravelRedisTestCluster $cluster }
