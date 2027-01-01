@@ -65,8 +65,8 @@ IFailedJobProvider disabledFailures = new NullFailedJobProvider();
     var freshFailover = new FailoverQueue(provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>(), ["unconfigured", "durable"]);
     freshFailover.Push("handler", "emails"); freshFailover.Push("handler", "emails");
     if (transitions != 1) throw new Exception("Packaged failover transition suppression changed.");
-    var reader = new FailoverQueue(provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>(), ["durable"]);
-    if (reader.PendingSize("emails") != 5 || reader.PendingJobs("emails").Count != 5 || reader.CreationTimeOfOldestPendingJob("emails") is null || reader.Pop("emails") is null || reader.ReservedSize("emails") != 1) throw new Exception("Packaged failover read delegation changed.");
+    var failoverReader = new FailoverQueue(provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>(), ["durable"]);
+    if (failoverReader.PendingSize("emails") != 5 || failoverReader.PendingJobs("emails").Count != 5 || failoverReader.CreationTimeOfOldestPendingJob("emails") is null || failoverReader.Pop("emails") is null || failoverReader.ReservedSize("emails") != 1) throw new Exception("Packaged failover read delegation changed.");
 }
 if (disabledFailures.Log("db", "q", "invalid-json", new Exception("ignored")) != null || disabledFailures.Count() != 0 || disabledFailures.All().Count != 0 || !disabledFailures.Forget("missing") || disabledFailures is not ICountableFailedJobProvider || disabledFailures is IPrunableFailedJobProvider) throw new Exception("The packaged null provider changed its no-op behavior or capabilities.");
 {
