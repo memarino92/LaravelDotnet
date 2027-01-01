@@ -13,7 +13,7 @@ namespace LaravelDotnet.Queue;
 public delegate IReadOnlyDictionary<string, object?> QueuePayloadHook(string? connection, string? queue, IReadOnlyDictionary<string, object?> payload);
 
 /// <summary>Executes jobs synchronously, preserving queue job state and lifecycle events.</summary>
-public sealed class SyncQueue(IServiceProvider services, bool dispatchAfterCommit = false, EventDispatcher? events = null,
+public sealed partial class SyncQueue(IServiceProvider services, bool dispatchAfterCommit = false, EventDispatcher? events = null,
     IQueueTransactions? transactions = null, IQueueCommandSerializer? serializer = null, TimeProvider? clock = null) : IQueue, IQueueConnection
 {
     private readonly IQueueCommandSerializer commandSerializer = serializer ?? new QueueCommandSerializer();
