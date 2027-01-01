@@ -1,0 +1,95 @@
+{
+    "reference": "All four original QueueDatabaseQueueUnitTest methods execute without body changes. Import adapters observe actual production record/lock methods and supply expected-exception/key assertions. Invalid payload cases throw genuine production exceptions; the record case uses a real SQLite PDO connection. The cache case retains original configured PDO/connection boundaries and strict call counts, and invokes the real cached lock selector. Clock/UUID are fixed before original execution. No CLR encoding or non-SQLite backend behavior is inferred.",
+    "cases": [
+        {
+            "source": "testFailureToCreatePayloadFromObject",
+            "exception": {
+                "class": "Illuminate\\Queue\\InvalidPayloadException",
+                "message": "Unable to JSON encode payload for job [stdClass] on queue [queue-name]. Error (5): Malformed UTF-8 characters, possibly incorrectly encoded"
+            },
+            "calls": [],
+            "records": [],
+            "locks": [],
+            "assertions": []
+        },
+        {
+            "source": "testFailureToCreatePayloadFromArray",
+            "exception": {
+                "class": "Illuminate\\Queue\\InvalidPayloadException",
+                "message": "Unable to JSON encode payload for job [unknown] on queue [queue-name]. Error (5): Malformed UTF-8 characters, possibly incorrectly encoded"
+            },
+            "calls": [],
+            "records": [],
+            "locks": [],
+            "assertions": []
+        },
+        {
+            "source": "testBuildDatabaseRecordWithPayloadAtTheEnd",
+            "exception": null,
+            "calls": [],
+            "records": [
+                {
+                    "queue": "queue",
+                    "attempts": 0,
+                    "reserved_at": null,
+                    "available_at": 0,
+                    "created_at": 1767225600,
+                    "payload": "any_payload"
+                }
+            ],
+            "locks": [],
+            "assertions": [
+                [
+                    "arrayHasKey",
+                    "payload"
+                ],
+                [
+                    "arrayHasKey",
+                    "payload"
+                ]
+            ]
+        },
+        {
+            "source": "testGetLockForPoppingIsCached",
+            "exception": null,
+            "calls": [
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 16,
+                    "result": "mysql"
+                },
+                {
+                    "kind": "getConfig",
+                    "option": "version",
+                    "result": null
+                },
+                {
+                    "kind": "getPdo"
+                },
+                {
+                    "kind": "getAttribute",
+                    "attribute": 4,
+                    "result": "8.0.36"
+                }
+            ],
+            "records": [],
+            "locks": [
+                "FOR UPDATE SKIP LOCKED",
+                "FOR UPDATE SKIP LOCKED"
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "FOR UPDATE SKIP LOCKED"
+                ],
+                [
+                    "same",
+                    "FOR UPDATE SKIP LOCKED"
+                ]
+            ]
+        }
+    ]
+}
