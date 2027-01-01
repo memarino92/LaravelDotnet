@@ -24,13 +24,17 @@ public abstract partial class Queueable
     internal static object AsCommand(object job) => job is Delegate callback ? new CallQueuedClosure(callback) : job is PendingBatch batch ? new ChainedBatch(batch) : job;
     public void DispatchNextJobInChain(IServiceProvider services)
     {
-        if (Chained.Length == 0) return;
+        if (PrepareNextJobInChain(services) is { } next) services.GetRequiredService<BusDispatcher>().Dispatch(next);
+    }
+    internal Queueable? PrepareNextJobInChain(IServiceProvider services)
+    {
+        if (Chained.Length == 0) return null;
         var next = Chained[0] is IServiceAwareQueueCommandSnapshot scoped ? scoped.Restore(services) : Chained[0].Restore(); Chained = Chained[1..];
         if (next is not Queueable options) throw new InvalidOperationException("A chained command must derive from Queueable.");
         options.Chained = Chained.ToArray(); options.OnConnection(Arr.Truthy(options.Connection) ? options.Connection : ChainConnection);
         options.OnQueue(Arr.Truthy(options.Queue) ? options.Queue : ChainQueue);
         options.ChainConnection = ChainConnection; options.ChainQueue = ChainQueue; options.ChainCatchCallbacks = ChainCatchCallbacks.ToArray();
-        services.GetRequiredService<BusDispatcher>().Dispatch(next);
+        return options;
     }
     public void InvokeChainCatchCallbacks(Exception? error, IServiceProvider? services = null)
     {
@@ -68,7 +72,10 @@ public sealed class CallQueuedClosure(Delegate callback) : Queueable, IShouldQue
 public sealed class ChainedBatch : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue
 {
     public ChainedBatch(PendingBatch batch)
-    { Jobs = batch.Jobs.ToArray(); Name = batch.Name; Options = Arr.CopyMap(batch.Options); OnQueue(batch.Queue()); OnConnection(batch.Connection()); }
+    { Jobs = Prepare(batch.Jobs).ToArray(); Name = batch.Name; Options = Arr.CopyMap(batch.Options); OnQueue(batch.Queue()); OnConnection(batch.Connection()); }
+    internal ChainedBatch(object[] jobs, string name, Dictionary<string, object?> options, string? batchId, IQueueCommandCodec codec)
+    { Jobs = jobs; Name = name; Options = options; BatchId = batchId; RuntimeCodec = codec; }
+    [field: NonSerialized] internal IQueueCommandCodec? RuntimeCodec { get; }
     public object[] Jobs { get; }
     public string Name { get; }
     public Dictionary<string, object?> Options { get; }
@@ -79,6 +86,10 @@ public sealed class ChainedBatch : Queueable, IShouldQueue, IBatchable, IInterac
     {
         var pending = new PendingBatch(services, Jobs) { Name = Name, Options = Arr.CopyMap(Options) };
         if (Arr.Truthy(Queue)) pending.OnQueue(Queue); if (Arr.Truthy(Connection)) pending.OnConnection(Connection!);
+        if (RuntimeCodec is { } codec)
+        {
+            DurableBatchContinuation.Attach(this, pending, codec, services); pending.Dispatch(); return;
+        }
         foreach (var callback in ChainCatchCallbacks)
             pending.Catch((Action<Batch, Exception?>)((batch, error) => { if (!batch.AllowsFailures()) InvokeChainCatchCallback(callback, error, batch.RuntimeServices); }));
         if (Chained.Length > 0)

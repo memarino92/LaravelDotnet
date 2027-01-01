@@ -43,6 +43,8 @@ internal sealed class NamedBatchCallback(string name)
     internal string Name { get; } = name;
     internal void Invoke(Batch batch, Exception? error)
     {
+        if (Name == DurableBatchContinuation.ResumeName) { DurableBatchContinuation.Resume(batch); return; }
+        if (Name == DurableBatchContinuation.CatchName) { DurableBatchContinuation.Catch(batch, error); return; }
         var callback = batch.RuntimeServices.GetRequiredService<IBatchCallbackRegistry>().Resolve(Name, batch.RuntimeServices);
         BatchCallbacks.InvokeAndWait(callback, [batch, error]);
     }

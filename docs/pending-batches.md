@@ -58,7 +58,7 @@ Events are in `LaravelDotnet.Bus.Events` and use the existing `EventDispatcher`.
 
 `CallQueuedClosure` wraps a managed delegate as a batchable queued command. It resolves typed dependencies from services and supplies itself to a parameter named `job` or a compatible command-context parameter. `OnFailure` appends failure delegates. `WithName`/`Name` add a prefix to its CLR method-based closure display name. Missing-model deletion defaults to true.
 
-`ChainedBatch` wraps a pending batch inside a chain. It dispatches the nested batch and attaches the chain remainder to its final callback; cancelled nested batches do not resume that remainder. Nested batch jobs and their wrapper are accounted for in their respective batches.
+`ChainedBatch` wraps a pending batch inside a chain. It dispatches the nested batch and attaches the chain remainder to its final callback; cancelled nested batches do not resume that remainder. Nested batch jobs and their wrapper are accounted for in their respective batches. RegisteredQueueCommandCodec includes a durable wrapper schema; named callback and continuation state survives process restart with the default batch options codec. See [durable batches](durable-queue-commands.md#durable-batches).
 
 ## Managed callback storage
 
@@ -81,3 +81,5 @@ Regenerate/check both suites with `./tools/fixtures.ps1 -Suite <name> -Php <pinn
 The `batch-lifecycle` fixture executes 18 original SQLite-backed `BusBatchTest` methods. It bootstraps the database/container boundary, preserves native callback logic and validates every queue mock argument and call count. The CLR replay compares the original assertion results, bulk job shapes, final stored rows and callback counts, including event batch identity and exception identity. Carbon timestamp type assertions map to `DateTimeOffset`; PHP serialized chain equality maps to independent CLR command snapshots. The legacy empty PHP bulk-data argument is implicit in `IQueue.Bulk`.
 
 Three source methods remain outside this suite: the pending-chain facade smoke test and the two PostgreSQL option-storage methods. Their names are recorded in the fixture's `remainingMethods` inventory.
+
+`worker-chains` also executes all 34 original JobChainingTest integration methods with the real Laravel database queue and daemon. CLR workers replay the ten batch cases, including dynamic additions, alternate queues, nested batched chains and allowed/disallowed failures. Combined with the nine original builder methods, all 43 methods in that class are covered. Package verification persists continuation state in one child process and resumes it in another.

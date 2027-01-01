@@ -2338,7 +2338,10 @@
         "illuminate/queue/Jobs/DatabaseJob.php": "8a4fc764b1b7ee69721e03876d67996ccc1d9ad5837a73e05ae3e6d9e1afb394",
         "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec",
         "illuminate/queue/Connectors/DatabaseConnector.php": "2cf68c1340c23a60ccac6751c7c5e2d07a0eac3531193d3c7e5eba60ef0a6c88",
-        "illuminate/queue/SyncQueue.php": "38c2c9aca4a3558d83157851f32e8018c1bbf3cb0041bfae1952251f112d445e"
+        "illuminate/queue/SyncQueue.php": "38c2c9aca4a3558d83157851f32e8018c1bbf3cb0041bfae1952251f112d445e",
+        "illuminate/bus/DatabaseBatchRepository.php": "6f9997a44e0726a27d14ee61e50ce4f53fa06f63b7f6c531e94815be746270ad",
+        "illuminate/bus/BatchFactory.php": "d30bc794f7c9c5e76b6832280413d952233560b357d18b32c92f6e2702b8c7c5",
+        "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb"
       }
     }
   }
