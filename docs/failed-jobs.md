@@ -1,4 +1,4 @@
-# Database failed-job storage
+# Failed-job storage
 
 `DatabaseFailedJobProvider` and `DatabaseUuidFailedJobProvider` live in `LaravelDotnet.Queue.Failed`. They use SQLite through an open application-owned DbConnection. Provision schema explicitly:
 
@@ -21,8 +21,24 @@ The connection and its concurrency/lifetime belong to the application. A scoped 
 
 SyncJob reports its queue as `sync`, matching the synchronous queue context even when submission selected another queue name. Failure recording stores that context label, the raw payload and original exception. Provider failures propagate from the failure event. This storage feature does not add retry commands, a durable queue transport or a worker loop.
 
+## File storage
+
+FileFailedJobProvider implements the same IFailedJobProvider interface using a JSON file:
+
+```csharp
+services.AddLaravelFailedJobs(_ => new FileFailedJobProvider("storage/failed-jobs.json"));
+```
+
+The parent directory must exist. Missing, blank, invalid UTF-8/JSON and non-array documents read as empty; stored array entries must be well-formed failure records for the typed CLR API. Files use Laravel's id, connection, queue, payload, exception, failed_at and failed_at_timestamp fields. Unknown fields on existing records survive mutations. Payload and exception text are retained; timestamps use UTC seconds. IFailedJobProvider.Log and FailedJob.Id permit null IDs, matching the provider contract. Payloads must contain uuid metadata; invalid payloads and filesystem failures propagate.
+
+Records are newest first. The default retention limit is 100 and applies when logging; zero retains none, and negative limits follow PHP array-slice semantics. Reopening a provider reads existing state. Find and Forget use strict ID equality. Count filters exact non-null connection/queue values, including empty strings and "0". Ids(queue) follows Laravel Collection's loose queue comparison. Flush removes records at or before now minus the requested hours; future-dated records can survive a zero/null-hours flush. File pruning also removes records exactly at the cutoff, unlike the database provider's strict earlier-than boundary.
+
+Supply lockProviderResolver: () => cacheRepository to coordinate mutations through the laravel-failed-jobs cache lock: a five-second lease with up to ten seconds of waiting. Reads do not acquire it. Mutations release ownership after failures. The array cache only coordinates instances sharing that cache in the same process; this backend does not introduce an automatic filesystem or cross-process lock. The package consumer verifies sequential reading, logging and forgetting from a fresh process.
+
 ## Reference coverage
 
 The pinned fixture executes 25 original tests with native SQLite: 14 numeric-provider methods and all 11 UUID-provider methods. Assertions run unchanged. Exact native exception string equality is validated before normalizing exception representations for CLR replay. One original test uses JMac doubles to return a Stringable ID and remains explicitly inventoried. A CLR database test covers non-integer ID normalization against real SQLite instead.
 
-Additional CLR tests cover reopening file-backed storage, pruning across multiple chunks, quoted table names and end-to-end synchronous failure recording. The providers currently support SQLite; other database drivers remain further work.
+Additional CLR tests cover reopening file-backed storage, pruning across multiple chunks, quoted table names and end-to-end synchronous failure recording. The database providers currently support SQLite; other database drivers remain further work.
+
+The file-failed-jobs fixture executes all 15 original FileFailedJobProviderTest methods against real files with deterministic UUID/time factories. Original object equality checks run before exception-text normalization. Additional native observations cover retention limits, strict ID/filter behavior, loose numeric queue matching, inclusive pruning, future flush boundaries, deep payloads, malformed documents and real cache-lock release after an injected write failure. CLR tests also cover reopening, nullable IDs, extension fields, concurrent mutation through a shared cache and DI failure recording.

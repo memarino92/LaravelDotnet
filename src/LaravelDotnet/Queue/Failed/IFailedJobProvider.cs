@@ -2,7 +2,7 @@ namespace LaravelDotnet.Queue.Failed;
 
 public interface IFailedJobProvider
 {
-    object Log(string connection, string queue, string payload, Exception exception);
+    object? Log(string connection, string queue, string payload, Exception exception);
     IReadOnlyList<object?> Ids(string? queue = null);
     IReadOnlyList<FailedJob> All();
     FailedJob? Find(object? id);

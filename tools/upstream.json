@@ -2343,6 +2343,20 @@
         "illuminate/bus/BatchFactory.php": "d30bc794f7c9c5e76b6832280413d952233560b357d18b32c92f6e2702b8c7c5",
         "illuminate/bus/Batch.php": "a4caaefa301d356317f250292c8c0717adc8c1718c2c06cf65292908205479cb"
       }
+    },
+    "file-failed-jobs": {
+      "reference": true,
+      "exporter": "export-file-failed-jobs.php",
+      "files": {
+        "tests/Queue/FileFailedJobProviderTest.php": "b8d4f3ea708b3d4b5330e5d92540f72a21cc959219abac3e1b398c557c856cf7"
+      },
+      "installedFiles": {
+        "illuminate/queue/Failed/FileFailedJobProvider.php": "8f1f8a0d210b9edaf9d7f2f05b1c6156aa23639fabe88e02714630c04c3477ea",
+        "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147",
+        "illuminate/cache/Lock.php": "1ae00d47a87e5e416f81096ae68aece42a992cc2823e680cd927e0e0d537233a"
+      }
     }
   }
 }

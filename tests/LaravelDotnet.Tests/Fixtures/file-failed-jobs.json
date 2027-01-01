@@ -1,0 +1,374 @@
+{
+    "reference": "All original FileFailedJobProviderTest methods on real files; deterministic UUID/time factories; exception text normalized after original equality assertions",
+    "remainingMethods": [],
+    "cases": [
+        {
+            "source": "testCanLogFailedJobs",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        {
+                            "id": "00000000-0000-4000-8000-000000000001",
+                            "connection": "connection",
+                            "queue": "queue",
+                            "payload": "{\"uuid\":\"00000000-0000-4000-8000-000000000001\"}",
+                            "exception": "<exception>",
+                            "failed_at": "2026-01-01 00:00:00",
+                            "failed_at_timestamp": 1767225600
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testCanRetrieveAllFailedJobs",
+            "assertions": [
+                [
+                    "equals",
+                    [
+                        {
+                            "id": "00000000-0000-4000-8000-000000000002",
+                            "connection": "connection",
+                            "queue": "queue",
+                            "payload": "{\"uuid\":\"00000000-0000-4000-8000-000000000002\"}",
+                            "exception": "<exception>",
+                            "failed_at": "2026-01-01 00:00:00",
+                            "failed_at_timestamp": 1767225600
+                        },
+                        {
+                            "id": "00000000-0000-4000-8000-000000000001",
+                            "connection": "connection",
+                            "queue": "queue",
+                            "payload": "{\"uuid\":\"00000000-0000-4000-8000-000000000001\"}",
+                            "exception": "<exception>",
+                            "failed_at": "2026-01-01 00:00:00",
+                            "failed_at_timestamp": 1767225600
+                        }
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testCanFindFailedJobs",
+            "assertions": [
+                [
+                    "equals",
+                    {
+                        "id": "00000000-0000-4000-8000-000000000001",
+                        "connection": "connection",
+                        "queue": "queue",
+                        "payload": "{\"uuid\":\"00000000-0000-4000-8000-000000000001\"}",
+                        "exception": "<exception>",
+                        "failed_at": "2026-01-01 00:00:00",
+                        "failed_at_timestamp": 1767225600
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testNullIsReturnedIfJobNotFound",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testCanForgetFailedJobs",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testCanFlushFailedJobs",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testCanFlushFailedJobsForASingleQueue",
+            "assertions": [
+                [
+                    "count",
+                    1
+                ],
+                [
+                    "same",
+                    "default"
+                ]
+            ]
+        },
+        {
+            "source": "testCanFlushFailedJobsForASingleQueueByHours",
+            "assertions": [
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "source": "testCanPruneFailedJobs",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ],
+                [
+                    "count",
+                    2
+                ]
+            ]
+        },
+        {
+            "source": "testCanPruneFailedJobsWithRelativeHours",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ],
+                [
+                    "count",
+                    2
+                ]
+            ]
+        },
+        {
+            "source": "testEmptyFailedJobsByDefault",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeCounted",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    3
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeCountedByConnection",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeCountedByQueue",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "source": "testJobsCanBeCountedByQueueAndConnection",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ]
+            ]
+        }
+    ],
+    "edges": [
+        {
+            "kind": "retention",
+            "limit": 0,
+            "returned": 5,
+            "ids": []
+        },
+        {
+            "kind": "retention",
+            "limit": 1,
+            "returned": 5,
+            "ids": [
+                5
+            ]
+        },
+        {
+            "kind": "retention",
+            "limit": 2,
+            "returned": 5,
+            "ids": [
+                5,
+                4
+            ]
+        },
+        {
+            "kind": "retention",
+            "limit": -1,
+            "returned": 5,
+            "ids": [
+                5,
+                4,
+                3,
+                2
+            ]
+        },
+        {
+            "kind": "retention",
+            "limit": -2,
+            "returned": 5,
+            "ids": [
+                5,
+                4,
+                3
+            ]
+        },
+        {
+            "kind": "strict-ids-filters",
+            "integer": 1,
+            "string": "1",
+            "countZero": 1,
+            "countEmpty": 1,
+            "idsZero": [
+                1
+            ],
+            "idsEmpty": [
+                "1"
+            ]
+        },
+        {
+            "kind": "numeric-queue-ids",
+            "matched": [
+                2,
+                1
+            ],
+            "strictCount": 1,
+            "remaining": [
+                3,
+                1
+            ]
+        },
+        {
+            "kind": "inclusive-prune",
+            "count": 0
+        },
+        {
+            "kind": "flush-future",
+            "ids": [
+                "future"
+            ]
+        },
+        {
+            "kind": "deep-payload",
+            "count": 1,
+            "payload": "{\"uuid\":\"deep\",\"data\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":{\"nested\":\"leaf\"}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}"
+        },
+        {
+            "kind": "invalid-document",
+            "content": "",
+            "count": 0
+        },
+        {
+            "kind": "invalid-document",
+            "content": "ICA=",
+            "count": 0
+        },
+        {
+            "kind": "invalid-document",
+            "content": "e2JhZA==",
+            "count": 0
+        },
+        {
+            "kind": "invalid-document",
+            "content": "bnVsbA==",
+            "count": 0
+        },
+        {
+            "kind": "invalid-document",
+            "content": "e30=",
+            "count": 0
+        },
+        {
+            "kind": "invalid-document",
+            "content": "MTIz",
+            "count": 0
+        },
+        {
+            "kind": "invalid-document",
+            "content": "InRleHQi",
+            "count": 0
+        },
+        {
+            "kind": "invalid-document",
+            "content": "77u/W10=",
+            "count": 0
+        },
+        {
+            "kind": "lock-on-failure",
+            "before": 0,
+            "after": 1,
+            "available": true
+        }
+    ]
+}
