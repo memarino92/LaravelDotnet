@@ -20,11 +20,13 @@ public sealed class QueueManagerOptions
     }
     public QueueManagerOptions AddConnector(string driver, Func<IServiceProvider, IReadOnlyDictionary<string, object?>, IQueue> connector)
     { ArgumentException.ThrowIfNullOrWhiteSpace(driver); ArgumentNullException.ThrowIfNull(connector); Connectors[driver] = connector; return this; }
-    public QueueManagerOptions AddConnection(string name, Func<IServiceProvider, IQueue> factory)
+    public QueueManagerOptions AddConnection(string name, Func<IServiceProvider, IQueue> factory, string? defaultQueue = null)
     {
         ArgumentNullException.ThrowIfNull(factory);
         AddConnector("delegate", (provider, settings) => ((Func<IServiceProvider, IQueue>)settings["factory"]!)(provider));
-        return ConfigureConnection(name, "delegate", new Dictionary<string, object?> { ["factory"] = factory });
+        var settings = new Dictionary<string, object?> { ["factory"] = factory };
+        if (defaultQueue is not null) settings["queue"] = defaultQueue;
+        return ConfigureConnection(name, "delegate", settings);
     }
     public QueueManagerOptions AddFailoverConnection(string name, params string[] connections)
     {
@@ -51,6 +53,7 @@ public sealed partial class QueueManager : IQueue
         configuration = new(options.Connections, StringComparer.Ordinal); connectors = new(options.Connectors, StringComparer.Ordinal);
     }
     public string GetDefaultDriver() { lock (gate) return defaultConnection; }
+    internal string DefaultQueue(string connection) { lock (gate) return configuration.TryGetValue(connection, out var settings) && settings.TryGetValue("queue", out var queue) ? QueueOption.Optional(queue) ?? "default" : "default"; }
     public void SetDefaultDriver(object name) { lock (gate) defaultConnection = QueueOption.Required(name); }
     public bool Connected(object? name = null) { lock (gate) return connections.ContainsKey(Name(name)); }
     public IQueue Connection(object? name = null)

@@ -22,7 +22,7 @@ public sealed class SqsOverflowOptions
 /// <summary>An SQS transport using an application-owned AWS client and explicitly registered durable command schemas.</summary>
 public sealed partial class SqsQueue(IAmazonSQS client, string defaultQueue, string prefix = "", string suffix = "", bool dispatchAfterCommit = false,
     IServiceProvider? services = null, IQueueCommandCodec? codec = null, TimeProvider? clock = null, EventDispatcher? events = null,
-    IQueueTransactions? transactions = null, QueueRoutes? routes = null, SqsOverflowOptions? overflow = null) : IQueue, IRawQueue, IQueueConnection, IQueueConsumer, IQueueInspection, IQueueCommandCodecProvider
+    IQueueTransactions? transactions = null, QueueRoutes? routes = null, SqsOverflowOptions? overflow = null) : IQueue, IRawQueue, IQueueConnection, IQueueConsumer, IQueueInspection, IQueueCommandCodecProvider, IClearableQueue
 {
     public const int MaxPayloadSize = 1048576;
     public const int MaxMessagesPerBatch = 10;

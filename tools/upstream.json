@@ -2759,6 +2759,30 @@
         "illuminate/collections/Collection.php": "508332f2b85e553f4b1599a3fa3818b0a5a88e95d8faf070487675f72e08b199",
         "illuminate/collections/Traits/EnumeratesValues.php": "7a678daf4b3ffa9c33801a7311ff2ccad1ac3b6bcb1e052acba12b0247e19a58"
       }
+    },
+    "queue-clearing": {
+      "reference": true,
+      "exporter": "export-queue-clearing.php",
+      "files": {
+        "tests/Queue/QueueClearCommandTest.php": "1d31a5a05d60c9f4a49c841923a31688e9b3bee64e0cc7d30041b31bc695b172",
+        "tests/Queue/Fixtures/TestSyncJob.php": "93abc012fea70bbf43f95c1c2306469145a181299ddda5871ae3479b1b025d7e",
+        "src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php": "542403f6869a61e8b6b3c62ac239979a2f26c0cd3f32b0fc3c0f214aa49bf8cb",
+        "src/Illuminate/Foundation/Providers/FoundationServiceProvider.php": "3998bda507e5d54d9970a949eb316a521243517993216dc2436d7800bad424be",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+        "src/Illuminate/Foundation/Application.php": "4c683e86c637701502ac7dbcbc0b1d8e692e522cf9bb1509518a793666da0f70"
+      },
+      "installedFiles": {
+        "illuminate/queue/Console/ClearCommand.php": "57c45c5a0018b33628dec0ac4190fadf059b9cc970d1a07c20e9a03710780783",
+        "illuminate/console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d",
+        "illuminate/console/ConfirmableTrait.php": "263058bb8e912eed3f4b704031d0a12201d5ff4cc434921c24f8aa0fb747a25d",
+        "illuminate/console/Prohibitable.php": "ec9e5f670c3b7b2a68fb2a9f98e78116db085da75816f01c9ad7d08506f5f06e",
+        "illuminate/config/Repository.php": "d8c36414838206b72976ab6a67e4e962bc0dece8afd1ba11c37be879d3a3ae2a",
+        "illuminate/collections/Collection.php": "508332f2b85e553f4b1599a3fa3818b0a5a88e95d8faf070487675f72e08b199",
+        "illuminate/collections/Traits/EnumeratesValues.php": "7a678daf4b3ffa9c33801a7311ff2ccad1ac3b6bcb1e052acba12b0247e19a58"
+      }
     }
   }
 }

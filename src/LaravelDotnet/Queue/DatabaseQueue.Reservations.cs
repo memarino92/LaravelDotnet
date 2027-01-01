@@ -8,8 +8,9 @@ namespace LaravelDotnet.Queue;
 
 public sealed record DatabaseJobRecord(long Id, string Queue, string Payload, int Attempts, long? ReservedAt, long AvailableAt, long CreatedAt);
 
-public partial class DatabaseQueue
+public partial class DatabaseQueue : IClearableQueue
 {
+    long IClearableQueue.Clear(string? queue) => Clear(queue);
     public string? ConnectionName { get; set; }
     QueueJob? IQueueConsumer.Pop(string? queue) => Pop(queue);
     public long PushRaw(string payload, string? queue = null) => InsertPayload(GetQueue(queue), payload, 0, 0, ActiveTransaction);
