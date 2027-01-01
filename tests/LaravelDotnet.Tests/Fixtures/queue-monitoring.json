@@ -1,5 +1,5 @@
 {
-    "reference": "Fourteen production MonitorCommand observations; no dedicated upstream monitor unit test exists in the pinned tree. The native command parses names, reads all metrics, formats output and dispatches real QueueBusy events. Only transport metrics, manager resolution and event failures are observed boundaries.",
+    "reference": "Twenty-one production MonitorCommand observations; no dedicated upstream monitor unit test exists in the pinned tree. The native command parses names, reads all metrics, formats output and dispatches real QueueBusy events. Only transport metrics, manager resolution and event failures are observed boundaries. Text cases include unavailable metrics and calendar-relative ages.",
     "cases": [
         {
             "name": "below",
@@ -7,6 +7,7 @@
                 "queues": "emails",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -83,6 +84,7 @@
                 "queues": "emails",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -165,6 +167,7 @@
                 "queues": "emails",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -247,6 +250,7 @@
                 "queues": "emails,database:high",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -389,6 +393,7 @@
                 "queues": "high,high",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -536,6 +541,7 @@
                 "queues": " emails, redis:high",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -678,6 +684,7 @@
                 "queues": "emails,,redis:",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -874,6 +881,7 @@
                 "queues": "redis:tenant:emails",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -950,6 +958,7 @@
                 "queues": "0",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -1027,6 +1036,7 @@
                 "--json": true,
                 "--max": 0
             },
+            "now": 1767225600,
             "max": 0,
             "rows": [
                 {
@@ -1108,6 +1118,7 @@
             "input": {
                 "queues": "emails"
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -1184,6 +1195,7 @@
                 "queues": "emails",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -1260,6 +1272,7 @@
                 "queues": "emails",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [],
             "calls": [
@@ -1305,6 +1318,7 @@
                 "queues": "high,high",
                 "--json": true
             },
+            "now": 1767225600,
             "max": "1000",
             "rows": [
                 {
@@ -1440,6 +1454,538 @@
             "output": "[{\"connection\":\"redis\",\"queue\":\"high\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"},{\"connection\":\"redis\",\"queue\":\"high\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"}]\r\n",
             "exitCode": null,
             "error": "listener failed"
+        },
+        {
+            "name": "age-future",
+            "input": {
+                "queues": "emails"
+            },
+            "now": 1767225600,
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225660,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225660
+                }
+            ],
+            "events": [],
+            "output": "\r\n  Queue name ........................................................................................... Size / Status  \r\n  [redis] emails ............................................................................................ [999] OK  \r\n  Pending jobs ..................................................................................................... 4  \r\n  Delayed jobs ..................................................................................................... 3  \r\n  Reserved jobs .................................................................................................... 2  \r\n  Oldest pending job ............................................................................... 1 minute from now  \r\n\r\n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "age-now",
+            "input": {
+                "queues": "emails"
+            },
+            "now": 1767225600,
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225600,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225600
+                }
+            ],
+            "events": [],
+            "output": "\r\n  Queue name ........................................................................................... Size / Status  \r\n  [redis] emails ............................................................................................ [999] OK  \r\n  Pending jobs ..................................................................................................... 4  \r\n  Delayed jobs ..................................................................................................... 3  \r\n  Reserved jobs .................................................................................................... 2  \r\n  Oldest pending job ................................................................................... 0 seconds ago  \r\n\r\n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "age-zero",
+            "input": {
+                "queues": "emails"
+            },
+            "now": 1767225600,
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 0,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 0
+                }
+            ],
+            "events": [],
+            "output": "\r\n  Queue name ........................................................................................... Size / Status  \r\n  [redis] emails ............................................................................................ [999] OK  \r\n  Pending jobs ..................................................................................................... 4  \r\n  Delayed jobs ..................................................................................................... 3  \r\n  Reserved jobs .................................................................................................... 2  \r\n  Oldest pending job ............................................................................................. N/A  \r\n\r\n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "age-year",
+            "input": {
+                "queues": "emails"
+            },
+            "now": 1767225600,
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1735689600,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1735689600
+                }
+            ],
+            "events": [],
+            "output": "\r\n  Queue name ........................................................................................... Size / Status  \r\n  [redis] emails ............................................................................................ [999] OK  \r\n  Pending jobs ..................................................................................................... 4  \r\n  Delayed jobs ..................................................................................................... 3  \r\n  Reserved jobs .................................................................................................... 2  \r\n  Oldest pending job ...................................................................................... 1 year ago  \r\n\r\n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "age-month",
+            "input": {
+                "queues": "emails"
+            },
+            "now": 1767225600,
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1764547200,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1764547200
+                }
+            ],
+            "events": [],
+            "output": "\r\n  Queue name ........................................................................................... Size / Status  \r\n  [redis] emails ............................................................................................ [999] OK  \r\n  Pending jobs ..................................................................................................... 4  \r\n  Delayed jobs ..................................................................................................... 3  \r\n  Reserved jobs .................................................................................................... 2  \r\n  Oldest pending job ..................................................................................... 1 month ago  \r\n\r\n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "age-month-overflow",
+            "input": {
+                "queues": "emails"
+            },
+            "now": 1772236800,
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1769817600,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1769817600
+                }
+            ],
+            "events": [],
+            "output": "\r\n  Queue name ........................................................................................... Size / Status  \r\n  [redis] emails ............................................................................................ [999] OK  \r\n  Pending jobs ..................................................................................................... 4  \r\n  Delayed jobs ..................................................................................................... 3  \r\n  Reserved jobs .................................................................................................... 2  \r\n  Oldest pending job ..................................................................................... 4 weeks ago  \r\n\r\n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "missing-metrics-text",
+            "input": {
+                "queues": "emails"
+            },
+            "now": 1767225600,
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": null,
+                    "delayed": null,
+                    "reserved": null,
+                    "oldest_pending": null,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": null
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": null
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": null
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": null
+                }
+            ],
+            "events": [],
+            "output": "\r\n  Queue name ........................................................................................... Size / Status  \r\n  [redis] emails ............................................................................................ [999] OK  \r\n  Pending jobs ................................................................................................... N/A  \r\n  Delayed jobs ................................................................................................... N/A  \r\n  Reserved jobs .................................................................................................. N/A  \r\n  Oldest pending job ............................................................................................. N/A  \r\n\r\n\r\n",
+            "exitCode": 0,
+            "error": null
         }
     ]
 }

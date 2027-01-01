@@ -104,6 +104,10 @@ if (args.Length == 0)
     if (failureMaintenance.Prune(24) != 0 || retryFailures.Find(maintenanceFlushId) is null) throw new Exception("Packaged pruning did not retain a fresh failure.");
     if (failureMaintenance.Flush(new FailedJobFlushOptions { Hours = 0, Queue = "maintenance" }) != 0 || retryFailures.Find(maintenanceFlushId) is not null) throw new Exception("Packaged failed-job flushing did not apply the queue filter.");
     retryQueue.PushRaw("{}", "package-clear"); retryQueue.PushRaw("{}", "package-keep");
+    var packagedMonitor = retryProvider.GetRequiredService<QueueMonitor>(); LaravelDotnet.Queue.Events.QueueBusy? packagedBusy = null;
+    retryProvider.GetRequiredService<LaravelDotnet.Events.EventDispatcher>().Listen<LaravelDotnet.Queue.Events.QueueBusy>(value => packagedBusy = value);
+    var monitoredQueue = packagedMonitor.Inspect("database:package-clear", 1).Single();
+    if (monitoredQueue.Size != 1 || monitoredQueue.Pending != 1 || monitoredQueue.Status != "ALERT" || packagedMonitor.Run("database:package-clear", 1, json: true) != 0 || packagedBusy?.Size != 1) throw new Exception("Packaged queue monitoring lost real metrics or busy events.");
     if (retryProvider.GetRequiredService<QueueClearer>().Clear(new QueueClearOptions { Connection = "database", Queues = "package-clear,package-clear" }) != 0 || retryQueue.Size("package-clear") != 0 || retryQueue.Size("package-keep") != 1) throw new Exception("Packaged queue clearing did not preserve the unselected queue.");
     retryQueue.Clear("package-keep");
     if (retryProvider.GetRequiredService<QueueWorkerRestarter>().Restart() != 0 || retryProvider.GetRequiredService<LaravelDotnet.Cache.CacheRepository>().Get(QueueWorkerRestarter.CacheKey) is not long) throw new Exception("Packaged worker restart did not publish a timestamp.");
