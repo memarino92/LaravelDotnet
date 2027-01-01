@@ -5,6 +5,7 @@ using System.Text.Json.Serialization;
 using LaravelDotnet.Queue;
 using LaravelDotnet.Support;
 using Xunit;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Tests.Queue;
 
@@ -16,7 +17,12 @@ public sealed class QueueRoutingOptionsTests
         foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
     }
     [Theory, MemberData(nameof(Cases))]
-    public void RoutingAndOptionsMatchPinnedLaravel(string source, string json)
+    public void RoutingAndOptionsMatchPinnedLaravel(string source, string json) => Replay(source, json, false);
+
+    [Theory, MemberData(nameof(Cases))]
+    public void ManagerRoutingRegistrationsMatchPinnedLaravel(string source, string json) => Replay(source, json, true);
+
+    private static void Replay(string source, string json, bool managerRegistration)
     {
         using var document = JsonDocument.Parse(json);
         var instances = new Dictionary<int, QueueRoutes>();
@@ -33,6 +39,8 @@ public sealed class QueueRoutingOptionsTests
                 continue;
             }
             var routes = instances[step.GetProperty("id").GetInt32()];
+            using var routeServices = managerRegistration ? new ServiceCollection().AddSingleton(routes).BuildServiceProvider() : null;
+            var manager = routeServices is null ? null : new QueueManager(routeServices);
             var args = step.GetProperty("arguments").EnumerateArray().Select(Decode).ToArray();
             var method = step.GetProperty("method").GetString();
             object? actual;
@@ -40,12 +48,17 @@ public sealed class QueueRoutingOptionsTests
             {
                 case "set":
                     if (args[0] is Dictionary<string, object?> registrations)
-                        routes.Set(registrations.ToDictionary(pair => ResolveType(pair.Key), pair => pair.Value is Dictionary<string, object?> values ? (object?)values.Values.ToArray() : pair.Value));
-                    else routes.Set(ResolveType((string)args[0]!), args[1], args[2]);
+                    {
+                        var mapped = registrations.ToDictionary(pair => ResolveType(pair.Key), pair => pair.Value is Dictionary<string, object?> values ? (object?)values.Values.ToArray() : pair.Value);
+                        if (manager is null) routes.Set(mapped); else manager.Route(mapped);
+                    }
+                    else if (manager is null) routes.Set(ResolveType((string)args[0]!), args[1], args[2]);
+                    else manager.Route(ResolveType((string)args[0]!), args[1], args[2]);
                     actual = null; break;
                 case "forward":
-                    if (args[0] is Dictionary<string, object?> forwards) routes.Forward(forwards, args[2]);
-                    else routes.Forward(args[0]!, args[1], args[2]);
+                    if (args[0] is Dictionary<string, object?> forwards) { if (manager is null) routes.Forward(forwards, args[2]); else manager.Forward(forwards, args[2]); }
+                    else if (manager is null) routes.Forward(args[0]!, args[1], args[2]);
+                    else manager.Forward(args[0]!, args[1], args[2]);
                     actual = null; break;
                 case "all":
                     var expected = (Dictionary<string, object?>)Decode(step.GetProperty("result"))!;

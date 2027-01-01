@@ -20,7 +20,7 @@ public partial class DatabaseQueue
     private long? Enqueue(string handler, object? data, string? requestedQueue, object? delay)
     {
         var name = GetQueue(requestedQueue); var raw = CreateHandlerPayload(handler, data, name, delay);
-        return EnqueuePrepared(handler, requestedQueue, name, raw, delay);
+        return EnqueuePrepared(handler, requestedQueue, raw, delay);
     }
     private string CreateHandlerPayload(string handler, object? data, string queue, object? delay)
     {

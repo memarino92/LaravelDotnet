@@ -1,0 +1,103 @@
+{
+    "reference": "Pinned production QueueManager/QueueRoutes/DatabaseQueue with real SQLite and transaction manager; additional observations, not original upstream unit methods",
+    "cases": [
+        {
+            "source": "resolution",
+            "values": [
+                "default-target",
+                "default-target",
+                "default-target",
+                "destination",
+                "second",
+                "connection-only",
+                "unchanged",
+                "source",
+                "second"
+            ]
+        },
+        {
+            "source": "storage-and-inspection",
+            "values": {
+                "queues": [
+                    "destination",
+                    "destination",
+                    "destination",
+                    "destination",
+                    "destination"
+                ],
+                "size": 5,
+                "pending": 4,
+                "delayed": 1,
+                "reserved": 0,
+                "pendingQueues": [
+                    "destination",
+                    "destination",
+                    "destination",
+                    "destination"
+                ],
+                "delayedQueues": [
+                    "destination"
+                ]
+            }
+        },
+        {
+            "source": "reserve-release-clear",
+            "values": {
+                "queue": "destination",
+                "attempts": 1,
+                "reserved": 1,
+                "retryQueue": "destination",
+                "cleared": 5,
+                "remaining": 0
+            }
+        },
+        {
+            "source": "single-hop-and-bulk-payload",
+            "values": {
+                "queues": [
+                    "second",
+                    "second"
+                ],
+                "payloadQueues": [
+                    "second",
+                    "third"
+                ]
+            }
+        },
+        {
+            "source": "chained-reservation",
+            "values": {
+                "jobQueue": "second",
+                "recordQueue": "third",
+                "remainingPending": 1
+            }
+        },
+        {
+            "source": "release-applies-current-route",
+            "values": {
+                "queues": [
+                    "third"
+                ],
+                "sourceSize": 0,
+                "destinationSize": 1
+            }
+        },
+        {
+            "source": "after-commit-routing",
+            "values": {
+                "before": 0,
+                "queues": [
+                    "after",
+                    "before"
+                ],
+                "payloadQueues": [
+                    "before",
+                    "before"
+                ],
+                "eventQueues": [
+                    "source"
+                ]
+            }
+        }
+    ]
+}

@@ -133,8 +133,10 @@ if (args.Length == 2 && args[0] == "--read-queued-listener")
     var listenerReplacementKey = UniqueLock.GetKey(new QueuedEventListener<PackagedListenerEvent, PackagedQueuedListener> { UniqueId = "stored-event" });
     var listenerReplacement = listenerConsumerProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>().Lock(listenerReplacementKey); if (!listenerReplacement.Acquire()) throw new Exception("Could not establish a replacement listener lease.");
     var listenerLifecycle = new List<string>(); var listenerManager = listenerConsumerProvider.GetRequiredService<QueueManager>();
+    listenerManager.Forward("listener-source", "listener-destination", "database");
     listenerManager.Before((Action<LaravelDotnet.Queue.Events.JobProcessing>)(_ => listenerLifecycle.Add("before"))); listenerManager.After((Action<LaravelDotnet.Queue.Events.JobProcessed>)(_ => listenerLifecycle.Add("after")));
-    var listenerJob = await listenerConsumerProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
+    var listenerJob = await listenerConsumerProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "listener-source", new WorkerOptions { Sleep = 0 });
+    if (listenerJob?.Queue != "listener-destination") throw new Exception("A packaged database consumer lost queue-name forwarding.");
     if (!listenerLifecycle.SequenceEqual(new[] { "before", "after" })) throw new Exception("Packaged queue-manager lifecycle callbacks lost their worker events.");
     if (listenerJob is null || !listenerJob.IsDeleted || listenerJob.HasFailed || listenerJob.RetryUntil != 1767225690L || PackagedQueuedListener.Observed != listenerConsumerProvider.GetRequiredService<PackagedListenerScope>().Id + ":stored-event" || !listenerReplacement.IsOwnedByCurrentProcess()) throw new Exception("A queued listener lost its event, retry deadline, consuming scope or owner fencing across processes.");
     listenerReplacement.Release();
@@ -149,9 +151,10 @@ if (args.Length == 0)
         {
             listenerProducerDb.Open(); using var listenerProducerServices = new ServiceCollection().AddScoped<PackagedListenerScope>().AddScoped<PackagedQueuedListener>().AddSingleton<TimeProvider>(new PackagedRetryClock()).AddLaravelDatabaseQueue(_ => listenerProducerDb, _ => PackagedListenerCodec()).AddLaravelEvents(events => events.Listen<PackagedListenerEvent, PackagedQueuedListener>()).BuildServiceProvider(validateScopes: true);
             using var listenerProducerScope = listenerProducerServices.CreateScope(); var listenerProducerProvider = listenerProducerScope.ServiceProvider;
-            var listenerProducerQueue = (DatabaseQueue)listenerProducerProvider.GetRequiredService<QueueManager>().Connection(); listenerProducerQueue.CreateRepository();
+            var listenerProducerManager = listenerProducerProvider.GetRequiredService<QueueManager>(); listenerProducerManager.Route<PackagedQueuedListener>("listener-source", "database"); listenerProducerManager.Forward("listener-source", "listener-destination", "database");
+            var listenerProducerQueue = (DatabaseQueue)listenerProducerManager.Connection(); listenerProducerQueue.CreateRepository();
             var listenerEvent = new PackagedListenerEvent { Value = "stored-event" }; listenerProducerProvider.GetRequiredService<EventDispatcher>().DispatchEvent(listenerEvent); listenerProducerProvider.GetRequiredService<EventDispatcher>().DispatchEvent(listenerEvent); listenerEvent.Value = "changed-event";
-            if (listenerProducerQueue.Size() != 1) throw new Exception("A duplicate unique listener was queued.");
+            if (listenerProducerQueue.Size("listener-source") != 1 || listenerProducerQueue.AllPendingJobs().Single().Queue != "listener-destination") throw new Exception("A duplicate unique listener was queued or manager routing/forwarding was lost.");
             if (PackagedQueuedListener.Observed is not null) throw new Exception("A durable listener ran in its producer.");
         }
         var listenerInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true }; listenerInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); listenerInfo.ArgumentList.Add("--read-queued-listener"); listenerInfo.ArgumentList.Add(listenerPath);
