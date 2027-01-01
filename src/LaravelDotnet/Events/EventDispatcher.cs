@@ -52,6 +52,32 @@ public sealed partial class EventDispatcher(IServiceProvider? services = null)
         lock (gate) typed.Remove(typeof(TEvent));
     }
 
+    /// <summary>Own one typed listener without removing other listeners when its scope ends.</summary>
+    public IDisposable Subscribe<TEvent>(Action<TEvent> listener) where TEvent : class
+    {
+        ArgumentNullException.ThrowIfNull(listener);
+        Func<EventContext, object?> callback = message => { listener((TEvent)message.Payload[0]!); return null; };
+        lock (gate)
+        {
+            if (!typed.TryGetValue(typeof(TEvent), out var listeners)) typed[typeof(TEvent)] = listeners = [];
+            listeners.Add(callback);
+        }
+        return new ListenerSubscription(() =>
+        {
+            lock (gate)
+                if (typed.TryGetValue(typeof(TEvent), out var listeners))
+                {
+                    listeners.Remove(callback);
+                    if (listeners.Count == 0) typed.Remove(typeof(TEvent));
+                }
+        });
+    }
+    private sealed class ListenerSubscription(Action remove) : IDisposable
+    {
+        private Action? callback = remove;
+        public void Dispose() => Interlocked.Exchange(ref callback, null)?.Invoke();
+    }
+
     public bool HasListeners(string name)
     {
         lock (gate)

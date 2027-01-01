@@ -12,6 +12,7 @@ public static class QueueManagerServiceExtensions
     public static IServiceCollection AddLaravelQueues(this IServiceCollection services, Action<QueueManagerOptions>? configure = null)
     {
         services.AddLaravelSyncQueue(); services.AddOptions<QueueManagerOptions>();
+        services.TryAddScoped<LaravelDotnet.Database.DatabaseConnectionRegistry>();
         services.Configure<QueueManagerOptions>(options =>
         {
             options.Connectors.TryAdd("sync", (provider, settings) => SyncQueueServiceExtensions.CreateQueue(provider, LaravelDotnet.Support.Arr.Truthy(settings.GetValueOrDefault("after_commit"))));
@@ -24,10 +25,12 @@ public static class QueueManagerServiceExtensions
         services.TryAddScoped(provider => new QueueManager(provider, provider.GetRequiredService<IOptions<QueueManagerOptions>>().Value, provider.GetRequiredService<EventDispatcher>()));
         services.TryAddScoped<IQueue>(provider => provider.GetRequiredService<QueueManager>());
         services.TryAddScoped<QueueClearer>();
+        services.TryAddScoped(provider => new QueueWorkCommand(provider.GetRequiredService<Worker>(), provider.GetRequiredService<QueueManager>(),
+            provider.GetRequiredService<EventDispatcher>(), provider.GetRequiredService<LaravelDotnet.Cache.CacheRepository>(), provider.GetService<TimeProvider>()));
         services.TryAddScoped<QueueProcessingControls>();
         services.TryAddScoped(provider => new QueueMonitor(provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<EventDispatcher>(), provider.GetService<TimeProvider>()));
         services.TryAddScoped(provider => new QueueWorkerRestarter(provider.GetRequiredService<Worker>(), provider.GetRequiredService<LaravelDotnet.Cache.CacheRepository>(), provider.GetService<TimeProvider>()));
-        services.TryAddScoped(provider => { provider.GetRequiredService<QueueFailureListener>(); var worker = new Worker(provider, provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<EventDispatcher>(), provider.GetRequiredService<IQueueExceptionReporter>(), provider.GetService<TimeProvider>()); worker.SetCache(provider.GetRequiredService<LaravelDotnet.Cache.CacheRepository>()); return worker; });
+        services.TryAddScoped(provider => { provider.GetRequiredService<QueueFailureListener>(); var worker = new Worker(provider, provider.GetRequiredService<QueueManager>(), provider.GetRequiredService<EventDispatcher>(), provider.GetRequiredService<IQueueExceptionReporter>(), provider.GetService<TimeProvider>()); worker.SetDatabaseConnections(provider.GetRequiredService<LaravelDotnet.Database.DatabaseConnectionRegistry>()); worker.SetCache(provider.GetRequiredService<LaravelDotnet.Cache.CacheRepository>()); return worker; });
         services.Configure<BusOptions>(options => options.SetDefaultQueueResolver((provider, connection) => provider.GetRequiredService<QueueManager>().Connection(connection), priority: 1));
         return services;
     }
@@ -40,7 +43,8 @@ public static class QueueManagerServiceExtensions
             options.AddConnection(name, provider =>
             {
                 provider.GetRequiredService<QueueFailureListener>();
-                return new DatabaseQueue(connection(provider), table, defaultQueue, provider.GetService<TimeProvider>(), retryAfter, provider.GetRequiredService<EventDispatcher>(), codec(provider),
+                var storage = connection(provider); provider.GetRequiredService<LaravelDotnet.Database.DatabaseConnectionRegistry>().Register(storage);
+                return new DatabaseQueue(storage, table, defaultQueue, provider.GetService<TimeProvider>(), retryAfter, provider.GetRequiredService<EventDispatcher>(), codec(provider),
                     afterCommit, provider.GetRequiredService<IQueueTransactions>(), provider);
             }, defaultQueue);
             if (makeDefault) options.DefaultConnection = name;

@@ -1,6 +1,7 @@
 {
-    "reference": "Ten observations execute the pinned production WorkCommand constructor, Symfony option binding, getQueue, runWorker and gatherWorkerOptions. A worker boundary records polling-mode dispatch and verifies name/options/cache configuration; daemon returns a controlled exit status and one-job polling returns native null. These observations do not execute jobs, console output or the original integration test methods. All original integration methods remain explicitly inventoried for later replay.",
-    "remainingMethods": [
+    "reference": "Ten observations execute the pinned production WorkCommand constructor, Symfony option binding, getQueue, runWorker and gatherWorkerOptions through a controlled worker boundary. Twenty production connection/query-builder observations use real SQLite to capture modification state across successful, empty, ignored and failed mutations, reads and explicit resets. Thirteen duration observations invoke the actual inherited human-runtime formatter with explicit start/end times. These observations do not emulate console output. The separate full-framework runner executes every original integration method unchanged with real Laravel, Testbench, PHPUnit and SQLite.",
+    "integrationRunner": "tools/test-native-framework.ps1 -Suite queue-work-command",
+    "integrationMethods": [
         "testRunningOneJob",
         "testRunTimestampOutputWithDefaultAppTimezone",
         "testRunTimestampOutputWithDifferentLogTimezone",
@@ -358,6 +359,182 @@
                     }
                 }
             ]
+        }
+    ],
+    "modifications": [
+        {
+            "operation": "initial",
+            "modified": false,
+            "failed": false,
+            "rows": 0
+        },
+        {
+            "operation": "insert",
+            "modified": true,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "read",
+            "modified": true,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "forget",
+            "modified": false,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "update-empty",
+            "modified": false,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "update-hit",
+            "modified": true,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "delete-empty",
+            "modified": true,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "forget-again",
+            "modified": false,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "ignore-existing",
+            "modified": false,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "returning-ignore",
+            "modified": false,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "insert-failure",
+            "modified": true,
+            "failed": true,
+            "rows": 1
+        },
+        {
+            "operation": "forget-after-failure",
+            "modified": false,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "insert-using-empty",
+            "modified": false,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "delete-hit",
+            "modified": true,
+            "failed": false,
+            "rows": 0
+        },
+        {
+            "operation": "forget-after-delete",
+            "modified": false,
+            "failed": false,
+            "rows": 0
+        },
+        {
+            "operation": "insert-id",
+            "modified": true,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "forget-before-returning",
+            "modified": false,
+            "failed": false,
+            "rows": 1
+        },
+        {
+            "operation": "returning-insert",
+            "modified": true,
+            "failed": false,
+            "rows": 2
+        },
+        {
+            "operation": "upsert",
+            "modified": true,
+            "failed": false,
+            "rows": 2
+        },
+        {
+            "operation": "reset",
+            "modified": false,
+            "failed": false,
+            "rows": 2
+        }
+    ],
+    "durations": [
+        {
+            "milliseconds": 0,
+            "text": "0.00ms"
+        },
+        {
+            "milliseconds": 0.001,
+            "text": "0.00ms"
+        },
+        {
+            "milliseconds": 1,
+            "text": "1.00ms"
+        },
+        {
+            "milliseconds": 999,
+            "text": "999.00ms"
+        },
+        {
+            "milliseconds": 1000,
+            "text": "1,000.00ms"
+        },
+        {
+            "milliseconds": 1001,
+            "text": "1s"
+        },
+        {
+            "milliseconds": 1500,
+            "text": "1s"
+        },
+        {
+            "milliseconds": 61000,
+            "text": "1m 1s"
+        },
+        {
+            "milliseconds": 3661000,
+            "text": "1h 1m 1s"
+        },
+        {
+            "milliseconds": 86400000,
+            "text": "1d"
+        },
+        {
+            "milliseconds": 604800000,
+            "text": "1w"
+        },
+        {
+            "milliseconds": 2419200000,
+            "text": "1mo"
+        },
+        {
+            "milliseconds": 29030400000,
+            "text": "1yr"
         }
     ]
 }

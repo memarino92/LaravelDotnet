@@ -18,6 +18,7 @@ class WorkCommandWorker extends \Illuminate\Queue\Worker {
 class ObservedWorkCommand extends \Illuminate\Queue\Console\WorkCommand {
     public function selectedQueue($connection){return$this->getQueue($connection);}
     public function executeWorker($connection,$queue){return$this->runWorker($connection,$queue);}
+    public function duration($milliseconds){return$this->runTimeForHumans(0,$milliseconds/1000);}
 }
 $cases=[];
 foreach([
@@ -39,5 +40,33 @@ foreach([
     $queue=$command->selectedQueue('database');$status=$command->executeWorker('database',$queue);
     $cases[]=['name'=>$name,'input'=>$input?:new \stdClass,'settings'=>$settings?:new \stdClass,'queue'=>$queue,'status'=>$status,'calls'=>$worker->observations];
 }
+$pdo=new \PDO('sqlite::memory:');$pdo->exec('CREATE TABLE records (id INTEGER PRIMARY KEY,value TEXT)');$database=new \Illuminate\Database\SQLiteConnection($pdo);
+$modifications=[];
+foreach([
+    'initial'=>fn()=>null,
+    'insert'=>fn()=>$database->table('records')->insert(['id'=>1,'value'=>'first']),
+    'read'=>fn()=>$database->table('records')->get(),
+    'forget'=>fn()=>$database->forgetRecordModificationState(),
+    'update-empty'=>fn()=>$database->table('records')->where('id',99)->update(['value'=>'unused']),
+    'update-hit'=>fn()=>$database->table('records')->where('id',1)->update(['value'=>'second']),
+    'delete-empty'=>fn()=>$database->table('records')->where('id',99)->delete(),
+    'forget-again'=>fn()=>$database->forgetRecordModificationState(),
+    'ignore-existing'=>fn()=>$database->table('records')->insertOrIgnore(['id'=>1,'value'=>'ignored']),
+    'returning-ignore'=>fn()=>$database->table('records')->insertOrIgnoreReturning(['id'=>1,'value'=>'ignored'],['*'],['id']),
+    'insert-failure'=>fn()=>$database->table('records')->insert(['id'=>1,'value'=>'duplicate']),
+    'forget-after-failure'=>fn()=>$database->forgetRecordModificationState(),
+    'insert-using-empty'=>fn()=>$database->table('records')->insertUsing(['id','value'],$database->table('records')->select(['id','value'])->where('id',99)),
+    'delete-hit'=>fn()=>$database->table('records')->where('id',1)->delete(),
+    'forget-after-delete'=>fn()=>$database->forgetRecordModificationState(),
+    'insert-id'=>fn()=>$database->table('records')->insertGetId(['value'=>'new']),
+    'forget-before-returning'=>fn()=>$database->forgetRecordModificationState(),
+    'returning-insert'=>fn()=>$database->table('records')->insertOrIgnoreReturning(['id'=>2,'value'=>'returned'],['*'],['id']),
+    'upsert'=>fn()=>$database->table('records')->upsert([['id'=>1,'value'=>'upserted']],['id'],['value']),
+    'reset'=>fn()=>$database->forgetRecordModificationState(),
+]as$operation=>$action){
+    $failed=false;try{$action();}catch(\Illuminate\Database\UniqueConstraintViolationException){if($operation!=='insert-failure')throw new \RuntimeException('Unexpected native mutation failure.');$failed=true;}
+    $modifications[]=['operation'=>$operation,'modified'=>$database->hasModifiedRecords(),'failed'=>$failed,'rows'=>(int)$pdo->query('select count(*) from records')->fetchColumn()];
+}
+$durations=[];foreach([0,0.001,1,999,1000,1001,1500,61000,3661000,86400000,604800000,2419200000,29030400000]as$milliseconds)$durations[]=['milliseconds'=>$milliseconds,'text'=>$command->duration($milliseconds)];
 preg_match_all('/public function (test\w+)\(/',file_get_contents($argv[1].'/WorkCommandTest.php'),$methods);
-file_put_contents($argv[2],json_encode(['reference'=>'Ten observations execute the pinned production WorkCommand constructor, Symfony option binding, getQueue, runWorker and gatherWorkerOptions. A worker boundary records polling-mode dispatch and verifies name/options/cache configuration; daemon returns a controlled exit status and one-job polling returns native null. These observations do not execute jobs, console output or the original integration test methods. All original integration methods remain explicitly inventoried for later replay.','remainingMethods'=>$methods[1],'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2],json_encode(['reference'=>'Ten observations execute the pinned production WorkCommand constructor, Symfony option binding, getQueue, runWorker and gatherWorkerOptions through a controlled worker boundary. Twenty production connection/query-builder observations use real SQLite to capture modification state across successful, empty, ignored and failed mutations, reads and explicit resets. Thirteen duration observations invoke the actual inherited human-runtime formatter with explicit start/end times. These observations do not emulate console output. The separate full-framework runner executes every original integration method unchanged with real Laravel, Testbench, PHPUnit and SQLite.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite queue-work-command','integrationMethods'=>$methods[1],'cases'=>$cases,'modifications'=>$modifications,'durations'=>$durations],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

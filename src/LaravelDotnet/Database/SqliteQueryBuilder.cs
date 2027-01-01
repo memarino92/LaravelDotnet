@@ -1300,7 +1300,7 @@ public sealed class SqliteQueryBuilder(string table)
     {
         if (id is not null) Where("id", id);
         using var command = CreateCommand(connection, transaction, $"delete from {from}{CompileWriteFilter()}", limit.HasValue || joins.Count > 0, includeSelect: false);
-        return command.ExecuteNonQuery();
+        return ExecuteAffecting(command, connection);
     }
 
     public int Update(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null)
@@ -1342,7 +1342,7 @@ public sealed class SqliteQueryBuilder(string table)
             AddParameter(command, name, value);
         }
         command.CommandText = $"update {from} set {string.Join(", ", assignments)}{filter}";
-        return command.ExecuteNonQuery();
+        return ExecuteAffecting(command, connection);
     }
 
     public bool Insert(DbConnection connection, IReadOnlyDictionary<string, object?> values, DbTransaction? transaction = null)
@@ -1407,6 +1407,7 @@ public sealed class SqliteQueryBuilder(string table)
             for (var i = 0; i < names.Length; i++) row[names[i]] = reader.IsDBNull(i) ? null : reader.GetValue(i);
             result.Add(row);
         }
+        connection.RecordsHaveBeenModified(result.Count > 0);
         return result;
     }
 
@@ -1424,7 +1425,7 @@ public sealed class SqliteQueryBuilder(string table)
         var verb = ignore ? "insert or ignore" : "insert";
         var sql = $"{verb} into {from}{targetColumns} {source.ToSql()}";
         using var command = source.CreateCommand(connection, transaction, sql);
-        return command.ExecuteNonQuery();
+        return ExecuteAffecting(command, connection);
     }
 
     public long InsertGetId(DbConnection connection, IReadOnlyDictionary<string, object?> values,
@@ -1437,6 +1438,7 @@ public sealed class SqliteQueryBuilder(string table)
             $"({string.Join(", ", fields.Select(Wrap))}) values {BindInsertRow(command, fields, values)}";
         var returning = column is null ? "last_insert_rowid()" : Wrap(column);
         command.CommandText = $"insert into {from} {clause} returning {returning}";
+        command.Prepare(); connection.RecordsHaveBeenModified();
         var id = command.ExecuteScalar();
         return id is long key ? key : throw new InvalidOperationException("The insert did not return an integer ID.");
     }
@@ -1472,13 +1474,22 @@ public sealed class SqliteQueryBuilder(string table)
         {
             if (updateColumns is [])
             {
-                command.ExecuteNonQuery();
+                ExecuteStatement(command, connection);
                 return 1;
             }
             var assignments = (updateColumns ?? columns).Select(Wrap).Select(field => $"{field} = excluded.{field}");
             command.CommandText += $" on conflict ({string.Join(", ", conflictKeys)}) do update set {string.Join(", ", assignments)}";
         }
-        return command.ExecuteNonQuery();
+        return ignore || conflictKeys is not null ? ExecuteAffecting(command, connection) : ExecuteStatement(command, connection);
+    }
+
+    private static int ExecuteAffecting(DbCommand command, DbConnection connection)
+    {
+        var count = command.ExecuteNonQuery(); connection.RecordsHaveBeenModified(count > 0); return count;
+    }
+    private static int ExecuteStatement(DbCommand command, DbConnection connection)
+    {
+        command.Prepare(); connection.RecordsHaveBeenModified(); return command.ExecuteNonQuery();
     }
 
     private static string BindInsertRow(DbCommand command, string[] columns, IReadOnlyDictionary<string, object?> row)
