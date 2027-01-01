@@ -18,7 +18,7 @@ public sealed class ConsoleApplicationInvocationTests
     {
         using var fixture = JsonDocument.Parse(reference); var row = fixture.RootElement;
         using var services = new ServiceCollection().BuildServiceProvider();
-        await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan" };
+        await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan", Shell = "" };
         application.Add(new DescriptorCommand());
         application.Add(new ListCommand("sample:tree", "Tree", aliases: ["other:tree"]));
         application.Add(new ListCommand("sample:tree:leaf", "Leaf"));
@@ -59,7 +59,7 @@ public sealed class ConsoleApplicationInvocationTests
     {
         using var fixture = JsonDocument.Parse(reference); var row = fixture.RootElement;
         using var services = new ServiceCollection().BuildServiceProvider();
-        await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan" };
+        await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan", Shell = "" };
         application.Add(new DescriptorCommand());
         var values = new Dictionary<string, object?> { ["command_name"] = row.GetProperty("command").GetString(), ["--format"] = row.GetProperty("format").GetString() };
         if (row.GetProperty("hidden").GetBoolean()) values["--show-hidden-options"] = true;
@@ -89,7 +89,7 @@ public sealed class ConsoleApplicationInvocationTests
     public async Task RealHelpOutputAndDestructiveFetchMatchNativeForms(bool raw, string reference)
     {
         using var fixture = JsonDocument.Parse(reference); var row = fixture.RootElement;
-        using var services = new ServiceCollection().BuildServiceProvider(); await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan" };
+        using var services = new ServiceCollection().BuildServiceProvider(); await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan", Shell = "" };
         var values = new Dictionary<string, object?> { ["--format"] = "txt", ["--no-interaction"] = true, ["--env"] = "testing" }; if (raw) values["--raw"] = true;
         Assert.Equal(row.GetProperty("status").GetInt32(), await application.CallAsync("help", values));
         Assert.Equal(row.GetProperty("output").GetString(), application.Output().Replace("\r\n", "\n", StringComparison.Ordinal));

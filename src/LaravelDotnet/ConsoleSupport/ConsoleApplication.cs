@@ -25,7 +25,7 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
     {
         ArgumentNullException.ThrowIfNull(services);
         this.services = services; Version = version;
-        foreach (var name in new[] { "help", "list", "_complete", "completion" }) Add(new DefaultCommand(this, name));
+        foreach (var name in new[] { "help", "list", "_complete", "completion" }) Register(name, [], new Registration(() => new DefaultCommand(this, name)));
         events?.DispatchEvent(new ConsoleApplicationStarting(this));
     }
 

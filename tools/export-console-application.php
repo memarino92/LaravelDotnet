@@ -78,7 +78,7 @@ foreach ([['scalar',[]],['scalar',['name'=>'foo']],['scalar',['name'=>null]],['a
     $key=$kind==='scalar' ? 'name' : 'names';
     $prompts[]=['kind'=>$kind,'input'=>$parameters,'prompted'=>$command->prompted,'value'=>$command->argument($key),'options'=>$command->options(),'status'=>$status,'error'=>$error];
 }
-$_SERVER['PHP_SELF']='artisan'; $_SERVER['argv'][0]='artisan';
+$_SERVER['PHP_SELF']='artisan'; $_SERVER['SHELL']=''; $_SERVER['argv'][0]='artisan';
 $container=new \Illuminate\Foundation\Application; $container['env']='testing';
 $application=new \Illuminate\Console\Application($container,new \Illuminate\Events\Dispatcher($container),'testing');
 $help=[];
@@ -107,7 +107,7 @@ $sample=new class extends \Illuminate\Console\Command {
     ]; }
 };
 $application->add($sample);
-foreach (['json','md','xml'] as $format) foreach (['help','list','sample:describe'] as $target) foreach ([false,true] as $hidden) {
+foreach (['json','md','xml'] as $format) foreach (['help','list','completion','sample:describe'] as $target) foreach ([false,true] as $hidden) {
     $parameters=['command_name'=>$target,'--format'=>$format];
     if ($hidden) $parameters['--show-hidden-options']=true;
     $status=$application->call('help',$parameters);
@@ -125,4 +125,10 @@ foreach ([['txt',null,false,false],['txt',null,true,false],['txt','sample',false
     catch (\Symfony\Component\Console\Exception\NamespaceNotFoundException $failure) { $error=['type'=>class_basename($failure),'message'=>$failure->getMessage(),'alternatives'=>$failure->getAlternatives()]; }
     $listExecutions[]=['format'=>$format,'namespace'=>$namespace,'raw'=>$raw,'short'=>$short,'status'=>$status,'error'=>$error,'output'=>str_replace("\r\n","\n",$application->output())];
 }
-file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$completionScripts=[];
+foreach (['bash','fish','zsh','unsupported','',null] as $shell) {
+    $parameters=$shell===null ? [] : ['shell'=>$shell];
+    $status=$application->call('completion',$parameters);
+    $completionScripts[]=['shell'=>$shell,'status'=>$status,'output'=>$application->output()];
+}
+file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions,'completionScripts'=>$completionScripts],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
