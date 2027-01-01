@@ -85,15 +85,16 @@ public sealed partial class ConsoleApplication
         protected override string CommandDescription => key switch { "help" => "Display help for a command", "list" => "List commands", "_complete" => "Internal command to provide shell completion suggestions", _ => "Dump the shell completion script" };
         protected override IEnumerable<CommandArgumentDefinition> GetArguments() => key switch
         {
-            "help" => [new("command_name", description: "The command name", value: "help")],
-            "list" => [new("namespace", description: "The namespace name")],
-            "completion" => [new("shell", description: "The shell type (e.g. \"bash\"), the value of the \"$SHELL\" env var will be used if this is not given")], _ => []
+            "help" => [new("command_name", description: "The command name", value: "help", completion: (_, suggestions) => suggestions.SuggestValues(application.DescribeRegistry(null, false).Commands.Keys))],
+            "list" => [new("namespace", description: "The namespace name", completion: (_, suggestions) => suggestions.SuggestValues(application.DescribeRegistry(null, false).Namespaces.Select(value => value.Id)))],
+            "completion" => [new("shell", description: "The shell type (e.g. \"bash\"), the value of the \"$SHELL\" env var will be used if this is not given", suggestedValues: ["bash", "fish", "zsh"])], _ => []
         };
         protected override IEnumerable<CommandOptionDefinition> GetOptions() => key switch
         {
-            "help" => [new("format", valueRequired: true, description: "The output format (txt, xml, json, or md)", value: "txt"), new("raw", description: "To output raw command help"), new("show-hidden-options", description: "Show hidden options", hidden: true)],
-            "list" => [new("raw", description: "To output raw command list"), new("format", valueRequired: true, description: "The output format (txt, xml, json, or md)", value: "txt"), new("short", description: "To skip describing commands' arguments")],
+            "help" => [new("format", valueRequired: true, description: "The output format (txt, xml, json, or md)", value: "txt", suggestedValues: ["txt", "xml", "json", "md", "rst"]), new("raw", description: "To output raw command help"), new("show-hidden-options", description: "Show hidden options", hidden: true)],
+            "list" => [new("raw", description: "To output raw command list"), new("format", valueRequired: true, description: "The output format (txt, xml, json, or md)", value: "txt", suggestedValues: ["txt", "xml", "json", "md", "rst"]), new("short", description: "To skip describing commands' arguments")],
             "completion" => [new("debug", description: "Tail the completion debug log")],
+            "_complete" => [new("shell", "s", valueRequired: true, description: "The shell type (\"bash\", \"fish\", \"zsh\")"), new("input", "i", valueRequired: true, array: true, description: "An array of input tokens (e.g. COMP_WORDS or argv)"), new("current", "c", valueRequired: true, description: "The index of the \"input\" array that the cursor is in (e.g. COMP_CWORD)"), new("api-version", "a", valueRequired: true, description: "The API version of the completion script"), new("symfony", "S", valueRequired: true, description: "deprecated")],
             _ => []
         };
         protected override string CommandHelp => key switch
@@ -106,6 +107,7 @@ public sealed partial class ConsoleApplication
         protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
         {
             if (key == "completion") return application.DumpCompletionAsync(Argument("shell") as string, Arr.Truthy(Option("debug")), Output, cancellationToken);
+            if (key == "_complete") return ValueTask.FromResult(application.RunCompletion(Input(), Output, cancellationToken));
             if (key == "list")
             {
                 Output.Write(application.DescribeList(Input().String("format").ToString(), Argument("namespace") as string, Arr.Truthy(Option("raw")), Arr.Truthy(Option("short"))));

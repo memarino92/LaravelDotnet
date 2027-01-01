@@ -20,6 +20,7 @@ public sealed class ConsoleApplicationInvocationTests
         using var services = new ServiceCollection().BuildServiceProvider();
         await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan", Shell = "" };
         application.Add(new DescriptorCommand());
+        application.Add(new ListCommand("sample:describe:child", "Child"));
         application.Add(new ListCommand("sample:tree", "Tree", aliases: ["other:tree"]));
         application.Add(new ListCommand("sample:tree:leaf", "Leaf"));
         application.Add(new ListCommand("sample:hidden", "Hidden", hidden: true));
@@ -74,9 +75,9 @@ public sealed class ConsoleApplicationInvocationTests
         protected override string CommandHelp => "Run %command.invocation% with <info>care</info>.";
         protected override IEnumerable<string> CommandAliases => ["sample:alias"];
         protected override IEnumerable<CommandArgumentDefinition> GetArguments() =>
-        [new("name", description: "A name\nwith whitespace", value: "café/path"), new("tags", array: true, description: "Tags", value: new[] { "one", "日本語" })];
+        [new("name", description: "A name\nwith whitespace", value: "café/path", suggestedValues: ["alice", "bob"]), new("tags", array: true, description: "Tags", value: new[] { "one", "日本語" }, suggestedValues: ["red", "blue"])];
         protected override IEnumerable<CommandOptionDefinition> GetOptions() =>
-        [new("path", "p", valueRequired: true, description: "A path", value: "C:\\temp/path"), new("mode", acceptsValue: true, description: "Mode", value: "fast"), new("feature", negatable: true, description: "Feature", value: true)];
+        [new("path", "p", valueRequired: true, description: "A path", value: "C:\\temp/path", completion: (_, suggestions) => suggestions.SuggestPaths().SuggestDirectories().SuggestValue("custom/path", "A custom path")), new("mode", acceptsValue: true, description: "Mode", value: "fast", suggestedValues: ["fast", "safe"]), new("feature", negatable: true, description: "Feature", value: true)];
         protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => ValueTask.FromResult(0);
     }
 

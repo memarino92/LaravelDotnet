@@ -58,6 +58,7 @@ public partial class Command : IConsoleCommand
     public void SetReader(TextReader value) { ArgumentNullException.ThrowIfNull(value); reader = value; }
     public void Line(string message) => output.WriteLine(message);
     public void Info(string message) => Line(message);
+    public virtual void Complete(CompletionInput input, CompletionSuggestions suggestions) => CommandCompletion.Complete(input.Input.BoundDefinition ?? Definition, input, suggestions);
 
     protected virtual ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new InvalidOperationException("The command does not define a handler.");
 
