@@ -1,8 +1,7 @@
 {
     "reference": "Original database queue inspection tests with native SQLite",
     "remainingMethods": [
-        "testPushProperlyPushesJobOntoDatabase",
-        "testBulkDefersAfterCommitJobsUntilTheTransactionCommits"
+        "testPushProperlyPushesJobOntoDatabase"
     ],
     "cases": [
         {
@@ -322,6 +321,19 @@
                 [
                     "equal",
                     1767225600
+                ]
+            ]
+        },
+        {
+            "source": "testBulkDefersAfterCommitJobsUntilTheTransactionCommits",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "count",
+                    1
                 ]
             ]
         },

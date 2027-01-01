@@ -9,6 +9,7 @@ public sealed class DatabaseTransactions(DbConnection connection)
     private static readonly ConditionalWeakTable<DbTransaction, DatabaseTransactions> activeTransactions = new();
     private readonly Lock gate = new();
     private readonly List<Action> callbacks = [];
+    private readonly List<Action> rollbackCallbacks = [];
     private DbTransaction? current;
 
     public void AfterCommit(Action callback)
@@ -24,8 +25,9 @@ public sealed class DatabaseTransactions(DbConnection connection)
     public T Transaction<T>(Func<DbTransaction, T> callback)
     {
         ArgumentNullException.ThrowIfNull(callback);
-        T result;
-        Action[] committed;
+        T result = default!;
+        Action[] committed = [], rolledBack = [];
+        System.Runtime.ExceptionServices.ExceptionDispatchInfo? failure = null;
         lock (gate)
         {
             if (current is not null) return Nested(callback);
@@ -39,6 +41,12 @@ public sealed class DatabaseTransactions(DbConnection connection)
                 transaction.Commit();
                 committed = callbacks.ToArray();
             }
+            catch (Exception error)
+            {
+                failure = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error);
+                try { transaction.Rollback(); } catch { /* Preserve the transaction failure. */ }
+                rolledBack = rollbackCallbacks.ToArray();
+            }
             finally
             {
                 if (activeTransactions.TryGetValue(transaction, out var transactionOwner) && ReferenceEquals(transactionOwner, this))
@@ -47,7 +55,13 @@ public sealed class DatabaseTransactions(DbConnection connection)
                     activeConnections.Remove(connection);
                 current = null;
                 callbacks.Clear();
+                rollbackCallbacks.Clear();
             }
+        }
+        if (failure is not null)
+        {
+            foreach (var action in rolledBack) try { action(); } catch { /* Preserve the transaction failure. */ }
+            failure.Throw();
         }
         foreach (var action in committed) action();
         return result;
@@ -57,6 +71,7 @@ public sealed class DatabaseTransactions(DbConnection connection)
     {
         var transaction = current!;
         var callbackCount = callbacks.Count;
+        var rollbackCount = rollbackCallbacks.Count;
         try
         {
             return RunSavepoint(transaction, () => callback(transaction));
@@ -64,8 +79,36 @@ public sealed class DatabaseTransactions(DbConnection connection)
         catch
         {
             callbacks.RemoveRange(callbackCount, callbacks.Count - callbackCount);
+            var rolledBack = rollbackCallbacks.Skip(rollbackCount).ToArray();
+            rollbackCallbacks.RemoveRange(rollbackCount, rollbackCallbacks.Count - rollbackCount);
+            foreach (var action in rolledBack) try { action(); } catch { /* Preserve the savepoint failure. */ }
             throw;
         }
+    }
+
+    public void AfterRollback(Action callback)
+    {
+        ArgumentNullException.ThrowIfNull(callback);
+        lock (gate) { if (current is null) throw new InvalidOperationException("There is no active transaction."); rollbackCallbacks.Add(callback); }
+    }
+    internal static DbTransaction? CurrentTransaction(DbConnection connection)
+    {
+        if (!activeConnections.TryGetValue(connection, out var owner)) return null;
+        lock (owner.gate) return owner.current;
+    }
+    internal static bool TryDefer(DbConnection connection, Action callback, Action? rollback = null)
+    {
+        if (!activeConnections.TryGetValue(connection, out var owner)) return false;
+        lock (owner.gate)
+        {
+            if (owner.current is null) return false;
+            owner.callbacks.Add(callback); if (rollback is not null) owner.rollbackCallbacks.Add(rollback); return true;
+        }
+    }
+    internal static bool TryOnRollback(DbConnection connection, Action callback)
+    {
+        if (!activeConnections.TryGetValue(connection, out var owner)) return false;
+        lock (owner.gate) { if (owner.current is null) return false; owner.rollbackCallbacks.Add(callback); return true; }
     }
 
     internal static TResult Execute<TResult>(DbConnection connection, DbTransaction? transaction, Func<DbTransaction, TResult> action)

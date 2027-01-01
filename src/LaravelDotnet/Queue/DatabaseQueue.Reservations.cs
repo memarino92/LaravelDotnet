@@ -10,8 +10,8 @@ public sealed record DatabaseJobRecord(long Id, string Queue, string Payload, in
 public partial class DatabaseQueue
 {
     public string? ConnectionName { get; set; }
-    public long PushRaw(string payload, string? queue = null) => InsertPayload(GetQueue(queue), payload, 0, 0, null);
-    public int Clear(string? queue = null) => ForQueue(queue).Delete(database);
+    public long PushRaw(string payload, string? queue = null) => InsertPayload(GetQueue(queue), payload, 0, 0, ActiveTransaction);
+    public int Clear(string? queue = null) => ForQueue(queue).Delete(database, transaction: ActiveTransaction);
     public DatabaseJob? Pop(string? queue = null)
     {
         DatabaseJobRecord? selected = null;
@@ -39,7 +39,7 @@ public partial class DatabaseQueue
         }
     }
     public void DeleteReserved(string? queue, long id) => DatabaseTransactions.Execute(database, null, transaction => GetTable().Where("id", id).Delete(database, transaction: transaction));
-    public long Release(string? queue, DatabaseJobRecord job, double delay = 0) => InsertPayload(GetQueue(queue), job.Payload, delay, job.Attempts, null);
+    public long Release(string? queue, DatabaseJobRecord job, double delay = 0) => InsertPayload(GetQueue(queue), job.Payload, delay, job.Attempts, ActiveTransaction);
     public void DeleteAndRelease(string? queue, DatabaseJob job, double delay = 0) => DatabaseTransactions.Execute(database, null, transaction =>
     {
         GetTable().Where("id", job.Record.Id).Delete(database, transaction: transaction);

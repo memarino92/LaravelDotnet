@@ -19,7 +19,8 @@ public sealed record InspectedJob(string? Uuid, string? Queue, string? Name, int
 }
 
 /// <summary>SQLite queue storage on an application-owned connection.</summary>
-public partial class DatabaseQueue(DbConnection database, string table = "jobs", string defaultQueue = "default", TimeProvider? clock = null, int retryAfter = 60, LaravelDotnet.Events.EventDispatcher? events = null, IQueueCommandCodec? codec = null) : IQueue
+public partial class DatabaseQueue(DbConnection database, string table = "jobs", string defaultQueue = "default", TimeProvider? clock = null, int retryAfter = 60, LaravelDotnet.Events.EventDispatcher? events = null, IQueueCommandCodec? codec = null,
+    bool dispatchAfterCommit = false, IQueueTransactions? transactions = null, IServiceProvider? services = null) : IQueue
 {
     private readonly TimeProvider time = clock ?? TimeProvider.System;
     public SqliteQueryBuilder GetTable() => new(table);
@@ -27,17 +28,18 @@ public partial class DatabaseQueue(DbConnection database, string table = "jobs",
     public void CreateRepository()
     {
         using var command = database.CreateCommand();
+        command.Transaction = ActiveTransaction;
         command.CommandText = "CREATE TABLE IF NOT EXISTS \"" + table.Replace("\"", "\"\"") + "\" (id INTEGER PRIMARY KEY AUTOINCREMENT,queue TEXT NOT NULL,payload TEXT NOT NULL,attempts INTEGER NOT NULL,reserved_at INTEGER NULL,available_at INTEGER NOT NULL,created_at INTEGER NOT NULL)";
         command.ExecuteNonQuery();
     }
-    public long Size(string? queue = null) => ForQueue(queue).Count(database);
-    public long PendingSize(string? queue = null) => State(ForQueue(queue), "pending").Count(database);
-    public long DelayedSize(string? queue = null) => State(ForQueue(queue), "delayed").Count(database);
-    public long ReservedSize(string? queue = null) => State(ForQueue(queue), "reserved").Count(database);
-    public long TotalSize() => GetTable().Count(database);
-    public long TotalPendingSize() => State(GetTable(), "pending").Count(database);
-    public long TotalDelayedSize() => State(GetTable(), "delayed").Count(database);
-    public long TotalReservedSize() => State(GetTable(), "reserved").Count(database);
+    public long Size(string? queue = null) => ForQueue(queue).Count(database, transaction: ActiveTransaction);
+    public long PendingSize(string? queue = null) => State(ForQueue(queue), "pending").Count(database, transaction: ActiveTransaction);
+    public long DelayedSize(string? queue = null) => State(ForQueue(queue), "delayed").Count(database, transaction: ActiveTransaction);
+    public long ReservedSize(string? queue = null) => State(ForQueue(queue), "reserved").Count(database, transaction: ActiveTransaction);
+    public long TotalSize() => GetTable().Count(database, transaction: ActiveTransaction);
+    public long TotalPendingSize() => State(GetTable(), "pending").Count(database, transaction: ActiveTransaction);
+    public long TotalDelayedSize() => State(GetTable(), "delayed").Count(database, transaction: ActiveTransaction);
+    public long TotalReservedSize() => State(GetTable(), "reserved").Count(database, transaction: ActiveTransaction);
     public IReadOnlyList<InspectedJob> PendingJobs(string? queue = null) => Inspect(State(ForQueue(queue), "pending"));
     public IReadOnlyList<InspectedJob> DelayedJobs(string? queue = null) => Inspect(State(ForQueue(queue), "delayed"));
     public IReadOnlyList<InspectedJob> ReservedJobs(string? queue = null) => Inspect(State(ForQueue(queue), "reserved"));
@@ -46,5 +48,5 @@ public partial class DatabaseQueue(DbConnection database, string table = "jobs",
     public IReadOnlyList<InspectedJob> AllReservedJobs() => Inspect(State(GetTable(), "reserved"));
     private SqliteQueryBuilder ForQueue(string? queue) => GetTable().Where("queue", GetQueue(queue));
     private SqliteQueryBuilder State(SqliteQueryBuilder query, string state) => state == "reserved" ? query.WhereNotNull("reserved_at") : query.WhereNull("reserved_at").Where("available_at", state == "pending" ? "<=" : ">", time.GetUtcNow().ToUnixTimeSeconds());
-    private IReadOnlyList<InspectedJob> Inspect(SqliteQueryBuilder query) => query.Get(database).Select(row => InspectedJob.FromPayload((string)row["payload"]!, Convert.ToInt32(row["attempts"], CultureInfo.InvariantCulture), (string)row["queue"]!)).ToArray();
+    private IReadOnlyList<InspectedJob> Inspect(SqliteQueryBuilder query) => query.Get(database, transaction: ActiveTransaction).Select(row => InspectedJob.FromPayload((string)row["payload"]!, Convert.ToInt32(row["attempts"], CultureInfo.InvariantCulture), (string)row["queue"]!)).ToArray();
 }
