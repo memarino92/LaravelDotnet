@@ -51,6 +51,10 @@ Handler factories must resolve scoped services from the supplied consuming provi
 
 ChainedBatch forwards inherited named catch callbacks using its runtime service provider. A disallowed batch failure invokes the chain callback and prevents continuation; an allowed failure continues without invoking that chain callback. Registered schemas now provide a built-in representation for chained batches with registered jobs and named callbacks.
 
+## Encrypted commands
+
+Commands may implement `IShouldBeEncrypted` to encrypt their complete registered-codec body with the application's `IEncrypter`. Restoration uses the consuming scope and supports existing key rotation. See [encrypted queue commands](encrypted-queue-commands.md) for configuration, payload metadata and separate-process verification.
+
 ## Durable batches
 
 ChainedBatch uses the built-in `laraveldotnet.chained-batch-v1` alias when an application has not supplied its own schema for that type. Register every application job type; the wrapper, nested batches and arrays of chained batch jobs are encoded by the framework. The built-in representation preserves batch name, options, batch ID, jobs and queue/chain state. The reserved alias cannot be assigned to another schema. Applications can still register ChainedBatch under their own alias with a custom contract.

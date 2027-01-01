@@ -76,13 +76,13 @@ public sealed class DatabaseJob : QueueJob
     public override ValueTask FireAsync(IServiceProvider services)
     {
         executionServices = services;
-        return DatabaseQueue.IsObjectCommand(this) ? new CallQueuedHandler(services).CallAsync(this, database.RestoreCommand(this)) : services.GetRequiredService<QueueHandlerRegistry>().FireAsync(this, services);
+        return DatabaseQueue.IsObjectCommand(this) ? new CallQueuedHandler(services).CallAsync(this, database.RestoreCommand(this, services)) : services.GetRequiredService<QueueHandlerRegistry>().FireAsync(this, services);
     }
     protected override void OnFailed(Exception? error)
     {
         if (executionServices is not { } provider) return;
         var context = SynchronizationContext.Current;
-        try { SynchronizationContext.SetSynchronizationContext(null); (DatabaseQueue.IsObjectCommand(this) ? new CallQueuedHandler(provider).FailedAsync(database.RestoreCommand(this), error, this) : provider.GetRequiredService<QueueHandlerRegistry>().FailedAsync(this, error, provider)).AsTask().GetAwaiter().GetResult(); }
+        try { SynchronizationContext.SetSynchronizationContext(null); (DatabaseQueue.IsObjectCommand(this) ? new CallQueuedHandler(provider).FailedAsync(database.RestoreCommand(this, provider), error, this) : provider.GetRequiredService<QueueHandlerRegistry>().FailedAsync(this, error, provider)).AsTask().GetAwaiter().GetResult(); }
         finally { SynchronizationContext.SetSynchronizationContext(context); }
     }
     public override object? Backoff => Payload.GetValueOrDefault("backoff") ?? Payload.GetValueOrDefault("delay");

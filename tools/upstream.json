@@ -2405,6 +2405,27 @@
         "tests/Queue/FailoverQueueTest.php": "c797069203cbffb3ed46dd51f65d453a877e9a57786d4606e380a32fe6042761"
       },
       "exporter": "export-failover-queues.php"
+    },
+    "encrypted-queue-commands": {
+      "reference": true,
+      "exporter": "export-encrypted-queue-commands.php",
+      "files": {
+        "src/Illuminate/Foundation/Bus/PendingChain.php": "e0ba7b691b6c931b43b3e27a05c600586eefef3ebd338b106f61aeb6da5ea1b4",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+        "tests/Integration/Queue/JobEncryptionTest.php": "82f26c8adc0d5bf8a9dcf11ce481fcc9f833ec0872ffe1b41cf044df390e02af"
+      },
+      "installedFiles": {
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/DatabaseQueue.php": "4a72d2a02e37ee174e484b73e814aa287141e274a08206f28e602a406a8f4951",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/queue/Jobs/DatabaseJob.php": "8a4fc764b1b7ee69721e03876d67996ccc1d9ad5837a73e05ae3e6d9e1afb394",
+        "illuminate/encryption/Encrypter.php": "2e901ab4ddf25eaa8ac64d70d54af4083903772f4308486eabd507044a929aac",
+        "illuminate/bus/Dispatcher.php": "564a161ed32fb722c93aab91a3c8276b55be650371a70821d124523ee7a74c82",
+        "illuminate/contracts/Queue/ShouldBeEncrypted.php": "6232910d6da65fafd1afbf574525c70d7e70f9cca560bbf79ea90aa665a48661"
+      }
     }
   }
 }

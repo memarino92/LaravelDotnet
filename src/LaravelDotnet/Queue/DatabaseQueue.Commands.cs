@@ -41,11 +41,14 @@ public partial class DatabaseQueue
         }
         return result;
     }
-    public IQueueCommandSnapshot RestoreCommand(DatabaseJob job)
+    public IQueueCommandSnapshot RestoreCommand(DatabaseJob job, IServiceProvider? executionServices = null)
     {
         using var json = JsonDocument.Parse(job.RawBody);
         if (json.RootElement.GetProperty("job").GetString() is not ("LaravelDotnet.Queue.Command" or "LaravelDotnet.Queue.CallQueuedHandler@CallAsync")) throw new InvalidOperationException("This payload does not contain an encoded CLR command.");
-        return RequireCodec().Decode(json.RootElement.GetProperty("data").GetProperty("command").GetString()!);
+        var data = json.RootElement.GetProperty("data"); var body = data.GetProperty("command").GetString()!;
+        if (data.TryGetProperty("commandEncrypted", out var encrypted) && encrypted.ValueKind == JsonValueKind.True)
+            body = QueueCommandEncryption.Decrypt(body, executionServices?.GetService<LaravelDotnet.Encryption.IEncrypter>() ?? services?.GetService<LaravelDotnet.Encryption.IEncrypter>() ?? encrypter);
+        return RequireCodec().Decode(body);
     }
     internal static bool IsObjectCommand(DatabaseJob job) => job.Payload.GetValueOrDefault("job") is "LaravelDotnet.Queue.Command" or "LaravelDotnet.Queue.CallQueuedHandler@CallAsync";
     private IQueueCommandCodec RequireCodec() => codec ?? throw new InvalidOperationException("Object database queue submission requires an IQueueCommandCodec with registered durable schemas.");
@@ -71,6 +74,12 @@ public partial class DatabaseQueue
         var snapshot = serializer.Capture(command);
         if (payload["data"] is not IReadOnlyDictionary<string, object?> hookedData) throw new ArgumentException("Object queue payload data must be a dictionary.");
         var encoded = new Dictionary<string, object?>(hookedData) { ["commandName"] = type.FullName, ["command"] = snapshot.Body };
+        // Keep arbitrary application codec bodies valid; the explicit flag avoids guessing their format.
+        encoded.Remove("commandEncrypted");
+        if (QueueCommandEncryption.ShouldEncrypt(command) && (services?.GetService<LaravelDotnet.Encryption.IEncrypter>() ?? encrypter) is { } encryption)
+        {
+            encoded["command"] = encryption.Encrypt(snapshot.Body); encoded["commandEncrypted"] = true;
+        }
         payload["data"] = encoded; payload["delay"] = delay is null ? null : SecondsUntil(delay);
         return JsonSerializer.Serialize(payload);
     }

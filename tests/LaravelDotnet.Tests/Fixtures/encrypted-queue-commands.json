@@ -1,0 +1,47 @@
+{
+    "reference": "All original JobEncryptionTest methods unchanged with SQLite schema/container adapters; production dispatcher, queue, encrypter and queued handler; original PHPUnit-compatible assertions run before recording",
+    "remainingMethods": [],
+    "cases": [
+        {
+            "source": "testEncryptedJobPayloadIsStoredEncrypted",
+            "assertions": [
+                [
+                    "notEmpty",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testNonEncryptedJobPayloadIsStoredRaw",
+            "assertions": [
+                [
+                    "instanceOf",
+                    true
+                ],
+                [
+                    "exception",
+                    "DecryptException",
+                    "The payload is invalid."
+                ]
+            ]
+        },
+        {
+            "source": "testQueueCanProcessEncryptedJob",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueueCanProcessUnEncryptedJob",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        }
+    ]
+}
