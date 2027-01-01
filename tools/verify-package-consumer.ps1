@@ -106,6 +106,7 @@ if (args.Length == 0)
     retryQueue.PushRaw("{}", "package-clear"); retryQueue.PushRaw("{}", "package-keep");
     if (retryProvider.GetRequiredService<QueueClearer>().Clear(new QueueClearOptions { Connection = "database", Queues = "package-clear,package-clear" }) != 0 || retryQueue.Size("package-clear") != 0 || retryQueue.Size("package-keep") != 1) throw new Exception("Packaged queue clearing did not preserve the unselected queue.");
     retryQueue.Clear("package-keep");
+    if (retryProvider.GetRequiredService<QueueWorkerRestarter>().Restart() != 0 || retryProvider.GetRequiredService<CacheRepository>().Get(QueueWorkerRestarter.CacheKey) is not long) throw new Exception("Packaged worker restart did not publish a timestamp.");
     using (var ageBatchHistory = retryDatabase.CreateCommand())
     {
         ageBatchHistory.CommandText = "UPDATE job_batches SET created_at=created_at-172800, finished_at=finished_at-172800 WHERE id=@id";

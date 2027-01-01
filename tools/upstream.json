@@ -2783,6 +2783,31 @@
         "illuminate/collections/Collection.php": "508332f2b85e553f4b1599a3fa3818b0a5a88e95d8faf070487675f72e08b199",
         "illuminate/collections/Traits/EnumeratesValues.php": "7a678daf4b3ffa9c33801a7311ff2ccad1ac3b6bcb1e052acba12b0247e19a58"
       }
+    },
+    "queue-restarts": {
+      "reference": true,
+      "exporter": "export-queue-restarts.php",
+      "files": {
+        "tests/Integration/Queue/QueueRestartCommandTest.php": "cb7b8eb126b13b67d065cf7e7b9610a2052d0af00ca525f0f38967bd87a1d21b",
+        "tests/Queue/Fixtures/TestSyncJob.php": "93abc012fea70bbf43f95c1c2306469145a181299ddda5871ae3479b1b025d7e",
+        "src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php": "542403f6869a61e8b6b3c62ac239979a2f26c0cd3f32b0fc3c0f214aa49bf8cb",
+        "src/Illuminate/Foundation/Providers/FoundationServiceProvider.php": "3998bda507e5d54d9970a949eb316a521243517993216dc2436d7800bad424be",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+        "src/Illuminate/Foundation/Application.php": "4c683e86c637701502ac7dbcbc0b1d8e692e522cf9bb1509518a793666da0f70"
+      },
+      "installedFiles": {
+        "illuminate/queue/Console/RestartCommand.php": "072b8052d4cacf31f1c124c4ed82cc9f7c00833f6ba08834b4b0ad20fd5f5c6a",
+        "illuminate/queue/Worker.php": "e8c0d16e6efa93021d3fd34700b2c9ab65d22b3340a2b20d22be5ef398fd6090",
+        "illuminate/console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d",
+        "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/support/InteractsWithTime.php": "ee4ef3a2e714fa539b223287a3a62b618b1d3a9e44f2e1f92981f2c3e2773ad5",
+        "illuminate/support/Facades/Cache.php": "54458e8228eb0a64aaa709a344c159215350fcf279786428ec76142bf06fd305",
+        "illuminate/support/Facades/Facade.php": "5d4eb0eee1be78b6c5dcf69e8907d5b85ecd4368716ff8a32f431848265c986b"
+      }
     }
   }
 }
