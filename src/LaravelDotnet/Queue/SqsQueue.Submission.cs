@@ -20,7 +20,7 @@ public sealed partial class SqsQueue
     object? IQueue.Push(object command, string? queue) => PushCommand(command, queue);
     object? IQueue.Later(object delay, object command, string? queue) => LaterCommand(delay, command, queue);
     void IQueue.Bulk(IReadOnlyList<object> commands, string? queue) => BulkCommands(commands, queue);
-    private bool ShouldDefer(object command) => transactions is not null && (command is IShouldQueueAfterCommit ? Read(command, "AfterCommit") is not false : Read(command, "AfterCommit") is { } value ? Arr.Truthy(value) : dispatchAfterCommit);
+    private bool ShouldDefer(object command) => transactions is not null && QueueCommitPolicy.ShouldDispatchAfterCommit(command, dispatchAfterCommit);
     private void RegisterRollback(object command)
     {
         if (transactions is null) return;

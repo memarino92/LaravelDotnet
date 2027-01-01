@@ -46,6 +46,27 @@ using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+static async Task VerifyPackagedQueueCommitPolicyAsync()
+{
+    using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open(); var trace = new List<string>();
+    using var services = new ServiceCollection().AddSingleton(trace).AddLaravelDatabaseQueue(_ => database,
+        _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedCommitContractCommand>("commit-contract"), afterCommit: true).BuildServiceProvider(validateScopes: true);
+    using var scope = services.CreateScope(); var provider = scope.ServiceProvider;
+    var queue = (DatabaseQueue)provider.GetRequiredService<QueueManager>().Connection(); queue.CreateRepository();
+    using (var transaction = new System.Transactions.TransactionScope(System.Transactions.TransactionScopeAsyncFlowOption.Enabled))
+    {
+        queue.PushCommand(new PackagedCommitContractCommand { Message = "before", AfterCommit = false });
+        queue.PushCommand(new PackagedCommitContractCommand { Message = "after" });
+        if (queue.Size() != 1) throw new Exception("The packaged marker contract lost its explicit before-commit override.");
+        transaction.Complete();
+    }
+    await provider.GetRequiredService<QueueTransactions>().Completion;
+    if (queue.Size() != 2) throw new Exception("The packaged marker contract did not defer until commit.");
+    var worker = provider.GetRequiredService<Worker>();
+    await worker.RunNextJobAsync("database", "default", new() { Sleep = 0 });
+    await worker.RunNextJobAsync("database", "default", new() { Sleep = 0 });
+    if (queue.Size() != 0 || !trace.SequenceEqual(new[] { "before", "after" })) throw new Exception("Packaged commit-policy jobs failed durable worker delivery.");
+}
 static ServiceProvider PackagedProcessListenerServices(Microsoft.Data.Sqlite.SqliteConnection connection)
     => new ServiceCollection().AddLaravelDatabaseQueue(_ => connection,
         _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedProcessListenerCommand>("process-listener")).BuildServiceProvider(validateScopes: true);
@@ -171,7 +192,7 @@ static ServiceProvider PackagedRedisServices(StackExchange.Redis.IConnectionMult
             BlockingConnectionFactory = async () => await StackExchange.Redis.ConnectionMultiplexer.ConnectAsync(endpoint + ",abortConnect=true,connectTimeout=2000,asyncTimeout=10000")
         }).BuildServiceProvider(validateScopes: true);
 if (args.Length == 1 && args[0] == "--beanstalkd-only") { await VerifyPackagedBeanstalkdAsync(); return; }
-if (args.Length == 1 && args[0] == "--linux-queues") { await VerifyPackagedProcessListenerAsync(); await VerifyPackagedBeanstalkdAsync(); return; }
+if (args.Length == 1 && args[0] == "--linux-queues") { await VerifyPackagedQueueCommitPolicyAsync(); await VerifyPackagedProcessListenerAsync(); await VerifyPackagedBeanstalkdAsync(); return; }
 var verifyBeanstalkd = true;
 if (args.Length == 1 && args[0] == "--windows-partition") { verifyBeanstalkd = false; args = []; }
 if (args.Length == 3 && args[0] is "--read-redis-command" or "--write-redis-command")
@@ -200,6 +221,7 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
+    await VerifyPackagedQueueCommitPolicyAsync();
     await VerifyPackagedProcessListenerAsync();
     if (verifyBeanstalkd) await VerifyPackagedBeanstalkdAsync();
     var redisEndpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_REDIS_ENDPOINT") ?? throw new Exception("Package verification requires the owned Redis server harness.");
@@ -1088,6 +1110,11 @@ sealed class PackagedProcessListenerCommand : IShouldQueue
     public string TracePath { get; set; } = "";
     public string Message { get; set; } = "";
     public void Handle() => File.WriteAllText(TracePath, Environment.ProcessId + "|" + Message);
+}
+sealed class PackagedCommitContractCommand : Queueable, IShouldQueueAfterCommit
+{
+    public string Message { get; set; } = "";
+    public void Handle(List<string> trace) => trace.Add(Message);
 }
 [RetryFor(minutes: 10)] sealed class PackagedRetriedCommand : Queueable, IShouldQueue { public void Handle(List<string> trace) => trace.Add("retried"); }
 sealed class PackagedBatchRetriedCommand : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue

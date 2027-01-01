@@ -64,11 +64,7 @@ public partial class SyncQueue(IServiceProvider services, bool dispatchAfterComm
     public Collection AllReservedJobs() => new();
     public object? Pop(string? queue = null) => null;
     public object? PushRaw(string payload, string? queue = null, IReadOnlyDictionary<string, object?>? options = null) => null;
-    private bool ShouldDefer(object command)
-    {
-        var configured = Read(command, "AfterCommit");
-        return command is IShouldQueueAfterCommit ? configured is not false : configured is null ? dispatchAfterCommit : Arr.Truthy(configured);
-    }
+    private bool ShouldDefer(object command) => QueueCommitPolicy.ShouldDispatchAfterCommit(command, dispatchAfterCommit);
     private object? Execute(object command, string? requestedQueue)
     {
         var (payload, snapshot, handler) = CreatePayload(command, requestedQueue);

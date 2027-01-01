@@ -1,5 +1,4 @@
 using System.Data.Common;
-using System.Reflection;
 using LaravelDotnet.Database;
 using LaravelDotnet.Support;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,12 +8,7 @@ namespace LaravelDotnet.Queue;
 public partial class DatabaseQueue
 {
     private DbTransaction? ActiveTransaction => DatabaseTransactions.CurrentTransaction(database);
-    private bool ShouldDefer(object command)
-    {
-        var type = command.GetType();
-        var configured = type.GetProperty("AfterCommit", BindingFlags.Public | BindingFlags.Instance)?.GetValue(command) ?? type.GetField("AfterCommit", BindingFlags.Public | BindingFlags.Instance)?.GetValue(command);
-        return command is IShouldQueueAfterCommit ? configured is not false : configured is null ? dispatchAfterCommit : Arr.Truthy(configured);
-    }
+    private bool ShouldDefer(object command) => QueueCommitPolicy.ShouldDispatchAfterCommit(command, dispatchAfterCommit);
     private bool CanDefer => transactions is not null || ActiveTransaction is not null;
     private long? EnqueuePrepared(object command, string? requestedQueue, string raw, object? delay)
     {

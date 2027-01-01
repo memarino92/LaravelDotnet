@@ -29,7 +29,7 @@ public sealed partial class BeanstalkdQueue
             Enqueue(command, "", queue, command is string ? null : QueueConfiguration.Delay(command));
         }
     }
-    private bool ShouldDefer(object command) => transactions is not null && (command is IShouldQueueAfterCommit ? Read(command, "AfterCommit") is not false : Read(command, "AfterCommit") is { } value ? Arr.Truthy(value) : options.AfterCommit);
+    private bool ShouldDefer(object command) => transactions is not null && QueueCommitPolicy.ShouldDispatchAfterCommit(command, options.AfterCommit);
     private void RegisterRollback(object command)
     {
         var uniqueOwner = (command as Queueable)?.UniqueLockOwner; var debounceOwner = (command as Queueable)?.DebounceOwner;

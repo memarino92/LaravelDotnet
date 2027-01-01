@@ -27,6 +27,7 @@ try {
         }
         ./tools/fixtures.ps1 -Suite beanstalkd-queue -Php $Php -Check
         ./tools/fixtures.ps1 -Suite queue-listener -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite queue-commit-policy -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
     python ./tools/generate-parameterized-rule-builders.py --check
@@ -37,7 +38,7 @@ try {
     dotnet restore --locked-mode
     if ($Profile -eq 'Beanstalkd') { $Filter = if ($Filter) { "($Filter)&(FullyQualifiedName~Beanstalkd)" } else { 'FullyQualifiedName~Beanstalkd' } }
     elseif ($Profile -eq 'LinuxQueues') {
-        $queueFilter = '(FullyQualifiedName~Beanstalkd|FullyQualifiedName~QueueListener)'
+        $queueFilter = '(FullyQualifiedName~Beanstalkd|FullyQualifiedName~QueueListener|RequiresBeanstalkd=true)'
         $Filter = if ($Filter) { "($Filter)&$queueFilter" } else { $queueFilter }
     }
     $partitions = @(if ($Filter) { @{ Name = 'focused'; Filter = $Filter } } else {
@@ -45,7 +46,7 @@ try {
         @{ Name = 'framework'; Filter = 'FullyQualifiedName!~LaravelDotnet.Tests.Support.' }
     })
     if ($Profile -eq 'Windows') {
-        foreach ($partition in $partitions) { $partition.Filter = "($($partition.Filter))&(FullyQualifiedName!~BeanstalkdQueueIntegrationTests)" }
+        foreach ($partition in $partitions) { $partition.Filter = "($($partition.Filter))&(RequiresBeanstalkd!=true)" }
         Write-Output 'Windows CI partition excludes real Beanstalkd integration; the complementary Linux job verifies it and its package delivery.'
     }
     $results = [IO.Directory]::CreateTempSubdirectory('laravel-tests-').FullName
