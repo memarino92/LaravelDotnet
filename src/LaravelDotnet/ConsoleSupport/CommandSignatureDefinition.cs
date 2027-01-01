@@ -19,24 +19,28 @@ public sealed class CommandSignatureDefinition
 public sealed class CommandArgumentDefinition
 {
     private readonly object? defaultValue;
-    public CommandArgumentDefinition(string name, bool required = false, bool array = false, string description = "", object? value = null)
+    public CommandArgumentDefinition(string name, bool required = false, bool array = false, string description = "", object? value = null, IEnumerable<string>? suggestedValues = null, Action<CompletionInput, CompletionSuggestions>? completion = null)
     {
         ArgumentNullException.ThrowIfNull(name);
         if (required && value is not null) throw new InvalidOperationException("Cannot set a default value except for InputArgument::OPTIONAL mode.");
         Name = name; IsRequired = required; IsArray = array; Description = description;
         defaultValue = CommandDefinitionDefaults.Snapshot(value, array, "argument");
+        Suggestions = Array.AsReadOnly(suggestedValues?.ToArray() ?? []); Completion = completion;
     }
     public string Name { get; }
     public bool IsRequired { get; }
     public bool IsArray { get; }
     public string Description { get; }
     public object? DefaultValue => CommandDefinitionDefaults.Snapshot(defaultValue, IsArray, "argument");
+    public IReadOnlyList<string> Suggestions { get; }
+    public Action<CompletionInput, CompletionSuggestions>? Completion { get; }
+    public void Complete(CompletionInput input, CompletionSuggestions suggestions) { suggestions.SuggestValues(Suggestions); Completion?.Invoke(input, suggestions); }
 }
 
 public sealed class CommandOptionDefinition
 {
     private readonly object? defaultValue;
-    public CommandOptionDefinition(string name, string? shortcut = null, bool acceptsValue = false, bool array = false, string description = "", object? value = null, bool valueRequired = false, bool negatable = false, bool hidden = false)
+    public CommandOptionDefinition(string name, string? shortcut = null, bool acceptsValue = false, bool array = false, string description = "", object? value = null, bool valueRequired = false, bool negatable = false, bool hidden = false, IEnumerable<string>? suggestedValues = null, Action<CompletionInput, CompletionSuggestions>? completion = null)
     {
         ArgumentNullException.ThrowIfNull(name);
         if (name.StartsWith("--", StringComparison.Ordinal)) name = name[2..];
@@ -54,6 +58,8 @@ public sealed class CommandOptionDefinition
         if (negatable && value is not null and not bool) throw new InvalidOperationException("A default value for a negatable option must be a boolean or null.");
         if (!AcceptsValue && !negatable && value is not null) throw new InvalidOperationException("Cannot set a default value when using InputOption::VALUE_NONE mode.");
         defaultValue = AcceptsValue || negatable ? CommandDefinitionDefaults.Snapshot(value, array, "option") : false;
+        Suggestions = Array.AsReadOnly(suggestedValues?.ToArray() ?? []); Completion = completion;
+        if (!AcceptsValue && (Suggestions.Count > 0 || Completion is not null)) throw new ArgumentException("Cannot set suggested values if the option does not accept a value.");
     }
     public string Name { get; }
     public string? Shortcut { get; }
@@ -65,6 +71,9 @@ public sealed class CommandOptionDefinition
     public bool IsHidden { get; }
     public string Description { get; }
     public object? DefaultValue => CommandDefinitionDefaults.Snapshot(defaultValue, IsArray, "option");
+    public IReadOnlyList<string> Suggestions { get; }
+    public Action<CompletionInput, CompletionSuggestions>? Completion { get; }
+    public void Complete(CompletionInput input, CompletionSuggestions suggestions) { suggestions.SuggestValues(Suggestions); Completion?.Invoke(input, suggestions); }
 }
 
 internal static class CommandDefinitionDefaults

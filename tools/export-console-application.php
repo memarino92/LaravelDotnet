@@ -97,12 +97,12 @@ $sample=new class extends \Illuminate\Console\Command {
     protected $aliases=['sample:alias'];
     protected $help='Run %command.invocation% with <info>care</info>.';
     protected function getArguments() { return [
-        ['name', \Symfony\Component\Console\Input\InputArgument::OPTIONAL, "A name\nwith whitespace", 'café/path'],
-        ['tags', \Symfony\Component\Console\Input\InputArgument::OPTIONAL | \Symfony\Component\Console\Input\InputArgument::IS_ARRAY, 'Tags', ['one', '日本語']],
+        ['name', \Symfony\Component\Console\Input\InputArgument::OPTIONAL, "A name\nwith whitespace", 'café/path',['alice','bob']],
+        ['tags', \Symfony\Component\Console\Input\InputArgument::OPTIONAL | \Symfony\Component\Console\Input\InputArgument::IS_ARRAY, 'Tags', ['one', '日本語'],['red','blue']],
     ]; }
     protected function getOptions() { return [
-        ['path','p',\Symfony\Component\Console\Input\InputOption::VALUE_REQUIRED,'A path','C:\\temp/path'],
-        ['mode',null,\Symfony\Component\Console\Input\InputOption::VALUE_OPTIONAL,'Mode','fast'],
+        ['path','p',\Symfony\Component\Console\Input\InputOption::VALUE_REQUIRED,'A path','C:\\temp/path',function($input,$suggestions) { $suggestions->suggestPaths()->suggestDirectories()->suggestValue(new \Symfony\Component\Console\Completion\Suggestion('custom/path','A custom path')); return []; }],
+        ['mode',null,\Symfony\Component\Console\Input\InputOption::VALUE_OPTIONAL,'Mode','fast',['fast','safe']],
         ['feature',null,\Symfony\Component\Console\Input\InputOption::VALUE_NEGATABLE,'Feature',true],
     ]; }
 };
@@ -113,7 +113,7 @@ foreach (['json','md','xml'] as $format) foreach (['help','list','completion','s
     $status=$application->call('help',$parameters);
     $descriptorHelp[]=['format'=>$format,'command'=>$target,'hidden'=>$hidden,'status'=>$status,'output'=>$application->output()];
 }
-foreach ([['sample:tree','Tree',false,['other:tree']],['sample:tree:leaf','Leaf',false,[]],['sample:hidden','Hidden',true,[]],['秘密:表示','Unicode name',false,[]]] as [$name,$description,$hidden,$aliases]) {
+foreach ([['sample:describe:child','Child',false,[]],['sample:tree','Tree',false,['other:tree']],['sample:tree:leaf','Leaf',false,[]],['sample:hidden','Hidden',true,[]],['秘密:表示','Unicode name',false,[]]] as [$name,$description,$hidden,$aliases]) {
     $application->add((new \Symfony\Component\Console\Command\Command($name))->setDescription($description)->setHidden($hidden)->setAliases($aliases));
 }
 $listExecutions=[];
@@ -131,4 +131,51 @@ foreach (['bash','fish','zsh','unsupported','',null] as $shell) {
     $status=$application->call('completion',$parameters);
     $completionScripts[]=['shell'=>$shell,'status'=>$status,'output'=>$application->output()];
 }
-file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions,'completionScripts'=>$completionScripts],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$completionWarnings=[];
+set_error_handler(function($severity,$message,$file,$line) use (&$completionWarnings) {
+    if ($severity===E_WARNING && $message==='Uninitialized string offset 0' && basename($file)==='CompletionInput.php' && $line===105) { $completionWarnings[]=$message; return true; }
+    return false;
+});
+$completionDefinition=new \Symfony\Component\Console\Input\InputDefinition([
+    new \Symfony\Component\Console\Input\InputArgument('command',1),
+    new \Symfony\Component\Console\Input\InputArgument('name',2,'','default'),
+    new \Symfony\Component\Console\Input\InputArgument('rest',2|4),
+    new \Symfony\Component\Console\Input\InputOption('required','r',2),
+    new \Symfony\Component\Console\Input\InputOption('optional','o',4),
+    new \Symfony\Component\Console\Input\InputOption('flag','f',1),
+    new \Symfony\Component\Console\Input\InputOption('feature',null,16),
+    new \Symfony\Component\Console\Input\InputOption('secret','s',2|64),
+]);
+$completionInputs=[];
+$seeds=[[],['demo'],['demo','name'],['demo','name','one','two'],['--required','value','demo'],['--unknown','demo'],['demo','--required','a','name'],['demo','-fr','a'],['demo','--','--required','name'],['demo','--required','--flag','name'],['demo','--flag=bad','name']];
+foreach (['','-','--','--req','--required','--required=','--required=0','--required=value','-r','-rvalue','-fr','-frvalue','-ff','--optional','--optional=','--flag','--no-feature','--secret','-s','--feature','--unknown','--','日本語'] as $token) { $seeds[]=['demo',$token]; $seeds[]=['demo',$token,'future']; }
+foreach ($seeds as $tail) {
+    $tokens=['artisan',...$tail];
+    foreach (range(1,count($tokens)) as $current) {
+        $warningStart=count($completionWarnings);
+        $input=\Symfony\Component\Console\Completion\CompletionInput::fromTokens($tokens,$current); $input->bind($completionDefinition);
+        $completionInputs[]=['tokens'=>$tokens,'current'=>$current,'type'=>$input->getCompletionType(),'name'=>$input->getCompletionName(),'value'=>$input->getCompletionValue(),'arguments'=>$input->getArguments(),'options'=>$input->getOptions(),'first'=>$input->getFirstArgument(),'display'=>(string)$input,'nativeWarnings'=>array_slice($completionWarnings,$warningStart)];
+    }
+}
+$completionRequests=[];
+$completionWords=[['artisan'],['artisan',''],['artisan','sa'],['artisan','sample:des'],['artisan','SAMPLE:DES'],['artisan','sample:alias'],['artisan','--ve'],['artisan','--env','testing','sam'],['artisan','sample:describe'],['artisan','sample:describe',''],['artisan','sample:describe','one',''],['artisan','sample:describe','--'],['artisan','sample:describe','--pa'],['artisan','sample:describe','--mode'],['artisan','sample:describe','--mode=fa'],['artisan','sample:describe','--mode','fa'],['artisan','sample:describe','-p'],['artisan','sample:describe','-pdir'],['artisan','sample:describe','--path','dir'],['artisan','sample:describe','--feature'],['artisan','sample:describe','--no-feature'],['artisan','sample:describe','--bad'],['artisan','sample:describe','--','--pa'],['artisan','help',''],['artisan','help','--format='],['artisan','list',''],['artisan','completion',''],['artisan','sample'],['artisan','sample','tr'],['artisan','sample','tree'],['artisan','sample','tree','leaf','--'],['artisan','other:tree',''],['artisan','sample','tree','leaf','ignored'],['artisan','sample:describe','child','--'],['artisan','sample:describe','child',''],['artisan','sample','--env=testing','tree','leaf','--'],['artisan','sample','--env','testing','tree','leaf','--'],['artisan','help','--']];
+foreach (['bash','fish','zsh'] as $shell) foreach ($completionWords as $words) foreach (array_unique([count($words),max(1,count($words)-1)]) as $current) {
+    $completionRequests[]=['--shell'=>$shell,'--input'=>$words,'--current'=>(string)$current,'--api-version'=>'2'];
+}
+foreach ([null,'','0','0.5','-1','abc','1','1.0-dev','1.0','1pl1','2','2.0-beta','2.1'] as $version) {
+    $parameters=['--shell'=>'bash','--input'=>['artisan','sample:describe','--path=dir'],'--current'=>'2'];
+    if ($version!==null) $parameters['--api-version']=$version;
+    $completionRequests[]=$parameters;
+}
+foreach (['0','-1','bad',null,'10'] as $current) $completionRequests[]=['--shell'=>'bash','--input'=>['artisan'],'--current'=>$current];
+$completionRequests[]=['--shell'=>'unsupported','--current'=>'1']; $completionRequests[]=[];
+$completionRequests[]=['--shell'=>'bash','--input'=>['artisan','sample:describe','--path=dir'],'--current'=>'2','--api-version'=>'0.5','--symfony'=>'yes'];
+$completionExecutions=[];
+foreach ($completionRequests as $parameters) {
+    $warningStart=count($completionWarnings); $status=null; $error=null;
+    try { $status=$application->call('_complete',$parameters); }
+    catch (\Symfony\Component\Console\Exception\ExceptionInterface $failure) { $error=['type'=>class_basename($failure),'message'=>$failure->getMessage()]; }
+    $completionExecutions[]=['input'=>$parameters,'status'=>$status,'error'=>$error,'output'=>str_replace("\r\n","\n",$application->output()),'nativeWarnings'=>array_slice($completionWarnings,$warningStart)];
+}
+restore_error_handler();
+file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions,'completionScripts'=>$completionScripts,'completionInputs'=>$completionInputs,'completionExecutions'=>$completionExecutions],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

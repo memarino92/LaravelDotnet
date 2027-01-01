@@ -66,7 +66,7 @@ public static class CommandInputBinder
     public static CommandInput Bind(string signature, IEnumerable<string> tokens) => Bind(CommandSignatureParser.Parse(signature), tokens);
 
     public static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens) => Bind(definition, tokens, true);
-    internal static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens, bool validateRequired)
+    internal static CommandInput Bind(CommandSignatureDefinition definition, IEnumerable<string> tokens, bool validateRequired, bool ignoreErrors = false, bool ignoreExtraArguments = false)
     {
         ArgumentNullException.ThrowIfNull(definition);
         ArgumentNullException.ThrowIfNull(tokens);
@@ -77,62 +77,68 @@ public static class CommandInputBinder
         var givenArguments = new Dictionary<string, object?>(StringComparer.Ordinal);
         var givenOptions = new Dictionary<string, object?>(StringComparer.Ordinal);
         var parseOptions = true;
+        string[] unparsed = [];
         for (var index = 0; index < argv.Length; index++)
         {
-            var token = argv[index];
-            if (parseOptions && token == "--") { parseOptions = false; continue; }
-            if (parseOptions && token.StartsWith("--", StringComparison.Ordinal))
+            try
             {
-                var name = token[2..]; var separator = name.IndexOf('=');
-                var value = separator < 0 ? null : name[(separator + 1)..];
-                if (separator >= 0) name = name[..separator];
-                if (!options.TryGetValue(name, out var option))
+                var token = argv[index];
+                if (parseOptions && token == "--") { parseOptions = false; continue; }
+                if (parseOptions && token.StartsWith("--", StringComparison.Ordinal))
                 {
-                    if (Negation(options, name) is { } negated)
+                    var name = token[2..]; var separator = name.IndexOf('=');
+                    var value = separator < 0 ? null : name[(separator + 1)..];
+                    if (separator >= 0) name = name[..separator];
+                    if (!options.TryGetValue(name, out var option))
                     {
-                        if (value is not null) BadOption($"The \"--{name}\" option does not accept a value.");
-                        givenOptions[negated.Name] = false; continue;
+                        if (Negation(options, name) is { } negated)
+                        {
+                            if (value is not null) BadOption($"The \"--{name}\" option does not accept a value.");
+                            givenOptions[negated.Name] = false; continue;
+                        }
+                        BadOption($"The \"--{name}\" option does not exist.");
                     }
-                    BadOption($"The \"--{name}\" option does not exist.");
+                    Add(option!, value, ref index);
                 }
-                Add(option!, value, ref index);
-            }
-            else if (parseOptions && token.Length > 1 && token[0] == '-')
-            {
-                var names = token[1..];
-                for (var offset = 0; offset < names.Length; offset++)
+                else if (parseOptions && token.Length > 1 && token[0] == '-')
                 {
-                    var name = names[offset].ToString();
-                    shortcuts.TryGetValue(name, out var option);
-                    if (names[offset] > 127 || option is null) BadOption($"The \"-{System.Text.Rune.GetRuneAt(names, offset)}\" option does not exist.");
-                    var value = option!.AcceptsValue && offset + 1 < names.Length ? names[(offset + 1)..] : null;
-                    Add(option, value, ref index);
-                    if (option.AcceptsValue) break;
+                    var names = token[1..];
+                    for (var offset = 0; offset < names.Length; offset++)
+                    {
+                        var name = names[offset].ToString();
+                        shortcuts.TryGetValue(name, out var option);
+                        if (names[offset] > 127 || option is null) BadOption($"The \"-{System.Text.Rune.GetRuneAt(names, offset)}\" option does not exist.");
+                        var value = option!.AcceptsValue && offset + 1 < names.Length ? names[(offset + 1)..] : null;
+                        Add(option, value, ref index);
+                        if (option.AcceptsValue) break;
+                    }
                 }
-            }
-            else
-            {
-                var count = givenArguments.Count;
-                if (count < definition.Arguments.Count)
-                {
-                    var argument = definition.Arguments[count];
-                    givenArguments[argument.Name] = argument.IsArray ? new List<object?> { token } : token;
-                }
-                else if (previous?.IsArray == true) ((List<object?>)givenArguments[previous.Name]!).Add(token);
                 else
                 {
-                    var names = arguments.Keys.ToList();
-                    var command = names.FirstOrDefault() == "command" ? givenArguments["command"] as string : null;
-                    if (names.FirstOrDefault() == "command") names.RemoveAt(0);
-                    var message = names.Count > 0
-                        ? $"Too many arguments{(!Arr.Truthy(command) ? "" : $" to \"{command}\" command")}, expected arguments \"{string.Join("\" \"", names)}\"."
-                        : !Arr.Truthy(command) ? $"No arguments expected, got \"{token}\"." : $"No arguments expected for \"{command}\" command, got \"{token}\".";
-                    throw new CommandInputException(CommandInputError.UnexpectedArgument, message);
+                    var count = givenArguments.Count;
+                    if (count < definition.Arguments.Count)
+                    {
+                        var argument = definition.Arguments[count];
+                        givenArguments[argument.Name] = argument.IsArray ? new List<object?> { token } : token;
+                    }
+                    else if (previous?.IsArray == true) ((List<object?>)givenArguments[previous.Name]!).Add(token);
+                    else
+                    {
+                        if (ignoreExtraArguments) { unparsed = argv[index..]; break; }
+                        var names = arguments.Keys.ToList();
+                        var command = names.FirstOrDefault() == "command" ? givenArguments["command"] as string : null;
+                        if (names.FirstOrDefault() == "command") names.RemoveAt(0);
+                        var message = names.Count > 0
+                            ? $"Too many arguments{(!Arr.Truthy(command) ? "" : $" to \"{command}\" command")}, expected arguments \"{string.Join("\" \"", names)}\"."
+                            : !Arr.Truthy(command) ? $"No arguments expected, got \"{token}\"." : $"No arguments expected for \"{command}\" command, got \"{token}\".";
+                        throw new CommandInputException(CommandInputError.UnexpectedArgument, message);
+                    }
                 }
             }
+            catch (CommandInputException failure) when (ignoreErrors && failure.Error != CommandInputError.InvalidDefinition) { }
         }
         if (validateRequired) ValidateRequired(definition, givenArguments);
-        return CreateInput(arguments, options, givenArguments, givenOptions);
+        return CreateInput(arguments, options, givenArguments, givenOptions, unparsed);
 
         void Add(CommandOptionDefinition option, string? value, ref int index)
         {
@@ -186,7 +192,7 @@ public static class CommandInputBinder
     private static Dictionary<string, object?> Merge(IEnumerable<KeyValuePair<string, object?>> defaults, Dictionary<string, object?> given) =>
         Arr.Collapse(new object[] { defaults.ToDictionary(), given });
     private static CommandInput CreateInput(Dictionary<string, CommandArgumentDefinition> arguments, Dictionary<string, CommandOptionDefinition> options,
-        Dictionary<string, object?> givenArguments, Dictionary<string, object?> givenOptions)
+        Dictionary<string, object?> givenArguments, Dictionary<string, object?> givenOptions, IReadOnlyList<string>? unparsed = null)
     {
         var argumentDefaults = arguments.ToDictionary(pair => pair.Key, pair => pair.Value.DefaultValue);
         var optionDefaults = options.ToDictionary(pair => pair.Key, pair => pair.Value.DefaultValue);
@@ -202,7 +208,8 @@ public static class CommandInputBinder
         {
             BoundDefinition = new CommandSignatureDefinition("", arguments.Values, options.Values),
             SuppliedArguments = givenArguments.Keys.ToHashSet(StringComparer.Ordinal),
-            SuppliedOptions = givenOptions.Keys.ToHashSet(StringComparer.Ordinal)
+            SuppliedOptions = givenOptions.Keys.ToHashSet(StringComparer.Ordinal),
+            UnparsedTokens = Array.AsReadOnly(unparsed?.ToArray() ?? [])
         };
     }
     internal static void Validate(CommandInput input, CommandSignatureDefinition fallback)
