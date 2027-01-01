@@ -91,6 +91,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Queue clearing](docs/queue-clearing.md) | Guarded, ordered clearing of configured queues with transport capabilities |
 | [Queue restart signals](docs/queue-restarts.md) | Permanent cooperative restart timestamps and worker restart guards |
 | [Queue monitoring](docs/queue-monitoring.md) | Transport metrics, threshold snapshots, JSON/text output and busy events |
+| [Redis queue](docs/redis-queue.md) | Atomic Lua storage, durable delivery, cluster keys, blocking polls and inspection |
 | [Batch-history pruning](docs/batch-history-pruning.md) | Finished, unfinished and cancelled metadata retention with capability-based cutoffs |
 | [Queue pausing](docs/queue-pausing.md) | Individual/global signals, lifetimes, events and command-level pause/resume controls |
 | [Queue worker](docs/queue-worker.md) | Poll queues, execute object/named jobs and apply retry/failure policy |
@@ -116,12 +117,12 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 
 From the repository root, use the SDK version in [global.json](global.json).
 
-```sh
-dotnet restore --locked-mode
-dotnet test --no-restore -c Release
+```powershell
+./tools/setup-redis-reference.ps1 -ServerOnly -NativeWindows # Windows; omit -NativeWindows on Linux/WSL
+./tools/test-port.ps1 -VerifyPackage
 ```
 
-The suite uses checked-in PHP reference data and exercises HTTP behavior through loopback Kestrel. To regenerate a dataset, advance the Laravel pin, or open and rebase merge a feature PR, follow the [contribution guide](https://github.com/memarino92/LaravelDotnet/blob/main/docs/contributing.md).
+The runner performs locked restore, checks generated code, executes disjoint test partitions and owns the real standalone/cluster Redis servers and build-server cleanup. The suite also uses checked-in PHP reference data and exercises HTTP behavior through loopback Kestrel. To regenerate a dataset, advance the Laravel pin, or open and rebase merge a feature PR, follow the [contribution guide](https://github.com/memarino92/LaravelDotnet/blob/main/docs/contributing.md).
 
 ## License
 
@@ -144,6 +145,8 @@ Strict transliteration uses pinned ICU 77.1 native dependencies with their [runt
 Markdown uses [Markdig](LICENSE.markdig.md) and adaptations from [League CommonMark](LICENSE.commonmark.md). Specification test material retains separate [CC BY-SA terms](LICENSE.commonmark-spec.md) and is excluded from the framework package.
 
 String hashing integrates System.IO.Hashing, HashLib4CSharp and Bouncy Castle with their [dependency notices](LICENSE.hashing.md).
+
+Redis transport integrates StackExchange.Redis and RESPite with their [MIT dependency notices](LICENSE.redis-client.md).
 
 URI values adapt League URI component conventions and retain its [MIT notices](LICENSE.uri.md).
 

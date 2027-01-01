@@ -1,0 +1,64 @@
+#requires -Version 7.3
+param([string] $Filter, [switch] $NoBuild, [switch] $ReferenceCheck, [string] $Php, [switch] $VerifyPackage)
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+. (Join-Path $PSScriptRoot 'redis-test-runtime.ps1')
+$runtime = $null; $cluster = $null; $results = $null
+$previousEndpoint = $env:LARAVELDOTNET_REDIS_ENDPOINT; $previousCluster = $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS
+$previousHost = $env:REDIS_HOST; $previousPort = $env:REDIS_PORT
+$previousHeap = $env:DOTNET_GCHeapHardLimit; $previousReuse = $env:MSBUILDDISABLENODEREUSE; $previousCompiler = $env:UseSharedCompilation
+Push-Location (Join-Path $PSScriptRoot '..')
+try {
+    $env:DOTNET_GCHeapHardLimit = '0x40000000'; $env:MSBUILDDISABLENODEREUSE = '1'; $env:UseSharedCompilation = 'false'
+    $runtime = Start-LaravelRedisTestServer; $cluster = Start-LaravelRedisTestCluster
+    $env:LARAVELDOTNET_REDIS_ENDPOINT = $runtime.Endpoint; $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS = $cluster.Endpoints
+    $env:REDIS_HOST = '127.0.0.1'; $env:REDIS_PORT = "$($runtime.Port)"
+    if ($ReferenceCheck) {
+        if (!$Php) { $Php = if ($IsWindows) { Join-Path $env:LOCALAPPDATA 'LaravelDotnet/reference-runtime/php-8.4.29/php.exe' } else { 'php' } }
+        ./tools/fixtures.ps1 -Suite redis-queue -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite redis-queue-integration -Php $Php -Check
+    }
+    python ./tools/generate-conditional-rule-builders.py --check
+    python ./tools/generate-parameterized-rule-builders.py --check
+    python ./tools/generate-macro-hosts.py --check
+    python ./tools/generate-stringable.py --check
+    python ./tools/generate-queue-lost-connections.py --check
+    python ./tools/generate-redis-queue-lua.py --check
+    dotnet restore --locked-mode
+    $partitions = @(if ($Filter) { @{ Name = 'focused'; Filter = $Filter } } else {
+        @{ Name = 'support'; Filter = 'FullyQualifiedName~LaravelDotnet.Tests.Support.' }
+        @{ Name = 'framework'; Filter = 'FullyQualifiedName!~LaravelDotnet.Tests.Support.' }
+    })
+    $results = [IO.Directory]::CreateTempSubdirectory('laravel-tests-').FullName
+    $built = [bool]$NoBuild
+    foreach ($partition in $partitions) {
+        $arguments = @('test', '--no-restore', '-c', 'Release', '--filter', $partition.Filter, '--logger', "trx;LogFileName=$($partition.Name).trx", '--results-directory', $results)
+        if ($built) { $arguments += '--no-build' }
+        dotnet @arguments
+        $built = $true
+        $report = Join-Path $results "$($partition.Name).trx"
+        if (!(Test-Path -LiteralPath $report)) { throw "The $($partition.Name) test partition produced no verification report." }
+        [xml]$document = Get-Content -LiteralPath $report -Raw
+        $summary = $document.TestRun.ResultSummary
+        if (!$summary -or [int]$summary.Counters.executed -le 0 -or [int]$summary.Counters.failed -ne 0 -or $summary.outcome -ne 'Completed' -or
+            @($summary.RunInfos.RunInfo | Where-Object { $_.outcome -eq 'Error' }).Count) { throw "Test verification did not complete successfully: $report" }
+    }
+    if (@(Get-ChildItem -LiteralPath $results -Filter '*.trx' -File).Count -ne $partitions.Count) { throw 'Test partitions did not produce exactly one verification report each.' }
+    if ($VerifyPackage) { ./tools/verify-package.ps1 }
+} finally {
+    try {
+        try { Stop-LaravelRedisTestCluster $cluster }
+        finally { try { Stop-LaravelRedisTestServer $runtime } finally { dotnet build-server shutdown } }
+    } finally {
+        $env:LARAVELDOTNET_REDIS_ENDPOINT = $previousEndpoint; $env:LARAVELDOTNET_REDIS_CLUSTER_ENDPOINTS = $previousCluster
+        $env:REDIS_HOST = $previousHost; $env:REDIS_PORT = $previousPort
+        $env:DOTNET_GCHeapHardLimit = $previousHeap; $env:MSBUILDDISABLENODEREUSE = $previousReuse; $env:UseSharedCompilation = $previousCompiler
+        try {
+            if ($results) {
+                $path = [IO.Path]::GetFullPath($results)
+                if ([IO.Path]::GetDirectoryName($path) -ne [IO.Path]::GetTempPath().TrimEnd([IO.Path]::DirectorySeparatorChar)) { throw 'Unexpected test-results directory.' }
+                if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Recurse -Force }
+            }
+        } finally { Pop-Location }
+    }
+}

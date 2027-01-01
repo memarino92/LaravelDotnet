@@ -20,6 +20,14 @@ jobs:
           extensions: mbstring, intl, fileinfo
           tools: composer
           coverage: none
+        env:
+          phpts: nts
+      - name: Set up pinned Redis reference runtimes
+        shell: pwsh
+        run: |
+          ./tools/setup-redis-reference.ps1 -NativeWindows -PhpDirectory (Split-Path (Get-Command php).Source)
+          "LARAVELDOTNET_REDIS_SERVER=$env:LARAVELDOTNET_REDIS_SERVER" >> $env:GITHUB_ENV
+          "LARAVELDOTNET_REDIS_CLI=$env:LARAVELDOTNET_REDIS_CLI" >> $env:GITHUB_ENV
       - name: Install pinned Laravel reference dependencies
         run: composer install --working-dir=tools/reference-validation --no-interaction --no-progress --prefer-dist --no-scripts
       - name: Verify Laravel fixtures
@@ -27,9 +35,14 @@ jobs:
         run: |
           clang --version
           node --version
-          ./tools/fixtures.ps1 -Check
-      - run: dotnet restore --locked-mode
-      - run: dotnet test --no-restore -c Release
-      - name: Verify package contents
+          . ./tools/redis-test-runtime.ps1
+          $runtime = $null
+          try {
+            $runtime = Start-LaravelRedisTestServer
+            $env:REDIS_HOST = '127.0.0.1'; $env:REDIS_PORT = "$($runtime.Port)"
+            ./tools/fixtures.ps1 -Check
+          } finally { Stop-LaravelRedisTestServer $runtime }
+      - name: Verify Release tests and package contents
         shell: pwsh
-        run: ./tools/verify-package.ps1
+        run: |
+          ./tools/test-port.ps1 -VerifyPackage

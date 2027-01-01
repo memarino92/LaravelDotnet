@@ -115,7 +115,7 @@ public sealed partial class RedisQueue : IQueue, IRawQueue, IQueueConnection, IQ
         try
         {
             token.ThrowIfCancellationRequested();
-            var request = blocking.GetDatabase(database.Database).ExecuteAsync("BLPOP", key, options.BlockFor!.Value);
+            var request = blocking.GetDatabase(database.Database).ExecuteAsync("BLPOP", (RedisKey)key, options.BlockFor!.Value);
             try { return !(await request.WaitAsync(token).ConfigureAwait(false)).IsNull; }
             catch (OperationCanceledException)
             {

@@ -10,5 +10,11 @@
     "sha256": "314b78cab38f47a68ea116a7acae28271ec0d9855b4ecb7d8706db8d51771490",
     "dllSha256": "6a345e2a734f7612e754effa6e847a7f881f398f7e3b509446e7fc199eba5015"
   },
+  "windowsServer": {
+    "version": "7.2.12",
+    "url": "https://github.com/redis-windows/redis-windows/releases/download/7.2.12/Redis-7.2.12-Windows-x64-msys2.zip",
+    "sha256": "4884630d3f40eab51ca4464718ce426595b8107d8e7439e9bba196fc91456912",
+    "directory": "Redis-7.2.12-Windows-x64-msys2"
+  },
   "dotnetClient": { "package": "StackExchange.Redis", "version": "3.6.0" }
 }
