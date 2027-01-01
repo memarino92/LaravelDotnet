@@ -1,0 +1,132 @@
+{
+    "reference": "All original QueueManagerTest methods; container identity normalized only after native assertion",
+    "remainingMethods": [],
+    "cases": [
+        {
+            "source": "testDefaultConnectionCanBeResolved",
+            "assertions": [
+                [
+                    "instance",
+                    "SyncQueue"
+                ],
+                [
+                    "same",
+                    "sync"
+                ],
+                [
+                    "same",
+                    {
+                        "container": true
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testOtherConnectionCanBeResolved",
+            "assertions": [
+                [
+                    "instance",
+                    "SyncQueue"
+                ],
+                [
+                    "same",
+                    "foo"
+                ],
+                [
+                    "same",
+                    {
+                        "container": true
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testNullConnectionCanBeResolved",
+            "assertions": [
+                [
+                    "instance",
+                    "SyncQueue"
+                ],
+                [
+                    "same",
+                    "null"
+                ],
+                [
+                    "same",
+                    {
+                        "container": true
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testEnumConnectionCanBeResolved",
+            "assertions": [
+                [
+                    "instance",
+                    "SyncQueue"
+                ],
+                [
+                    "same",
+                    "sync"
+                ],
+                [
+                    "same",
+                    {
+                        "container": true
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testEnumConnectionCanBeChecked",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testCreatePayloadUsingDoesNotResolveTheDefaultConnection",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    {
+                        "foo": "bar"
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testSetDefaultDriverAcceptsBackedEnum",
+            "assertions": [
+                [
+                    "same",
+                    "sync"
+                ]
+            ]
+        },
+        {
+            "source": "testWhenJobRunsLongerThan",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ]
+        }
+    ]
+}

@@ -2260,6 +2260,18 @@
         "illuminate/queue/CallQueuedClosure.php": "41c98df53964af77c92c408ecd8d26d8788d56dcfefdf85e89ac1f870e9a2d1d",
         "laravel/serializable-closure/src/SerializableClosure.php": "4cd73688e3954d96355e9bf13d6da83a36a7372bd40703f288db3b10987784e2"
       }
+    },
+    "queue-manager": {
+      "reference": true,
+      "exporter": "export-queue-manager.php",
+      "files": {
+        "tests/Queue/QueueManagerTest.php": "32d669b25527f7e9c6ae4530244b70089f4abe861c075694efcb9ff71fd68ad5"
+      },
+      "installedFiles": {
+        "illuminate/queue/QueueManager.php": "78365cabf033cee037d55dbe7b45ff0aa5c13ccff25f8154345d3d08bc7f3188",
+        "illuminate/queue/Connectors/SyncConnector.php": "a8b753f0a7c32b97f9a931882d8602667acc03253ab1151280d46f799916db81",
+        "illuminate/queue/Connectors/DatabaseConnector.php": "2cf68c1340c23a60ccac6751c7c5e2d07a0eac3531193d3c7e5eba60ef0a6c88"
+      }
     }
   }
 }

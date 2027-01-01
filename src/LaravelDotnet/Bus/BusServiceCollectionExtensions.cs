@@ -9,7 +9,12 @@ public sealed class BusOptions
 {
     internal Dictionary<Type, Type> Handlers { get; } = [];
     public QueueRoutes Routes { get; } = new();
-    public Func<IServiceProvider, string?, IQueue?>? QueueResolver { get; set; }
+    private Func<IServiceProvider, string?, IQueue?>? queueResolver;
+    private bool defaultResolver;
+    private int resolverPriority;
+    public Func<IServiceProvider, string?, IQueue?>? QueueResolver { get => queueResolver; set { queueResolver = value; defaultResolver = false; } }
+    internal void SetDefaultQueueResolver(Func<IServiceProvider, string?, IQueue?> resolver, int priority = 0)
+    { if (queueResolver is null || defaultResolver && priority >= resolverPriority) { queueResolver = resolver; defaultResolver = true; resolverPriority = priority; } }
     public BusOptions Map<TCommand, THandler>() where THandler : class { Handlers[typeof(TCommand)] = typeof(THandler); return this; }
 }
 

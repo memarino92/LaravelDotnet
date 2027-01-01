@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text.Json;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LaravelDotnet.Queue;
 
@@ -33,10 +34,10 @@ public partial class DatabaseQueue
         if (deferred.Count > 0)
         {
             foreach (var command in deferred)
-                if (RollbackAction(command) is { } rollback) { if (transactions is not null) transactions.AddCallbackForRollback(rollback); else LaravelDotnet.Database.DatabaseTransactions.TryOnRollback(database, rollback); }
+                if (RollbackAction(command) is { } rollback) { if (ActiveTransaction is not null) LaravelDotnet.Database.DatabaseTransactions.TryOnRollback(database, rollback); else transactions?.AddCallbackForRollback(rollback); }
             var jobs = deferred.Select(Prepare).ToArray();
-            if (transactions is not null) transactions.AddCallback(() => Insert(jobs));
-            else if (!LaravelDotnet.Database.DatabaseTransactions.TryDefer(database, () => Insert(jobs))) Insert(jobs);
+            var deferredByDatabase = ActiveTransaction is not null && LaravelDotnet.Database.DatabaseTransactions.TryDefer(database, () => Insert(jobs));
+            if (!deferredByDatabase) { if (transactions is not null) transactions.AddCallback(() => Insert(jobs)); else Insert(jobs); }
         }
         return result;
     }
@@ -64,6 +65,7 @@ public partial class DatabaseQueue
             ["backoff"] = FormatBackoff(QueueConfiguration.Backoff(command)), ["timeout"] = QueueConfiguration.Timeout(command), ["retryUntil"] = Read("RetryUntil"),
             ["deleteWhenMissingModels"] = QueueConfiguration.DeleteWhenMissingModels(command) ?? false,
             ["data"] = data, ["createdAt"] = time.GetUtcNow().ToUnixTimeSeconds() };
+        if (services?.GetService<QueueDispatchContext>() is { } context) payload["hiddenContext"] = context.CaptureHidden();
         QueuePayloadHooks.Apply(ConnectionName, name, payload);
         var snapshot = serializer.Capture(command);
         if (payload["data"] is not IReadOnlyDictionary<string, object?> hookedData) throw new ArgumentException("Object queue payload data must be a dictionary.");

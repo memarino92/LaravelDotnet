@@ -25,12 +25,12 @@ public partial class DatabaseQueue
             events?.DispatchEvent(new Events.JobQueued(ConnectionName, requestedQueue, id, command, raw, delay is null ? null : SecondsUntil(delay))); return id;
         }
         if (!ShouldDefer(command)) return Send();
+        if (ActiveTransaction is not null && DatabaseTransactions.TryDefer(database, () => Send(), RollbackAction(command))) return null;
         if (transactions is not null)
         {
             var rollback = RollbackAction(command); if (rollback is not null) transactions.AddCallbackForRollback(rollback);
             return (long?)transactions.AddCallback(() => Send());
         }
-        if (ActiveTransaction is not null && DatabaseTransactions.TryDefer(database, () => Send(), RollbackAction(command))) return null;
         return Send();
     }
     private Action? RollbackAction(object command)

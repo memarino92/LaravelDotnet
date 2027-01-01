@@ -1,0 +1,34 @@
+# Queue connections and dependency injection
+
+Register the queue manager and default sync driver with `services.AddLaravelQueues()`. QueueManager and its resolved connection cache are scoped. Resolve QueueManager to select a connection, or IQueue to forward Push/Later/Bulk to the scope's default connection. Registration preserves an existing IQueue service and an explicitly configured BusOptions.QueueResolver.
+
+For database queues:
+
+```csharp
+services.AddLaravelDatabaseQueue(
+    provider => provider.GetRequiredService<ApplicationDatabase>().Connection,
+    provider => new RegisteredQueueCommandCodec()
+        .RegisterJson<SendInvoice>("send-invoice-v1"),
+    name: "database",
+    table: "jobs",
+    defaultQueue: "invoices",
+    afterCommit: true);
+```
+
+The database factory supplies an open application-owned DbConnection; the queue does not dispose it or create schema automatically. Provision the jobs repository explicitly using `((DatabaseQueue)manager.Connection("database")).CreateRepository()` or application migrations. The codec factory receives the current scoped service provider. Table, queue, retryAfter (default 60 seconds) and afterCommit map to database transport configuration. The driver is SQLite.
+
+`AddLaravelDatabaseQueue` makes the named connection the default unless makeDefault is false. Multiple registrations retain separate database/codec factories. The named database connection is also available through GetRequiredKeyedService<IQueue>(name). Existing keyed sync registration remains available. Use manager.Connection(name) for the manager's canonical cached instance. Bus dispatch resolves named/default queues through the manager regardless of whether AddLaravelSyncQueue was called before or after manager registration; a custom bus resolver always takes precedence.
+
+`Connection(name)` resolves lazily and caches by logical connection name. `Connected(name)` inspects the cache without resolving. Null, empty and string `"0"` select the default. `SetDefaultDriver` updates only the current manager scope. String-backed CLR enums use JsonStringEnumMemberName attributes, following the port's other queue options. Missing configurations/connectors and recursive factory resolution report InvalidOperationException. A failed factory is not cached and can be retried.
+
+QueueManagerOptions.ConfigureConnection(name, driver, settings) and AddConnector(driver, factory) separate connection configuration from driver factories. AddConnection(name, factory) directly registers an application factory. Factories receive the scoped service provider; construct their queue with that provider. Queues implementing IQueueConnection receive their logical ConnectionName. Manager configuration is copied at scope creation; runtime AddConnector changes apply to unresolved connections in that scope. The built-in sync connector honors its after_commit setting. Resources returned by application factories retain their application's ownership policy.
+
+QueueManager.CreatePayloadUsing registers the shared payload hook without resolving a default driver. Clear it with null when its asynchronous context no longer needs it. WhenJobRunsLongerThan accepts milliseconds or TimeSpan and invokes Action<QueueJob, double> for every JobAttempted whose non-null duration strictly exceeds the threshold. Callback durations are milliseconds; registration does not resolve a connection.
+
+Failure storage attaches once per scoped dispatcher when configured through AddLaravelFailedJobs, so resolving sync and database queues together does not duplicate failure records. Database payloads capture QueueDispatchContext hidden fields when queue services are supplied. This supports owner-aware unique-lock release if registered model restoration fails before a command can be reconstructed.
+
+Registered database queues receive both database transaction tracking and the existing ambient IQueueTransactions adapter. An active tracked DatabaseTransactions on the connection takes precedence; the ambient adapter is used when no tracked database transaction is active. Each mechanism's rollback/commit policy remains as documented in [database queues](database-queue.md). This does not enlist SQLite automatically in distributed transactions.
+
+The reference fixture executes all eight unchanged QueueManagerTest methods. Native container identity is asserted before normalization to CLR service-provider identity. The payload-hook observation is replayed through a real database payload. Additional CLR tests cover failed/recursive resolution, duration boundaries, scoped caches/defaults, registration order, custom resolvers, multiple databases, failure listener deduplication and missing-model unique cleanup. The packaged consumer verifies bus submission, handling and connection caching through the NuGet package.
+
+Worker daemon lifecycle, pause/resume monitoring and the remaining QueueManager convenience APIs are further port work. Connection and duration test coverage does not establish complete manager/worker parity.
