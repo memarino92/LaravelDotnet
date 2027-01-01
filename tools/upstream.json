@@ -3008,6 +3008,27 @@
         "illuminate/queue/Jobs/RedisJob.php": "eb0d5701496e8d2386f3c112ad5269f67f2a574564b65a20194ac786d41ce763",
         "illuminate/queue/Jobs/Job.php": "2d7e90cf283025dd08b276251270a8db7fb9dbc8e4b94e9e517135a01bae0bec"
       }
+    },
+    "database-queue-unit": {
+      "reference": true,
+      "exporter": "export-database-queue-unit.php",
+      "files": {
+        "tests/Queue/Fixtures/TestSyncJob.php": "93abc012fea70bbf43f95c1c2306469145a181299ddda5871ae3479b1b025d7e",
+        "src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php": "542403f6869a61e8b6b3c62ac239979a2f26c0cd3f32b0fc3c0f214aa49bf8cb",
+        "src/Illuminate/Foundation/Providers/FoundationServiceProvider.php": "3998bda507e5d54d9970a949eb316a521243517993216dc2436d7800bad424be",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+        "src/Illuminate/Foundation/Application.php": "4c683e86c637701502ac7dbcbc0b1d8e692e522cf9bb1509518a793666da0f70",
+        "tests/Queue/QueueDatabaseQueueUnitTest.php": "ab0f9d0279ff8531f037b97a62bfe42bb94aba2280144e225b4ee1bcdb68f473"
+      },
+      "installedFiles": {
+        "illuminate/queue/DatabaseQueue.php": "4a72d2a02e37ee174e484b73e814aa287141e274a08206f28e602a406a8f4951",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/database/Connection.php": "ea3e6fc85c67d289caa25bfde3bb324d6809f30f38f51098178c3d28de5a945a",
+        "illuminate/queue/InvalidPayloadException.php": "edd298dc47752bd6e318d572fbd722402281e9be1c25f27574e30e89c199d100"
+      }
     }
   }
 }
