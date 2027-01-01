@@ -8,6 +8,46 @@ namespace LaravelDotnet.Tests.ConsoleSupport;
 
 public sealed class ConsoleApplicationInvocationTests
 {
+    public static IEnumerable<object[]> ListCases()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "console-application.json")));
+        foreach (var row in fixture.RootElement.GetProperty("listExecutions").EnumerateArray()) yield return [row.GetRawText()];
+    }
+    [Theory, MemberData(nameof(ListCases))]
+    public async Task CommandListsMatchNativeFormatsAndNamespaceSelection(string reference)
+    {
+        using var fixture = JsonDocument.Parse(reference); var row = fixture.RootElement;
+        using var services = new ServiceCollection().BuildServiceProvider();
+        await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan" };
+        application.Add(new DescriptorCommand());
+        application.Add(new ListCommand("sample:tree", "Tree", aliases: ["other:tree"]));
+        application.Add(new ListCommand("sample:tree:leaf", "Leaf"));
+        application.Add(new ListCommand("sample:hidden", "Hidden", hidden: true));
+        application.Add(new ListCommand("秘密:表示", "Unicode name"));
+        var values = new Dictionary<string, object?> { ["--format"] = row.GetProperty("format").GetString() };
+        if (row.GetProperty("namespace").ValueKind == JsonValueKind.String) values["namespace"] = row.GetProperty("namespace").GetString();
+        if (row.GetProperty("raw").GetBoolean()) values["--raw"] = true;
+        if (row.GetProperty("short").GetBoolean()) values["--short"] = true;
+        if (row.GetProperty("error").ValueKind == JsonValueKind.Object)
+        {
+            var failure = await Assert.ThrowsAsync<NamespaceNotFoundException>(() => application.CallAsync("list", values).AsTask());
+            Assert.Equal(row.GetProperty("error").GetProperty("message").GetString(), failure.Message);
+            Assert.Equal(row.GetProperty("error").GetProperty("alternatives").EnumerateArray().Select(value => value.GetString()), failure.Alternatives);
+            return;
+        }
+        Assert.Equal(row.GetProperty("status").GetInt32(), await application.CallAsync("list", values));
+        Assert.Equal(row.GetProperty("output").GetString(), application.Output().Replace("\r\n", "\n", StringComparison.Ordinal));
+    }
+
+    private sealed class ListCommand(string name, string description, bool hidden = false, string[]? aliases = null) : IConsoleCommand
+    {
+        public CommandSignatureDefinition Definition { get; } = new(name, [], []);
+        public string Description => description;
+        public bool IsHidden => hidden;
+        public IReadOnlyList<string> Aliases => aliases ?? [];
+        public ValueTask<int> ExecuteAsync(CommandInput input, CommandRunner runner, TextWriter output, TextReader reader, CancellationToken cancellationToken) => ValueTask.FromResult(0);
+    }
+
     public static IEnumerable<object[]> DescriptorHelpCases()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "console-application.json")));

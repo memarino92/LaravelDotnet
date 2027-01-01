@@ -95,9 +95,19 @@ public sealed partial class ConsoleApplication
             "list" => [new("raw", description: "To output raw command list"), new("format", valueRequired: true, description: "The output format (txt, xml, json, or md)", value: "txt"), new("short", description: "To skip describing commands' arguments")],
             _ => []
         };
-        protected override string CommandHelp => key == "help" ? "The <info>%command.name%</info> command displays help for a given command:\n\n  <info>%command.invocation% list</info>\n\nYou can also output the help in other formats by using the <info>--format</info> option:\n\n  <info>%command.invocation% --format=xml list</info>\n\nTo display the list of available commands, please use the <info>list</info> command." : "";
+        protected override string CommandHelp => key switch
+        {
+            "help" => "The <info>%command.name%</info> command displays help for a given command:\n\n  <info>%command.invocation% list</info>\n\nYou can also output the help in other formats by using the <info>--format</info> option:\n\n  <info>%command.invocation% --format=xml list</info>\n\nTo display the list of available commands, please use the <info>list</info> command.",
+            "list" => "The <info>%command.name%</info> command lists all commands:\n\n  <info>%command.invocation%</info>\n\nYou can also display the commands for a specific namespace:\n\n  <info>%command.invocation% test</info>\n\nYou can also output the information in other formats by using the <info>--format</info> option:\n\n  <info>%command.invocation% --format=xml</info>\n\nIt's also possible to get raw list of commands (useful for embedding command runner):\n\n  <info>%command.invocation% --raw</info>",
+            _ => ""
+        };
         protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
         {
+            if (key == "list")
+            {
+                Output.Write(application.DescribeList(Input().String("format").ToString(), Argument("namespace") as string, Arr.Truthy(Option("raw")), Arr.Truthy(Option("short"))));
+                return ValueTask.FromResult(0);
+            }
             if (key == "help")
             {
                 var target = application.Get(Input().String("command_name").ToString());

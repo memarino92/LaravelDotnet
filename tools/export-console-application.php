@@ -107,10 +107,22 @@ $sample=new class extends \Illuminate\Console\Command {
     ]; }
 };
 $application->add($sample);
-foreach (['json','md','xml'] as $format) foreach (['help','sample:describe'] as $target) foreach ([false,true] as $hidden) {
+foreach (['json','md','xml'] as $format) foreach (['help','list','sample:describe'] as $target) foreach ([false,true] as $hidden) {
     $parameters=['command_name'=>$target,'--format'=>$format];
     if ($hidden) $parameters['--show-hidden-options']=true;
     $status=$application->call('help',$parameters);
     $descriptorHelp[]=['format'=>$format,'command'=>$target,'hidden'=>$hidden,'status'=>$status,'output'=>$application->output()];
 }
-file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+foreach ([['sample:tree','Tree',false,['other:tree']],['sample:tree:leaf','Leaf',false,[]],['sample:hidden','Hidden',true,[]],['秘密:表示','Unicode name',false,[]]] as [$name,$description,$hidden,$aliases]) {
+    $application->add((new \Symfony\Component\Console\Command\Command($name))->setDescription($description)->setHidden($hidden)->setAliases($aliases));
+}
+$listExecutions=[];
+foreach ([['txt',null,false,false],['txt',null,true,false],['txt','sample',false,false],['txt','sam',false,false],['txt','sample',true,false],['json','sample',false,false],['json','sample',false,true],['xml','sample',false,false],['xml','sample',false,true],['md','sample',false,false],['md','sample',false,true],['txt','sample:tr',false,false],['txt','秘密',true,false],['txt','missingzz',false,false],['txt','semple',false,false]] as [$format,$namespace,$raw,$short]) {
+    $parameters=['--format'=>$format]; if ($namespace!==null) $parameters['namespace']=$namespace;
+    if ($raw) $parameters['--raw']=true; if ($short) $parameters['--short']=true;
+    $status=null; $error=null;
+    try { $status=$application->call('list',$parameters); }
+    catch (\Symfony\Component\Console\Exception\NamespaceNotFoundException $failure) { $error=['type'=>class_basename($failure),'message'=>$failure->getMessage(),'alternatives'=>$failure->getAlternatives()]; }
+    $listExecutions[]=['format'=>$format,'namespace'=>$namespace,'raw'=>$raw,'short'=>$short,'status'=>$status,'error'=>$error,'output'=>str_replace("\r\n","\n",$application->output())];
+}
+file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
