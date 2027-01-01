@@ -37,7 +37,7 @@ public partial class DatabaseQueue : IQueueInspection, IRawQueue
     }
 }
 
-public sealed partial class SyncQueue : IQueueInspection, IRawQueue, IQueueConsumer
+public partial class SyncQueue : IQueueInspection, IRawQueue, IQueueConsumer
 {
     QueueJob? IQueueConsumer.Pop(string? queue) => null;
     IReadOnlyList<InspectedJob> IQueueInspection.PendingJobs(string? queue) => [];

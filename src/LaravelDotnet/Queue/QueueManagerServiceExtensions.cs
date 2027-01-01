@@ -16,7 +16,9 @@ public static class QueueManagerServiceExtensions
         {
             options.Connectors.TryAdd("sync", (provider, settings) => SyncQueueServiceExtensions.CreateQueue(provider, LaravelDotnet.Support.Arr.Truthy(settings.GetValueOrDefault("after_commit"))));
             options.Connectors.TryAdd("null", (provider, _) => new NullQueue(provider.GetService<TimeProvider>()));
+            options.Connectors.TryAdd("deferred", (provider, settings) => SyncQueueServiceExtensions.CreateDeferredQueue(provider, LaravelDotnet.Support.Arr.Truthy(settings.GetValueOrDefault("after_commit"))));
             if (!options.Connections.ContainsKey("sync")) options.ConfigureConnection("sync", "sync");
+            if (!options.Connections.ContainsKey("deferred")) options.ConfigureConnection("deferred", "deferred");
         });
         if (configure is not null) services.Configure(configure);
         services.TryAddScoped(provider => new QueueManager(provider, provider.GetRequiredService<IOptions<QueueManagerOptions>>().Value, provider.GetRequiredService<EventDispatcher>()));

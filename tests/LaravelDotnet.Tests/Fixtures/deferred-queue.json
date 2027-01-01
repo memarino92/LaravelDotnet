@@ -1,0 +1,225 @@
+{
+    "reference": "Pinned production DeferredConnector/DeferredQueue observations through SyncQueue, native transactions and deferred lifecycle; not original unit-test methods. Captures count native command serialization.",
+    "cases": [
+        {
+            "name": "push",
+            "returnedCallback": true,
+            "before": {
+                "callbacks": 1,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterDrain": {
+                "callbacks": 0,
+                "payloads": 1,
+                "captures": 1,
+                "handled": [
+                    "changed"
+                ]
+            },
+            "afterTransaction": {
+                "callbacks": 0,
+                "payloads": 1,
+                "captures": 1,
+                "handled": [
+                    "changed"
+                ]
+            },
+            "size": 0,
+            "pop": null,
+            "raw": null
+        },
+        {
+            "name": "later",
+            "returnedCallback": true,
+            "before": {
+                "callbacks": 1,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterDrain": {
+                "callbacks": 0,
+                "payloads": 1,
+                "captures": 1,
+                "handled": [
+                    "changed"
+                ]
+            },
+            "afterTransaction": {
+                "callbacks": 0,
+                "payloads": 1,
+                "captures": 1,
+                "handled": [
+                    "changed"
+                ]
+            },
+            "size": 0,
+            "pop": null,
+            "raw": null
+        },
+        {
+            "name": "bulk",
+            "returnedCallback": false,
+            "before": {
+                "callbacks": 2,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterDrain": {
+                "callbacks": 0,
+                "payloads": 2,
+                "captures": 2,
+                "handled": [
+                    "changed",
+                    "changed"
+                ]
+            },
+            "afterTransaction": {
+                "callbacks": 0,
+                "payloads": 2,
+                "captures": 2,
+                "handled": [
+                    "changed",
+                    "changed"
+                ]
+            },
+            "size": 0,
+            "pop": null,
+            "raw": null
+        },
+        {
+            "name": "filtered",
+            "returnedCallback": true,
+            "before": {
+                "callbacks": 1,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterDrain": {
+                "callbacks": 0,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterTransaction": {
+                "callbacks": 0,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "size": 0,
+            "pop": null,
+            "raw": null
+        },
+        {
+            "name": "always",
+            "returnedCallback": true,
+            "before": {
+                "callbacks": 1,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterDrain": {
+                "callbacks": 0,
+                "payloads": 1,
+                "captures": 1,
+                "handled": [
+                    "changed"
+                ]
+            },
+            "afterTransaction": {
+                "callbacks": 0,
+                "payloads": 1,
+                "captures": 1,
+                "handled": [
+                    "changed"
+                ]
+            },
+            "size": 0,
+            "pop": null,
+            "raw": null
+        },
+        {
+            "name": "forget",
+            "returnedCallback": true,
+            "before": {
+                "callbacks": 0,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterDrain": {
+                "callbacks": 0,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterTransaction": {
+                "callbacks": 0,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "size": 0,
+            "pop": null,
+            "raw": null
+        },
+        {
+            "name": "after-commit",
+            "returnedCallback": true,
+            "before": {
+                "callbacks": 1,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterDrain": {
+                "callbacks": 0,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterTransaction": {
+                "callbacks": 0,
+                "payloads": 1,
+                "captures": 1,
+                "handled": [
+                    "committed"
+                ]
+            },
+            "size": 0,
+            "pop": null,
+            "raw": null
+        },
+        {
+            "name": "rollback",
+            "returnedCallback": true,
+            "before": {
+                "callbacks": 1,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterDrain": {
+                "callbacks": 0,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "afterTransaction": {
+                "callbacks": 0,
+                "payloads": 0,
+                "captures": 0,
+                "handled": []
+            },
+            "size": 0,
+            "pop": null,
+            "raw": null
+        }
+    ]
+}

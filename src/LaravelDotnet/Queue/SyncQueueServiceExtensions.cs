@@ -39,4 +39,10 @@ public static class SyncQueueServiceExtensions
         provider.GetRequiredService<QueueFailureListener>();
         return new SyncQueue(provider, afterCommit, provider.GetRequiredService<EventDispatcher>(), provider.GetRequiredService<IQueueTransactions>(), provider.GetRequiredService<IQueueCommandSerializer>(), provider.GetService<TimeProvider>()) { ConnectionName = "sync" };
     }
+    internal static DeferredQueue CreateDeferredQueue(IServiceProvider provider, bool afterCommit)
+    {
+        provider.GetRequiredService<QueueFailureListener>();
+        return new DeferredQueue(provider, provider.GetRequiredService<DeferredCallbackCollection>(), afterCommit,
+            provider.GetRequiredService<EventDispatcher>(), provider.GetRequiredService<IQueueTransactions>(), provider.GetRequiredService<IQueueCommandSerializer>(), provider.GetService<TimeProvider>()) { ConnectionName = "deferred" };
+    }
 }

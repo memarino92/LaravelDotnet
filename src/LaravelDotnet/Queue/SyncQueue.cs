@@ -13,7 +13,7 @@ namespace LaravelDotnet.Queue;
 public delegate IReadOnlyDictionary<string, object?> QueuePayloadHook(string? connection, string? queue, IReadOnlyDictionary<string, object?> payload);
 
 /// <summary>Executes jobs synchronously, preserving queue job state and lifecycle events.</summary>
-public sealed partial class SyncQueue(IServiceProvider services, bool dispatchAfterCommit = false, EventDispatcher? events = null,
+public partial class SyncQueue(IServiceProvider services, bool dispatchAfterCommit = false, EventDispatcher? events = null,
     IQueueTransactions? transactions = null, IQueueCommandSerializer? serializer = null, TimeProvider? clock = null) : IQueue, IQueueConnection
 {
     private readonly IQueueCommandSerializer commandSerializer = serializer ?? new QueueCommandSerializer();
@@ -22,7 +22,7 @@ public sealed partial class SyncQueue(IServiceProvider services, bool dispatchAf
     public string? ConnectionName { get; set; }
     public IServiceProvider Services => services;
     public static void CreatePayloadUsing(QueuePayloadHook? callback) => QueuePayloadHooks.Register(callback);
-    public object? Push(object command, string? queue = null)
+    public virtual object? Push(object command, string? queue = null)
     {
         ArgumentNullException.ThrowIfNull(command);
         if (command is Type type) command = new Handler(type, "Fire", "");

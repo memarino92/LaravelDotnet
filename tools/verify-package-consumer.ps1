@@ -54,14 +54,17 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
-    var deferredTrace = new List<string>(); var deferredErrors = new List<Exception>();
-    using var deferredServices = new ServiceCollection().AddLaravelDeferredCallbacks().BuildServiceProvider(validateScopes: true);
+    var deferredTrace = new List<string>();
+    using var deferredServices = new ServiceCollection().AddSingleton(deferredTrace).AddLaravelQueues(options => options.DefaultConnection = "deferred").BuildServiceProvider(validateScopes: true);
     using var deferredScope = deferredServices.CreateScope();
     var deferred = deferredScope.ServiceProvider.GetRequiredService<DeferredCallbackCollection>();
     deferred.Defer(() => deferredTrace.Add("discarded"));
     deferred.Defer(async () => { await Task.Yield(); deferredTrace.Add("parent"); deferred.Defer(() => deferredTrace.Add("nested"), always: true); }, always: true);
     await deferredScope.ServiceProvider.GetRequiredService<DeferredCallbackCompletion>().AfterResponseAsync(500);
-    if (!deferredTrace.SequenceEqual(new[] { "parent", "nested" }) || deferredErrors.Count != 0 || deferred.Count != 0) throw new Exception("Packaged deferred callbacks lost async completion, filtering or nested draining.");
+    if (!deferredTrace.SequenceEqual(new[] { "parent", "nested" }) || deferred.Count != 0) throw new Exception("Packaged deferred callbacks lost async completion, filtering or nested draining.");
+    if (deferredScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedDeferredCommand()) is not DeferredCallback || deferredTrace.Contains("queued")) throw new Exception("The packaged deferred queue executed before completion or lost callback controls.");
+    await deferredScope.ServiceProvider.GetRequiredService<DeferredCallbackCompletion>().AfterResponseAsync(200);
+    if (!deferredTrace.SequenceEqual(new[] { "parent", "nested", "queued" })) throw new Exception("The packaged deferred queue lost completion execution.");
     var credentialStore = new LaravelDotnet.Cache.CacheRepository(new LaravelDotnet.Cache.ArrayCacheStore()); var credentialSource = new PackagedCredentialProvider();
     var credentialConnector = SqsConnector.ForRepositories(_ => credentialStore, (_, _) => Task.FromResult<Amazon.Runtime.AWSCredentials>(credentialSource));
     var credentialSelection = credentialConnector.ResolveCredentials(new SqsCredentialOptions { CacheEnabled = true, Region = "us-east-1" }) ?? throw new Exception("A packaged cached provider was not selected.");
@@ -828,6 +831,7 @@ sealed class PackagedListenerScope { public string Id { get; } = Guid.NewGuid().
 }
 sealed class PackagedDiscardedCommand(Stream resource) : IShouldQueue { public Stream Resource { get; } = resource; public bool ShouldBeEncrypted => throw new Exception("A discarded command option was read."); public void Handle() => throw new Exception("A discarded command executed."); }
 sealed class PackagedSqsTrace { public string? Value; }
+sealed class PackagedDeferredCommand : IShouldQueue { public void Handle(List<string> trace) => trace.Add("queued"); }
 sealed class PackagedCredentialProvider : Amazon.Runtime.AWSCredentials
 {
     public int Calls;

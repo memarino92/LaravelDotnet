@@ -11,7 +11,7 @@ public partial class DatabaseQueue
     public object? GetJobExpiration(object command) => QueueConfiguration.Expiration(command, time);
 }
 
-public sealed partial class SyncQueue
+public partial class SyncQueue
 {
     public object? GetJobExpiration(object command) => QueueConfiguration.Expiration(command, time);
 }

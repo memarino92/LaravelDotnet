@@ -94,4 +94,15 @@ public class DeferredCallbackTests
         Assert.Same(reporting, await Assert.ThrowsAsync<InvalidOperationException>(async () => await failingReporter.InvokeAsync()));
         Assert.False(executed); Assert.Equal(2, failingReporter.Count);
     }
+
+    [Fact]
+    public async Task NestedInvocationLeavesTheOwningDrainInControlAndFailureResetsTheGuard()
+    {
+        var trace = new List<string>(); var callbacks = new DeferredCallbackCollection(_ => { });
+        callbacks.Defer(async () => { trace.Add("first"); callbacks.Defer(() => trace.Add("nested")); await callbacks.InvokeAsync(); trace.Add("returned"); });
+        await callbacks.InvokeAsync(); Assert.Equal(new[] { "first", "returned", "nested" }, trace);
+        callbacks.Defer(() => trace.Add("retried"));
+        await Assert.ThrowsAsync<InvalidOperationException>(async () => await callbacks.InvokeWhenAsync(_ => throw new InvalidOperationException()));
+        await callbacks.InvokeAsync(); Assert.Equal("retried", trace[^1]); Assert.Equal(0, callbacks.Count);
+    }
 }
