@@ -8,6 +8,38 @@ namespace LaravelDotnet.Tests.ConsoleSupport;
 
 public sealed class ConsoleApplicationInvocationTests
 {
+    public static IEnumerable<object[]> DescriptorHelpCases()
+    {
+        using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "console-application.json")));
+        foreach (var row in fixture.RootElement.GetProperty("descriptorHelpExecutions").EnumerateArray()) yield return [row.GetRawText()];
+    }
+
+    [Theory, MemberData(nameof(DescriptorHelpCases))]
+    public async Task DescriptorHelpMatchesNativeEncodingAndDefinition(string reference)
+    {
+        using var fixture = JsonDocument.Parse(reference); var row = fixture.RootElement;
+        using var services = new ServiceCollection().BuildServiceProvider();
+        await using var application = new ConsoleApplication(services, version: "testing") { Invocation = "php artisan" };
+        application.Add(new DescriptorCommand());
+        var values = new Dictionary<string, object?> { ["command_name"] = row.GetProperty("command").GetString(), ["--format"] = row.GetProperty("format").GetString() };
+        if (row.GetProperty("hidden").GetBoolean()) values["--show-hidden-options"] = true;
+        Assert.Equal(row.GetProperty("status").GetInt32(), await application.CallAsync("help", values));
+        Assert.Equal(row.GetProperty("output").GetString(), application.Output());
+    }
+
+    public sealed class DescriptorCommand : Command
+    {
+        protected override string CommandName => "sample:describe";
+        protected override string CommandDescription => "Unicode café / 日本語 😀\nsecond line";
+        protected override string CommandHelp => "Run %command.invocation% with <info>care</info>.";
+        protected override IEnumerable<string> CommandAliases => ["sample:alias"];
+        protected override IEnumerable<CommandArgumentDefinition> GetArguments() =>
+        [new("name", description: "A name\nwith whitespace", value: "café/path"), new("tags", array: true, description: "Tags", value: new[] { "one", "日本語" })];
+        protected override IEnumerable<CommandOptionDefinition> GetOptions() =>
+        [new("path", "p", valueRequired: true, description: "A path", value: "C:\\temp/path"), new("mode", acceptsValue: true, description: "Mode", value: "fast"), new("feature", negatable: true, description: "Feature", value: true)];
+        protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken) => ValueTask.FromResult(0);
+    }
+
     public static IEnumerable<object[]> HelpCases()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "console-application.json")));
