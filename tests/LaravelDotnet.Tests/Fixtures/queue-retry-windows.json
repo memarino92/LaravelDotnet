@@ -1,9 +1,8 @@
 {
-    "reference": "Original queue RetryFor job/attribute methods unchanged, production NullQueue deadline calculation and Carbon clock; mail/notification/listener wrappers remain inventoried",
+    "reference": "Original queue RetryFor job/attribute/listener methods unchanged, production NullQueue deadline calculation, Dispatcher/QueueFake and Carbon clock; mail/notification wrappers remain inventoried",
     "remainingMethods": [
         "testQueuedMailableUsesTheAttribute",
-        "testQueuedNotificationUsesTheAttribute",
-        "testQueuedListenerUsesTheAttribute"
+        "testQueuedNotificationUsesTheAttribute"
     ],
     "cases": [
         {
@@ -85,6 +84,15 @@
             "assertions": [
                 [
                     "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuedListenerUsesTheAttribute",
+            "assertions": [
+                [
+                    "true",
                     true
                 ]
             ]

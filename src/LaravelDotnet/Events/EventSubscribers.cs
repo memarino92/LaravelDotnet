@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using LaravelDotnet.Queue;
 
 namespace LaravelDotnet.Events;
 
@@ -26,8 +27,11 @@ public sealed partial class EventDispatcher
                 Listen(name, listener);
     }
 
-    public void Listen<TListener>(string name) where TListener : class, IEventListener<EventContext> =>
-        Listen<TListener>(name, static (listener, message) => listener.Handle(message));
+    public void Listen<TListener>(string name) where TListener : class, IEventListener<EventContext>
+    {
+        if (typeof(IShouldQueue).IsAssignableFrom(typeof(TListener))) Listen(name, message => QueueListener<EventContext, TListener>(message));
+        else Listen<TListener>(name, static (listener, message) => listener.Handle(message));
+    }
 
     public void Listen<TListener>(string name, Func<TListener, EventContext, object?> invoke) where TListener : class
     {
@@ -35,8 +39,11 @@ public sealed partial class EventDispatcher
         Listen(name, message => invoke(Resolve<TListener>(), message));
     }
 
-    public void Listen<TEvent, TListener>() where TEvent : class where TListener : class, IEventListener<TEvent> =>
-        Listen<TEvent, TListener>(static (listener, message) => listener.Handle(message));
+    public void Listen<TEvent, TListener>() where TEvent : class where TListener : class, IEventListener<TEvent>
+    {
+        if (typeof(IShouldQueue).IsAssignableFrom(typeof(TListener))) Listen<TEvent>(message => QueueListener<TEvent, TListener>(message));
+        else Listen<TEvent, TListener>(static (listener, message) => listener.Handle(message));
+    }
 
     public void Listen<TEvent, TListener>(Func<TListener, TEvent, object?> invoke) where TEvent : class where TListener : class
     {

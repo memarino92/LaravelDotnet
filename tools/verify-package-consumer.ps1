@@ -41,6 +41,7 @@ using LaravelDotnet.Bus;
 using LaravelDotnet.Queue;
 using LaravelDotnet.Queue.Failed;
 using LaravelDotnet.Encryption;
+using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
@@ -92,6 +93,36 @@ if (disabledFailures.Log("db", "q", "invalid-json", new Exception("ignored")) !=
     IFailedJobProvider dynamoCapabilities = dynamoFailures; if (dynamoCapabilities is ICountableFailedJobProvider || dynamoCapabilities is IPrunableFailedJobProvider) throw new Exception("The DynamoDB provider advertised unsupported capabilities.");
 }
 static RegisteredQueueCommandCodec PackagedCodec() => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedBatchedCommand>("packaged-batched-v1");
+static RegisteredQueueCommandCodec PackagedListenerCodec() => new RegisteredQueueCommandCodec().RegisterQueuedListener<PackagedListenerEvent, PackagedQueuedListener>("packaged-listener-v1");
+if (args.Length == 2 && args[0] == "--read-queued-listener")
+{
+    using var listenerConsumerDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); listenerConsumerDb.Open();
+    using var listenerConsumerServices = new ServiceCollection().AddScoped<PackagedListenerScope>().AddScoped<PackagedQueuedListener>().AddSingleton<TimeProvider>(new PackagedRetryClock()).AddLaravelDatabaseQueue(_ => listenerConsumerDb, _ => PackagedListenerCodec()).BuildServiceProvider(validateScopes: true);
+    using var listenerConsumerScope = listenerConsumerServices.CreateScope(); var listenerConsumerProvider = listenerConsumerScope.ServiceProvider;
+    var listenerJob = await listenerConsumerProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
+    if (listenerJob is null || !listenerJob.IsDeleted || listenerJob.HasFailed || listenerJob.RetryUntil != 1767225690L || PackagedQueuedListener.Observed != listenerConsumerProvider.GetRequiredService<PackagedListenerScope>().Id + ":stored-event") throw new Exception("A queued listener lost its event, retry deadline or consuming service scope across processes.");
+    return;
+}
+if (args.Length == 0)
+{
+    var listenerPath = Path.Combine(Path.GetTempPath(), "laravel-package-listener-" + Guid.NewGuid().ToString("N") + ".sqlite");
+    try
+    {
+        using (var listenerProducerDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + listenerPath + ";Pooling=False"))
+        {
+            listenerProducerDb.Open(); using var listenerProducerServices = new ServiceCollection().AddScoped<PackagedListenerScope>().AddScoped<PackagedQueuedListener>().AddSingleton<TimeProvider>(new PackagedRetryClock()).AddLaravelDatabaseQueue(_ => listenerProducerDb, _ => PackagedListenerCodec()).AddLaravelEvents(events => events.Listen<PackagedListenerEvent, PackagedQueuedListener>()).BuildServiceProvider(validateScopes: true);
+            using var listenerProducerScope = listenerProducerServices.CreateScope(); var listenerProducerProvider = listenerProducerScope.ServiceProvider;
+            ((DatabaseQueue)listenerProducerProvider.GetRequiredService<QueueManager>().Connection()).CreateRepository();
+            var listenerEvent = new PackagedListenerEvent { Value = "stored-event" }; listenerProducerProvider.GetRequiredService<EventDispatcher>().DispatchEvent(listenerEvent); listenerEvent.Value = "changed-event";
+            if (PackagedQueuedListener.Observed is not null) throw new Exception("A durable listener ran in its producer.");
+        }
+        var listenerInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true }; listenerInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); listenerInfo.ArgumentList.Add("--read-queued-listener"); listenerInfo.ArgumentList.Add(listenerPath);
+        using var listenerChild = System.Diagnostics.Process.Start(listenerInfo) ?? throw new Exception("Could not start queued listener consumer.");
+        if (!listenerChild.WaitForExit(30000)) { listenerChild.Kill(entireProcessTree: true); listenerChild.WaitForExit(); throw new Exception("Queued listener consumer timed out."); }
+        if (listenerChild.ExitCode != 0) throw new Exception("Queued listener consumer failed.");
+    }
+    finally { if (File.Exists(listenerPath)) File.Delete(listenerPath); }
+}
 {
     using var retryWindowDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); retryWindowDb.Open(); var retryWindowClock = new PackagedRetryClock();
     using var retryWindowServices = new ServiceCollection().AddSingleton<TimeProvider>(retryWindowClock).AddLaravelDatabaseQueue(_ => retryWindowDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedRetryCommand>("retry-v1")).BuildServiceProvider(validateScopes: true);
@@ -707,6 +738,15 @@ finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
 sealed class PackagedSecretCommand : IShouldQueue, IShouldBeEncrypted { public string Secret { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Secret; }
+sealed class PackagedListenerEvent { public string Value { get; set; } = ""; }
+sealed class PackagedListenerScope { public string Id { get; } = Guid.NewGuid().ToString("N"); }
+[RetryFor(90)] sealed class PackagedQueuedListener(PackagedListenerScope scope) : IShouldQueue, IEventListener<PackagedListenerEvent>, IInteractsWithQueue
+{
+    public QueueJob? Job { get; set; }
+    public static string? Observed;
+    public object? Handle(PackagedListenerEvent message) => HandleAsync(message);
+    private async Task HandleAsync(PackagedListenerEvent message) { await Task.Yield(); if (Job is null) throw new Exception("Queued listener lost its job context."); Observed = scope.Id + ":" + message.Value; }
+}
 sealed class PackagedDiscardedCommand(Stream resource) : IShouldQueue { public Stream Resource { get; } = resource; public bool ShouldBeEncrypted => throw new Exception("A discarded command option was read."); public void Handle() => throw new Exception("A discarded command executed."); }
 [RetryFor(seconds: 30, minutes: 1)] sealed class PackagedRetryCommand { public static bool Ran; public void Handle() => Ran = true; }
 sealed class PackagedRetryClock : TimeProvider { public DateTimeOffset Now = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero); public override DateTimeOffset GetUtcNow() => Now; }
