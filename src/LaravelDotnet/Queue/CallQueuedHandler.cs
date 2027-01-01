@@ -103,11 +103,13 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
     }
     private void ReleaseUniqueViaContext(QueueJob job)
     {
+        var registered = services.GetService<IServiceProviderIsService>();
+        if (registered is not null && !registered.IsService(typeof(LaravelDotnet.Cache.CacheStoreRegistry))) return;
+        var registry = services.GetService<LaravelDotnet.Cache.CacheStoreRegistry>();
+        if (registry is null) return;
         if (job.Payload.GetValueOrDefault("hiddenContext") is not IReadOnlyDictionary<string, object?> context) return;
         if (context.GetValueOrDefault("laravel_unique_job_cache_store") is not string store || !Arr.Truthy(store) ||
             context.GetValueOrDefault("laravel_unique_job_key") is not string key || !Arr.Truthy(key)) return;
-        var registry = services.GetService<LaravelDotnet.Cache.CacheStoreRegistry>();
-        if (registry is null) return;
         var cache = registry.Store(store).Store;
         var owner = context.GetValueOrDefault("laravel_unique_job_lock_owner");
         if (owner is string { Length: > 0 } token) cache.RestoreLock(key, token).Release();
