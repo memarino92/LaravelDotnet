@@ -1,5 +1,5 @@
 {
-    "reference": "All six original QueueBeanstalkdQueueTest and five QueueBeanstalkdJobTest methods execute unchanged with real production queue/job and Pheanstalk 8.0.2 value classes. Strict configured client boundaries validate argument values/types and call counts. The typed job-ID double uses the original mock string-default behavior when no result is configured. Clock/UUID are fixed before originals; inert serialized state normalizes only after original assertions pass.",
+    "reference": "All six original QueueBeanstalkdQueueTest and five QueueBeanstalkdJobTest methods execute unchanged with real production queue/job and Pheanstalk 8.0.2 value classes. Strict configured client boundaries validate argument values/types and call counts. The typed job-ID double uses the original mock string-default behavior when no result is configured. Clock/UUID are fixed before originals; inert serialized state normalizes only after original assertions pass. Additional native production observations retain actual typed statistics.",
     "cases": [
         {
             "source": "testPushProperlyPushesJobOntoBeanstalkd",
@@ -486,6 +486,406 @@
                 }
             ],
             "assertions": []
+        }
+    ],
+    "policies": [
+        {
+            "source": "nativeTubeStatistics",
+            "metrics": [
+                10,
+                3,
+                5,
+                2
+            ],
+            "calls": [
+                {
+                    "kind": "statsTube",
+                    "arguments": [
+                        {
+                            "tube": "emails"
+                        }
+                    ],
+                    "result": {
+                        "class": "Pheanstalk\\Values\\TubeStats",
+                        "properties": {
+                            "name": {
+                                "tube": "emails"
+                            },
+                            "currentJobsUrgent": 1,
+                            "currentJobsReady": 3,
+                            "currentJobsReserved": 2,
+                            "currentJobsDelayed": 5,
+                            "currentJobsBuried": 9,
+                            "totalJobs": 20,
+                            "currentUsing": 1,
+                            "currentWaiting": 0,
+                            "currentWatching": 1,
+                            "pause": 0,
+                            "cmdDelete": 0,
+                            "cmdPauseTube": 0,
+                            "pauseTimeLeft": 0
+                        }
+                    }
+                },
+                {
+                    "kind": "statsTube",
+                    "arguments": [
+                        {
+                            "tube": "emails"
+                        }
+                    ],
+                    "result": {
+                        "class": "Pheanstalk\\Values\\TubeStats",
+                        "properties": {
+                            "name": {
+                                "tube": "emails"
+                            },
+                            "currentJobsUrgent": 1,
+                            "currentJobsReady": 3,
+                            "currentJobsReserved": 2,
+                            "currentJobsDelayed": 5,
+                            "currentJobsBuried": 9,
+                            "totalJobs": 20,
+                            "currentUsing": 1,
+                            "currentWaiting": 0,
+                            "currentWatching": 1,
+                            "pause": 0,
+                            "cmdDelete": 0,
+                            "cmdPauseTube": 0,
+                            "pauseTimeLeft": 0
+                        }
+                    }
+                },
+                {
+                    "kind": "statsTube",
+                    "arguments": [
+                        {
+                            "tube": "emails"
+                        }
+                    ],
+                    "result": {
+                        "class": "Pheanstalk\\Values\\TubeStats",
+                        "properties": {
+                            "name": {
+                                "tube": "emails"
+                            },
+                            "currentJobsUrgent": 1,
+                            "currentJobsReady": 3,
+                            "currentJobsReserved": 2,
+                            "currentJobsDelayed": 5,
+                            "currentJobsBuried": 9,
+                            "totalJobs": 20,
+                            "currentUsing": 1,
+                            "currentWaiting": 0,
+                            "currentWatching": 1,
+                            "pause": 0,
+                            "cmdDelete": 0,
+                            "cmdPauseTube": 0,
+                            "pauseTimeLeft": 0
+                        }
+                    }
+                },
+                {
+                    "kind": "statsTube",
+                    "arguments": [
+                        {
+                            "tube": "emails"
+                        }
+                    ],
+                    "result": {
+                        "class": "Pheanstalk\\Values\\TubeStats",
+                        "properties": {
+                            "name": {
+                                "tube": "emails"
+                            },
+                            "currentJobsUrgent": 1,
+                            "currentJobsReady": 3,
+                            "currentJobsReserved": 2,
+                            "currentJobsDelayed": 5,
+                            "currentJobsBuried": 9,
+                            "totalJobs": 20,
+                            "currentUsing": 1,
+                            "currentWaiting": 0,
+                            "currentWatching": 1,
+                            "pause": 0,
+                            "cmdDelete": 0,
+                            "cmdPauseTube": 0,
+                            "pauseTimeLeft": 0
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "source": "nativeUnsupportedInspection",
+            "result": {
+                "totals": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "browsing": [
+                    [],
+                    [],
+                    [],
+                    [],
+                    [],
+                    []
+                ],
+                "oldest": null,
+                "clearable": false
+            },
+            "calls": []
+        },
+        {
+            "source": "nativeWatchReplacementAndEmptyReserve",
+            "result": null,
+            "calls": [
+                {
+                    "kind": "watch",
+                    "arguments": [
+                        {
+                            "tube": "emails"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "listTubesWatched",
+                    "arguments": [],
+                    "result": {
+                        "tubes": [
+                            {
+                                "tube": "default"
+                            },
+                            {
+                                "tube": "emails"
+                            },
+                            {
+                                "tube": "other"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "kind": "ignore",
+                    "arguments": [
+                        {
+                            "tube": "default"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "ignore",
+                    "arguments": [
+                        {
+                            "tube": "other"
+                        }
+                    ],
+                    "result": null
+                },
+                {
+                    "kind": "reserveWithTimeout",
+                    "arguments": [
+                        0
+                    ],
+                    "result": null
+                }
+            ]
+        },
+        {
+            "source": "nativeReservationAttempts",
+            "reserves": 0,
+            "attempts": 0,
+            "job": {
+                "raw": {
+                    "payload": {
+                        "job": "handler",
+                        "data": null
+                    }
+                },
+                "id": "18446744073709551615",
+                "queue": "emails",
+                "connection": "beanstalkd",
+                "deleted": false,
+                "released": false,
+                "failed": false
+            },
+            "calls": [
+                {
+                    "kind": "statsJob",
+                    "arguments": [
+                        {
+                            "id": "18446744073709551615",
+                            "body": {
+                                "payload": {
+                                    "job": "handler",
+                                    "data": null
+                                }
+                            }
+                        }
+                    ],
+                    "result": {
+                        "class": "Pheanstalk\\Values\\JobStats",
+                        "properties": {
+                            "id": {
+                                "id": "18446744073709551615"
+                            },
+                            "tube": {
+                                "tube": "emails"
+                            },
+                            "state": {
+                                "class": "Pheanstalk\\Values\\JobState",
+                                "properties": {
+                                    "name": "RESERVED",
+                                    "value": "reserved"
+                                }
+                            },
+                            "priority": 1024,
+                            "age": 0,
+                            "delay": 0,
+                            "timeToRelease": 60,
+                            "timeLeft": 60,
+                            "file": 0,
+                            "reserves": 0,
+                            "timeouts": 0,
+                            "releases": 0,
+                            "buries": 0,
+                            "kicks": 0
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "source": "nativeReservationAttempts",
+            "reserves": 1,
+            "attempts": 1,
+            "job": {
+                "raw": {
+                    "payload": {
+                        "job": "handler",
+                        "data": null
+                    }
+                },
+                "id": "18446744073709551615",
+                "queue": "emails",
+                "connection": "beanstalkd",
+                "deleted": false,
+                "released": false,
+                "failed": false
+            },
+            "calls": [
+                {
+                    "kind": "statsJob",
+                    "arguments": [
+                        {
+                            "id": "18446744073709551615",
+                            "body": {
+                                "payload": {
+                                    "job": "handler",
+                                    "data": null
+                                }
+                            }
+                        }
+                    ],
+                    "result": {
+                        "class": "Pheanstalk\\Values\\JobStats",
+                        "properties": {
+                            "id": {
+                                "id": "18446744073709551615"
+                            },
+                            "tube": {
+                                "tube": "emails"
+                            },
+                            "state": {
+                                "class": "Pheanstalk\\Values\\JobState",
+                                "properties": {
+                                    "name": "RESERVED",
+                                    "value": "reserved"
+                                }
+                            },
+                            "priority": 1024,
+                            "age": 0,
+                            "delay": 0,
+                            "timeToRelease": 60,
+                            "timeLeft": 60,
+                            "file": 0,
+                            "reserves": 1,
+                            "timeouts": 0,
+                            "releases": 0,
+                            "buries": 0,
+                            "kicks": 0
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "source": "nativeReservationAttempts",
+            "reserves": 4,
+            "attempts": 4,
+            "job": {
+                "raw": {
+                    "payload": {
+                        "job": "handler",
+                        "data": null
+                    }
+                },
+                "id": "18446744073709551615",
+                "queue": "emails",
+                "connection": "beanstalkd",
+                "deleted": false,
+                "released": false,
+                "failed": false
+            },
+            "calls": [
+                {
+                    "kind": "statsJob",
+                    "arguments": [
+                        {
+                            "id": "18446744073709551615",
+                            "body": {
+                                "payload": {
+                                    "job": "handler",
+                                    "data": null
+                                }
+                            }
+                        }
+                    ],
+                    "result": {
+                        "class": "Pheanstalk\\Values\\JobStats",
+                        "properties": {
+                            "id": {
+                                "id": "18446744073709551615"
+                            },
+                            "tube": {
+                                "tube": "emails"
+                            },
+                            "state": {
+                                "class": "Pheanstalk\\Values\\JobState",
+                                "properties": {
+                                    "name": "RESERVED",
+                                    "value": "reserved"
+                                }
+                            },
+                            "priority": 1024,
+                            "age": 0,
+                            "delay": 0,
+                            "timeToRelease": 60,
+                            "timeLeft": 60,
+                            "file": 0,
+                            "reserves": 4,
+                            "timeouts": 0,
+                            "releases": 0,
+                            "buries": 0,
+                            "kicks": 0
+                        }
+                    }
+                }
+            ]
         }
     ]
 }
