@@ -6,6 +6,7 @@ namespace LaravelDotnet.ConsoleSupport;
 public sealed partial class ConsoleApplication
 {
     private TextWriter? lastOutput;
+    private StringWriter? ownedOutput;
     private int invoking;
 
     public ValueTask<int> CallAsync(string commandLine, IReadOnlyDictionary<string, object?>? parameters = null, TextWriter? output = null, TextReader? input = null, CancellationToken cancellationToken = default)
@@ -35,21 +36,30 @@ public sealed partial class ConsoleApplication
     /// <summary>Fetches and clears buffered output; an unbuffered caller-owned writer returns no text.</summary>
     public string Output()
     {
+        ObjectDisposedException.ThrowIf(disposed, this);
         if (lastOutput is not StringWriter buffer) return "";
-        var value = buffer.ToString(); buffer.GetStringBuilder().Clear(); return value;
+        var value = buffer.ToString(); var builder = buffer.GetStringBuilder(); builder.Clear(); builder.Capacity = 0; return value;
     }
 
     private async ValueTask<int> InvokeAsync(string name, Func<IConsoleCommand, CommandInput> bind, TextWriter? output, TextReader? input, CancellationToken cancellationToken)
     {
-        ObjectDisposedException.ThrowIf(disposed, this);
-        if (Interlocked.CompareExchange(ref invoking, 1, 0) != 0) throw new InvalidOperationException("This console application is already running a command.");
+        lock (lifetimeGate)
+        {
+            ObjectDisposedException.ThrowIf(disposed, this);
+            if (Interlocked.CompareExchange(ref invoking, 1, 0) != 0) throw new InvalidOperationException("This console application is already running a command.");
+        }
         try
         {
             var command = Get(name);
-            lastOutput = output ?? new StringWriter(CultureInfo.InvariantCulture);
+            ReleaseOwnedOutput(); lastOutput = output ?? (ownedOutput = new StringWriter(CultureInfo.InvariantCulture));
             return await ExecuteAsync(command, bind(command), lastOutput, input ?? TextReader.Null, cancellationToken).ConfigureAwait(false);
         }
         finally { Volatile.Write(ref invoking, 0); }
+    }
+    private void ReleaseOwnedOutput()
+    {
+        if (ownedOutput is null) return;
+        var builder = ownedOutput.GetStringBuilder(); builder.Clear(); builder.Capacity = 0; ownedOutput.Dispose(); ownedOutput = null;
     }
 
     internal ValueTask<int> RunResolvedAsync(Command command, IEnumerable<string> tokens, TextWriter output, TextReader input, CancellationToken cancellationToken, CommandInput? caller) =>
