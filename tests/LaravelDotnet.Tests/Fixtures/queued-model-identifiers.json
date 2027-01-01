@@ -149,6 +149,27 @@
             "error": null
         },
         {
+            "kind": "restore-offset-collection",
+            "output": {
+                "5": {
+                    "id": 2,
+                    "name": "deleted",
+                    "connection": "write"
+                },
+                "7": {
+                    "id": 1,
+                    "name": "first",
+                    "connection": "write"
+                },
+                "8": {
+                    "id": 2,
+                    "name": "deleted",
+                    "connection": "write"
+                }
+            },
+            "error": null
+        },
+        {
             "kind": "restore-missing",
             "output": null,
             "error": {

@@ -12,20 +12,20 @@ public sealed class ModelIdentifierRestorer(Func<string?, DbConnection> connecti
     public object? Restore(object? value)
     {
         if (value is not ModelIdentifier identifier) return value;
-        var ids = identifier.Id as object?[];
+        var ids = CollectionIds(identifier.Id);
         if (ids is not null && (identifier.GetClass(morphMap) is null || ids.Length == 0)) return CreateCollection(identifier.CollectionClass, []);
         var type = identifier.GetClass(morphMap) ?? throw new InvalidOperationException("A model identifier requires a model class.");
         if (!typeof(Model).IsAssignableFrom(type)) throw new InvalidOperationException("A model identifier must name an Eloquent model.");
-        try { return GetType().GetMethod(nameof(RestoreTyped), BindingFlags.Instance | BindingFlags.NonPublic)!.MakeGenericMethod(type).Invoke(this, [identifier]); }
+        try { return GetType().GetMethod(nameof(RestoreTyped), BindingFlags.Instance | BindingFlags.NonPublic)!.MakeGenericMethod(type).Invoke(this, [identifier, ids]); }
         catch (TargetInvocationException error) when (error.InnerException is not null) { ExceptionDispatchInfo.Capture(error.InnerException).Throw(); throw; }
     }
-    private object RestoreTyped<T>(ModelIdentifier identifier) where T : Model, new()
+    private object RestoreTyped<T>(ModelIdentifier identifier, object?[]? ids) where T : Model, new()
     {
         var connection = connectionResolver(identifier.Connection);
         var prototype = new T { ConnectionName = identifier.Connection };
-        var requestedIds = identifier.Id is object?[] collectionIds ? collectionIds : new[] { identifier.Id };
+        var requestedIds = ids ?? new[] { identifier.Id };
         var query = prototype.NewQueryForRestoration(connection, requestedIds);
-        if (identifier.Id is not object?[] ids)
+        if (ids is null)
         {
             var model = identifier.Id is null ? throw new ModelNotFoundException(typeof(T), [null]) : (query.Get().FirstOrDefault() as T ?? throw new ModelNotFoundException(typeof(T)));
             model.ConnectionName = identifier.Connection; LoadMissing(model, identifier.Relations, connection); return model;
@@ -43,8 +43,14 @@ public sealed class ModelIdentifierRestorer(Func<string?, DbConnection> connecti
             if (keyed.TryGetValue(Key(id), out var model)) { model.ConnectionName = identifier.Connection; ordered.Add(model); }
         foreach (var model in ordered) LoadMissing(model, identifier.Relations, connection);
         var result = CreateCollection(identifier.CollectionClass, ordered);
-        result.RestoredKeys = ids.Select((id, index) => (id, index)).Where(entry => keyed.ContainsKey(Key(entry.id))).Select(entry => entry.index).ToArray();
+        result.RestoredKeys = ids.Select((id, index) => (id, index)).Where(entry => keyed.ContainsKey(Key(entry.id))).Select(entry => entry.index + ((Array)identifier.Id!).GetLowerBound(0)).ToArray();
         return result;
+    }
+    private static object?[]? CollectionIds(object? value)
+    {
+        if (value is not Array array) return null;
+        if (array.Rank != 1) throw new ArgumentException("Model collection IDs require a one-dimensional array.", nameof(ModelIdentifier.Id));
+        return array.Cast<object?>().ToArray();
     }
     private static string Key(object? value) => DataString.Read(value, false) ?? "";
     private static ModelCollection CreateCollection(Type? type, IEnumerable<Model> models)

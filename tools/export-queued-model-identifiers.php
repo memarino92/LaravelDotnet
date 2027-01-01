@@ -18,8 +18,8 @@ foreach(['types','connections']as$kind){$other=$kind==='types'?new OtherRecord:(
 $capsule=new \Illuminate\Database\Capsule\Manager;$capsule->addConnection(['driver'=>'sqlite','database'=>':memory:'],'write');$capsule->setAsGlobal();$capsule->bootEloquent();
 $db=$capsule->getConnection('write');$db->statement('CREATE TABLE restored_records (id INTEGER PRIMARY KEY, name TEXT, deleted_at TEXT)');$db->statement("INSERT INTO restored_records VALUES (1,'first',NULL),(2,'deleted','2026-01-01')");
 class RestoredRecord extends \Illuminate\Database\Eloquent\Model {use \Illuminate\Database\Eloquent\SoftDeletes;protected $table='restored_records';public $timestamps=false;}
-foreach(['single','collection','missing']as$kind){
- $id=$kind==='collection'?[2,99,1,2]:($kind==='missing'?99:2);$identifier=new \Illuminate\Contracts\Database\ModelIdentifier(RestoredRecord::class,$id,[],'write');$output=null;$error=null;
+foreach(['single','collection','offset-collection','missing']as$kind){
+ $id=match($kind){'collection'=>[2,99,1,2],'offset-collection'=>[5=>2,6=>99,7=>1,8=>2],'missing'=>99,default=>2};$identifier=new \Illuminate\Contracts\Database\ModelIdentifier(RestoredRecord::class,$id,[],'write');$output=null;$error=null;
  try{$restored=$serializer->restore($identifier);$output=$restored instanceof \Illuminate\Database\Eloquent\Collection?array_map(fn($model)=>['id'=>$model->getKey(),'name'=>$model->name,'connection'=>$model->getConnectionName()],$restored->all()):['id'=>$restored->getKey(),'name'=>$restored->name,'connection'=>$restored->getConnectionName()];}
  catch(\Illuminate\Database\Eloquent\ModelNotFoundException$failure){$error=['ids'=>$failure->getIds()];}
  $cases[]=['kind'=>'restore-'.$kind,'output'=>$output,'error'=>$error];

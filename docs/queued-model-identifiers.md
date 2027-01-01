@@ -14,6 +14,8 @@ The resolver returns an open application-owned write connection. The framework d
 
 `ModelCollection` implements `IQueueableCollection`. It preserves ID order and duplicates, intersects loaded relation names, and rejects mixed model types or connections. Custom collections derive from ModelCollection. Restored collections expose original numeric positions through `RestoredKeys`, including gaps left by deleted rows; normal CLR list indexing remains contiguous.
 
+Direct ModelIdentifier.Id values accept one-dimensional CLR arrays, including int[], long[], nullable value arrays and reference arrays. They restore collections with the same ordering, duplicate identity and missing-row filtering as object[]. Nonzero array lower bounds are preserved in RestoredKeys. Empty typed arrays retain custom collection types without opening a connection. Rectangular arrays fail explicitly because collection IDs require a flat sequence; scalar strings remain single model identifiers.
+
 Default restoration uses the primary key and includes soft-deleted models. A missing single model throws `ModelNotFoundException` with an empty ID list, matching native first-or-fail restoration. Collection restoration drops missing rows and reorders remaining models to requested queueable IDs. Override `Model.NewQueryForRestoration(connection, ids)` and `GetQueueableId` together for alternate keys. Return an `IModelRestorationQuery`, for example a `ModelRestorationQuery<T>` wrapping a configured model query.
 
 Relations reload through the model's existing `BuildRelationship` definitions. Repeated paths reuse loaded relationships. `[WithoutRelations]` applies to a command class, inherited class, field or auto-property. Ordinary arrays of models are not treated as a queueable collection; use ModelCollection. Nested ordinary objects retain managed graph-copy behavior.
@@ -22,7 +24,7 @@ Chain snapshots support service-aware restoration. Re-capturing a command retain
 
 ## Reference scope
 
-The pinned fixture runs all 23 original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties, custom queueable IDs, morph maps and relationship restoration. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
+The pinned fixture runs all 23 original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties, custom queueable IDs, morph maps and relationship restoration. It also observes ten native identifier cases and four native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
 
 The fixture has no remaining methods from this upstream test class. Full native PHP serialization byte layout and additional relation query-count parity remain further work. [Pivot identifiers](queued-pivot-identifiers.md) now cover standalone custom pivot collections. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
 
