@@ -1,0 +1,96 @@
+using System.Reflection;
+using LaravelDotnet.ConsoleSupport.Attributes;
+
+namespace LaravelDotnet.ConsoleSupport;
+
+/// <summary>A command with Laravel metadata and input helpers, using constructor injection for dependencies.</summary>
+public partial class Command
+{
+    private readonly Lazy<Metadata> metadata;
+    private readonly string? suppliedSignature;
+    private CommandInput input = new();
+    private TextWriter output = TextWriter.Null;
+    private TextReader reader = TextReader.Null;
+    private CommandRunner? runner;
+    private CancellationToken invocationToken;
+    private int running;
+    private bool? hidden;
+
+    public Command(string? signature = null)
+    {
+        suppliedSignature = signature;
+        metadata = new Lazy<Metadata>(BuildMetadata);
+    }
+
+    protected virtual string? Signature => null;
+    protected virtual string? CommandName => null;
+    protected virtual string CommandDescription => "";
+    protected virtual string CommandHelp => "";
+    protected virtual bool CommandHidden => false;
+    protected virtual IEnumerable<string> CommandAliases => [];
+    protected virtual IEnumerable<CommandArgumentDefinition> GetArguments() => [];
+    protected virtual IEnumerable<CommandOptionDefinition> GetOptions() => [];
+
+    public string? Name => Definition.Name.Length == 0 ? null : Definition.Name;
+    public CommandSignatureDefinition Definition => metadata.Value.Definition;
+    public IReadOnlyList<string> Aliases => metadata.Value.Aliases;
+    public string Description => metadata.Value.Description;
+    public string Help => metadata.Value.Help;
+    public IReadOnlyList<string> Usages => metadata.Value.Usages;
+    public bool IsHidden => hidden ?? metadata.Value.Hidden;
+    public Command SetHidden(bool value = true) { hidden = value; return this; }
+
+    protected TextWriter Output => output;
+    protected TextReader Reader => reader;
+    public CommandInput Input() => input;
+    public object? Input(string key, object? fallback = null) => input.Input(key, fallback);
+    public Dictionary<string, object?> Arguments() => input.Arguments();
+    public Dictionary<string, object?> Options() => input.Options();
+    public bool HasArgument(string key) => input.TryArgument(key, out _);
+    public bool HasOption(string key) => input.TryOption(key, out _);
+    public object? Argument(string key) => input.TryArgument(key, out var value) ? value : throw new ArgumentException($"The \"{key}\" argument does not exist.");
+    public object? Option(string key) => input.TryOption(key, out var value) ? value : throw new ArgumentException($"The \"{key}\" option does not exist.");
+    public void SetInput(CommandInput value) { ArgumentNullException.ThrowIfNull(value); input = value; }
+    public void SetOutput(TextWriter value) { ArgumentNullException.ThrowIfNull(value); output = value; }
+    public void SetReader(TextReader value) { ArgumentNullException.ThrowIfNull(value); reader = value; }
+    public void Line(string message) => output.WriteLine(message);
+    public void Info(string message) => Line(message);
+
+    protected virtual ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new InvalidOperationException("The command does not define a handler.");
+
+    public ValueTask<int> CallAsync<T>(IEnumerable<string>? tokens = null, CancellationToken cancellationToken = default) where T : Command =>
+        ActiveRunner().RunAsync<T>(tokens ?? [], output, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
+    public ValueTask<int> CallSilentAsync<T>(IEnumerable<string>? tokens = null, CancellationToken cancellationToken = default) where T : Command =>
+        ActiveRunner().RunAsync<T>(tokens ?? [], TextWriter.Null, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
+    public ValueTask<int> CallValuesAsync<T>(IReadOnlyDictionary<string, object?> values, bool silent = false, CancellationToken cancellationToken = default) where T : Command =>
+        ActiveRunner().RunValuesAsync<T>(values, silent ? TextWriter.Null : output, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
+    private CommandRunner ActiveRunner() => runner ?? throw new InvalidOperationException("Calling another command requires an active command runner.");
+
+    internal async ValueTask<int> ExecuteAsync(CommandInput values, CommandRunner commandRunner, TextWriter writer, TextReader inputReader, CancellationToken cancellationToken)
+    {
+        if (Interlocked.CompareExchange(ref running, 1, 0) != 0) throw new InvalidOperationException("This command is already running.");
+        try
+        {
+            SetInput(values); SetOutput(writer); SetReader(inputReader); runner = commandRunner; invocationToken = cancellationToken;
+            cancellationToken.ThrowIfCancellationRequested();
+            return await HandleAsync(cancellationToken).ConfigureAwait(false);
+        }
+        finally { runner = null; invocationToken = default; Volatile.Write(ref running, 0); }
+    }
+
+    private Metadata BuildMetadata()
+    {
+        var type = GetType();
+        var signature = type.GetCustomAttribute<SignatureAttribute>(false);
+        var expression = signature?.Signature ?? suppliedSignature ?? Signature;
+        var definition = expression is null ? new CommandSignatureDefinition(CommandName ?? "", GetArguments(), GetOptions()) : CommandSignatureParser.Parse(expression);
+        var aliases = type.GetCustomAttribute<AliasesAttribute>(false)?.Aliases ?? signature?.Aliases ?? CommandAliases;
+        return new Metadata(definition, Array.AsReadOnly(aliases.ToArray()),
+            type.GetCustomAttribute<DescriptionAttribute>(false)?.Description ?? CommandDescription,
+            type.GetCustomAttribute<HelpAttribute>(false)?.Help ?? CommandHelp,
+            type.IsDefined(typeof(HiddenAttribute), false) || CommandHidden,
+            Array.AsReadOnly(type.GetCustomAttributes<UsageAttribute>(false).Select(attribute => attribute.Usage).ToArray()));
+    }
+
+    private sealed record Metadata(CommandSignatureDefinition Definition, IReadOnlyList<string> Aliases, string Description, string Help, bool Hidden, IReadOnlyList<string> Usages);
+}

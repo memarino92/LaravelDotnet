@@ -15,7 +15,6 @@ public static class CommandSignatureParser
     private static readonly Regex ArrayDefault = new(@"(.+)=\*(.+)", Matching);
     private static readonly Regex ScalarDefault = new(@"(.+)=(.+)", Matching);
     private static readonly Regex Commas = new("," + Space + "?", Matching);
-    private static readonly Regex ShortcutSeparators = new(@"\|-?", Matching);
 
     public static CommandSignatureDefinition Parse(string expression)
     {
@@ -60,15 +59,5 @@ public static class CommandSignatureParser
         return scalar.Success ? Option(scalar.Groups[1].Value, shortcut, true, false, description, scalar.Groups[2].Value) : Option(token, shortcut, false, false, description);
     }
     private static CommandOptionDefinition Option(string name, string? shortcut, bool acceptsValue, bool array, string description, object? value = null)
-    {
-        if (name.StartsWith("--", StringComparison.Ordinal)) name = name[2..];
-        if (name is "" or "0") throw new ArgumentException("An option name cannot be empty.");
-        if (shortcut == "") shortcut = null;
-        if (shortcut is not null)
-        {
-            shortcut = string.Join('|', ShortcutSeparators.Split(shortcut.TrimStart('-')).Where(part => part.Length > 0));
-            if (shortcut.Length == 0) throw new ArgumentException("An option shortcut cannot be empty.");
-        }
-        return new(name, shortcut, acceptsValue, array, description, value);
-    }
+        => new(name, shortcut, acceptsValue, array, description, value);
 }

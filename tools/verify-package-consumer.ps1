@@ -43,6 +43,7 @@ using LaravelDotnet.Queue;
 using LaravelDotnet.Queue.Failed;
 using LaravelDotnet.Encryption;
 using LaravelDotnet.Events;
+using LaravelDotnet.ConsoleSupport;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
@@ -134,6 +135,25 @@ static void VerifyPackagedConsoleSignatures()
     try { LaravelDotnet.ConsoleSupport.CommandInputBinder.Bind("sample {user}", Array.Empty<string>()); throw new Exception("Packaged binding accepted a missing argument."); }
     catch (LaravelDotnet.ConsoleSupport.CommandInputException error) { if (error.Error != LaravelDotnet.ConsoleSupport.CommandInputError.InvalidOption || error.Message != "Not enough arguments (missing: \"user\").") throw; }
 }
+static async Task VerifyPackagedConsoleCommandsAsync()
+{
+    var trace = new PackagedConsoleTrace();
+    using var services = new ServiceCollection().AddSingleton(trace).AddScoped<PackagedConsoleMarker>()
+        .AddLaravelCommand<PackagedConsoleParent>().AddLaravelCommand<PackagedConsoleChild>().BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+    using var scope = services.CreateScope(); var runner = scope.ServiceProvider.GetRequiredService<CommandRunner>();
+    var output = new StringWriter(); var input = new StringReader("no\n");
+    var result = await runner.RunAsync<PackagedConsoleParent>(new[] { "Taylor", "--times=2" }, output, input);
+    if (result != 4 || !trace.Calls.SequenceEqual(new[] { "parent:Taylor", "child:Taylor", "child:Taylor", "answer:no" }) ||
+        trace.Markers.Count != 3 || trace.Markers.Any(marker => !ReferenceEquals(marker, scope.ServiceProvider.GetRequiredService<PackagedConsoleMarker>())) ||
+        output.ToString().Split("hello Taylor", StringSplitOptions.None).Length - 1 != 1)
+        throw new Exception("Packaged commands lost scoped injection, typed input, silent calls, status or interactive choices.");
+    var metadata = new PackagedConsoleParent(trace, scope.ServiceProvider.GetRequiredService<PackagedConsoleMarker>());
+    if (metadata.Name != "greet" || !metadata.Aliases.SequenceEqual(new[] { "hello" })) throw new Exception("Packaged command metadata lost signature aliases.");
+    var definition = new CommandSignatureDefinition("manual", new[] { new CommandArgumentDefinition("user", required: true) }, new[] { new CommandOptionDefinition("token", valueRequired: true) });
+    try { CommandInputBinder.Bind(definition, new[] { "Taylor", "--token" }); throw new Exception("Packaged required-value option accepted a missing value."); }
+    catch (CommandInputException error) { if (error.Message != "The \"--token\" option requires a value.") throw; }
+    Console.WriteLine("Verified packaged command metadata, scoped class calls, silent output, typed input and real pre-fed choices.");
+}
 static void VerifyPackagedDatabaseUnitContracts()
 {
     using var database = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:"); database.Open();
@@ -163,6 +183,7 @@ static async Task VerifyPackagedQueueCommitPolicyAsync()
 {
     VerifyPackagedQueueExceptions();
     VerifyPackagedConsoleSignatures();
+    await VerifyPackagedConsoleCommandsAsync();
     await VerifyPackagedWorkerSignalsAsync();
     await VerifyPackagedQueueWorkCommandAsync();
     VerifyPackagedDatabaseUnitContracts();
@@ -1244,6 +1265,34 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedConsoleMarker { }
+sealed class PackagedConsoleTrace
+{
+    public List<string> Calls { get; } = new();
+    public List<PackagedConsoleMarker> Markers { get; } = new();
+}
+[LaravelDotnet.ConsoleSupport.Attributes.Signature("greet {user} {--times=1}", Aliases = new[] { "hello" })]
+sealed class PackagedConsoleParent(PackagedConsoleTrace trace, PackagedConsoleMarker marker) : Command
+{
+    protected override async ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        if (Input().Integer("times") != 2) throw new Exception("Packaged command lost typed options.");
+        var user = (string)Argument("user")!; trace.Calls.Add("parent:" + user); trace.Markers.Add(marker);
+        var silent = await CallValuesAsync<PackagedConsoleChild>(new Dictionary<string, object?> { ["user"] = user }, silent: true, cancellationToken: cancellationToken);
+        var visible = await CallAsync<PackagedConsoleChild>(new[] { user }, cancellationToken);
+        trace.Calls.Add("answer:" + await ChoiceAsync("Proceed?", new[] { "yes", "no" }, cancellationToken: cancellationToken));
+        return silent + visible;
+    }
+}
+[LaravelDotnet.ConsoleSupport.Attributes.Signature("child {user}")]
+sealed class PackagedConsoleChild(PackagedConsoleTrace trace, PackagedConsoleMarker marker) : Command
+{
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        var user = (string)Argument("user")!; trace.Calls.Add("child:" + user); trace.Markers.Add(marker); Info("hello " + user);
+        return ValueTask.FromResult(2);
+    }
+}
 sealed class PackagedSignalCommand : IInterruptible
 {
     private static readonly TaskCompletionSource Finished = new(TaskCreationOptions.RunContinuationsAsynchronously);

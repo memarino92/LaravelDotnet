@@ -1,9 +1,53 @@
-# Console commands port status
+# Console commands
 
-The native baseline is ready; the CLR command abstraction remains in progress. `tools/test-native-framework.ps1 -Suite console-command` runs all sixteen original `CommandTest` methods unchanged under pinned Laravel, PHPUnit and Double: 16 tests and 41 assertions pass. The original answered-output helper is loaded from its verified source path.
+`Command` combines Laravel-style metadata and typed input with scoped .NET constructor injection. Applications own command selection, the service scope and input/output streams. `CommandRunner` executes an already selected command.
 
-The tests cover DI resolution when calling another command by class, manual argument/option definitions (including required option values), fluent command input with colliding argument/option names, input/output replacement, visibility and aliases, single/multiple choices, and signature/aliases/hidden/help/repeatable usage attributes. The existing signature parser and command-input binder supply the foundation; they do not yet constitute command execution.
+```csharp
+using LaravelDotnet.ConsoleSupport;
+using LaravelDotnet.ConsoleSupport.Attributes;
+using Microsoft.Extensions.DependencyInjection;
 
-The deterministic `console-command` fixture records the actual production base command and the six named command fixtures declared in the original source. It compares full argument/option definitions, names, aliases, visibility, descriptions, help and usages. It does not claim to execute handlers or cover the interactive/execution tests; the separate unchanged native suite supplies that evidence. Two exports match exactly.
+using var services = new ServiceCollection()
+    .AddLaravelCommand<GreetCommand>()
+    .BuildServiceProvider();
+await using var scope = services.CreateAsyncScope();
+var runner = scope.ServiceProvider.GetRequiredService<CommandRunner>();
+return await runner.RunAsync<GreetCommand>(tokens, Console.Out, Console.In, stoppingToken);
 
-Remaining work is the idiomatic .NET command abstraction and scoped DI execution, manual definition support, command input/output access, metadata attributes and command calls, interactive choice behavior with owned input/output, CLR counterparts for every original method, additional native observations where needed, API documentation and fresh-package checks. A focused PR must pass the full local completion gate before rebase merge and branch cleanup. The general console application/kernel and command isolation remain further work.
+[Signature("greet {user} {--loud}")]
+sealed class GreetCommand : Command
+{
+    protected override ValueTask<int> HandleAsync(CancellationToken cancellationToken)
+    {
+        var text = "Hello " + Argument("user");
+        Info(Input().Boolean("loud") == true ? text.ToUpperInvariant() : text);
+        return ValueTask.FromResult(0);
+    }
+}
+```
+
+`tokens` excludes the executable and selected command name. `AddLaravelCommand<T>()` registers a transient command and the scoped runner. `AddLaravelConsole()` registers the runner alone. Registered command factories and scoped dependencies are honored; unregistered concrete command types can be created through `ActivatorUtilities`. Registered instances remain owned by their service scope. The runner disposes only the unregistered instances it creates, preferring asynchronous disposal.
+
+Override `HandleAsync` and inject dependencies through the command constructor. The handler's integer result is the exit status. Handler exceptions and cancellation propagate, and the invocation guard resets on every exit. Concurrent execution of the same command instance is rejected. Calls use the caller's scoped provider, streams and cancellation token:
+
+```csharp
+var status = await CallAsync<OtherCommand>(["Taylor"], cancellationToken);
+var quietStatus = await CallSilentAsync<OtherCommand>(["Taylor"], cancellationToken);
+var typedStatus = await CallValuesAsync<OtherCommand>(
+    new Dictionary<string, object?> { ["user"] = "Taylor", ["--force"] = false },
+    cancellationToken: cancellationToken);
+```
+
+`RunValuesAsync` and `CallValuesAsync` bind structured inputs without stringification. Named argument keys and prefixed option keys match Symfony ArrayInput behavior; numeric keys fill the next free argument slot, including array arguments. Explicit false flag values survive. A `--` key stops binding; a positional `--` value binds to nothing. Short-option keys name a complete shortcut rather than an argv cluster. Supplied array option values replace defaults directly. Both binding paths expose detached `CommandInput` values. `CommandInputBinder.BindValues` is also available independently.
+
+`Input()` returns the shared typed container; `Input(key, fallback)` reads its combined view. `Argument`, `Option`, `HasArgument` and `HasOption` use their separate definition names, while `Arguments()` and `Options()` return native merged snapshots. This matters for numeric names: PHP renumbers numeric keys in snapshots, but individual argument/option lookup retains the original name. `SetInput`, `SetOutput` and `SetReader` replace the current objects. Readers and writers remain application-owned and are never disposed by command execution.
+
+`SignatureAttribute` provides a signature and optional aliases. `AliasesAttribute` takes precedence over signature aliases. `HiddenAttribute`, `DescriptionAttribute`, `HelpAttribute` and repeatable `UsageAttribute` configure the corresponding read-only metadata. Attributes apply to the declared class, matching native reflection behavior. Protected `Signature`, `CommandName`, `CommandDescription`, `CommandHelp`, `CommandHidden` and `CommandAliases` properties provide class-based defaults. `SetHidden(false)` can make a hidden command visible. Metadata is initialized lazily after derived fields and constructors have run.
+
+Without a signature, override `GetArguments()` and `GetOptions()` to return public `CommandArgumentDefinition` and `CommandOptionDefinition` objects. For example, `new CommandOptionDefinition("token", "t", valueRequired: true)` requires a value when the option is supplied; it does not make the option itself mandatory. Signature `--token=` remains an optional-value option. Public constructors validate invalid modes/defaults and normalize option names and shortcuts. Mixed and associative array defaults are retained, and returned defaults are detached snapshots.
+
+`ChoiceAsync(question, choices, fallback, attempts, cancellationToken)` returns one string; `ChoicesAsync` returns an ordered list of strings. Choices accept labels or canonical numeric indexes, including comma-separated multiple selections. Value matches take precedence over index matches, duplicates can be ambiguous, and PHP ASCII trimming rules apply. Invalid input retries until the attempt limit or input exhaustion; an exhausted stream can use a default, and after invalid input it retains the validation error. Prompts inherit the active invocation token when no explicit token is supplied. `Info` and `Line` write plain text to the supplied writer. Rich ANSI styles, tables and the remaining console IO helpers are later work.
+
+The unchanged native suite passes all sixteen original `CommandTest` methods with 41 assertions. The deterministic `console-command` fixture captures thirteen actual base/named/anonymous command definitions (anonymous classes are extracted directly from the original source), six required-value argv bindings, twenty choice validators, twelve definition-constructor policies, eleven real pre-fed Command/OutputStyle questions, plain info output and twenty-two structured ArrayInput bindings with individual reads. Two exports match exactly. CLR counterparts cover every original method and all observations, plus scoped lifetime, disposal, stream ownership, cancellation and concurrent reuse.
+
+Fresh NuGet verification exercises the public command/attribute APIs, typed input, required values, constructor injection, shared scoped dependencies, silent and structured nested calls, returned statuses and a real pre-fed choice. The full local completion gate remains required before rebase merge. Automatic CI remains manual. The console application/kernel, named command discovery and isolation are still separate features to port.
