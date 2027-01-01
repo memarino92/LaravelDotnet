@@ -40,6 +40,7 @@ using LaravelDotnet.Http;
 using LaravelDotnet.Bus;
 using LaravelDotnet.Queue;
 using LaravelDotnet.Queue.Failed;
+using LaravelDotnet.Encryption;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
