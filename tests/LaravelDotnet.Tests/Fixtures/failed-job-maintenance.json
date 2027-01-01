@@ -1,0 +1,443 @@
+{
+    "reference": "All four unchanged QueueForgetFailedCommandTest methods plus native forget/flush/prune policy observations. Application constructor bypasses bootstrap; command run observation preserves original output, assertions and strict configured provider boundaries.",
+    "cases": [
+        {
+            "source": "testItForgetsASingleJob",
+            "runs": [
+                {
+                    "command": "queue:forget",
+                    "ids": [
+                        "5"
+                    ],
+                    "hours": null,
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   INFO  Failed job [5] deleted successfully.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "5"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "contains",
+                    "Failed job [5] deleted successfully."
+                ]
+            ]
+        },
+        {
+            "source": "testItForgetsMultipleJobs",
+            "runs": [
+                {
+                    "command": "queue:forget",
+                    "ids": [
+                        "5",
+                        "6"
+                    ],
+                    "hours": null,
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   INFO  Failed job [5] deleted successfully.  \n\r\n   INFO  Failed job [6] deleted successfully.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "5"
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "6"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "contains",
+                    "Failed job [5] deleted successfully."
+                ],
+                [
+                    "contains",
+                    "Failed job [6] deleted successfully."
+                ]
+            ]
+        },
+        {
+            "source": "testItFailsWhenAJobCannotBeFound",
+            "runs": [
+                {
+                    "command": "queue:forget",
+                    "ids": [
+                        "5"
+                    ],
+                    "hours": null,
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   ERROR  No failed job matches the ID [5].  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "5"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "contains",
+                    "No failed job matches the ID [5]."
+                ]
+            ]
+        },
+        {
+            "source": "testItForgetsTheRemainingJobsWhenOneCannotBeFound",
+            "runs": [
+                {
+                    "command": "queue:forget",
+                    "ids": [
+                        "5",
+                        "6",
+                        "7"
+                    ],
+                    "hours": null,
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   INFO  Failed job [5] deleted successfully.  \n\r\n   ERROR  No failed job matches the ID [6].  \n\r\n   INFO  Failed job [7] deleted successfully.  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "5"
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "6"
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "7"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "contains",
+                    "Failed job [5] deleted successfully."
+                ],
+                [
+                    "contains",
+                    "No failed job matches the ID [6]."
+                ],
+                [
+                    "contains",
+                    "Failed job [7] deleted successfully."
+                ]
+            ]
+        }
+    ],
+    "policies": [
+        {
+            "name": "forget-duplicates",
+            "runs": [
+                {
+                    "command": "queue:forget",
+                    "ids": [
+                        "5",
+                        "5",
+                        "7"
+                    ],
+                    "hours": null,
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   INFO  Failed job [5] deleted successfully.  \n\r\n   ERROR  No failed job matches the ID [5].  \n\r\n   INFO  Failed job [7] deleted successfully.  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "5"
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "5"
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "7"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "forget-error",
+            "runs": [
+                {
+                    "command": "queue:forget",
+                    "ids": [
+                        "5",
+                        "7"
+                    ],
+                    "hours": null,
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "",
+                    "exitCode": null,
+                    "error": "forget failed"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "5"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "flush-all",
+            "runs": [
+                {
+                    "command": "queue:flush",
+                    "ids": null,
+                    "hours": null,
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   INFO  All failed jobs deleted successfully.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "flush",
+                    "arguments": [
+                        null,
+                        null
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "flush-hours",
+            "runs": [
+                {
+                    "command": "queue:flush",
+                    "ids": null,
+                    "hours": "24",
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   INFO  All jobs that failed more than 24 hours ago have been deleted successfully.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "flush",
+                    "arguments": [
+                        "24",
+                        null
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "flush-queue",
+            "runs": [
+                {
+                    "command": "queue:flush",
+                    "ids": null,
+                    "hours": null,
+                    "queue": "emails",
+                    "prohibited": false,
+                    "output": "\n   INFO  All failed jobs on the [emails] queue have been deleted successfully.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "flush",
+                    "arguments": [
+                        null,
+                        "emails"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "flush-hours-queue",
+            "runs": [
+                {
+                    "command": "queue:flush",
+                    "ids": null,
+                    "hours": "24",
+                    "queue": "emails",
+                    "prohibited": false,
+                    "output": "\n   INFO  All jobs on the [emails] queue that failed more than 24 hours ago have been deleted successfully.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "flush",
+                    "arguments": [
+                        "24",
+                        "emails"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "flush-zero",
+            "runs": [
+                {
+                    "command": "queue:flush",
+                    "ids": null,
+                    "hours": "0",
+                    "queue": "0",
+                    "prohibited": false,
+                    "output": "\n   INFO  All failed jobs deleted successfully.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "flush",
+                    "arguments": [
+                        "0",
+                        "0"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "flush-prohibited",
+            "runs": [
+                {
+                    "command": "queue:flush",
+                    "ids": null,
+                    "hours": null,
+                    "queue": null,
+                    "prohibited": true,
+                    "output": "\n   WARN  This command is prohibited from running in this environment.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": []
+        },
+        {
+            "name": "prune-default",
+            "runs": [
+                {
+                    "command": "queue:prune-failed",
+                    "ids": null,
+                    "hours": "24",
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   INFO  3 entries deleted.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767139200
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "prune-zero",
+            "runs": [
+                {
+                    "command": "queue:prune-failed",
+                    "ids": null,
+                    "hours": "0",
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   INFO  3 entries deleted.  \n\r\n",
+                    "exitCode": 0,
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "prune",
+                    "arguments": [
+                        1767225600
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "prune-unsupported",
+            "runs": [
+                {
+                    "command": "queue:prune-failed",
+                    "ids": null,
+                    "hours": "24",
+                    "queue": null,
+                    "prohibited": false,
+                    "output": "\n   ERROR  The [NullFailedJobProvider] failed job storage driver does not support pruning.  \n\r\n",
+                    "exitCode": 1,
+                    "error": null
+                }
+            ],
+            "calls": []
+        }
+    ]
+}
