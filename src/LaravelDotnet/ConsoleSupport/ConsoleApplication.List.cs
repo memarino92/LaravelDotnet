@@ -85,6 +85,7 @@ public sealed partial class ConsoleApplication
     {
         var description = DescribeRegistry(requestedNamespace, format is "json" or "xml");
         var commands = description.Commands; var namespaces = description.Namespaces;
+        if (format == "rst") return DescribeRstList(description, shortForm);
         if (format == "json")
         {
             var data = new Dictionary<string, object?> { ["application"] = new { name = Name, version = Version }, ["commands"] = commands.Values.Select(command => CommandData(command, false, shortForm)).ToArray() };

@@ -101,13 +101,13 @@ $sample=new class extends \Illuminate\Console\Command {
         ['tags', \Symfony\Component\Console\Input\InputArgument::OPTIONAL | \Symfony\Component\Console\Input\InputArgument::IS_ARRAY, 'Tags', ['one', '日本語'],['red','blue']],
     ]; }
     protected function getOptions() { return [
-        ['path','p',\Symfony\Component\Console\Input\InputOption::VALUE_REQUIRED,'A path','C:\\temp/path',function($input,$suggestions) { $suggestions->suggestPaths()->suggestDirectories()->suggestValue(new \Symfony\Component\Console\Completion\Suggestion('custom/path','A custom path')); return []; }],
+        ['path','p',\Symfony\Component\Console\Input\InputOption::VALUE_REQUIRED,"A path café / 日本語 ©\nsecond line",'C:\\temp/path',function($input,$suggestions) { $suggestions->suggestPaths()->suggestDirectories()->suggestValue(new \Symfony\Component\Console\Completion\Suggestion('custom/path','A custom path')); return []; }],
         ['mode',null,\Symfony\Component\Console\Input\InputOption::VALUE_OPTIONAL,'Mode','fast',['fast','safe']],
         ['feature',null,\Symfony\Component\Console\Input\InputOption::VALUE_NEGATABLE,'Feature',true],
     ]; }
 };
 $application->add($sample);
-foreach (['json','md','xml'] as $format) foreach (['help','list','completion','sample:describe'] as $target) foreach ([false,true] as $hidden) {
+foreach (['json','md','xml','rst'] as $format) foreach (['help','list','completion','sample:describe'] as $target) foreach ([false,true] as $hidden) {
     $parameters=['command_name'=>$target,'--format'=>$format];
     if ($hidden) $parameters['--show-hidden-options']=true;
     $status=$application->call('help',$parameters);
@@ -117,7 +117,7 @@ foreach ([['sample:describe:child','Child',false,[]],['sample:tree','Tree',false
     $application->add((new \Symfony\Component\Console\Command\Command($name))->setDescription($description)->setHidden($hidden)->setAliases($aliases));
 }
 $listExecutions=[];
-foreach ([['txt',null,false,false],['txt',null,true,false],['txt','sample',false,false],['txt','sam',false,false],['txt','sample',true,false],['json','sample',false,false],['json','sample',false,true],['xml','sample',false,false],['xml','sample',false,true],['md','sample',false,false],['md','sample',false,true],['txt','sample:tr',false,false],['txt','秘密',true,false],['txt','missingzz',false,false],['txt','semple',false,false]] as [$format,$namespace,$raw,$short]) {
+foreach ([['txt',null,false,false],['txt',null,true,false],['txt','sample',false,false],['txt','sam',false,false],['txt','sample',true,false],['json','sample',false,false],['json','sample',false,true],['xml','sample',false,false],['xml','sample',false,true],['md','sample',false,false],['md','sample',false,true],['txt','sample:tr',false,false],['txt','秘密',true,false],['txt','missingzz',false,false],['txt','semple',false,false],['rst','sample',false,false],['rst','sample',false,true],['rst',null,false,false],['rst','sample:tr',false,false]] as [$format,$namespace,$raw,$short]) {
     $parameters=['--format'=>$format]; if ($namespace!==null) $parameters['namespace']=$namespace;
     if ($raw) $parameters['--raw']=true; if ($short) $parameters['--short']=true;
     $status=null; $error=null;
@@ -177,5 +177,10 @@ foreach ($completionRequests as $parameters) {
     catch (\Symfony\Component\Console\Exception\ExceptionInterface $failure) { $error=['type'=>class_basename($failure),'message'=>$failure->getMessage()]; }
     $completionExecutions[]=['input'=>$parameters,'status'=>$status,'error'=>$error,'output'=>str_replace("\r\n","\n",$application->output()),'nativeWarnings'=>array_slice($completionWarnings,$warningStart)];
 }
+$asciiInputs=['ASCII only',"café / 日本語 😀",'Привет мир','αβγ Ελληνικά','中文 日本語 한국어','© ® ½ ¼ ¾ → ← ↔','𝕏 № ㎧ ㏞ ㏟',"e\u{0301} a\u{0308} A\u{030A}","x\0y\t\n",'İ ı ß Æ œ Ł ł Œ','emoji 🧑‍💻 🇺🇸 ☃️'];
+foreach ((new \ReflectionClass(\Symfony\Component\String\AbstractUnicodeString::class))->getConstant('TRANSLIT') as $key=>$unused) $asciiInputs[]='x'.$key.'/end';
+foreach (range(0x370,0x52f) as $code) $asciiInputs[]=mb_chr($code,'UTF-8');
+for ($code=128;$code<=0x10ffff;$code+=4093) if ($code<0xd800 || $code>0xdfff) $asciiInputs[]=mb_chr($code,'UTF-8');
+$asciiObservations=array_map(fn($input)=>['input'=>$input,'output'=>(new \Symfony\Component\String\UnicodeString($input))->ascii()->toString()],$asciiInputs);
 restore_error_handler();
-file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions,'completionScripts'=>$completionScripts,'completionInputs'=>$completionInputs,'completionExecutions'=>$completionExecutions],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help,'descriptorHelpExecutions'=>$descriptorHelp,'listExecutions'=>$listExecutions,'completionScripts'=>$completionScripts,'completionInputs'=>$completionInputs,'completionExecutions'=>$completionExecutions,'asciiObservations'=>$asciiObservations],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

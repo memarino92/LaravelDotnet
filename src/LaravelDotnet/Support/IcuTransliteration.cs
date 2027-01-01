@@ -6,7 +6,9 @@ namespace LaravelDotnet.Support;
 internal static class IcuTransliteration
 {
     private static readonly Lazy<Engine> Backend = new(() => new Engine());
+    private static readonly Lazy<Engine> LatinBackend = new(() => new Engine("Any-Latin"));
     internal static string Transform(string value) => Backend.Value.Transform(value);
+    internal static string TransformLatin(string value) => LatinBackend.Value.Transform(value);
 
     private sealed class Engine
     {
@@ -26,7 +28,7 @@ internal static class IcuTransliteration
         private readonly nint data;
         private readonly nint common;
         private readonly nint international;
-        internal Engine()
+        internal Engine(string id = "NFKC; [:Nonspacing Mark:] Remove; NFKC; Any-Latin; Latin-ASCII;")
         {
             var assembly = typeof(IcuTransliteration).Assembly;
             data = Load(assembly, "icudt77.dll", "libicudata.so.77.1", "libicudata.77.1.dylib");
@@ -38,7 +40,6 @@ internal static class IcuTransliteration
             apply = Export<Apply>(international, "utrans_transUChars");
             var open = Export<Open>(international, "utrans_openU");
             var close = Export<Close>(international, "utrans_close");
-            const string id = "NFKC; [:Nonspacing Mark:] Remove; NFKC; Any-Latin; Latin-ASCII;";
             var nativeId = Marshal.StringToHGlobalUni(id);
             try
             {
