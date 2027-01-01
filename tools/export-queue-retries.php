@@ -44,6 +44,12 @@ SqsDoubles::$factories=[
     \Illuminate\Contracts\Events\Dispatcher::class=>fn()=>new RetryEventsDouble,
 ];
 class RetryAssertions {
+    private function canonicalJson($text) {
+        $canonical=function($value)use(&$canonical){if(is_object($value)){$properties=get_object_vars($value);ksort($properties,SORT_STRING);return(object)array_map($canonical,$properties);}return is_array($value)?array_map($canonical,$value):$value;};
+        return json_encode($canonical(json_decode($text,flags:JSON_THROW_ON_ERROR)),JSON_THROW_ON_ERROR);
+    }
+    public function assertJson($actual) { json_decode($actual,flags:JSON_THROW_ON_ERROR);RetryTrace::$assertions[]=['json']; }
+    public function assertJsonStringEqualsJsonString($expected,$actual) { if($this->canonicalJson($expected)!==$this->canonicalJson($actual))throw new \RuntimeException('Original JSON equality assertion failed.');RetryTrace::$assertions[]=['jsonEquals',json_decode($actual,flags:JSON_THROW_ON_ERROR)]; }
     public function assertSame($expected,$actual) { if($expected!==$actual)throw new \RuntimeException('Original assertSame failed.');RetryTrace::$assertions[]=['same',$actual]; }
     public function assertTrue($actual) { if($actual!==true)throw new \RuntimeException('Original assertTrue failed.');RetryTrace::$assertions[]=['true',$actual]; }
     public function assertCount($expected,$actual) { if(count($actual)!==$expected)throw new \RuntimeException('Original assertCount failed.');RetryTrace::$assertions[]=['count',$expected]; }
