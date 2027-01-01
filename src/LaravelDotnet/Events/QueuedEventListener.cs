@@ -15,7 +15,7 @@ public interface IQueuedEventListener
 }
 
 /// <summary>A typed, explicitly registered queue command that resolves its listener in the consuming scope.</summary>
-public sealed class QueuedEventListener<TEvent, TListener> : Queueable, IShouldQueue, IInteractsWithQueue, IQueueMiddlewareProvider, IQueueRuntimeAwareCommand, IQueueFailureCallback, IQueuedEventListener
+public sealed class QueuedEventListener<TEvent, TListener> : Queueable, IShouldQueue, IInteractsWithQueue, IQueueMiddlewareProvider, IQueueRuntimeAwareCommand, IQueueFailureCallback, IQueuedEventListener, IQueueUniqueness
     where TEvent : class where TListener : class, IEventListener<TEvent>
 {
     [NonSerialized] private IServiceProvider? executionServices;
@@ -30,6 +30,10 @@ public sealed class QueuedEventListener<TEvent, TListener> : Queueable, IShouldQ
     public bool CountCrashesAsExceptions { get; set; }
     public bool DeleteWhenMissingModels { get; set; }
     public bool ShouldBeEncrypted { get; set; }
+    public string UniqueId { get; set; } = "";
+    public double? UniqueFor { get; set; }
+    public bool ShouldBeUnique { get; set; }
+    public bool ShouldBeUniqueUntilProcessing { get; set; }
     [JsonIgnore] public QueueJob? Job { get; set; }
     [JsonIgnore] public Type ListenerType => typeof(TListener);
     object IQueuedEventListener.EventObject => Event;
@@ -43,6 +47,7 @@ public sealed class QueuedEventListener<TEvent, TListener> : Queueable, IShouldQ
         return listener;
     }
     public object? Handle() => Resolve().Handle(Event);
+    public object? UniqueVia() => QueuedListenerInvocation.TryInvoke(Resolve(), "UniqueVia", Event, out var store) ? store : null;
     public IEnumerable<object?> GetMiddleware()
     {
         var current = Resolve();

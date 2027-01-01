@@ -1,5 +1,5 @@
 {
-    "reference": "Original optional integration method and selected queue-option unit methods unchanged; container/facade setup adapter, production Dispatcher/CallQueuedListener/QueueFake, original assertions and filtering callbacks execute; no JMac calls in selected methods",
+    "reference": "Original optional integration and selected option/uniqueness unit methods unchanged; production Dispatcher/CallQueuedListener/UniqueLock/QueueFake/queued handler, strict cache/lock boundary expectations; original assertions precede CLR-name normalization and native lock names remain recorded",
     "remainingMethods": [
         "testQueueIsSetByGetConnection",
         "testDelayIsSetByWithDelay",
@@ -8,15 +8,6 @@
         "testQueuePropagateDeduplicationIdMethod",
         "testQueuePropagateDeduplicatorMethodOverDeduplicationIdMethod",
         "testQueuePropagateMiddleware",
-        "testQueuePropagatesShouldBeUnique",
-        "testUniqueListenerNotQueuedWhenLockNotAcquired",
-        "testQueuePropagatesShouldBeUniqueUntilProcessing",
-        "testQueuePropagatesUniqueIdFromMethod",
-        "testUniqueLockKeyUsesListenerClassName",
-        "testUniqueLockIsAcquiredWithListenerClassName",
-        "testUniqueViaUsesListenerCacheRepository",
-        "testUniqueLockIsReleasedOnProcessingWithListenerClassName",
-        "testUniqueUntilProcessingLockIsReleasedBeforeHandling",
         "testQueuePropagatesDebounceOptions",
         "testExplicitListenerDelayTakesPrecedenceOverDebounceDelay",
         "testDebouncedListenerMaxWaitForcesImmediateExecution",
@@ -163,6 +154,97 @@
         {
             "source": "testDispatchesOnQueueDefinedWithEnum",
             "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagatesShouldBeUnique",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testUniqueListenerNotQueuedWhenLockNotAcquired",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagatesShouldBeUniqueUntilProcessing",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testQueuePropagatesUniqueIdFromMethod",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testUniqueLockKeyUsesListenerClassName",
+            "assertions": [
+                [
+                    "same",
+                    "<listener-type>"
+                ],
+                [
+                    "same",
+                    "<listener-lock-key>"
+                ]
+            ],
+            "nativeListenerName": "Illuminate\\Tests\\Events\\TestDispatcherShouldBeUnique",
+            "nativeLockKey": "laravel_unique_job:836397b90c30b9831688ae6b2b0b2404:test-id"
+        },
+        {
+            "source": "testUniqueLockIsAcquiredWithListenerClassName",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testUniqueViaUsesListenerCacheRepository",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testUniqueLockIsReleasedOnProcessingWithListenerClassName",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "testUniqueUntilProcessingLockIsReleasedBeforeHandling",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
                 [
                     "true",
                     true

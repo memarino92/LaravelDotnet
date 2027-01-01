@@ -51,9 +51,9 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
         job.ResolvedJob = command;
         if (command is IInteractsWithQueue aware) aware.Job = job;
         var released = false;
-        var untilProcessing = command is IShouldBeUniqueUntilProcessing;
+        var untilProcessing = QueueUniqueness.UntilProcessing(command);
         bool CanRelease() => job.Attempts <= 1 || command is Queueable { UniqueLockOwner.Length: > 0 };
-        void ReleaseUnique() { if (command is IShouldBeUnique) services.GetRequiredService<IUniqueJobLock>().Release(command); }
+        void ReleaseUnique() { if (QueueUniqueness.IsUnique(command)) services.GetRequiredService<IUniqueJobLock>().Release(command); }
         QueueNext pipeline = async value =>
         {
             if (untilProcessing && CanRelease()) { ReleaseUnique(); released = true; }
@@ -95,7 +95,7 @@ public sealed class CallQueuedHandler(IServiceProvider services, BusDispatcher? 
             job.ResolvedJob = command;
             if (command is IInteractsWithQueue aware) aware.Job = job;
         }
-        if (command is IShouldBeUnique and not IShouldBeUniqueUntilProcessing)
+        if (QueueUniqueness.IsUnique(command) && !QueueUniqueness.UntilProcessing(command))
             services.GetRequiredService<IUniqueJobLock>().Release(command);
         if (command is IBatchable batchable && batchable.Batch(services) is { } batch) batch.RecordFailedJob(uuid ?? job?.Uuid ?? "", error);
         if (command is Queueable chained) chained.InvokeChainCatchCallbacks(error, services);

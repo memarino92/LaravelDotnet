@@ -30,7 +30,7 @@ public class QueuedListenerTests
     public static IEnumerable<object[]> NativeOptionCases()
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "queued-listeners.json")));
-        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) if (row.GetProperty("source").GetString() != "testListenersCanBeQueuedOptionally") yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
+        foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray()) if (row.GetProperty("source").GetString() != "testListenersCanBeQueuedOptionally" && !UniqueQueuedListenerTests.IsReferenceCase(row.GetProperty("source").GetString()!)) yield return [row.GetProperty("source").GetString()!, row.GetRawText()];
     }
     [Theory, MemberData(nameof(NativeOptionCases))]
     public void OriginalQueueOptionAssertionsReplay(string source, string json)
@@ -138,7 +138,7 @@ public class QueuedListenerTests
     [Fact]
     public void UnsupportedLockAndCallbackPoliciesFailBeforeSubmitting()
     {
-        Assert.Throws<NotSupportedException>(() => Observe<UniqueListener>()); Assert.Throws<NotSupportedException>(() => Observe<DebouncedListener>()); Assert.Throws<NotSupportedException>(() => Observe<DeduplicatedListener>());
+        Assert.Throws<NotSupportedException>(() => Observe<DebouncedListener>()); Assert.Throws<NotSupportedException>(() => Observe<DeduplicatedListener>());
     }
 
     public sealed class Message { public int Value { get; set; } public bool HighPriority { get; set; } }

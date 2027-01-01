@@ -31,10 +31,31 @@ Named registrations use `Listen<TListener>("event.name")` with `IEventListener<E
 
 Middleware comes from the consuming listener's `IQueueMiddlewareProvider`, `Middleware(event)` or `Middleware()` method. This allows factories to use current scoped dependencies without persisting those scopes. Middleware wraps the complete asynchronous handler. A public `Failed(event, exception)` method runs on failure and is awaited before the job's failure event; additional parameters must have defaults. It receives a listener resolved in the failure's consuming scope and the restored event.
 
-Unique, debounce and deduplication callback policies are still pending and currently throw before submission. The fixture inventories their native cases, along with remaining mock-based routing/delay and middleware observations. No complete queued-listener parity is claimed.
+Debounce and deduplication callback policies are still pending and currently throw before submission. The fixture inventories their native cases, along with remaining mock-based routing/delay and middleware observations. No complete queued-listener parity is claimed.
+
+## Unique listeners
+
+Implement `IShouldBeUnique` to acquire a listener lease before submission. Duplicate events with the same listener and unique ID are skipped while the lease is held. `IShouldBeUniqueUntilProcessing` releases it immediately before handler dispatch; ordinary unique listeners keep it through execution and release on completion or final failure. A release for retry preserves the ordinary lease.
+
+```csharp
+[UniqueFor(60)]
+public sealed class NotifyOrders : IShouldQueue, IShouldBeUnique, IEventListener<OrderPlaced>
+{
+    public string UniqueId(OrderPlaced message) => message.Id.ToString();
+    public object? Handle(OrderPlaced message) { /* notify */ return null; }
+}
+```
+
+`UniqueId` and `UniqueFor` methods can accept the event or no arguments. Otherwise public properties/fields and the `UniqueFor` attribute supply their values. The key uses Laravel's `laravel_unique_job:` prefix and xxh128 of the listener display name, followed by the normalized ID. It identifies the listener rather than the generic command wrapper.
+
+An optional `UniqueVia(event)` or `UniqueVia()` method returns a `CacheRepository` or `ArrayCacheStore`; null selects the configured default. It resolves in the current producer/consumer scope and is excluded from durable payloads. Register custom repositories in `CacheStoreRegistry` under a stable name so a model-restoration failure can release the recorded lease without reconstructing the listener command. Array cache leases are process-local, following the existing cache/unique-job contract; separate processes do not share those leases automatically.
+
+Owner tokens and uniqueness flags persist with the command. Completion cannot release a replacement owner's lease after the original expires. Older payloads without uniqueness flags retain their non-unique policy even if the listener type changes. Submission errors and rollback of after-commit submissions release the acquired owner; temporary hidden metadata is restored after dispatch. See [unique job locks](unique-job-locks.md) for the underlying lease behavior.
 
 ## Reference verification
 
-The `queued-listeners` fixture runs the original optional-queueing integration method and twelve original `QueuedEventsTest` routing/metadata methods unchanged. Production dispatcher, queued listener and queue fake execute, including original filtering callbacks and assertions. The remaining 21 unit methods are listed in the fixture. CLR tests replay the observations and add scope disposal, durable snapshots, async middleware/failure ordering, named managed execution, clone isolation and delay precedence. Package verification closes a producer and executes its event in a new process with a fresh scope and registry.
+The `queued-listeners` fixture runs the original optional-queueing integration method and 21 original `QueuedEventsTest` unit methods unchanged, including all nine uniqueness methods. Production dispatcher, queued listener, unique lock, queue fake and queued handler execute. Strict cache/lock adapters verify every configured invocation and argument; original assertions run before CLR-name normalization, and native names/keys remain recorded. The remaining 12 unit methods are listed in the fixture.
+
+CLR tests add scope disposal, durable snapshots, async middleware/failure ordering, named managed execution, clone isolation, duplicate suppression, release boundaries, custom stores, missing-model cleanup, owner fencing, legacy flags and rollback. Package verification closes a producer, executes its unique event in a new process with a fresh scope/registry, and verifies that completing the old job preserves a replacement lease.
 
 The `queue-retry-windows` fixture also runs the original queued-listener attribute method unchanged. Eight methods in that class are now replayed; the mail and notification wrapper cases remain pending.
