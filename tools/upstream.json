@@ -3130,6 +3130,16 @@
         "tests/Console/CommandTest.php": "1d7ccca0fee9fa9e23f47435593947e87a12835a48341e309fbb580916c956cf",
         "tests/Console/Concerns/CreatesAnsweredOutputStyles.php": "237a78baaf2b1aae9bb79cd45e4937609fa256ffb981b7a40af4d5365153a9d2"
       }
+    },
+    "console-application": {
+      "reference": true,
+      "referenceFramework": true,
+      "exporter": "export-console-application.php",
+      "files": {
+        "tests/Console/ConsoleApplicationTest.php": "72d4d9c3745b625edfcacd00bc540480bef4fcfd99e1b50c5742a9a72d36be79",
+        "tests/Console/Fixtures/FakeCommandWithInputPrompting.php": "ea26a5fd1d3d525ce836bfba5fc5c516591284ccc52811483a44b0e03c0819b0",
+        "tests/Console/Fixtures/FakeCommandWithArrayInputPrompting.php": "887d924dcf2479ed7453f601bec198c881ba51f86c44f6307a885e23d0ae9f56"
+      }
     }
   }
 }

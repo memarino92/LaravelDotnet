@@ -67,5 +67,26 @@
       "symfony/console/Question/ChoiceQuestion.php": "b9b7c2413d9508c5706b7dd9400f751e33653e2d97a4c930053369526112a3f2",
       "symfony/console/Question/Question.php": "d3bb2aa9863c28e44db02437befeb0766f2ac1a4858a3bdaabd2e1f22e5f26ba"
     }
+  },
+  "console-application": {
+    "testFile": "tests/Console/ConsoleApplicationTest.php",
+    "bootstrapFiles": [
+      "tests/Console/Fixtures/FakeCommandWithInputPrompting.php",
+      "tests/Console/Fixtures/FakeCommandWithArrayInputPrompting.php"
+    ],
+    "files": {
+      "tests/Console/ConsoleApplicationTest.php": "72d4d9c3745b625edfcacd00bc540480bef4fcfd99e1b50c5742a9a72d36be79",
+      "tests/Console/Fixtures/FakeCommandWithInputPrompting.php": "ea26a5fd1d3d525ce836bfba5fc5c516591284ccc52811483a44b0e03c0819b0",
+      "tests/Console/Fixtures/FakeCommandWithArrayInputPrompting.php": "887d924dcf2479ed7453f601bec198c881ba51f86c44f6307a885e23d0ae9f56"
+    },
+    "runtimeFiles": {
+      "laravel/framework/src/Illuminate/Console/Application.php": "93b0139168da8817ffd730513ad4ef625b5cb0c3abd1b4cdfe8bd1a5ed0d9f3c",
+      "laravel/framework/src/Illuminate/Console/ContainerCommandLoader.php": "73a6ab02ed5056dea3607e7227d6d33b3cf302b5874cfd1d17608aa76bc2fdb6",
+      "laravel/framework/src/Illuminate/Console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d",
+      "laravel/framework/src/Illuminate/Console/Concerns/PromptsForMissingInput.php": "8c0c476b208b3491c202d05f706a12d8c34d63d958bbdc53b5cad287fcf2368e",
+      "laravel/framework/src/Illuminate/Foundation/Console/Kernel.php": "f375ca95a332af4ab9d503e805d834249c7a1ff66437ef865d4c7caa36d2f84d",
+      "symfony/console/Application.php": "9b06c1ebeb3d6f837ae66e24f09db192817b749a26fa6716bc199dcc2704b898",
+      "symfony/console/Input/StringInput.php": "cc4375d48d19d63cd51c2b6779909a64afdb244dec492cb49b027069db00646b"
+    }
   }
 }
