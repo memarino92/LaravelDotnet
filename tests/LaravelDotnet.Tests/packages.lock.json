@@ -55,6 +55,19 @@
         "resolved": "17.14.1",
         "contentHash": "pmTrhfFIoplzFVbhVwUquT+77CbGH+h4/3mBpdmIlYtBi9nAB+kKI6dN3A/nV4DFi3wLLx/BlHIPK+MkbQ6Tpg=="
       },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "kKh8j78Ec09QGH5Vp82pHxlPIa6U1svZPpGDdKSLK9/3sj02Ot93CDLGZQe8rX8T0ga8dGmD4cOJM302qwMzxw=="
+      },
+      "Microsoft.Extensions.Logging.Abstractions": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "DBqfxE5p/mFWbrJECJHtSUL5PYVjcdFabCdhiolUiMAUNGAI56m2yxKKcpXvWczgNk0YECquO9lC5kh1T9nzig==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.16"
+        }
+      },
       "Microsoft.TestPlatform.ObjectModel": {
         "type": "Transitive",
         "resolved": "17.14.1",
@@ -73,6 +86,11 @@
         "type": "Transitive",
         "resolved": "13.0.3",
         "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
+      },
+      "RESPite": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "yn9EZ/10lrBOOjLwhwKFSlm1CxHjNhwGSnTk/UyarvY0JL4x863xobl6Cy4ySJejCV9ExA10IWM5e8dPv0choQ=="
       },
       "SQLitePCLRaw.bundle_e_sqlite3": {
         "type": "Transitive",
@@ -160,7 +178,8 @@
           "Markdig": "[1.8.0, )",
           "Microsoft.Data.Sqlite.Core": "[10.0.15, )",
           "PCRE.NET": "[1.4.1, )",
-          "System.IO.Hashing": "[10.0.15, )"
+          "StackExchange.Redis": "[3.6.0, )",
+          "System.IO.Hashing": "[10.0.16, )"
         }
       },
       "AWSSDK.DynamoDBv2": {
@@ -271,11 +290,22 @@
         "resolved": "1.4.1",
         "contentHash": "peMAp7R2R+ze1oDiYSEMEbLxl+pVymfbce7OzZQDIafH2WLoAXsWS3y6EyIma4jUH2Bs4C/pkfpaPF+AwZy5gg=="
       },
+      "StackExchange.Redis": {
+        "type": "CentralTransitive",
+        "requested": "[3.6.0, )",
+        "resolved": "3.6.0",
+        "contentHash": "wq/8v23ec2My8tL9DePEHSXt8/H6yPMAszOwAIx+xPUd9tQ5AOJ4X2+SAy0IdBugIOghNWv1fFrI8DTd6cD78g==",
+        "dependencies": {
+          "Microsoft.Extensions.Logging.Abstractions": "10.0.16",
+          "RESPite": "3.6.0",
+          "System.IO.Hashing": "10.0.16"
+        }
+      },
       "System.IO.Hashing": {
         "type": "CentralTransitive",
-        "requested": "[10.0.15, )",
-        "resolved": "10.0.15",
-        "contentHash": "8dyz8adVemyDILwoEFTCq2NsB6XgqOgVHbnv0XgnttQac76XUR3S5L2qcIkJJqOw97mjQttCTWccyk4DKtfm3Q=="
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "bu1jJucgnXHL1SYdQhNoIc996eWpeq8VibqDpXvd2k31/jpSpBCJHk+ABh78tI0OuUcPtMv0ZX9apZS0h70P8w=="
       }
     }
   }

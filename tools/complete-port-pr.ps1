@@ -4,6 +4,9 @@ param([Parameter(Mandatory)][ValidateRange(1, [int]::MaxValue)][int] $Number)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Push-Location (Join-Path $PSScriptRoot '..')
+. (Join-Path $PSScriptRoot 'redis-test-runtime.ps1')
+$redisRuntime = $null
+$previousRedisEndpoint = $env:LARAVELDOTNET_REDIS_ENDPOINT
 try {
     $originUrl = git remote get-url origin
     $repo = gh repo view $originUrl --json nameWithOwner,defaultBranchRef | ConvertFrom-Json
@@ -29,7 +32,10 @@ try {
         python ./tools/generate-macro-hosts.py --check
         python ./tools/generate-stringable.py --check
         python ./tools/generate-queue-lost-connections.py --check
+        python ./tools/generate-redis-queue-lua.py --check
         dotnet restore --locked-mode
+        $redisRuntime = Start-LaravelRedisTestServer
+        $env:LARAVELDOTNET_REDIS_ENDPOINT = $redisRuntime.Endpoint
         $testResults = Join-Path ([IO.Path]::GetTempPath()) ('laravel-tests-' + [guid]::NewGuid().ToString('N'))
         try {
             $partitions = @(
@@ -101,5 +107,6 @@ try {
     git fetch --prune origin
     Write-Output "PR #$Number merged at $($pr.mergeCommit.oid). Verified $base and cleaned up $branch."
 } finally {
-    Pop-Location
+    try { Stop-LaravelRedisTestServer $redisRuntime }
+    finally { $env:LARAVELDOTNET_REDIS_ENDPOINT = $previousRedisEndpoint; Pop-Location }
 }

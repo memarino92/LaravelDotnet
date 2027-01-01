@@ -1053,6 +1053,16 @@ foreach ($packageName in 'AWSSDK.DynamoDBv2', 'AWSSDK.SQS', 'AWSSDK.Core') {
     if ($awsLicense.type -ne 'expression' -or $awsLicense.InnerText -ne 'Apache-2.0') { throw "Unexpected AWS dependency license: $packageName." }
 }
 Write-Output 'Verified pinned AWS SDK dependencies and Apache license metadata.'
+$redisPin = Get-Content (Join-Path $PSScriptRoot 'redis-reference-runtime.json') -Raw | ConvertFrom-Json
+foreach ($packageName in 'StackExchange.Redis', 'RESPite') {
+    $expectedVersion = $frameworkPackages[$packageName].resolved
+    $library = $assets.libraries["$packageName/$expectedVersion"]
+    if (!$library -or $expectedVersion -ne $redisPin.dotnetClient.version) { throw "The consumer is missing the pinned Redis dependency $packageName." }
+    $metadataPath = Join-Path $PackageDirectory "packages/$($library.path)/$($packageName.ToLowerInvariant()).nuspec"
+    $redisMetadata = ([xml](Get-Content -LiteralPath $metadataPath -Raw)).package.metadata
+    if ($redisMetadata.license.type -ne 'expression' -or $redisMetadata.license.InnerText -ne 'MIT' -or $redisMetadata.repository.commit -ne '6501556e5519b583bd7d4dba134ad94fd23daf73') { throw "Unexpected Redis dependency license/source: $packageName." }
+}
+Write-Output 'Verified pinned Redis client dependencies, source and MIT metadata.'
 
 $runtimeSpec = (Get-Content (Join-Path $PSScriptRoot 'upstream.json') -Raw | ConvertFrom-Json -AsHashtable).dependencies['icu-runtime']
 foreach ($rid in 'win-x64', 'win-arm64', 'linux-x64', 'linux-arm64', 'linux-musl-x64', 'linux-musl-arm64', 'osx-x64', 'osx-arm64') {
