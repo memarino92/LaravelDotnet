@@ -63,7 +63,8 @@ public static class CommandInputBinder
                 for (var offset = 0; offset < names.Length; offset++)
                 {
                     var name = names[offset].ToString();
-                    if (!shortcuts.TryGetValue(name, out var option)) BadOption($"The \"-{name}\" option does not exist.");
+                    shortcuts.TryGetValue(name, out var option);
+                    if (names[offset] > 127 || option is null) BadOption($"The \"-{System.Text.Rune.GetRuneAt(names, offset)}\" option does not exist.");
                     var value = option!.AcceptsValue && offset + 1 < names.Length ? names[(offset + 1)..] : null;
                     Add(option, value, ref index);
                     if (option.AcceptsValue) break;
@@ -84,8 +85,8 @@ public static class CommandInputBinder
                     var command = names.FirstOrDefault() == "command" ? givenArguments["command"] as string : null;
                     if (names.FirstOrDefault() == "command") names.RemoveAt(0);
                     var message = names.Count > 0
-                        ? $"Too many arguments{(string.IsNullOrEmpty(command) ? "" : $" to \"{command}\" command")}, expected arguments \"{string.Join("\" \"", names)}\"."
-                        : string.IsNullOrEmpty(command) ? $"No arguments expected, got \"{token}\"." : $"No arguments expected for \"{command}\" command, got \"{token}\".";
+                        ? $"Too many arguments{(!Arr.Truthy(command) ? "" : $" to \"{command}\" command")}, expected arguments \"{string.Join("\" \"", names)}\"."
+                        : !Arr.Truthy(command) ? $"No arguments expected, got \"{token}\"." : $"No arguments expected for \"{command}\" command, got \"{token}\".";
                     throw new CommandInputException(CommandInputError.UnexpectedArgument, message);
                 }
             }

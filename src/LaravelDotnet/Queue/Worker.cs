@@ -9,10 +9,10 @@ namespace LaravelDotnet.Queue;
 
 public class WorkerOptions
 {
-    public object Backoff { get; set; } = 0;
+    public object? Backoff { get; set; } = 0;
     public double Sleep { get; set; } = 3;
     public int MaxTries { get; set; } = 1;
-    public object Memory { get; set; } = 128;
+    public object? Memory { get; set; } = 128;
     public bool StopWhenEmpty { get; set; }
     public double StopWhenEmptyFor { get; set; }
     public int MaxJobs { get; set; }

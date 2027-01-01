@@ -1,5 +1,5 @@
-using System.Globalization;
 using LaravelDotnet.Support;
+using LaravelDotnet.ConsoleSupport;
 
 namespace LaravelDotnet.Queue;
 
@@ -14,7 +14,13 @@ public sealed class QueueWorkCommandOptions : WorkerOptions
     public bool Verbose { get; set; }
     public bool ListenForSignals { get; set; }
     public int TerminalWidth { get; set; } = 80;
-    public object Delay { get; set; } = 0;
+    public object? Delay { get; set; } = 0;
+
+    public static QueueWorkCommandOptions FromInput(CommandInput input)
+    {
+        ArgumentNullException.ThrowIfNull(input);
+        return FromOptions(input.All());
+    }
 
     public static QueueWorkCommandOptions FromOptions(IReadOnlyDictionary<string, object?> input)
     {
@@ -33,21 +39,23 @@ public sealed class QueueWorkCommandOptions : WorkerOptions
                 case "json": options.Json = Arr.Truthy(value); break;
                 case "quiet" or "silent": options.Quiet = Arr.Truthy(value); break;
                 case "verbose": options.Verbose = Arr.Truthy(value); break;
-                case "backoff": options.Backoff = value ?? 0; break;
-                case "delay": options.Delay = value ?? 0; break;
-                case "memory": options.Memory = value ?? 128; break;
-                case "timeout": options.Timeout = Convert.ToInt32(value, CultureInfo.InvariantCulture); break;
-                case "sleep": options.Sleep = Convert.ToDouble(value, CultureInfo.InvariantCulture); break;
-                case "tries": options.MaxTries = Convert.ToInt32(value, CultureInfo.InvariantCulture); break;
+                case "backoff": options.Backoff = value; break;
+                case "delay": options.Delay = value; break;
+                case "memory": options.Memory = value; break;
+                case "timeout": options.Timeout = Integer(value); break;
+                case "sleep": options.Sleep = Number(value); break;
+                case "tries": options.MaxTries = Integer(value); break;
                 case "force": options.Force = Arr.Truthy(value); break;
                 case "stop-when-empty": options.StopWhenEmpty = Arr.Truthy(value); break;
-                case "max-jobs": options.MaxJobs = Convert.ToInt32(value, CultureInfo.InvariantCulture); break;
-                case "max-time": options.MaxTime = Convert.ToDouble(value, CultureInfo.InvariantCulture); break;
-                case "rest": options.Rest = Convert.ToDouble(value, CultureInfo.InvariantCulture); break;
-                case "stop-when-empty-for": options.StopWhenEmptyFor = Convert.ToDouble(value, CultureInfo.InvariantCulture); break;
+                case "max-jobs": options.MaxJobs = Integer(value); break;
+                case "max-time": options.MaxTime = Number(value); break;
+                case "rest": options.Rest = Number(value); break;
+                case "stop-when-empty-for": options.StopWhenEmptyFor = Number(value); break;
                 default: throw new ArgumentException($"Unknown queue:work option [{raw}].", nameof(input));
             }
         }
         return options;
     }
+    private static int Integer(object? value) => checked((int)(DataNumber.Integer(value, 0, false) ?? 0));
+    private static double Number(object? value) => DataNumber.Float(value, 0, false) ?? 0;
 }

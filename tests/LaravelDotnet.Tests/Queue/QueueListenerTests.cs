@@ -60,7 +60,7 @@ public sealed class QueueListenerTests
     private static void Equal(JsonElement expected, object actual) => Assert.True(JsonNode.DeepEquals(JsonNode.Parse(expected.GetRawText()), JsonSerializer.SerializeToNode(actual)), expected.GetRawText() + "\n" + JsonSerializer.Serialize(actual));
     private sealed class ProbeListener(List<object> trace, bool exceeded) : QueueListener(Environment.CurrentDirectory, "dotnet", ["app.dll"])
     {
-        public override bool MemoryExceeded(object memoryLimit) { trace.Add(new { kind = "memoryExceeded", memory = memoryLimit, result = exceeded }); return exceeded; }
+        public override bool MemoryExceeded(object? memoryLimit) { trace.Add(new { kind = "memoryExceeded", memory = memoryLimit, result = exceeded }); return exceeded; }
         public override void Stop() { trace.Add(new { kind = "stop" }); base.Stop(); }
     }
     private sealed class RecordingProcess(List<object> trace) : IQueueListenerProcess
@@ -76,7 +76,7 @@ public sealed class QueueListenerTests
     private sealed class LoopListener() : QueueListener(Environment.CurrentDirectory, "dotnet")
     {
         public int Runs; public IQueueListenerProcess? First, Last;
-        public override Task RunProcessAsync(IQueueListenerProcess process, object memoryLimit, CancellationToken cancellationToken)
+        public override Task RunProcessAsync(IQueueListenerProcess process, object? memoryLimit, CancellationToken cancellationToken)
         { First ??= process; Last = process; if (++Runs == 2) Stop(); return Task.CompletedTask; }
     }
 }

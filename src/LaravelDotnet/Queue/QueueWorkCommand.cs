@@ -12,6 +12,7 @@ namespace LaravelDotnet.Queue;
 public sealed class QueueWorkCommand(Worker worker, QueueManager manager, EventDispatcher events, CacheRepository cache,
     TimeProvider? clock = null, TimeZoneInfo? outputTimeZone = null, Func<bool>? isDownForMaintenance = null)
 {
+    public const string Signature = "queue:work {connection?} {--name=default} {--queue=} {--daemon} {--once} {--stop-when-empty} {--stop-when-empty-for=0} {--delay=0} {--backoff=0} {--max-jobs=0} {--max-time=0} {--force} {--memory=128} {--sleep=3} {--rest=0} {--timeout=60} {--tries=1} {--json}";
     private readonly TimeProvider time = clock ?? TimeProvider.System;
     private int running;
     public string GetQueue(string connection, QueueWorkCommandOptions options) => Arr.Truthy(options.Queue) ? options.Queue! : manager.DefaultQueue(connection);

@@ -27,8 +27,10 @@ try {
         $runtime = if ($spec.runtime -eq 'python') { $Python } else { $Php }
         $exportArguments = @($scratch.FullName, $generated)
         if ($spec.reference) {
-            $autoload = if ($ReferenceAutoload) { $ReferenceAutoload } else { Join-Path $PSScriptRoot 'reference-validation/vendor/autoload.php' }
-            if (!(Test-Path -LiteralPath $autoload)) { throw 'Install tools/reference-validation dependencies with Composer or pass -ReferenceAutoload.' }
+            $autoload = if ($ReferenceAutoload) { $ReferenceAutoload }
+                elseif ($spec.referenceFramework) { Join-Path $PSScriptRoot 'reference-framework/vendor/autoload.php' }
+                else { Join-Path $PSScriptRoot 'reference-validation/vendor/autoload.php' }
+            if (!(Test-Path -LiteralPath $autoload)) { throw "Install the suite's pinned reference dependencies with Composer or pass -ReferenceAutoload: $autoload" }
             $exportArguments += $autoload
         }
         & $runtime (Join-Path $PSScriptRoot $spec.exporter) @exportArguments

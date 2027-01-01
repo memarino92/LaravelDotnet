@@ -53,6 +53,16 @@ foreach([
     ['shortcut-collision','demo {--q|one} {--q|two}',[]],
     ['argument-after-array','demo {names*} {tail}',['a','b']],
     ['required-after-optional','demo {first?} {second}',['a','b']],
+    ['duplicate-argument','demo {name} {name}',['a','b']],
+    ['equal-options','demo {--q|queue=one} {--q|queue=one}',[]],
+    ['equal-options-different-descriptions','demo {--q|queue=one : First} {--q|queue=one : Second}',[]],
+    ['no-arguments','demo',['extra']],
+    ['command-extra','demo {command} {user}',['run','Taylor','extra']],
+    ['command-no-arguments','demo {command}',['run','extra']],
+    ['zero-command','demo {command}',['0','extra']],
+    ['unicode-shortcut','demo {--é|queue=}',['-é']],
+    ['unknown-emoji-shortcut','demo',['-😀']],
+    ['cluster-emoji-shortcut','demo {--f|force}',['-f😀']],
 ]as[$source,$signature,$tokens]){
     try{
         [, $arguments,$options]=\Illuminate\Console\Parser::parse($signature);
@@ -70,11 +80,21 @@ foreach([
     ['numeric-keys',[2=>'argument'],[5=>'option']],
 ]as[$source,$arguments,$options])$containers[]=inputObservation($source,$arguments,$options);
 $signature=(new \ReflectionClass(\Illuminate\Queue\Console\WorkCommand::class))->getDefaultProperties()['signature'];
+class InputWorker extends \Illuminate\Queue\Worker {
+    public function __construct() {}
+    protected function currentMemoryUsage() { return 100; }
+}
+class InputWorkCommand extends \Illuminate\Queue\Console\WorkCommand {
+    public function workerOptions() { return $this->gatherWorkerOptions(); }
+}
+$worker=new InputWorker;
+$command=new InputWorkCommand($worker,new \Illuminate\Cache\Repository(new \Illuminate\Cache\ArrayStore));
 $workerInputs=[];
-foreach([['--once'],['--once','--memory'],['--once','--memory='],['--once','--timeout'],['--once','--sleep'],['--once','--backoff'],['--once','--delay']]as$tokens){
+foreach([['--once'],['--once','--memory'],['--once','--memory='],['--once','--timeout'],['--once','--sleep'],['--once','--backoff'],['--once','--delay'],['--once','--timeout='],['--once','--sleep='],['--once','--tries'],['--once','--max-jobs'],['--once','--max-time'],['--once','--rest'],['--once','--stop-when-empty-for'],['--once','--memory=not-a-number'],['--once','--memory=12MB']]as$tokens){
     [, $arguments,$options]=\Illuminate\Console\Parser::parse($signature);
     $input=new \Symfony\Component\Console\Input\ArgvInput(['artisan',...$tokens],new \Symfony\Component\Console\Input\InputDefinition([...$arguments,...$options]));
-    $workerInputs[]=['tokens'=>$tokens,'arguments'=>$input->getArguments(),'options'=>$input->getOptions()];
+    $command->setInput($input); $options=$command->workerOptions();
+    $workerInputs[]=['tokens'=>$tokens,'arguments'=>$input->getArguments(),'options'=>$input->getOptions(),'workerOptions'=>get_object_vars($options),'memoryExceeded'=>$worker->memoryExceeded($options->memory)];
 }
 preg_match_all('/public function (test\w+)\(/',file_get_contents($argv[1].'/CommandInputTest.php'),$methods);
-file_put_contents($argv[2],json_encode(['reference'=>'Production Laravel Parser and Symfony InputDefinition/ArgvInput bind tokenized argv for a selected command; only the synthetic program-name token is prepended. Actual CommandInput containers expose argument/option merge, selection and presence semantics. Worker input vectors use the genuine WorkCommand signature. Error categories/messages and PHP numeric-array shapes are preserved. The separate full native console-input suite executes all original shared-data contract methods unchanged. These observations do not emulate binding or data access.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-input','integrationMethods'=>$methods[1],'bindings'=>$bindings,'containers'=>$containers,'workerInputs'=>$workerInputs],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2],json_encode(['reference'=>'Production Laravel Parser and Symfony InputDefinition/ArgvInput bind tokenized argv for a selected command; only the synthetic program-name token is prepended. Actual CommandInput containers expose argument/option merge, selection and presence semantics. Worker input vectors use the genuine WorkCommand signature. Error categories/messages and PHP numeric-array shapes are preserved. The separate full native console-input suite executes all original shared-data contract methods unchanged. These observations do not emulate binding or data access.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-input','integrationMethods'=>$methods[1],'bindings'=>$bindings,'containers'=>$containers,'workerSignature'=>$signature,'workerInputs'=>$workerInputs],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

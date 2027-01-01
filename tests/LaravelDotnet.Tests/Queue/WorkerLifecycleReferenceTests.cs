@@ -59,7 +59,7 @@ public class WorkerLifecycleReferenceTests
     private sealed class Reporter : IQueueExceptionReporter { public void Report(Exception error) { } }
     private sealed class LoopBreaker : Exception { }
     private sealed class Insomniac(IServiceProvider services, QueueManager manager, EventDispatcher events, IQueueExceptionReporter reporter, Clock clock, Func<bool>? maintenance) : Worker(services, manager, events, reporter, clock, maintenance)
-    { public bool StopOnMemoryExceeded; public override bool MemoryExceeded(object memoryLimit) => StopOnMemoryExceeded; public override ValueTask SleepAsync(double seconds, CancellationToken cancellationToken = default) { clock.Now = clock.Now.AddSeconds(seconds); return ValueTask.CompletedTask; } }
+    { public bool StopOnMemoryExceeded; public override bool MemoryExceeded(object? memoryLimit) => StopOnMemoryExceeded; public override ValueTask SleepAsync(double seconds, CancellationToken cancellationToken = default) { clock.Now = clock.Now.AddSeconds(seconds); return ValueTask.CompletedTask; } }
     private sealed class MemoryWorker(IServiceProvider services, QueueManager manager, EventDispatcher events, IQueueExceptionReporter reporter) : Worker(services, manager, events, reporter)
     { protected override double CurrentMemoryUsage() => 512; protected override double AvailableMemoryLimit() => 1024; }
     private sealed class Job(Action<Job>? callback = null) : QueueJob

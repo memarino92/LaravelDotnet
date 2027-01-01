@@ -1,6 +1,6 @@
 # Queue work command port status
 
-`QueueWorkCommand` provides one-job and daemon execution, typed worker options, queue selection, timestamps and text/JSON status output. Applications own their console entry point and argument parser; the general console kernel remains further work.
+`QueueWorkCommand` provides one-job and daemon execution, typed worker options, queue selection, timestamps and text/JSON status output. Applications own their console entry point; the shared [console input binder](console-input-binding.md) parses command tokens, while the general console kernel remains further work.
 
 ```csharp
 using var scope = services.CreateScope();
@@ -14,7 +14,7 @@ return await command.ExecuteAsync(new QueueWorkCommandOptions
 }, Console.Out, stoppingToken);
 ```
 
-`AddLaravelQueues` registers the scoped command. `FromOptions` converts a host's parsed dictionary, accepting keys with or without the `--` prefix. It preserves deprecated delay precedence and daemon compatibility. Once mode returns status zero after one polling iteration; daemon mode returns the worker's stop status. A command invocation owns only its output subscriptions, while failure persistence uses the existing queue failure listener.
+`AddLaravelQueues` registers the scoped command. `FromInput(CommandInputBinder.Bind(QueueWorkCommand.Signature, tokens))` binds selected-command tokens. `FromOptions` converts a host's parsed dictionary, accepting keys with or without the `--` prefix. It preserves deprecated delay precedence and daemon compatibility. Once mode returns status zero after one polling iteration; daemon mode returns the worker's stop status. A command invocation owns only its output subscriptions, while failure persistence uses the existing queue failure listener.
 
 Dedicated Unix daemon hosts can explicitly set `ListenForSignals = true`; the command registers handlers using the exact options supplied to its daemon and disposes them before releasing its output listeners. Windows hosts use `stoppingToken`. See [process signals](worker-signals.md) and [worker timeouts](queue-worker.md) for process lifetime and timeout policy.
 
