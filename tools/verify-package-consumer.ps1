@@ -197,6 +197,9 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         using var registeredQueues = new ServiceCollection().AddLaravelDatabaseQueue(_ => queuedModelsDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1"), table: "registered_jobs").BuildServiceProvider(validateScopes: true);
         using var registeredQueueScope = registeredQueues.CreateScope(); var registeredQueueManager = registeredQueueScope.ServiceProvider.GetRequiredService<QueueManager>();
         var registeredDatabaseQueue = (DatabaseQueue)registeredQueueManager.Connection(); registeredDatabaseQueue.CreateRepository();
+        registeredQueueManager.Pause("database", "emails"); registeredQueueManager.PauseAll(); registeredQueueManager.ResumeAll();
+        if (!registeredQueueManager.IsPaused("database", "emails") || registeredQueueManager.IsPaused("database", "default") || !registeredQueueManager.GetPausedQueues("database", new[] { "default", "emails" }).SequenceEqual(new[] { "emails" })) throw new Exception("Packaged queue pause state lost global/individual isolation.");
+        registeredQueueManager.Resume("database", "emails"); if (registeredQueueManager.IsPaused("database", "emails") || registeredQueueManager.ParseQueue("database:foo:bar") != ("database", "foo:bar")) throw new Exception("Packaged queue resume or parsing failed.");
         registeredQueueScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedDurableCommand { Message = "registered" });
         var registeredJob = registeredDatabaseQueue.Pop() ?? throw new Exception("Packaged registered database queue did not receive bus dispatch.");
         await registeredQueueScope.ServiceProvider.GetRequiredService<CallQueuedHandler>().CallAsync(registeredJob, registeredDatabaseQueue.RestoreCommand(registeredJob));

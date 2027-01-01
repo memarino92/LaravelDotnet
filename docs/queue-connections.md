@@ -31,4 +31,4 @@ Registered database queues receive both database transaction tracking and the ex
 
 The reference fixture executes all eight unchanged QueueManagerTest methods. Native container identity is asserted before normalization to CLR service-provider identity. The payload-hook observation is replayed through a real database payload. Additional CLR tests cover failed/recursive resolution, duration boundaries, scoped caches/defaults, registration order, custom resolvers, multiple databases, failure listener deduplication and missing-model unique cleanup. The packaged consumer verifies bus submission, handling and connection caching through the NuGet package.
 
-Worker daemon lifecycle, pause/resume monitoring and the remaining QueueManager convenience APIs are further port work. Connection and duration test coverage does not establish complete manager/worker parity.
+See [queue pausing](queue-pausing.md) for pause/resume signals and events. Worker daemon lifecycle and remaining QueueManager convenience APIs are further port work. Connection and duration test coverage does not establish complete manager/worker parity.
