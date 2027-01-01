@@ -7,16 +7,20 @@ class SqsArgument {
  public function matches($value){return($this->predicate)($value);}
  public static function type($type){return new self(fn($value)=>match($type){'string'=>is_string($value),'array'=>is_array($value),'callable'=>is_callable($value),default=>$value instanceof $type});}
  public static function satisfies($predicate){return new self($predicate);}
+ public static function none(){return new SqsNoArguments;}
 }
+class SqsNoArguments {}
 class_alias(SqsArgument::class,'JMac\Testing\Matching\Argument');
 class SqsExpectation {
  public ?array $arguments=null;public mixed $result=null;public ?\Closure $resolver=null;public ?int $remaining=1;
+ public ?\Throwable $error=null;
  public function with(...$arguments){$this->arguments=$arguments;return$this;}
  public function returns($value){$this->result=$value;return$this;}
  public function resolves($callback){$this->resolver=$callback;return$this;}
+ public function throws(\Throwable $error){$this->error=$error;return$this;}
  public function times($count){$this->remaining=$count;return$this;}
  public function never(){return$this->times(0);}
- public function matches($arguments){if($this->arguments===null)return true;if(count($this->arguments)!==count($arguments))return false;foreach($this->arguments as$i=>$value)if($value instanceof SqsArgument?!$value->matches($arguments[$i]):$value!==$arguments[$i])return false;return true;}
+ public function matches($arguments){if($this->arguments===null)return true;if(count($this->arguments)===1&&$this->arguments[0] instanceof SqsNoArguments)return$arguments===[];if(count($this->arguments)!==count($arguments))return false;foreach($this->arguments as$i=>$value)if($value instanceof SqsArgument?!$value->matches($arguments[$i]):$value!==$arguments[$i])return false;return true;}
 }
 class SqsReceived {
  private SqsExpectation $matcher;
@@ -32,7 +36,7 @@ trait SqsExpectations {
  public function callsMatching($method,$matcher){return count(array_filter($this->history[$method]??[],fn($args)=>$matcher->matches($args)));}
  protected function boundary($method,$arguments,$fallback=null){
   $this->history[$method][]=$arguments;$matched=false;
-  foreach($this->expectations[$method]??[]as$item){if(!$item->matches($arguments))continue;$matched=true;if($item->remaining===0)continue;if($item->remaining!==null)$item->remaining--;return$item->resolver?($item->resolver)(...$arguments):$item->result;}
+  foreach($this->expectations[$method]??[]as$item){if(!$item->matches($arguments))continue;$matched=true;if($item->remaining===0)continue;if($item->remaining!==null)$item->remaining--;if($item->error)throw$item->error;return$item->resolver?($item->resolver)(...$arguments):$item->result;}
   if($matched||$fallback===null)throw new \RuntimeException('Unexpected native SQS service-boundary call: '.$method);
   return$fallback();
  }
@@ -64,7 +68,8 @@ class SqsEventsDouble extends \Illuminate\Events\Dispatcher {
 }
 class SqsDoubles {
  public static array $created=[];
- public static function for($class,$override=false){$double=match($class){\Illuminate\Container\Container::class=>new SqsContainerDouble,\Illuminate\Database\DatabaseTransactionsManager::class=>new SqsTransactionsDouble,\Illuminate\Contracts\Cache\Repository::class=>new SqsCacheDouble,\Illuminate\Contracts\Cache\Factory::class=>new SqsCacheFactoryDouble,\Illuminate\Contracts\Events\Dispatcher::class=>new SqsEventsDouble,default=>throw new \RuntimeException('Unsupported native SQS boundary type: '.$class)};self::$created[]=$double;return$double;}
+ public static array $factories=[];
+ public static function for($class,$override=false){$double=isset(self::$factories[$class])?(self::$factories[$class])():match($class){\Illuminate\Container\Container::class=>new SqsContainerDouble,\Illuminate\Database\DatabaseTransactionsManager::class=>new SqsTransactionsDouble,\Illuminate\Contracts\Cache\Repository::class=>new SqsCacheDouble,\Illuminate\Contracts\Cache\Factory::class=>new SqsCacheFactoryDouble,\Illuminate\Contracts\Events\Dispatcher::class=>new SqsEventsDouble,default=>throw new \RuntimeException('Unsupported native SQS boundary type: '.$class)};self::$created[]=$double;return$double;}
  public static function verifyAll(){foreach(self::$created as$double)$double->verify();}
 }
 class_alias(SqsDoubles::class,'JMac\Testing\Double');

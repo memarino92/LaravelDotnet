@@ -1,0 +1,3840 @@
+{
+    "reference": "All 32 original QueueRetryCommandTest methods; native command extends only run for input/output observation and the application adapter bypasses environment bootstrap. Configured service boundaries validate original arguments/call counts, assertions run before volatile duration/padding and serialized command normalization. Lazy inputs are never enumerated by the recorder.",
+    "cases": [
+        {
+            "source": "testRetriesSingleJobByPushingItsRawPayload",
+            "runs": [
+                {
+                    "ids": [
+                        "5"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  5 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "5",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "5",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "5",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "5",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        5
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testRetriesSingleJobByPushingItsRawPayloadWithOptions",
+            "runs": [
+                {
+                    "ids": [
+                        "5"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  5 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "5",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "5",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "5",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "getQueueableOptions",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                            "properties": []
+                        },
+                        "default",
+                        {
+                            "payload": {
+                                "uuid": "5",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "5",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        {
+                            "MySpecialOption": "option-1"
+                        }
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        5
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testDisplaysErrorWhenJobIsNotFound",
+            "runs": [
+                {
+                    "ids": [
+                        "123"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n   ERROR  Unable to find failed job with ID [123].  \n\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "123",
+                        null
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Unable to find failed job with ID [123]."
+                ]
+            ]
+        },
+        {
+            "source": "testRetriesAllFailedJobsUsingTheProvidersIds",
+            "runs": [
+                {
+                    "ids": [
+                        "all"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  1 ... <duration> DONE\r\n  2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "ids",
+                    "arguments": []
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "2",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "2",
+                                        "connection": "database",
+                                        "queue": "emails",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "emails",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        2
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Pushing failed queue jobs back onto the queue."
+                ],
+                [
+                    "contains",
+                    "DONE"
+                ]
+            ]
+        },
+        {
+            "source": "testRetriesJobsOnTheSpecifiedQueue",
+            "runs": [
+                {
+                    "ids": [],
+                    "queue": "emails",
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "ids",
+                    "arguments": [
+                        "emails"
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "2",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "2",
+                                        "connection": "database",
+                                        "queue": "emails",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "emails",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        2
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testDisplaysErrorWhenTheSpecifiedQueueHasNoFailedJobs",
+            "runs": [
+                {
+                    "ids": [],
+                    "queue": "emails",
+                    "ranges": [],
+                    "output": "\n   ERROR  Unable to find failed jobs for queue [emails].  \n\r\n   INFO  No retryable jobs found.  \n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "ids",
+                    "arguments": [
+                        "emails"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Unable to find failed jobs for queue [emails]."
+                ],
+                [
+                    "contains",
+                    "No retryable jobs found."
+                ]
+            ]
+        },
+        {
+            "source": "testRetriesJobsWithinTheGivenIdRange",
+            "runs": [
+                {
+                    "ids": [],
+                    "queue": null,
+                    "ranges": [
+                        "1-3"
+                    ],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  1 ... <duration> DONE\r\n  2 ... <duration> DONE\r\n  3 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "2",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        2
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "3",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "3",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "3",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "3",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        3
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testDisplaysInfoWhenThereAreNoJobsToRetry",
+            "runs": [
+                {
+                    "ids": [],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  No retryable jobs found.  \n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [],
+            "assertions": [
+                [
+                    "contains",
+                    "No retryable jobs found."
+                ]
+            ]
+        },
+        {
+            "source": "testItResetsAttemptsCountWhenRetryingAJob",
+            "runs": [
+                {
+                    "ids": [
+                        "1"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                },
+                                                "attempts": 5
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                },
+                                "attempts": 0
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testRefreshesTheRetryUntilTimestampWhenTheJobDefinesRetryUntil",
+            "runs": [
+                {
+                    "ids": [
+                        "1"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil"
+                                                    }
+                                                },
+                                                "retryUntil": 0
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil"
+                                    }
+                                },
+                                "retryUntil": 1234567890
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testRefreshesTheRetryUntilTimestampWhenTheJobDefinesRetryForAttribute",
+            "runs": [
+                {
+                    "ids": [
+                        "1"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute"
+                                                    }
+                                                },
+                                                "retryUntil": 0
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute"
+                                    }
+                                },
+                                "retryUntil": 1767225690
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testPassesQueueableOptionsToTheQueueWhenRetryingASingleJob",
+            "runs": [
+                {
+                    "ids": [
+                        "1"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "1",
+                                        "connection": "sqs",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "sqs"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "sqs"
+                    ]
+                },
+                {
+                    "kind": "getQueueableOptions",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                            "properties": []
+                        },
+                        "default",
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        {
+                            "MySpecialOption": "option-1"
+                        }
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testDispatchesRetryRequestedEventWhenRetryingASingleJob",
+            "runs": [
+                {
+                    "ids": [
+                        "1"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testRetriesCollectionOfJobs",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-2"
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testRetriesALazyCollectionOfJobsAndDoesNotResolveThemAllEagerly",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n  job-3 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\LazyCollection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-2"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-3",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-3",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-3",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-3"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "count",
+                    3
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "source": "testItResetsAttemptsCountWhenRetryingACollectionOfJobs",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                },
+                                                "attempts": 5
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                },
+                                "attempts": 0
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testRefreshesTheRetryUntilTimestampWhenRetryingACollectionOfJobs",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil"
+                                                    }
+                                                },
+                                                "retryUntil": 0
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil"
+                                    }
+                                },
+                                "retryUntil": 1234567890
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testDisplaysErrorWhenTheGivenIdResolvesToAnEmptyCollection",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n   ERROR  Unable to find any failed jobs with ID [batch].  \n\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Pushing failed queue jobs back onto the queue."
+                ],
+                [
+                    "contains",
+                    "Unable to find any failed jobs with ID [batch]."
+                ],
+                [
+                    "notContains",
+                    "No retryable jobs found."
+                ]
+            ]
+        },
+        {
+            "source": "testDisplaysErrorWhenTheGivenIdResolvesToAnEmptyLazyCollection",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n   ERROR  Unable to find any failed jobs with ID [batch].  \n\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\LazyCollection"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "contains",
+                    "Unable to find any failed jobs with ID [batch]."
+                ],
+                [
+                    "notContains",
+                    "No retryable jobs found."
+                ]
+            ]
+        },
+        {
+            "source": "testContinuesRetryingRemainingJobsAfterAJobIsNotFound",
+            "runs": [
+                {
+                    "ids": [
+                        "1",
+                        "2"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n   ERROR  Unable to find failed job with ID [1].  \n\r\n  2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        null
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "2",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        2
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Unable to find failed job with ID [1]."
+                ],
+                [
+                    "contains",
+                    "DONE"
+                ]
+            ]
+        },
+        {
+            "source": "testContinuesRetryingRemainingJobsAfterAnIdResolvesToAnEmptyCollection",
+            "runs": [
+                {
+                    "ids": [
+                        "batch",
+                        "2"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n   ERROR  Unable to find any failed jobs with ID [batch].  \n\r\n  2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "2",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        2
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "contains",
+                    "Unable to find any failed jobs with ID [batch]."
+                ],
+                [
+                    "contains",
+                    "DONE"
+                ]
+            ]
+        },
+        {
+            "source": "testRetriesAMixtureOfSingleJobsAndCollectionsOfJobs",
+            "runs": [
+                {
+                    "ids": [
+                        "batch",
+                        "9"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n  9 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-2"
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "9",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "9",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "9",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "9",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        9
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testForgetsJobsUsingTheCollectionKeyRatherThanTheJobId",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  https://cloud.test/failed-jobs/batch-1:job-1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "https://cloud.test/failed-jobs/batch-1:job-1"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "regex",
+                    "/^  https\\:\\/\\/cloud\\.test\\/failed\\-jobs\\/batch\\-1\\:job\\-1 \\.+/m"
+                ]
+            ]
+        },
+        {
+            "source": "testForgetsJobsUsingTheCollectionKeyWhenTheCollectionIsNotKeyed",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  0 ... <duration> DONE\r\n  1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        0
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testDispatchesRetryRequestedEventForEveryJobInACollection",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-2"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "job-1",
+                        "job-2"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testStopsRetryingWhenAJobInACollectionFailsToBePushed",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> FAIL\r\n",
+                    "error": {
+                        "class": "RuntimeException",
+                        "message": "Unable to push job."
+                    }
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\LazyCollection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    "Unable to push job."
+                ],
+                [
+                    "same",
+                    [
+                        "job-3"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testRetriesRemainingJobsWhenAJobsModelNoLongerExists",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-2"
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testRetriesJobWithoutQueueableOptionsWhenItsModelNoLongerExists",
+            "runs": [
+                {
+                    "ids": [
+                        "1"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "1",
+                        "stdClass"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "1",
+                                        "connection": "sqs",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "sqs"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "sqs"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        1
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testDispatchesTheEventBeforePushingAndForgetsTheJobAfterwards",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "dispatch",
+                        "push",
+                        "forget"
+                    ]
+                ]
+            ]
+        },
+        {
+            "source": "testOutputsAnEntryForEveryJobInACollection",
+            "runs": [
+                {
+                    "ids": [
+                        "batch"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-2"
+                    ]
+                }
+            ],
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ]
+            ]
+        },
+        {
+            "source": "testRetriesCollectionsOfJobsWhenRetryingAllFailedJobs",
+            "runs": [
+                {
+                    "ids": [
+                        "all"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-2 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "ids",
+                    "arguments": []
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch-1",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch-2",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-2",
+                                        "connection": "database",
+                                        "queue": "emails",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-2",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-2",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "emails",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-2"
+                    ]
+                }
+            ],
+            "assertions": []
+        },
+        {
+            "source": "testRetriesTheSameJobTwiceWhenItAppearsInTwoCollections",
+            "runs": [
+                {
+                    "ids": [
+                        "batch-1",
+                        "batch-2"
+                    ],
+                    "queue": null,
+                    "ranges": [],
+                    "output": "\n   INFO  Pushing failed queue jobs back onto the queue.  \n\r\n  job-1 ... <duration> DONE\r\n  job-1 ... <duration> DONE\r\n\r\n",
+                    "error": null
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch-1",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                },
+                {
+                    "kind": "find",
+                    "arguments": [
+                        "batch-2",
+                        "Illuminate\\Support\\Collection"
+                    ]
+                },
+                {
+                    "kind": "event",
+                    "arguments": [
+                        {
+                            "class": "Illuminate\\Queue\\Events\\JobRetryRequested",
+                            "properties": {
+                                "job": {
+                                    "class": "stdClass",
+                                    "properties": {
+                                        "id": "job-1",
+                                        "connection": "database",
+                                        "queue": "default",
+                                        "payload": {
+                                            "payload": {
+                                                "uuid": "job-1",
+                                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                "data": {
+                                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                    "command": {
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "connection",
+                    "arguments": [
+                        "database"
+                    ]
+                },
+                {
+                    "kind": "pushRaw",
+                    "arguments": [
+                        {
+                            "payload": {
+                                "uuid": "job-1",
+                                "displayName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                "data": {
+                                    "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                    "command": {
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                    }
+                                }
+                            }
+                        },
+                        "default",
+                        []
+                    ]
+                },
+                {
+                    "kind": "forget",
+                    "arguments": [
+                        "job-1"
+                    ]
+                }
+            ],
+            "assertions": []
+        }
+    ]
+}
