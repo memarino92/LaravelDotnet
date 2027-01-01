@@ -17,13 +17,13 @@ public interface IServiceAwareQueueCommandSnapshot : IQueueCommandSnapshot { obj
 public interface IQueueCommandSerializer { IQueueCommandSnapshot Capture(object command); }
 
 /// <summary>Captures managed command fields without calling constructors, preserving reference identity.</summary>
-public sealed class QueueCommandSerializer(ModelIdentifierRestorer? modelRestorer = null) : IQueueCommandSerializer
+public sealed class QueueCommandSerializer(ModelIdentifierRestorer? modelRestorer = null, ModelIdentifierSerializer? modelIdentifiers = null) : IQueueCommandSerializer
 {
     public IQueueCommandSnapshot Capture(object command)
     {
         ArgumentNullException.ThrowIfNull(command);
         var identifiers = new Dictionary<FieldInfo, object?>();
-        var converter = new ModelIdentifierSerializer();
+        var converter = modelIdentifiers ?? new ModelIdentifierSerializer();
         var withoutRelations = command.GetType().IsDefined(typeof(WithoutRelationsAttribute), true);
         var template = Copy(command, (field, value) =>
         {

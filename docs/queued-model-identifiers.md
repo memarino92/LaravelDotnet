@@ -22,6 +22,12 @@ Chain snapshots support service-aware restoration. Re-capturing a command retain
 
 ## Reference scope
 
-The pinned fixture runs seven unchanged original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties and custom queueable IDs. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
+The pinned fixture runs nine unchanged original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties, custom queueable IDs and morph maps. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
 
-The fixture explicitly inventories 16 remaining original methods. Morph-map aliases, pivot collection restoration, full native PHP serialization byte layout, model boot/initialization attributes and complete relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
+The fixture explicitly inventories 14 remaining original methods. Pivot collection restoration, full native PHP serialization byte layout, model boot/initialization attributes and complete relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
+
+## Morph-map aliases
+
+Pass an application `MorphMap` as the optional second argument to `AddLaravelQueuedModels(connectionResolver, morphMap)` to enable alias capture. The registered ModelIdentifierSerializer stores MorphAlias beside the CLR class metadata. Restoration resolves aliases through the executing application's map, permitting an alias to map to a replacement model type. Unmapped model types keep their CLR identity. An existing captured alias without a current registration throws a clear InvalidOperationException; it never silently restores the previous CLR type.
+
+Direct users pass the same map to ModelIdentifierSerializer and ModelIdentifierRestorer. ModelIdentifier.GetClass(map) resolves the current mapping. Configuration is application-local rather than Laravel's static ModelIdentifier switch. The native fixture executes both original morph-map tests, including exact PHP serialization assertions, before normalizing their identifier metadata for CLR comparison. Managed command serialization remains its own documented representation.

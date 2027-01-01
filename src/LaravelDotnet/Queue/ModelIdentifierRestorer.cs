@@ -7,14 +7,14 @@ using LaravelDotnet.Support;
 namespace LaravelDotnet.Queue;
 
 /// <summary>Reloads queued model identities through application-owned write connections.</summary>
-public sealed class ModelIdentifierRestorer(Func<string?, DbConnection> connectionResolver)
+public sealed class ModelIdentifierRestorer(Func<string?, DbConnection> connectionResolver, MorphMap? morphMap = null)
 {
     public object? Restore(object? value)
     {
         if (value is not ModelIdentifier identifier) return value;
         var ids = identifier.Id as object?[];
-        if (ids is not null && (identifier.Class is null || ids.Length == 0)) return CreateCollection(identifier.CollectionClass, []);
-        var type = identifier.Class ?? throw new InvalidOperationException("A model identifier requires a model class.");
+        if (ids is not null && (identifier.GetClass(morphMap) is null || ids.Length == 0)) return CreateCollection(identifier.CollectionClass, []);
+        var type = identifier.GetClass(morphMap) ?? throw new InvalidOperationException("A model identifier requires a model class.");
         if (!typeof(Model).IsAssignableFrom(type)) throw new InvalidOperationException("A model identifier must name an Eloquent model.");
         try { return GetType().GetMethod(nameof(RestoreTyped), BindingFlags.Instance | BindingFlags.NonPublic)!.MakeGenericMethod(type).Invoke(this, [identifier]); }
         catch (TargetInvocationException error) when (error.InnerException is not null) { ExceptionDispatchInfo.Capture(error.InnerException).Throw(); throw; }

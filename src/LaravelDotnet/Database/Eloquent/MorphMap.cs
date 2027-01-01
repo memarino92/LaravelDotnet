@@ -52,6 +52,17 @@ public sealed class MorphMap
         return this;
     }
 
+    public string? GetMorphAlias(Type modelType)
+    {
+        ArgumentNullException.ThrowIfNull(modelType);
+        lock (sync) return discriminators.GetValueOrDefault(modelType);
+    }
+    public Type? GetMorphedModel(string alias)
+    {
+        ArgumentNullException.ThrowIfNull(alias);
+        lock (sync) return registrations.GetValueOrDefault(alias)?.ModelType;
+    }
+
     internal Registration Resolve(string discriminator)
     {
         lock (sync) return registrations.TryGetValue(discriminator, out var registration) ? registration

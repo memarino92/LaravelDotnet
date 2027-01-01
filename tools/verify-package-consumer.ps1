@@ -143,9 +143,12 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
     {
         queuedModelsDb.Open();
         using (var setupModels = queuedModelsDb.CreateCommand()) { setupModels.CommandText = "CREATE TABLE packaged_models (id INTEGER PRIMARY KEY, name TEXT); INSERT INTO packaged_models VALUES (1,'current')"; setupModels.ExecuteNonQuery(); }
-        using var modelServices = new ServiceCollection().AddLaravelSyncQueue().AddLaravelQueuedModels((_, _) => queuedModelsDb).BuildServiceProvider(validateScopes: true);
+        var queuedMorphMap = new LaravelDotnet.Database.Eloquent.MorphMap().Register<PackagedQueuedModel>("packaged-model");
+        using var modelServices = new ServiceCollection().AddLaravelSyncQueue().AddLaravelQueuedModels((_, _) => queuedModelsDb, queuedMorphMap).BuildServiceProvider(validateScopes: true);
         using var modelScope = modelServices.CreateScope();
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
+        var queuedIdentifier = (LaravelDotnet.Database.Eloquent.ModelIdentifier)modelScope.ServiceProvider.GetRequiredService<ModelIdentifierSerializer>().Serialize(queuedModel)!;
+        if (queuedIdentifier.MorphAlias != "packaged-model" || queuedIdentifier.GetClass(queuedMorphMap) != typeof(PackagedQueuedModel)) throw new Exception("Packaged model aliases were not configured.");
         modelScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedModelCommand { Model = queuedModel });
         if (PackagedModelCommand.Seen != "current") throw new Exception("Packaged model queue did not reload current database values.");
     }
