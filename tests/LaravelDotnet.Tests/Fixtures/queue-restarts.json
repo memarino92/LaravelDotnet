@@ -1,0 +1,152 @@
+{
+    "reference": "Both original QueueRestartCommandTest integration methods execute unchanged through a Testbench adapter invoking the production RestartCommand with real Cache Repository/ArrayStore and facade. Five native policies observe repeated timestamps, disabled existing signals and false/throwing cache writes.",
+    "cases": [
+        {
+            "source": "testBroadcastsRestartSignal",
+            "runs": [
+                {
+                    "enabled": true,
+                    "timestamp": 1767225600,
+                    "exitCode": 0,
+                    "output": "\n   INFO  Broadcasting queue restart signal.  \n\r\n",
+                    "error": null
+                }
+            ],
+            "writes": [
+                [
+                    "illuminate:queue:restart",
+                    1767225600
+                ]
+            ],
+            "stored": 1767225600
+        },
+        {
+            "source": "testFailsWhenRestartingIsDisabled",
+            "runs": [
+                {
+                    "enabled": false,
+                    "timestamp": 1767225600,
+                    "exitCode": 1,
+                    "output": "\n   ERROR  Queue restarting is currently disabled.  \n\r\n",
+                    "error": null
+                }
+            ],
+            "writes": [],
+            "stored": null
+        }
+    ],
+    "policies": [
+        {
+            "name": "same-second",
+            "runs": [
+                {
+                    "enabled": true,
+                    "timestamp": 1767225600,
+                    "exitCode": 0,
+                    "output": "\n   INFO  Broadcasting queue restart signal.  \n\r\n",
+                    "error": null
+                },
+                {
+                    "enabled": true,
+                    "timestamp": 1767225600,
+                    "exitCode": 0,
+                    "output": "\n   INFO  Broadcasting queue restart signal.  \n\r\n",
+                    "error": null
+                }
+            ],
+            "writes": [
+                [
+                    "illuminate:queue:restart",
+                    1767225600
+                ],
+                [
+                    "illuminate:queue:restart",
+                    1767225600
+                ]
+            ],
+            "stored": 1767225600
+        },
+        {
+            "name": "later-second",
+            "runs": [
+                {
+                    "enabled": true,
+                    "timestamp": 1767225600,
+                    "exitCode": 0,
+                    "output": "\n   INFO  Broadcasting queue restart signal.  \n\r\n",
+                    "error": null
+                },
+                {
+                    "enabled": true,
+                    "timestamp": 1767225601,
+                    "exitCode": 0,
+                    "output": "\n   INFO  Broadcasting queue restart signal.  \n\r\n",
+                    "error": null
+                }
+            ],
+            "writes": [
+                [
+                    "illuminate:queue:restart",
+                    1767225600
+                ],
+                [
+                    "illuminate:queue:restart",
+                    1767225601
+                ]
+            ],
+            "stored": 1767225601
+        },
+        {
+            "name": "disabled-existing",
+            "runs": [
+                {
+                    "enabled": false,
+                    "timestamp": 1767225600,
+                    "exitCode": 1,
+                    "output": "\n   ERROR  Queue restarting is currently disabled.  \n\r\n",
+                    "error": null
+                }
+            ],
+            "writes": [],
+            "stored": 123
+        },
+        {
+            "name": "false-write",
+            "runs": [
+                {
+                    "enabled": true,
+                    "timestamp": 1767225600,
+                    "exitCode": 0,
+                    "output": "\n   INFO  Broadcasting queue restart signal.  \n\r\n",
+                    "error": null
+                }
+            ],
+            "writes": [
+                [
+                    "illuminate:queue:restart",
+                    1767225600
+                ]
+            ],
+            "stored": null
+        },
+        {
+            "name": "write-failure",
+            "runs": [
+                {
+                    "enabled": true,
+                    "timestamp": 1767225600,
+                    "exitCode": null,
+                    "output": "",
+                    "error": "cache unavailable"
+                }
+            ],
+            "writes": [
+                [
+                    "illuminate:queue:restart",
+                    1767225600
+                ]
+            ],
+            "stored": null
+        }
+    ]
+}
