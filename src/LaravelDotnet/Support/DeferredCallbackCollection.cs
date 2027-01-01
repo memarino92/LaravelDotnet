@@ -5,6 +5,7 @@ public sealed class DeferredCallbackCollection(Action<Exception> report)
 {
     private readonly List<(int Index, DeferredCallback Callback)> callbacks = [];
     private int nextIndex;
+    private bool invoking;
     private readonly Action<Exception> report = report ?? throw new ArgumentNullException(nameof(report));
 
     public int Count { get { ForgetDuplicates(); return callbacks.Count; } }
@@ -42,22 +43,28 @@ public sealed class DeferredCallbackCollection(Action<Exception> report)
     public ValueTask InvokeAsync() => InvokeWhenAsync();
     public async ValueTask InvokeWhenAsync(Func<DeferredCallback, bool>? when = null)
     {
+        if (invoking) return;
+        invoking = true;
         when ??= static _ => true;
-        while (callbacks.Count > 0)
+        try
         {
-            ForgetDuplicates();
-            // Snapshot the current pass: additions are drained on the next pass.
-            var pass = callbacks.ToArray();
-            foreach (var (index, callback) in pass)
+            while (callbacks.Count > 0)
             {
-                if (when(callback))
+                ForgetDuplicates();
+                // Snapshot the current pass: additions are drained on the next pass.
+                var pass = callbacks.ToArray();
+                foreach (var (index, callback) in pass)
                 {
-                    try { await callback.InvokeAsync().ConfigureAwait(false); }
-                    catch (Exception error) when (error is not OutOfMemoryException) { report(error); }
+                    if (when(callback))
+                    {
+                        try { await callback.InvokeAsync().ConfigureAwait(false); }
+                        catch (Exception error) when (error is not OutOfMemoryException) { report(error); }
+                    }
+                    callbacks.RemoveAll(item => item.Index == index);
                 }
-                callbacks.RemoveAll(item => item.Index == index);
             }
         }
+        finally { invoking = false; }
     }
 
     private void ForgetDuplicates()

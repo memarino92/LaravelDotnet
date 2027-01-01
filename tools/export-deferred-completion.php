@@ -39,6 +39,7 @@ class DeferredTestHost {
     public function assertTrue($actual) { if($actual!==true)throw new \RuntimeException('Original assertTrue failed.');$this->assertions[]=['true',$actual]; }
     public function assertSame($expected,$actual) { if($expected!==$actual)throw new \RuntimeException('Original assertSame failed.');$this->assertions[]=['same',$actual]; }
 }
+if($deferredQueueReplay??false)return;
 class_alias(DeferredTestHost::class,'Orchestra\Testbench\TestCase');
 require $argv[1].'/DeferredCallbackTest.php';
 $class=\Illuminate\Tests\Integration\Support\DeferredCallbackTest::class;$cases=[];
