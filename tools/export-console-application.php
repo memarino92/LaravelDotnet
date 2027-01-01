@@ -78,4 +78,16 @@ foreach ([['scalar',[]],['scalar',['name'=>'foo']],['scalar',['name'=>null]],['a
     $key=$kind==='scalar' ? 'name' : 'names';
     $prompts[]=['kind'=>$kind,'input'=>$parameters,'prompted'=>$command->prompted,'value'=>$command->argument($key),'options'=>$command->options(),'status'=>$status,'error'=>$error];
 }
-file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute the original scalar/array missing-input fixtures, including no-interaction failures. Other execution and source discovery run in the separate unchanged fourteen-method native suite. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$_SERVER['PHP_SELF']='artisan'; $_SERVER['argv'][0]='artisan';
+$container=new \Illuminate\Foundation\Application; $container['env']='testing';
+$application=new \Illuminate\Console\Application($container,new \Illuminate\Events\Dispatcher($container),'testing');
+$help=[];
+foreach ([false,true] as $raw) {
+    $parameters=['--format'=>'txt','--no-interaction'=>true,'--env'=>'testing']; if ($raw) $parameters['--raw']=true;
+    $status=$application->call('help',$parameters);
+    $text=str_replace("\r\n","\n",$application->output());
+    $empty=$application->output();
+    $line=$application->call('help --format=txt --no-interaction --env=testing'.($raw ? ' --raw' : ''));
+    $help[]=['raw'=>$raw,'status'=>$status,'output'=>$text,'secondFetch'=>$empty,'lineStatus'=>$line,'lineOutput'=>str_replace("\r\n","\n",$application->output())];
+}
+file_put_contents($argv[2],json_encode(['reference'=>'Production application construction, registrations, global definitions/negatable bindings and StringInput raw tokenization are observed. Eight actual application calls execute original missing-input fixtures; real buffered help calls capture named/structured/string equivalence and destructive fetch. Source discovery runs in the separate unchanged fourteen-method native suite. The launcher is fixed to php artisan for portable help observations. CLR application implementation remains in progress.','integrationRunner'=>'tools/test-native-framework.ps1 -Suite console-application','integrationMethods'=>$methods,'defaults'=>$defaults,'registrations'=>$cases,'globalBindings'=>$bindings,'negatablePolicies'=>$policies,'tokenization'=>$tokenization,'promptExecutions'=>$prompts,'helpExecutions'=>$help],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

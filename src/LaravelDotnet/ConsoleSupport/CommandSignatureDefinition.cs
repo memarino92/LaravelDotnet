@@ -36,7 +36,7 @@ public sealed class CommandArgumentDefinition
 public sealed class CommandOptionDefinition
 {
     private readonly object? defaultValue;
-    public CommandOptionDefinition(string name, string? shortcut = null, bool acceptsValue = false, bool array = false, string description = "", object? value = null, bool valueRequired = false, bool negatable = false)
+    public CommandOptionDefinition(string name, string? shortcut = null, bool acceptsValue = false, bool array = false, string description = "", object? value = null, bool valueRequired = false, bool negatable = false, bool hidden = false)
     {
         ArgumentNullException.ThrowIfNull(name);
         if (name.StartsWith("--", StringComparison.Ordinal)) name = name[2..];
@@ -48,6 +48,7 @@ public sealed class CommandOptionDefinition
             if (shortcut.Length == 0) throw new ArgumentException("An option shortcut cannot be empty.");
         }
         Name = name; Shortcut = shortcut; AcceptsValue = acceptsValue || valueRequired; IsArray = array; Description = description; IsValueRequired = valueRequired; IsNegatable = negatable;
+        IsHidden = hidden;
         if (array && !AcceptsValue) throw new ArgumentException("Impossible to have an option mode VALUE_IS_ARRAY if the option does not accept a value.");
         if (negatable && AcceptsValue) throw new ArgumentException("Impossible to have an option mode VALUE_NEGATABLE if the option also accepts a value.");
         if (negatable && value is not null and not bool) throw new InvalidOperationException("A default value for a negatable option must be a boolean or null.");
@@ -61,6 +62,7 @@ public sealed class CommandOptionDefinition
     public bool IsValueOptional => AcceptsValue && !IsValueRequired;
     public bool IsArray { get; }
     public bool IsNegatable { get; }
+    public bool IsHidden { get; }
     public string Description { get; }
     public object? DefaultValue => CommandDefinitionDefaults.Snapshot(defaultValue, IsArray, "option");
 }

@@ -62,12 +62,19 @@ public partial class Command : IConsoleCommand
     protected virtual ValueTask<int> HandleAsync(CancellationToken cancellationToken) => throw new InvalidOperationException("The command does not define a handler.");
 
     public ValueTask<int> CallAsync<T>(IEnumerable<string>? tokens = null, CancellationToken cancellationToken = default) where T : Command =>
-        ActiveRunner().RunAsync<T>(tokens ?? [], output, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
+        ActiveRunner().ForCaller(input).RunAsync<T>(tokens ?? [], output, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
     public ValueTask<int> CallSilentAsync<T>(IEnumerable<string>? tokens = null, CancellationToken cancellationToken = default) where T : Command =>
-        ActiveRunner().RunAsync<T>(tokens ?? [], TextWriter.Null, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
+        ActiveRunner().ForCaller(input).RunAsync<T>(tokens ?? [], TextWriter.Null, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
     public ValueTask<int> CallValuesAsync<T>(IReadOnlyDictionary<string, object?> values, bool silent = false, CancellationToken cancellationToken = default) where T : Command =>
-        ActiveRunner().RunValuesAsync<T>(values, silent ? TextWriter.Null : output, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
+        ActiveRunner().ForCaller(input).RunValuesAsync<T>(values, silent ? TextWriter.Null : output, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken);
     private CommandRunner ActiveRunner() => runner ?? throw new InvalidOperationException("Calling another command requires an active command runner.");
+
+    public ValueTask<int> CallAsync(string name, IReadOnlyDictionary<string, object?>? values = null, bool silent = false, CancellationToken cancellationToken = default)
+    {
+        ActiveRunner();
+        var application = Application ?? throw new InvalidOperationException("Named command calls require a console application.");
+        return application.CallNestedAsync(name, values ?? new Dictionary<string, object?>(), silent ? TextWriter.Null : output, reader, cancellationToken.CanBeCanceled ? cancellationToken : invocationToken, input);
+    }
 
     internal async ValueTask<int> ExecuteAsync(CommandInput values, CommandRunner commandRunner, TextWriter writer, TextReader inputReader, CancellationToken cancellationToken)
     {
@@ -75,6 +82,7 @@ public partial class Command : IConsoleCommand
         try
         {
             SetInput(values); SetOutput(writer); SetReader(inputReader); runner = commandRunner; invocationToken = cancellationToken;
+            Application = commandRunner.Application; Services = commandRunner.Services;
             cancellationToken.ThrowIfCancellationRequested();
             await CompleteMissingArgumentsAsync(cancellationToken).ConfigureAwait(false);
             CommandInputBinder.Validate(input, Definition);

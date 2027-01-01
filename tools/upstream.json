@@ -276,7 +276,11 @@
         "Question/ChoiceQuestion.php": "b9b7c2413d9508c5706b7dd9400f751e33653e2d97a4c930053369526112a3f2",
         "Question/Question.php": "d3bb2aa9863c28e44db02437befeb0766f2ac1a4858a3bdaabd2e1f22e5f26ba",
         "LICENSE": "18da7e490d2aa77197a0619b25bcc771a0110132a9d76071665718d3295e73cb",
-        "Input/StringInput.php": "cc4375d48d19d63cd51c2b6779909a64afdb244dec492cb49b027069db00646b"
+        "Input/StringInput.php": "cc4375d48d19d63cd51c2b6779909a64afdb244dec492cb49b027069db00646b",
+        "Command/HelpCommand.php": "6855b70946436614aa4c333f77333982cab442d6709d4d90152e9e96686e99dc",
+        "Descriptor/TextDescriptor.php": "755c08680120509c88bcbdce469a5cd44765a4f15036abe66914a12b37e2877c",
+        "Helper/DescriptorHelper.php": "be7c0087f4b019952b39b43437deeba76b1f217cf28dcb252a35631ac3cf22c2",
+        "Helper/CommandInvocation.php": "46630c08c869cbdbc4b0c9d7efd402f937e5f6342157746a9daf40ae32307302"
       }
     }
   },

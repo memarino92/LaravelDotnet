@@ -14,13 +14,14 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
     private readonly IServiceProvider services;
     private readonly Dictionary<string, Registration> registrations = new(StringComparer.Ordinal);
     private readonly List<object> owned = [];
+    private readonly Dictionary<Type, string> typeNames = [];
     private bool disposed;
 
     public ConsoleApplication(IServiceProvider services, EventDispatcher? events = null, string version = "1.0.0")
     {
         ArgumentNullException.ThrowIfNull(services);
         this.services = services; Version = version;
-        foreach (var name in new[] { "help", "list", "_complete", "completion" }) Add(new DefaultCommand(name));
+        foreach (var name in new[] { "help", "list", "_complete", "completion" }) Add(new DefaultCommand(this, name));
         events?.DispatchEvent(new ConsoleApplicationStarting(this));
     }
 
@@ -42,6 +43,7 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
     {
         ObjectDisposedException.ThrowIf(disposed, this); ArgumentNullException.ThrowIfNull(command);
         Register(command.Definition.Name, command.Aliases, new Registration(() => command));
+        typeNames[command.GetType()] = command.Definition.Name;
         Attach(command); return command;
     }
 
@@ -56,7 +58,7 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
         {
             var name = CommandSignatureParser.Parse(attribute.Signature).Name;
             var aliases = type.GetCustomAttribute<AliasesAttribute>(false)?.Aliases ?? attribute.Aliases ?? [];
-            Register(name, aliases, new Registration(() => Create(type))); return null;
+            Register(name, aliases, new Registration(() => Create(type))); typeNames[type] = name; return null;
         }
         return Add(Create(type));
     }
@@ -78,7 +80,7 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
         foreach (var type in types.Where(type => typeof(Command).IsAssignableFrom(type) && type != typeof(Command) && !type.IsAbstract && !type.ContainsGenericParameters)) Resolve(type);
         return this;
     }
-    public ConsoleApplication Discover(Assembly assembly) => Discover(assembly.GetTypes());
+    public ConsoleApplication Discover(Assembly assembly, string? namespacePrefix = null) => Discover(assembly.GetTypes().Where(type => namespacePrefix is null || type.Namespace == namespacePrefix || (type.Namespace?.StartsWith(namespacePrefix + ".", StringComparison.Ordinal) ?? false)));
 
     private void Register(string name, IEnumerable<string> aliases, Registration registration)
     {
@@ -120,5 +122,4 @@ public sealed partial class ConsoleApplication : IAsyncDisposable, IDisposable
         private IConsoleCommand? value;
         public IConsoleCommand Get() { lock (gate) return value ??= factory(); }
     }
-    private sealed class DefaultCommand(string name) : Command(name);
 }
