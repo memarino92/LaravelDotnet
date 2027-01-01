@@ -1,14 +1,10 @@
 {
     "reference": "Original database queue inspection tests with native SQLite",
     "remainingMethods": [
-        "testCustomPayloadIsExposedOnInspectedJob",
-        "testJobPayloadIsAvailableOnEvents",
         "testPushProperlyPushesJobOntoDatabase",
-        "testDelayedPushProperlyPushesJobOntoDatabase",
         "testPushIncludesBatchIdInPayloadForBatchableJob",
         "testPushUsesPropertiesDeclaredOnChildClassOverInheritedAttributes",
         "testPushStillUsesAttributesDeclaredOnSameClassOverDefaultProperties",
-        "testBulkBatchPushesOntoDatabase",
         "testDelayAttributeIsRespectedWhenBulkPushing",
         "testBulkDefersAfterCommitJobsUntilTheTransactionCommits"
     ],
@@ -102,6 +98,154 @@
                 [
                     "null",
                     true
+                ]
+            ]
+        },
+        {
+            "source": "testCustomPayloadIsExposedOnInspectedJob",
+            "assertions": [
+                [
+                    "same",
+                    {
+                        "tenant": "acme"
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testJobPayloadIsAvailableOnEvents",
+            "assertions": [
+                [
+                    "array",
+                    true
+                ],
+                [
+                    "same",
+                    "expected-job-uuid"
+                ],
+                [
+                    "array",
+                    true
+                ],
+                [
+                    "same",
+                    "expected-job-uuid"
+                ]
+            ]
+        },
+        {
+            "source": "testDelayedPushProperlyPushesJobOntoDatabase",
+            "assertions": [
+                [
+                    "same",
+                    "default"
+                ],
+                [
+                    "same",
+                    "foo"
+                ],
+                [
+                    "same",
+                    [
+                        "data"
+                    ]
+                ],
+                [
+                    "same",
+                    10
+                ],
+                [
+                    "equal",
+                    0
+                ],
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "equal",
+                    1767225610
+                ]
+            ]
+        },
+        {
+            "source": "testBulkBatchPushesOntoDatabase",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "same",
+                    "queue"
+                ],
+                [
+                    "same",
+                    "uuid-1"
+                ],
+                [
+                    "same",
+                    "foo"
+                ],
+                [
+                    "same",
+                    [
+                        "data"
+                    ]
+                ],
+                [
+                    "equal",
+                    0
+                ],
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "equal",
+                    1767225600
+                ],
+                [
+                    "equal",
+                    1767225600
+                ],
+                [
+                    "same",
+                    "queue"
+                ],
+                [
+                    "same",
+                    "uuid-2"
+                ],
+                [
+                    "same",
+                    "bar"
+                ],
+                [
+                    "same",
+                    [
+                        "data"
+                    ]
+                ],
+                [
+                    "equal",
+                    0
+                ],
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "equal",
+                    1767225600
+                ],
+                [
+                    "equal",
+                    1767225600
                 ]
             ]
         },

@@ -161,6 +161,8 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         if (reservedDatabaseJob.Attempts != 1 || reservedDatabaseJob.Uuid != "package-job" || databaseQueue.Pop() != null) throw new Exception("Packaged database queue reservation metadata failed.");
         reservedDatabaseJob.Release(); var releasedDatabaseJob = databaseQueue.Pop() ?? throw new Exception("Packaged database queue release failed.");
         if (releasedDatabaseJob.Attempts != 2 || releasedDatabaseJob.RawBody != reservedDatabaseJob.RawBody) throw new Exception("Packaged database queue release lost metadata."); releasedDatabaseJob.Delete();
+        databaseQueue.Push("PackagedHandler@Send", new { value = 42 }, "emails"); var namedDatabaseJob = databaseQueue.Pop("emails") ?? throw new Exception("Packaged named handler submission failed.");
+        if (namedDatabaseJob.Payload["job"] as string != "PackagedHandler@Send") throw new Exception("Packaged named handler payload failed."); namedDatabaseJob.Delete();
         var failedId = failedJobs.Log("sync", "sync", "{\"uuid\":\"packaged-failure\"}", new InvalidOperationException("package failure"));
         if (!Equals(failedId, "packaged-failure") || failedJobs.Find(failedId)?.Queue != "sync" || failedJobs.Count() != 1 || !failedJobs.Forget(failedId) || failedJobs.Count() != 0) throw new Exception("Packaged failed-job storage lost UUID persistence or deletion.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");

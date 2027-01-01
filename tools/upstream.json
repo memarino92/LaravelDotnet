@@ -2246,7 +2246,10 @@
         "illuminate/queue/Jobs/InspectedJob.php": "f7dcfbfc68dcbea5f70793352f90a3d05676fdcefb0b5eb4951e34e820d89ba6",
         "illuminate/queue/Jobs/DatabaseJob.php": "8a4fc764b1b7ee69721e03876d67996ccc1d9ad5837a73e05ae3e6d9e1afb394",
         "illuminate/queue/Jobs/DatabaseJobRecord.php": "114725953f8c311f6cb641d051457773090ee0355ad116f14ed32d04174b2a78",
-        "illuminate/database/ConcurrencyErrorDetector.php": "d2e8b04b6d87b880c13aa6ba3d04dedd38316a91cc321d0c2b55239c79272921"
+        "illuminate/database/ConcurrencyErrorDetector.php": "d2e8b04b6d87b880c13aa6ba3d04dedd38316a91cc321d0c2b55239c79272921",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/Events/JobQueueing.php": "5384243b994b564711861688d1aa9129e71bb08d3fb14c4287c3142faaa86110",
+        "illuminate/queue/Events/JobQueued.php": "2042d9814730e7ca52701861df3cd2e188c38a3e416d83c9e44f52667afdae77"
       }
     }
   }

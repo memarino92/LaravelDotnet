@@ -7,6 +7,7 @@ namespace LaravelDotnet.Tests.Database;
 internal sealed class CountingDbConnection(DbConnection inner) : DbConnection
 {
     public int ReaderCount { get; private set; }
+    public int InsertCount { get; private set; }
     [AllowNull] public override string ConnectionString { get => inner.ConnectionString; set => inner.ConnectionString = value; }
     public override string Database => inner.Database;
     public override string DataSource => inner.DataSource;
@@ -29,7 +30,7 @@ internal sealed class CountingDbConnection(DbConnection inner) : DbConnection
         protected override DbTransaction? DbTransaction { get => inner.Transaction; set => inner.Transaction = value; }
         protected override DbParameterCollection DbParameterCollection => inner.Parameters;
         public override void Cancel() => inner.Cancel();
-        public override int ExecuteNonQuery() => inner.ExecuteNonQuery();
+        public override int ExecuteNonQuery() { if (CommandText.TrimStart().StartsWith("insert", StringComparison.OrdinalIgnoreCase)) owner.InsertCount++; return inner.ExecuteNonQuery(); }
         public override object? ExecuteScalar() => inner.ExecuteScalar();
         public override void Prepare() => inner.Prepare();
         protected override DbParameter CreateDbParameter() => inner.CreateParameter();
