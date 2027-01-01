@@ -14,7 +14,11 @@ Explicit `Dispatch` and `Dispose` share exactly-once submission state, including
 
 `OnConnection`, `OnQueue`, `OnGroup`, `WithDeduplicator`, `AllOnConnection`, `AllOnQueue`, `WithDelay`, `WithoutDelay`, `AfterCommit`, `BeforeCommit` and `Chain` forward to the job and return the builder. `GetJob` returns the same command. `Invoke(method, arguments)` forwards arbitrary public methods and unwraps invocation exceptions. A `dynamic` builder supports the same forwarding. Existing `When` and `Unless` extensions configure conditionally.
 
-`AfterResponse()` queues synchronous dispatch with `IBatchTermination`; call the default scoped `BatchTermination.Terminate()` from the host after the response. This is explicit host integration. It registers no timer. `AfterResponse(false)` restores immediate submission.
+`AfterResponse()` registers synchronous dispatch with `IBatchTermination`. The HTTP `UseLaravelDeferredCallbacks()` middleware now drains the default scoped `BatchTermination` after deferred response callbacks. Custom hosts can call `HttpApplicationTermination.TerminateAsync(statusCode)` for the full lifecycle or `BatchTermination.Terminate()` for application callbacks alone. `AfterResponse(false)` restores immediate submission. No timer or process is created.
+
+`BusDispatcher.DispatchAfterResponse(command, handler: null)` exposes the same dispatch boundary directly, including awaited async command results. Ordinary command exceptions are reported through `IQueueExceptionReporter`, or the bus logger when no queue reporter is registered, and later termination callbacks continue. Fatal allocation errors and reporter failures propagate. Generic application termination callbacks retain their own exception behavior; this rescue policy belongs to after-response commands.
+
+`WithoutDispatchingAfterResponses()` executes subsequent after-response submissions immediately under the same reporting policy; `WithDispatchingAfterResponses()` enables deferred submission again. These methods return the dispatcher. Already registered work retains its original handler. As in Laravel, the disabled path ignores an explicit handler and uses normal synchronous resolution.
 
 `IPreparesForDispatch.PrepareForDispatch` runs before unique acquisition. Only a boolean false suppresses dispatch. Unique jobs acquire an owner-aware lease; duplicates emit `UniqueJobSkipped` when an event dispatcher is registered. Submission errors release the acquired lease and propagate the original exception. See [unique locks](unique-job-locks.md).
 

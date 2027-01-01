@@ -23,6 +23,7 @@ public static class BusServiceCollectionExtensions
     public static IServiceCollection AddLaravelBus(this IServiceCollection services, Action<BusOptions>? configure = null)
     {
         services.AddOptions<BusOptions>();
+        services.AddLogging();
         services.TryAddSingleton<QueueDeduplicatorRegistry>();
         services.TryAddSingleton<IQueueDeduplicatorRegistry>(provider => provider.GetRequiredService<QueueDeduplicatorRegistry>());
         services.TryAddSingleton<ChainCatchCallbackRegistry>();

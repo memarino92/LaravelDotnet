@@ -1,0 +1,114 @@
+{
+    "reference": "Pinned production HTTP Kernel::terminate, Application termination callbacks and Bus Dispatcher::dispatchAfterResponse observations; application/kernel constructors bypass environment bootstrap, no original test methods claimed.",
+    "cases": [
+        {
+            "name": "success",
+            "before": [],
+            "trace": [
+                "terminating",
+                "deferred",
+                "always",
+                "after-response",
+                "application"
+            ],
+            "remainingDeferred": 0
+        },
+        {
+            "name": "failure-response",
+            "before": [],
+            "trace": [
+                "terminating",
+                "always",
+                "after-response",
+                "application"
+            ],
+            "remainingDeferred": 0
+        },
+        {
+            "name": "failing-job",
+            "before": [],
+            "trace": [
+                "terminating",
+                "deferred",
+                "always",
+                "after-response",
+                "reported: after-response failed",
+                "application"
+            ],
+            "remainingDeferred": 0
+        },
+        {
+            "name": "nested-termination",
+            "before": [],
+            "trace": [
+                "terminating",
+                "deferred",
+                "always",
+                "after-response",
+                "application",
+                "nested-application"
+            ],
+            "remainingDeferred": 0
+        },
+        {
+            "name": "late-defer",
+            "before": [],
+            "trace": [
+                "terminating",
+                "deferred",
+                "always",
+                "after-response",
+                "application"
+            ],
+            "remainingDeferred": 1
+        }
+    ],
+    "dispatchPolicies": [
+        {
+            "name": "disabled",
+            "before": [
+                "default"
+            ],
+            "trace": [
+                "default"
+            ]
+        },
+        {
+            "name": "disabled-failure",
+            "before": [
+                "default",
+                "reported: after-response failed"
+            ],
+            "trace": [
+                "default",
+                "reported: after-response failed"
+            ]
+        },
+        {
+            "name": "reenabled",
+            "before": [
+                "default"
+            ],
+            "trace": [
+                "default",
+                "second"
+            ]
+        },
+        {
+            "name": "explicit-handler",
+            "before": [],
+            "trace": [
+                "explicit-handler"
+            ]
+        },
+        {
+            "name": "disabled-handler",
+            "before": [
+                "default"
+            ],
+            "trace": [
+                "default"
+            ]
+        }
+    ]
+}

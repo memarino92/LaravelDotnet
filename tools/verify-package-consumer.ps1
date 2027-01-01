@@ -65,6 +65,12 @@ if (args.Length == 0)
     if (deferredScope.ServiceProvider.GetRequiredService<BusDispatcher>().Dispatch(new PackagedDeferredCommand()) is not DeferredCallback || deferredTrace.Contains("queued")) throw new Exception("The packaged deferred queue executed before completion or lost callback controls.");
     await deferredScope.ServiceProvider.GetRequiredService<DeferredCallbackCompletion>().AfterResponseAsync(200);
     if (!deferredTrace.SequenceEqual(new[] { "parent", "nested", "queued" })) throw new Exception("The packaged deferred queue lost completion execution.");
+    deferredScope.ServiceProvider.GetRequiredService<EventDispatcher>().Listen<Terminating>(_ => deferredTrace.Add("terminating"));
+    deferred.Defer(() => deferredTrace.Add("request-deferred"));
+    deferredScope.ServiceProvider.GetRequiredService<BusDispatcher>().Pending(new PackagedAfterResponseCommand()).AfterResponse().Dispatch();
+    deferredScope.ServiceProvider.GetRequiredService<BatchTermination>().Register(() => deferredTrace.Add("application"));
+    await deferredScope.ServiceProvider.GetRequiredService<HttpApplicationTermination>().TerminateAsync(200);
+    if (!deferredTrace.SequenceEqual(new[] { "parent", "nested", "queued", "terminating", "request-deferred", "after-response", "application" })) throw new Exception("Packaged HTTP termination lost event, deferred callback or after-response dispatch order.");
     var credentialStore = new LaravelDotnet.Cache.CacheRepository(new LaravelDotnet.Cache.ArrayCacheStore()); var credentialSource = new PackagedCredentialProvider();
     var credentialConnector = SqsConnector.ForRepositories(_ => credentialStore, (_, _) => Task.FromResult<Amazon.Runtime.AWSCredentials>(credentialSource));
     var credentialSelection = credentialConnector.ResolveCredentials(new SqsCredentialOptions { CacheEnabled = true, Region = "us-east-1" }) ?? throw new Exception("A packaged cached provider was not selected.");
@@ -832,6 +838,7 @@ sealed class PackagedListenerScope { public string Id { get; } = Guid.NewGuid().
 sealed class PackagedDiscardedCommand(Stream resource) : IShouldQueue { public Stream Resource { get; } = resource; public bool ShouldBeEncrypted => throw new Exception("A discarded command option was read."); public void Handle() => throw new Exception("A discarded command executed."); }
 sealed class PackagedSqsTrace { public string? Value; }
 sealed class PackagedDeferredCommand : IShouldQueue { public void Handle(List<string> trace) => trace.Add("queued"); }
+sealed class PackagedAfterResponseCommand : Queueable, IShouldQueue { public void Handle(List<string> trace) => trace.Add("after-response"); }
 sealed class PackagedCredentialProvider : Amazon.Runtime.AWSCredentials
 {
     public int Calls;

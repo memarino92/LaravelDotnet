@@ -71,12 +71,7 @@ public sealed partial class PendingDispatch(IServiceProvider services, Queueable
             var bus = services.GetRequiredService<BusDispatcher>();
             if (AfterResponseEnabled)
             {
-                var captured = context?.CaptureHidden();
-                services.GetRequiredService<IBatchTermination>().Register(() =>
-                {
-                    if (context is null) bus.DispatchSync(job);
-                    else context.Run(captured!, () => bus.DispatchSync(job));
-                });
+                bus.DispatchAfterResponse(job);
                 return null;
             }
             result = bus.Dispatch(job);
