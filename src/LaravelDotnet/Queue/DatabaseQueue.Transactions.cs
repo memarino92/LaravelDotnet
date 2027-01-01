@@ -37,7 +37,7 @@ public partial class DatabaseQueue
     {
         var uniqueOwner = command is Queueable options ? options.UniqueLockOwner : null;
         var debounceOwner = command is Queueable debounced ? debounced.DebounceOwner : null;
-        var unique = command is IShouldBeUnique && uniqueOwner != "" ? services?.GetRequiredService<IUniqueJobLock>() ?? throw new InvalidOperationException("Deferred unique jobs require queue services with IUniqueJobLock.") : null;
+        var unique = QueueUniqueness.IsUnique(command) && uniqueOwner != "" ? services?.GetRequiredService<IUniqueJobLock>() ?? throw new InvalidOperationException("Deferred unique jobs require queue services with IUniqueJobLock.") : null;
         var debounce = Arr.Truthy(debounceOwner) ? services?.GetRequiredService<LaravelDotnet.Bus.DebounceLock>() ?? throw new InvalidOperationException("Deferred debounced jobs require queue services with DebounceLock.") : null;
         if (unique is null && debounce is null) return null;
         return () =>

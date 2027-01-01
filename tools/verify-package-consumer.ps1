@@ -99,8 +99,11 @@ if (args.Length == 2 && args[0] == "--read-queued-listener")
     using var listenerConsumerDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); listenerConsumerDb.Open();
     using var listenerConsumerServices = new ServiceCollection().AddScoped<PackagedListenerScope>().AddScoped<PackagedQueuedListener>().AddSingleton<TimeProvider>(new PackagedRetryClock()).AddLaravelDatabaseQueue(_ => listenerConsumerDb, _ => PackagedListenerCodec()).BuildServiceProvider(validateScopes: true);
     using var listenerConsumerScope = listenerConsumerServices.CreateScope(); var listenerConsumerProvider = listenerConsumerScope.ServiceProvider;
+    var listenerReplacementKey = UniqueLock.GetKey(new QueuedEventListener<PackagedListenerEvent, PackagedQueuedListener> { UniqueId = "stored-event" });
+    var listenerReplacement = listenerConsumerProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>().Lock(listenerReplacementKey); if (!listenerReplacement.Acquire()) throw new Exception("Could not establish a replacement listener lease.");
     var listenerJob = await listenerConsumerProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
-    if (listenerJob is null || !listenerJob.IsDeleted || listenerJob.HasFailed || listenerJob.RetryUntil != 1767225690L || PackagedQueuedListener.Observed != listenerConsumerProvider.GetRequiredService<PackagedListenerScope>().Id + ":stored-event") throw new Exception("A queued listener lost its event, retry deadline or consuming service scope across processes.");
+    if (listenerJob is null || !listenerJob.IsDeleted || listenerJob.HasFailed || listenerJob.RetryUntil != 1767225690L || PackagedQueuedListener.Observed != listenerConsumerProvider.GetRequiredService<PackagedListenerScope>().Id + ":stored-event" || !listenerReplacement.IsOwnedByCurrentProcess()) throw new Exception("A queued listener lost its event, retry deadline, consuming scope or owner fencing across processes.");
+    listenerReplacement.Release();
     return;
 }
 if (args.Length == 0)
@@ -112,8 +115,9 @@ if (args.Length == 0)
         {
             listenerProducerDb.Open(); using var listenerProducerServices = new ServiceCollection().AddScoped<PackagedListenerScope>().AddScoped<PackagedQueuedListener>().AddSingleton<TimeProvider>(new PackagedRetryClock()).AddLaravelDatabaseQueue(_ => listenerProducerDb, _ => PackagedListenerCodec()).AddLaravelEvents(events => events.Listen<PackagedListenerEvent, PackagedQueuedListener>()).BuildServiceProvider(validateScopes: true);
             using var listenerProducerScope = listenerProducerServices.CreateScope(); var listenerProducerProvider = listenerProducerScope.ServiceProvider;
-            ((DatabaseQueue)listenerProducerProvider.GetRequiredService<QueueManager>().Connection()).CreateRepository();
-            var listenerEvent = new PackagedListenerEvent { Value = "stored-event" }; listenerProducerProvider.GetRequiredService<EventDispatcher>().DispatchEvent(listenerEvent); listenerEvent.Value = "changed-event";
+            var listenerProducerQueue = (DatabaseQueue)listenerProducerProvider.GetRequiredService<QueueManager>().Connection(); listenerProducerQueue.CreateRepository();
+            var listenerEvent = new PackagedListenerEvent { Value = "stored-event" }; listenerProducerProvider.GetRequiredService<EventDispatcher>().DispatchEvent(listenerEvent); listenerProducerProvider.GetRequiredService<EventDispatcher>().DispatchEvent(listenerEvent); listenerEvent.Value = "changed-event";
+            if (listenerProducerQueue.Size() != 1) throw new Exception("A duplicate unique listener was queued.");
             if (PackagedQueuedListener.Observed is not null) throw new Exception("A durable listener ran in its producer.");
         }
         var listenerInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true }; listenerInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); listenerInfo.ArgumentList.Add("--read-queued-listener"); listenerInfo.ArgumentList.Add(listenerPath);
@@ -740,8 +744,9 @@ Console.WriteLine("Verified file policies, image dimensions, encoding tables, na
 sealed class PackagedSecretCommand : IShouldQueue, IShouldBeEncrypted { public string Secret { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Secret; }
 sealed class PackagedListenerEvent { public string Value { get; set; } = ""; }
 sealed class PackagedListenerScope { public string Id { get; } = Guid.NewGuid().ToString("N"); }
-[RetryFor(90)] sealed class PackagedQueuedListener(PackagedListenerScope scope) : IShouldQueue, IEventListener<PackagedListenerEvent>, IInteractsWithQueue
+[RetryFor(90)] sealed class PackagedQueuedListener(PackagedListenerScope scope) : IShouldQueue, IShouldBeUnique, IEventListener<PackagedListenerEvent>, IInteractsWithQueue
 {
+    public string UniqueId(PackagedListenerEvent message) => message.Value;
     public QueueJob? Job { get; set; }
     public static string? Observed;
     public object? Handle(PackagedListenerEvent message) => HandleAsync(message);

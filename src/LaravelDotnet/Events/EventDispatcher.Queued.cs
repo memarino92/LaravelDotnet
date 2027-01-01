@@ -15,8 +15,8 @@ public sealed partial class EventDispatcher
         if (copied is not TEvent captured) throw new InvalidOperationException("An event clone must preserve its event type.");
         var listener = Resolve<TListener>();
         if (QueuedListenerInvocation.TryInvoke(listener, "ShouldQueue", captured, out var selected) && !Arr.Truthy(selected)) return null;
-        if (listener is IShouldBeUnique || QueueConfiguration.DebounceFor(listener) is not null)
-            throw new NotSupportedException("Queued listener uniqueness and debounce policies are not supported yet.");
+        if (QueueConfiguration.DebounceFor(listener) is not null)
+            throw new NotSupportedException("Queued listener debounce policies are not supported yet.");
         if (listener.GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance).Any(method => method.Name is "Deduplicator" or "DeduplicationId")
             || listener.GetType().GetProperty("Deduplicator", BindingFlags.Public | BindingFlags.Instance)?.GetValue(listener) is not null
             || listener.GetType().GetField("Deduplicator", BindingFlags.Public | BindingFlags.Instance)?.GetValue(listener) is not null)
@@ -39,8 +39,28 @@ public sealed partial class EventDispatcher
             RetryUntil = expiration switch { null => null, DateTimeOffset date => date.ToUnixTimeSeconds(), DateTime date => new DateTimeOffset(date).ToUnixTimeSeconds(), _ => Convert.ToInt64(expiration, System.Globalization.CultureInfo.InvariantCulture) },
             FailOnTimeout = Arr.Truthy(QueueConfiguration.FailOnTimeout(listener)), CountCrashesAsExceptions = Arr.Truthy(QueueConfiguration.CountCrashesAsExceptions(listener)),
             DeleteWhenMissingModels = Arr.Truthy(QueueConfiguration.DeleteWhenMissingModels(listener)), ShouldBeEncrypted = listener is IShouldBeEncrypted,
+            ShouldBeUnique = listener is IShouldBeUnique, ShouldBeUniqueUntilProcessing = listener is IShouldBeUniqueUntilProcessing,
             MessageGroup = QueueOption.Optional(Option("MessageGroup", () => Property("MessageGroup")))
         };
-        bus.DispatchToQueue(command); return null;
+        if (!command.ShouldBeUnique) { bus.DispatchToQueue(command); return null; }
+        command.UniqueId = DataString.Read(Option("UniqueId", () => Property("UniqueId")), false) ?? "";
+        var duration = Option("UniqueFor", () => QueueConfiguration.UniqueFor(listener)); command.UniqueFor = duration is null ? null : Convert.ToDouble(duration, System.Globalization.CultureInfo.InvariantCulture);
+        ((IQueueRuntimeAwareCommand)command).SetQueueServices(provider);
+        var unique = provider.GetRequiredService<UniqueLock>();
+        if (!unique.Acquire(command)) return null;
+        try
+        {
+            var context = provider.GetService<QueueDispatchContext>();
+            if (context is null) bus.DispatchToQueue(command);
+            else
+            {
+                var hidden = context.CaptureHidden();
+                hidden["laravel_unique_job_cache_store"] = provider.GetRequiredService<LaravelDotnet.Cache.CacheStoreRegistry>().FindName(unique.SelectStore(command));
+                hidden["laravel_unique_job_key"] = UniqueLock.GetKey(command); hidden["laravel_unique_job_lock_owner"] = command.UniqueLockOwner;
+                context.Run(hidden, () => bus.DispatchToQueue(command));
+            }
+        }
+        catch { unique.Release(command); throw; }
+        return null;
     }
 }

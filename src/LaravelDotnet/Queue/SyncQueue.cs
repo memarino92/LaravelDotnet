@@ -29,7 +29,7 @@ public sealed partial class SyncQueue(IServiceProvider services, bool dispatchAf
         if (ShouldDefer(command) && transactions is not null)
         {
             var skipUniqueRelease = command is Queueable { UniqueLockOwner: "" };
-            if (command is IShouldBeUnique) transactions.AddCallbackForRollback(() =>
+            if (QueueUniqueness.IsUnique(command)) transactions.AddCallbackForRollback(() =>
             {
                 if (skipUniqueRelease) return;
                 services.GetRequiredService<IUniqueJobLock>().Release(command);

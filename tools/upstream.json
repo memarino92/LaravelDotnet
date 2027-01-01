@@ -2469,7 +2469,14 @@
         "illuminate/events/CallQueuedListener.php": "87bde250028a7889226cb00182f744480c2b47208b76ccf4a567ee527c78fb6e",
         "illuminate/support/Testing/Fakes/QueueFake.php": "91cef16cb0eac045cb28513ee892f35d3bd3a945033575191d29fd1e50bf1ad9",
         "illuminate/queue/Attributes/ReadsQueueAttributes.php": "842e5e09e3f00fcdda63729265447ea91360df85368df9fa71d572b837dea47b",
-        "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d"
+        "illuminate/support/Traits/ReadsClassAttributes.php": "59928cfc02453092238efb65d9d7b430e5bdfe4d0d27d4dd4dbc7c37a743e55d",
+        "illuminate/bus/UniqueLock.php": "6a34d6dacda6ee1f4a66c4cc8d7ad729fd711708ef93537a05c53c6b4c059fa6",
+        "illuminate/queue/CallQueuedHandler.php": "b65e35f44363e1c20848a363fba0aa2ec531bf6b7e2e63963198176bd453dea9",
+        "illuminate/queue/Jobs/FakeJob.php": "9572bf178eb54501f7a6be4cfd559b4e6507cf6204431abb0317cb1892d15939",
+        "illuminate/cache/Repository.php": "2cb6ef626de824444b0ff886f54c9ccbada15f1897e5f1770a95a6e9b4ef81c3",
+        "illuminate/cache/ArrayStore.php": "ae10e361f0b0ea28d6dc232773bb02e1e288c09ba950f5e49a22ef21e119126d",
+        "illuminate/cache/ArrayLock.php": "3892be6df8312bb428f7cc739f8ccac289f8f9357b61596f543a5c1b81f5e147",
+        "illuminate/cache/Lock.php": "1ae00d47a87e5e416f81096ae68aece42a992cc2823e680cd927e0e0d537233a"
       }
     }
   }

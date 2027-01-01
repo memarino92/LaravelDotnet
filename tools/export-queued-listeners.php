@@ -7,10 +7,13 @@ foreach($manifest['fixtures']['queued-listeners']['installedFiles']as$file=>$has
 class Assertions {
  public static function assertTrue($value,$message=''){if($value!==true)throw new \RuntimeException('Original true assertion failed. '.$message);$GLOBALS['assertions'][]=['true',true];}
  public static function assertCount($count,$value,$message=''){if(count($value)!==$count)throw new \RuntimeException('Original count assertion failed. '.$message);$GLOBALS['assertions'][]=['count',count($value)];}
+ public static function assertSame($expected,$actual,$message=''){if($expected!==$actual)throw new \RuntimeException('Original same assertion failed. '.$message);$GLOBALS['assertions'][]=['same',$actual];}
+ public static function assertEmpty($actual,$message=''){if(!empty($actual))throw new \RuntimeException('Original empty assertion failed. '.$message);$GLOBALS['assertions'][]=['empty',true];}
 }
 class_alias(Assertions::class,'PHPUnit\Framework\Assert');
 class_alias(Assertions::class,'PHPUnit\Framework\TestCase');
 eval('namespace JMac\Testing\Integrations\PHPUnit;trait VerifiesDoubles {}');
+require __DIR__.'/queued-listener-lock-doubles.php';
 class Environment extends Assertions {
  protected function setUp():void {
   $app=new \Illuminate\Container\Container;\Illuminate\Container\Container::setInstance($app);$app->instance('config',new \Illuminate\Config\Repository(['queue'=>['default'=>'null']]));
@@ -29,6 +32,11 @@ foreach(get_class_methods($class)as$method){
 require $argv[1].'/QueuedEventsTest.php';
 $unitClass=\Illuminate\Tests\Events\QueuedEventsTest::class;
 $selected=['testQueuedEventHandlersAreQueued','testCustomizedQueuedEventHandlersAreQueued','testQueueIsSetByGetQueue','testQueueIsSetByGetQueueDynamically','testQueueIsSetUsingQueueRoutes','testConnectionIsSetUsingForwardedQueue','testQueuePropagateRetryUntilAndMaxExceptions','testQueuePropagatesCountCrashesAsExceptions','testQueuePropagateTries','testQueuePropagateMessageGroupProperty','testQueuePropagateMessageGroupMethodOverProperty','testDispatchesOnQueueDefinedWithEnum'];
-foreach($selected as$method){$assertions=[];try{(new $unitClass)->$method();$cases[]=['source'=>$method,'assertions'=>$assertions];}finally{\Illuminate\Container\Container::setInstance(null);}}
+$selected=array_merge($selected,['testQueuePropagatesShouldBeUnique','testUniqueListenerNotQueuedWhenLockNotAcquired','testQueuePropagatesShouldBeUniqueUntilProcessing','testQueuePropagatesUniqueIdFromMethod','testUniqueLockKeyUsesListenerClassName','testUniqueLockIsAcquiredWithListenerClassName','testUniqueViaUsesListenerCacheRepository','testUniqueLockIsReleasedOnProcessingWithListenerClassName','testUniqueUntilProcessingLockIsReleasedBeforeHandling']);
+foreach($selected as$method){$assertions=[];ListenerLockDoubles::$created=[];try{
+ (new $unitClass)->$method();foreach(ListenerLockDoubles::$created as$double)$double->verify();$case=['source'=>$method,'assertions'=>$assertions];
+ if($method==='testUniqueLockKeyUsesListenerClassName'){$case['nativeListenerName']=$assertions[0][1];$case['nativeLockKey']=$assertions[1][1];$case['assertions'][0][1]='<listener-type>';$case['assertions'][1][1]='<listener-lock-key>';}
+ $cases[]=$case;
+}finally{\Illuminate\Container\Container::setInstance(null);}}
 $remaining=array_values(array_filter(get_class_methods($unitClass),fn($method)=>str_starts_with($method,'test')&&!in_array($method,$selected,true)));
-file_put_contents($argv[2],json_encode(['reference'=>'Original optional integration method and selected queue-option unit methods unchanged; container/facade setup adapter, production Dispatcher/CallQueuedListener/QueueFake, original assertions and filtering callbacks execute; no JMac calls in selected methods','remainingMethods'=>$remaining,'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2],json_encode(['reference'=>'Original optional integration and selected option/uniqueness unit methods unchanged; production Dispatcher/CallQueuedListener/UniqueLock/QueueFake/queued handler, strict cache/lock boundary expectations; original assertions precede CLR-name normalization and native lock names remain recorded','remainingMethods'=>$remaining,'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
