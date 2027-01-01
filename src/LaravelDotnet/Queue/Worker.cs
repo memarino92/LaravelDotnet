@@ -19,6 +19,7 @@ public sealed class WorkerOptions
     public double MaxTime { get; set; }
     public double Rest { get; set; }
     public bool Force { get; set; }
+    public int Timeout { get; set; } = 60;
 }
 public interface IQueueExceptionRetryPolicy { bool ShouldStopRetries(Exception error); }
 public sealed class MaxAttemptsExceededException(QueueJob job) : Exception(job.ResolveName() + " has been attempted too many times.")

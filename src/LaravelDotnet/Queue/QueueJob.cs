@@ -27,6 +27,8 @@ public class QueueJob
     public virtual string? Queue => "sync";
     public virtual string? ConnectionName { get; }
     public virtual int Attempts => 1;
+    public virtual int? Timeout => Payload.GetValueOrDefault("timeout") is { } value ? Convert.ToInt32(value, System.Globalization.CultureInfo.InvariantCulture) : null;
+    public virtual bool ShouldFailOnTimeout => Arr.Truthy(Payload.GetValueOrDefault("failOnTimeout"));
     public virtual int? MaxTries => Payload.GetValueOrDefault("maxTries") is { } value ? Convert.ToInt32(value, System.Globalization.CultureInfo.InvariantCulture) : null;
     public virtual int? MaxExceptions => Payload.GetValueOrDefault("maxExceptions") is { } value ? Convert.ToInt32(value, System.Globalization.CultureInfo.InvariantCulture) : null;
     public virtual long? RetryUntil => Payload.GetValueOrDefault("retryUntil") is { } value ? Convert.ToInt64(value, System.Globalization.CultureInfo.InvariantCulture) : null;
@@ -48,6 +50,10 @@ public class QueueJob
             if (pendingInterruptions++ == 0) interruptionCompletion = new(TaskCreationOptions.RunContinuationsAsynchronously);
             return command;
         }
+    }
+    internal void HoldRunningCompletion()
+    {
+        lock (runningCommandGate) { if (pendingInterruptions++ == 0) interruptionCompletion = new(TaskCreationOptions.RunContinuationsAsynchronously); }
     }
     internal void EndInterruption()
     {

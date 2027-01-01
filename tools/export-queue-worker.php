@@ -19,6 +19,12 @@ class Assertions {
  public static function assertInstanceOf($expected,$actual,$message=''){if(!$actual instanceof $expected)throw new \RuntimeException('Original instance assertion failed. '.$message);$GLOBALS['assertions'][]=['instance',class_basename($actual)];}
 }
 class_alias(Assertions::class,'PHPUnit\Framework\Assert');class_alias(Assertions::class,'PHPUnit\Framework\TestCase');class_alias(Assertions::class,'Illuminate\Testing\Assert');
+// Windows adapter models only signal registration/alarm arming; original tests invoke callbacks directly.
+if(!extension_loaded('pcntl')){
+ define('SIGALRM',14);define('SIG_DFL',0);
+ eval('namespace Illuminate\Queue; function pcntl_signal($signal,$handler){$GLOBALS["queueSignals"][$signal]=$handler;return true;} function pcntl_alarm($seconds){$GLOBALS["queueAlarm"]=$seconds;return 0;}');
+ eval('namespace Illuminate\Tests\Queue; function pcntl_signal_get_handler($signal){return $GLOBALS["queueSignals"][$signal];} function pcntl_signal($signal,$handler){return \Illuminate\Queue\pcntl_signal($signal,$handler);}');
+}
 eval('namespace JMac\Testing\Integrations\PHPUnit;trait VerifiesDoubles {}');require $argv[1].'/helpers.php';require $argv[1].'/Handler.php';require $argv[1].'/QueueWorkerTest.php';
 class HandlerGetterExpectation extends \Illuminate\Queue\CallQueuedHandler {
  private bool $expected=false;private int $calls=0;
@@ -37,6 +43,7 @@ $selected=['testJobCanBeFired','testJobPoppingEvent','testJobCanBeFiredBasedOnPr
 $lifecycle=['testWorkerCanWorkUntilQueueIsEmpty','testWorkerStopsWhenQueueIsEmptyForConfiguredSeconds','testWorkerResetsQueueEmptyTimerAfterProcessingJob','testWorkerStopsWhenMemoryExceeded','testWorkerMemoryExceededWhenMemoryIsZero','testWorkerMemoryExceededWhenMemoryGreaterThanZero','testWorkerMemoryExceededWhenMemoryIsNegative','testWorkerMemoryExceededWhenMemoryIsAPercentage','testJobRunsIfAppIsNotInMaintenanceMode','testWorkerStartingIsDispatched','testWorkerIdleIsDispatched','testWorkerStoppingIsDispatched','testWorkerStopsWithLostConnectionReason','testWorkerDoesNotStopOnLostConnectionWhenDisabled'];$selected=array_merge($selected,$lifecycle);
 $callbacks=['testWorkerPicksJobUsingCustomCallbacks','testWorkerCanBeKilledUsingCustomCallback'];$selected=array_merge($selected,$callbacks);
 $interruption=['testInterruptibleJobIsNotifiedOnSignal','testJobInterruptedEventIsDispatchedForInterruptibleJobs'];$selected=array_merge($selected,$interruption);
+$timeouts=['testInterruptibleJobIsNotifiedWhenTheJobTimesOut','testTimeoutIsStillHandledWhenNotifyingTheJobFails'];$selected=array_merge($selected,$timeouts);
 $class=\Illuminate\Tests\Queue\QueueWorkerTest::class;$cases=[];$remaining=[];
 foreach(get_class_methods($class)as$method){
  if(!str_starts_with($method,'test'))continue;if(!in_array($method,$selected,true)){$remaining[]=$method;continue;}
@@ -45,8 +52,8 @@ foreach(get_class_methods($class)as$method){
  try{$test->$method();}catch(\Throwable $error){if($expectedClass===null)throw$error;$caught=$error;}
  if($expectedClass!==null){if(!$caught instanceof $expectedClass||($expectedMessage!==null&&!str_contains($caught->getMessage(),$expectedMessage)))throw new \RuntimeException('Original exception expectation failed.');$assertions[]=['throws',class_basename($caught)];if($expectedMessage!==null)$assertions[]=['message',$caught->getMessage()];}
  foreach(GetterDoubles::$created as$double)$double->verify();
- $case=['source'=>$method,'assertions'=>$assertions];if(in_array($method,$lifecycle,true))$case['phase']='lifecycle';if(in_array($method,$callbacks,true))$case['phase']='callbacks';if(in_array($method,$interruption,true))$case['phase']='interruption';$cases[]=$case;(new \ReflectionMethod($class,'tearDown'))->invoke($test);
+ $case=['source'=>$method,'assertions'=>$assertions];if(in_array($method,$lifecycle,true))$case['phase']='lifecycle';if(in_array($method,$callbacks,true))$case['phase']='callbacks';if(in_array($method,$interruption,true))$case['phase']='interruption';if(in_array($method,$timeouts,true))$case['phase']='timeouts';$cases[]=$case;(new \ReflectionMethod($class,'tearDown'))->invoke($test);
 }
 \Illuminate\Support\Carbon::setTestNow();
 $patterns=[];foreach(token_get_all(file_get_contents(__DIR__.'/reference-validation/vendor/illuminate/database/LostConnectionDetector.php'))as$token)if(is_array($token)&&$token[0]===T_CONSTANT_ENCAPSED_STRING)$patterns[]=eval('return '.$token[1].';');
-file_put_contents($argv[2],json_encode(['reference'=>'Original worker methods and native event/exception fakes; handler getter double uses production getter and verifies one call; exceptions normalized after assertions','remainingMethods'=>$remaining,'cases'=>$cases,'lostConnectionPatterns'=>$patterns],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+file_put_contents($argv[2],json_encode(['reference'=>'Original worker methods and native event/exception fakes; handler getter double uses production getter and verifies one call; timeout tests use deterministic signal registration on Windows (no OS signal delivery); exceptions normalized after assertions','remainingMethods'=>$remaining,'cases'=>$cases,'lostConnectionPatterns'=>$patterns],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
