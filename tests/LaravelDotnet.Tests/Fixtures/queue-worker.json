@@ -1,8 +1,6 @@
 {
     "reference": "Original single-iteration worker tests and original native event/exception fakes; exception types normalized after assertions",
     "remainingMethods": [
-        "testWorkerPicksJobUsingCustomCallbacks",
-        "testWorkerCanBeKilledUsingCustomCallback",
         "testInterruptibleJobIsNotifiedOnSignal",
         "testJobInterruptedEventIsDispatchedForInterruptibleJobs",
         "testInterruptibleJobIsNotifiedWhenTheJobTimesOut",
@@ -576,6 +574,50 @@
                     1
                 ]
             ]
+        },
+        {
+            "source": "testWorkerPicksJobUsingCustomCallbacks",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "true",
+                    true
+                ]
+            ],
+            "phase": "callbacks"
+        },
+        {
+            "source": "testWorkerCanBeKilledUsingCustomCallback",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "throws",
+                    "RuntimeException"
+                ],
+                [
+                    "message",
+                    "Killed with status [124]."
+                ]
+            ],
+            "phase": "callbacks"
         },
         {
             "source": "testWorkerStartingIsDispatched",

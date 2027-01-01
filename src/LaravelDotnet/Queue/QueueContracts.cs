@@ -10,6 +10,7 @@ public interface IQueue
 }
 
 public interface IQueueConsumer { QueueJob? Pop(string? queue = null); }
+public interface IIndexedQueueConsumer : IQueueConsumer { QueueJob? Pop(string queue, int index); }
 
 public interface ICustomQueueable
 {
