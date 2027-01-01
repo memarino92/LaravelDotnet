@@ -1,0 +1,487 @@
+{
+    "reference": "Original failed-job provider tests with real native SQLite; exception strings normalized after exact assertions",
+    "remainingMethods": [
+        "testNonIntegerFailedJobIdsAreCastToStrings"
+    ],
+    "cases": [
+        {
+            "kind": "numeric",
+            "source": "testCanGetAllFailedJobIds",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ],
+                [
+                    "count",
+                    4
+                ],
+                [
+                    "same",
+                    [
+                        4,
+                        3,
+                        2,
+                        1
+                    ]
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanGetAllFailedJobs",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ],
+                [
+                    "count",
+                    4
+                ],
+                [
+                    "same",
+                    3
+                ],
+                [
+                    "same",
+                    "default"
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanRetrieveFailedJobsById",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanRemoveFailedJobsById",
+            "assertions": [
+                [
+                    "false",
+                    false
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "true",
+                    true
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanPruneFailedJobs",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanPruneFailedJobsWithRelativeHoursAndMinutes",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanFlushFailedJobs",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    0
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanFlushFailedJobsForASingleQueue",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    "default"
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanFlushFailedJobsForASingleQueueByHours",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testCanProperlyLogFailedJob",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    "<exception>"
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testJobsCanBeCounted",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    3
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testJobsCanBeCountedByConnection",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testJobsCanBeCountedByQueue",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "kind": "numeric",
+            "source": "testJobsCanBeCountedByQueueAndConnection",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testGettingIdsOfAllFailedJobs",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "uuid-1",
+                        "uuid-2",
+                        "uuid-3",
+                        "uuid-4"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "uuid-1",
+                        "uuid-2"
+                    ]
+                ],
+                [
+                    "same",
+                    [
+                        "uuid-3",
+                        "uuid-4"
+                    ]
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testGettingAllFailedJobs",
+            "assertions": [
+                [
+                    "empty",
+                    true
+                ],
+                [
+                    "count",
+                    4
+                ],
+                [
+                    "same",
+                    [
+                        "uuid-1",
+                        "uuid-2",
+                        "uuid-3",
+                        "uuid-4"
+                    ]
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testFindingFailedJobsById",
+            "assertions": [
+                [
+                    "null",
+                    true
+                ],
+                [
+                    "same",
+                    "uuid-1"
+                ],
+                [
+                    "same",
+                    "queue-1"
+                ],
+                [
+                    "same",
+                    "connection-1"
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testRemovingJobsById",
+            "assertions": [
+                [
+                    "notNull",
+                    true
+                ],
+                [
+                    "null",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testRemovingAllFailedJobs",
+            "assertions": [
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "empty",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testPruningFailedJobs",
+            "assertions": [
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "empty",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testPruningFailedJobsWithRelativeHoursAndMinutes",
+            "assertions": [
+                [
+                    "count",
+                    2
+                ],
+                [
+                    "empty",
+                    true
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testJobsCanBeCounted",
+            "assertions": [
+                [
+                    "same",
+                    0
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    3
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testJobsCanBeCountedByConnection",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testJobsCanBeCountedByQueue",
+            "assertions": [
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ]
+            ]
+        },
+        {
+            "kind": "uuid",
+            "source": "testJobsCanBeCountedByQueueAndConnection",
+            "assertions": [
+                [
+                    "same",
+                    2
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    1
+                ],
+                [
+                    "same",
+                    2
+                ]
+            ]
+        }
+    ]
+}

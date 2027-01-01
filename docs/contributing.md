@@ -246,3 +246,5 @@ Durable named callback tests reuse the eight native `batch-dispatch` function-ca
 `queued-model-identifiers` executes all 23 original ModelSerializationTest methods, ten native identity observations and three SQLite restoration observations. No methods remain in that test-class inventory. See [queued model identifiers](queued-model-identifiers.md) for CLR adaptations and remaining parity.
 
 `queued-pivot-identifiers` executes all four original EloquentPivotSerializationTest methods plus nine native edge observations. CLR replay preserves their assertions and checks composite/morph identity and database-order pivot collections. See [queued pivot identifiers](queued-pivot-identifiers.md).
+
+`failed-job-providers` executes 25 original SQLite-backed provider tests with their assertions. One Stringable-ID double case remains explicitly inventoried; CLR database tests cover non-integer IDs, reopening, chunked pruning and failure events. See [failed-job storage](failed-jobs.md).
