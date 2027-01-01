@@ -28,6 +28,7 @@ try {
         ./tools/fixtures.ps1 -Suite beanstalkd-queue -Php $Php -Check
         ./tools/fixtures.ps1 -Suite queue-listener -Php $Php -Check
         ./tools/fixtures.ps1 -Suite queue-commit-policy -Php $Php -Check
+        ./tools/fixtures.ps1 -Suite queue-exceptions -Php $Php -Check
     }
     python ./tools/generate-conditional-rule-builders.py --check
     python ./tools/generate-parameterized-rule-builders.py --check
@@ -38,7 +39,7 @@ try {
     dotnet restore --locked-mode
     if ($Profile -eq 'Beanstalkd') { $Filter = if ($Filter) { "($Filter)&(FullyQualifiedName~Beanstalkd)" } else { 'FullyQualifiedName~Beanstalkd' } }
     elseif ($Profile -eq 'LinuxQueues') {
-        $queueFilter = '(FullyQualifiedName~Beanstalkd|FullyQualifiedName~QueueListener|RequiresBeanstalkd=true)'
+        $queueFilter = '(FullyQualifiedName~Beanstalkd|FullyQualifiedName~QueueListener|FullyQualifiedName~QueueExceptionTests|RequiresBeanstalkd=true)'
         $Filter = if ($Filter) { "($Filter)&$queueFilter" } else { $queueFilter }
     }
     $partitions = @(if ($Filter) { @{ Name = 'focused'; Filter = $Filter } } else {
