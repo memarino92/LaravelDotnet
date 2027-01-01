@@ -1,5 +1,5 @@
 {
-    "reference": "All 32 original QueueRetryCommandTest methods; native command extends only run for input/output observation and the application adapter bypasses environment bootstrap. Configured service boundaries validate original arguments/call counts, assertions run before volatile duration/padding and serialized command normalization. Lazy inputs are never enumerated by the recorder.",
+    "reference": "All 32 original QueueRetryCommandTest methods; native command extends run for input/output observation and exposes selected IDs for supplemental range probes. Application adapter bypasses environment bootstrap. Configured service boundaries validate original arguments/call counts, assertions run before volatile duration/padding and serialized command normalization. Lazy inputs are never enumerated by the recorder.",
     "cases": [
         {
             "source": "testRetriesSingleJobByPushingItsRawPayload",
@@ -41,7 +41,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -74,7 +77,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -132,7 +138,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -170,7 +179,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -187,7 +199,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -280,7 +295,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -313,7 +331,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -354,7 +375,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -387,7 +411,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -458,7 +485,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -491,7 +521,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -579,7 +612,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -612,7 +648,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -653,7 +692,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -686,7 +728,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -727,7 +772,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -760,7 +808,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -837,7 +888,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 },
                                                 "attempts": 5
@@ -871,7 +925,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 },
                                 "attempts": 0
@@ -930,7 +987,11 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                                            "\u0000Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil\u0000retryUntil": 1234567890
+                                                        }
                                                     }
                                                 },
                                                 "retryUntil": 0
@@ -964,7 +1025,11 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                            "\u0000Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil\u0000retryUntil": 1234567890
+                                        }
                                     }
                                 },
                                 "retryUntil": 1234567890
@@ -1023,7 +1088,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute"
+                                                        }
                                                     }
                                                 },
                                                 "retryUntil": 0
@@ -1057,7 +1125,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryForAttribute"
+                                        }
                                     }
                                 },
                                 "retryUntil": 1767225690
@@ -1116,7 +1187,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -1154,7 +1228,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -1171,7 +1248,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -1231,7 +1311,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -1264,7 +1347,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -1322,7 +1408,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -1355,7 +1444,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -1389,7 +1481,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -1422,7 +1517,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -1480,7 +1578,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -1513,7 +1614,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -1547,7 +1651,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -1580,7 +1687,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -1614,7 +1724,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -1647,7 +1760,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -1722,7 +1838,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 },
                                                 "attempts": 5
@@ -1756,7 +1875,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 },
                                 "attempts": 0
@@ -1815,7 +1937,11 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                                            "\u0000Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil\u0000retryUntil": 1234567890
+                                                        }
                                                     }
                                                 },
                                                 "retryUntil": 0
@@ -1849,7 +1975,11 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil",
+                                            "\u0000Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithRetryUntil\u0000retryUntil": 1234567890
+                                        }
                                     }
                                 },
                                 "retryUntil": 1234567890
@@ -1990,7 +2120,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2023,7 +2156,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2098,7 +2234,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2131,7 +2270,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2199,7 +2341,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2232,7 +2377,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2266,7 +2414,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2299,7 +2450,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2340,7 +2494,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2373,7 +2530,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2431,7 +2591,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2464,7 +2627,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2527,7 +2693,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2560,7 +2729,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2594,7 +2766,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2627,7 +2802,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2685,7 +2863,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2718,7 +2899,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2752,7 +2936,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2785,7 +2972,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2854,7 +3044,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2887,7 +3080,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -2921,7 +3117,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -2954,7 +3153,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3017,7 +3219,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3050,7 +3255,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                        }
                                     }
                                 }
                             }
@@ -3084,7 +3292,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3117,7 +3328,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3175,7 +3389,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3208,7 +3425,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJobWithMissingModel"
+                                        }
                                     }
                                 }
                             }
@@ -3266,7 +3486,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3299,7 +3522,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3366,7 +3592,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3399,7 +3628,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3433,7 +3665,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3466,7 +3701,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3545,7 +3783,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3578,7 +3819,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3619,7 +3863,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3652,7 +3899,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3711,7 +3961,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3744,7 +3997,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3785,7 +4041,10 @@
                                                 "data": {
                                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                                     "command": {
-                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                                        "state": {
+                                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3818,7 +4077,10 @@
                                 "data": {
                                     "commandName": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
                                     "command": {
-                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        "serializedClass": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob",
+                                        "state": {
+                                            "__PHP_Incomplete_Class_Name": "Illuminate\\Tests\\Queue\\QueueRetryCommandTestJob"
+                                        }
                                     }
                                 }
                             }
@@ -3835,6 +4097,90 @@
                 }
             ],
             "assertions": []
+        }
+    ],
+    "ranges": [
+        {
+            "input": [
+                "1-3"
+            ],
+            "ids": [
+                "1",
+                "2",
+                "3"
+            ]
+        },
+        {
+            "input": [
+                "9-7"
+            ],
+            "ids": [
+                "9",
+                "8",
+                "7"
+            ]
+        },
+        {
+            "input": [
+                "01-03"
+            ],
+            "ids": [
+                1,
+                2,
+                3
+            ]
+        },
+        {
+            "input": [
+                "1-12"
+            ],
+            "ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+            ]
+        },
+        {
+            "input": [
+                "0-2"
+            ],
+            "ids": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "input": [
+                "1-3",
+                "03-01"
+            ],
+            "ids": [
+                "1",
+                "2",
+                "3"
+            ]
+        },
+        {
+            "input": [
+                "invalid",
+                "3.0-4",
+                "-1-2",
+                "10-12"
+            ],
+            "ids": [
+                10,
+                11,
+                12
+            ]
         }
     ]
 }

@@ -24,3 +24,4 @@ public sealed record JobAttempted(string? ConnectionName, QueueJob Job, Exceptio
 { public bool Successful() => !Job.HasFailed && Exception is null; }
 
 public sealed record JobTimedOut(string? ConnectionName, QueueJob Job, int Timeout);
+public sealed record JobRetryRequested(Failed.FailedJob Job);
