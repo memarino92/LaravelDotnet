@@ -2808,6 +2808,29 @@
         "illuminate/support/Facades/Cache.php": "54458e8228eb0a64aaa709a344c159215350fcf279786428ec76142bf06fd305",
         "illuminate/support/Facades/Facade.php": "5d4eb0eee1be78b6c5dcf69e8907d5b85ecd4368716ff8a32f431848265c986b"
       }
+    },
+    "queue-monitoring": {
+      "reference": true,
+      "exporter": "export-queue-monitoring.php",
+      "files": {
+        "tests/Queue/Fixtures/TestSyncJob.php": "93abc012fea70bbf43f95c1c2306469145a181299ddda5871ae3479b1b025d7e",
+        "src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php": "542403f6869a61e8b6b3c62ac239979a2f26c0cd3f32b0fc3c0f214aa49bf8cb",
+        "src/Illuminate/Foundation/Providers/FoundationServiceProvider.php": "3998bda507e5d54d9970a949eb316a521243517993216dc2436d7800bad424be",
+        "src/Illuminate/Foundation/Bus/PendingDispatch.php": "6411dd626644316ade56217a6e8787557e0657294194901d9514d8daf19017ec",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b",
+        "src/Illuminate/Foundation/Queue/InteractsWithUniqueJobs.php": "824fd53524ded3039544b446e73513670d947f2cc40f58ab7807848a8b60e985",
+        "src/Illuminate/Foundation/helpers.php": "84a94be4f68fd0f749a87f05a7cb1b78ddc07c7d2121b56c6f05ff6ef80d34c6",
+        "src/Illuminate/Foundation/Application.php": "4c683e86c637701502ac7dbcbc0b1d8e692e522cf9bb1509518a793666da0f70"
+      },
+      "installedFiles": {
+        "illuminate/queue/Console/MonitorCommand.php": "f36cf3898f233aa7d02fd4a1385a031736721b003399fe25192f06200285a62c",
+        "illuminate/queue/Events/QueueBusy.php": "c730f8c4d0afc63b1deb475b18c7e92ab6c8952eecb0168808a0ad41bf64346c",
+        "illuminate/console/Command.php": "ae08f9779c96b9c8d9bc3c81c14b7fbca440d318841f65d232d934f54eaacc3d",
+        "illuminate/collections/Collection.php": "508332f2b85e553f4b1599a3fa3818b0a5a88e95d8faf070487675f72e08b199",
+        "illuminate/support/Stringable.php": "5c99d4bfc5f356704a381ed84af9ae6000cfa51c289afc99411b5cf085d08114",
+        "illuminate/config/Repository.php": "d8c36414838206b72976ab6a67e4e962bc0dece8afd1ba11c37be879d3a3ae2a",
+        "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe"
+      }
     }
   }
 }

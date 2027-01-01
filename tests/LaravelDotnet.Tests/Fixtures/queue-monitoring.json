@@ -1,0 +1,1445 @@
+{
+    "reference": "Fourteen production MonitorCommand observations; no dedicated upstream monitor unit test exists in the pinned tree. The native command parses names, reads all metrics, formats output and dispatches real QueueBusy events. Only transport metrics, manager resolution and event failures are observed boundaries.",
+    "cases": [
+        {
+            "name": "below",
+            "input": {
+                "queues": "emails",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225540
+                }
+            ],
+            "events": [],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"emails\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"OK\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "threshold",
+            "input": {
+                "queues": "emails",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 1000,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1000
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225540
+                }
+            ],
+            "events": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 1000
+                }
+            ],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"emails\",\"size\":1000,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "over",
+            "input": {
+                "queues": "emails",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 1001,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1001
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225540
+                }
+            ],
+            "events": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 1001
+                }
+            ],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"emails\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "multiple",
+            "input": {
+                "queues": "emails,database:high",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                },
+                {
+                    "connection": "database",
+                    "queue": "high",
+                    "size": 1001,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225540
+                },
+                {
+                    "kind": "connection",
+                    "name": "database"
+                },
+                {
+                    "kind": "size",
+                    "connection": "database",
+                    "queue": "high",
+                    "result": 1001
+                },
+                {
+                    "kind": "connection",
+                    "name": "database"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "database",
+                    "queue": "high",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "database"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "database",
+                    "queue": "high",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "database"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "database",
+                    "queue": "high",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "database"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "database",
+                    "queue": "high",
+                    "result": 1767225540
+                }
+            ],
+            "events": [
+                {
+                    "connection": "database",
+                    "queue": "high",
+                    "size": 1001
+                }
+            ],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"emails\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"OK\"},{\"connection\":\"database\",\"queue\":\"high\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "duplicates",
+            "input": {
+                "queues": "high,high",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "high",
+                    "size": 1001,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                },
+                {
+                    "connection": "redis",
+                    "queue": "high",
+                    "size": 1001,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 1001
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 1767225540
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 1001
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 1767225540
+                }
+            ],
+            "events": [
+                {
+                    "connection": "redis",
+                    "queue": "high",
+                    "size": 1001
+                },
+                {
+                    "connection": "redis",
+                    "queue": "high",
+                    "size": 1001
+                }
+            ],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"high\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"},{\"connection\":\"redis\",\"queue\":\"high\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "whitespace",
+            "input": {
+                "queues": " emails, redis:high",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": " emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                },
+                {
+                    "connection": " redis",
+                    "queue": "high",
+                    "size": 1001,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": " emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": " emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": " emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": " emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": " emails",
+                    "result": 1767225540
+                },
+                {
+                    "kind": "connection",
+                    "name": " redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": " redis",
+                    "queue": "high",
+                    "result": 1001
+                },
+                {
+                    "kind": "connection",
+                    "name": " redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": " redis",
+                    "queue": "high",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": " redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": " redis",
+                    "queue": "high",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": " redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": " redis",
+                    "queue": "high",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": " redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": " redis",
+                    "queue": "high",
+                    "result": 1767225540
+                }
+            ],
+            "events": [
+                {
+                    "connection": " redis",
+                    "queue": "high",
+                    "size": 1001
+                }
+            ],
+            "output": "[{\"connection\":\"redis\",\"queue\":\" emails\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"OK\"},{\"connection\":\" redis\",\"queue\":\"high\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "empty-segments",
+            "input": {
+                "queues": "emails,,redis:",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                },
+                {
+                    "connection": "redis",
+                    "queue": "",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                },
+                {
+                    "connection": "redis",
+                    "queue": "",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225540
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 1767225540
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "",
+                    "result": 1767225540
+                }
+            ],
+            "events": [],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"emails\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"OK\"},{\"connection\":\"redis\",\"queue\":\"\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"OK\"},{\"connection\":\"redis\",\"queue\":\"\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"OK\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "colon-queue",
+            "input": {
+                "queues": "redis:tenant:emails",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "tenant:emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "tenant:emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "tenant:emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "tenant:emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "tenant:emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "tenant:emails",
+                    "result": 1767225540
+                }
+            ],
+            "events": [],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"tenant:emails\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"OK\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "zero-queue",
+            "input": {
+                "queues": "0",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "0",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "0",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "0",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "0",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "0",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "0",
+                    "result": 1767225540
+                }
+            ],
+            "events": [],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"0\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"OK\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "zero-threshold",
+            "input": {
+                "queues": "emails",
+                "--json": true,
+                "--max": 0
+            },
+            "max": 0,
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225540
+                }
+            ],
+            "events": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999
+                }
+            ],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"emails\",\"size\":999,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "text",
+            "input": {
+                "queues": "emails"
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 1767225540
+                }
+            ],
+            "events": [],
+            "output": "\r\n  Queue name ........................................................................................... Size / Status  \r\n  [redis] emails ............................................................................................ [999] OK  \r\n  Pending jobs ..................................................................................................... 4  \r\n  Delayed jobs ..................................................................................................... 3  \r\n  Reserved jobs .................................................................................................... 2  \r\n  Oldest pending job .................................................................................... 1 minute ago  \r\n\r\n\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "missing-metrics",
+            "input": {
+                "queues": "emails",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "emails",
+                    "size": 999,
+                    "pending": null,
+                    "delayed": null,
+                    "reserved": null,
+                    "oldest_pending": null,
+                    "status": "OK"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": null
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": null
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": null
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": null
+                }
+            ],
+            "events": [],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"emails\",\"size\":999,\"pending\":null,\"delayed\":null,\"reserved\":null,\"oldest_pending\":null,\"status\":\"OK\"}]\r\n",
+            "exitCode": 0,
+            "error": null
+        },
+        {
+            "name": "failed-metric",
+            "input": {
+                "queues": "emails",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 999
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "emails",
+                    "error": "metric unavailable"
+                }
+            ],
+            "events": [],
+            "output": "",
+            "exitCode": null,
+            "error": "metric unavailable"
+        },
+        {
+            "name": "failed-event",
+            "input": {
+                "queues": "high,high",
+                "--json": true
+            },
+            "max": "1000",
+            "rows": [
+                {
+                    "connection": "redis",
+                    "queue": "high",
+                    "size": 1001,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                },
+                {
+                    "connection": "redis",
+                    "queue": "high",
+                    "size": 1001,
+                    "pending": 4,
+                    "delayed": 3,
+                    "reserved": 2,
+                    "oldest_pending": 1767225540,
+                    "status": "ALERT"
+                }
+            ],
+            "calls": [
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 1001
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 1767225540
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "size",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 1001
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "pendingSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 4
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "delayedSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 3
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "reservedSize",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 2
+                },
+                {
+                    "kind": "connection",
+                    "name": "redis"
+                },
+                {
+                    "kind": "creationTimeOfOldestPendingJob",
+                    "connection": "redis",
+                    "queue": "high",
+                    "result": 1767225540
+                }
+            ],
+            "events": [
+                {
+                    "connection": "redis",
+                    "queue": "high",
+                    "size": 1001
+                }
+            ],
+            "output": "[{\"connection\":\"redis\",\"queue\":\"high\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"},{\"connection\":\"redis\",\"queue\":\"high\",\"size\":1001,\"pending\":4,\"delayed\":3,\"reserved\":2,\"oldest_pending\":1767225540,\"status\":\"ALERT\"}]\r\n",
+            "exitCode": null,
+            "error": "listener failed"
+        }
+    ]
+}
