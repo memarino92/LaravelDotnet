@@ -16,4 +16,12 @@ foreach(get_class_methods($class)as$method){
  if(!str_starts_with($method,'test'))continue;$assertions=[];$test=new$class;$test->$method();
  $cases[]=['source'=>$method,'assertions'=>$assertions];(new \ReflectionMethod($class,'tearDown'))->invoke($test);
 }
-file_put_contents($argv[2],json_encode(['reference'=>'All original QueueManagerTest methods; container identity normalized only after native assertion','remainingMethods'=>[],'cases'=>$cases],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");
+$hooks=[];$app=new \Illuminate\Container\Container;$dispatcher=new \Illuminate\Events\Dispatcher($app);$app['events']=$dispatcher;$manager=new \Illuminate\Queue\QueueManager($app);
+foreach(['before'=>'JobProcessing','after'=>'JobProcessed','exceptionOccurred'=>'JobExceptionOccurred','looping'=>'Looping','failing'=>'JobFailed','starting'=>'WorkerStarting','stopping'=>'WorkerStopping']as$method=>$event){
+ $token=new \stdClass;$seen=[];$manager->$method(function($value)use($token,$method,&$seen){if($value!==$token)throw new \RuntimeException('Lifecycle callback lost its event identity.');$seen[]=$method;return $method;});
+ $responses=$dispatcher->dispatch('Illuminate\\Queue\\Events\\'.$event,[$token]);if($seen!==[$method]||$responses!==[$method])throw new \RuntimeException('Lifecycle hook did not preserve callback response.');
+ $hooks[]=['method'=>$method,'event'=>$event,'responses'=>$responses,'calls'=>count($seen)];
+}
+$dispatcher->forget(\Illuminate\Queue\Events\Looping::class);$manager->looping(fn()=>false);if($dispatcher->until(\Illuminate\Queue\Events\Looping::class)!==false)throw new \RuntimeException('Looping veto lost.');
+if((new \ReflectionProperty($manager,'connections'))->getValue($manager)!==[])throw new \RuntimeException('Lifecycle registration resolved a connection.');
+file_put_contents($argv[2],json_encode(['reference'=>'All original QueueManagerTest methods; container identity normalized only after native assertion','remainingMethods'=>[],'cases'=>$cases,'lifecycleHooks'=>$hooks,'loopingVeto'=>false],JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR)."\n");

@@ -132,7 +132,10 @@ if (args.Length == 2 && args[0] == "--read-queued-listener")
     }
     var listenerReplacementKey = UniqueLock.GetKey(new QueuedEventListener<PackagedListenerEvent, PackagedQueuedListener> { UniqueId = "stored-event" });
     var listenerReplacement = listenerConsumerProvider.GetRequiredService<LaravelDotnet.Cache.ArrayCacheStore>().Lock(listenerReplacementKey); if (!listenerReplacement.Acquire()) throw new Exception("Could not establish a replacement listener lease.");
+    var listenerLifecycle = new List<string>(); var listenerManager = listenerConsumerProvider.GetRequiredService<QueueManager>();
+    listenerManager.Before((Action<LaravelDotnet.Queue.Events.JobProcessing>)(_ => listenerLifecycle.Add("before"))); listenerManager.After((Action<LaravelDotnet.Queue.Events.JobProcessed>)(_ => listenerLifecycle.Add("after")));
     var listenerJob = await listenerConsumerProvider.GetRequiredService<Worker>().RunNextJobAsync("database", "default", new WorkerOptions { Sleep = 0 });
+    if (!listenerLifecycle.SequenceEqual(new[] { "before", "after" })) throw new Exception("Packaged queue-manager lifecycle callbacks lost their worker events.");
     if (listenerJob is null || !listenerJob.IsDeleted || listenerJob.HasFailed || listenerJob.RetryUntil != 1767225690L || PackagedQueuedListener.Observed != listenerConsumerProvider.GetRequiredService<PackagedListenerScope>().Id + ":stored-event" || !listenerReplacement.IsOwnedByCurrentProcess()) throw new Exception("A queued listener lost its event, retry deadline, consuming scope or owner fencing across processes.");
     listenerReplacement.Release();
     return;

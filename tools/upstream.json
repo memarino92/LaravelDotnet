@@ -2272,6 +2272,7 @@
         "tests/Queue/QueueManagerTest.php": "32d669b25527f7e9c6ae4530244b70089f4abe861c075694efcb9ff71fd68ad5"
       },
       "installedFiles": {
+        "illuminate/events/Dispatcher.php": "2b162bc6a32c255c8c5a9d9c862367114b938b6d445bb70bca5e17e5e1c4c1fe",
         "illuminate/queue/QueueManager.php": "78365cabf033cee037d55dbe7b45ff0aa5c13ccff25f8154345d3d08bc7f3188",
         "illuminate/queue/Connectors/SyncConnector.php": "a8b753f0a7c32b97f9a931882d8602667acc03253ab1151280d46f799916db81",
         "illuminate/queue/Connectors/DatabaseConnector.php": "2cf68c1340c23a60ccac6751c7c5e2d07a0eac3531193d3c7e5eba60ef0a6c88"

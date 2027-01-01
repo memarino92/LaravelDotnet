@@ -128,5 +128,64 @@
                 ]
             ]
         }
-    ]
+    ],
+    "lifecycleHooks": [
+        {
+            "method": "before",
+            "event": "JobProcessing",
+            "responses": [
+                "before"
+            ],
+            "calls": 1
+        },
+        {
+            "method": "after",
+            "event": "JobProcessed",
+            "responses": [
+                "after"
+            ],
+            "calls": 1
+        },
+        {
+            "method": "exceptionOccurred",
+            "event": "JobExceptionOccurred",
+            "responses": [
+                "exceptionOccurred"
+            ],
+            "calls": 1
+        },
+        {
+            "method": "looping",
+            "event": "Looping",
+            "responses": [
+                "looping"
+            ],
+            "calls": 1
+        },
+        {
+            "method": "failing",
+            "event": "JobFailed",
+            "responses": [
+                "failing"
+            ],
+            "calls": 1
+        },
+        {
+            "method": "starting",
+            "event": "WorkerStarting",
+            "responses": [
+                "starting"
+            ],
+            "calls": 1
+        },
+        {
+            "method": "stopping",
+            "event": "WorkerStopping",
+            "responses": [
+                "stopping"
+            ],
+            "calls": 1
+        }
+    ],
+    "loopingVeto": false
 }

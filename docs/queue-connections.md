@@ -27,10 +27,20 @@ QueueManagerOptions.ConfigureConnection(name, driver, settings) and AddConnector
 
 QueueManager.CreatePayloadUsing registers the shared payload hook without resolving a default driver. Clear it with null when its asynchronous context no longer needs it. WhenJobRunsLongerThan accepts milliseconds or TimeSpan and invokes Action<QueueJob, double> for every JobAttempted whose non-null duration strictly exceeds the threshold. Callback durations are milliseconds; registration does not resolve a connection.
 
+`Before`, `After`, `ExceptionOccurred`, `Looping`, `Failing`, `Starting` and `Stopping` register typed callbacks on the manager's event dispatcher. Each accepts an `Action<TEvent>` or `Func<TEvent, object?>` for its corresponding job/worker event. Registration does not resolve a connection. Callback responses and exceptions follow normal event propagation; returning false from a `Looping` callback vetoes that worker iteration. Registrations belong to the current dispatcher scope.
+
+```csharp
+manager.Before(job => logger.LogInformation("Processing {Name}", job.Job.ResolveName()));
+manager.Looping(loop => maintenanceMode ? false : null);
+manager.Stopping(stop => logger.LogInformation("Worker stopped: {Reason}", stop.Reason));
+```
+
 Failure storage attaches once per scoped dispatcher when configured through AddLaravelFailedJobs, so resolving sync and database queues together does not duplicate failure records. Database payloads capture QueueDispatchContext hidden fields when queue services are supplied. This supports owner-aware unique-lock release if registered model restoration fails before a command can be reconstructed.
 
 Registered database queues receive both database transaction tracking and the existing ambient IQueueTransactions adapter. An active tracked DatabaseTransactions on the connection takes precedence; the ambient adapter is used when no tracked database transaction is active. Each mechanism's rollback/commit policy remains as documented in [database queues](database-queue.md). This does not enlist SQLite automatically in distributed transactions.
 
 The reference fixture executes all eight unchanged QueueManagerTest methods. Native container identity is asserted before normalization to CLR service-provider identity. The payload-hook observation is replayed through a real database payload. Additional CLR tests cover failed/recursive resolution, duration boundaries, scoped caches/defaults, registration order, custom resolvers, multiple databases, failure listener deduplication and missing-model unique cleanup. The packaged consumer verifies bus submission, handling and connection caching through the NuGet package.
 
-See [queue pausing](queue-pausing.md) for signals and events, and [worker iterations](queue-worker.md) for consumption/retry policy. Daemon lifecycle and remaining QueueManager convenience APIs are further port work. Connection and duration test coverage does not establish complete manager/worker parity.
+The same fixture additionally records seven lifecycle-hook observations against production QueueManager/Dispatcher, including callback identity, response preservation, looping veto and connection-free registration. These are production observations rather than additional upstream unit methods. CLR integration tests run successful and failing jobs through a real SQLite daemon using the manager hooks.
+
+See [queue pausing](queue-pausing.md) for signals and events, and [worker iterations](queue-worker.md) for consumption/retry policy. Remaining QueueManager convenience APIs are further port work. These checks do not establish complete manager/worker parity.
