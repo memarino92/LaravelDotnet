@@ -2510,6 +2510,24 @@
         "illuminate/queue/QueueManager.php": "78365cabf033cee037d55dbe7b45ff0aa5c13ccff25f8154345d3d08bc7f3188",
         "illuminate/queue/Jobs/DatabaseJob.php": "8a4fc764b1b7ee69721e03876d67996ccc1d9ad5837a73e05ae3e6d9e1afb394"
       }
+    },
+    "sqs-queue": {
+      "reference": true,
+      "exporter": "export-sqs-queue.php",
+      "files": {
+        "tests/Queue/QueueSqsQueueTest.php": "bee2fd5d8134e0d41cb21c2d04470447612786547e802d0d5f42356102da6b99",
+        "src/Illuminate/Foundation/Queue/Queueable.php": "3f02abd5d38d7cf07e64a46b9cc5e578004e5ff10401432f683ef354bc8f3419",
+        "src/Illuminate/Foundation/Bus/Dispatchable.php": "551294291775e57fbd590f0ed288a91cca683d42fac08e60c87e39b73617d47b"
+      },
+      "installedFiles": {
+        "illuminate/queue/SqsQueue.php": "c4dabdf2800515f1c3b866851a0b7887f2da3919a996f70e62530a5a51291533",
+        "illuminate/queue/Jobs/SqsJob.php": "f018d58f24bf0a54422e4016b2f92fcf92391416a9cd0ee3a3fbc9c31c077368",
+        "illuminate/queue/Queue.php": "1d95fff297182e89a985a4f6ac021701879f5df2ec234cc6ba5b860dd08cc483",
+        "illuminate/queue/QueueRoutes.php": "24870b2681bcf8d90042ba981d4101fbacf083cfbb277d9f3ca45838996c7744",
+        "illuminate/support/Queue/Concerns/ResolvesQueueRoutes.php": "1d4224a2eac2e62aa1dae7b21d2a164f359ff73d6aebf5db1e6305ba78562ac3",
+        "aws/aws-sdk-php/src/Sqs/SqsClient.php": "4c7b3678aa47336ff9eeb9f812f33db9c6a29ee1319125fbd2bfadb66c405fa6",
+        "aws/aws-sdk-php/src/MockHandler.php": "cb3f9aa2b3dc40baedebf55ae9109c28bad9e7d111269eececeff66a7ed5a623"
+      }
     }
   }
 }

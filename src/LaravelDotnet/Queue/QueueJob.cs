@@ -67,7 +67,7 @@ public class QueueJob
         lock (runningCommandGate) { runningCommand = null; pending = interruptionCompletion?.Task; }
         if (pending is not null) await pending.ConfigureAwait(false);
     }
-    public string RawBody { get; }
+    public virtual string RawBody { get; }
     public virtual Dictionary<string, object?> Payload => Arr.CopyMap(payload);
     public virtual void Delete() => IsDeleted = true;
     public void Release() => Release(0);

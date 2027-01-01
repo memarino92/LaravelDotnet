@@ -1,6 +1,6 @@
 # AWS SDK dependency notices
 
-AWSSDK.DynamoDBv2 4.0.110.3 and AWSSDK.Core 4.0.103 are Amazon Web Services dependencies licensed under Apache-2.0, as declared in their pinned NuGet metadata.
+AWSSDK.DynamoDBv2 4.0.110.3, AWSSDK.SQS 4.0.100.26 and AWSSDK.Core 4.0.103 are Amazon Web Services dependencies licensed under Apache-2.0, as declared in their pinned NuGet metadata.
 
 Source: https://github.com/aws/aws-sdk-net . Upstream notice/license text recorded at commit 0c300f8aee12a7c436ad31742914ca90db2c2078 .
 

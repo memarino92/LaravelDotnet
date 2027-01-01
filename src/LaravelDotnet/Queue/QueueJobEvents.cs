@@ -4,7 +4,7 @@ public sealed record JobQueueing(string? ConnectionName, string? Queue, object J
 {
     public System.Text.Json.JsonElement Payload() { using var json = System.Text.Json.JsonDocument.Parse(RawPayload); return json.RootElement.Clone(); }
 }
-public sealed record JobQueued(string? ConnectionName, string? Queue, long Id, object Job, string RawPayload, long? Delay)
+public sealed record JobQueued(string? ConnectionName, string? Queue, object? Id, object Job, string RawPayload, long? Delay)
 {
     public System.Text.Json.JsonElement Payload() { using var json = System.Text.Json.JsonDocument.Parse(RawPayload); return json.RootElement.Clone(); }
 }

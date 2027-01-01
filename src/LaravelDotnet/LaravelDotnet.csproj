@@ -6,6 +6,7 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="AWSSDK.DynamoDBv2" />
+    <PackageReference Include="AWSSDK.SQS" />
     <PackageReference Include="Icu4C.Runtime.win-x64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
     <PackageReference Include="Icu4C.Runtime.win-arm64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />
     <PackageReference Include="Icu4C.Runtime.linux-x64" ExcludeAssets="build;buildTransitive;analyzers" PrivateAssets="build;buildTransitive;analyzers" />

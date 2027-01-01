@@ -11,6 +11,15 @@
           "AWSSDK.Core": "[4.0.103, 5.0.0)"
         }
       },
+      "AWSSDK.SQS": {
+        "type": "Direct",
+        "requested": "[4.0.100.26, )",
+        "resolved": "4.0.100.26",
+        "contentHash": "daAoTPpqs9A6nlJauKbYc+lbyndJMhe0YLvLQnTPis+h1UgMvH9UFZW5mwY68Iadn5aV495eZbAn/WEIZNSLNw==",
+        "dependencies": {
+          "AWSSDK.Core": "[4.0.103, 5.0.0)"
+        }
+      },
       "BouncyCastle.Cryptography": {
         "type": "Direct",
         "requested": "[2.7.0, )",
