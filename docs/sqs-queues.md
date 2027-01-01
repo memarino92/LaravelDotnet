@@ -1,6 +1,6 @@
 # SQS queues
 
-The SQS driver uses an application-owned AWS SDK client and the existing bus, durable codec and worker. Its fixtures execute all 62 unchanged methods from the pinned `QueueSqsQueueTest` and all ten methods from `QueueSqsJobTest`. The separate native connector tests and broader subsystem parity remain further port work.
+The SQS driver uses an application-owned AWS SDK client and the existing bus, durable codec and worker. Its fixtures execute all 62 unchanged methods from the pinned `QueueSqsQueueTest` and all ten methods from `QueueSqsJobTest`. [AWS credential caching](aws-credential-cache.md) covers the 15 original connector cases. Broader subsystem parity remains further port work.
 
 Register an application-owned AWS SDK `IAmazonSQS` client and a durable command schema:
 

@@ -54,6 +54,10 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
+    var credentialStore = new LaravelDotnet.Cache.CacheRepository(new LaravelDotnet.Cache.ArrayCacheStore()); var credentialSource = new PackagedCredentialProvider();
+    var credentialConnector = SqsConnector.ForRepositories(_ => credentialStore, (_, _) => Task.FromResult<Amazon.Runtime.AWSCredentials>(credentialSource));
+    var credentialSelection = credentialConnector.ResolveCredentials(new SqsCredentialOptions { CacheEnabled = true, Region = "us-east-1" }) ?? throw new Exception("A packaged cached provider was not selected.");
+    if ((await credentialSelection.GetCredentialsAsync()).AccessKey != "packaged-key" || (await credentialSelection.GetCredentialsAsync()).AccessKey != "packaged-key" || credentialSource.Calls != 1 || credentialSelection.Expiration is null) throw new Exception("Packaged AWS credentials lost caching or fetched expiration metadata.");
     using var sqsClient = new PackagedSqsClient();
     using var sqsServices = new ServiceCollection().AddSingleton<PackagedSqsTrace>().AddLaravelSqsQueue(_ => sqsClient, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedSqsCommand>("packaged-sqs-v1"), prefix: "https://sqs.us-east-1.amazonaws.com/123").BuildServiceProvider(validateScopes: true);
     sqsServices.GetRequiredService<QueueDeduplicatorRegistry>().Register("packaged-sqs-key", (_, state, payload, queue) => state.GetProperty("Value").GetString() + ":" + queue);
@@ -816,6 +820,12 @@ sealed class PackagedListenerScope { public string Id { get; } = Guid.NewGuid().
 }
 sealed class PackagedDiscardedCommand(Stream resource) : IShouldQueue { public Stream Resource { get; } = resource; public bool ShouldBeEncrypted => throw new Exception("A discarded command option was read."); public void Handle() => throw new Exception("A discarded command executed."); }
 sealed class PackagedSqsTrace { public string? Value; }
+sealed class PackagedCredentialProvider : Amazon.Runtime.AWSCredentials
+{
+    public int Calls;
+    public override Amazon.Runtime.ImmutableCredentials GetCredentials() => throw new Exception("The packaged async credential provider was expected.");
+    public override Task<Amazon.Runtime.ImmutableCredentials> GetCredentialsAsync() { Calls++; Expiration = DateTime.UtcNow.AddHours(1); return Task.FromResult(new Amazon.Runtime.ImmutableCredentials("packaged-key", "packaged-secret", "packaged-token")); }
+}
 sealed class PackagedSqsCommand : Queueable, IShouldQueue { public string Value { get; set; } = ""; public void Handle(PackagedSqsTrace trace) => trace.Value = Value; }
 sealed class PackagedSqsClient() : Amazon.SQS.AmazonSQSClient("foo", "bar", new Amazon.SQS.AmazonSQSConfig { ServiceURL = "http://sqs.invalid", AuthenticationRegion = "us-east-1" })
 {
