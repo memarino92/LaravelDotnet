@@ -2208,6 +2208,20 @@
         "illuminate/database/Eloquent/Collection.php": "faad7e947e4d7db85b63aa870eb5943b396b99dffd1b42c23f7b26434b1140e8",
         "illuminate/database/Eloquent/Model.php": "6cc643f12225f160a2005735cb33a33ac248d6834cd396ae99cfd4d1e2b2d4b2"
       }
+    },
+    "queued-pivot-identifiers": {
+      "reference": true,
+      "exporter": "export-queued-pivot-identifiers.php",
+      "files": {
+        "tests/Integration/Database/EloquentPivotSerializationTest.php": "a2b3e518305b45405baba18406b6e959d3a1bf6c1f76032f18e945185624be34"
+      },
+      "installedFiles": {
+        "illuminate/database/Eloquent/Relations/Pivot.php": "0f43eed2de66d4254890763dea229474cc4739786be4bd31e9ca9df891a09e2c",
+        "illuminate/database/Eloquent/Relations/MorphPivot.php": "e7f12f5fe859c9d49d145e15fd4090427555c94e823c6b50eeb37d9daba8a690",
+        "illuminate/database/Eloquent/Relations/Concerns/AsPivot.php": "240790d151b1adc6215955ab8a69e38e6ebb0b0dd9c0236e8c036035658411a7",
+        "illuminate/queue/SerializesModels.php": "c8fa6bd3fbc479228c4957878377cfa936e96b3c2f43c338e78a45279d48aa37",
+        "illuminate/queue/SerializesAndRestoresModelIdentifiers.php": "56a39f6f1d0c823fc423066506ead6a5323342a39386a959e59326085be3f834"
+      }
     }
   }
 }

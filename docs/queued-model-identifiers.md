@@ -24,7 +24,7 @@ Chain snapshots support service-aware restoration. Re-capturing a command retain
 
 The pinned fixture runs all 23 original ModelSerializationTest methods for empty collections, ordering, deleted rows, custom collections, typed properties, custom queueable IDs, morph maps and relationship restoration. It also observes ten native identifier cases and three native SQLite restoration cases. CLR tests replay their results and cover scoped restoration, custom lookup keys, relation suppression, loaded relationship reuse and current-row reads.
 
-The fixture has no remaining methods from this upstream test class. Pivot collection restoration, full native PHP serialization byte layout and additional relation query-count parity remain further work. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
+The fixture has no remaining methods from this upstream test class. Full native PHP serialization byte layout and additional relation query-count parity remain further work. [Pivot identifiers](queued-pivot-identifiers.md) now cover standalone custom pivot collections. No claim of complete SerializesModels parity is made by this slice. The broader port continues with these cases.
 
 ## Morph-map aliases
 
@@ -36,7 +36,7 @@ Relationship replay includes all five original single/collection reload cases an
 
 Original connection tests replay against separate SQLite databases with conflicting row values, and verify resolver selections. Mixed-connection collections fail before any restoration query. The three original relation-suppression cases retain their native serialization assertions and compare restored CLR state, including ordinary value objects.
 
-The original nested-pivot regression also executes to completion. CLR replay builds real many-to-many rows, attaches cyclic user/role state to loaded pivots, captures a command, and verifies restoration reloads roles without treating pivot-only relationships as model relation paths. This does not yet implement standalone pivot collection restoration.
+The original nested-pivot regression also executes to completion. CLR replay builds real many-to-many rows, attaches cyclic user/role state to loaded pivots, captures a command, and verifies restoration reloads roles without treating pivot-only relationships as model relation paths. Standalone custom pivot collections are covered by [pivot identifiers](queued-pivot-identifiers.md).
 
 `ModelIdentifierSerializer.SerializeProperties(command)` exposes serialized property values with public names, protected `\0*\0` keys and leaf-private `\0<CLR full name>\0` keys. It recognizes auto-property backing fields and excludes inherited private members. The native parent-property layout test retains its exact byte assertion before metadata normalization. Command snapshots exclude inherited private model references; ordinary managed base state continues to use the existing graph-copy rules. This view does not reproduce PHP object bytes.
 

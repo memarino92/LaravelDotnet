@@ -70,6 +70,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Batch JSON](docs/batch-json.md) | Native metadata shape, callback projection, UTC timestamps and HTTP/MVC converters |
 | [Named batch callbacks](docs/named-batch-callbacks.md) | Durable callback keys, scoped handler factories and PHP option storage |
 | [Model lifecycle hooks](docs/model-lifecycle.md) | Boot once, initialize hydrated models and apply named global scopes |
+| [Queued pivot identifiers](docs/queued-pivot-identifiers.md) | Restore composite and morph pivot identities and collections |
 | [Queued model identifiers](docs/queued-model-identifiers.md) | Capture model identities and restore current database rows in queue scopes |
 | [Pending dispatch](docs/pending-dispatch.md) | Deterministic dispatch lifetime, uniqueness, debounce and hidden queue context |
 | [Unique job locks](docs/unique-job-locks.md) | Acquire owner-aware command leases, expiry and safe release |

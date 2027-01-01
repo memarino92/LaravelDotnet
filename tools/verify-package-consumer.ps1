@@ -148,6 +148,11 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
         using var modelScope = modelServices.CreateScope();
         var lifecycleModel = LaravelDotnet.Database.Eloquent.Model.Create<PackagedLifecycleModel>();
         if (!lifecycleModel.Initialized || !LaravelDotnet.Database.Eloquent.Model.HasGlobalScope<PackagedLifecycleModel>("package")) throw new Exception("Packaged model lifecycle hooks were not invoked.");
+        using (var pivotSetup = queuedModelsDb.CreateCommand()) { pivotSetup.CommandText = "CREATE TABLE packaged_pivots(project_id INTEGER,user_id INTEGER); INSERT INTO packaged_pivots VALUES(1,2)"; pivotSetup.ExecuteNonQuery(); }
+        var packagedPivot = new PackagedQueuedPivot(); packagedPivot.SetAttribute("project_id", 1); packagedPivot.SetAttribute("user_id", 2);
+        var pivotSnapshot = modelScope.ServiceProvider.GetRequiredService<IQueueCommandSerializer>().Capture(new PackagedPivotCommand { Pivot = packagedPivot });
+        var restoredPivot = ((PackagedPivotCommand)pivotSnapshot.Restore()).Pivot;
+        if (restoredPivot.GetQueueableId()?.ToString() != "project_id:1:user_id:2" || !restoredPivot.Save(queuedModelsDb)) throw new Exception("Packaged composite pivot restoration failed.");
         var queuedModel = new PackagedQueuedModel(); queuedModel.SetAttribute("id", 1); queuedModel.SetAttribute("name", "stale");
         var queuedIdentifier = (LaravelDotnet.Database.Eloquent.ModelIdentifier)modelScope.ServiceProvider.GetRequiredService<ModelIdentifierSerializer>().Serialize(queuedModel)!;
         if (queuedIdentifier.MorphAlias != "packaged-model" || queuedIdentifier.GetClass(queuedMorphMap) != typeof(PackagedQueuedModel)) throw new Exception("Packaged model aliases were not configured.");
@@ -469,6 +474,12 @@ Console.WriteLine("Verified file policies, image dimensions, encoding tables, na
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
 static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks, NamedCallbacks; }
+sealed class PackagedQueuedPivot : LaravelDotnet.Database.Eloquent.Pivot
+{
+    public PackagedQueuedPivot() => SetPivotKeys("project_id", "user_id");
+    public override string Table => "packaged_pivots";
+}
+sealed class PackagedPivotCommand : Queueable { public PackagedQueuedPivot Pivot { get; set; } = null!; }
 sealed class PackagedLifecycleModel : LaravelDotnet.Database.Eloquent.Model
 {
     public bool Initialized;

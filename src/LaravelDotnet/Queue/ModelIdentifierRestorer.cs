@@ -30,7 +30,13 @@ public sealed class ModelIdentifierRestorer(Func<string?, DbConnection> connecti
             var model = identifier.Id is null ? throw new ModelNotFoundException(typeof(T), [null]) : (query.Get().FirstOrDefault() as T ?? throw new ModelNotFoundException(typeof(T)));
             model.ConnectionName = identifier.Connection; LoadMissing(model, identifier.Relations, connection); return model;
         }
-        var found = query.Get(); var keyed = new Dictionary<string, Model>(StringComparer.Ordinal);
+        var found = query.Get();
+        if (typeof(Pivot).IsAssignableFrom(typeof(T)))
+        {
+            foreach (var model in found) model.ConnectionName = identifier.Connection;
+            return new ModelCollection(found);
+        }
+        var keyed = new Dictionary<string, Model>(StringComparer.Ordinal);
         foreach (var model in found) keyed[Key(model.GetQueueableId())] = model;
         var ordered = new List<Model>();
         foreach (var id in ids)
