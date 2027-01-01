@@ -1,5 +1,5 @@
 #requires -Version 7.3
-param([string] $WslDistribution = 'Debian', [string] $PhpDirectory, [switch] $ServerOnly)
+param([string] $WslDistribution = 'Debian', [string] $PhpDirectory, [switch] $ServerOnly, [switch] $NativeWindows)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $pin = Get-Content (Join-Path $PSScriptRoot 'redis-reference-runtime.json') -Raw | ConvertFrom-Json
@@ -24,6 +24,22 @@ if ($IsWindows -and !$ServerOnly) {
     if (!(Get-Content -LiteralPath $ini | Where-Object { $_ -ceq $line })) { Add-Content -LiteralPath $ini -Value $line }
     if ((& $php -r 'echo phpversion("redis");') -cne $pin.phpredis.version) { throw 'Pinned PhpRedis did not load.' }
     Write-Output "Verified PhpRedis $($pin.phpredis.version)."
+}
+if ($NativeWindows) {
+    if (!$IsWindows) { throw 'NativeWindows is only supported on Windows.' }
+    $destination = Join-Path $env:LOCALAPPDATA "LaravelDotnet/reference-runtime/redis-windows-$($pin.windowsServer.version)"
+    $archive = Join-Path ([IO.Path]::GetTempPath()) "laraveldotnet-redis-windows-$($pin.windowsServer.version).zip"
+    try {
+        Invoke-WebRequest $pin.windowsServer.url -OutFile $archive
+        if ((Get-FileHash $archive -Algorithm SHA256).Hash -ine $pin.windowsServer.sha256) { throw 'Windows Redis archive hash mismatch.' }
+        Expand-Archive -LiteralPath $archive -DestinationPath $destination -Force
+    } finally { if (Test-Path -LiteralPath $archive) { Remove-Item -LiteralPath $archive } }
+    $env:LARAVELDOTNET_REDIS_SERVER = Join-Path $destination "$($pin.windowsServer.directory)/redis-server.exe"
+    $env:LARAVELDOTNET_REDIS_CLI = Join-Path $destination "$($pin.windowsServer.directory)/redis-cli.exe"
+    $version = & $env:LARAVELDOTNET_REDIS_SERVER --version
+    if ($version -notmatch ('v=' + [regex]::Escape($pin.windowsServer.version) + '\b')) { throw 'The Windows Redis version differs from its pin.' }
+    Write-Output $version
+    return
 }
 $build = @'
 set -eu

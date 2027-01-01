@@ -45,6 +45,30 @@ using LaravelDotnet.Events;
 using Microsoft.Extensions.DependencyInjection;
 using LaravelDotnet.Support;
 using Microsoft.AspNetCore.Http;
+static ServiceProvider PackagedRedisServices(StackExchange.Redis.IConnectionMultiplexer connection, string endpoint, string prefix, byte[] key)
+    => new ServiceCollection().AddLaravelEncryption(new Encrypter(key, "aes-256-gcm"))
+        .AddLaravelRedisQueue(_ => connection, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedRedisCommand>("packaged-redis"), configuration: new RedisQueueOptions
+        {
+            Prefix = prefix, BlockFor = 5,
+            BlockingConnectionFactory = async () => await StackExchange.Redis.ConnectionMultiplexer.ConnectAsync(endpoint + ",abortConnect=true,connectTimeout=2000,asyncTimeout=10000")
+        }).BuildServiceProvider(validateScopes: true);
+if (args.Length == 3 && args[0] is "--read-redis-command" or "--write-redis-command")
+{
+    var endpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_REDIS_ENDPOINT") ?? throw new Exception("The package Redis child needs the owned server endpoint.");
+    var key = Convert.FromBase64String(Environment.GetEnvironmentVariable("LARAVELDOTNET_PACKAGE_REDIS_KEY") ?? throw new Exception("The package Redis child needs its test encryption key."));
+    using var connection = await StackExchange.Redis.ConnectionMultiplexer.ConnectAsync(endpoint + ",abortConnect=true,connectTimeout=2000,asyncTimeout=10000");
+    using var services = PackagedRedisServices(connection, endpoint, args[1], key); using var scope = services.CreateScope(); var provider = scope.ServiceProvider;
+    var queue = (RedisQueue)provider.GetRequiredService<QueueManager>().Connection();
+    if (args[0] == "--write-redis-command") { await Task.Delay(250); queue.PushCommand(new PackagedRedisCommand { Message = "child-created", TracePath = args[2] }); }
+    else
+    {
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        var job = await queue.PopAsync(cancellationToken: cancellation.Token) ?? throw new Exception("A fresh Redis consumer did not receive its stored command.");
+        await provider.GetRequiredService<Worker>().ProcessAsync("redis", job);
+        if (!job.IsDeleted) throw new Exception("A packaged Redis worker did not acknowledge its command.");
+    }
+    return;
+}
 if (args.Length == 2 && args[0] == "--read-file-failures")
 {
     var fileFailures = new FileFailedJobProvider(args[1]); var failure = fileFailures.Find("parent-file") ?? throw new Exception("A fresh process lost file-backed failures.");
@@ -54,6 +78,48 @@ if (args.Length == 2 && args[0] == "--read-file-failures")
 IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
+    var redisEndpoint = Environment.GetEnvironmentVariable("LARAVELDOTNET_REDIS_ENDPOINT") ?? throw new Exception("Package verification requires the owned Redis server harness.");
+    var redisPrefix = "packaged:" + Guid.NewGuid().ToString("N") + ":"; var redisTracePath = Path.GetTempFileName(); var redisKey = Encrypter.GenerateKey("aes-256-gcm");
+    using var redisConnection = await StackExchange.Redis.ConnectionMultiplexer.ConnectAsync(redisEndpoint + ",abortConnect=true,connectTimeout=2000,asyncTimeout=10000,allowAdmin=true");
+    using var redisServices = PackagedRedisServices(redisConnection, redisEndpoint, redisPrefix, redisKey); using var redisScope = redisServices.CreateScope(); var redisProvider = redisScope.ServiceProvider;
+    var redisQueue = (RedisQueue)redisProvider.GetRequiredService<QueueManager>().Connection();
+    System.Diagnostics.Process StartRedisChild(string mode)
+    {
+        var info = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true };
+        info.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); info.ArgumentList.Add(mode); info.ArgumentList.Add(redisPrefix); info.ArgumentList.Add(redisTracePath);
+        info.Environment["LARAVELDOTNET_PACKAGE_REDIS_KEY"] = Convert.ToBase64String(redisKey);
+        return System.Diagnostics.Process.Start(info) ?? throw new Exception("Could not start the packaged Redis child.");
+    }
+    async Task FinishRedisChild(System.Diagnostics.Process child)
+    {
+        try { await child.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(30)); }
+        catch (TimeoutException) { child.Kill(entireProcessTree: true); await child.WaitForExitAsync(); throw; }
+        if (child.ExitCode != 0) throw new Exception("The packaged Redis child failed.");
+    }
+    try
+    {
+        redisQueue.PushCommand(new PackagedRedisCommand { Message = "stored-secret", TracePath = redisTracePath });
+        if (redisQueue.PendingJobs().Single().Payload.GetRawText().Contains("stored-secret", StringComparison.Ordinal)) throw new Exception("The packaged Redis command was not encrypted.");
+        using (var redisReaderChild = StartRedisChild("--read-redis-command")) await FinishRedisChild(redisReaderChild);
+        if (!File.ReadAllLines(redisTracePath).SequenceEqual(new[] { "stored-secret" }) || redisQueue.Size() != 0) throw new Exception("Fresh-process Redis restoration or acknowledgement failed.");
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(15)); var waiting = redisQueue.PopAsync(cancellationToken: cancellation.Token);
+        try
+        {
+            var deadline = DateTime.UtcNow.AddSeconds(3); var blocked = false;
+            while (DateTime.UtcNow < deadline)
+            {
+                if ((await redisConnection.GetDatabase().ExecuteAsync("CLIENT", "LIST")).ToString().Contains("cmd=blpop", StringComparison.Ordinal)) { blocked = true; break; }
+                await Task.Delay(25);
+            }
+            if (!blocked || waiting.IsCompleted) throw new Exception("The packaged Redis consumer did not enter its blocking wait.");
+            using (var redisWriterChild = StartRedisChild("--write-redis-command")) await FinishRedisChild(redisWriterChild);
+            var job = await waiting.WaitAsync(TimeSpan.FromSeconds(10)) ?? throw new Exception("A separate producer did not wake the blocked Redis consumer.");
+            await redisProvider.GetRequiredService<Worker>().ProcessAsync("redis", job);
+            if (!File.ReadAllLines(redisTracePath).SequenceEqual(new[] { "stored-secret", "child-created" }) || redisQueue.Size() != 0) throw new Exception("Cross-process Redis wake-up, delivery or acknowledgement failed.");
+        }
+        finally { cancellation.Cancel(); try { await waiting; } catch (OperationCanceledException) { } }
+    }
+    finally { redisQueue.Clear(); if (File.Exists(redisTracePath)) File.Delete(redisTracePath); }
     var deferredTrace = new List<string>();
     using var deferredServices = new ServiceCollection().AddSingleton(deferredTrace).AddLaravelQueues(options => options.DefaultConnection = "deferred").BuildServiceProvider(validateScopes: true);
     using var deferredScope = deferredServices.CreateScope();
@@ -887,6 +953,12 @@ sealed class PackagedDiscardedCommand(Stream resource) : IShouldQueue { public S
 sealed class PackagedSqsTrace { public string? Value; }
 sealed class PackagedDeferredCommand : IShouldQueue { public void Handle(List<string> trace) => trace.Add("queued"); }
 sealed class PackagedAfterResponseCommand : Queueable, IShouldQueue { public void Handle(List<string> trace) => trace.Add("after-response"); }
+sealed class PackagedRedisCommand : IShouldQueue, IShouldBeEncrypted
+{
+    public string Message { get; set; } = "";
+    public string TracePath { get; set; } = "";
+    public void Handle() => File.AppendAllText(TracePath, Message + Environment.NewLine);
+}
 [RetryFor(minutes: 10)] sealed class PackagedRetriedCommand : Queueable, IShouldQueue { public void Handle(List<string> trace) => trace.Add("retried"); }
 sealed class PackagedBatchRetriedCommand : Queueable, IShouldQueue, IBatchable, IInteractsWithQueue
 {

@@ -4,9 +4,6 @@ param([Parameter(Mandatory)][ValidateRange(1, [int]::MaxValue)][int] $Number)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Push-Location (Join-Path $PSScriptRoot '..')
-. (Join-Path $PSScriptRoot 'redis-test-runtime.ps1')
-$redisRuntime = $null
-$previousRedisEndpoint = $env:LARAVELDOTNET_REDIS_ENDPOINT
 try {
     $originUrl = git remote get-url origin
     $repo = gh repo view $originUrl --json nameWithOwner,defaultBranchRef | ConvertFrom-Json
@@ -27,48 +24,7 @@ try {
         if ($pr.isDraft -or $checkout -cne $branch -or (git rev-parse HEAD) -ne $tip) {
             throw "The open PR must be ready for review and checked out at its published head."
         }
-        python ./tools/generate-conditional-rule-builders.py --check
-        python ./tools/generate-parameterized-rule-builders.py --check
-        python ./tools/generate-macro-hosts.py --check
-        python ./tools/generate-stringable.py --check
-        python ./tools/generate-queue-lost-connections.py --check
-        python ./tools/generate-redis-queue-lua.py --check
-        dotnet restore --locked-mode
-        $redisRuntime = Start-LaravelRedisTestServer
-        $env:LARAVELDOTNET_REDIS_ENDPOINT = $redisRuntime.Endpoint
-        $testResults = Join-Path ([IO.Path]::GetTempPath()) ('laravel-tests-' + [guid]::NewGuid().ToString('N'))
-        try {
-            $partitions = @(
-                @{ Name = 'support'; Filter = 'FullyQualifiedName~LaravelDotnet.Tests.Support.' },
-                @{ Name = 'framework'; Filter = 'FullyQualifiedName!~LaravelDotnet.Tests.Support.' }
-            )
-            foreach ($partition in $partitions) {
-                $reportName = "$($partition.Name).trx"
-                dotnet test --no-restore -c Release --filter $partition.Filter --logger "trx;LogFileName=$reportName" --results-directory $testResults
-                if (!(Test-Path -LiteralPath (Join-Path $testResults $reportName))) {
-                    throw "The $($partition.Name) test partition produced no verification report."
-                }
-            }
-            $reports = @(Get-ChildItem -LiteralPath $testResults -Filter '*.trx' -File)
-            if ($reports.Count -ne $partitions.Count) { throw 'The test partitions did not produce exactly one verification report each.' }
-            foreach ($report in $reports) {
-                [xml] $result = Get-Content -LiteralPath $report.FullName -Raw
-                $summary = $result.TestRun.ResultSummary
-                if (!$summary -or [int] $summary.Counters.executed -le 0 -or
-                    [int] $summary.Counters.failed -ne 0 -or
-                    $summary.outcome -ne 'Completed' -or
-                    @($summary.RunInfos.RunInfo | Where-Object { $_.outcome -eq 'Error' }).Count) {
-                    throw "Test verification did not complete successfully: $($report.FullName)"
-                }
-            }
-        } finally {
-            $resolvedResults = [IO.Path]::GetFullPath($testResults)
-            if ([IO.Path]::GetDirectoryName($resolvedResults) -ne [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd([IO.Path]::DirectorySeparatorChar)) {
-                throw 'Refusing to remove test results outside the temporary directory.'
-            }
-            if (Test-Path -LiteralPath $resolvedResults) { Remove-Item -LiteralPath $resolvedResults -Recurse -Force }
-        }
-        ./tools/verify-package.ps1
+        ./tools/test-port.ps1 -VerifyPackage
         if (git status --porcelain) { throw 'Verification changed the working tree.' }
         if ((git rev-parse HEAD) -ne $tip) { throw 'The checked-out commit changed during verification.' }
         gh pr merge $Number --repo $repository --rebase --match-head-commit $tip
@@ -107,6 +63,5 @@ try {
     git fetch --prune origin
     Write-Output "PR #$Number merged at $($pr.mergeCommit.oid). Verified $base and cleaned up $branch."
 } finally {
-    try { Stop-LaravelRedisTestServer $redisRuntime }
-    finally { $env:LARAVELDOTNET_REDIS_ENDPOINT = $previousRedisEndpoint; Pop-Location }
+    Pop-Location
 }

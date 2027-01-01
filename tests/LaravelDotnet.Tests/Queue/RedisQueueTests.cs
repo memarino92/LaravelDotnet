@@ -103,6 +103,13 @@ public sealed class RedisQueueTests : IDisposable
 
     public sealed class Trace { public List<int> Values { get; } = []; }
     [Fact]
+    public void NullableObjectAndFalseLikeScalarSelectorsUseTheDefaultQueue()
+    {
+        var queue = Queue(); queue.PushRaw(Raw("selector"), (object?)null);
+        foreach (var selector in new object?[] { null, 0, false }) { Assert.Equal("queues:default", queue.GetQueue(selector)); Assert.Equal(1, queue.PendingSize(selector)); }
+        var job = Assert.IsType<RedisJob>(queue.Pop((object?)null)); job.Delete(); Assert.Equal(0, queue.Size((object?)null));
+    }
+    [Fact]
     public void NativeOldestJobPoliciesHandleMalformedAndScalarRawBodies()
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "redis-queue-integration.json"))); var queue = Queue();
