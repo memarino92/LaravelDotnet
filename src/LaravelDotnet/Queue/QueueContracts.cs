@@ -23,6 +23,9 @@ public sealed class DeleteWhenMissingModelsAttribute : Attribute { }
 [AttributeUsage(AttributeTargets.Class, Inherited = true)]
 public sealed class DelayAttribute(double seconds) : Attribute { public double Seconds { get; } = seconds; }
 
+[AttributeUsage(AttributeTargets.Class, Inherited = true)]
+public sealed class UniqueForAttribute(double seconds) : Attribute { public double Seconds { get; } = seconds; }
+
 /// <summary>Queue options independent of the IShouldQueue dispatch marker.</summary>
 public abstract partial class Queueable
 {

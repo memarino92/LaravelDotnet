@@ -69,6 +69,7 @@ Open [the example route](http://127.0.0.1:5080/posts/first-post) to see `Post sl
 | [Missing queued models](docs/queue-model-restoration.md) | Restoration delete/fail policy and inherited queue attributes |
 | [Batch JSON](docs/batch-json.md) | Native metadata shape, callback projection, UTC timestamps and HTTP/MVC converters |
 | [Named batch callbacks](docs/named-batch-callbacks.md) | Durable callback keys, scoped handler factories and PHP option storage |
+| [Unique job locks](docs/unique-job-locks.md) | Acquire owner-aware command leases, expiry and safe release |
 | [Pending chains](docs/pending-chains.md) | Build, conditionally dispatch, prepend and append chains with queue defaults |
 | [Pending batches and chains](docs/pending-batches.md) | Dispatch, callback order, lifecycle events, queued delegates and nested chains |
 | [Batch repositories](docs/batch-repository.md) | Durable SQLite metadata, atomic counters, transactions and pruning |

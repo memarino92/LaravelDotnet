@@ -147,6 +147,16 @@ using (var batchDatabase = new Microsoft.Data.Sqlite.SqliteConnection("Data Sour
     if (!PackagedBatchRuntimeTrace.Handled.SequenceEqual(new[] { "first", "second", "closure" }) || PackagedBatchRuntimeTrace.Callbacks != 1 || dispatchedBatch.TotalJobs != 3 || dispatchedBatch.PendingJobs != 0 || !dispatchedBatch.Finished()) throw new Exception("Packaged pending batches lost chain/delegate execution, callbacks or accounting.");
     PackagedBatchRuntimeTrace.Handled.Clear();
     var chainBus = batchScope.ServiceProvider.GetRequiredService<BusDispatcher>();
+    var uniqueLocks = batchScope.ServiceProvider.GetRequiredService<UniqueLock>();
+    var uniqueJob = new PackagedUniqueCommand();
+    if (!uniqueLocks.Acquire(uniqueJob) || uniqueLocks.Acquire(new PackagedUniqueCommand()) || string.IsNullOrEmpty(uniqueJob.UniqueLockOwner)) throw new Exception("Packaged unique acquisition lost duplicate or owner semantics.");
+    chainBus.Dispatch(uniqueJob);
+    var uniqueReplacement = new PackagedUniqueCommand();
+    if (!uniqueLocks.Acquire(uniqueReplacement)) throw new Exception("Packaged queue did not release the unique lease.");
+    uniqueLocks.Release(uniqueJob);
+    if (uniqueLocks.Acquire(new PackagedUniqueCommand())) throw new Exception("Packaged stale owner removed a replacement lease.");
+    uniqueLocks.Release(uniqueReplacement);
+
     var pendingChain = chainBus.Chain(new object[] { new PackagedBatchRuntimeCommand { Label = "chain-first" } }).Append(new PackagedBatchRuntimeCommand { Label = "chain-second" });
     if (pendingChain.DispatchIf(false) is not null || PackagedBatchRuntimeTrace.Handled.Count != 0) throw new Exception("Packaged conditional chain dispatched early.");
     pendingChain.Dispatch();
@@ -434,6 +444,8 @@ Console.WriteLine("Verified file policies, image dimensions, encoding tables, na
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
 static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks, NamedCallbacks; }
+[UniqueFor(30)]
+sealed class PackagedUniqueCommand : Queueable, IShouldQueue, IShouldBeUnique { public string UniqueId => "package"; public void Handle() { } }
 sealed class PackagedBatchRuntimeCommand : Queueable, IBatchable, IInteractsWithQueue, IShouldQueue
 {
     public string Label { get; set; } = "job"; public string? BatchId { get; set; } public BatchFake? FakeBatch { get; set; } public QueueJob? Job { get; set; }
