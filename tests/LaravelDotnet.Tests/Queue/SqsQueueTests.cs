@@ -17,7 +17,7 @@ public class SqsQueueTests
     {
         using var fixture = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures", "sqs-queue.json")));
         foreach (var row in fixture.RootElement.GetProperty("cases").EnumerateArray())
-            if (!SqsQueueBatchTests.IsReferenceCase(row.GetProperty("source").GetString()!)) yield return [row.GetProperty("source").GetString()!, row.GetProperty("assertions").GetRawText()];
+            if (!SqsQueueBatchTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueFailureTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueTransactionTests.IsReferenceCase(row.GetProperty("source").GetString()!) && !SqsQueueOverflowTests.IsReferenceCase(row.GetProperty("source").GetString()!)) yield return [row.GetProperty("source").GetString()!, row.GetProperty("assertions").GetRawText()];
     }
     [Theory, MemberData(nameof(Cases))]
     public void OriginalSqsAssertionsReplayThroughActualSdkRequests(string source, string expected)
