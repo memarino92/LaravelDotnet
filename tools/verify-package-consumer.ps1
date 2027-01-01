@@ -76,6 +76,36 @@ if (disabledFailures.Log("db", "q", "invalid-json", new Exception("ignored")) !=
     IFailedJobProvider dynamoCapabilities = dynamoFailures; if (dynamoCapabilities is ICountableFailedJobProvider || dynamoCapabilities is IPrunableFailedJobProvider) throw new Exception("The DynamoDB provider advertised unsupported capabilities.");
 }
 static RegisteredQueueCommandCodec PackagedCodec() => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1").RegisterJson<PackagedFailingChainCommand>("packaged-fail-v1").RegisterJson<PackagedBatchedCommand>("packaged-batched-v1");
+if (args.Length == 2 && args[0] == "--read-encrypted-command")
+{
+    var originalKey = Convert.FromBase64String(Environment.GetEnvironmentVariable("LARAVELDOTNET_PACKAGE_QUEUE_KEY") ?? throw new Exception("Missing isolated queue key."));
+    var rotatedEncrypter = new LaravelDotnet.Encryption.Encrypter(LaravelDotnet.Encryption.Encrypter.GenerateKey("aes-256-gcm"), "aes-256-gcm").PreviousKeys([originalKey]);
+    using var encryptedDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); encryptedDb.Open();
+    using var encryptedServices = new ServiceCollection().AddLaravelEncryption(rotatedEncrypter).AddLaravelDatabaseQueue(_ => encryptedDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedSecretCommand>("secret-v1")).BuildServiceProvider(validateScopes: true);
+    using var encryptedScope = encryptedServices.CreateScope(); var encryptedQueue = (DatabaseQueue)encryptedScope.ServiceProvider.GetRequiredService<QueueManager>().Connection();
+    var encryptedJob = encryptedQueue.Pop() ?? throw new Exception("Missing encrypted command in a fresh process.");
+    if (encryptedJob.RawBody.Contains("private-packaged-value", StringComparison.Ordinal)) throw new Exception("A command secret leaked into the stored payload.");
+    await encryptedJob.FireAsync(encryptedScope.ServiceProvider);
+    if (PackagedSecretCommand.Observed != "private-packaged-value" || !encryptedJob.IsDeleted || encryptedQueue.Size() != 0) throw new Exception("Encrypted command restoration with rotated keys failed across processes.");
+    return;
+}
+if (args.Length == 0)
+{
+    var encryptedPath = Path.Combine(Path.GetTempPath(), "laravel-package-encrypted-" + Guid.NewGuid().ToString("N") + ".sqlite");
+    try
+    {
+        var queueKey = LaravelDotnet.Encryption.Encrypter.GenerateKey("aes-256-gcm");
+        using (var encryptedProducerDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + encryptedPath + ";Pooling=False"))
+        {
+            encryptedProducerDb.Open(); var encryptedProducer = new DatabaseQueue(encryptedProducerDb, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedSecretCommand>("secret-v1"), encrypter: new LaravelDotnet.Encryption.Encrypter(queueKey, "aes-256-gcm")); encryptedProducer.CreateRepository(); encryptedProducer.PushCommand(new PackagedSecretCommand { Secret = "private-packaged-value" });
+        }
+        var encryptedInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true }; encryptedInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); encryptedInfo.ArgumentList.Add("--read-encrypted-command"); encryptedInfo.ArgumentList.Add(encryptedPath); encryptedInfo.Environment["LARAVELDOTNET_PACKAGE_QUEUE_KEY"] = Convert.ToBase64String(queueKey);
+        using var encryptedChild = System.Diagnostics.Process.Start(encryptedInfo) ?? throw new Exception("Could not start encrypted command consumer.");
+        if (!encryptedChild.WaitForExit(30000)) { encryptedChild.Kill(entireProcessTree: true); encryptedChild.WaitForExit(); throw new Exception("Encrypted command consumer timed out."); }
+        if (encryptedChild.ExitCode != 0) throw new Exception("The encrypted command consumer failed.");
+    }
+    finally { if (File.Exists(encryptedPath)) File.Delete(encryptedPath); }
+}
 if (args.Length == 2 && (args[0] == "--prepare-durable-batch" || args[0] == "--finish-durable-batch"))
 {
     using var batchDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + args[1] + ";Pooling=False"); batchDb.Open();
@@ -651,6 +681,7 @@ try { if (FileValidationRule.Default().Passes(file)) throw new Exception("Packag
 finally { FileValidationRule.ResetDefaults(); }
 if (reader.ReadToEnd() != "Hello World!") throw new Exception("Packaged validation consumed the file.");
 Console.WriteLine("Verified file policies, image dimensions, encoding tables, native/database assets and stream ownership through the NuGet package.");
+sealed class PackagedSecretCommand : IShouldQueue, IShouldBeEncrypted { public string Secret { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Secret; }
 sealed class PackagedInteractionCommand : IInteractsWithQueue { public QueueJob? Job { get; set; } }
 sealed class PackagedQueueReports : IQueueExceptionReporter { public int Count; public void Report(Exception error) => Count++; }
 static class PackagedBatchRuntimeTrace { public static List<string> Handled { get; } = []; public static int Callbacks, NamedCallbacks; }

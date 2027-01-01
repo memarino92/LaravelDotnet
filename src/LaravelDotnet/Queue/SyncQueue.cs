@@ -166,6 +166,11 @@ public sealed partial class SyncQueue(IServiceProvider services, bool dispatchAf
         {
             snapshot = commandSerializer.Capture(command);
             var values = payload["data"] as Dictionary<string, object?> ?? (payload["data"] is IReadOnlyDictionary<string, object?> map ? new(map) : throw new ArgumentException("Object queue payload data must be a dictionary."));
+            values.Remove("commandEncrypted");
+            if (QueueCommandEncryption.ShouldEncrypt(command) && services.GetService<LaravelDotnet.Encryption.IEncrypter>() is { } encryption)
+            {
+                snapshot = QueueCommandEncryption.Protect(snapshot, encryption); values["commandEncrypted"] = true;
+            }
             values["commandName"] = name; values["command"] = snapshot.Body; payload["data"] = values;
         }
         payload["delay"] = null;
