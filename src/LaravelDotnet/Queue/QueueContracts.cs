@@ -46,6 +46,8 @@ public abstract partial class Queueable
     public string UniqueLockOwner { get; set; } = "";
     public Queueable AfterCommitDispatch() { AfterCommit = true; return this; }
     public Queueable BeforeCommitDispatch() { AfterCommit = false; return this; }
+    internal string[] ExplicitOptions() => overrides.ToArray();
+    internal void RestoreExplicitOptions(IEnumerable<string> names) { overrides.Clear(); overrides.UnionWith(names); }
     internal bool Overrides(string name) => overrides.Contains(name);
     public Queueable OnConnection(object? connection) { Connection = QueueOption.Optional(connection); return this; }
     public Queueable OnQueue(object? queue) { Queue = QueueOption.Optional(queue); return this; }

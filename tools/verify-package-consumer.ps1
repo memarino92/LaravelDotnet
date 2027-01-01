@@ -66,9 +66,10 @@ if (args.Length == 2 && args[0] == "--restore-durable-command")
     var durableQueue = new DatabaseQueue(durableDb, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1"));
     var durableJob = durableQueue.Pop() ?? throw new Exception("A fresh process could not reserve the durable command.");
     if (durableJob.Payload["job"] as string != "LaravelDotnet.Queue.CallQueuedHandler@CallAsync") throw new Exception("The packaged durable command lost its handler marker.");
-    using var durableServices = new ServiceCollection().AddLaravelBus().BuildServiceProvider();
-    await new CallQueuedHandler(durableServices).CallAsync(durableJob, durableQueue.RestoreCommand(durableJob));
-    if (PackagedDurableCommand.Observed != "persisted" || durableQueue.TotalSize() != 0) throw new Exception("A fresh process could not execute/delete the durable command.");
+    using var durableServices = new ServiceCollection().AddLaravelDatabaseQueue(_ => durableDb, _ => new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1")).BuildServiceProvider(validateScopes: true); using var durableScope = durableServices.CreateScope();
+    var durableWorker = durableScope.ServiceProvider.GetRequiredService<Worker>(); await durableWorker.ProcessAsync("database", durableJob);
+    await durableWorker.DaemonAsync("database", "follow", new WorkerOptions { StopWhenEmpty = true, Sleep = 0, Memory = 0, Timeout = 0, MaxJobs = 5 });
+    if (!PackagedDurableCommand.Trace.SequenceEqual(new[] { "persisted", "second", "third" }) || durableWorker.JobsProcessed != 2 || durableQueue.TotalSize() != 0) throw new Exception("A fresh process could not restore/advance/delete the durable chain.");
     return;
 }
 {
@@ -78,7 +79,8 @@ if (args.Length == 2 && args[0] == "--restore-durable-command")
         using (var durableDb = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=" + durablePath + ";Pooling=False"))
         {
             durableDb.Open(); var durableQueue = new DatabaseQueue(durableDb, codec: new RegisteredQueueCommandCodec().RegisterJson<PackagedDurableCommand>("packaged-v1")); durableQueue.CreateRepository();
-            ((IQueue)durableQueue).Push(new PackagedDurableCommand { Message = "persisted" });
+            var durableHead = new PackagedDurableCommand { Message = "persisted" }; durableHead.AllOnConnection("database").AllOnQueue("follow").Chain(new object[] { new PackagedDurableCommand { Message = "second" }, new PackagedDurableCommand { Message = "third" } });
+            durableQueue.PushCommand(durableHead);
         }
         var childInfo = new System.Diagnostics.ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true };
         childInfo.ArgumentList.Add(System.Reflection.Assembly.GetExecutingAssembly().Location); childInfo.ArgumentList.Add("--restore-durable-command"); childInfo.ArgumentList.Add(durablePath);
@@ -623,7 +625,7 @@ sealed class PackagedMissingModelSnapshot : IQueueCommandSnapshot
 sealed class PackagedBusCommand { }
 sealed class PackagedBlockingCommand : IShouldQueue, IInterruptible { public PackagedBlockingCommand() { } public void Handle() => Thread.Sleep(System.Threading.Timeout.Infinite); public void Interrupted(int signal) { Console.WriteLine($"signal:{signal}"); Console.Out.Flush(); } }
 sealed class PackagedInterruptibleCommand : IShouldQueue, IInterruptible { public PackagedInterruptibleCommand() { } public static int? Signal; public void Handle(Worker worker) => worker.NotifyJobOfSignal(15); public void Interrupted(int signal) => Signal = signal; }
-sealed class PackagedDurableCommand : IShouldQueue { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public void Handle() => Observed = Message; }
+sealed class PackagedDurableCommand : Queueable, IShouldQueue { public PackagedDurableCommand() { } public string Message { get; set; } = ""; public static string? Observed; public static List<string> Trace = new(); public void Handle() { Observed = Message; Trace.Add(Message); } }
 sealed class PackagedNamedWorkerHandler { public PackagedNamedWorkerHandler() { } public static string? Observed; public void Fire(QueueJob job, object? data) { Observed = ((IReadOnlyDictionary<string, object?>)data!)["value"] as string; job.Delete(); } }
 sealed class PackagedBusDependency { public string Value => "handled"; }
 sealed class PackagedBusHandler(PackagedBusDependency dependency) { public string Handle(PackagedBusCommand command) => dependency.Value; }
