@@ -1,0 +1,211 @@
+{
+    "reference": "All five original QueueListenerTest methods execute unchanged. Import adapters supply an observational Listener subclass and a scalar equality assertion host; production Listener/Process command construction remains genuine. Explicit process-run, parent-memory and stop doubles preserve the original configured boundaries, typed run default and verified call counts; no child process is spawned by these unit cases. Original assertions run before executable/path placeholders and argv canonicalization; command vectors retain every option and its order.",
+    "cases": [
+        {
+            "source": "testRunProcessCallsProcess",
+            "calls": [
+                {
+                    "kind": "run",
+                    "callback": true,
+                    "environment": [],
+                    "result": 0
+                },
+                {
+                    "kind": "memoryExceeded",
+                    "memory": 1,
+                    "result": false
+                }
+            ],
+            "processes": [],
+            "assertions": []
+        },
+        {
+            "source": "testListenerStopsWhenMemoryIsExceeded",
+            "calls": [
+                {
+                    "kind": "run",
+                    "callback": true,
+                    "environment": [],
+                    "result": 0
+                },
+                {
+                    "kind": "memoryExceeded",
+                    "memory": 1,
+                    "result": true
+                },
+                {
+                    "kind": "stop"
+                }
+            ],
+            "processes": [],
+            "assertions": []
+        },
+        {
+            "source": "testMakeProcessCorrectlyFormatsCommandLine",
+            "calls": [],
+            "processes": [
+                {
+                    "arguments": [
+                        "<php-binary>",
+                        "<artisan-binary>",
+                        "queue:work",
+                        "connection",
+                        "--once",
+                        "--name=default",
+                        "--queue=queue",
+                        "--backoff=1",
+                        "--memory=2",
+                        "--sleep=3",
+                        "--tries=1"
+                    ],
+                    "workingDirectory": "<command-path>",
+                    "timeout": 3
+                }
+            ],
+            "assertions": [
+                [
+                    "instance",
+                    "Process"
+                ],
+                [
+                    "equals",
+                    "<command-path>"
+                ],
+                [
+                    "equals",
+                    3
+                ],
+                [
+                    "equals",
+                    {
+                        "command": [
+                            "<php-binary>",
+                            "<artisan-binary>",
+                            "queue:work",
+                            "connection",
+                            "--once",
+                            "--name=default",
+                            "--queue=queue",
+                            "--backoff=1",
+                            "--memory=2",
+                            "--sleep=3",
+                            "--tries=1"
+                        ]
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testMakeProcessCorrectlyFormatsCommandLineWithAnEnvironmentSpecified",
+            "calls": [],
+            "processes": [
+                {
+                    "arguments": [
+                        "<php-binary>",
+                        "<artisan-binary>",
+                        "queue:work",
+                        "connection",
+                        "--once",
+                        "--name=default",
+                        "--queue=queue",
+                        "--backoff=1",
+                        "--memory=2",
+                        "--sleep=3",
+                        "--tries=1",
+                        "--env=test"
+                    ],
+                    "workingDirectory": "<command-path>",
+                    "timeout": 3
+                }
+            ],
+            "assertions": [
+                [
+                    "instance",
+                    "Process"
+                ],
+                [
+                    "equals",
+                    "<command-path>"
+                ],
+                [
+                    "equals",
+                    3
+                ],
+                [
+                    "equals",
+                    {
+                        "command": [
+                            "<php-binary>",
+                            "<artisan-binary>",
+                            "queue:work",
+                            "connection",
+                            "--once",
+                            "--name=default",
+                            "--queue=queue",
+                            "--backoff=1",
+                            "--memory=2",
+                            "--sleep=3",
+                            "--tries=1",
+                            "--env=test"
+                        ]
+                    }
+                ]
+            ]
+        },
+        {
+            "source": "testMakeProcessCorrectlyFormatsCommandLineWhenTheConnectionIsNotSpecified",
+            "calls": [],
+            "processes": [
+                {
+                    "arguments": [
+                        "<php-binary>",
+                        "<artisan-binary>",
+                        "queue:work",
+                        "--once",
+                        "--name=default",
+                        "--queue=queue",
+                        "--backoff=1",
+                        "--memory=2",
+                        "--sleep=3",
+                        "--tries=1",
+                        "--env=test"
+                    ],
+                    "workingDirectory": "<command-path>",
+                    "timeout": 3
+                }
+            ],
+            "assertions": [
+                [
+                    "instance",
+                    "Process"
+                ],
+                [
+                    "equals",
+                    "<command-path>"
+                ],
+                [
+                    "equals",
+                    3
+                ],
+                [
+                    "equals",
+                    {
+                        "command": [
+                            "<php-binary>",
+                            "<artisan-binary>",
+                            "queue:work",
+                            "--once",
+                            "--name=default",
+                            "--queue=queue",
+                            "--backoff=1",
+                            "--memory=2",
+                            "--sleep=3",
+                            "--tries=1",
+                            "--env=test"
+                        ]
+                    }
+                ]
+            ]
+        }
+    ]
+}
