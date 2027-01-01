@@ -1,0 +1,159 @@
+{
+    "reference": "Two unchanged DeferredCallbackTest methods with production Router, SyncQueue, bus, deferred provider and terminable middleware; minimal Testbench host supplies request lifecycle and assertions. Supplemental production completion policy vectors.",
+    "cases": [
+        {
+            "source": "test_deferred_callback_is_not_discarded_by_sync_job",
+            "assertions": [
+                [
+                    "true",
+                    true
+                ]
+            ]
+        },
+        {
+            "source": "test_callbacks_deferred_within_a_deferred_callback_are_invoked",
+            "assertions": [
+                [
+                    "same",
+                    [
+                        "first",
+                        "second"
+                    ]
+                ]
+            ]
+        }
+    ],
+    "policies": [
+        {
+            "arguments": [
+                "response",
+                200
+            ],
+            "trace": [
+                "normal",
+                "always"
+            ],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "response",
+                399
+            ],
+            "trace": [
+                "normal",
+                "always"
+            ],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "response",
+                400
+            ],
+            "trace": [
+                "always"
+            ],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "response",
+                500
+            ],
+            "trace": [
+                "always"
+            ],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "command",
+                0,
+                true
+            ],
+            "trace": [
+                "normal",
+                "always"
+            ],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "command",
+                1,
+                true
+            ],
+            "trace": [
+                "always"
+            ],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "command",
+                0,
+                false
+            ],
+            "trace": [],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "job",
+                "sync",
+                false,
+                false
+            ],
+            "trace": [],
+            "remaining": 2
+        },
+        {
+            "arguments": [
+                "job",
+                "deferred",
+                true,
+                false
+            ],
+            "trace": [],
+            "remaining": 2
+        },
+        {
+            "arguments": [
+                "job",
+                "database",
+                false,
+                false
+            ],
+            "trace": [
+                "normal",
+                "always"
+            ],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "job",
+                "database",
+                true,
+                false
+            ],
+            "trace": [
+                "always"
+            ],
+            "remaining": 0
+        },
+        {
+            "arguments": [
+                "job",
+                "database",
+                false,
+                true
+            ],
+            "trace": [
+                "always"
+            ],
+            "remaining": 0
+        }
+    ]
+}

@@ -55,10 +55,12 @@ IFailedJobProvider disabledFailures = new NullFailedJobProvider();
 if (args.Length == 0)
 {
     var deferredTrace = new List<string>(); var deferredErrors = new List<Exception>();
-    var deferred = new DeferredCallbackCollection(deferredErrors.Add);
+    using var deferredServices = new ServiceCollection().AddLaravelDeferredCallbacks().BuildServiceProvider(validateScopes: true);
+    using var deferredScope = deferredServices.CreateScope();
+    var deferred = deferredScope.ServiceProvider.GetRequiredService<DeferredCallbackCollection>();
     deferred.Defer(() => deferredTrace.Add("discarded"));
     deferred.Defer(async () => { await Task.Yield(); deferredTrace.Add("parent"); deferred.Defer(() => deferredTrace.Add("nested"), always: true); }, always: true);
-    await deferred.InvokeWhenAsync(callback => callback.Always);
+    await deferredScope.ServiceProvider.GetRequiredService<DeferredCallbackCompletion>().AfterResponseAsync(500);
     if (!deferredTrace.SequenceEqual(new[] { "parent", "nested" }) || deferredErrors.Count != 0 || deferred.Count != 0) throw new Exception("Packaged deferred callbacks lost async completion, filtering or nested draining.");
     var credentialStore = new LaravelDotnet.Cache.CacheRepository(new LaravelDotnet.Cache.ArrayCacheStore()); var credentialSource = new PackagedCredentialProvider();
     var credentialConnector = SqsConnector.ForRepositories(_ => credentialStore, (_, _) => Task.FromResult<Amazon.Runtime.AWSCredentials>(credentialSource));
